@@ -1,0 +1,35 @@
+"""Offline checks for the Markdown converter.  Run: python tests/test_mdx.py"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from mdx import convert  # noqa: E402
+
+CASES = [
+    ("<Note>\n  Hi\n</Note>\n", "!!! note\n\n    Hi"),
+    ("<Warning>Careful</Warning>\n", "!!! warning\n\n    Careful"),
+    (":::tip[Pro]\nUse it\n:::\n", '!!! tip "Pro"\n\n    Use it'),
+    ("> [!NOTE]\n> Minimal.\n", "!!! note\n\n    Minimal."),
+    ("<Tabs>\n<Tab title=\"A\">\nx\n</Tab>\n</Tabs>\n", '=== "A"\n\n    x'),
+    ("<CodeGroup>\n```bash npm\nnpm i\n```\n</CodeGroup>\n", '=== "npm"\n\n    ```bash\n    npm i\n    ```'),
+    ("<Steps>\n<Step title=\"Go\">\nRun\n</Step>\n</Steps>\n", "**1. Go**\n\nRun"),
+    ("```json {3}\nx\n```\n", '```json hl_lines="3"'),
+    ("```python theme={null}\nx\n```\n", "```python\nx\n```"),
+    ("import X from './x';\n\n# T\n", "# T"),
+    ("```md\n<Note>\nkeep\n</Note>\n```\n", "```md\n<Note>\nkeep\n</Note>\n```"),
+]
+
+
+def main() -> int:
+    bad = 0
+    for src, want in CASES:
+        got = convert(src)
+        if want not in got:
+            bad += 1
+            print(f"FAIL\n--- input\n{src}--- want\n{want}\n--- got\n{got}")
+    print(f"{len(CASES) - bad}/{len(CASES)} passed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

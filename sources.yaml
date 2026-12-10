@@ -1,0 +1,124 @@
+# Every harness mirrored by this repo.
+#
+# Two kinds of source:
+#
+#   type: git   – sparse-clones `path` from a GitHub repo and copies the
+#                 Markdown/MDX files (plus images) byte-for-byte.
+#   type: llms  – reads an llms.txt index and downloads every linked page.
+#                 It asks for the page's Markdown twin first (`<url>.md`,
+#                 `<url>/index.md`, ...) and only falls back to converting
+#                 the rendered HTML when no Markdown twin exists.
+#
+# Fields:
+#   name        display name (nav tab + front-page card)
+#   homepage    official docs URL (linked from every page)
+#   license     license of the *docs*, shown on the front page
+#   include     (llms) only URLs that start with one of these prefixes
+#   exclude     (llms) regexes; matching URLs are skipped
+#   strip       (llms) URL prefix removed to build the local file path
+#   enabled     set to false to pause a source without deleting its mirror
+#
+# Order here = order of tabs on the site.
+
+harnesses:
+  claude-code:
+    name: Claude Code
+    vendor: Anthropic
+    homepage: https://code.claude.com/docs
+    license: "© Anthropic. All rights reserved (not openly licensed)"
+    type: llms
+    index: https://code.claude.com/docs/llms.txt
+    include: [https://code.claude.com/docs/en/]
+    strip: https://code.claude.com/docs/en/
+
+  codex:
+    name: Codex
+    vendor: OpenAI
+    homepage: https://developers.openai.com/codex
+    license: "© OpenAI. All rights reserved (not openly licensed)"
+    type: llms
+    index: https://learn.chatgpt.com/docs/llms.txt
+    include: [https://learn.chatgpt.com/docs/]
+    exclude: ['llms(-full)?\.txt$', 'codex-manual\.md$']
+    strip: https://learn.chatgpt.com/docs/
+
+  gemini-cli:
+    name: Gemini CLI
+    vendor: Google
+    homepage: https://geminicli.com/docs
+    license: Apache-2.0
+    type: git
+    repo: google-gemini/gemini-cli
+    ref: main
+    path: docs
+
+  antigravity:
+    name: Antigravity
+    vendor: Google
+    homepage: https://antigravity.google/docs
+    license: "© Google. All rights reserved (not openly licensed)"
+    type: llms
+    index: https://antigravity.google/llms.txt
+    include: [https://antigravity.google/docs/]
+    strip: https://antigravity.google/docs/
+
+  opencode:
+    name: OpenCode
+    vendor: Anomaly
+    homepage: https://opencode.ai/docs
+    license: MIT
+    type: llms
+    index: https://opencode.ai/docs/llms.txt
+    include: [https://opencode.ai/docs/]
+    strip: https://opencode.ai/docs/
+
+  pi:
+    name: Pi
+    vendor: Earendil
+    homepage: https://docs.pi.dev/latest
+    license: MIT
+    type: git
+    repo: earendil-works/pi
+    ref: main
+    path: packages/coding-agent/docs
+
+  oh-my-pi:
+    name: Oh My Pi
+    vendor: can1357
+    homepage: https://omp.sh
+    license: MIT
+    type: git
+    repo: can1357/oh-my-pi
+    ref: main
+    path: docs
+
+  hermes:
+    name: Hermes Agent
+    vendor: Nous Research
+    homepage: https://hermes-agent.nousresearch.com/docs
+    license: MIT
+    type: llms
+    index: https://hermes-agent.nousresearch.com/docs/llms.txt
+    include: [https://hermes-agent.nousresearch.com/docs/]
+    exclude: ['/assets/']
+    strip: https://hermes-agent.nousresearch.com/docs/
+
+  aider:
+    name: Aider
+    vendor: Aider-AI
+    homepage: https://aider.chat/docs
+    license: Apache-2.0
+    type: git
+    repo: Aider-AI/aider
+    ref: main
+    path: aider/website/docs
+
+  qwen-code:
+    name: Qwen Code
+    vendor: Alibaba Qwen
+    homepage: https://qwenlm.github.io/qwen-code-docs
+    license: Apache-2.0
+    type: git
+    repo: QwenLM/qwen-code
+    ref: main
+    path: docs

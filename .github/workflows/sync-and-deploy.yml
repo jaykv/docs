@@ -1,0 +1,97 @@
+name: Sync docs & deploy
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"     # every 6 hours
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Space-separated harness slugs to sync (blank = all)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths-ignore: ["mirror/**"]
+
+permissions:
+  contents: write     # commit refreshed mirror/
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Sync upstream docs
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/sync.py $(echo "$ONLY" | tr -cd 'a-z0-9- ')
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mirror
+          if git diff --cached --quiet; then
+            echo "No upstream changes."
+          else
+            changed=$(git diff --cached --name-only | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            git commit -m "docs: sync ${changed}" -m "Automated sync $(date -u +%FT%TZ)"
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build site
+        run: |
+          python tests/test_mdx.py
+          python scripts/build.py
+          cd build && zensical build --clean
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

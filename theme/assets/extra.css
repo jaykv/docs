@@ -1,0 +1,20 @@
+/* Source banner at the top of each mirrored page */
+.mirror-src {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-accent-fg-color);
+  padding: 0.2rem 0.6rem;
+  margin: 0 0 1rem;
+}
+.mirror-src p { margin: 0; }
+
+/* Harness cards on the front page */
+.md-typeset .grid.cards > ul > li {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Long nav trees: keep the sidebar readable */
+.md-nav__link { font-size: 0.68rem; }

@@ -1,0 +1,319 @@
+"""Convert the Markdown dialects used by harness doc sites into Zensical
+(Material for MkDocs) Markdown, for rendering only.
+
+Handles:
+  * MDX: import/export lines, {/* comments */}
+  * Mintlify: <Note> <Tip> <Warning> <Info> <Check> <Callout>, <Steps>/<Step>,
+    <Tabs>/<Tab>, <CodeGroup>, <Accordion>, <Card>/<CardGroup>/<Columns>,
+    <Frame>, <ResponseField>/<ParamField>, fence `theme={null}` and titles
+  * Starlight / Docusaurus: :::note[Title] ... :::, <Aside>, <TabItem>,
+    <Admonition>
+  * GitHub alerts: > [!NOTE]
+  * Jekyll: lone {% liquid %} lines
+Unknown capitalised components are unwrapped (tags dropped, content kept).
+Code fences are never touched except for indentation.
+"""
+from __future__ import annotations
+
+import re
+
+ADMON = {
+    "note": "note", "info": "info", "tip": "tip", "warning": "warning",
+    "caution": "warning", "danger": "danger", "check": "success",
+    "success": "success", "important": "info", "callout": "note",
+    "error": "failure", "hint": "tip",
+}
+ADMON_TAGS = {"Note", "Info", "Tip", "Warning", "Caution", "Danger", "Check",
+              "Callout", "Aside", "Admonition", "Important", "Error"}
+TAB_TAGS = {"Tab", "TabItem"}
+WRAPPERS = {"Tabs", "Steps", "CardGroup", "Columns", "AccordionGroup", "Frame",
+            "Expandable", "Fragment", "Panel", "LinkCard", "CardGrid",
+            "ResponseExample", "RequestExample", "Update", "Tooltip", "Badge",
+            "Icon", "Snippet", "Steps"}
+
+ATTR_RE = re.compile(r"""([\w-]+)(?:=(?:"([^"]*)"|'([^']*)'|\{([^}]*)\}))?""")
+OPEN_RE = re.compile(r"^<([A-Z][\w.]*)((?:\s[^>]*?)?)\s*(/?)>(.*)$", re.S)
+CLOSE_RE = re.compile(r"^</([A-Z][\w.]*)>\s*(.*)$")
+INLINE_FULL_RE = re.compile(r"^<([A-Z][\w.]*)((?:\s[^>]*?)?)>(.*)</\1>\s*$", re.S)
+FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")
+DIRECTIVE_OPEN_RE = re.compile(r"^:::\s*(\w+)(?:\[(.*?)\])?\s*(.*?)\s*$")
+GH_ALERT_RE = re.compile(r"^>\s*\[!(\w+)\]\s*(.*)$")
+IMPORT_RE = re.compile(r"^(import\s.+\sfrom\s.+|import\s+['\"].+['\"];?|export\s+(const|default|function|let)\b.*)$")
+MDX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}", re.S)
+LIQUID_LINE_RE = re.compile(r"^\s*\{%-?.*-?%\}\s*$")
+
+
+def attrs(s: str) -> dict[str, str]:
+    out = {}
+    for m in ATTR_RE.finditer(s or ""):
+        key = m.group(1)
+        val = next((g for g in m.group(2, 3, 4) if g is not None), "true")
+        out[key] = val.strip().strip("'\"`")
+    return out
+
+
+def q(s: str) -> str:
+    return '"' + s.replace('"', "'") + '"'
+
+
+class Frame:
+    __slots__ = ("tag", "indents", "strip", "counter", "codegroup")
+
+    def __init__(self, tag: str, indents: bool, codegroup: bool = False):
+        self.tag, self.indents, self.codegroup = tag, indents, codegroup
+        self.strip: int | None = None
+        self.counter = 0
+
+
+def convert(text: str, title: str | None = None) -> str:
+    text = text.replace("\r\n", "\n")
+    text = MDX_COMMENT_RE.sub("", text)
+
+    # keep front matter aside
+    fm = ""
+    m = re.match(r"\A---\s*\n.*?\n---\s*\n", text, re.S)
+    if m:
+        fm, text = m.group(0), text[m.end():]
+
+    lines = text.split("\n")
+    out: list[str] = []
+    stack: list[Frame] = []
+    fence: str | None = None          # active fence marker
+    fence_tab = False                 # fence opened as a CodeGroup tab
+    pending_tag = ""                  # multi-line opening tag being collected
+    alert_depth = False               # inside a converted GitHub alert
+
+    def depth() -> int:
+        return sum(1 for f in stack if f.indents)
+
+    def emit(line: str, extra: int = 0) -> None:
+        if line.strip() == "":
+            out.append("")
+        else:
+            out.append("    " * (depth() + extra) + line)
+
+    def dedent(line: str) -> str:
+        if not stack:
+            return line
+        f = stack[-1]
+        lead = len(line) - len(line.lstrip(" \t"))
+        if f.strip is None and line.strip():
+            f.strip = lead
+        n = min(lead, f.strip or 0)
+        return line[n:]
+
+    def push(tag: str, indents: bool, codegroup: bool = False) -> None:
+        stack.append(Frame(tag, indents, codegroup))
+
+    def pop(tag: str) -> bool:
+        for i in range(len(stack) - 1, -1, -1):
+            if stack[i].tag == tag:
+                del stack[i:]
+                return True
+        return False
+
+    def open_component(tag: str, a: dict, rest: str, selfclose: bool) -> None:
+        base = tag.split(".")[-1]
+        if base in ADMON_TAGS:
+            kind = ADMON.get((a.get("type") or base).lower(), "note")
+            t = a.get("title", "")
+            out.append("")
+            emit(f"!!! {kind}" + (f" {q(t)}" if t else ""))
+            out.append("")
+            if selfclose:
+                return
+            push(tag, True)
+        elif base == "Accordion" or base == "Details":
+            out.append("")
+            emit(f"??? note {q(a.get('title', 'Details'))}")
+            out.append("")
+            if selfclose:
+                return
+            push(tag, True)
+        elif base in TAB_TAGS:
+            label = a.get("title") or a.get("label") or a.get("value") or "Tab"
+            out.append("")
+            emit(f"=== {q(label)}")
+            out.append("")
+            if selfclose:
+                return
+            push(tag, True)
+        elif base == "CodeGroup":
+            if not selfclose:
+                push(tag, False, codegroup=True)
+        elif base == "Step":
+            parent = next((f for f in reversed(stack) if f.tag.endswith("Steps")), None)
+            n = 1
+            if parent:
+                parent.counter += 1
+                n = parent.counter
+            t = a.get("title", "")
+            out.append("")
+            emit(f"**{n}. {t}**" if t else f"**Step {n}**")
+            out.append("")
+            if not selfclose:
+                push(tag, False)
+        elif base in ("Card", "LinkCard"):
+            t = a.get("title", "")
+            href = a.get("href", "")
+            line = f"[**{t}**]({href})" if href else (f"**{t}**" if t else "")
+            if a.get("description"):
+                line += f" — {a['description']}"
+            if line:
+                out.append("")
+                emit(line)
+                out.append("")
+            if not selfclose:
+                push(tag, False)
+        elif base in ("ResponseField", "ParamField", "Field"):
+            name = a.get("name") or a.get("path") or a.get("query") or a.get("body") or a.get("header") or ""
+            typ = a.get("type", "")
+            req = " · required" if a.get("required") == "true" else ""
+            out.append("")
+            emit(f"**`{name}`**" + (f" ({typ}{req})" if typ or req else ""))
+            out.append("")
+            if not selfclose:
+                push(tag, False)
+        else:
+            if not selfclose:
+                push(tag, False)   # unwrap unknown / wrapper components
+        if rest.strip() and not selfclose:
+            handle(rest)
+
+    def handle(raw: str) -> None:
+        nonlocal fence, fence_tab, pending_tag, alert_depth
+
+        # ---- inside a code fence: copy verbatim (re-indented) ----
+        if fence is not None:
+            line = dedent(raw)
+            emit(line, 1 if fence_tab else 0)
+            fm_ = FENCE_RE.match(line)
+            if fm_ and fm_.group(2)[0] == fence[0] and len(fm_.group(2)) >= len(fence) \
+                    and not fm_.group(3).strip():
+                fence, fence_tab = None, False
+            return
+
+        # ---- collecting a multi-line opening tag ----
+        if pending_tag:
+            pending_tag += " " + raw.strip()
+            if ">" not in raw:
+                return
+            raw, pending_tag = pending_tag, ""
+
+        line = dedent(raw)
+        s = line.strip()
+
+        if s.startswith("<") and re.match(r"^<[A-Z]", s) and ">" not in s:
+            pending_tag = s
+            return
+
+        # ---- code fence opens ----
+        fm_ = FENCE_RE.match(line)
+        if fm_:
+            marker, info = fm_.group(2), fm_.group(3)
+            info = re.sub(r"\s*theme=\{null\}", "", info)
+            info = re.sub(
+                r"\{([\d,\s-]+)\}",
+                lambda m_: 'hl_lines="' + " ".join(x.strip() for x in m_.group(1).split(",") if x.strip()) + '"',
+                info)
+            parts = info.strip().split(None, 1)
+            lang = parts[0] if parts else ""
+            label = parts[1] if len(parts) > 1 else ""
+            if label and "=" not in label and not label.startswith("{"):
+                lbl = label.strip()
+                cg = stack and stack[-1].codegroup
+                if cg:
+                    out.append("")
+                    emit(f"=== {q(lbl)}")
+                    out.append("")
+                    fence_tab = True
+                    info = lang
+                else:
+                    info = f'{lang} title="{lbl}"'
+            elif label:
+                info = f"{lang} {label}"
+            else:
+                info = lang
+            fence = marker
+            emit(f"{fm_.group(1)}{marker}{info}", 1 if fence_tab else 0)
+            return
+
+        # ---- MDX import/export & liquid ----
+        if not stack and IMPORT_RE.match(s):
+            return
+        if LIQUID_LINE_RE.match(s):
+            return
+
+        # ---- GitHub alerts ----
+        if alert_depth:
+            if s.startswith(">"):
+                emit(re.sub(r"^>\s?", "", s), 1)
+                return
+            alert_depth = False
+        ga = GH_ALERT_RE.match(s)
+        if ga:
+            kind = ADMON.get(ga.group(1).lower(), "note")
+            out.append("")
+            emit(f"!!! {kind}")
+            out.append("")
+            if ga.group(2):
+                emit(ga.group(2), 1)
+            alert_depth = True
+            return
+
+        # ---- ::: directives (Starlight / Docusaurus) ----
+        if s == ":::" or s == "::::":
+            pop(":::")
+            out.append("")
+            return
+        dm = DIRECTIVE_OPEN_RE.match(s)
+        if dm and dm.group(1).lower() in ADMON:
+            kind = ADMON[dm.group(1).lower()]
+            t = dm.group(2) or dm.group(3) or ""
+            out.append("")
+            emit(f"!!! {kind}" + (f" {q(t)}" if t else ""))
+            out.append("")
+            push(":::", True)
+            return
+
+        # ---- JSX components ----
+        if s.startswith("<"):
+            full = INLINE_FULL_RE.match(s)
+            if full and full.group(1).split(".")[-1] in (ADMON_TAGS | TAB_TAGS | {"Accordion", "Step", "Card"}):
+                open_component(full.group(1), attrs(full.group(2)), "", False)
+                handle(full.group(3))
+                pop(full.group(1))
+                return
+            cm = CLOSE_RE.match(s)
+            if cm:
+                pop(cm.group(1))
+                out.append("")
+                if cm.group(2):
+                    handle(cm.group(2))
+                return
+            om = OPEN_RE.match(s)
+            if om:
+                tag, a, selfclose, rest = om.group(1), om.group(2), om.group(3) == "/", om.group(4)
+                # an opening tag whose closing tag sits at the end of the line
+                if rest.rstrip().endswith(f"</{tag}>"):
+                    inner = rest.rstrip()[: -len(f"</{tag}>")]
+                    open_component(tag, attrs(a), "", False)
+                    if inner.strip():
+                        handle(inner)
+                    pop(tag)
+                    return
+                open_component(tag, attrs(a), rest, selfclose)
+                return
+
+        emit(line)
+
+    for raw in lines:
+        handle(raw)
+
+    body = "\n".join(out)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip("\n") + "\n"
+
+    # make sure the page has an H1
+    if title and not re.search(r"^# \S", body, re.M):
+        body = f"# {title}\n\n" + body
+    return fm + body

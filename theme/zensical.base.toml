@@ -1,0 +1,51 @@
+# Generated into build/zensical.toml by scripts/build.py.
+# {{...}} placeholders are filled in at build time; `nav` is generated
+# from sources.yaml + each harness's llms.txt order or folder tree.
+
+[project]
+site_name = "Harness Docs"
+site_description = "The docs of every popular AI coding-agent harness, mirrored in one searchable site."
+site_url = "{{SITE_URL}}"
+repo_url = "{{REPO_URL}}"
+repo_name = "{{REPO_NAME}}"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["assets/extra.css"]
+{{NAV}}
+
+[project.theme]
+language = "en"
+features = [
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.indexes",
+  "navigation.top",
+  "navigation.path",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "search.highlight",
+  "search.suggest",
+  "content.code.copy",
+  "content.tabs.link",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "black"
+accent = "indigo"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.theme.icon]
+logo = "lucide/book-open"
