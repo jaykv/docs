@@ -1,0 +1,2278 @@
+{
+  "slug": "codex",
+  "type": "llms",
+  "source": "https://learn.chatgpt.com/docs/llms.txt",
+  "commit": null,
+  "updated": "2026-12-10T21:38:44+00:00",
+  "content_hash": "6f1930d8337f24fc0affb48eddf3bc44ac35ed2f0b4ef4670cf01a1e0a117468",
+  "pages": 206,
+  "failed": [],
+  "files": [
+    {
+      "path": "administration.md",
+      "title": "Administration",
+      "url": "https://learn.chatgpt.com/docs/administration.md",
+      "section": [
+        "Administration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/administration.md",
+      "converted_from_html": false,
+      "sha256": "f621bd1c3edf8cea48951f2c161017bac3de53a240abbc3d8e95da01a4783f16"
+    },
+    {
+      "path": "agent-approvals-security.md",
+      "title": "Agent approvals & security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+      "section": [
+        "Agent Approvals Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+      "converted_from_html": false,
+      "sha256": "fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257"
+    },
+    {
+      "path": "agent-configuration/agents-md.md",
+      "title": "Custom instructions with AGENTS.md",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md",
+      "section": [
+        "Agent Configuration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md",
+      "converted_from_html": false,
+      "sha256": "9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e"
+    },
+    {
+      "path": "agent-configuration/speed.md",
+      "title": "Fast and Ultrafast modes",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+      "section": [
+        "Agent Configuration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+      "converted_from_html": false,
+      "sha256": "8b650097e466e15d0fcd2dfda17a82ffb32ac796abfb27af4c38a4ee418273ca"
+    },
+    {
+      "path": "agent-configuration/rules.md",
+      "title": "Rules",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/rules.md",
+      "section": [
+        "Agent Configuration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/rules.md",
+      "converted_from_html": false,
+      "sha256": "b2c34d7dc85cff73b3706518370f373620713d4acf51c543aa01df958171e350"
+    },
+    {
+      "path": "agent-configuration/subagents.md",
+      "title": "Subagents",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+      "section": [
+        "Agent Configuration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+      "converted_from_html": false,
+      "sha256": "cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39"
+    },
+    {
+      "path": "amazon-bedrock.md",
+      "title": "Use ChatGPT Work and Codex with Amazon Bedrock",
+      "url": "https://learn.chatgpt.com/docs/amazon-bedrock.md",
+      "section": [
+        "Amazon Bedrock"
+      ],
+      "source": "https://learn.chatgpt.com/docs/amazon-bedrock.md",
+      "converted_from_html": false,
+      "sha256": "db67908cf432b12990d1eb9039cbf5d0815a6e6d073713ae63027e2d7aadbddb"
+    },
+    {
+      "path": "annotations-extensibility.md",
+      "title": "Annotations Extensibility",
+      "url": "https://learn.chatgpt.com/docs/annotations-extensibility.md",
+      "section": [
+        "Annotations Extensibility"
+      ],
+      "source": "https://learn.chatgpt.com/docs/annotations-extensibility.md",
+      "converted_from_html": false,
+      "sha256": "ff1a93532c7344b5962af7d2c5bcc7bbff30096007a03455bc9eafddc06833f1"
+    },
+    {
+      "path": "app.md",
+      "title": "ChatGPT desktop app",
+      "url": "https://learn.chatgpt.com/docs/app.md",
+      "section": [
+        "App"
+      ],
+      "source": "https://learn.chatgpt.com/docs/app.md",
+      "converted_from_html": false,
+      "sha256": "078985b0a2fedec6e187a68284122033a95ae39cd976fbbfd7537e1684c54a1e"
+    },
+    {
+      "path": "reference/commands.md",
+      "title": "ChatGPT desktop app commands",
+      "url": "https://learn.chatgpt.com/docs/reference/commands.md",
+      "section": [
+        "App"
+      ],
+      "source": "https://learn.chatgpt.com/docs/reference/commands.md",
+      "converted_from_html": false,
+      "sha256": "03e14392312eb606bbe9df8a6202a4aeafc66758938cf8c135aec36b3bcd987a"
+    },
+    {
+      "path": "windows/windows-app.md",
+      "title": "ChatGPT desktop app for Windows",
+      "url": "https://learn.chatgpt.com/docs/windows/windows-app.md",
+      "section": [
+        "App"
+      ],
+      "source": "https://learn.chatgpt.com/docs/windows/windows-app.md",
+      "converted_from_html": false,
+      "sha256": "5bbae21f535849b2ab51ec9472d43e2f1ade4f954b3d5241bcec4674e7761ad7"
+    },
+    {
+      "path": "reference/settings.md",
+      "title": "ChatGPT desktop app settings",
+      "url": "https://learn.chatgpt.com/docs/reference/settings.md",
+      "section": [
+        "App"
+      ],
+      "source": "https://learn.chatgpt.com/docs/reference/settings.md",
+      "converted_from_html": false,
+      "sha256": "b66dc62c6718eb2e48aaaaf76f98b1e3ebd2ef5f8bb5979e2f8a2f6fb4e973e0"
+    },
+    {
+      "path": "app-server.md",
+      "title": "Codex App Server",
+      "url": "https://learn.chatgpt.com/docs/app-server.md",
+      "section": [
+        "App Server"
+      ],
+      "source": "https://learn.chatgpt.com/docs/app-server.md",
+      "converted_from_html": false,
+      "sha256": "2dba6ed6b5673dbcb5a5ca928fcc9b1efbafc27d021bcd51b6bfdc5d5930a7c9"
+    },
+    {
+      "path": "appshots.md",
+      "title": "Appshots",
+      "url": "https://learn.chatgpt.com/docs/appshots.md",
+      "section": [
+        "Appshots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/appshots.md",
+      "converted_from_html": false,
+      "sha256": "a541048923cd2daf6e785d418d92dfed2d5cfabdc9f35910c7dce602bac4319e"
+    },
+    {
+      "path": "artifacts-viewer.md",
+      "title": "Work with files",
+      "url": "https://learn.chatgpt.com/docs/artifacts-viewer.md",
+      "section": [
+        "Artifacts Viewer"
+      ],
+      "source": "https://learn.chatgpt.com/docs/artifacts-viewer.md",
+      "converted_from_html": false,
+      "sha256": "91f2b8597741b2da21dd8fcba0a1c4ea5991edf7928dfa6d04a0c8be60f5ca9c"
+    },
+    {
+      "path": "auth.md",
+      "title": "Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth.md",
+      "section": [
+        "Auth"
+      ],
+      "source": "https://learn.chatgpt.com/docs/auth.md",
+      "converted_from_html": false,
+      "sha256": "67d3f0c64897ea26b48e62a634ced7dbd2763a47104e12a0923cc528986de588"
+    },
+    {
+      "path": "automations.md",
+      "title": "Scheduled tasks",
+      "url": "https://learn.chatgpt.com/docs/automations.md",
+      "section": [
+        "Automations"
+      ],
+      "source": "https://learn.chatgpt.com/docs/automations.md",
+      "converted_from_html": false,
+      "sha256": "cd6ad46c3c8304a56fa64657492ce2585afda5212ba3fe0562d59cc9be9596db"
+    },
+    {
+      "path": "browser.md",
+      "title": "Browser",
+      "url": "https://learn.chatgpt.com/docs/browser.md",
+      "section": [
+        "Browser"
+      ],
+      "source": "https://learn.chatgpt.com/docs/browser.md",
+      "converted_from_html": false,
+      "sha256": "620ca9da78da75e26f2c30fc41d6f9269ca1c1fa5d776d6066ddf719be29d846"
+    },
+    {
+      "path": "build-plugins.md",
+      "title": "Build plugins",
+      "url": "https://learn.chatgpt.com/docs/build-plugins.md",
+      "section": [
+        "Build Plugins"
+      ],
+      "source": "https://learn.chatgpt.com/docs/build-plugins.md",
+      "converted_from_html": false,
+      "sha256": "966c3096c68c03a3bc7060f11c214f07e7ed818ca8aadf49a81ad68b8348c3bf"
+    },
+    {
+      "path": "build-skills.md",
+      "title": "Build skills",
+      "url": "https://learn.chatgpt.com/docs/build-skills.md",
+      "section": [
+        "Build Skills"
+      ],
+      "source": "https://learn.chatgpt.com/docs/build-skills.md",
+      "converted_from_html": false,
+      "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411"
+    },
+    {
+      "path": "chrome-extension.md",
+      "title": "Browser extension",
+      "url": "https://learn.chatgpt.com/docs/chrome-extension.md",
+      "section": [
+        "Chrome Extension"
+      ],
+      "source": "https://learn.chatgpt.com/docs/chrome-extension.md",
+      "converted_from_html": false,
+      "sha256": "1aff311e0206566192c428e0112dde37e4d5ac02660b4c3f7ddba0c66b053ca7"
+    },
+    {
+      "path": "codex/cli.md",
+      "title": "Codex CLI",
+      "url": "https://learn.chatgpt.com/docs/codex/cli.md",
+      "section": [
+        "Cli"
+      ],
+      "source": "https://learn.chatgpt.com/docs/codex/cli.md",
+      "converted_from_html": false,
+      "sha256": "4ec6980b43a15dcdc1a4a9afde3175c180892932300028782f02e68b0f9d1ba4"
+    },
+    {
+      "path": "developer-commands.md",
+      "title": "Command line options",
+      "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+      "section": [
+        "Cli"
+      ],
+      "source": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+      "converted_from_html": false,
+      "sha256": "24b606f5e785b6d845621fd3ed344c9ae4278879f35210bdcd295c18ce431bf4"
+    },
+    {
+      "path": "cli-customization.md",
+      "title": "CLI customization",
+      "url": "https://learn.chatgpt.com/docs/cli-customization.md",
+      "section": [
+        "Cli Customization"
+      ],
+      "source": "https://learn.chatgpt.com/docs/cli-customization.md",
+      "converted_from_html": false,
+      "sha256": "71469310e851eaf1d9d2dad01ff426712f925b06ef4d5ef833da3dbc5e532b49"
+    },
+    {
+      "path": "cloud.md",
+      "title": "Codex Cloud",
+      "url": "https://learn.chatgpt.com/docs/cloud.md",
+      "section": [
+        "Cloud"
+      ],
+      "source": "https://learn.chatgpt.com/docs/cloud.md",
+      "converted_from_html": false,
+      "sha256": "cd7d3ddd71d4dabb93adfb4460313cdc1a9a6c040b71f0a632ab7fa5672e6797"
+    },
+    {
+      "path": "cloud/internet-access.md",
+      "title": "Codex Cloud (Legacy): internet access",
+      "url": "https://learn.chatgpt.com/docs/cloud/internet-access.md",
+      "section": [
+        "Cloud"
+      ],
+      "source": "https://learn.chatgpt.com/docs/cloud/internet-access.md",
+      "converted_from_html": false,
+      "sha256": "be205a80fe340ce8cf2a547fa815a1e127e647c620d147f735322ec296772e30"
+    },
+    {
+      "path": "code-review.md",
+      "title": "Code review",
+      "url": "https://learn.chatgpt.com/docs/code-review.md",
+      "section": [
+        "Code Review"
+      ],
+      "source": "https://learn.chatgpt.com/docs/code-review.md",
+      "converted_from_html": false,
+      "sha256": "41270e9a292246e29aa745e3d546764e01dbc291d824c854ab24264ec92507c0"
+    },
+    {
+      "path": "codex-sdk.md",
+      "title": "Codex SDK",
+      "url": "https://learn.chatgpt.com/docs/codex-sdk.md",
+      "section": [
+        "Codex Sdk"
+      ],
+      "source": "https://learn.chatgpt.com/docs/codex-sdk.md",
+      "converted_from_html": false,
+      "sha256": "b38fafecf8768df8958daca7ec20bfd168616686e0e1048f19ef5fadbd738389"
+    },
+    {
+      "path": "computer-use.md",
+      "title": "Computer Use",
+      "url": "https://learn.chatgpt.com/docs/computer-use.md",
+      "section": [
+        "Computer Use"
+      ],
+      "source": "https://learn.chatgpt.com/docs/computer-use.md",
+      "converted_from_html": false,
+      "sha256": "3d7a9366451992b36e7778877e8891ae5565e074e8655e98435e613134f5d560"
+    },
+    {
+      "path": "config-file/config-advanced.md",
+      "title": "Advanced Configuration",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-advanced.md",
+      "section": [
+        "Config File"
+      ],
+      "source": "https://learn.chatgpt.com/docs/config-file/config-advanced.md",
+      "converted_from_html": false,
+      "sha256": "530db2bc916b0b1db7066ae46552bd6dc3ec5bad91776d8092566cc3cd1805da"
+    },
+    {
+      "path": "config-file/config-basic.md",
+      "title": "Config basics",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-basic.md",
+      "section": [
+        "Config File"
+      ],
+      "source": "https://learn.chatgpt.com/docs/config-file/config-basic.md",
+      "converted_from_html": false,
+      "sha256": "e412546f255008ef41f38d18c88f7fa670e1a97774db17f0422cefd43dda28e7"
+    },
+    {
+      "path": "config-file/config-reference.md",
+      "title": "Configuration Reference",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+      "section": [
+        "Config File"
+      ],
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+      "converted_from_html": false,
+      "sha256": "6345219f0a397c2b5ff85c3c1f7e516ff8755a1f0cb094016dd748a69aaae6ac"
+    },
+    {
+      "path": "config-file/environment-variables.md",
+      "title": "Environment variables",
+      "url": "https://learn.chatgpt.com/docs/config-file/environment-variables.md",
+      "section": [
+        "Config File"
+      ],
+      "source": "https://learn.chatgpt.com/docs/config-file/environment-variables.md",
+      "converted_from_html": false,
+      "sha256": "091de0e9ff7f1c504549c2b7d8fe42cf8d1bd782f5a759d58bdead958f579ff8"
+    },
+    {
+      "path": "config-file/config-sample.md",
+      "title": "Sample Configuration",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-sample.md",
+      "section": [
+        "Config File"
+      ],
+      "source": "https://learn.chatgpt.com/docs/config-file/config-sample.md",
+      "converted_from_html": false,
+      "sha256": "be8e9d51c80bb361d1a9ec911cac911a6d8ecfca44a60f1598251c32831f7322"
+    },
+    {
+      "path": "configuration.md",
+      "title": "Configuration",
+      "url": "https://learn.chatgpt.com/docs/configuration.md",
+      "section": [
+        "Configuration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/configuration.md",
+      "converted_from_html": false,
+      "sha256": "c034411d817d6cc5bc12c75526a0e9c15bcfcae9d6429a630363fa710db00f6a"
+    },
+    {
+      "path": "custom-prompts.md",
+      "title": "Custom Prompts",
+      "url": "https://learn.chatgpt.com/docs/custom-prompts.md",
+      "section": [
+        "Custom Prompts"
+      ],
+      "source": "https://learn.chatgpt.com/docs/custom-prompts.md",
+      "converted_from_html": false,
+      "sha256": "d6f7cf8dd9f31d2faf5604ef3a6f8322132a7b66fa50823109cb681e372a0fa9"
+    },
+    {
+      "path": "customization/computer-history.md",
+      "title": "Computer History",
+      "url": "https://learn.chatgpt.com/docs/customization/computer-history.md",
+      "section": [
+        "Customization"
+      ],
+      "source": "https://learn.chatgpt.com/docs/customization/computer-history.md",
+      "converted_from_html": false,
+      "sha256": "46e7b7a51804f93c059872efa9d2dadbe657e5f7188f3c501ac13c9338ce1b03"
+    },
+    {
+      "path": "customization/overview.md",
+      "title": "Customization",
+      "url": "https://learn.chatgpt.com/docs/customization/overview.md",
+      "section": [
+        "Customization"
+      ],
+      "source": "https://learn.chatgpt.com/docs/customization/overview.md",
+      "converted_from_html": false,
+      "sha256": "17622d9d57d3a58c64d77917561012a49319e4ebf60fee093761e4ad45f6b8eb"
+    },
+    {
+      "path": "customization/memories.md",
+      "title": "Memories",
+      "url": "https://learn.chatgpt.com/docs/customization/memories.md",
+      "section": [
+        "Customization"
+      ],
+      "source": "https://learn.chatgpt.com/docs/customization/memories.md",
+      "converted_from_html": false,
+      "sha256": "1776e4e65a523214e7a3c428e57f002348c096f2eec6bf2fe5583d968cdc43a3"
+    },
+    {
+      "path": "cyber-safety.md",
+      "title": "Models and Trusted Access",
+      "url": "https://learn.chatgpt.com/docs/cyber-safety.md",
+      "section": [
+        "Cyber Safety"
+      ],
+      "source": "https://learn.chatgpt.com/docs/cyber-safety.md",
+      "converted_from_html": false,
+      "sha256": "bb0024ac81bd00f9a2b17b6142a2f4c68d42b626827df1522e8466a8b98b03b9"
+    },
+    {
+      "path": "cyber-safety/recommended-configuration.md",
+      "title": "Recommended configuration",
+      "url": "https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration.md",
+      "section": [
+        "Cyber Safety"
+      ],
+      "source": "https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration.md",
+      "converted_from_html": false,
+      "sha256": "23c191226fa7ce5a0f5dd0667890a756be83752eee2e4586fde4e386eb0b257d"
+    },
+    {
+      "path": "developer-settings.md",
+      "title": "Developer settings",
+      "url": "https://learn.chatgpt.com/docs/developer-settings.md",
+      "section": [
+        "Developer Settings"
+      ],
+      "source": "https://learn.chatgpt.com/docs/developer-settings.md",
+      "converted_from_html": false,
+      "sha256": "416d50489f64c2ba8bd33aadf3916d7399c379b8752bfefac81c0de0f39cba0b"
+    },
+    {
+      "path": "developers.md",
+      "title": "Developers",
+      "url": "https://learn.chatgpt.com/docs/developers.md",
+      "section": [
+        "Developers"
+      ],
+      "source": "https://learn.chatgpt.com/docs/developers.md",
+      "converted_from_html": false,
+      "sha256": "836ab834885b29ec7249aff6d5781eede9cf457e5da6b6e34fe9b395dc86aa68"
+    },
+    {
+      "path": "dots.md",
+      "title": "Meet dots",
+      "url": "https://learn.chatgpt.com/docs/dots.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots.md",
+      "converted_from_html": false,
+      "sha256": "d61ad262c8339c6142dfa04ddd6be03e2d3f216878e567c143b2f7f0044f1b99"
+    },
+    {
+      "path": "dots/computers-and-apps.md",
+      "title": "Connect computers and apps to your dot",
+      "url": "https://learn.chatgpt.com/docs/dots/computers-and-apps.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots/computers-and-apps.md",
+      "converted_from_html": false,
+      "sha256": "e46d5d592a4aa7d2c285ee42e7e4738fe8a7818e1008a649953babb87d6ab7f3"
+    },
+    {
+      "path": "dots/controls.md",
+      "title": "Control your dot",
+      "url": "https://learn.chatgpt.com/docs/dots/controls.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots/controls.md",
+      "converted_from_html": false,
+      "sha256": "74bcbda26f099c52f61fc915c13373bfc15fc021638ddf3144951f000bb05ca6"
+    },
+    {
+      "path": "dots/getting-started.md",
+      "title": "Get started with your dot",
+      "url": "https://learn.chatgpt.com/docs/dots/getting-started.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots/getting-started.md",
+      "converted_from_html": false,
+      "sha256": "f691bb5525a9578b00d231bf14e74569396b9549183935f10fa3ed92a23db1b5"
+    },
+    {
+      "path": "dots/channels.md",
+      "title": "Message your dot",
+      "url": "https://learn.chatgpt.com/docs/dots/channels.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots/channels.md",
+      "converted_from_html": false,
+      "sha256": "d4dd937c2ade2da1968f03dc6c496ea2e1787e333d3ecb41abeb60c0f8fcf1ed"
+    },
+    {
+      "path": "dots/tasks-and-memory.md",
+      "title": "Tasks and memory",
+      "url": "https://learn.chatgpt.com/docs/dots/tasks-and-memory.md",
+      "section": [
+        "Dots"
+      ],
+      "source": "https://learn.chatgpt.com/docs/dots/tasks-and-memory.md",
+      "converted_from_html": false,
+      "sha256": "f305aae211584ed983cb5bb69ee0d157878b812bbec054e60dfc1229465c1ea5"
+    },
+    {
+      "path": "enterprise/access-tokens.md",
+      "title": "Access tokens",
+      "url": "https://learn.chatgpt.com/docs/enterprise/access-tokens.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/access-tokens.md",
+      "converted_from_html": false,
+      "sha256": "bd5b1821bc59ec534504caa8ed5960cd649425527f67680ba39a9aa389cec95a"
+    },
+    {
+      "path": "enterprise/admin-setup.md",
+      "title": "Admin rollout guide",
+      "url": "https://learn.chatgpt.com/docs/enterprise/admin-setup.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/admin-setup.md",
+      "converted_from_html": false,
+      "sha256": "45c98481ace23d18cd3e1b7cb75482f673269c62a3afbba33c604d177ce22f1f"
+    },
+    {
+      "path": "enterprise/self-managed-overview.md",
+      "title": "Advanced deployments",
+      "url": "https://learn.chatgpt.com/docs/enterprise/self-managed-overview.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/self-managed-overview.md",
+      "converted_from_html": false,
+      "sha256": "aea864572cbd6630ecb1451563ad8092c1478f8b036e93f663af23ccf43d5623"
+    },
+    {
+      "path": "enterprise/agent-security.md",
+      "title": "Agent Security",
+      "url": "https://learn.chatgpt.com/docs/enterprise/agent-security.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/agent-security.md",
+      "converted_from_html": false,
+      "sha256": "8284224d6496eaca8fb9fe4577e27f54e141d7137604d1ffa76a5f1a6094e067"
+    },
+    {
+      "path": "enterprise/analytics-api.md",
+      "title": "Analytics API",
+      "url": "https://learn.chatgpt.com/docs/enterprise/analytics-api.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/analytics-api.md",
+      "converted_from_html": false,
+      "sha256": "5776492239cdcf5918e7c3bd0dd132b6452ee79b40817bd76e4bda933c5d71d2"
+    },
+    {
+      "path": "enterprise/higher-education-roles-and-permissions.md",
+      "title": "Best practices for ChatGPT Edu workspace configuration in higher education",
+      "url": "https://learn.chatgpt.com/docs/enterprise/higher-education-roles-and-permissions.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/higher-education-roles-and-permissions.md",
+      "converted_from_html": false,
+      "sha256": "b09a82058c4b2c47b73a5041e25ee3946df17e6470a96da31a95b3a2904a8295"
+    },
+    {
+      "path": "enterprise/usage-limits.md",
+      "title": "ChatGPT usage limits and spend controls",
+      "url": "https://learn.chatgpt.com/docs/enterprise/usage-limits.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/usage-limits.md",
+      "converted_from_html": false,
+      "sha256": "2850ea8890bf1ab86c653f54e92fc78bedc98a419da95b767bd255c469fa2cbb"
+    },
+    {
+      "path": "enterprise/work-admin-faq.md",
+      "title": "ChatGPT Work admin FAQ",
+      "url": "https://learn.chatgpt.com/docs/enterprise/work-admin-faq.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/work-admin-faq.md",
+      "converted_from_html": false,
+      "sha256": "ce99920a977434b0eb3715a65afc13714e6cc3fd495c05415aaf09e48b3cccd6"
+    },
+    {
+      "path": "enterprise/chatgpt-work-cloud-security.md",
+      "title": "ChatGPT Work cloud security",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security.md",
+      "converted_from_html": false,
+      "sha256": "5170269c214a1454c9701582d77b498d17bb9137d193fc146bd4193496356b88"
+    },
+    {
+      "path": "enterprise/chatgpt-work-local-security.md",
+      "title": "ChatGPT Work local security",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security.md",
+      "converted_from_html": false,
+      "sha256": "840dd1e736e6f3ffd00e2a3fbc9f0fafcceebd68e7ca31a5462e623eb85f282c"
+    },
+    {
+      "path": "enterprise/chatgpt-work-overview.md",
+      "title": "ChatGPT Work Overview",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview.md",
+      "converted_from_html": false,
+      "sha256": "b4dfb379c840159b76185e6e62d6dbd84359bfb2de19f8f66cf49028783c80a5"
+    },
+    {
+      "path": "enterprise/chatgpt-work-usage-and-cost.md",
+      "title": "ChatGPT Work: usage and cost",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost.md",
+      "converted_from_html": false,
+      "sha256": "a06a690623cdd69d59d8da12ed637326ea83309e7f7769016b0fab2a882846c7"
+    },
+    {
+      "path": "enterprise/security-cookbook.md",
+      "title": "Codex security cookbook",
+      "url": "https://learn.chatgpt.com/docs/enterprise/security-cookbook.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/security-cookbook.md",
+      "converted_from_html": false,
+      "sha256": "6ead4806556148466a38d8924af9e8cdc124cdb324715767ed174f07e85f0a8e"
+    },
+    {
+      "path": "enterprise/compliance-api.md",
+      "title": "Compliance API and audit events",
+      "url": "https://learn.chatgpt.com/docs/enterprise/compliance-api.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/compliance-api.md",
+      "converted_from_html": false,
+      "sha256": "8aeb1cc32e45a6ea537cddfd67590134109481a20c364b4a906cb48a896fbd71"
+    },
+    {
+      "path": "enterprise/connect-to-vertex-ai.md",
+      "title": "Connect Codex to Google Cloud Vertex AI",
+      "url": "https://learn.chatgpt.com/docs/enterprise/connect-to-vertex-ai.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/connect-to-vertex-ai.md",
+      "converted_from_html": false,
+      "sha256": "671abd6cbd7257a36b8218eaa3e395d8680a8f2f40c729829abe806a16287fef"
+    },
+    {
+      "path": "enterprise/connect-to-a-gateway.md",
+      "title": "Connect to a gateway",
+      "url": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway.md",
+      "converted_from_html": false,
+      "sha256": "9511f51631488186b2195ff7bf95ead8f8101faa8cce72f667ed30a1364f40cb"
+    },
+    {
+      "path": "enterprise/windows-deployment.md",
+      "title": "Deploy the Windows app and Codex CLI",
+      "url": "https://learn.chatgpt.com/docs/enterprise/windows-deployment.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/windows-deployment.md",
+      "converted_from_html": false,
+      "sha256": "271ec749bdee9846e86bd4c47314d82dfc20235c618d9af5df4dbc99d1f9334d"
+    },
+    {
+      "path": "enterprise/desktop-browser-policies.md",
+      "title": "Desktop browser policies",
+      "url": "https://learn.chatgpt.com/docs/enterprise/desktop-browser-policies.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/desktop-browser-policies.md",
+      "converted_from_html": false,
+      "sha256": "36cf1185c0578ba515e0c6f04bbbba833589d01f3dadc5aa550fc5930f3fe488"
+    },
+    {
+      "path": "enterprise/dynamic-groups.md",
+      "title": "Dynamic groups",
+      "url": "https://learn.chatgpt.com/docs/enterprise/dynamic-groups.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/dynamic-groups.md",
+      "converted_from_html": false,
+      "sha256": "ec55e950b22d02bb658d09df2d1f269659b7e939b486e9023b903734345c80cd"
+    },
+    {
+      "path": "enterprise/gateway-compatibility.md",
+      "title": "Gateway compatibility requirements",
+      "url": "https://learn.chatgpt.com/docs/enterprise/gateway-compatibility.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/gateway-compatibility.md",
+      "converted_from_html": false,
+      "sha256": "b277fa69387acf3721a65fc2d9cd37df1a8c1e479def579d4c5984cf0154dbc2"
+    },
+    {
+      "path": "enterprise/governance.md",
+      "title": "Governance",
+      "url": "https://learn.chatgpt.com/docs/enterprise/governance.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/governance.md",
+      "converted_from_html": false,
+      "sha256": "1ad0b8a214d728454cfd63b31ad317899dd86655e86f5de6e2f5b27c030861dd"
+    },
+    {
+      "path": "enterprise/gpts-and-sharing.md",
+      "title": "GPTs and Sharing",
+      "url": "https://learn.chatgpt.com/docs/enterprise/gpts-and-sharing.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/gpts-and-sharing.md",
+      "converted_from_html": false,
+      "sha256": "36dac3a2ea80d593c5e83fb91211001325d25f007ee5cbb45f80be316024d7e3"
+    },
+    {
+      "path": "enterprise/groups-and-provisioning.md",
+      "title": "Groups and provisioning",
+      "url": "https://learn.chatgpt.com/docs/enterprise/groups-and-provisioning.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/groups-and-provisioning.md",
+      "converted_from_html": false,
+      "sha256": "06dd8e6c171ed8d1ee140dce5f13fce30ff5363085d261004056d93d97c5ba13"
+    },
+    {
+      "path": "enterprise/plugin-management.md",
+      "title": "Import and sync plugins from GitHub",
+      "url": "https://learn.chatgpt.com/docs/enterprise/plugin-management.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/plugin-management.md",
+      "converted_from_html": false,
+      "sha256": "7d77b18be92deadd59900cb86f703dc036bacd7897621f67f30a14f0ec365451"
+    },
+    {
+      "path": "enterprise/cloud-local-access.md",
+      "title": "Local computer access for Work Cloud and dots",
+      "url": "https://learn.chatgpt.com/docs/enterprise/cloud-local-access.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/cloud-local-access.md",
+      "converted_from_html": false,
+      "sha256": "79be3c58a66ad22607caa6c45890cda91375f220cba85556e6b1ae14b932bad6"
+    },
+    {
+      "path": "enterprise/manage-app-updates.md",
+      "title": "Manage app updates",
+      "url": "https://learn.chatgpt.com/docs/enterprise/manage-app-updates.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/manage-app-updates.md",
+      "converted_from_html": false,
+      "sha256": "d287f362a6808ce7d9fd01a9c3df52a801aef99dc32992f0cde9562e6bbeed29"
+    },
+    {
+      "path": "enterprise/chatgpt-space.md",
+      "title": "Manage ChatGPT Space, pages, and slides",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-space.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-space.md",
+      "converted_from_html": false,
+      "sha256": "b219eaadb4c9734c7b84ef77891acb5a03acbc3916e6beb54556b5854aa9d67e"
+    },
+    {
+      "path": "enterprise/dots-admin-guide.md",
+      "title": "Manage dots permissions and capabilities",
+      "url": "https://learn.chatgpt.com/docs/enterprise/dots-admin-guide.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/dots-admin-guide.md",
+      "converted_from_html": false,
+      "sha256": "8d4f4ddf911a0ecb76cbda0a68520df2281e91f975a213bc9d1713825fedd05b"
+    },
+    {
+      "path": "enterprise/managed-configuration.md",
+      "title": "Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/managed-configuration.md",
+      "converted_from_html": false,
+      "sha256": "ef429558701f8d7a0b3ec799e8671cd3e1e9570b84810e65337eac90b4fdef38"
+    },
+    {
+      "path": "enterprise/apps-and-connectors.md",
+      "title": "Plugin controls",
+      "url": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors.md",
+      "converted_from_html": false,
+      "sha256": "56f098862144d5bbccd629e93cfd0a867ad3184eced9e964a16002c8a25d58d7"
+    },
+    {
+      "path": "enterprise/prisma-airs.md",
+      "title": "Prisma AIRS",
+      "url": "https://learn.chatgpt.com/docs/enterprise/prisma-airs.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/prisma-airs.md",
+      "converted_from_html": false,
+      "sha256": "16f6c8a3fcc34cf70f5fd77e17b186517f27cc66be494f35850331c679a6a0b2"
+    },
+    {
+      "path": "enterprise/roles-and-workspace-permissions.md",
+      "title": "Roles and workspace permissions",
+      "url": "https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions.md",
+      "converted_from_html": false,
+      "sha256": "0ff390263721f81f33a60fc62acd13a7f5830015c212d36c8ed779545de64541"
+    },
+    {
+      "path": "enterprise/roll-out-a-gateway.md",
+      "title": "Roll out a gateway",
+      "url": "https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway.md",
+      "converted_from_html": false,
+      "sha256": "bb6aff1f8f7593f3b6c49dd80d708e61e07c76f9def9ea4f3675f188356fe33a"
+    },
+    {
+      "path": "enterprise/dots-security.md",
+      "title": "Safety and security in dots",
+      "url": "https://learn.chatgpt.com/docs/enterprise/dots-security.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/dots-security.md",
+      "converted_from_html": false,
+      "sha256": "83f537e0396cae507db4e3e3c5fdef3ee9d269d41a03b532566886a46fb7ee80"
+    },
+    {
+      "path": "enterprise/configuration-server.md",
+      "title": "Self-host Codex configuration for your team",
+      "url": "https://learn.chatgpt.com/docs/enterprise/configuration-server.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/configuration-server.md",
+      "converted_from_html": false,
+      "sha256": "0f7e321b1c6de715ba84444f133b8f891977cd9a1d3aaae2359ee57f16fc1d17"
+    },
+    {
+      "path": "enterprise/service-accounts.md",
+      "title": "Service accounts",
+      "url": "https://learn.chatgpt.com/docs/enterprise/service-accounts.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/service-accounts.md",
+      "converted_from_html": false,
+      "sha256": "2418e02ccae67c129d348312333fff0b2e493e93295bb8e73f971e1677848d94"
+    },
+    {
+      "path": "enterprise/chatgpt-slack-and-teams.md",
+      "title": "Set up and manage @ChatGPT in Slack and Microsoft Teams",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-slack-and-teams.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/chatgpt-slack-and-teams.md",
+      "converted_from_html": false,
+      "sha256": "d850393d3eea89fa31ad5f654bdf86dd674dca001995bbe3ea799a3ea4af0be0"
+    },
+    {
+      "path": "enterprise/teams.md",
+      "title": "Set up and manage teams and Team Tasks",
+      "url": "https://learn.chatgpt.com/docs/enterprise/teams.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/teams.md",
+      "converted_from_html": false,
+      "sha256": "c91f9acf873e9823b4019152aebcd3e3313ea2ab7fc3478c5b42097a34f76ea9"
+    },
+    {
+      "path": "enterprise/sites.md",
+      "title": "Sites administration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/sites.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/sites.md",
+      "converted_from_html": false,
+      "sha256": "b0e261476b9648cc8c9454c79c7a7b1ffe603a9b4bab99ea08ac1aa38259f977"
+    },
+    {
+      "path": "enterprise/skills.md",
+      "title": "Skill controls",
+      "url": "https://learn.chatgpt.com/docs/enterprise/skills.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/skills.md",
+      "converted_from_html": false,
+      "sha256": "cea03f3708d47495b2a59949f516e9e9ab6575407c4ad1c4db38c3e4dd5125ee"
+    },
+    {
+      "path": "enterprise/education-plans.md",
+      "title": "Understand ChatGPT education plans",
+      "url": "https://learn.chatgpt.com/docs/enterprise/education-plans.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/education-plans.md",
+      "converted_from_html": false,
+      "sha256": "53c167dc9e744436607e12248c657e7eb2e524255f3bc1c64785cd924c78af42"
+    },
+    {
+      "path": "enterprise/usage-insights.md",
+      "title": "Usage Insights for ChatGPT Work in Codex",
+      "url": "https://learn.chatgpt.com/docs/enterprise/usage-insights.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/usage-insights.md",
+      "converted_from_html": false,
+      "sha256": "305f36e4113d2c41c646bf3fb1d01b98c34da8ba8b12ffd36ed9748412cffe84"
+    },
+    {
+      "path": "enterprise/user-lifecycle.md",
+      "title": "User lifecycle management",
+      "url": "https://learn.chatgpt.com/docs/enterprise/user-lifecycle.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/user-lifecycle.md",
+      "converted_from_html": false,
+      "sha256": "b928f49fe5506e235343b4729f830fe817a3c558dd7f6c7316112ce8029cfac8"
+    },
+    {
+      "path": "enterprise/admin-plugin.md",
+      "title": "Using the Admin plugin in ChatGPT Work",
+      "url": "https://learn.chatgpt.com/docs/enterprise/admin-plugin.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/admin-plugin.md",
+      "converted_from_html": false,
+      "sha256": "eb35f224c7c5835f181c44155a534a75e7a8cd40116fba57750014740f16a2af"
+    },
+    {
+      "path": "enterprise/workspace-analytics.md",
+      "title": "Workspace analytics",
+      "url": "https://learn.chatgpt.com/docs/enterprise/workspace-analytics.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/workspace-analytics.md",
+      "converted_from_html": false,
+      "sha256": "554430da87c7faa3d6e5d7154545c49d3b3b3b3480327f74ae0f411cbadaf289"
+    },
+    {
+      "path": "enterprise/shared-connections.md",
+      "title": "Workspace connections",
+      "url": "https://learn.chatgpt.com/docs/enterprise/shared-connections.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/shared-connections.md",
+      "converted_from_html": false,
+      "sha256": "284d429473903aadad7a87bc60c1469f7190d9660387d1453f807b4e2a002eb7"
+    },
+    {
+      "path": "enterprise/workspace-model-availability.md",
+      "title": "Workspace model availability",
+      "url": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability.md",
+      "section": [
+        "Enterprise"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability.md",
+      "converted_from_html": false,
+      "sha256": "ba005daf0726ecf3ba01c5fbbe79eebe31ee900ee327df686db00b71d00e129f"
+    },
+    {
+      "path": "environments/cloud-environments.md",
+      "title": "Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/cloud-environments.md",
+      "converted_from_html": false,
+      "sha256": "0f9819199bba791e5b9a56f32c9e7a0f1db756f1c76aff1d6da489d6f5e55e83"
+    },
+    {
+      "path": "environments/cloud-environment.md",
+      "title": "Codex Cloud (Legacy)",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environment.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/cloud-environment.md",
+      "converted_from_html": false,
+      "sha256": "a8f0c084d12d59c1fd815ad91c2749a3f7133b413b9ecb84fd2f41bd4e86bf0f"
+    },
+    {
+      "path": "environments/modes.md",
+      "title": "Codex environments",
+      "url": "https://learn.chatgpt.com/docs/environments/modes.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/modes.md",
+      "converted_from_html": false,
+      "sha256": "4f02c4faa929d55d26121296742a203a18e764c7c51814350d65fc70dc192f1f"
+    },
+    {
+      "path": "environments/local-environment.md",
+      "title": "Local environments",
+      "url": "https://learn.chatgpt.com/docs/environments/local-environment.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/local-environment.md",
+      "converted_from_html": false,
+      "sha256": "be1d914a3e59fb5a17f8b2c8247ff864236d12dc2c50b2b4cc58137a636b6e29"
+    },
+    {
+      "path": "environments/network-file-systems.md",
+      "title": "Run Codex with an NFS home directory",
+      "url": "https://learn.chatgpt.com/docs/environments/network-file-systems.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/network-file-systems.md",
+      "converted_from_html": false,
+      "sha256": "ff2d2fbf4e0a91b7633eef2bf86f92b917319c70b81e427f934bc9221f279578"
+    },
+    {
+      "path": "environments/dev-box.md",
+      "title": "Set up a dev box",
+      "url": "https://learn.chatgpt.com/docs/environments/dev-box.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/dev-box.md",
+      "converted_from_html": false,
+      "sha256": "d1aad3f6b018762e8a7c4d8538b1bbdf844647865a3ed090374285c1066f3327"
+    },
+    {
+      "path": "environments/git-worktrees.md",
+      "title": "Worktrees",
+      "url": "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+      "section": [
+        "Environments"
+      ],
+      "source": "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+      "converted_from_html": false,
+      "sha256": "a40b85b40e9166a59043f62251565500c35c4376e23261f6cb94fdace0824ef6"
+    },
+    {
+      "path": "extend/mcp.md",
+      "title": "Model Context Protocol",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+      "section": [
+        "Extend"
+      ],
+      "source": "https://learn.chatgpt.com/docs/extend/mcp.md",
+      "converted_from_html": false,
+      "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c"
+    },
+    {
+      "path": "extend/record-and-replay.md",
+      "title": "Record & Replay",
+      "url": "https://learn.chatgpt.com/docs/extend/record-and-replay.md",
+      "section": [
+        "Extend"
+      ],
+      "source": "https://learn.chatgpt.com/docs/extend/record-and-replay.md",
+      "converted_from_html": false,
+      "sha256": "36f40000558f2bf2d52fb7b24bf75b1daf2f94d58d7ec2e3a384403814cbe757"
+    },
+    {
+      "path": "feature-maturity.md",
+      "title": "Feature Maturity",
+      "url": "https://learn.chatgpt.com/docs/feature-maturity.md",
+      "section": [
+        "Feature Maturity"
+      ],
+      "source": "https://learn.chatgpt.com/docs/feature-maturity.md",
+      "converted_from_html": false,
+      "sha256": "9b773769ae13afc594c3c5fd28327009667f0a8fade51e261ead9c02c3109e6e"
+    },
+    {
+      "path": "features.md",
+      "title": "Features",
+      "url": "https://learn.chatgpt.com/docs/features.md",
+      "section": [
+        "Features"
+      ],
+      "source": "https://learn.chatgpt.com/docs/features.md",
+      "converted_from_html": false,
+      "sha256": "99e0ed4e2b241a3ecb28e3d5b0dcf760fbeeff609765b03cf9aa7f8c1b781a12"
+    },
+    {
+      "path": "features/voice.md",
+      "title": "ChatGPT Voice",
+      "url": "https://learn.chatgpt.com/docs/features/voice.md",
+      "section": [
+        "Features"
+      ],
+      "source": "https://learn.chatgpt.com/docs/features/voice.md",
+      "converted_from_html": false,
+      "sha256": "b331ff43e76771168055f4fe88d656cea976a14dfc88d201435805e40195737a"
+    },
+    {
+      "path": "features/codex-micro.md",
+      "title": "Codex Micro",
+      "url": "https://learn.chatgpt.com/docs/features/codex-micro.md",
+      "section": [
+        "Features"
+      ],
+      "source": "https://learn.chatgpt.com/docs/features/codex-micro.md",
+      "converted_from_html": false,
+      "sha256": "bf696e74ffe445f3dbf4a0419ef0a90e2a5eac572c51425e038981fb2d3e9938"
+    },
+    {
+      "path": "features/composer-predictions.md",
+      "title": "Composer Predictions",
+      "url": "https://learn.chatgpt.com/docs/features/composer-predictions.md",
+      "section": [
+        "Features"
+      ],
+      "source": "https://learn.chatgpt.com/docs/features/composer-predictions.md",
+      "converted_from_html": false,
+      "sha256": "7c939d9c7dfe2abae7524da091eb7e437564bbbe7b82902f75a6c8a100692c95"
+    },
+    {
+      "path": "get-started-with-work.md",
+      "title": "Get started with ChatGPT Work",
+      "url": "https://learn.chatgpt.com/docs/get-started-with-work.md",
+      "section": [
+        "Get Started With Work"
+      ],
+      "source": "https://learn.chatgpt.com/docs/get-started-with-work.md",
+      "converted_from_html": false,
+      "sha256": "c58ef8ca45d622eec7971c802319f66707f821087796c1f367ed391b8d02b7ec"
+    },
+    {
+      "path": "github-action.md",
+      "title": "Codex GitHub Action",
+      "url": "https://learn.chatgpt.com/docs/github-action.md",
+      "section": [
+        "Github Action"
+      ],
+      "source": "https://learn.chatgpt.com/docs/github-action.md",
+      "converted_from_html": false,
+      "sha256": "3c3a244ef87fffb064114e388f4c7827b3ddc55b712f5aec50f2719a3cf1bc6a"
+    },
+    {
+      "path": "glossary.md",
+      "title": "Glossary",
+      "url": "https://learn.chatgpt.com/docs/glossary.md",
+      "section": [
+        "Glossary"
+      ],
+      "source": "https://learn.chatgpt.com/docs/glossary.md",
+      "converted_from_html": false,
+      "sha256": "c613f2467946ac50b7a31ad0b1381c610eb870a0bfe9d2214f8791cc9085e1a3"
+    },
+    {
+      "path": "hooks.md",
+      "title": "Hooks",
+      "url": "https://learn.chatgpt.com/docs/hooks.md",
+      "section": [
+        "Hooks"
+      ],
+      "source": "https://learn.chatgpt.com/docs/hooks.md",
+      "converted_from_html": false,
+      "sha256": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841"
+    },
+    {
+      "path": "codex/ide.md",
+      "title": "Codex IDE extension",
+      "url": "https://learn.chatgpt.com/docs/codex/ide.md",
+      "section": [
+        "Ide"
+      ],
+      "source": "https://learn.chatgpt.com/docs/codex/ide.md",
+      "converted_from_html": false,
+      "sha256": "bbecaad17ae60f9e3ca79ef1e1323da89b71d9f46150aeba25fb0fb84ca5fa63"
+    },
+    {
+      "path": "developer-commands--dd3513.md",
+      "title": "Codex IDE extension commands",
+      "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=ide",
+      "section": [
+        "Ide"
+      ],
+      "source": "https://learn.chatgpt.com/docs/developer-commands.md?surface=ide",
+      "converted_from_html": false,
+      "sha256": "ef78002f41c1ea05fcbae0158c16bb76805c47cf70a2b7c1bf8fbd515a75db22"
+    },
+    {
+      "path": "developer-settings--fc8f7c.md",
+      "title": "Codex IDE extension settings",
+      "url": "https://learn.chatgpt.com/docs/developer-settings.md?surface=ide",
+      "section": [
+        "Ide"
+      ],
+      "source": "https://learn.chatgpt.com/docs/developer-settings.md?surface=ide",
+      "converted_from_html": false,
+      "sha256": "a4c52f032ce8de051ef4b40d8d8fc0f29da1a9d457732f59052ddcdfeb2fa2ef"
+    },
+    {
+      "path": "image-generation.md",
+      "title": "Image generation",
+      "url": "https://learn.chatgpt.com/docs/image-generation.md",
+      "section": [
+        "Image Generation"
+      ],
+      "source": "https://learn.chatgpt.com/docs/image-generation.md",
+      "converted_from_html": false,
+      "sha256": "44bc6988e0557448dc99f8529c04afeae5213af5fb453d631459956600f9b8ff"
+    },
+    {
+      "path": "image-inputs.md",
+      "title": "Image inputs",
+      "url": "https://learn.chatgpt.com/docs/image-inputs.md",
+      "section": [
+        "Image Inputs"
+      ],
+      "source": "https://learn.chatgpt.com/docs/image-inputs.md",
+      "converted_from_html": false,
+      "sha256": "252e1571e2cb0f933d04846f52023861bd6d6168a7ab279a421787db287bd3d3"
+    },
+    {
+      "path": "import.md",
+      "title": "Import from another agent",
+      "url": "https://learn.chatgpt.com/docs/import.md",
+      "section": [
+        "Import"
+      ],
+      "source": "https://learn.chatgpt.com/docs/import.md",
+      "converted_from_html": false,
+      "sha256": "29e44238f23d8b25db411725c1211424b3a3e1040dff608e12b6f65c7728a17b"
+    },
+    {
+      "path": "integrated-terminal.md",
+      "title": "Integrated terminal",
+      "url": "https://learn.chatgpt.com/docs/integrated-terminal.md",
+      "section": [
+        "Integrated Terminal"
+      ],
+      "source": "https://learn.chatgpt.com/docs/integrated-terminal.md",
+      "converted_from_html": false,
+      "sha256": "3cc29632b2e735164939f14a834a2aea6a1fd249ce33dab738246b2d108b1f81"
+    },
+    {
+      "path": "linux/linux-app.md",
+      "title": "ChatGPT desktop app for Linux",
+      "url": "https://learn.chatgpt.com/docs/linux/linux-app.md",
+      "section": [
+        "Linux"
+      ],
+      "source": "https://learn.chatgpt.com/docs/linux/linux-app.md",
+      "converted_from_html": false,
+      "sha256": "82b5e912a89b1e11e428ec021fd11e67f93024f5095ecf34044a7bf208f48105"
+    },
+    {
+      "path": "long-running-work.md",
+      "title": "Long-running work",
+      "url": "https://learn.chatgpt.com/docs/long-running-work.md",
+      "section": [
+        "Long Running Work"
+      ],
+      "source": "https://learn.chatgpt.com/docs/long-running-work.md",
+      "converted_from_html": false,
+      "sha256": "14bba6e57c9bae8bf37b289ef369a4c59863c07f95037fe3d37143b14057246b"
+    },
+    {
+      "path": "mcp-server.md",
+      "title": "Codex MCP server removal",
+      "url": "https://learn.chatgpt.com/docs/mcp-server.md",
+      "section": [
+        "Mcp Server"
+      ],
+      "source": "https://learn.chatgpt.com/docs/mcp-server.md",
+      "converted_from_html": false,
+      "sha256": "9fe223993523b4e6d991fd229888ecb1a770a3df3aa7bea946ae6674f8af32da"
+    },
+    {
+      "path": "migrate-custom-gpts.md",
+      "title": "Moving your custom GPT workflows to plugins",
+      "url": "https://learn.chatgpt.com/docs/migrate-custom-gpts.md",
+      "section": [
+        "Migrate Custom Gpts"
+      ],
+      "source": "https://learn.chatgpt.com/docs/migrate-custom-gpts.md",
+      "converted_from_html": false,
+      "sha256": "475df2989bda65dbedcfad5c2abda6fa1fb5ed5e8465221b73c90d2e0d09a50d"
+    },
+    {
+      "path": "mobile.md",
+      "title": "Codex on mobile",
+      "url": "https://learn.chatgpt.com/docs/mobile.md",
+      "section": [
+        "Mobile"
+      ],
+      "source": "https://learn.chatgpt.com/docs/mobile.md",
+      "converted_from_html": false,
+      "sha256": "18748906f1404a2e6ce1544525a766060739589607d70707331b5dc15780dd5c"
+    },
+    {
+      "path": "model-selection.md",
+      "title": "Model selection",
+      "url": "https://learn.chatgpt.com/docs/model-selection.md",
+      "section": [
+        "Model Selection"
+      ],
+      "source": "https://learn.chatgpt.com/docs/model-selection.md",
+      "converted_from_html": false,
+      "sha256": "9dcb65285297b85e3f0f16a198fd1f4bf82fd9547082d746f76c0fccf7eeff76"
+    },
+    {
+      "path": "models.md",
+      "title": "Models",
+      "url": "https://learn.chatgpt.com/docs/models.md",
+      "section": [
+        "Models"
+      ],
+      "source": "https://learn.chatgpt.com/docs/models.md",
+      "converted_from_html": false,
+      "sha256": "6ac9a1df2dd5e11ff321cc7b63d711a5f849f919e5b8f3e8ea8a7f8440dbcdbd"
+    },
+    {
+      "path": "non-interactive-mode.md",
+      "title": "Non-interactive mode",
+      "url": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+      "section": [
+        "Non Interactive Mode"
+      ],
+      "source": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+      "converted_from_html": false,
+      "sha256": "abd065b7e93ac739c6f84d51ff0744a760ea5aadcf50c06d459a3800e20d1877"
+    },
+    {
+      "path": "notifications.md",
+      "title": "Notifications",
+      "url": "https://learn.chatgpt.com/docs/notifications.md",
+      "section": [
+        "Notifications"
+      ],
+      "source": "https://learn.chatgpt.com/docs/notifications.md",
+      "converted_from_html": false,
+      "sha256": "3574fbb5669fd40e44364681b4fbda7dcf7f8ef932bc5b57eeade2381a759fb2"
+    },
+    {
+      "path": "open-source.md",
+      "title": "Open Source",
+      "url": "https://learn.chatgpt.com/docs/open-source.md",
+      "section": [
+        "Open Source"
+      ],
+      "source": "https://learn.chatgpt.com/docs/open-source.md",
+      "converted_from_html": false,
+      "sha256": "77829a35d1067456117a2a6ae6236960dcf4c1b6c94bc7e25e12d63966a7eba3"
+    },
+    {
+      "path": "permission-modes.md",
+      "title": "Permissions",
+      "url": "https://learn.chatgpt.com/docs/permission-modes.md",
+      "section": [
+        "Permission Modes"
+      ],
+      "source": "https://learn.chatgpt.com/docs/permission-modes.md",
+      "converted_from_html": false,
+      "sha256": "859a864158baa4ba2248bded8f9efb4f29018ca3d187f8d5eaa7ef9299c73281"
+    },
+    {
+      "path": "permissions.md",
+      "title": "Permissions",
+      "url": "https://learn.chatgpt.com/docs/permissions.md",
+      "section": [
+        "Permissions"
+      ],
+      "source": "https://learn.chatgpt.com/docs/permissions.md",
+      "converted_from_html": false,
+      "sha256": "1af24fb0126aba2d5eb43f8a1094bcf9e465e21c94ffeae78ba7dad874466318"
+    },
+    {
+      "path": "personalize.md",
+      "title": "Personalize ChatGPT",
+      "url": "https://learn.chatgpt.com/docs/personalize.md",
+      "section": [
+        "Personalize"
+      ],
+      "source": "https://learn.chatgpt.com/docs/personalize.md",
+      "converted_from_html": false,
+      "sha256": "628a63ceec399c21bf089266c111353b282428300e95c68b5529b86360198273"
+    },
+    {
+      "path": "pets.md",
+      "title": "Pets",
+      "url": "https://learn.chatgpt.com/docs/pets.md",
+      "section": [
+        "Pets"
+      ],
+      "source": "https://learn.chatgpt.com/docs/pets.md",
+      "converted_from_html": false,
+      "sha256": "b6cee933a7d2a784622d48d8fac87a72aa0c30eeb70cd844481b1c2bac08d292"
+    },
+    {
+      "path": "plugins.md",
+      "title": "Plugins",
+      "url": "https://learn.chatgpt.com/docs/plugins.md",
+      "section": [
+        "Plugins"
+      ],
+      "source": "https://learn.chatgpt.com/docs/plugins.md",
+      "converted_from_html": false,
+      "sha256": "7b07e0be34f160f1314d2e79c30d64a1e6c768dd8487c045135ec879f5b89b3d"
+    },
+    {
+      "path": "pricing.md",
+      "title": "Pricing",
+      "url": "https://learn.chatgpt.com/docs/pricing.md",
+      "section": [
+        "Pricing"
+      ],
+      "source": "https://learn.chatgpt.com/docs/pricing.md",
+      "converted_from_html": false,
+      "sha256": "eb701ef13ced27298b3275c5fd99d15dff23728d030cf570fb23fc1046dd975d"
+    },
+    {
+      "path": "projects.md",
+      "title": "Projects and chats",
+      "url": "https://learn.chatgpt.com/docs/projects.md",
+      "section": [
+        "Projects"
+      ],
+      "source": "https://learn.chatgpt.com/docs/projects.md",
+      "converted_from_html": false,
+      "sha256": "2173e2852318bb2e95b155ae0d73cbfe7c879be57c9a834c620ecd3435de594c"
+    },
+    {
+      "path": "prompting.md",
+      "title": "Prompting",
+      "url": "https://learn.chatgpt.com/docs/prompting.md",
+      "section": [
+        "Prompting"
+      ],
+      "source": "https://learn.chatgpt.com/docs/prompting.md",
+      "converted_from_html": false,
+      "sha256": "aa8ad7c7b3c5ca9f51d72145bf32b3a3f2e24ecae36b169956c7014071cf5acd"
+    },
+    {
+      "path": "quickstart.md",
+      "title": "Quickstart",
+      "url": "https://learn.chatgpt.com/docs/quickstart.md",
+      "section": [
+        "Quickstart"
+      ],
+      "source": "https://learn.chatgpt.com/docs/quickstart.md",
+      "converted_from_html": false,
+      "sha256": "69393919ec42c05c4fefefcbd6e5f92e38451fe4eb3a7e912bf50121f73515ff"
+    },
+    {
+      "path": "reference/troubleshooting.md",
+      "title": "Troubleshooting",
+      "url": "https://learn.chatgpt.com/docs/reference/troubleshooting.md",
+      "section": [
+        "Reference"
+      ],
+      "source": "https://learn.chatgpt.com/docs/reference/troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "9c98a6d6de707372317a9a40cc3392e4bc04a8104c0df6c656eba224efc74a4c"
+    },
+    {
+      "path": "remote-connections.md",
+      "title": "Remote connections",
+      "url": "https://learn.chatgpt.com/docs/remote-connections.md",
+      "section": [
+        "Remote Connections"
+      ],
+      "source": "https://learn.chatgpt.com/docs/remote-connections.md",
+      "converted_from_html": false,
+      "sha256": "c21d2c17b2bb6d2d74c25821a3352edfdcd3c456452b2c759e14cb041467be8c"
+    },
+    {
+      "path": "sandboxing.md",
+      "title": "Sandbox",
+      "url": "https://learn.chatgpt.com/docs/sandboxing.md",
+      "section": [
+        "Sandboxing"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sandboxing.md",
+      "converted_from_html": false,
+      "sha256": "4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb"
+    },
+    {
+      "path": "sandboxing/auto-review.md",
+      "title": "Auto-review",
+      "url": "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+      "section": [
+        "Sandboxing"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+      "converted_from_html": false,
+      "sha256": "c9c88533faf92a77bf195cbf82566e5ae2378b7298e0bff23491a09a27839d54"
+    },
+    {
+      "path": "security.md",
+      "title": "Codex Security",
+      "url": "https://learn.chatgpt.com/docs/security.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security.md",
+      "converted_from_html": false,
+      "sha256": "2b7f96386a069c0c769b44ab1a6e17089c04caf6589550e685fd0dfd93231a82"
+    },
+    {
+      "path": "security/cli/ci.md",
+      "title": "Codex Security CI/CD overview",
+      "url": "https://learn.chatgpt.com/docs/security/cli/ci.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/ci.md",
+      "converted_from_html": false,
+      "sha256": "d95b6827a0f3468aace14e0b5b19b0e63f6281cfaeec22006d968e2cba90d614"
+    },
+    {
+      "path": "security/cli/faq.md",
+      "title": "Codex Security CLI FAQ",
+      "url": "https://learn.chatgpt.com/docs/security/cli/faq.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/faq.md",
+      "converted_from_html": false,
+      "sha256": "5e5a9a41f3ff72e7e8c81bebb44325e8de0f2d9f121c768eb9ce4ca932719092"
+    },
+    {
+      "path": "security/cli.md",
+      "title": "Codex Security CLI quickstart",
+      "url": "https://learn.chatgpt.com/docs/security/cli.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli.md",
+      "converted_from_html": false,
+      "sha256": "bc5293cfaf5ca9a3de9a47826fd0fb48102a9a56f5ce18b3ce3392eeb990c2e4"
+    },
+    {
+      "path": "security/cli/reference.md",
+      "title": "Codex Security CLI reference",
+      "url": "https://learn.chatgpt.com/docs/security/cli/reference.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/reference.md",
+      "converted_from_html": false,
+      "sha256": "3170e1da62db726d1f3a46187c95d59e29a3ee066f76ba1e49aa2fcbaefa9976"
+    },
+    {
+      "path": "security/plugin/changelog.md",
+      "title": "Codex Security plugin changelog",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/changelog.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/changelog.md",
+      "converted_from_html": false,
+      "sha256": "d7edc05f7e9ad46d764bff444f93207d5d70e5e47b25626bb5c002c865c82a2e"
+    },
+    {
+      "path": "security/plugin.md",
+      "title": "Codex Security plugin quickstart",
+      "url": "https://learn.chatgpt.com/docs/security/plugin.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin.md",
+      "converted_from_html": false,
+      "sha256": "4e34ccf951a9d5f02cc40f4b38ebd99595ed6dfe8970938365b50d9cb0d96826"
+    },
+    {
+      "path": "security/sdk.md",
+      "title": "Codex Security TypeScript SDK",
+      "url": "https://learn.chatgpt.com/docs/security/sdk.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/sdk.md",
+      "converted_from_html": false,
+      "sha256": "e3edd6a6028564a55a3b57aa22f470079e659955017b0e8c18087940c6b27015"
+    },
+    {
+      "path": "security/faq.md",
+      "title": "Daybreak Defense Factory FAQ",
+      "url": "https://learn.chatgpt.com/docs/security/faq.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/faq.md",
+      "converted_from_html": false,
+      "sha256": "5197693bfc97c79eed7b638b671b0b7a7a4df6bc6d1cd880ec21718afa8e31c3"
+    },
+    {
+      "path": "security/notifications.md",
+      "title": "Daybreak notifications",
+      "url": "https://learn.chatgpt.com/docs/security/notifications.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/notifications.md",
+      "converted_from_html": false,
+      "sha256": "12672d3f859d482f9f42519d6e6a39ed43d1df71418ada7ce8a3fd3071830a73"
+    },
+    {
+      "path": "security/plugin/export-findings.md",
+      "title": "Export and track security findings",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/export-findings.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/export-findings.md",
+      "converted_from_html": false,
+      "sha256": "d772e159976d73d119631b1efa315a3f0a91fd5c35e216069fcd9ecea9ba9855"
+    },
+    {
+      "path": "security/plugin/fix-findings.md",
+      "title": "Fix and verify security findings",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/fix-findings.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/fix-findings.md",
+      "converted_from_html": false,
+      "sha256": "7e4baf387b78ece72ea03c8af1173e4702be7d0c6a08e8b4dba73afef1369a59"
+    },
+    {
+      "path": "security/scanner-imports.md",
+      "title": "Import scanner findings into Daybreak",
+      "url": "https://learn.chatgpt.com/docs/security/scanner-imports.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/scanner-imports.md",
+      "converted_from_html": false,
+      "sha256": "560e64eacfafad583ca12af6d95126cb564dec3cc910c0ba1b303d37a050d5d8"
+    },
+    {
+      "path": "security/threat-model.md",
+      "title": "Improve the repository threat model",
+      "url": "https://learn.chatgpt.com/docs/security/threat-model.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/threat-model.md",
+      "converted_from_html": false,
+      "sha256": "9aa97258e28fa2d562c5a39f3b81415b0c3782d5e3f9f3d9165a17cf6b94f987"
+    },
+    {
+      "path": "security/plugin/security-hardening.md",
+      "title": "Propose security hardening",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/security-hardening.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/security-hardening.md",
+      "converted_from_html": false,
+      "sha256": "2a805e0f0af6057db6477a0251b6b3d35a60cfa02128f7aa5383ce0cf5bae89d"
+    },
+    {
+      "path": "security/plugin/code-changes.md",
+      "title": "Review code changes for security",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/code-changes.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/code-changes.md",
+      "converted_from_html": false,
+      "sha256": "7234ef879ffd798a3ef2b034996d0776d9aa39c27bb78e81c2a2293862b4559c"
+    },
+    {
+      "path": "security/findings-and-fixes.md",
+      "title": "Review findings and fixes in Daybreak",
+      "url": "https://learn.chatgpt.com/docs/security/findings-and-fixes.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/findings-and-fixes.md",
+      "converted_from_html": false,
+      "sha256": "5c9e6acbff6b4991476bf6c8f1ff0d0826860891965432cead824ff0c44693c9"
+    },
+    {
+      "path": "security/plugin/scans.md",
+      "title": "Run a Codex Security scan",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/scans.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/scans.md",
+      "converted_from_html": false,
+      "sha256": "ff424046a337aedfe922a51cb3a26154934e78606602eb50ad9068b7df296214"
+    },
+    {
+      "path": "security/plugin/deep-scans.md",
+      "title": "Run a deep security scan",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/deep-scans.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/deep-scans.md",
+      "converted_from_html": false,
+      "sha256": "4b0062f844a5f0836d57bd1b8975dfe0e2383c660ad08a78d695b1f65ebc5f77"
+    },
+    {
+      "path": "security/cli/bulk-scans.md",
+      "title": "Run bulk security scans",
+      "url": "https://learn.chatgpt.com/docs/security/cli/bulk-scans.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/bulk-scans.md",
+      "converted_from_html": false,
+      "sha256": "70a62735c3bba216c96f7e1dc571de575dc489904d55f86100f004f5227f0dc9"
+    },
+    {
+      "path": "security/cli/ci/github.md",
+      "title": "Run Codex Security in GitHub Actions",
+      "url": "https://learn.chatgpt.com/docs/security/cli/ci/github.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/ci/github.md",
+      "converted_from_html": false,
+      "sha256": "fdbb47cab350c607faa2fd99b6b74a21f13815deeef3781f9b920d2f275218ba"
+    },
+    {
+      "path": "security/cli/ci/gitlab.md",
+      "title": "Run Codex Security in GitLab CI/CD",
+      "url": "https://learn.chatgpt.com/docs/security/cli/ci/gitlab.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/cli/ci/gitlab.md",
+      "converted_from_html": false,
+      "sha256": "fa69ec34950e25f4796643bc83a42513c30f77b3b17bffd062e84fa16aeae197"
+    },
+    {
+      "path": "security/security-review.md",
+      "title": "Security Review",
+      "url": "https://learn.chatgpt.com/docs/security/security-review.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/security-review.md",
+      "converted_from_html": false,
+      "sha256": "5bb2ab6b4e9670b4f0436465f5d056dd21737eae976117f0c567a57ecab0c231"
+    },
+    {
+      "path": "security/setup.md",
+      "title": "Set up Daybreak Defense Factory",
+      "url": "https://learn.chatgpt.com/docs/security/setup.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/setup.md",
+      "converted_from_html": false,
+      "sha256": "c63e6a40e773ecd72ec90c621d6faaaaef7f6af77ccdb910435cca83aa9dc6d3"
+    },
+    {
+      "path": "security/plugin/triage-backlog.md",
+      "title": "Triage a backlog",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/triage-backlog.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/triage-backlog.md",
+      "converted_from_html": false,
+      "sha256": "0c34ee357282fe56f59a21b390e25cd5c7ce2d50064a3cb60cd8fb86af5e4698"
+    },
+    {
+      "path": "security/plugin/workbench.md",
+      "title": "Use the Codex Security workbench",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/workbench.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/workbench.md",
+      "converted_from_html": false,
+      "sha256": "2f90053b15a0195a88a72a651cbfe574c5f52f750e7de88b740ed3cb496986f6"
+    },
+    {
+      "path": "security/plugin/vulnerability-reports.md",
+      "title": "Write vulnerability reports",
+      "url": "https://learn.chatgpt.com/docs/security/plugin/vulnerability-reports.md",
+      "section": [
+        "Security"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security/plugin/vulnerability-reports.md",
+      "converted_from_html": false,
+      "sha256": "732354a45baa9b8ed926533e9c8c3b66df62438df8c83215ef6d739cd973d3e0"
+    },
+    {
+      "path": "security-administration.md",
+      "title": "Security",
+      "url": "https://learn.chatgpt.com/docs/security-administration.md",
+      "section": [
+        "Security Administration"
+      ],
+      "source": "https://learn.chatgpt.com/docs/security-administration.md",
+      "converted_from_html": false,
+      "sha256": "44a2abf15a0b16a8b0a105280b23eaf674ffef993d5b73941df4327b4e312941"
+    },
+    {
+      "path": "sign-in-with-chatgpt.md",
+      "title": "Sign in with ChatGPT",
+      "url": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt.md",
+      "section": [
+        "Sign In With Chatgpt"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt.md",
+      "converted_from_html": false,
+      "sha256": "e44f5efc8aefc5bab77855392a47add3b015d5d5a2158537b15489f32c8c2b03"
+    },
+    {
+      "path": "sites.md",
+      "title": "Sites",
+      "url": "https://learn.chatgpt.com/docs/sites.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites.md",
+      "converted_from_html": false,
+      "sha256": "b6bcacc3b002a77c8e1b4fc5d6b7e5b5090a9dd8c52a190747ddec474b6b04d7"
+    },
+    {
+      "path": "sites/creating-a-site.md",
+      "title": "Create a site",
+      "url": "https://learn.chatgpt.com/docs/sites/creating-a-site.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites/creating-a-site.md",
+      "converted_from_html": false,
+      "sha256": "de4b4d19a41deb35c7394e416c0c71c7c7a99a81b1e3c58f428de0ec433b0468"
+    },
+    {
+      "path": "sites/data-and-connections.md",
+      "title": "Data and connections",
+      "url": "https://learn.chatgpt.com/docs/sites/data-and-connections.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites/data-and-connections.md",
+      "converted_from_html": false,
+      "sha256": "2c5e4bf5a359bb6966f855292ebfebbe971acdc3768cc922f20e9f7ffb29ba17"
+    },
+    {
+      "path": "sites/managing-a-site.md",
+      "title": "Manage a site",
+      "url": "https://learn.chatgpt.com/docs/sites/managing-a-site.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites/managing-a-site.md",
+      "converted_from_html": false,
+      "sha256": "5ede8747ede36c8185bb3172df3f6e29627c24cdb95da87c9af86a55fbab8f11"
+    },
+    {
+      "path": "sites/publishing-and-sharing.md",
+      "title": "Publish and share",
+      "url": "https://learn.chatgpt.com/docs/sites/publishing-and-sharing.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites/publishing-and-sharing.md",
+      "converted_from_html": false,
+      "sha256": "6f63807b39ba9ba64fec9c89e710bd79733072c83dc9c96797a10cfb69821be2"
+    },
+    {
+      "path": "sites/usage-and-cost.md",
+      "title": "Usage and cost",
+      "url": "https://learn.chatgpt.com/docs/sites/usage-and-cost.md",
+      "section": [
+        "Sites"
+      ],
+      "source": "https://learn.chatgpt.com/docs/sites/usage-and-cost.md",
+      "converted_from_html": false,
+      "sha256": "ad727afc09206a69fa80ee08e81758b5c4a9e8575d4f2c34a419785195c2ae5c"
+    },
+    {
+      "path": "skills-and-plugins.md",
+      "title": "Skills & Plugins",
+      "url": "https://learn.chatgpt.com/docs/skills-and-plugins.md",
+      "section": [
+        "Skills And Plugins"
+      ],
+      "source": "https://learn.chatgpt.com/docs/skills-and-plugins.md",
+      "converted_from_html": false,
+      "sha256": "77f9b47cd11f87adc3887f4ac741caecd43fd61ade33d02c11ffbee830c4198e"
+    },
+    {
+      "path": "space.md",
+      "title": "ChatGPT Space",
+      "url": "https://learn.chatgpt.com/docs/space.md",
+      "section": [
+        "Space"
+      ],
+      "source": "https://learn.chatgpt.com/docs/space.md",
+      "converted_from_html": false,
+      "sha256": "ece0ff41f13e3cd0dc4bf4fad7af26e95e56b5abad830827f4a76fc6a5b7f182"
+    },
+    {
+      "path": "space/collaboration.md",
+      "title": "Collaborate in Space",
+      "url": "https://learn.chatgpt.com/docs/space/collaboration.md",
+      "section": [
+        "Space"
+      ],
+      "source": "https://learn.chatgpt.com/docs/space/collaboration.md",
+      "converted_from_html": false,
+      "sha256": "2b0b1e35eb05714fbb8c70159ec18789d10c7971b1f88b9500d4ce4d0686d832"
+    },
+    {
+      "path": "space/getting-started.md",
+      "title": "Get started with ChatGPT Space",
+      "url": "https://learn.chatgpt.com/docs/space/getting-started.md",
+      "section": [
+        "Space"
+      ],
+      "source": "https://learn.chatgpt.com/docs/space/getting-started.md",
+      "converted_from_html": false,
+      "sha256": "1d130efeb3b3ecf260889a46890253b501ed184f09f0ab409338be40cd67031a"
+    },
+    {
+      "path": "space/agents.md",
+      "title": "Work with agents in Space",
+      "url": "https://learn.chatgpt.com/docs/space/agents.md",
+      "section": [
+        "Space"
+      ],
+      "source": "https://learn.chatgpt.com/docs/space/agents.md",
+      "converted_from_html": false,
+      "sha256": "64c7b3203c9300e76af10de97c9c050205c5d4deaf359211787435cfca7c3c1c"
+    },
+    {
+      "path": "space/pages.md",
+      "title": "Work with pages",
+      "url": "https://learn.chatgpt.com/docs/space/pages.md",
+      "section": [
+        "Space"
+      ],
+      "source": "https://learn.chatgpt.com/docs/space/pages.md",
+      "converted_from_html": false,
+      "sha256": "fcb109a283ef9d1cde99100cc329c83995fff44431dd4f5f4f702106575ca88e"
+    },
+    {
+      "path": "third-party/github.md",
+      "title": "Review GitHub pull requests with Codex",
+      "url": "https://learn.chatgpt.com/docs/third-party/github.md",
+      "section": [
+        "Third Party"
+      ],
+      "source": "https://learn.chatgpt.com/docs/third-party/github.md",
+      "converted_from_html": false,
+      "sha256": "582bb228cbbb975bea29fbdd8ee27137ed1511e292bca49cf94528a9cd338e8a"
+    },
+    {
+      "path": "third-party/gitlab.md",
+      "title": "Review GitLab merge requests with Codex",
+      "url": "https://learn.chatgpt.com/docs/third-party/gitlab.md",
+      "section": [
+        "Third Party"
+      ],
+      "source": "https://learn.chatgpt.com/docs/third-party/gitlab.md",
+      "converted_from_html": false,
+      "sha256": "d1eec5b468386fca132bad9e9960723cc224799ccd28ce3fafd1a56b3f7ce4d3"
+    },
+    {
+      "path": "third-party/slack.md",
+      "title": "Use ChatGPT in Slack",
+      "url": "https://learn.chatgpt.com/docs/third-party/slack.md",
+      "section": [
+        "Third Party"
+      ],
+      "source": "https://learn.chatgpt.com/docs/third-party/slack.md",
+      "converted_from_html": false,
+      "sha256": "ba61aa94fe5a68eddc8518b0d542c936a72ffda5a4bb629353224b47bd553dea"
+    },
+    {
+      "path": "third-party/linear.md",
+      "title": "Use Codex in Linear",
+      "url": "https://learn.chatgpt.com/docs/third-party/linear.md",
+      "section": [
+        "Third Party"
+      ],
+      "source": "https://learn.chatgpt.com/docs/third-party/linear.md",
+      "converted_from_html": false,
+      "sha256": "a8c693a1f59d65737b2a32437d8c5227488fe57843ee76dc41a18e02a058dda1"
+    },
+    {
+      "path": "use-chatgpt.md",
+      "title": "Use ChatGPT",
+      "url": "https://learn.chatgpt.com/docs/use-chatgpt.md",
+      "section": [
+        "Use Chatgpt"
+      ],
+      "source": "https://learn.chatgpt.com/docs/use-chatgpt.md",
+      "converted_from_html": false,
+      "sha256": "2af661c8e60215da74b25cb6b327cd93e5d0ea9a2152e08526eb5e3b681eae00"
+    },
+    {
+      "path": "visualizations.md",
+      "title": "Visualizations",
+      "url": "https://learn.chatgpt.com/docs/visualizations.md",
+      "section": [
+        "Visualizations"
+      ],
+      "source": "https://learn.chatgpt.com/docs/visualizations.md",
+      "converted_from_html": false,
+      "sha256": "eb3be57fae1a603b1ea48340c2eb660316a1b1a53f24271ef47a71b56a94838d"
+    },
+    {
+      "path": "web.md",
+      "title": "ChatGPT on the web",
+      "url": "https://learn.chatgpt.com/docs/web.md",
+      "section": [
+        "Web"
+      ],
+      "source": "https://learn.chatgpt.com/docs/web.md",
+      "converted_from_html": false,
+      "sha256": "e9de770510f127b62192adf00dc734bae52c75c87a9cb1e6aea2f3df295f97d3"
+    },
+    {
+      "path": "web-search.md",
+      "title": "Web search",
+      "url": "https://learn.chatgpt.com/docs/web-search.md",
+      "section": [
+        "Web Search"
+      ],
+      "source": "https://learn.chatgpt.com/docs/web-search.md",
+      "converted_from_html": false,
+      "sha256": "b05fedecab43b239fec88b7fe5fb3ced3d44317785b389ee25c62cc415f8ad26"
+    },
+    {
+      "path": "webmcp.md",
+      "title": "Site tools",
+      "url": "https://learn.chatgpt.com/docs/webmcp.md",
+      "section": [
+        "Webmcp"
+      ],
+      "source": "https://learn.chatgpt.com/docs/webmcp.md",
+      "converted_from_html": false,
+      "sha256": "71a03cd7fbff2eaee11fac91ffc4b3df60b5b222841ba2aaad7f39a6a31397ce"
+    },
+    {
+      "path": "whats-new.md",
+      "title": "What's new",
+      "url": "https://learn.chatgpt.com/docs/whats-new.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new.md",
+      "converted_from_html": false,
+      "sha256": "a82933409ad364b31970065297917ff532e1f47337aee0fbd18a600857e048e5"
+    },
+    {
+      "path": "whats-new/dots-october-9-2026.md",
+      "title": "Create your dot in the ChatGPT mobile app",
+      "url": "https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026.md",
+      "converted_from_html": false,
+      "sha256": "bee933faab729de858818956e85afab5b6d680be6691c7330e16b463c0a076ab"
+    },
+    {
+      "path": "whats-new/devday-2026.md",
+      "title": "DevDay 2026",
+      "url": "https://learn.chatgpt.com/docs/whats-new/devday-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/devday-2026.md",
+      "converted_from_html": false,
+      "sha256": "3b633b99ef1c513c3c1779252b1ad35d2b90403d989e2d42e8ee6fac7791c1da"
+    },
+    {
+      "path": "whats-new/gpt-62-astra-sol.md",
+      "title": "GPT-6.2",
+      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol.md",
+      "converted_from_html": false,
+      "sha256": "334568dfedf5ebea74a844fcc7af862cbb4af15995d2681555e8448b3dec8e32"
+    },
+    {
+      "path": "whats-new/november-2-6-2026.md",
+      "title": "November 2\u20136, 2026",
+      "url": "https://learn.chatgpt.com/docs/whats-new/november-2-6-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/november-2-6-2026.md",
+      "converted_from_html": false,
+      "sha256": "998f8d58b2f6d335b246de09d648a98f2b09e6f47beaf0a396ea6ca64a16c5c9"
+    },
+    {
+      "path": "whats-new/october-26-30-2026.md",
+      "title": "October 26\u201330, 2026",
+      "url": "https://learn.chatgpt.com/docs/whats-new/october-26-30-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/october-26-30-2026.md",
+      "converted_from_html": false,
+      "sha256": "d73be09c779b3dbaa10bb9f11c496488c0977df172803e61f6aa66ebf4d6966b"
+    },
+    {
+      "path": "whats-new/october-5-9-2026.md",
+      "title": "October 5\u20139, 2026",
+      "url": "https://learn.chatgpt.com/docs/whats-new/october-5-9-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/october-5-9-2026.md",
+      "converted_from_html": false,
+      "sha256": "328c7139612f326a0e53ae03394198cb6a757359cc63ce7ad4b1e8d35d3108a4"
+    },
+    {
+      "path": "whats-new/september-28-october-2-2026.md",
+      "title": "September 28\u2013October 2, 2026",
+      "url": "https://learn.chatgpt.com/docs/whats-new/september-28-october-2-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/september-28-october-2-2026.md",
+      "converted_from_html": false,
+      "sha256": "c51bda72f2abd2856a610c07683feaaf645fc391e15f4caaeaab096fe6e5a130"
+    },
+    {
+      "path": "whats-new/dots-october-28-2026.md",
+      "title": "Text your dot",
+      "url": "https://learn.chatgpt.com/docs/whats-new/dots-october-28-2026.md",
+      "section": [
+        "Whats New"
+      ],
+      "source": "https://learn.chatgpt.com/docs/whats-new/dots-october-28-2026.md",
+      "converted_from_html": false,
+      "sha256": "a6eb597eb1c62e9daf31d02d85b0d9aa865274985655e60c343042f202da132e"
+    },
+    {
+      "path": "windows/windows-sandbox.md",
+      "title": "Windows sandbox",
+      "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox.md",
+      "section": [
+        "Windows"
+      ],
+      "source": "https://learn.chatgpt.com/docs/windows/windows-sandbox.md",
+      "converted_from_html": false,
+      "sha256": "9ed22a1312fa2ff878979758a52b057324be4778619c276f607023ec0bd0a290"
+    },
+    {
+      "path": "windows/wsl.md",
+      "title": "WSL",
+      "url": "https://learn.chatgpt.com/docs/windows/wsl.md",
+      "section": [
+        "Windows"
+      ],
+      "source": "https://learn.chatgpt.com/docs/windows/wsl.md",
+      "converted_from_html": false,
+      "sha256": "7bc7cabfbe456741e7c93ec7fb1e006e82176e052446a66f87926602114bd59e"
+    },
+    {
+      "path": "working-with-agents.md",
+      "title": "Working with agents",
+      "url": "https://learn.chatgpt.com/docs/working-with-agents.md",
+      "section": [
+        "Working With Agents"
+      ],
+      "source": "https://learn.chatgpt.com/docs/working-with-agents.md",
+      "converted_from_html": false,
+      "sha256": "4918cdf81c815974d3dd86b8272e8fe7b6dd83ffdd663c5975ff6fd7227d24b4"
+    }
+  ]
+}

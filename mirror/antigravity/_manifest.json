@@ -1,0 +1,1749 @@
+{
+  "slug": "antigravity",
+  "type": "llms",
+  "source": "https://antigravity.google/llms.txt",
+  "commit": null,
+  "updated": "2026-12-10T21:38:46+00:00",
+  "content_hash": "c2fb976c65a8d45af0950e64579b91967490c7c93f399f3e9d194dd0ab65df38",
+  "pages": 145,
+  "failed": [],
+  "files": [
+    {
+      "path": "changelog.md",
+      "title": "Changelog",
+      "url": "https://antigravity.google/docs/changelog/",
+      "section": [
+        "Core pages"
+      ],
+      "source": "https://antigravity.google/docs/changelog.md",
+      "converted_from_html": false,
+      "sha256": "6b664e4a7156250752f1c7f25c707ad9ace949f66f8e683b63a6ca84dabd7ccf"
+    },
+    {
+      "path": "ide/extensions.md",
+      "title": "Antigravity extensions",
+      "url": "https://antigravity.google/docs/ide/extensions/",
+      "section": [
+        "Products"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions.md",
+      "converted_from_html": false,
+      "sha256": "657d714c1486a964525409fcf5d073b5cf8a76339a48845b12b4675943154429"
+    },
+    {
+      "path": "getting-started.md",
+      "title": "Doc Markdown",
+      "url": "https://antigravity.google/docs/getting-started.md",
+      "section": [
+        "Machine-readable APIs"
+      ],
+      "source": "https://antigravity.google/docs/getting-started.md",
+      "converted_from_html": false,
+      "sha256": "e12a34d3f16815cd29f85a100133bd193b4a412e475fb2679a9188bf74a0a991"
+    },
+    {
+      "path": "overview.md",
+      "title": "Choose your Antigravity",
+      "url": "https://antigravity.google/docs/overview/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/overview.md",
+      "converted_from_html": false,
+      "sha256": "59a7d55b32f38565f38ccc57f775459efbc49b85fc8e5f09af98101e5eba1b1a"
+    },
+    {
+      "path": "getting-started--050850.md",
+      "title": "Get started",
+      "url": "https://antigravity.google/docs/getting-started/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/getting-started.md",
+      "converted_from_html": false,
+      "sha256": "e12a34d3f16815cd29f85a100133bd193b4a412e475fb2679a9188bf74a0a991"
+    },
+    {
+      "path": "install.md",
+      "title": "Authenticate",
+      "url": "https://antigravity.google/docs/install/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/install.md",
+      "converted_from_html": false,
+      "sha256": "4fa627520c3ef598a87c70243f4858ac7d798b1563fc2f40a1e774c114778c3f"
+    },
+    {
+      "path": "models.md",
+      "title": "Choose a model",
+      "url": "https://antigravity.google/docs/models/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/models.md",
+      "converted_from_html": false,
+      "sha256": "f96328bd1534276a0169f8e18da4bf571582c92ed79ff6f074cb6e453d931111"
+    },
+    {
+      "path": "build-with-google.md",
+      "title": "Build with Google",
+      "url": "https://antigravity.google/docs/build-with-google/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/build-with-google.md",
+      "converted_from_html": false,
+      "sha256": "34b8d6d420dfaaa5153b6799aa960f18f2d508a8a3ec1c7b3eee5e6de613fdc6"
+    },
+    {
+      "path": "cheatsheet.md",
+      "title": "Commands and keyboard shortcuts cheat sheet",
+      "url": "https://antigravity.google/docs/cheatsheet/",
+      "section": [
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://antigravity.google/docs/cheatsheet.md",
+      "converted_from_html": false,
+      "sha256": "4c6ddb3509702f8aa12e2ca91213a4b9b3ff7f390974cafdeb6a0e37c74cd538"
+    },
+    {
+      "path": "features.md",
+      "title": "Feature overview",
+      "url": "https://antigravity.google/docs/features/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/features.md",
+      "converted_from_html": false,
+      "sha256": "b416852ab02a7e60e853cd4ffdcc48bca0cb18e0f8840625f0685190bae1acf6"
+    },
+    {
+      "path": "at-mentions.md",
+      "title": "Mentions and quoting",
+      "url": "https://antigravity.google/docs/at-mentions/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/at-mentions.md",
+      "converted_from_html": false,
+      "sha256": "bcd1885301106c6675897033bc5f1c654aa629f969f4aa04ecc2cd996ac01ad6"
+    },
+    {
+      "path": "voice-mode.md",
+      "title": "Voice mode",
+      "url": "https://antigravity.google/docs/voice-mode/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/voice-mode.md",
+      "converted_from_html": false,
+      "sha256": "f05626279de8399afb79c4b633c8370cac32335238de1f39c158e973cffb21d7"
+    },
+    {
+      "path": "browser.md",
+      "title": "Browser use",
+      "url": "https://antigravity.google/docs/browser/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/browser.md",
+      "converted_from_html": false,
+      "sha256": "3289e20644e522e1bb8b5706dc9131c9d3408759b91d21892f279f8b19a62ee6"
+    },
+    {
+      "path": "projects.md",
+      "title": "Projects",
+      "url": "https://antigravity.google/docs/projects/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/projects.md",
+      "converted_from_html": false,
+      "sha256": "d497796ba7b1c6f5102bcc085a3f5d045ed162984df6ca4fdfb124e84961891b"
+    },
+    {
+      "path": "fork.md",
+      "title": "Fork conversations",
+      "url": "https://antigravity.google/docs/fork/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/fork.md",
+      "converted_from_html": false,
+      "sha256": "1887a406d79880f7898b2fb47381f243a970c293b1fb32456923074a4d19d32d"
+    },
+    {
+      "path": "search.md",
+      "title": "Search and command palette",
+      "url": "https://antigravity.google/docs/search/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/search.md",
+      "converted_from_html": false,
+      "sha256": "1dfaaabb4ce50d3ff2d1df6fca6c33e5f505cbc0de9cf33c91c61d2a03d0f187"
+    },
+    {
+      "path": "side-panel.md",
+      "title": "Side panel and Overview panel",
+      "url": "https://antigravity.google/docs/side-panel/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/side-panel.md",
+      "converted_from_html": false,
+      "sha256": "7a76919089e193aeee48036f4d9ae07443cadedfbd3d2d4fdcc8a65b3173f89c"
+    },
+    {
+      "path": "remote-agents.md",
+      "title": "Remote Agents",
+      "url": "https://antigravity.google/docs/remote-agents/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/remote-agents.md",
+      "converted_from_html": false,
+      "sha256": "e38abeec565333a2403088bfc8c284168c5197116c900282d309c80def3bfec6"
+    },
+    {
+      "path": "remote-control.md",
+      "title": "Remote Control",
+      "url": "https://antigravity.google/docs/remote-control/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/remote-control.md",
+      "converted_from_html": false,
+      "sha256": "6dae64784fafd221520f4a1ee78edfbd8576d7cbbd7813effe3eaec06e9907e6"
+    },
+    {
+      "path": "ssh.md",
+      "title": "Connect over SSH",
+      "url": "https://antigravity.google/docs/ssh/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/ssh.md",
+      "converted_from_html": false,
+      "sha256": "2bdcaba112cf4706712fba65b6c5180c5299870b4b881b68395129f8e80cbe06"
+    },
+    {
+      "path": "settings.md",
+      "title": "Settings",
+      "url": "https://antigravity.google/docs/settings/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/settings.md",
+      "converted_from_html": false,
+      "sha256": "3a9ff596ef6650a94ca4fee024d23685146a69f17ac555dd345a78806fbd900f"
+    },
+    {
+      "path": "agent-settings.md",
+      "title": "Agent settings",
+      "url": "https://antigravity.google/docs/agent-settings/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/agent-settings.md",
+      "converted_from_html": false,
+      "sha256": "25f0e70f4b6c9f39a1353181a83eba82eb8e24eaaed3e34d9452bf01866a658b"
+    },
+    {
+      "path": "artifact-review.md",
+      "title": "Artifact review",
+      "url": "https://antigravity.google/docs/artifact-review/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/artifact-review.md",
+      "converted_from_html": false,
+      "sha256": "0ab3e2dbcd0eefbb4e6317a2fbc3cced0cd87cb5783e2a6001ecff56239a7dba"
+    },
+    {
+      "path": "customization-discovery.md",
+      "title": "Customization discovery",
+      "url": "https://antigravity.google/docs/customization-discovery/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/customization-discovery.md",
+      "converted_from_html": false,
+      "sha256": "0de33b78a4d1ab24675d0d7721ea4d504ba483f4d7672aa4fa4575c9fbbcce3c"
+    },
+    {
+      "path": "mcp.md",
+      "title": "MCP",
+      "url": "https://antigravity.google/docs/mcp/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/mcp.md",
+      "converted_from_html": false,
+      "sha256": "2bec02ef31b0ccca4210b0a4f718e9e8f79a1b5b6c9c10c270dc31a56b1a0508"
+    },
+    {
+      "path": "mcp-apps.md",
+      "title": "MCP Apps",
+      "url": "https://antigravity.google/docs/mcp-apps/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/mcp-apps.md",
+      "converted_from_html": false,
+      "sha256": "fcfeba23219d62e11444b4f5ab7df6257947a63e366fa45a968fe513b95a240f"
+    },
+    {
+      "path": "skills.md",
+      "title": "Agent skills",
+      "url": "https://antigravity.google/docs/skills/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/skills.md",
+      "converted_from_html": false,
+      "sha256": "684556a74f8a51aaffb7df9809f5d5ca8372408e1ec0ac6e4ac6f32b9394e34c"
+    },
+    {
+      "path": "rules.md",
+      "title": "Rules",
+      "url": "https://antigravity.google/docs/rules/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/rules.md",
+      "converted_from_html": false,
+      "sha256": "f535ad4a1305e7fbe2d022c7f5a71fe83bd78b52d7cb3330e1cbb35dc3c07a02"
+    },
+    {
+      "path": "slash-commands.md",
+      "title": "Slash commands overview",
+      "url": "https://antigravity.google/docs/slash-commands/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/slash-commands.md",
+      "converted_from_html": false,
+      "sha256": "6b23f3bcb67322d2800af6db5342f1610568e75aa81e2728ff7d0d7936c827fb"
+    },
+    {
+      "path": "marketplace.md",
+      "title": "Marketplace",
+      "url": "https://antigravity.google/docs/marketplace/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/marketplace.md",
+      "converted_from_html": false,
+      "sha256": "58934b70842292daba5b6a9e35b61dcf288e9f7df64b10478dc79af6a3db21a4"
+    },
+    {
+      "path": "plugins.md",
+      "title": "Plugins",
+      "url": "https://antigravity.google/docs/plugins/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/plugins.md",
+      "converted_from_html": false,
+      "sha256": "9364752cf31e2a337da0457e16eb495504d4d1051673db33688af5049d05fa0b"
+    },
+    {
+      "path": "hooks.md",
+      "title": "Hooks",
+      "url": "https://antigravity.google/docs/hooks/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/hooks.md",
+      "converted_from_html": false,
+      "sha256": "c9b442c8a5d9d9a2a7f3855cc3075fdd0f3f4be1f261241973e82b005102dc7c"
+    },
+    {
+      "path": "sidecars.md",
+      "title": "Sidecars",
+      "url": "https://antigravity.google/docs/sidecars/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/sidecars.md",
+      "converted_from_html": false,
+      "sha256": "7f1e4c7f52263b94153a6991100864ee70a437ef81f0ad14b79b80f97fb6346a"
+    },
+    {
+      "path": "permissions.md",
+      "title": "Permissions",
+      "url": "https://antigravity.google/docs/permissions/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/permissions.md",
+      "converted_from_html": false,
+      "sha256": "ebcb94dfdf0da5b713800b46d2398c5e87aed69dc49dd07689c3016579d8471c"
+    },
+    {
+      "path": "sandbox.md",
+      "title": "Terminal sandbox",
+      "url": "https://antigravity.google/docs/sandbox/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/sandbox.md",
+      "converted_from_html": false,
+      "sha256": "086dbd92d0870f36fd038849aedf76dbea0f34fe28ca384e1ee29bc569758f2f"
+    },
+    {
+      "path": "review-changes.md",
+      "title": "Review changes",
+      "url": "https://antigravity.google/docs/review-changes/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/review-changes.md",
+      "converted_from_html": false,
+      "sha256": "3cda5d4f63fa3b0a0d1c198566eb3743148ff56bf1747f2883c92659e8158316"
+    },
+    {
+      "path": "jupyter-notebooks.md",
+      "title": "Jupyter notebooks",
+      "url": "https://antigravity.google/docs/jupyter-notebooks/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/jupyter-notebooks.md",
+      "converted_from_html": false,
+      "sha256": "8fb37c5296592adb22dba151177a64c540e65ec3900e29e49ee1ca600890cbfb"
+    },
+    {
+      "path": "subagents.md",
+      "title": "Custom subagents",
+      "url": "https://antigravity.google/docs/subagents/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/subagents.md",
+      "converted_from_html": false,
+      "sha256": "cd5fb8f95b65d4a47046a1a84e05e6fe2e16eb94246316a63628ff5fd90e396d"
+    },
+    {
+      "path": "commands/agy-customizations.md",
+      "title": "Customizations command (/agy-customizations)",
+      "url": "https://antigravity.google/docs/commands/agy-customizations/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/agy-customizations.md",
+      "converted_from_html": false,
+      "sha256": "bd8c0ecb754c7915b155cc22e5a70a6642fa5e3b1f0f3d0b3cc64ea700eea3d5"
+    },
+    {
+      "path": "commands/antigravity-guide.md",
+      "title": "Antigravity guide command (/antigravity-guide)",
+      "url": "https://antigravity.google/docs/commands/antigravity-guide/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/antigravity-guide.md",
+      "converted_from_html": false,
+      "sha256": "5b161c7f2cd8b966fff8021bc47184d16766891eeca5b5e3bd20f1d019f8af8f"
+    },
+    {
+      "path": "commands/automation.md",
+      "title": "Automation command (/automation)",
+      "url": "https://antigravity.google/docs/commands/automation/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/automation.md",
+      "converted_from_html": false,
+      "sha256": "69647931484a1b3c6ca17d3c92f2225596f266054f2edca7d03e84eb5fbe9e82"
+    },
+    {
+      "path": "boost.md",
+      "title": "Boost deep reasoning (/boost)",
+      "url": "https://antigravity.google/docs/boost/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/boost.md",
+      "converted_from_html": false,
+      "sha256": "51d7a36e735eb148d8f7e7dac5caa553c59e930bc2e382e08be369136a83cd58"
+    },
+    {
+      "path": "commands/browser.md",
+      "title": "Browser command (/browser)",
+      "url": "https://antigravity.google/docs/commands/browser/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/browser.md",
+      "converted_from_html": false,
+      "sha256": "866f840f67f27f4aa874c830ed31ad1a3666c3bc7c0b578935cffa0c4d9a6cea"
+    },
+    {
+      "path": "commands/btw.md",
+      "title": "Side question command (/btw)",
+      "url": "https://antigravity.google/docs/commands/btw/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/btw.md",
+      "converted_from_html": false,
+      "sha256": "61db555bb4a10f59ff4862814e65492d15c30eabf5e1505749a93ff8aac8be43"
+    },
+    {
+      "path": "commands/compact.md",
+      "title": "Compact command (/compact)",
+      "url": "https://antigravity.google/docs/commands/compact/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/compact.md",
+      "converted_from_html": false,
+      "sha256": "a296943420d10bb56cb630b84231a53a13edf6fc5109265d36a8f9d829fbeb5b"
+    },
+    {
+      "path": "commands/generative-ui.md",
+      "title": "Generative UI command (/generative_ui)",
+      "url": "https://antigravity.google/docs/commands/generative-ui/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/generative-ui.md",
+      "converted_from_html": false,
+      "sha256": "94f0ad86e5d55e7ecc0dc76f187ec614c6ece5641c35668f58f45e72f292e55d"
+    },
+    {
+      "path": "commands/goal.md",
+      "title": "Goal command (/goal)",
+      "url": "https://antigravity.google/docs/commands/goal/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/goal.md",
+      "converted_from_html": false,
+      "sha256": "0696bf6a426de4c7453cf258271ac21292707c376111b94ad17f46d6af9f0b0e"
+    },
+    {
+      "path": "commands/grill-me.md",
+      "title": "Grill me command (/grill-me)",
+      "url": "https://antigravity.google/docs/commands/grill-me/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/grill-me.md",
+      "converted_from_html": false,
+      "sha256": "be7ae190da1d415d279cfa305feed2c0fc4813290359d1a08383915080dce2f9"
+    },
+    {
+      "path": "commands/learn.md",
+      "title": "Learn command (/learn)",
+      "url": "https://antigravity.google/docs/commands/learn/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/learn.md",
+      "converted_from_html": false,
+      "sha256": "e6a66121bb79e985b4a04a6f5eecbda784c4a7196ee42d68a6b27b15174c219a"
+    },
+    {
+      "path": "commands/mcp-app-development.md",
+      "title": "MCP Apps development command (/mcp-app-development)",
+      "url": "https://antigravity.google/docs/commands/mcp-app-development/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/mcp-app-development.md",
+      "converted_from_html": false,
+      "sha256": "f040ac73534204a6c252c17a668b8668849f686de5d286b75fe045dd23dbfb42"
+    },
+    {
+      "path": "plan.md",
+      "title": "Plan (/plan)",
+      "url": "https://antigravity.google/docs/plan/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/plan.md",
+      "converted_from_html": false,
+      "sha256": "04f747802ee2cb45b2ccecdddd689399ddb390b38888c1e2871651737efee126"
+    },
+    {
+      "path": "dynamic-workflows.md",
+      "title": "Dynamic Workflows (/run-workflow)",
+      "url": "https://antigravity.google/docs/dynamic-workflows/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/dynamic-workflows.md",
+      "converted_from_html": false,
+      "sha256": "ddae30fd84cdff8828b6fff2b8e7558c6c504402b02b711c27bbb197254eeacb"
+    },
+    {
+      "path": "commands/schedule.md",
+      "title": "Schedule command (/schedule)",
+      "url": "https://antigravity.google/docs/commands/schedule/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/commands/schedule.md",
+      "converted_from_html": false,
+      "sha256": "63409a08a19ac8411df47ad4e9a3a93c6f5f79025e33d490609edd9ff6232a04"
+    },
+    {
+      "path": "swarm.md",
+      "title": "Swarm (/swarm)",
+      "url": "https://antigravity.google/docs/swarm/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/swarm.md",
+      "converted_from_html": false,
+      "sha256": "5509d3891a77a0bc759f1cba1c9211c9adcb1629d7602fb061abc1f0b0e2ad64"
+    },
+    {
+      "path": "teamwork.md",
+      "title": "Teamwork agent teams (/teamwork)",
+      "url": "https://antigravity.google/docs/teamwork/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/teamwork.md",
+      "converted_from_html": false,
+      "sha256": "c15ed0080278b318d5b6fea9b8598e7a31cc7e46af181f1f0e560b72144809fa"
+    },
+    {
+      "path": "artifacts.md",
+      "title": "Artifacts",
+      "url": "https://antigravity.google/docs/artifacts/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/artifacts.md",
+      "converted_from_html": false,
+      "sha256": "ce23b7680d6b6ac1da4532cb18b947aae1d8b969abb874f2f10bfd51f07350d3"
+    },
+    {
+      "path": "implementation-plan.md",
+      "title": "Plan",
+      "url": "https://antigravity.google/docs/implementation-plan/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/implementation-plan.md",
+      "converted_from_html": false,
+      "sha256": "ff72a19ccfbf26f063d87b088c268923c0e772f534e9021629c4225f7b64d89d"
+    },
+    {
+      "path": "walkthrough.md",
+      "title": "Walkthrough",
+      "url": "https://antigravity.google/docs/walkthrough/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/walkthrough.md",
+      "converted_from_html": false,
+      "sha256": "c6ec94e90ddfcf9994f21e41417cdd1b5b8c60daff850658fca62808d566099a"
+    },
+    {
+      "path": "screenshots.md",
+      "title": "Screenshots",
+      "url": "https://antigravity.google/docs/screenshots/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/screenshots.md",
+      "converted_from_html": false,
+      "sha256": "836560e805659623c7f279cd838469912bc85ff2812d5b6f91d9610ed448147c"
+    },
+    {
+      "path": "build-plugins.md",
+      "title": "Build plugins",
+      "url": "https://antigravity.google/docs/build-plugins/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/build-plugins.md",
+      "converted_from_html": false,
+      "sha256": "d69c49bdb78534e25aebb90d419397a3c1a5564ede22b070664d9719be033f49"
+    },
+    {
+      "path": "cli/using.md",
+      "title": "CLI settings and tips",
+      "url": "https://antigravity.google/docs/cli/using/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/using.md",
+      "converted_from_html": false,
+      "sha256": "38bc2ea87a370d214bdf4347736c97d1f6bf1ddfdaf33c2679f3a99b864f476d"
+    },
+    {
+      "path": "cli/gcli-migration.md",
+      "title": "Migration",
+      "url": "https://antigravity.google/docs/cli/gcli-migration/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/gcli-migration.md",
+      "converted_from_html": false,
+      "sha256": "f584ae9ba456cc2e5e8924aa0b2d8342c0bf9afcf0043b72804c25f3188ddc32"
+    },
+    {
+      "path": "cli/prompting.md",
+      "title": "Prompting and interaction",
+      "url": "https://antigravity.google/docs/cli/prompting/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/prompting.md",
+      "converted_from_html": false,
+      "sha256": "91182c7b150a542c66038588c629f274e9140ddb3d587688619c2a952c7a8fd3"
+    },
+    {
+      "path": "cli/headless.md",
+      "title": "Headless mode",
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/headless.md",
+      "converted_from_html": false,
+      "sha256": "903daf1140eb6a05ff6227b7e912f9a9009a92eaaa48b4c05147f32d4bfa6327"
+    },
+    {
+      "path": "cli/acp.md",
+      "title": "Agent Client Protocol (ACP)",
+      "url": "https://antigravity.google/docs/cli/acp/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/acp.md",
+      "converted_from_html": false,
+      "sha256": "559c11a5ae691fb9f7427e2e4dc7298c7ce7c1d5a63561b089373b4b966605db"
+    },
+    {
+      "path": "cli/artifacts.md",
+      "title": "Reviewing artifacts",
+      "url": "https://antigravity.google/docs/cli/artifacts/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/artifacts.md",
+      "converted_from_html": false,
+      "sha256": "246e2a656d50ce05f70aee27101e58719220fb1c3f8ad9f7bca69a7b7b5cb879"
+    },
+    {
+      "path": "cli/conversations.md",
+      "title": "Managing conversations",
+      "url": "https://antigravity.google/docs/cli/conversations/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/conversations.md",
+      "converted_from_html": false,
+      "sha256": "261475d0b2d98b0b7da4597f4de93a9f976215b44af3eab56b0a778bc019dc20"
+    },
+    {
+      "path": "cli/modes.md",
+      "title": "Choose an execution mode",
+      "url": "https://antigravity.google/docs/cli/modes/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/modes.md",
+      "converted_from_html": false,
+      "sha256": "b94d7a2ae001cd63c73d210df9c1660d43e8f38feee5d6e7c14bb729413dfb3a"
+    },
+    {
+      "path": "cli/vim-editor-mode.md",
+      "title": "Vim editor mode",
+      "url": "https://antigravity.google/docs/cli/vim-editor-mode/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/vim-editor-mode.md",
+      "converted_from_html": false,
+      "sha256": "8080e3fc76aac534d5d3421a010e298b837498f22e26af3a2bb31a5d81cb9563"
+    },
+    {
+      "path": "cli/credits.md",
+      "title": "CLI AI credits",
+      "url": "https://antigravity.google/docs/cli/credits/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/credits.md",
+      "converted_from_html": false,
+      "sha256": "2fc83269e1a485a31e58c73e1769f65345d61ce33b0ed6d2b5861dbc892aa8b6"
+    },
+    {
+      "path": "cli/statusline.md",
+      "title": "Status line customization",
+      "url": "https://antigravity.google/docs/cli/statusline/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/statusline.md",
+      "converted_from_html": false,
+      "sha256": "d181393b2525071cbe844974ec48a9807632114b31bbeaecb62d6fb3f5b1c4d4"
+    },
+    {
+      "path": "cli/title.md",
+      "title": "Terminal title customization",
+      "url": "https://antigravity.google/docs/cli/title/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/title.md",
+      "converted_from_html": false,
+      "sha256": "3f61bf00b521d07bf7bb1e3e08f90cfcc9075d2fd2b838de989a63ac382a9cbe"
+    },
+    {
+      "path": "cli/commands/agents.md",
+      "title": "Agents command (/agents)",
+      "url": "https://antigravity.google/docs/cli/commands/agents/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/agents.md",
+      "converted_from_html": false,
+      "sha256": "8abe0ca1735d0f28ce7f2d1f44036c0b0fff763612df9c7d5c7830c1e9497393"
+    },
+    {
+      "path": "cli/commands/changelog.md",
+      "title": "Changelog command (/changelog)",
+      "url": "https://antigravity.google/docs/cli/commands/changelog/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/changelog.md",
+      "converted_from_html": false,
+      "sha256": "5ab26e1309e2b2148f82142809bf399a75fa7f3fa3c95c76ced039650e113608"
+    },
+    {
+      "path": "cli/commands/codesearch.md",
+      "title": "Code search command (/codesearch)",
+      "url": "https://antigravity.google/docs/cli/commands/codesearch/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/codesearch.md",
+      "converted_from_html": false,
+      "sha256": "3c0a5571005797ea0f2e5ffb761d0a12d9e05103ca4515f6d585c35984b864b1"
+    },
+    {
+      "path": "cli/commands/context.md",
+      "title": "Context command (/context)",
+      "url": "https://antigravity.google/docs/cli/commands/context/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/context.md",
+      "converted_from_html": false,
+      "sha256": "7ec9fd693a4bc8c73832b2bbc6f0c19d2bd0ad4e63debeb7f02388f00800a389"
+    },
+    {
+      "path": "cli/commands/credits.md",
+      "title": "AI credits command (/credits)",
+      "url": "https://antigravity.google/docs/cli/commands/credits/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/credits.md",
+      "converted_from_html": false,
+      "sha256": "f4f3fffe5253b079fb4cf67bd9ba039614ad43b385d11fdfed4dd4e323899fe0"
+    },
+    {
+      "path": "cli/commands/diff.md",
+      "title": "Diff command (/diff)",
+      "url": "https://antigravity.google/docs/cli/commands/diff/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/diff.md",
+      "converted_from_html": false,
+      "sha256": "21a29018384af1fb46e55ecfa05a25051e4f5f3e9bfd0d745fb4c3f79dce7c3d"
+    },
+    {
+      "path": "cli/commands/effort.md",
+      "title": "Effort command (/effort)",
+      "url": "https://antigravity.google/docs/cli/commands/effort/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/effort.md",
+      "converted_from_html": false,
+      "sha256": "f251d6b5df8e3442d434a595fecc9ed2621ec8c6e1b5718b89d125f481602370"
+    },
+    {
+      "path": "cli/commands/permissions.md",
+      "title": "Permissions command (/permissions)",
+      "url": "https://antigravity.google/docs/cli/commands/permissions/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/permissions.md",
+      "converted_from_html": false,
+      "sha256": "231420ec4f7f52cee5533a79ddb42da072b5a1b958c40f261260bd033902e20e"
+    },
+    {
+      "path": "cli/commands/resume.md",
+      "title": "Resume command (/resume)",
+      "url": "https://antigravity.google/docs/cli/commands/resume/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/resume.md",
+      "converted_from_html": false,
+      "sha256": "f916e5cf909bcfe3c97c3d5e62e7da73b10d1b3a3527b06a1c4f2d06b22d0ed7"
+    },
+    {
+      "path": "cli/commands/statusline.md",
+      "title": "Status line command (/statusline)",
+      "url": "https://antigravity.google/docs/cli/commands/statusline/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/statusline.md",
+      "converted_from_html": false,
+      "sha256": "ffa31ff664cf386b1f6dd8a2191c6035d20503b2ad384a41fb4e198a80537e72"
+    },
+    {
+      "path": "cli/commands/title.md",
+      "title": "Window title command (/title)",
+      "url": "https://antigravity.google/docs/cli/commands/title/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/title.md",
+      "converted_from_html": false,
+      "sha256": "47eab2b7a82d30b8d113db54ed644542af0b83eac577c03d9eea29d6625d467a"
+    },
+    {
+      "path": "cli/commands/usage.md",
+      "title": "Model quotas (/usage)",
+      "url": "https://antigravity.google/docs/cli/commands/usage/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/usage.md",
+      "converted_from_html": false,
+      "sha256": "e3b77bada9f502132bb258637a3647e779aa2c5120702baffcbdbad8dbbf3e89"
+    },
+    {
+      "path": "cli/commands/voice.md",
+      "title": "Voice mode and dictation (/voice)",
+      "url": "https://antigravity.google/docs/cli/commands/voice/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/commands/voice.md",
+      "converted_from_html": false,
+      "sha256": "6ca7a0238c925c33e58e7a1b8b3013c84c0085eab7d29d6e1885f949fbc0ad8b"
+    },
+    {
+      "path": "cli/best-practices.md",
+      "title": "CLI best practices",
+      "url": "https://antigravity.google/docs/cli/best-practices/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/best-practices.md",
+      "converted_from_html": false,
+      "sha256": "56cf29ed43420723ff588a3146ee57013c8223808a7594c266160fa5a905c2b8"
+    },
+    {
+      "path": "cli/troubleshooting.md",
+      "title": "CLI troubleshooting",
+      "url": "https://antigravity.google/docs/cli/troubleshooting/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "922e825b9e6472cfc08109504f13d9dd94572030242992814f4378bbc149e2fc"
+    },
+    {
+      "path": "cli/reference.md",
+      "title": "CLI commands",
+      "url": "https://antigravity.google/docs/cli/reference/",
+      "section": [
+        "Documentation",
+        "Antigravity CLI"
+      ],
+      "source": "https://antigravity.google/docs/cli/reference.md",
+      "converted_from_html": false,
+      "sha256": "90b3c148d140323387b6b47b74c1f0c0a0b7b86a04298f1d111d2535e81cbd2c"
+    },
+    {
+      "path": "learn.md",
+      "title": "Learn overview",
+      "url": "https://antigravity.google/docs/learn/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn.md",
+      "converted_from_html": false,
+      "sha256": "d82b941fc5dde2eeaa8b370c4c53e103fa8fcc778eebf9f64209ad17be08653d"
+    },
+    {
+      "path": "learn/prompting.md",
+      "title": "Prompting and instructions",
+      "url": "https://antigravity.google/docs/learn/prompting/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/prompting.md",
+      "converted_from_html": false,
+      "sha256": "2c24656c73b6f9685411d631d8abec46d744559a517600d4ec7a4e35944353c9"
+    },
+    {
+      "path": "learn/context-and-tokens.md",
+      "title": "Context windows and tokens",
+      "url": "https://antigravity.google/docs/learn/context-and-tokens/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/context-and-tokens.md",
+      "converted_from_html": false,
+      "sha256": "4f4fa8186ec9551ebf461e4309161c549fc3bf0c38a1a6e29e365f060af2b82b"
+    },
+    {
+      "path": "learn/how-agents-work.md",
+      "title": "How AI agents work",
+      "url": "https://antigravity.google/docs/learn/how-agents-work/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/how-agents-work.md",
+      "converted_from_html": false,
+      "sha256": "d3658cec0329c39723432de6eae08516f279e3b246fced676fb583c499ce682d"
+    },
+    {
+      "path": "learn/verification-and-guardrails.md",
+      "title": "Verification and guardrails",
+      "url": "https://antigravity.google/docs/learn/verification-and-guardrails/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/verification-and-guardrails.md",
+      "converted_from_html": false,
+      "sha256": "13ae7451265f5d9909e8103d3713b461ea21ab977dd4b803c6dba396cd3b5bb5"
+    },
+    {
+      "path": "learn/choosing-a-surface.md",
+      "title": "Choosing a surface",
+      "url": "https://antigravity.google/docs/learn/choosing-a-surface/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/choosing-a-surface.md",
+      "converted_from_html": false,
+      "sha256": "dd1e63c7e8c1999b0eeb36c3893a04857f3b62e45d75955c8e910c097e79df67"
+    },
+    {
+      "path": "learn/extending-antigravity.md",
+      "title": "Extending Antigravity",
+      "url": "https://antigravity.google/docs/learn/extending-antigravity/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/extending-antigravity.md",
+      "converted_from_html": false,
+      "sha256": "a7358b044af41d538ff071c05039a2bd5b0ccf7e0114691c9730be9e8b9c284b"
+    },
+    {
+      "path": "learn/choosing-an-agent-pattern.md",
+      "title": "Choosing an agent pattern",
+      "url": "https://antigravity.google/docs/learn/choosing-an-agent-pattern/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/choosing-an-agent-pattern.md",
+      "converted_from_html": false,
+      "sha256": "2124e0ad47cc31ff72accb0bac25277f0d0ff45eb8e6924e06a240bf7ff58a6f"
+    },
+    {
+      "path": "learn/working-remotely.md",
+      "title": "Working remotely",
+      "url": "https://antigravity.google/docs/learn/working-remotely/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/working-remotely.md",
+      "converted_from_html": false,
+      "sha256": "d2f9152623eb9f06d07f0a778fce031d9a0ce743c39e1bc5174eb020d2d08189"
+    },
+    {
+      "path": "learn/permissions-and-unattended-runs.md",
+      "title": "Permissions and unattended runs",
+      "url": "https://antigravity.google/docs/learn/permissions-and-unattended-runs/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/permissions-and-unattended-runs.md",
+      "converted_from_html": false,
+      "sha256": "2a612dd5796a8f9cf457839a669ab90aa313333f5d006b2549351c38f43ea985"
+    },
+    {
+      "path": "learn/build-3d-browser-world.md",
+      "title": "Build a playable 3D browser world",
+      "url": "https://antigravity.google/docs/learn/build-3d-browser-world/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/build-3d-browser-world.md",
+      "converted_from_html": false,
+      "sha256": "4cdacbdcce791dab0198d2176c8d7a43ac4216c0a1b02fca5562fd977a32b74b"
+    },
+    {
+      "path": "learn/build-live-bouncing-ball-odds-game.md",
+      "title": "Build a live bouncing-ball odds game",
+      "url": "https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game.md",
+      "converted_from_html": false,
+      "sha256": "1ac39dab9fbaae069184126b924c74ed76229b2ef4f74c55d2d086fb2a1eb855"
+    },
+    {
+      "path": "learn/build-3d-pop-out-poster-studio.md",
+      "title": "Build a 3D pop-out poster studio",
+      "url": "https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio/",
+      "section": [
+        "Documentation",
+        "Learn"
+      ],
+      "source": "https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio.md",
+      "converted_from_html": false,
+      "sha256": "36618160eaf5e00261e8a3f30da3bd2ddcaf1b852dde0353d2dd568f91458841"
+    },
+    {
+      "path": "sdk/overview.md",
+      "title": "Antigravity SDK overview",
+      "url": "https://antigravity.google/docs/sdk/overview/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/overview.md",
+      "converted_from_html": false,
+      "sha256": "d964abed7bbba1f312a18b43b321ec593112b128584d8af4ab0582d5ecd7b278"
+    },
+    {
+      "path": "sdk/quickstart.md",
+      "title": "Quickstart",
+      "url": "https://antigravity.google/docs/sdk/quickstart/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/quickstart.md",
+      "converted_from_html": false,
+      "sha256": "cd64c1aba42bb726ae739a37fd9cbccc9bf0884ac0fca5213dd3b3203709e912"
+    },
+    {
+      "path": "sdk/authentication.md",
+      "title": "Authentication",
+      "url": "https://antigravity.google/docs/sdk/authentication/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/authentication.md",
+      "converted_from_html": false,
+      "sha256": "7ecf4247d59d9343935f6f23694fe162ddcf4b3c04f173197de8eee192fb45dc"
+    },
+    {
+      "path": "sdk/models.md",
+      "title": "Models and configuration",
+      "url": "https://antigravity.google/docs/sdk/models/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/models.md",
+      "converted_from_html": false,
+      "sha256": "4095e46ba19a24975aa90724edfd82fbe5b5a55f91e8608dff02414ec4bd643b"
+    },
+    {
+      "path": "sdk/local-models.md",
+      "title": "Local models",
+      "url": "https://antigravity.google/docs/sdk/local-models/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/local-models.md",
+      "converted_from_html": false,
+      "sha256": "7813892dc9e1dcc12e2a7917ef1122114a1a19cdd7d70ca4d4957f49e7323306"
+    },
+    {
+      "path": "sdk/personas.md",
+      "title": "Personas and instructions",
+      "url": "https://antigravity.google/docs/sdk/personas/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/personas.md",
+      "converted_from_html": false,
+      "sha256": "5f5f1e2615fc43b946fefd5579b2cb90871bd693d9e34d850e5175f2372c540a"
+    },
+    {
+      "path": "sdk/streaming.md",
+      "title": "Streaming and multimodal",
+      "url": "https://antigravity.google/docs/sdk/streaming/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/streaming.md",
+      "converted_from_html": false,
+      "sha256": "4c4dca0ed07d423cd93a6606953524a766864e32a191e4f2142eb8f4ff1c657a"
+    },
+    {
+      "path": "sdk/structured-output.md",
+      "title": "Structured output",
+      "url": "https://antigravity.google/docs/sdk/structured-output/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/structured-output.md",
+      "converted_from_html": false,
+      "sha256": "90e9a849b6b5dfce022f5d4c4cf9d9f647a6d45df4935640dc4cb4096407d6ef"
+    },
+    {
+      "path": "sdk/sessions.md",
+      "title": "Sessions and context",
+      "url": "https://antigravity.google/docs/sdk/sessions/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/sessions.md",
+      "converted_from_html": false,
+      "sha256": "feaefdef291c0dac558e66bf9dd0bd5ab2c3d41cc54e1bcbfcc8d1bfc483f040"
+    },
+    {
+      "path": "sdk/tools.md",
+      "title": "Tools and skills",
+      "url": "https://antigravity.google/docs/sdk/tools/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/tools.md",
+      "converted_from_html": false,
+      "sha256": "3cc416d4f5ad47a18bebcb47dd3628c5cca1b3663233eac78d0ff75375bdf493"
+    },
+    {
+      "path": "sdk/mcp.md",
+      "title": "MCP",
+      "url": "https://antigravity.google/docs/sdk/mcp/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/mcp.md",
+      "converted_from_html": false,
+      "sha256": "a97176c40a535988fc42ea36730ad3af4ecccaa9be61032c47746d3c826bb07a"
+    },
+    {
+      "path": "sdk/subagents.md",
+      "title": "Subagents",
+      "url": "https://antigravity.google/docs/sdk/subagents/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/subagents.md",
+      "converted_from_html": false,
+      "sha256": "86300b2d177ff11f8d874c741f6aea47f0095a8449ce8e89943ed551a94fba2c"
+    },
+    {
+      "path": "sdk/workflows.md",
+      "title": "Workflows",
+      "url": "https://antigravity.google/docs/sdk/workflows/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/workflows.md",
+      "converted_from_html": false,
+      "sha256": "c1396578b7a26eb70d03bc24bc0d1bebd63492eeefe802697b58924fb1194be7"
+    },
+    {
+      "path": "sdk/lifecycle.md",
+      "title": "Lifecycle hooks and triggers",
+      "url": "https://antigravity.google/docs/sdk/lifecycle/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/lifecycle.md",
+      "converted_from_html": false,
+      "sha256": "a7949be1bde09e08d5ce79742509fd77d6528aa281168799757549adf9c9e5db"
+    },
+    {
+      "path": "sdk/policies.md",
+      "title": "Policies and sandboxing",
+      "url": "https://antigravity.google/docs/sdk/policies/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/policies.md",
+      "converted_from_html": false,
+      "sha256": "808967410c5f6c1b759c17c7a9f2c870842c53a5166f522647d4d08ef6e53f06"
+    },
+    {
+      "path": "sdk/observability.md",
+      "title": "Observability, evals, and errors",
+      "url": "https://antigravity.google/docs/sdk/observability/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/observability.md",
+      "converted_from_html": false,
+      "sha256": "fbc897bff29783ea61c253c544f783647751eab65156bdbbfa93323a8588ee87"
+    },
+    {
+      "path": "sdk/reference.md",
+      "title": "API reference",
+      "url": "https://antigravity.google/docs/sdk/reference/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/reference.md",
+      "converted_from_html": false,
+      "sha256": "14d2aeac5d4f84d60d102850625d6c997b6fc44288aa272ce643e36f462223f6"
+    },
+    {
+      "path": "sdk/examples.md",
+      "title": "Examples",
+      "url": "https://antigravity.google/docs/sdk/examples/",
+      "section": [
+        "Documentation",
+        "Antigravity SDK"
+      ],
+      "source": "https://antigravity.google/docs/sdk/examples.md",
+      "converted_from_html": false,
+      "sha256": "f37db70941266c3c1a89ad6371594bbbc78b6681463e6817e0f842aee93f92ff"
+    },
+    {
+      "path": "ide/extensions/vscode.md",
+      "title": "Visual Studio Code",
+      "url": "https://antigravity.google/docs/ide/extensions/vscode/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/vscode.md",
+      "converted_from_html": false,
+      "sha256": "462e3740e834a1cb680c5e17e57a3a988cf40d9cf4460b44ad17fc7f1e021a55"
+    },
+    {
+      "path": "ide/extensions/visual-studio.md",
+      "title": "Visual Studio",
+      "url": "https://antigravity.google/docs/ide/extensions/visual-studio/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/visual-studio.md",
+      "converted_from_html": false,
+      "sha256": "c4261d67ec6df4a0e778009dad448d8bbfb49b1b209897e9b1b7fa9fa0096dfe"
+    },
+    {
+      "path": "ide/extensions/eclipse.md",
+      "title": "Eclipse",
+      "url": "https://antigravity.google/docs/ide/extensions/eclipse/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/eclipse.md",
+      "converted_from_html": false,
+      "sha256": "9021f75d432b6fd124daee88086120a7b890ac523b63ed4fd4a47a7ac9a85de3"
+    },
+    {
+      "path": "ide/extensions/jetbrains.md",
+      "title": "IntelliJ-based IDEs",
+      "url": "https://antigravity.google/docs/ide/extensions/jetbrains/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/jetbrains.md",
+      "converted_from_html": false,
+      "sha256": "4a1a2a41f4ef2e27c5f7a55f2d886b239153f065cb66ee1b22c29464045a4aa5"
+    },
+    {
+      "path": "ide/extensions/android-studio.md",
+      "title": "Android Studio",
+      "url": "https://antigravity.google/docs/ide/extensions/android-studio/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/android-studio.md",
+      "converted_from_html": false,
+      "sha256": "082b13c780fc362abbad227fa0023d16a5db7cad1d0068c329646002ca4c60a9"
+    },
+    {
+      "path": "ide/extensions/zed.md",
+      "title": "Zed",
+      "url": "https://antigravity.google/docs/ide/extensions/zed/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/zed.md",
+      "converted_from_html": false,
+      "sha256": "e510c954466e5369f34162ff7aa1dd383cb491b3cca6aadf2f7c7c42280f182e"
+    },
+    {
+      "path": "ide/extensions/xcode.md",
+      "title": "Xcode",
+      "url": "https://antigravity.google/docs/ide/extensions/xcode/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/xcode.md",
+      "converted_from_html": false,
+      "sha256": "1d59af968e6247d61a1aadf2820fa3ffc355cf35ae74fb9b86b2b9ab9cc802df"
+    },
+    {
+      "path": "ide/extensions/acp.md",
+      "title": "Other editors (ACP)",
+      "url": "https://antigravity.google/docs/ide/extensions/acp/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/extensions/acp.md",
+      "converted_from_html": false,
+      "sha256": "91947472bf18a5c21e94cc55fa6ea36e2a4f0af3762a5923d1513234d31bba0c"
+    },
+    {
+      "path": "ide/tab.md",
+      "title": "Tab",
+      "url": "https://antigravity.google/docs/ide/tab/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/tab.md",
+      "converted_from_html": false,
+      "sha256": "dda3fa6a2d8be4005dae965fe7ed3b02a50efe19d9f3e8d4571b62a68c21c88b"
+    },
+    {
+      "path": "ide/agent-side-panel.md",
+      "title": "Side panel",
+      "url": "https://antigravity.google/docs/ide/agent-side-panel/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/agent-side-panel.md",
+      "converted_from_html": false,
+      "sha256": "5ce91cbc5acdb2b7bb2b7f8dc44e87ac0c7caef7f48556cbab60e95d54e36548"
+    },
+    {
+      "path": "ide/review-changes-editor.md",
+      "title": "Review changes in the editor",
+      "url": "https://antigravity.google/docs/ide/review-changes-editor/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/review-changes-editor.md",
+      "converted_from_html": false,
+      "sha256": "fbc4c88e400098127e966385f394c38f98a7187bcb4594b5d530ea21aa286f69"
+    },
+    {
+      "path": "ide/browser-recordings.md",
+      "title": "Browser recordings",
+      "url": "https://antigravity.google/docs/ide/browser-recordings/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/browser-recordings.md",
+      "converted_from_html": false,
+      "sha256": "2122cbd53835c7f7f763657e2c1676b170c7864d951e0b66eea262ca4184d6e0"
+    },
+    {
+      "path": "ide/browser.md",
+      "title": "Overview",
+      "url": "https://antigravity.google/docs/ide/browser/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/browser.md",
+      "converted_from_html": false,
+      "sha256": "33a3eaed69fea66366a047c9be8df44f0fb8ec11eb69cdc630e9976476b5a4f1"
+    },
+    {
+      "path": "ide/allowlist-denylist.md",
+      "title": "Allowlist and denylist",
+      "url": "https://antigravity.google/docs/ide/allowlist-denylist/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/allowlist-denylist.md",
+      "converted_from_html": false,
+      "sha256": "791d180725da5bc587522cd79b442d77aa5ae23cecbf51942d98bc020148d3b4"
+    },
+    {
+      "path": "ide/separate-chrome-profile.md",
+      "title": "Chrome profile",
+      "url": "https://antigravity.google/docs/ide/separate-chrome-profile/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/separate-chrome-profile.md",
+      "converted_from_html": false,
+      "sha256": "1f0ba536daaf5cb20a820d7d114ba784f38988cb3bea13c3a6b90100011c43c3"
+    },
+    {
+      "path": "ide/workflows.md",
+      "title": "Workflows",
+      "url": "https://antigravity.google/docs/ide/workflows/",
+      "section": [
+        "Documentation",
+        "Antigravity for IDEs"
+      ],
+      "source": "https://antigravity.google/docs/ide/workflows.md",
+      "converted_from_html": false,
+      "sha256": "a4369cc247c9a18603810f659ec71de3a49c185954fc5bc250d85dc0b2eea295"
+    },
+    {
+      "path": "migration/claude-code.md",
+      "title": "Migrate from Claude Code",
+      "url": "https://antigravity.google/docs/migration/claude-code/",
+      "section": [
+        "Documentation",
+        "Migration"
+      ],
+      "source": "https://antigravity.google/docs/migration/claude-code.md",
+      "converted_from_html": false,
+      "sha256": "2dc627c1ce6bfbd840a6b737b4479aa3ed04509c1d5199149b1367b54d629873"
+    },
+    {
+      "path": "migration/codex.md",
+      "title": "Migrate from Codex",
+      "url": "https://antigravity.google/docs/migration/codex/",
+      "section": [
+        "Documentation",
+        "Migration"
+      ],
+      "source": "https://antigravity.google/docs/migration/codex.md",
+      "converted_from_html": false,
+      "sha256": "2669246df52cfc217582663fc0ea3ace66a6de5c3f9dc67fb2ac2f82f2a5a885"
+    },
+    {
+      "path": "migration/cursor.md",
+      "title": "Migrate from Cursor",
+      "url": "https://antigravity.google/docs/migration/cursor/",
+      "section": [
+        "Documentation",
+        "Migration"
+      ],
+      "source": "https://antigravity.google/docs/migration/cursor.md",
+      "converted_from_html": false,
+      "sha256": "c9f72772528b01dcba3b70f65a3e1f1e38277a372a7b134dc61c68ef5fd3a1f2"
+    },
+    {
+      "path": "firebase-studio-migration.md",
+      "title": "Firebase Studio migration",
+      "url": "https://antigravity.google/docs/firebase-studio-migration/",
+      "section": [
+        "Documentation",
+        "Migration"
+      ],
+      "source": "https://antigravity.google/docs/firebase-studio-migration.md",
+      "converted_from_html": false,
+      "sha256": "ef6e15c7923c381d21aec62310413264264dc660e7597ab946e4bd421b71d198"
+    },
+    {
+      "path": "migration/workflows-to-skills.md",
+      "title": "Workflows to skills migration",
+      "url": "https://antigravity.google/docs/migration/workflows-to-skills/",
+      "section": [
+        "Documentation",
+        "Migration"
+      ],
+      "source": "https://antigravity.google/docs/migration/workflows-to-skills.md",
+      "converted_from_html": false,
+      "sha256": "82f35e3b0fb0547e9545b80cd0288eb46b78114ea91cd2c8438f775567f74b86"
+    },
+    {
+      "path": "enterprise.md",
+      "title": "Enterprise",
+      "url": "https://antigravity.google/docs/enterprise/",
+      "section": [
+        "Documentation",
+        "Enterprise"
+      ],
+      "source": "https://antigravity.google/docs/enterprise.md",
+      "converted_from_html": false,
+      "sha256": "d4cd99e5c060cecab054fa511f05744fdc536db656bd3f4668879dce34c2839f"
+    },
+    {
+      "path": "workspace.md",
+      "title": "Google Workspace accounts",
+      "url": "https://antigravity.google/docs/workspace/",
+      "section": [
+        "Documentation",
+        "Workspace"
+      ],
+      "source": "https://antigravity.google/docs/workspace.md",
+      "converted_from_html": false,
+      "sha256": "141ea79e9862ab5401a738358e4f7326fb439f9e2455132ecc3eaa09418c35b7"
+    },
+    {
+      "path": "pay-as-you-go.md",
+      "title": "Pay as you go",
+      "url": "https://antigravity.google/docs/pay-as-you-go/",
+      "section": [
+        "Documentation",
+        "Pay as you go"
+      ],
+      "source": "https://antigravity.google/docs/pay-as-you-go.md",
+      "converted_from_html": false,
+      "sha256": "8bb35251ac14e480cd74e26492c77a68285e4724cee01a0107b246f9996b0ba0"
+    },
+    {
+      "path": "plans.md",
+      "title": "Plans",
+      "url": "https://antigravity.google/docs/plans/",
+      "section": [
+        "Documentation",
+        "Plans"
+      ],
+      "source": "https://antigravity.google/docs/plans.md",
+      "converted_from_html": false,
+      "sha256": "7a058300be0a539ed24d3fafdbd4eff6c7c5200f8a66a3b912ac12f4435708ca"
+    },
+    {
+      "path": "faq.md",
+      "title": "FAQ",
+      "url": "https://antigravity.google/docs/faq/",
+      "section": [
+        "Documentation",
+        "FAQ"
+      ],
+      "source": "https://antigravity.google/docs/faq.md",
+      "converted_from_html": false,
+      "sha256": "b29231646a44d504f8b1103f3e4b9888d0a268fabed3483bfac1ef28d1b2d01b"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "slug": "gemini-cli",
+  "type": "git",
+  "source": "https://github.com/google-gemini/gemini-cli",
+  "commit": "81ea1a3773fed80923b76216932029b870e5c81b",
+  "updated": "2026-12-10T21:38:45+00:00",
+  "content_hash": "224b3bd4946036a79bf5d8f2faf54930424d5fb8225836d95c2ce04dbd99a4e3",
+  "pages": 96,
+  "failed": [],
+  "files": [
+    {
+      "path": "admin/enterprise-controls.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/admin/enterprise-controls.md",
+      "sha256": "ee86880b717cca667e55b25f7e955f02517f3740667949ae0137f14c0f4744f6"
+    },
+    {
+      "path": "behavioral-evals.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/behavioral-evals.md",
+      "sha256": "158f67da4fd2a5ba5ec4f8165040f0bf16f89959af67545783bef1fbcdfae836"
+    },
+    {
+      "path": "changelogs/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/changelogs/index.md",
+      "sha256": "e02b5e4230c5ba41ffcce104f8dc45d9de1bc4e2b4ba394bf5467bcae3d1317a"
+    },
+    {
+      "path": "changelogs/latest.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/changelogs/latest.md",
+      "sha256": "af5232f0e2eec7d10c8bbcdf9edc26eeaca748260f95dc08bb8ce2210e76cd74"
+    },
+    {
+      "path": "changelogs/preview.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/changelogs/preview.md",
+      "sha256": "d6011ad349603c2b772cb6fc81f038592bd626610b71cc3da51cab4f2d29b93d"
+    },
+    {
+      "path": "cli/acp-mode.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/acp-mode.md",
+      "sha256": "37166e96d1ab6c43400b7c7acaf14604895ac725b85b6130de4af1edb839e535"
+    },
+    {
+      "path": "cli/auto-memory.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/auto-memory.md",
+      "sha256": "232133c2568ca86323415901f2648147f65ac85751c8aa1ea07cb9d7b6d1a588"
+    },
+    {
+      "path": "cli/checkpointing.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/checkpointing.md",
+      "sha256": "cb4261f5390134e586459de23a1fef62d2741d9e0c0b3ca1c1372c629e8a89af"
+    },
+    {
+      "path": "cli/cli-reference.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/cli-reference.md",
+      "sha256": "ec376db5857fe8dda715ce38575370c33aa03390925b2d7024f0642021525545"
+    },
+    {
+      "path": "cli/creating-skills.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/creating-skills.md",
+      "sha256": "244e992d0a504bf54e92679291d30fdbe6a2e98f960a19bcb75ee928e3960385"
+    },
+    {
+      "path": "cli/custom-commands.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/custom-commands.md",
+      "sha256": "d0a7dacc329cfb6055195b066e70e6c75cfce280e626101bad14f4d1907a7e83"
+    },
+    {
+      "path": "cli/enterprise.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/enterprise.md",
+      "sha256": "7746f5b5fe388abc17c83e2d54a04102120ca0969d775fdd7578f013b9cb386c"
+    },
+    {
+      "path": "cli/gemini-ignore.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/gemini-ignore.md",
+      "sha256": "21cf247e9066355a3ec1130097e3aaa6ec7065a95d1b52c623e7e46d975253cc"
+    },
+    {
+      "path": "cli/gemini-md.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/gemini-md.md",
+      "sha256": "d00eeaef22453de4756a9862d8467750f772e239c4ee9b6f755709429b47c2cf"
+    },
+    {
+      "path": "cli/generation-settings.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/generation-settings.md",
+      "sha256": "06d1a138349ec1c97202936557042c87de992e729268cda82c7f83d6b3356a3f"
+    },
+    {
+      "path": "cli/git-worktrees.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/git-worktrees.md",
+      "sha256": "3c2cec491f0134509b431eaebd8e7d036efd49edea900f546c917a7479a13150"
+    },
+    {
+      "path": "cli/headless.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/headless.md",
+      "sha256": "42718e00f5acac2ab039091fab282ed9b3d992ae9f49afc64ec7636fbf6fa6ec"
+    },
+    {
+      "path": "cli/model-routing.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/model-routing.md",
+      "sha256": "7e7cc3785ea30a59481d155c6f3c09299b1fa13d57fb982b555852c5bd960141"
+    },
+    {
+      "path": "cli/model-steering.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/model-steering.md",
+      "sha256": "81817458cdae634a539ada9539b95fce258289502aa226422eab7bbd8f9df545"
+    },
+    {
+      "path": "cli/model.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/model.md",
+      "sha256": "11ab3a82c4e8212c693ef5f20c43ff82def58703563150ba127163fb10b9ac51"
+    },
+    {
+      "path": "cli/notifications.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/notifications.md",
+      "sha256": "cc07054bf15d52359f1d7785d09d7b13accb50b6d84416e56ff28f467667e4b3"
+    },
+    {
+      "path": "cli/plan-mode.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/plan-mode.md",
+      "sha256": "373ead37591eff0fc5b6280cd9ec96244ea48acc1307ba3673c03d9e808d41cc"
+    },
+    {
+      "path": "cli/rewind.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/rewind.md",
+      "sha256": "ed3e2ea2d3f021b1acf38acab2ed06cdc3f27d2649b794076551498a13071165"
+    },
+    {
+      "path": "cli/sandbox.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/sandbox.md",
+      "sha256": "e916b37d7ea09a788bfab68ba06f4dc79e4f7f498b1cd95ee47d99d4622ab2df"
+    },
+    {
+      "path": "cli/session-management.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/session-management.md",
+      "sha256": "849204da2c2151de46a39764f0cc92bb7eaac43262051467388d254f671a92fe"
+    },
+    {
+      "path": "cli/settings.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/settings.md",
+      "sha256": "f20e3dfa2c27974be9d2200a5d0f6804e45b09b90810b432ca9bebec9fc355e2"
+    },
+    {
+      "path": "cli/skills-best-practices.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/skills-best-practices.md",
+      "sha256": "a064fd7fb55eab56d44e74b7367ad122f93a2f48fdfa5442e658ff3ba07d34f0"
+    },
+    {
+      "path": "cli/skills.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/skills.md",
+      "sha256": "51e8573ef4c068dbdef5f73bd665c47ab16718aefe4edba365fe333b2d85f96d"
+    },
+    {
+      "path": "cli/system-prompt.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/system-prompt.md",
+      "sha256": "46d42b94733e625d548b3022d99a3a01211ae6f73e7554413e9da45444528241"
+    },
+    {
+      "path": "cli/telemetry.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/telemetry.md",
+      "sha256": "c731cf1f5403c2164f1164dc1c9581782e324c16cc6c4fedb51716978d45c133"
+    },
+    {
+      "path": "cli/themes.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/themes.md",
+      "sha256": "26534e17560745897a44482a20844cae592e945e3a77fb8fd741b384fe7d4433"
+    },
+    {
+      "path": "cli/token-caching.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/token-caching.md",
+      "sha256": "0cd2b222377c8874b7cb4e52fc8f61e198643e716aea987855d0d4780ad54f12"
+    },
+    {
+      "path": "cli/trusted-folders.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/trusted-folders.md",
+      "sha256": "11e98654dc371c1fe79625c7b330b9b366992c6f957f32e059d8292d42afd87a"
+    },
+    {
+      "path": "cli/tutorials/automation.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/automation.md",
+      "sha256": "a5e815ce9cafc808f92a05dc92672b2c553edd1aae395ea873c1abfd41268ebd"
+    },
+    {
+      "path": "cli/tutorials/file-management.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/file-management.md",
+      "sha256": "bc2d4b7e25b4ad34f78061a7ffb43f149f6e3afa5f3281c46882e6eb0f753342"
+    },
+    {
+      "path": "cli/tutorials/mcp-setup.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/mcp-setup.md",
+      "sha256": "9a4633c905689c79d06e1e3fe59236ccc76010bce5ef6da38b0ff41e5f14a4b0"
+    },
+    {
+      "path": "cli/tutorials/memory-management.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/memory-management.md",
+      "sha256": "3d745a89d9f455a458af2561002612270628ce6acb4af8364b4d1f614d32ff9c"
+    },
+    {
+      "path": "cli/tutorials/plan-mode-steering.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/plan-mode-steering.md",
+      "sha256": "b0f94afa0966740c08a346cac5660882fcc30ad60361d75e64faab4b0cf0c2a5"
+    },
+    {
+      "path": "cli/tutorials/session-management.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/session-management.md",
+      "sha256": "a14b362df736246a99019504996507dcca7d0af5715cb5321a5891bf79fbb0b5"
+    },
+    {
+      "path": "cli/tutorials/shell-commands.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/shell-commands.md",
+      "sha256": "66a496e97d82605e11475ac0379ede83ec49f2fe5c0c22301cde61a87284a2df"
+    },
+    {
+      "path": "cli/tutorials/skills-getting-started.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/skills-getting-started.md",
+      "sha256": "111e8bfa1b99c2d2e2728864d092728334f73eb4fc9ce2998f6cf6ba3ca1c167"
+    },
+    {
+      "path": "cli/tutorials/task-planning.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/task-planning.md",
+      "sha256": "c04a41a1ee7c3e2de39fbb671abc9925c9403615a3de8606e9d3815f0ae3b794"
+    },
+    {
+      "path": "cli/tutorials/web-tools.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/tutorials/web-tools.md",
+      "sha256": "72b60e4b4a2b99e3b33230c4e496e5fec0ff9424d0145bc447dc6c257197d8c2"
+    },
+    {
+      "path": "cli/using-agent-skills.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/cli/using-agent-skills.md",
+      "sha256": "17ba498a64dd181f9cb74e1039b06c4e8940cc17bb0970e275c318acaad5bc41"
+    },
+    {
+      "path": "core/gemma-setup.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/core/gemma-setup.md",
+      "sha256": "39a8e3db8f99a0f72a9e926d92254ad16c10f3d1e57a3007ba135f67493dc6ed"
+    },
+    {
+      "path": "core/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/core/index.md",
+      "sha256": "38fc5c42dcd681285c59e4915333d6db84a66ce6b322fd71806f53fcb6e93fb3"
+    },
+    {
+      "path": "core/local-model-routing.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/core/local-model-routing.md",
+      "sha256": "a0746424a484dbcb0952db3c775d6e0b30399a3f3837b7f36a306ea4c8ee62ed"
+    },
+    {
+      "path": "core/remote-agents.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/core/remote-agents.md",
+      "sha256": "8dd736d4ad31ffdb3ef8736746da31935b00fffaa37de07408827bf36d6fc2aa"
+    },
+    {
+      "path": "core/subagents.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/core/subagents.md",
+      "sha256": "1a1b38993a2f5c6e16afda1914974a86274e73fac90e3ab62334d45e34bf7849"
+    },
+    {
+      "path": "examples/proxy-script.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/examples/proxy-script.md",
+      "sha256": "365fdeb71a8baf51b4793df6ab9a71e5fe6e6a99a5f2372c8660d0525352e8ba"
+    },
+    {
+      "path": "extensions/best-practices.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/extensions/best-practices.md",
+      "sha256": "ea5d066016310aa7cc20b00f8d717feb0f815649d0f40b7cd0b9550dfe273bab"
+    },
+    {
+      "path": "extensions/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/extensions/index.md",
+      "sha256": "ba0bfc2f0dde9d780e29ad2b37446eeeff7c760052682c0f25e592a02bbffecf"
+    },
+    {
+      "path": "extensions/reference.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/extensions/reference.md",
+      "sha256": "edca6ccd04e7134f313c7acbe8496694e548a64923d65db5bbe6aa300fa3f0c5"
+    },
+    {
+      "path": "extensions/releasing.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/extensions/releasing.md",
+      "sha256": "d9383a90f8a5c663b6d9361ce26e8964b1add8ec9b95703f8c95867ea592fd17"
+    },
+    {
+      "path": "extensions/writing-extensions.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/extensions/writing-extensions.md",
+      "sha256": "f298c787f9ba4173fd288fab86d1686c2982e7dda5e1651ca93435fea91d986f"
+    },
+    {
+      "path": "get-started/authentication.mdx",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/get-started/authentication.mdx",
+      "sha256": "e6e1a9926a41db771e648a9ad5f5756313a55b45880653c7e44e1d44c3dcf209"
+    },
+    {
+      "path": "get-started/gemini-3.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/get-started/gemini-3.md",
+      "sha256": "c8912d310b801f86e8b59f00e35dfbb439e49f66538aad39605f12ef1bebc0f0"
+    },
+    {
+      "path": "get-started/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/get-started/index.md",
+      "sha256": "c74c971c45e16021738e66ac89766e7c4ea43dee69996780df6238616c0beb51"
+    },
+    {
+      "path": "get-started/installation.mdx",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/get-started/installation.mdx",
+      "sha256": "ec1cc36ade6cc1590fecc6029fbf190922ad42b5d93ebbec04d0466304359901"
+    },
+    {
+      "path": "hooks/best-practices.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/hooks/best-practices.md",
+      "sha256": "7d9ba054f3b227ced18db33f184da0eec9117966093a30dadbce15b75a6d79e2"
+    },
+    {
+      "path": "hooks/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/hooks/index.md",
+      "sha256": "3d3eed03c5394c59e91d714f94015735a9697bef4d7c84796d8d6302b16a640c"
+    },
+    {
+      "path": "hooks/reference.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/hooks/reference.md",
+      "sha256": "364515de43fc563cd8579bad99f145b1e37a1043739c83ed8a76245095c9ee27"
+    },
+    {
+      "path": "hooks/writing-hooks.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/hooks/writing-hooks.md",
+      "sha256": "de4d2d8920ddf40354562b335921933287faaa8b6db10ba053b727081039afee"
+    },
+    {
+      "path": "ide-integration/ide-companion-spec.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/ide-integration/ide-companion-spec.md",
+      "sha256": "4380304838f65c5a53f38456967853acc3ff0f5771898ab2e5ba3224924f0331"
+    },
+    {
+      "path": "ide-integration/index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/ide-integration/index.md",
+      "sha256": "f64abac0a339b47599272ccf0d0eb4a42d72ecf1b77af433b1f45cb763d3f661"
+    },
+    {
+      "path": "index.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/index.md",
+      "sha256": "a99fc6bf1c1ba19c6de5fdfd6470982bd8746ad6d0153e8d07d96d3957921e5d"
+    },
+    {
+      "path": "integration-tests.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/integration-tests.md",
+      "sha256": "1939abc1f2b7aedbc7184132a1467cbc929cf3b674856a478357a5b051b4ed06"
+    },
+    {
+      "path": "issue-and-pr-automation.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/issue-and-pr-automation.md",
+      "sha256": "faf0360d6e7e8c6d48cbe1b80f712e22e02e8961daf36f517b3a85e79b4a35a9"
+    },
+    {
+      "path": "local-development.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/local-development.md",
+      "sha256": "80cf294a2a9d4e33ae6178c80b8d667134050ab81c9744f5097c3433db672b0b"
+    },
+    {
+      "path": "npm.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/npm.md",
+      "sha256": "2ee05cabd896a5e3bc9e37b57e3d5fd61e8cdf30a10baa746ca7e69ea41c86c3"
+    },
+    {
+      "path": "reference/commands.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/commands.md",
+      "sha256": "f0305d17efd8ccf060019968e9d63bf07e0ddf56750a373c0380ab12f43c7884"
+    },
+    {
+      "path": "reference/configuration.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/configuration.md",
+      "sha256": "60ad56fd811e8af682deec6da7d64355fe208b511bc62dc554bec7812dde5c3c"
+    },
+    {
+      "path": "reference/keyboard-shortcuts.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/keyboard-shortcuts.md",
+      "sha256": "ebce6750916d66c587fa9370d2d98ee6948de936463bb2db02cc121ef8411648"
+    },
+    {
+      "path": "reference/memport.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/memport.md",
+      "sha256": "eb2737b49776e97e5b967114c50150d42d7c45606c0fbccc24b9bc8d8ab6da11"
+    },
+    {
+      "path": "reference/policy-engine.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/policy-engine.md",
+      "sha256": "147bb923c0612db51e02f34b89aac4583efb291616903f80699fe07e226eae81"
+    },
+    {
+      "path": "reference/tools.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/reference/tools.md",
+      "sha256": "24f63ba1a361baca3e3141cf059751b8b6218d06c0145516db41967bcbac0b31"
+    },
+    {
+      "path": "release-confidence.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/release-confidence.md",
+      "sha256": "f514bbe0a116a40410983647f57ee2e7dae527791d756a8e62c37f4efd0d1999"
+    },
+    {
+      "path": "releases.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/releases.md",
+      "sha256": "c50335efe3dce02254275e113e5c380848b5d62e2ca0058e89e58548584e7059"
+    },
+    {
+      "path": "resources/faq.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/resources/faq.md",
+      "sha256": "74928afb51ad73cf1170edebf68f5782ed829e1ef2e69f36dd679a594ac51070"
+    },
+    {
+      "path": "resources/quota-and-pricing.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/resources/quota-and-pricing.md",
+      "sha256": "b843e3c26e76f53e3a667d86c9b0bde92dcfb7ebadc0a7924f75979eaf3428e4"
+    },
+    {
+      "path": "resources/tos-privacy.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/resources/tos-privacy.md",
+      "sha256": "522e2c6fc73f4d736c13118e4ef1bd4e9ce48b2562ec385bac4c53d145b2c073"
+    },
+    {
+      "path": "resources/troubleshooting.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/resources/troubleshooting.md",
+      "sha256": "2d11eec3cf098af919a97c87cc3ecd313bd9e6ac9b7df2b706b21e052413f784"
+    },
+    {
+      "path": "resources/uninstall.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/resources/uninstall.md",
+      "sha256": "839d715ea05f2cd14c2b008bff070c60a39627bdc4faf59f5bde29d4c9169117"
+    },
+    {
+      "path": "tools/activate-skill.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/activate-skill.md",
+      "sha256": "90abfd1b806a09c086c46eb17115636d81167850e1e5e1556062aa380d7fb30c"
+    },
+    {
+      "path": "tools/ask-user.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/ask-user.md",
+      "sha256": "0783a882a536c095a0d1600515192b79b89c15a1f5635bfeaaba8cc591fc0084"
+    },
+    {
+      "path": "tools/file-system.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/file-system.md",
+      "sha256": "bcdf392eddc135811976d045f19f8a2d782003fa528add7c98f3a6e59a97ef3b"
+    },
+    {
+      "path": "tools/internal-docs.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/internal-docs.md",
+      "sha256": "ff2712ba8a9af421fa36d0095ad7ff8b59b6564a4a47875a4727939474501283"
+    },
+    {
+      "path": "tools/mcp-resources.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/mcp-resources.md",
+      "sha256": "afd0283a49c6f585a6f43885f39fdd833aa543b8b0e12356facc3ead49c9d237"
+    },
+    {
+      "path": "tools/mcp-server.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/mcp-server.md",
+      "sha256": "eefc3908a2b3be60ce7c2ef5c26a7fb0261712104d28071a4554e3d585f4c6ed"
+    },
+    {
+      "path": "tools/memory.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/memory.md",
+      "sha256": "f441a575c49c629875423e76476454f24e5bee8e9aa71a8453f0993e310f54e1"
+    },
+    {
+      "path": "tools/planning.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/planning.md",
+      "sha256": "cf7e5c9d383c2912858cd8ae61edd818ed8a7634c1cbaf465dc0b0ce08fda119"
+    },
+    {
+      "path": "tools/shell.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/shell.md",
+      "sha256": "21fd8bb33ccbdb7ea149f4aa53505df343fce8a07eaf1cd7edccafc32d9d70e9"
+    },
+    {
+      "path": "tools/todos.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/todos.md",
+      "sha256": "ac1f3d58ea3bad6bc78ac958d39fa3345a6268fb6343a58a7b330db573ee5e67"
+    },
+    {
+      "path": "tools/tracker.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/tracker.md",
+      "sha256": "c06f28126df09d9dfefed8b40534bc48f2cba293babe5ce3f7fc5d4db1e9bb89"
+    },
+    {
+      "path": "tools/web-fetch.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/web-fetch.md",
+      "sha256": "1881535b18fc9786f5e3afd74c066161296fc9b1086dfcef4e6087891cf17b9e"
+    },
+    {
+      "path": "tools/web-search.md",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/docs/tools/web-search.md",
+      "sha256": "3f528d5410cba40e0816e28497c3d13e7b5443c5c6002808c054fbce4f5b6908"
+    }
+  ]
+}

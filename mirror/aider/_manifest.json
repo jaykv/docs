@@ -1,0 +1,432 @@
+{
+  "slug": "aider",
+  "type": "git",
+  "source": "https://github.com/Aider-AI/aider",
+  "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "updated": "2026-12-10T21:38:54+00:00",
+  "content_hash": "deb6746524fb58aff54f3f94a152a53a04cefc069ed20ef2831b46bb675e374b",
+  "pages": 84,
+  "failed": [],
+  "files": [
+    {
+      "path": "benchmarks-0125.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/benchmarks-0125.md",
+      "sha256": "c20592e5d0592eccd93912beabda8097da2dc996d8d515af887f70de328281ea"
+    },
+    {
+      "path": "benchmarks-1106.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/benchmarks-1106.md",
+      "sha256": "75ed7cba97f943d2793524ba8300be0c7b83ffe3f20d2f22030da34def8fa71e"
+    },
+    {
+      "path": "benchmarks-speed-1106.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/benchmarks-speed-1106.md",
+      "sha256": "376fccf9563eb92dcea1648f31687847396fff02516bbc49d3234478a2691149"
+    },
+    {
+      "path": "benchmarks.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/benchmarks.md",
+      "sha256": "9a51e7200f672b532c9ebbf177646ac453ebe0dc35cff754c13f28c65c6aa521"
+    },
+    {
+      "path": "config/adv-model-settings.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/adv-model-settings.md",
+      "sha256": "6928be820df0d60f744d5b6648f0dd69015a52cd8c371bc616e2b4b2988ea7e5"
+    },
+    {
+      "path": "config/aider_conf.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/aider_conf.md",
+      "sha256": "49df94133a2eac6efc2d357ee72032121d2db9a922d1ef0698046fdd3d65670d"
+    },
+    {
+      "path": "config/api-keys.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/api-keys.md",
+      "sha256": "b8e51df68111bd837a5732ad72c8ee9ffeedb61d7901811f44c2574f935ed0a5"
+    },
+    {
+      "path": "config/dotenv.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/dotenv.md",
+      "sha256": "0088c14766a379c2328a53dd380b6aed5d406ae446ec0ee12c29fd51b704cc92"
+    },
+    {
+      "path": "config/editor.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/editor.md",
+      "sha256": "4a12477d185ed449f9f6899929c8c5a6b10b7fce45eedf1274f87d97dcb5acd9"
+    },
+    {
+      "path": "config/model-aliases.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/model-aliases.md",
+      "sha256": "51d047e123ee0a8adfe38f52f4096dbbdfcabb5efea7302b775854aeefdf115f"
+    },
+    {
+      "path": "config/options.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/options.md",
+      "sha256": "6bd20c611865ab5060165c6e991bfa6cea2e049ffd9dec89dcd5442f11f94610"
+    },
+    {
+      "path": "config/reasoning.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/reasoning.md",
+      "sha256": "a05be33d706c4eaa63b75405bc907f03e016538fcfdd2600b7f103d7c33f03d0"
+    },
+    {
+      "path": "config.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config.md",
+      "sha256": "18092253c01f6160a745d870dca18e89e0b7d2953f4d94376be2e6cda7b7213f"
+    },
+    {
+      "path": "ctags.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/ctags.md",
+      "sha256": "9dd05206d2f42f935d7c1463b541649b9a258cfb293ede7a11735f8d96e61039"
+    },
+    {
+      "path": "faq.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/faq.md",
+      "sha256": "47863a87759edff06740c20f8a606e8a16cf7bca00bd3c966d917b4b9a296239"
+    },
+    {
+      "path": "git.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/git.md",
+      "sha256": "1469e351b879780852b550b3b1d702d26cba36e2a7738b3613e2577441bbcf8c"
+    },
+    {
+      "path": "index.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/index.md",
+      "sha256": "274a87d1ef50f7c1ed9d9a2cd22ac16fc3a56535cfb72e9e4c5f0930f58ca463"
+    },
+    {
+      "path": "install/codespaces.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/install/codespaces.md",
+      "sha256": "6ba394b6f507907b8cd326f959584e302582f9760b91aa3ce9ee9b7b51ece853"
+    },
+    {
+      "path": "install/docker.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/install/docker.md",
+      "sha256": "24d9f59dc8626699b87438d43706d694a37f42128f5577f553ab12455761a32c"
+    },
+    {
+      "path": "install/optional.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/install/optional.md",
+      "sha256": "b52b739fdc33a9de4f6b148c87391f5b66e87ff877aaadf65ea15359ca50435d"
+    },
+    {
+      "path": "install/replit.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/install/replit.md",
+      "sha256": "6323a4b2dcfb1aff57dd4a6b4c3561d61e1d43f6585b0faa0f28f27c86bc0318"
+    },
+    {
+      "path": "install.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/install.md",
+      "sha256": "e82f091f30c3a6e6257a182ee94c95185c3eac6c67bbc21ceffa2f8524827738"
+    },
+    {
+      "path": "languages.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/languages.md",
+      "sha256": "c0aef9601f169e2410792bce5b9dc7dae5435c479ce016ea63a0123d1b948d13"
+    },
+    {
+      "path": "leaderboards/by-release-date.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/by-release-date.md",
+      "sha256": "0ca74c859d18fb679904e22af19f414de2e187996591a562ab94eaba5707646e"
+    },
+    {
+      "path": "leaderboards/contrib.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/contrib.md",
+      "sha256": "40379351b5000bb48b379ea18a63cc1c135b1dae0d0d99372b541efee6c577e5"
+    },
+    {
+      "path": "leaderboards/edit.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/edit.md",
+      "sha256": "92b578539a3421f0f79e3fa430181225821bf64ed3a683c5e6067d2fb7a821bd"
+    },
+    {
+      "path": "leaderboards/index.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/index.md",
+      "sha256": "2e12c12afa07c1bf5212d5824411d8f74bce4c32783dc53fbf256da9580dfc30"
+    },
+    {
+      "path": "leaderboards/notes.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/notes.md",
+      "sha256": "aebac3fc9be9ab72aba28c2edbae74811ece04a6437c04545569b21acdfa03fb"
+    },
+    {
+      "path": "leaderboards/refactor.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/leaderboards/refactor.md",
+      "sha256": "1a6d950f412ee2dff7734dcf3cbb820461aa758e1ec49ecac565a14577bef9a1"
+    },
+    {
+      "path": "legal/contributor-agreement.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/legal/contributor-agreement.md",
+      "sha256": "a721a84057a52e15931a3dea5bce4e5dc2acb1166b87721a42421d8077b5fd52"
+    },
+    {
+      "path": "legal/privacy.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/legal/privacy.md",
+      "sha256": "a4277601e9ae64c3cb3b1c834a95df42bcd6c41dec1345b21ccff6a9a629d48c"
+    },
+    {
+      "path": "llms/anthropic.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/anthropic.md",
+      "sha256": "4e802ab8103fa9686fadaa44b843c0564e22b58e57df3132fe82adbd6837375e"
+    },
+    {
+      "path": "llms/azure.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/azure.md",
+      "sha256": "c62b37bf629916d57043dafd2d32aae5f75c8f502c7af515ab2401d6d6fdeca4"
+    },
+    {
+      "path": "llms/bedrock.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/bedrock.md",
+      "sha256": "982a37fdbb6540538c893594b34f989383d0093363f0c74a70287aafc0239ed3"
+    },
+    {
+      "path": "llms/cohere.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/cohere.md",
+      "sha256": "6e3d63ef8a2cc61149a4c39a5827187583821eb6f7b518939ba3b5012b4fd26a"
+    },
+    {
+      "path": "llms/deepseek.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/deepseek.md",
+      "sha256": "53424aa6a032c1d74a2a71f26834f369345b506b7046a16c43b44a8ccc8dd497"
+    },
+    {
+      "path": "llms/gemini.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/gemini.md",
+      "sha256": "48668ea1843e3d34ee857dc94624966437e46e69b556e04bf9846454331fa449"
+    },
+    {
+      "path": "llms/github.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/github.md",
+      "sha256": "bc027382e1eae9c947fc189e671db51ae55ab0add1743046017a83633372dee4"
+    },
+    {
+      "path": "llms/groq.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/groq.md",
+      "sha256": "0db51e8d624e1513ac4bebcb53043554a76c97f9a5a5ac6419def2c0a8b8252e"
+    },
+    {
+      "path": "llms/lm-studio.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/lm-studio.md",
+      "sha256": "43952268f430bac23c04773df35be8541e09621cc3e10693e672f46817a3a5a9"
+    },
+    {
+      "path": "llms/ollama.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/ollama.md",
+      "sha256": "22770bc88f1eaedc80c5ac21bfb2664f9e7391106b31d834ccf124478bb8558e"
+    },
+    {
+      "path": "llms/openai-compat.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/openai-compat.md",
+      "sha256": "ed0c73ac06981f5e17dd2dcb98075f155d4f6bb605bfb7a2d0cea1b19f8142ae"
+    },
+    {
+      "path": "llms/openai.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/openai.md",
+      "sha256": "7e1580c8ce3dad59a4a17a94a21c20efa0e456e219c9d10ceabe1751295bdeab"
+    },
+    {
+      "path": "llms/openrouter.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/openrouter.md",
+      "sha256": "8fa09faf9b3c4f7dbba5e72e435e0b790dd809eed0a6a8a4a41aa1eca0e178f5"
+    },
+    {
+      "path": "llms/other.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/other.md",
+      "sha256": "307adeb47155c898f91e998a95ebbcd4e97011aa7833f2ec6c202ceb09e20bb9"
+    },
+    {
+      "path": "llms/vertex.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/vertex.md",
+      "sha256": "228723a9311ed2c7ad0d9360a4fcca4e4ca825f374cb4e1b0558122d2042f498"
+    },
+    {
+      "path": "llms/warnings.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/warnings.md",
+      "sha256": "15586043c4da6b77fe872bbe15536e5b6a768568a2e2144da655b70540d81d5d"
+    },
+    {
+      "path": "llms/xai.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/xai.md",
+      "sha256": "d15274d9d65088a8153c521c6d1f1f001f56fc33cabf1613c05d91d389ac96b7"
+    },
+    {
+      "path": "llms.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms.md",
+      "sha256": "7ead152f9bb35c50426d745b96d21cb87f803b9801dfa0b0de4dba9d7e617080"
+    },
+    {
+      "path": "more/analytics.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/more/analytics.md",
+      "sha256": "073a41bac099ea2f09e29dd4d39fd31df31ab2a2fa5073023f8486cd547c2698"
+    },
+    {
+      "path": "more/edit-formats.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/more/edit-formats.md",
+      "sha256": "0d3c5081def0547879813439f47e71dc99b45bb526411bf23e9cf615670657fa"
+    },
+    {
+      "path": "more/infinite-output.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/more/infinite-output.md",
+      "sha256": "b27c8167efbc2347412d19f265ea961e8dc0b83a3c665a09f914a80da6a6bf81"
+    },
+    {
+      "path": "more-info.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/more-info.md",
+      "sha256": "acd7a8148c02edb61c5bbf1869414c9e8580f27a30b8d4c63e8dd12273e7538f"
+    },
+    {
+      "path": "recordings/auto-accept-architect.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/recordings/auto-accept-architect.md",
+      "sha256": "4d97fe45b5ff6df3c83e56791d13bd20326905f60b4ec4365e6ea132b5363a36"
+    },
+    {
+      "path": "recordings/dont-drop-original-read-files.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/recordings/dont-drop-original-read-files.md",
+      "sha256": "e4e2aebff9c1d9eb9ff8cc6aec95ffa02491c54fe87745f534ab5150c1dccb93"
+    },
+    {
+      "path": "recordings/index.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/recordings/index.md",
+      "sha256": "21ede5400180d0ac86c6577b0aac695ab8ed7e91d862ab9503e3784296cd1149"
+    },
+    {
+      "path": "recordings/model-accepts-settings.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/recordings/model-accepts-settings.md",
+      "sha256": "4bf52d6eabec2d01eaf87487f6e5ad5473ee18720013e30f964aba9819dc5030"
+    },
+    {
+      "path": "recordings/tree-sitter-language-pack.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/recordings/tree-sitter-language-pack.md",
+      "sha256": "d7fc4c533141d23192d00b06fad272d1cb0ac6dcf5c7d1e06dc7b17e1be56aad"
+    },
+    {
+      "path": "repomap.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/repomap.md",
+      "sha256": "ac41c8843d66c04bb5951155015118ef702f107417be62f280cb8955baf1eec8"
+    },
+    {
+      "path": "scripting.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/scripting.md",
+      "sha256": "163d09dc12d44d402850504ca64d4a6b28f5a5a53573f7d7ca0fb96655452885"
+    },
+    {
+      "path": "troubleshooting/aider-not-found.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/aider-not-found.md",
+      "sha256": "23d5fb29203d35991b509603875f353966e1fe013001633ddaf4210f73d7e19c"
+    },
+    {
+      "path": "troubleshooting/edit-errors.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/edit-errors.md",
+      "sha256": "29cca0f5fd3692655b931fa91182112c9b32c5cb7b3c370f144eddc9a38e85ea"
+    },
+    {
+      "path": "troubleshooting/imports.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/imports.md",
+      "sha256": "eb889c4905ed6ae40474c553903e661ba95e934ff2faa7752def20274fdcb54d"
+    },
+    {
+      "path": "troubleshooting/models-and-keys.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/models-and-keys.md",
+      "sha256": "fa5239de8aa4b476b20034f2ed361c281bbfcf810f57572ceb14fcbacb508e2a"
+    },
+    {
+      "path": "troubleshooting/support.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/support.md",
+      "sha256": "2a9ff79264f48329f73065686857c374e372fffd38dafdb80a41656a86bf0c15"
+    },
+    {
+      "path": "troubleshooting/token-limits.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/token-limits.md",
+      "sha256": "f51ac9045a467ebe82d96c4bb495f4349862dd7f11b6af7b115291b4c3fff7ab"
+    },
+    {
+      "path": "troubleshooting/warnings.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting/warnings.md",
+      "sha256": "7877f0697f727d91d026c2a04837e4e3e00249e89bdc5dda57a3e3ac5ecbd339"
+    },
+    {
+      "path": "troubleshooting.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/troubleshooting.md",
+      "sha256": "51816008ff33849c4626aa383c8d3e27e101fb367d1ed46c20a7c23fea9af658"
+    },
+    {
+      "path": "unified-diffs.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/unified-diffs.md",
+      "sha256": "16b627c7e09beb169494b32ea4b5177008f72e96daaa2bed1e43cac180c7d0c1"
+    },
+    {
+      "path": "usage/browser.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/browser.md",
+      "sha256": "27e56b0f3fa53c1ced181ddeb4bea14128a77225cac4a8d5f1d9c43dce7516be"
+    },
+    {
+      "path": "usage/caching.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/caching.md",
+      "sha256": "50e5e286fd7eb0abe1fb556443ceb556e5e53993e9de165ef751a689971049df"
+    },
+    {
+      "path": "usage/commands.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/commands.md",
+      "sha256": "7758ab435a896b5fe6e484d782780f797a4769773d4ef5e1e15e87afe756daf3"
+    },
+    {
+      "path": "usage/conventions.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/conventions.md",
+      "sha256": "b584901ecdca44dd2f5367a697114aaf5e91442ad9925bf33e9fb1b1f7c43a1a"
+    },
+    {
+      "path": "usage/copypaste.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/copypaste.md",
+      "sha256": "845f243a8a3cf99a83e4cc4b7e5ac4a213326068533edf7104ab77e3988cfa7f"
+    },
+    {
+      "path": "usage/images-urls.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/images-urls.md",
+      "sha256": "86ce6a9e5cadf3d230785c4322eb3de9a7435347eb6f953b97799fa4e606e18f"
+    },
+    {
+      "path": "usage/lint-test.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/lint-test.md",
+      "sha256": "b7ac6076b5801b5bd38d4b5ff552d1948dcdab7eba8acf353662eec5cfe5472e"
+    },
+    {
+      "path": "usage/modes.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/modes.md",
+      "sha256": "77c3d350e91d39ece704688208abcd923b277e10c13ea7230c13e2229e18c2a3"
+    },
+    {
+      "path": "usage/not-code.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/not-code.md",
+      "sha256": "b3322bebad2aabac19e9bd1e3802dc70712d8389bc5e1bab8407f77cc3c7ea21"
+    },
+    {
+      "path": "usage/notifications.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/notifications.md",
+      "sha256": "38a3472fc879c7e006fba56fc64248c06c509be3ba28883bb1ec12a25e52eb4b"
+    },
+    {
+      "path": "usage/tips.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/tips.md",
+      "sha256": "b26427c6c7f243671c7643f0ef7b934f2aa13d23975ce656d93388fb590cb573"
+    },
+    {
+      "path": "usage/tutorials.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/tutorials.md",
+      "sha256": "64a073b5b52db9c1ce8aff61f20bd68964cfe8c4d2b05cb3e2601eb662e1bd86"
+    },
+    {
+      "path": "usage/voice.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/voice.md",
+      "sha256": "06d5fba474601d15949ab35b4b826cb02f923bc46b27f39eb410ad218a4ed295"
+    },
+    {
+      "path": "usage/watch.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage/watch.md",
+      "sha256": "395175e251adbf5be1497444f0fa71437616fae5d289f6ab51b98b06398b4720"
+    },
+    {
+      "path": "usage.md",
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/usage.md",
+      "sha256": "8a5d1b8d1fc83519ac0d36e3d4c3e3cefbd64a228d59f33ffd8c26fea60a9a9e"
+    }
+  ]
+}
