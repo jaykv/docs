@@ -41,6 +41,8 @@ GH_ALERT_RE = re.compile(r"^>\s*\[!(\w+)\]\s*(.*)$")
 IMPORT_RE = re.compile(r"^(import\s.+\sfrom\s.+|import\s+['\"].+['\"];?|export\s+(const|default|function|let)\b.*)$")
 MDX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}", re.S)
 LIQUID_LINE_RE = re.compile(r"^\s*\{%-?.*-?%\}\s*$")
+VERSION_LINE_RE = re.compile(r"^\*\*(v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)\*\*$")
+AGENT_INDEX_RE = re.compile(r"\A(?:>.*\n)*?>\s*#*\s*Documentation Index.*\n(?:>.*\n)*\s*", re.M)
 
 
 def attrs(s: str) -> dict[str, str]:
@@ -74,6 +76,9 @@ def convert(text: str, title: str | None = None) -> str:
     m = re.match(r"\A---\s*\n.*?\n---\s*\n", text, re.S)
     if m:
         fm, text = m.group(0), text[m.end():]
+
+    # Mintlify prepends an "Documentation Index" note meant for AI agents
+    text = AGENT_INDEX_RE.sub("", text, count=1)
 
     lines = text.split("\n")
     out: list[str] = []
@@ -304,6 +309,13 @@ def convert(text: str, title: str | None = None) -> str:
                     return
                 open_component(tag, attrs(a), rest, selfclose)
                 return
+
+        # release notes that mark versions with a bold line ("**2.1.3**")
+        # get real headings, so the TOC and search index stay per-version
+        vm = VERSION_LINE_RE.match(s)
+        if vm and not stack:
+            emit(f"## {vm.group(1)}")
+            return
 
         emit(line)
 

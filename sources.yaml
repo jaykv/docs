@@ -14,7 +14,8 @@
 #   homepage    official docs URL (linked from every page)
 #   license     license of the *docs*, shown on the front page
 #   include     (llms) only URLs that start with one of these prefixes
-#   exclude     (llms) regexes; matching URLs are skipped
+#   exclude     regexes; matching URLs (llms) or file paths (git) are skipped
+#   subdirs     (git) only copy these folders under `path` (plus root files)
 #   strip       (llms) URL prefix removed to build the local file path
 #   enabled     set to false to pause a source without deleting its mirror
 #
@@ -95,13 +96,13 @@ harnesses:
   hermes:
     name: Hermes Agent
     vendor: Nous Research
-    homepage: https://hermes-agent.nousresearch.com/docs
+    homepage: https://hermesagent.com/docs
     license: MIT
     type: llms
     index: https://hermes-agent.nousresearch.com/docs/llms.txt
-    include: [https://hermes-agent.nousresearch.com/docs/]
+    include: [https://hermesagent.com/docs/, https://hermes-agent.nousresearch.com/docs/]
     exclude: ['/assets/']
-    strip: https://hermes-agent.nousresearch.com/docs/
+    strip: https://hermesagent.com/docs/
 
   aider:
     name: Aider
@@ -122,3 +123,6 @@ harnesses:
     repo: QwenLM/qwen-code
     ref: main
     path: docs
+    # docs/ also holds ~3,000 internal design notes and plans; keep the user docs
+    subdirs: [users, developers]
+    exclude: ['\.[a-z]{2}(-[A-Z]{2})?\.mdx?$']   # translated copies (*.zh-CN.md)

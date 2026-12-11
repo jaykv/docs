@@ -263,6 +263,8 @@ def sync_git(slug: str, src: dict, out: Path) -> dict:
         root = t / path
         if not root.is_dir():
             raise RuntimeError(f"{path} not found in {repo}@{ref}")
+        subdirs = [d.strip("/") for d in src.get("subdirs") or []]
+        exc = [re.compile(x) for x in src.get("exclude") or []]
         files = []
         for f in sorted(root.rglob("*")):
             if not f.is_file():
@@ -271,6 +273,11 @@ def sync_git(slug: str, src: dict, out: Path) -> dict:
             if ext not in DOC_EXT and ext not in ASSET_EXT:
                 continue
             rel = f.relative_to(root).as_posix()
+            if ext in DOC_EXT:   # images are kept from any folder; docs link into them
+                if subdirs and "/" in rel and rel.split("/", 1)[0] not in subdirs:
+                    continue
+                if any(e.search(rel) for e in exc):
+                    continue
             dest = out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, dest)

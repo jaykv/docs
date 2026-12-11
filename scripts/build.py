@@ -220,6 +220,29 @@ def toml_nav(items: list, indent: int = 1) -> str:
 
 # --------------------------------------------------------------------------
 
+SEARCH_WORD_LIMIT = 12000   # Zensical's index caps a section at 16384 tokens
+
+
+def guard_search(text: str, where: str) -> str:
+    """Keep pages with one giant section out of the search index instead of
+    failing the whole build."""
+    biggest, words, in_fence = 0, 0, False
+    for line in text.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+        if not in_fence and re.match(r"^#{1,6} ", line):
+            biggest, words = max(biggest, words), 0
+        words += len(line.split())
+    biggest = max(biggest, words)
+    if biggest <= SEARCH_WORD_LIMIT:
+        return text
+    print(f"   ! {where}: a section has {biggest} words; excluded from search")
+    fm, fm_raw, rest = split_front_matter(text)
+    fm = dict(fm)
+    fm["search"] = {**(fm.get("search") or {}), "exclude": True}
+    return "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True) + "---\n" + rest
+
+
 def banner(src: dict, upstream: str, converted: bool) -> str:
     note = " · converted from HTML" if converted else ""
     return (
@@ -270,6 +293,7 @@ def build_harness(slug: str, src: dict) -> dict | None:
         else:
             # .mdx links inside git docs point at files we renamed to .md
             body = re.sub(r"(\]\([^)\s]+?)\.mdx(#[^)]*)?\)", r"\1.md\2)", body)
+        body = guard_search(body, f"{slug}/{out_rel}")
         fm, fm_raw, rest = split_front_matter(body)
         upstream = info.get("url") or manifest["source"]
         ban = banner(src, upstream, info.get("converted_from_html", False))
