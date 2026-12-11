@@ -1,7 +1,7 @@
 {
  "slug": "aider",
  "start": "https://aider.chat/docs/",
- "scraped": "2026-12-11T03:10:26.930Z",
+ "scraped": "2026-12-11T03:18:07.973Z",
  "tabs": [
   {
    "title": "Aider",
@@ -50,13 +50,7 @@
     {
      "title": "Discord",
      "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "Configuration",
-   "href": "https://aider.chat/docs/config/adv-model-settings.html",
-   "items": [
+    },
     {
      "title": "Configuration",
      "children": [
@@ -95,35 +89,6 @@
      ]
     },
     {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "More info",
-   "href": "https://aider.chat/docs/git.html",
-   "items": [
-    {
      "title": "More info",
      "children": [
       {
@@ -161,35 +126,6 @@
      ]
     },
     {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "Installation",
-   "href": "https://aider.chat/docs/install/codespaces.html",
-   "items": [
-    {
      "title": "Installation",
      "children": [
       {
@@ -210,35 +146,6 @@
       }
      ]
     },
-    {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "Connecting to LLMs",
-   "href": "https://aider.chat/docs/llms/anthropic.html",
-   "items": [
     {
      "title": "Connecting to LLMs",
      "children": [
@@ -313,44 +220,9 @@
      ]
     },
     {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "Aider",
-   "href": "https://aider.chat/docs/recordings/auto-accept-architect.html",
-   "items": [
-    {
      "title": "Screen recordings",
      "href": "https://aider.chat/docs/recordings/"
-    }
-   ]
-  },
-  {
-   "title": "Troubleshooting",
-   "href": "https://aider.chat/docs/troubleshooting/aider-not-found.html",
-   "items": [
+    },
     {
      "title": "Troubleshooting",
      "children": [
@@ -384,35 +256,6 @@
       }
      ]
     },
-    {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
-    }
-   ]
-  },
-  {
-   "title": "Usage",
-   "href": "https://aider.chat/docs/usage/browser.html",
-   "items": [
     {
      "title": "Usage",
      "children": [
@@ -473,29 +316,6 @@
        "href": "https://aider.chat/docs/usage/browser.html"
       }
      ]
-    },
-    {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
     }
    ]
   }
