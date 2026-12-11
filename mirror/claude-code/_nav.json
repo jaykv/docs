@@ -1,8 +1,8 @@
 {
  "slug": "claude-code",
  "start": "https://code.claude.com/docs/en/overview",
- "scraped": "2026-12-11T04:17:42.029Z",
- "pages_key": "6191a6c2ba308489",
+ "scraped": "2026-12-11T05:56:50.660Z",
+ "pages_key": "0e6359f3b532c2e8",
  "tabs": [
   {
    "title": "Claude Tag",
@@ -26,236 +26,225 @@
      ]
     },
     {
-     "title": "For administrators",
+     "title": "Before you install",
      "children": [
       {
-       "title": "Before you install",
+       "title": "How agent identity works",
+       "href": "https://claude.com/docs/claude-tag/concepts/agent-identity"
+      },
+      {
+       "title": "Personal connectors in channels",
+       "href": "https://claude.com/docs/claude-tag/concepts/personal-connectors"
+      },
+      {
+       "title": "Security and data handling",
+       "href": "https://claude.com/docs/claude-tag/concepts/security-and-data"
+      },
+      {
+       "title": "Data lifecycle",
+       "href": "https://claude.com/docs/claude-tag/concepts/data-lifecycle"
+      },
+      {
+       "title": "For Slack admins",
+       "href": "https://claude.com/docs/claude-tag/admins/for-slack-admins"
+      }
+     ]
+    },
+    {
+     "title": "Set up Claude Tag",
+     "children": [
+      {
+       "title": "Give Claude access",
+       "href": "https://claude.com/docs/claude-tag/admins/add-connections"
+      },
+      {
+       "title": "GitHub access",
+       "href": "https://claude.com/docs/claude-tag/admins/configure-github"
+      },
+      {
+       "title": "GitLab access",
+       "href": "https://claude.com/docs/claude-tag/admins/configure-gitlab"
+      },
+      {
+       "title": "Set a spend limit",
+       "href": "https://claude.com/docs/claude-tag/admins/set-spend-limit"
+      },
+      {
+       "title": "On-call setup",
+       "href": "https://claude.com/docs/claude-tag/admins/setup-oncall"
+      },
+      {
+       "title": "Connection guides",
        "children": [
         {
-         "title": "How agent identity works",
-         "href": "https://claude.com/docs/claude-tag/concepts/agent-identity"
+         "title": "Custom connector",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/custom"
         },
         {
-         "title": "Personal connectors in channels",
-         "href": "https://claude.com/docs/claude-tag/concepts/personal-connectors"
+         "title": "Amplitude",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/amplitude"
         },
         {
-         "title": "Security and data handling",
-         "href": "https://claude.com/docs/claude-tag/concepts/security-and-data"
+         "title": "Asana",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/asana"
         },
         {
-         "title": "Data lifecycle",
-         "href": "https://claude.com/docs/claude-tag/concepts/data-lifecycle"
+         "title": "Jira and Confluence",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/atlassian"
         },
         {
-         "title": "For Slack admins",
-         "href": "https://claude.com/docs/claude-tag/admins/for-slack-admins"
+         "title": "BigQuery",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/bigquery"
+        },
+        {
+         "title": "Datadog",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/datadog"
+        },
+        {
+         "title": "GitLab",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/gitlab"
+        },
+        {
+         "title": "Gong",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/gong"
+        },
+        {
+         "title": "Google Drive, Calendar, and Gmail",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/google"
+        },
+        {
+         "title": "HubSpot",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/hubspot"
+        },
+        {
+         "title": "Linear",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/linear"
+        },
+        {
+         "title": "Notion",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/notion"
+        },
+        {
+         "title": "PagerDuty",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/pagerduty"
+        },
+        {
+         "title": "Salesforce",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/salesforce"
+        },
+        {
+         "title": "Sentry",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/sentry"
+        },
+        {
+         "title": "Snowflake",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/snowflake"
+        },
+        {
+         "title": "Stripe",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/stripe"
+        },
+        {
+         "title": "Vercel",
+         "href": "https://claude.com/docs/claude-tag/admins/connections/vercel"
         }
        ]
       },
       {
-       "title": "Set up Claude Tag",
+       "title": "Federated agent access",
        "children": [
         {
-         "title": "Give Claude access",
-         "href": "https://claude.com/docs/claude-tag/admins/add-connections",
-         "children": []
+         "title": "Connect a gateway",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway"
         },
         {
-         "title": "GitHub access",
-         "href": "https://claude.com/docs/claude-tag/admins/configure-github",
-         "children": []
+         "title": "AWS role",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/aws"
         },
         {
-         "title": "GitLab access",
-         "href": "https://claude.com/docs/claude-tag/admins/configure-gitlab",
-         "children": []
+         "title": "Google Cloud identity",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/gcp"
         },
         {
-         "title": "Set a spend limit",
-         "href": "https://claude.com/docs/claude-tag/admins/set-spend-limit",
-         "children": []
+         "title": "Authorization server",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/authorization-server"
         },
         {
-         "title": "On-call setup",
-         "href": "https://claude.com/docs/claude-tag/admins/setup-oncall",
-         "children": [
-          {
-           "title": "Connection guides",
-           "children": [
-            {
-             "title": "Custom connector",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/custom"
-            },
-            {
-             "title": "Amplitude",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/amplitude"
-            },
-            {
-             "title": "Asana",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/asana"
-            },
-            {
-             "title": "Jira and Confluence",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/atlassian"
-            },
-            {
-             "title": "BigQuery",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/bigquery"
-            },
-            {
-             "title": "Datadog",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/datadog"
-            },
-            {
-             "title": "GitLab",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/gitlab"
-            },
-            {
-             "title": "Gong",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/gong"
-            },
-            {
-             "title": "Google Drive, Calendar, and Gmail",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/google"
-            },
-            {
-             "title": "HubSpot",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/hubspot"
-            },
-            {
-             "title": "Linear",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/linear"
-            },
-            {
-             "title": "Notion",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/notion"
-            },
-            {
-             "title": "PagerDuty",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/pagerduty"
-            },
-            {
-             "title": "Salesforce",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/salesforce"
-            },
-            {
-             "title": "Sentry",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/sentry"
-            },
-            {
-             "title": "Snowflake",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/snowflake"
-            },
-            {
-             "title": "Stripe",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/stripe"
-            },
-            {
-             "title": "Vercel",
-             "href": "https://claude.com/docs/claude-tag/admins/connections/vercel"
-            }
-           ]
-          },
-          {
-           "title": "Federated agent access",
-           "children": [
-            {
-             "title": "Connect a gateway",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway"
-            },
-            {
-             "title": "AWS role",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/aws"
-            },
-            {
-             "title": "Google Cloud identity",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/gcp"
-            },
-            {
-             "title": "Authorization server",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/authorization-server"
-            },
-            {
-             "title": "Token reference",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/token-reference"
-            },
-            {
-             "title": "Limits",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/limits"
-            },
-            {
-             "title": "Troubleshooting",
-             "href": "https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "title": "Roll out",
-       "children": [
-        {
-         "title": "Per-channel access",
-         "href": "https://claude.com/docs/claude-tag/admins/attach-to-scope"
+         "title": "Token reference",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/token-reference"
         },
         {
-         "title": "Restrict where Claude Tag operates",
-         "href": "https://claude.com/docs/claude-tag/admins/restrict-access"
-        },
-        {
-         "title": "Workspaces and versions",
-         "href": "https://claude.com/docs/claude-tag/admins/workspaces"
-        },
-        {
-         "title": "Healthcare organizations",
-         "href": "https://claude.com/docs/claude-tag/admins/healthcare"
-        }
-       ]
-      },
-      {
-       "title": "Customize",
-       "children": [
-        {
-         "title": "Customize Claude Tag",
-         "href": "https://claude.com/docs/claude-tag/admins/customize"
-        },
-        {
-         "title": "Settings map",
-         "href": "https://claude.com/docs/claude-tag/concepts/settings-map"
-        },
-        {
-         "title": "Add custom skills",
-         "href": "https://claude.com/docs/claude-tag/admins/skills-repo"
-        }
-       ]
-      },
-      {
-       "title": "Operate",
-       "children": [
-        {
-         "title": "Audit and review",
-         "href": "https://claude.com/docs/claude-tag/admins/audit"
-        },
-        {
-         "title": "Attribute costs to users",
-         "href": "https://claude.com/docs/claude-tag/admins/attribute-costs"
+         "title": "Limits",
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/limits"
         },
         {
          "title": "Troubleshooting",
-         "href": "https://claude.com/docs/claude-tag/admins/troubleshooting"
-        },
-        {
-         "title": "Network requirements",
-         "href": "https://claude.com/docs/claude-tag/admins/network-requirements"
-        },
-        {
-         "title": "Migrate from legacy Claude in Slack",
-         "href": "https://claude.com/docs/claude-tag/admins/migrate-from-earlier"
+         "href": "https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting"
         }
        ]
+      }
+     ]
+    },
+    {
+     "title": "Roll out",
+     "children": [
+      {
+       "title": "Per-channel access",
+       "href": "https://claude.com/docs/claude-tag/admins/attach-to-scope"
+      },
+      {
+       "title": "Restrict where Claude Tag operates",
+       "href": "https://claude.com/docs/claude-tag/admins/restrict-access"
+      },
+      {
+       "title": "Workspaces and versions",
+       "href": "https://claude.com/docs/claude-tag/admins/workspaces"
+      },
+      {
+       "title": "Healthcare organizations",
+       "href": "https://claude.com/docs/claude-tag/admins/healthcare"
+      }
+     ]
+    },
+    {
+     "title": "Customize",
+     "children": [
+      {
+       "title": "Customize Claude Tag",
+       "href": "https://claude.com/docs/claude-tag/admins/customize"
+      },
+      {
+       "title": "Settings map",
+       "href": "https://claude.com/docs/claude-tag/concepts/settings-map"
+      },
+      {
+       "title": "Add custom skills",
+       "href": "https://claude.com/docs/claude-tag/admins/skills-repo"
+      }
+     ]
+    },
+    {
+     "title": "Operate",
+     "children": [
+      {
+       "title": "Audit and review",
+       "href": "https://claude.com/docs/claude-tag/admins/audit"
+      },
+      {
+       "title": "Attribute costs to users",
+       "href": "https://claude.com/docs/claude-tag/admins/attribute-costs"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://claude.com/docs/claude-tag/admins/troubleshooting"
+      },
+      {
+       "title": "Network requirements",
+       "href": "https://claude.com/docs/claude-tag/admins/network-requirements"
+      },
+      {
+       "title": "Migrate from legacy Claude in Slack",
+       "href": "https://claude.com/docs/claude-tag/admins/migrate-from-earlier"
       }
      ]
     },
@@ -443,279 +432,258 @@
      ]
     },
     {
-     "title": "Platforms and integrations",
+     "title": "Overview",
+     "href": "https://code.claude.com/docs/en/platforms"
+    },
+    {
+     "title": "Remote Control",
+     "href": "https://code.claude.com/docs/en/remote-control"
+    },
+    {
+     "title": "Claude Code in the cloud",
      "children": [
       {
-       "title": "Overview",
-       "href": "https://code.claude.com/docs/en/platforms",
-       "children": []
+       "title": "Get started",
+       "href": "https://code.claude.com/docs/en/web-quickstart"
       },
       {
-       "title": "Remote Control",
-       "href": "https://code.claude.com/docs/en/remote-control",
-       "children": [
-        {
-         "title": "Claude Code in the cloud",
-         "children": [
-          {
-           "title": "Get started",
-           "href": "https://code.claude.com/docs/en/web-quickstart"
-          },
-          {
-           "title": "Cloud sessions",
-           "href": "https://code.claude.com/docs/en/claude-code-on-the-web"
-          },
-          {
-           "title": "Share sessions",
-           "href": "https://code.claude.com/docs/en/share-sessions"
-          },
-          {
-           "title": "Cloud scheduled tasks",
-           "href": "https://code.claude.com/docs/en/routines"
-          }
-         ]
-        }
-       ]
+       "title": "Cloud sessions",
+       "href": "https://code.claude.com/docs/en/claude-code-on-the-web"
       },
       {
-       "title": "Projects",
-       "href": "https://code.claude.com/docs/en/claude-projects",
-       "children": [
-        {
-         "title": "Claude Code on desktop",
-         "children": [
-          {
-           "title": "Get started",
-           "href": "https://code.claude.com/docs/en/desktop-quickstart"
-          },
-          {
-           "title": "Reference",
-           "href": "https://code.claude.com/docs/en/desktop"
-          },
-          {
-           "title": "Linux (beta)",
-           "href": "https://code.claude.com/docs/en/desktop-linux"
-          },
-          {
-           "title": "Windows (WSL)",
-           "href": "https://code.claude.com/docs/en/desktop-wsl"
-          },
-          {
-           "title": "Scheduled tasks",
-           "href": "https://code.claude.com/docs/en/desktop-scheduled-tasks"
-          },
-          {
-           "title": "iOS simulator (beta)",
-           "href": "https://code.claude.com/docs/en/desktop-ios-simulator"
-          }
-         ]
-        }
-       ]
+       "title": "Share sessions",
+       "href": "https://code.claude.com/docs/en/share-sessions"
       },
       {
-       "title": "Mobile",
-       "href": "https://code.claude.com/docs/en/mobile",
-       "children": []
-      },
-      {
-       "title": "Chrome extension",
-       "href": "https://code.claude.com/docs/en/chrome",
-       "children": []
-      },
-      {
-       "title": "Computer use",
-       "href": "https://code.claude.com/docs/en/computer-use",
-       "children": [
-        {
-         "title": "Visual Studio Code",
-         "children": [
-          {
-           "title": "Get started in VS Code",
-           "href": "https://code.claude.com/docs/en/vs-code"
-          },
-          {
-           "title": "Use the VS Code extension",
-           "href": "https://code.claude.com/docs/en/vs-code-guide"
-          },
-          {
-           "title": "Settings and shortcuts",
-           "href": "https://code.claude.com/docs/en/vs-code-settings"
-          },
-          {
-           "title": "Troubleshooting",
-           "href": "https://code.claude.com/docs/en/vs-code-troubleshooting"
-          }
-         ]
-        },
-        {
-         "title": "JetBrains IDEs",
-         "href": "https://code.claude.com/docs/en/jetbrains"
-        },
-        {
-         "title": "Claude Tag",
-         "href": "https://claude.com/docs/claude-tag"
-        }
-       ]
+       "title": "Cloud scheduled tasks",
+       "href": "https://code.claude.com/docs/en/routines"
       }
      ]
     },
     {
-     "title": "Code review and pull requests",
+     "title": "Projects",
+     "href": "https://code.claude.com/docs/en/claude-projects"
+    },
+    {
+     "title": "Claude Code on desktop",
      "children": [
       {
-       "title": "Claude Ship",
-       "href": "https://code.claude.com/docs/en/claude-ship",
-       "children": [
-        {
-         "title": "Code Review",
-         "children": [
-          {
-           "title": "Overview",
-           "href": "https://code.claude.com/docs/en/code-review"
-          },
-          {
-           "title": "Set up Code Review",
-           "href": "https://code.claude.com/docs/en/code-review-setup"
-          },
-          {
-           "title": "Customize reviews",
-           "href": "https://code.claude.com/docs/en/code-review-customize"
-          },
-          {
-           "title": "Read and request reviews",
-           "href": "https://code.claude.com/docs/en/code-review-pull-requests"
-          },
-          {
-           "title": "Costs and usage",
-           "href": "https://code.claude.com/docs/en/code-review-costs"
-          },
-          {
-           "title": "Troubleshooting",
-           "href": "https://code.claude.com/docs/en/code-review-troubleshooting"
-          }
-         ]
-        },
-        {
-         "title": "PR Steward",
-         "children": [
-          {
-           "title": "Overview",
-           "href": "https://code.claude.com/docs/en/pr-steward"
-          },
-          {
-           "title": "Set up PR Steward",
-           "href": "https://code.claude.com/docs/en/pr-steward-setup"
-          },
-          {
-           "title": "Work with PR Steward",
-           "href": "https://code.claude.com/docs/en/pr-steward-pull-requests"
-          },
-          {
-           "title": "Access and security",
-           "href": "https://code.claude.com/docs/en/pr-steward-security"
-          },
-          {
-           "title": "Troubleshooting",
-           "href": "https://code.claude.com/docs/en/pr-steward-troubleshooting"
-          }
-         ]
-        },
-        {
-         "title": "Claude Approvals",
-         "children": [
-          {
-           "title": "Overview",
-           "href": "https://code.claude.com/docs/en/approvals"
-          },
-          {
-           "title": "Set up Claude Approvals",
-           "href": "https://code.claude.com/docs/en/approvals-setup"
-          },
-          {
-           "title": "Work with Claude Approvals",
-           "href": "https://code.claude.com/docs/en/approvals-pull-requests"
-          },
-          {
-           "title": "GitHub rules and safeguards",
-           "href": "https://code.claude.com/docs/en/approvals-github-rules"
-          },
-          {
-           "title": "Policy file reference",
-           "href": "https://code.claude.com/docs/en/approvals-policy"
-          },
-          {
-           "title": "Classifiers",
-           "href": "https://code.claude.com/docs/en/approvals-classifiers"
-          },
-          {
-           "title": "Troubleshooting",
-           "href": "https://code.claude.com/docs/en/approvals-troubleshooting"
-          }
-         ]
-        },
-        {
-         "title": "/ship and /steward",
-         "children": [
-          {
-           "title": "Use /ship and /steward",
-           "href": "https://code.claude.com/docs/en/ship-command"
-          },
-          {
-           "title": "Troubleshooting",
-           "href": "https://code.claude.com/docs/en/ship-command-troubleshooting"
-          }
-         ]
-        },
-        {
-         "title": "On-demand reviews",
-         "children": [
-          {
-           "title": "Review code locally",
-           "href": "https://code.claude.com/docs/en/code-review-local"
-          },
-          {
-           "title": "Ultrareview",
-           "href": "https://code.claude.com/docs/en/ultrareview"
-          }
-         ]
-        },
-        {
-         "title": "Security scans",
-         "children": [
-          {
-           "title": "Security guidance plugin",
-           "href": "https://code.claude.com/docs/en/security-guidance"
-          },
-          {
-           "title": "Claude Security plugin",
-           "href": "https://code.claude.com/docs/en/claude-security"
-          }
-         ]
-        },
-        {
-         "title": "Run Claude in your own CI",
-         "children": [
-          {
-           "title": "GitHub Actions",
-           "href": "https://code.claude.com/docs/en/github-actions"
-          },
-          {
-           "title": "GitHub Actions cloud providers",
-           "href": "https://code.claude.com/docs/en/github-actions-cloud-providers"
-          },
-          {
-           "title": "GitLab CI/CD",
-           "href": "https://code.claude.com/docs/en/gitlab-ci-cd"
-          }
-         ]
-        },
-        {
-         "title": "GitHub Enterprise Server",
-         "href": "https://code.claude.com/docs/en/github-enterprise-server"
-        }
-       ]
+       "title": "Get started",
+       "href": "https://code.claude.com/docs/en/desktop-quickstart"
+      },
+      {
+       "title": "Reference",
+       "href": "https://code.claude.com/docs/en/desktop"
+      },
+      {
+       "title": "Linux (beta)",
+       "href": "https://code.claude.com/docs/en/desktop-linux"
+      },
+      {
+       "title": "Windows (WSL)",
+       "href": "https://code.claude.com/docs/en/desktop-wsl"
+      },
+      {
+       "title": "Scheduled tasks",
+       "href": "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+      },
+      {
+       "title": "iOS simulator (beta)",
+       "href": "https://code.claude.com/docs/en/desktop-ios-simulator"
       }
      ]
+    },
+    {
+     "title": "Mobile",
+     "href": "https://code.claude.com/docs/en/mobile"
+    },
+    {
+     "title": "Chrome extension",
+     "href": "https://code.claude.com/docs/en/chrome"
+    },
+    {
+     "title": "Computer use",
+     "href": "https://code.claude.com/docs/en/computer-use"
+    },
+    {
+     "title": "Visual Studio Code",
+     "children": [
+      {
+       "title": "Get started in VS Code",
+       "href": "https://code.claude.com/docs/en/vs-code"
+      },
+      {
+       "title": "Use the VS Code extension",
+       "href": "https://code.claude.com/docs/en/vs-code-guide"
+      },
+      {
+       "title": "Settings and shortcuts",
+       "href": "https://code.claude.com/docs/en/vs-code-settings"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://code.claude.com/docs/en/vs-code-troubleshooting"
+      }
+     ]
+    },
+    {
+     "title": "JetBrains IDEs",
+     "href": "https://code.claude.com/docs/en/jetbrains"
+    },
+    {
+     "title": "Claude Tag",
+     "href": "https://claude.com/docs/claude-tag"
+    },
+    {
+     "title": "Claude Ship",
+     "href": "https://code.claude.com/docs/en/claude-ship"
+    },
+    {
+     "title": "Code Review",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://code.claude.com/docs/en/code-review"
+      },
+      {
+       "title": "Set up Code Review",
+       "href": "https://code.claude.com/docs/en/code-review-setup"
+      },
+      {
+       "title": "Customize reviews",
+       "href": "https://code.claude.com/docs/en/code-review-customize"
+      },
+      {
+       "title": "Read and request reviews",
+       "href": "https://code.claude.com/docs/en/code-review-pull-requests"
+      },
+      {
+       "title": "Costs and usage",
+       "href": "https://code.claude.com/docs/en/code-review-costs"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://code.claude.com/docs/en/code-review-troubleshooting"
+      }
+     ]
+    },
+    {
+     "title": "PR Steward",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://code.claude.com/docs/en/pr-steward"
+      },
+      {
+       "title": "Set up PR Steward",
+       "href": "https://code.claude.com/docs/en/pr-steward-setup"
+      },
+      {
+       "title": "Work with PR Steward",
+       "href": "https://code.claude.com/docs/en/pr-steward-pull-requests"
+      },
+      {
+       "title": "Access and security",
+       "href": "https://code.claude.com/docs/en/pr-steward-security"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://code.claude.com/docs/en/pr-steward-troubleshooting"
+      }
+     ]
+    },
+    {
+     "title": "Claude Approvals",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://code.claude.com/docs/en/approvals"
+      },
+      {
+       "title": "Set up Claude Approvals",
+       "href": "https://code.claude.com/docs/en/approvals-setup"
+      },
+      {
+       "title": "Work with Claude Approvals",
+       "href": "https://code.claude.com/docs/en/approvals-pull-requests"
+      },
+      {
+       "title": "GitHub rules and safeguards",
+       "href": "https://code.claude.com/docs/en/approvals-github-rules"
+      },
+      {
+       "title": "Policy file reference",
+       "href": "https://code.claude.com/docs/en/approvals-policy"
+      },
+      {
+       "title": "Classifiers",
+       "href": "https://code.claude.com/docs/en/approvals-classifiers"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://code.claude.com/docs/en/approvals-troubleshooting"
+      }
+     ]
+    },
+    {
+     "title": "/ship and /steward",
+     "children": [
+      {
+       "title": "Use /ship and /steward",
+       "href": "https://code.claude.com/docs/en/ship-command"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://code.claude.com/docs/en/ship-command-troubleshooting"
+      }
+     ]
+    },
+    {
+     "title": "On-demand reviews",
+     "children": [
+      {
+       "title": "Review code locally",
+       "href": "https://code.claude.com/docs/en/code-review-local"
+      },
+      {
+       "title": "Ultrareview",
+       "href": "https://code.claude.com/docs/en/ultrareview"
+      }
+     ]
+    },
+    {
+     "title": "Security scans",
+     "children": [
+      {
+       "title": "Security guidance plugin",
+       "href": "https://code.claude.com/docs/en/security-guidance"
+      },
+      {
+       "title": "Claude Security plugin",
+       "href": "https://code.claude.com/docs/en/claude-security"
+      }
+     ]
+    },
+    {
+     "title": "Run Claude in your own CI",
+     "children": [
+      {
+       "title": "GitHub Actions",
+       "href": "https://code.claude.com/docs/en/github-actions"
+      },
+      {
+       "title": "GitHub Actions cloud providers",
+       "href": "https://code.claude.com/docs/en/github-actions-cloud-providers"
+      },
+      {
+       "title": "GitLab CI/CD",
+       "href": "https://code.claude.com/docs/en/gitlab-ci-cd"
+      }
+     ]
+    },
+    {
+     "title": "GitHub Enterprise Server",
+     "href": "https://code.claude.com/docs/en/github-enterprise-server"
     }
    ]
   },
@@ -916,58 +884,50 @@
      ]
     },
     {
-     "title": "Mods",
+     "title": "Overview",
+     "href": "https://code.claude.com/docs/en/plugins/mods/overview"
+    },
+    {
+     "title": "Create a mod",
+     "href": "https://code.claude.com/docs/en/plugins/mods/create"
+    },
+    {
+     "title": "Build",
      "children": [
       {
-       "title": "Overview",
-       "href": "https://code.claude.com/docs/en/plugins/mods/overview",
-       "children": []
+       "title": "Draw in the interface",
+       "href": "https://code.claude.com/docs/en/plugins/mods/interface"
       },
       {
-       "title": "Create a mod",
-       "href": "https://code.claude.com/docs/en/plugins/mods/create",
-       "children": [
-        {
-         "title": "Build",
-         "children": [
-          {
-           "title": "Draw in the interface",
-           "href": "https://code.claude.com/docs/en/plugins/mods/interface"
-          },
-          {
-           "title": "Interface gallery",
-           "href": "https://code.claude.com/docs/en/plugins/mods/gallery"
-          },
-          {
-           "title": "React to events",
-           "href": "https://code.claude.com/docs/en/plugins/mods/events"
-          },
-          {
-           "title": "Use the mods API",
-           "href": "https://code.claude.com/docs/en/plugins/mods/api"
-          }
-         ]
-        },
-        {
-         "title": "Test and troubleshoot",
-         "children": [
-          {
-           "title": "Test",
-           "href": "https://code.claude.com/docs/en/plugins/mods/test"
-          },
-          {
-           "title": "Troubleshoot",
-           "href": "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
-          }
-         ]
-        },
-        {
-         "title": "Reference",
-         "href": "https://code.claude.com/docs/en/plugins/mods/reference"
-        }
-       ]
+       "title": "Interface gallery",
+       "href": "https://code.claude.com/docs/en/plugins/mods/gallery"
+      },
+      {
+       "title": "React to events",
+       "href": "https://code.claude.com/docs/en/plugins/mods/events"
+      },
+      {
+       "title": "Use the mods API",
+       "href": "https://code.claude.com/docs/en/plugins/mods/api"
       }
      ]
+    },
+    {
+     "title": "Test and troubleshoot",
+     "children": [
+      {
+       "title": "Test",
+       "href": "https://code.claude.com/docs/en/plugins/mods/test"
+      },
+      {
+       "title": "Troubleshoot",
+       "href": "https://code.claude.com/docs/en/plugins/mods/troubleshoot"
+      }
+     ]
+    },
+    {
+     "title": "Reference",
+     "href": "https://code.claude.com/docs/en/plugins/mods/reference"
     },
     {
      "title": "Run a marketplace",
@@ -1114,55 +1074,48 @@
      ]
     },
     {
-     "title": "Gateways",
+     "title": "Overview",
+     "href": "https://code.claude.com/docs/en/gateways"
+    },
+    {
+     "title": "Claude apps gateway",
      "children": [
       {
-       "title": "Overview",
-       "href": "https://code.claude.com/docs/en/gateways",
-       "children": [
-        {
-         "title": "Claude apps gateway",
-         "children": [
-          {
-           "title": "Configuration",
-           "href": "https://code.claude.com/docs/en/claude-apps-gateway-config"
-          },
-          {
-           "title": "Spend limits",
-           "href": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits"
-          },
-          {
-           "title": "Deployment",
-           "href": "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
-          },
-          {
-           "title": "Deployment example: AWS",
-           "href": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws"
-          },
-          {
-           "title": "Deployment example: Google Cloud",
-           "href": "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"
-          }
-         ]
-        },
-        {
-         "title": "Other gateways",
-         "children": [
-          {
-           "title": "Connect to a gateway",
-           "href": "https://code.claude.com/docs/en/llm-gateway-connect"
-          },
-          {
-           "title": "Organization rollout",
-           "href": "https://code.claude.com/docs/en/llm-gateway-rollout"
-          },
-          {
-           "title": "Compatibility guide",
-           "href": "https://code.claude.com/docs/en/llm-gateway-protocol"
-          }
-         ]
-        }
-       ]
+       "title": "Configuration",
+       "href": "https://code.claude.com/docs/en/claude-apps-gateway-config"
+      },
+      {
+       "title": "Spend limits",
+       "href": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits"
+      },
+      {
+       "title": "Deployment",
+       "href": "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
+      },
+      {
+       "title": "Deployment example: AWS",
+       "href": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws"
+      },
+      {
+       "title": "Deployment example: Google Cloud",
+       "href": "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"
+      }
+     ]
+    },
+    {
+     "title": "Other gateways",
+     "children": [
+      {
+       "title": "Connect to a gateway",
+       "href": "https://code.claude.com/docs/en/llm-gateway-connect"
+      },
+      {
+       "title": "Organization rollout",
+       "href": "https://code.claude.com/docs/en/llm-gateway-rollout"
+      },
+      {
+       "title": "Compatibility guide",
+       "href": "https://code.claude.com/docs/en/llm-gateway-protocol"
       }
      ]
     },
@@ -1266,42 +1219,35 @@
      ]
     },
     {
-     "title": "Environments",
+     "title": "Cloud environments",
+     "href": "https://code.claude.com/docs/en/cloud-environments"
+    },
+    {
+     "title": "Self-hosted environments",
      "children": [
       {
-       "title": "Cloud environments",
-       "href": "https://code.claude.com/docs/en/cloud-environments",
-       "children": [
-        {
-         "title": "Self-hosted environments",
-         "children": [
-          {
-           "title": "Quickstart",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-quickstart"
-          },
-          {
-           "title": "Deploy to production",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-deploy"
-          },
-          {
-           "title": "Customize sessions",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-configuration"
-          },
-          {
-           "title": "Test end to end",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-testing"
-          },
-          {
-           "title": "Reference",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-reference"
-          },
-          {
-           "title": "Session identity",
-           "href": "https://code.claude.com/docs/en/self-hosted-environments-identity"
-          }
-         ]
-        }
-       ]
+       "title": "Quickstart",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-quickstart"
+      },
+      {
+       "title": "Deploy to production",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-deploy"
+      },
+      {
+       "title": "Customize sessions",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-configuration"
+      },
+      {
+       "title": "Test end to end",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-testing"
+      },
+      {
+       "title": "Reference",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-reference"
+      },
+      {
+       "title": "Session identity",
+       "href": "https://code.claude.com/docs/en/self-hosted-environments-identity"
       }
      ]
     },

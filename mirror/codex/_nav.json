@@ -1,8 +1,8 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-11T04:18:27.619Z",
- "pages_key": "97c8bd17862d1e48",
+ "scraped": "2026-12-11T05:57:43.434Z",
+ "pages_key": "e22aff8efcec7b2f",
  "tabs": [
   {
    "title": "Overview",
@@ -618,136 +618,131 @@
      "children": [
       {
        "title": "Overview",
-       "href": "https://learn.chatgpt.com/docs/security",
+       "href": "https://learn.chatgpt.com/docs/security"
+      },
+      {
+       "title": "Daybreak Defense Factory",
        "children": [
         {
-         "title": "Daybreak Defense Factory",
-         "children": [
-          {
-           "title": "Setup",
-           "href": "https://learn.chatgpt.com/docs/security/setup"
-          },
-          {
-           "title": "Findings and fixes",
-           "href": "https://learn.chatgpt.com/docs/security/findings-and-fixes"
-          },
-          {
-           "title": "Import scanner findings",
-           "href": "https://learn.chatgpt.com/docs/security/scanner-imports"
-          },
-          {
-           "title": "Security Review",
-           "href": "https://learn.chatgpt.com/docs/security/security-review"
-          },
-          {
-           "title": "Improving the threat model",
-           "href": "https://learn.chatgpt.com/docs/security/threat-model"
-          },
-          {
-           "title": "Notifications",
-           "href": "https://learn.chatgpt.com/docs/security/notifications"
-          },
-          {
-           "title": "FAQ",
-           "href": "https://learn.chatgpt.com/docs/security/faq"
-          }
-         ]
+         "title": "Setup",
+         "href": "https://learn.chatgpt.com/docs/security/setup"
         },
         {
-         "title": "Codex Security plugin",
-         "children": [
-          {
-           "title": "Quickstart",
-           "href": "https://learn.chatgpt.com/docs/security/plugin"
-          },
-          {
-           "title": "Run a security scan",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/scans"
-          },
-          {
-           "title": "Run a deep scan",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/deep-scans"
-          },
-          {
-           "title": "Review code changes",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/code-changes"
-          },
-          {
-           "title": "Use the Security workbench",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/workbench"
-          },
-          {
-           "title": "Triage a backlog",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/triage-backlog"
-          },
-          {
-           "title": "Fix findings",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/fix-findings"
-          },
-          {
-           "title": "Propose security hardening",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/security-hardening"
-          },
-          {
-           "title": "Write vulnerability reports",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/vulnerability-reports"
-          },
-          {
-           "title": "Export and track findings",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/export-findings"
-          },
-          {
-           "title": "Changelog",
-           "href": "https://learn.chatgpt.com/docs/security/plugin/changelog"
-          }
-         ]
+         "title": "Findings and fixes",
+         "href": "https://learn.chatgpt.com/docs/security/findings-and-fixes"
         },
         {
-         "title": "Codex Security CLI",
-         "children": [
-          {
-           "title": "Quickstart",
-           "href": "https://learn.chatgpt.com/docs/security/cli",
-           "children": []
-          },
-          {
-           "title": "Run bulk scans",
-           "href": "https://learn.chatgpt.com/docs/security/cli/bulk-scans",
-           "children": [
-            {
-             "title": "CI/CD",
-             "children": [
-              {
-               "title": "Overview",
-               "href": "https://learn.chatgpt.com/docs/security/cli/ci"
-              },
-              {
-               "title": "GitHub Actions",
-               "href": "https://learn.chatgpt.com/docs/security/cli/ci/github"
-              },
-              {
-               "title": "GitLab CI/CD",
-               "href": "https://learn.chatgpt.com/docs/security/cli/ci/gitlab"
-              }
-             ]
-            },
-            {
-             "title": "Reference",
-             "href": "https://learn.chatgpt.com/docs/security/cli/reference"
-            },
-            {
-             "title": "FAQ",
-             "href": "https://learn.chatgpt.com/docs/security/cli/faq"
-            }
-           ]
-          }
-         ]
+         "title": "Import scanner findings",
+         "href": "https://learn.chatgpt.com/docs/security/scanner-imports"
         },
         {
-         "title": "Codex Security SDK",
-         "href": "https://learn.chatgpt.com/docs/security/sdk"
+         "title": "Security Review",
+         "href": "https://learn.chatgpt.com/docs/security/security-review"
+        },
+        {
+         "title": "Improving the threat model",
+         "href": "https://learn.chatgpt.com/docs/security/threat-model"
+        },
+        {
+         "title": "Notifications",
+         "href": "https://learn.chatgpt.com/docs/security/notifications"
+        },
+        {
+         "title": "FAQ",
+         "href": "https://learn.chatgpt.com/docs/security/faq"
         }
        ]
+      },
+      {
+       "title": "Codex Security plugin",
+       "children": [
+        {
+         "title": "Quickstart",
+         "href": "https://learn.chatgpt.com/docs/security/plugin"
+        },
+        {
+         "title": "Run a security scan",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/scans"
+        },
+        {
+         "title": "Run a deep scan",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/deep-scans"
+        },
+        {
+         "title": "Review code changes",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/code-changes"
+        },
+        {
+         "title": "Use the Security workbench",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/workbench"
+        },
+        {
+         "title": "Triage a backlog",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/triage-backlog"
+        },
+        {
+         "title": "Fix findings",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/fix-findings"
+        },
+        {
+         "title": "Propose security hardening",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/security-hardening"
+        },
+        {
+         "title": "Write vulnerability reports",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/vulnerability-reports"
+        },
+        {
+         "title": "Export and track findings",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/export-findings"
+        },
+        {
+         "title": "Changelog",
+         "href": "https://learn.chatgpt.com/docs/security/plugin/changelog"
+        }
+       ]
+      },
+      {
+       "title": "Codex Security CLI",
+       "children": [
+        {
+         "title": "Quickstart",
+         "href": "https://learn.chatgpt.com/docs/security/cli"
+        },
+        {
+         "title": "Run bulk scans",
+         "href": "https://learn.chatgpt.com/docs/security/cli/bulk-scans"
+        },
+        {
+         "title": "CI/CD",
+         "children": [
+          {
+           "title": "Overview",
+           "href": "https://learn.chatgpt.com/docs/security/cli/ci"
+          },
+          {
+           "title": "GitHub Actions",
+           "href": "https://learn.chatgpt.com/docs/security/cli/ci/github"
+          },
+          {
+           "title": "GitLab CI/CD",
+           "href": "https://learn.chatgpt.com/docs/security/cli/ci/gitlab"
+          }
+         ]
+        },
+        {
+         "title": "Reference",
+         "href": "https://learn.chatgpt.com/docs/security/cli/reference"
+        },
+        {
+         "title": "FAQ",
+         "href": "https://learn.chatgpt.com/docs/security/cli/faq"
+        }
+       ]
+      },
+      {
+       "title": "Codex Security SDK",
+       "href": "https://learn.chatgpt.com/docs/security/sdk"
       }
      ]
     },
@@ -858,45 +853,41 @@
      "children": [
       {
        "title": "Windows app and CLI deployment",
-       "href": "https://learn.chatgpt.com/docs/enterprise/windows-deployment",
-       "children": []
+       "href": "https://learn.chatgpt.com/docs/enterprise/windows-deployment"
       },
       {
        "title": "NFS home directories",
-       "href": "https://learn.chatgpt.com/docs/environments/network-file-systems",
-       "children": []
+       "href": "https://learn.chatgpt.com/docs/environments/network-file-systems"
       },
       {
        "title": "Manage app updates",
-       "href": "https://learn.chatgpt.com/docs/enterprise/manage-app-updates",
+       "href": "https://learn.chatgpt.com/docs/enterprise/manage-app-updates"
+      },
+      {
+       "title": "Managed configuration",
        "children": [
         {
-         "title": "Managed configuration",
-         "href": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
-         "children": [
-          {
-           "title": "Desktop browser policies",
-           "href": "https://learn.chatgpt.com/docs/enterprise/desktop-browser-policies"
-          },
-          {
-           "title": "Self-host configuration",
-           "href": "https://learn.chatgpt.com/docs/enterprise/configuration-server"
-          }
-         ]
+         "title": "Desktop browser policies",
+         "href": "https://learn.chatgpt.com/docs/enterprise/desktop-browser-policies"
         },
         {
-         "title": "Codex security cookbook",
-         "href": "https://learn.chatgpt.com/docs/enterprise/security-cookbook"
-        },
-        {
-         "title": "Remote connections",
-         "href": "https://learn.chatgpt.com/docs/remote-connections"
-        },
-        {
-         "title": "Workspace model availability",
-         "href": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability"
+         "title": "Self-host configuration",
+         "href": "https://learn.chatgpt.com/docs/enterprise/configuration-server"
         }
-       ]
+       ],
+       "href": "https://learn.chatgpt.com/docs/enterprise/managed-configuration"
+      },
+      {
+       "title": "Codex security cookbook",
+       "href": "https://learn.chatgpt.com/docs/enterprise/security-cookbook"
+      },
+      {
+       "title": "Remote connections",
+       "href": "https://learn.chatgpt.com/docs/remote-connections"
+      },
+      {
+       "title": "Workspace model availability",
+       "href": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability"
       }
      ]
     },

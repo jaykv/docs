@@ -1,301 +1,296 @@
 {
  "slug": "oh-my-pi",
  "start": "https://omp.sh/docs",
- "scraped": "2026-12-11T04:19:23.560Z",
- "pages_key": "7100843f70ffb9e7",
+ "scraped": "2026-12-11T05:58:40.337Z",
+ "pages_key": "841201f58598605f",
  "tabs": [
   {
    "title": "Oh My Pi",
    "href": "https://omp.sh/docs",
    "items": [
     {
-     "title": "Documentation",
+     "title": "Get started",
      "children": [
       {
-       "title": "Get started",
-       "children": [
-        {
-         "title": "Overview",
-         "href": "https://omp.sh/docs"
-        },
-        {
-         "title": "Install & update",
-         "href": "https://omp.sh/docs/install"
-        },
-        {
-         "title": "Quickstart",
-         "href": "https://omp.sh/docs/quickstart"
-        },
-        {
-         "title": "How omp works",
-         "href": "https://omp.sh/docs/how-it-works"
-        },
-        {
-         "title": "Coming from other agents",
-         "href": "https://omp.sh/docs/coming-from"
-        },
-        {
-         "title": "Best practices",
-         "href": "https://omp.sh/docs/best-practices"
-        }
-       ]
+       "title": "Overview",
+       "href": "https://omp.sh/docs"
       },
+      {
+       "title": "Install & update",
+       "href": "https://omp.sh/docs/install"
+      },
+      {
+       "title": "Quickstart",
+       "href": "https://omp.sh/docs/quickstart"
+      },
+      {
+       "title": "How omp works",
+       "href": "https://omp.sh/docs/how-it-works"
+      },
+      {
+       "title": "Coming from other agents",
+       "href": "https://omp.sh/docs/coming-from"
+      },
+      {
+       "title": "Best practices",
+       "href": "https://omp.sh/docs/best-practices"
+      }
+     ]
+    },
+    {
+     "title": "Using omp",
+     "children": [
       {
        "title": "Using omp",
-       "children": [
-        {
-         "title": "Using omp",
-         "href": "https://omp.sh/docs/using"
-        },
-        {
-         "title": "Plan mode",
-         "href": "https://omp.sh/docs/plan"
-        },
-        {
-         "title": "Goals & loops",
-         "href": "https://omp.sh/docs/goal"
-        },
-        {
-         "title": "Tern",
-         "href": "https://omp.sh/docs/tern"
-        },
-        {
-         "title": "Voice",
-         "href": "https://omp.sh/docs/voice"
-        }
-       ]
+       "href": "https://omp.sh/docs/using"
       },
       {
-       "title": "Sessions & context",
-       "children": [
-        {
-         "title": "Sessions",
-         "href": "https://omp.sh/docs/sessions"
-        },
-        {
-         "title": "Session tree",
-         "href": "https://omp.sh/docs/session-tree"
-        },
-        {
-         "title": "Context & compaction",
-         "href": "https://omp.sh/docs/context"
-        },
-        {
-         "title": "Memory",
-         "href": "https://omp.sh/docs/memory"
-        }
-       ]
+       "title": "Plan mode",
+       "href": "https://omp.sh/docs/plan"
       },
       {
-       "title": "Models & accounts",
-       "children": [
-        {
-         "title": "Providers",
-         "href": "https://omp.sh/docs/providers"
-        },
-        {
-         "title": "Models & roles",
-         "href": "https://omp.sh/docs/roles"
-        },
-        {
-         "title": "Speed, usage & cost",
-         "href": "https://omp.sh/docs/usage"
-        },
-        {
-         "title": "Custom & local models",
-         "href": "https://omp.sh/docs/custom-models"
-        },
-        {
-         "title": "Prewalk",
-         "href": "https://omp.sh/docs/prewalk"
-        }
-       ]
+       "title": "Goals & loops",
+       "href": "https://omp.sh/docs/goal"
       },
       {
-       "title": "Tools & capabilities",
-       "children": [
-        {
-         "title": "Files & shell",
-         "href": "https://omp.sh/docs/files"
-        },
-        {
-         "title": "Editing code",
-         "href": "https://omp.sh/docs/editing"
-        },
-        {
-         "title": "Code intelligence & debugging",
-         "href": "https://omp.sh/docs/code-intelligence"
-        },
-        {
-         "title": "Web & browser",
-         "href": "https://omp.sh/docs/web"
-        },
-        {
-         "title": "Desktop control",
-         "href": "https://omp.sh/docs/computer"
-        },
-        {
-         "title": "Code review",
-         "href": "https://omp.sh/docs/review"
-        },
-        {
-         "title": "Commits & git",
-         "href": "https://omp.sh/docs/commit"
-        },
-        {
-         "title": "GitHub & GitLab",
-         "href": "https://omp.sh/docs/github"
-        }
-       ]
+       "title": "Tern",
+       "href": "https://omp.sh/docs/tern"
       },
       {
-       "title": "Agents & collaboration",
-       "children": [
-        {
-         "title": "Subagents",
-         "href": "https://omp.sh/docs/subagents"
-        },
-        {
-         "title": "Advisor",
-         "href": "https://omp.sh/docs/advisor"
-        },
-        {
-         "title": "Vibe mode",
-         "href": "https://omp.sh/docs/vibe"
-        },
-        {
-         "title": "Collab & streaming",
-         "href": "https://omp.sh/docs/collab"
-        }
-       ]
+       "title": "Voice",
+       "href": "https://omp.sh/docs/voice"
+      }
+     ]
+    },
+    {
+     "title": "Sessions & context",
+     "children": [
+      {
+       "title": "Sessions",
+       "href": "https://omp.sh/docs/sessions"
       },
       {
-       "title": "Safety & privacy",
-       "children": [
-        {
-         "title": "Tool approvals",
-         "href": "https://omp.sh/docs/approvals"
-        },
-        {
-         "title": "What leaves your machine",
-         "href": "https://omp.sh/docs/privacy"
-        },
-        {
-         "title": "Credentials & secrets",
-         "href": "https://omp.sh/docs/secrets"
-        },
-        {
-         "title": "Security scans",
-         "href": "https://omp.sh/docs/security"
-        }
-       ]
+       "title": "Session tree",
+       "href": "https://omp.sh/docs/session-tree"
       },
       {
-       "title": "Customize",
-       "children": [
-        {
-         "title": "Settings",
-         "href": "https://omp.sh/docs/settings"
-        },
-        {
-         "title": "Ways to extend omp",
-         "href": "https://omp.sh/docs/extend"
-        },
-        {
-         "title": "Context files",
-         "href": "https://omp.sh/docs/context-files"
-        },
-        {
-         "title": "Skills",
-         "href": "https://omp.sh/docs/skills"
-        },
-        {
-         "title": "Prompt templates & keywords",
-         "href": "https://omp.sh/docs/prompt-templates"
-        },
-        {
-         "title": "Stream rules",
-         "href": "https://omp.sh/docs/ttsr"
-        },
-        {
-         "title": "MCP servers",
-         "href": "https://omp.sh/docs/mcp"
-        },
-        {
-         "title": "Plugins & marketplaces",
-         "href": "https://omp.sh/docs/plugins"
-        },
-        {
-         "title": "Themes & status line",
-         "href": "https://omp.sh/docs/themes"
-        }
-       ]
+       "title": "Context & compaction",
+       "href": "https://omp.sh/docs/context"
       },
       {
-       "title": "Build & integrate",
-       "children": [
-        {
-         "title": "Authoring extensions",
-         "href": "https://omp.sh/docs/extension-authoring"
-        },
-        {
-         "title": "Authoring subagents",
-         "href": "https://omp.sh/docs/subagent-authoring"
-        },
-        {
-         "title": "Authoring MCP servers",
-         "href": "https://omp.sh/docs/mcp-authoring"
-        },
-        {
-         "title": "Headless & CI",
-         "href": "https://omp.sh/docs/headless"
-        },
-        {
-         "title": "SDK",
-         "href": "https://omp.sh/docs/sdk"
-        },
-        {
-         "title": "RPC",
-         "href": "https://omp.sh/docs/rpc"
-        },
-        {
-         "title": "Editors (ACP)",
-         "href": "https://omp.sh/docs/acp"
-        }
-       ]
+       "title": "Memory",
+       "href": "https://omp.sh/docs/memory"
+      }
+     ]
+    },
+    {
+     "title": "Models & accounts",
+     "children": [
+      {
+       "title": "Providers",
+       "href": "https://omp.sh/docs/providers"
       },
       {
-       "title": "Reference & help",
-       "children": [
-        {
-         "title": "CLI reference",
-         "href": "https://omp.sh/docs/cli"
-        },
-        {
-         "title": "Slash commands",
-         "href": "https://omp.sh/docs/slash"
-        },
-        {
-         "title": "Keybindings",
-         "href": "https://omp.sh/docs/keybindings"
-        },
-        {
-         "title": "Environment variables",
-         "href": "https://omp.sh/docs/env"
-        },
-        {
-         "title": "Built-in tools",
-         "href": "https://omp.sh/docs/tools"
-        },
-        {
-         "title": "Session format",
-         "href": "https://omp.sh/docs/session-format"
-        },
-        {
-         "title": "Troubleshooting",
-         "href": "https://omp.sh/docs/troubleshooting"
-        }
-       ]
+       "title": "Models & roles",
+       "href": "https://omp.sh/docs/roles"
+      },
+      {
+       "title": "Speed, usage & cost",
+       "href": "https://omp.sh/docs/usage"
+      },
+      {
+       "title": "Custom & local models",
+       "href": "https://omp.sh/docs/custom-models"
+      },
+      {
+       "title": "Prewalk",
+       "href": "https://omp.sh/docs/prewalk"
+      }
+     ]
+    },
+    {
+     "title": "Tools & capabilities",
+     "children": [
+      {
+       "title": "Files & shell",
+       "href": "https://omp.sh/docs/files"
+      },
+      {
+       "title": "Editing code",
+       "href": "https://omp.sh/docs/editing"
+      },
+      {
+       "title": "Code intelligence & debugging",
+       "href": "https://omp.sh/docs/code-intelligence"
+      },
+      {
+       "title": "Web & browser",
+       "href": "https://omp.sh/docs/web"
+      },
+      {
+       "title": "Desktop control",
+       "href": "https://omp.sh/docs/computer"
+      },
+      {
+       "title": "Code review",
+       "href": "https://omp.sh/docs/review"
+      },
+      {
+       "title": "Commits & git",
+       "href": "https://omp.sh/docs/commit"
+      },
+      {
+       "title": "GitHub & GitLab",
+       "href": "https://omp.sh/docs/github"
+      }
+     ]
+    },
+    {
+     "title": "Agents & collaboration",
+     "children": [
+      {
+       "title": "Subagents",
+       "href": "https://omp.sh/docs/subagents"
+      },
+      {
+       "title": "Advisor",
+       "href": "https://omp.sh/docs/advisor"
+      },
+      {
+       "title": "Vibe mode",
+       "href": "https://omp.sh/docs/vibe"
+      },
+      {
+       "title": "Collab & streaming",
+       "href": "https://omp.sh/docs/collab"
+      }
+     ]
+    },
+    {
+     "title": "Safety & privacy",
+     "children": [
+      {
+       "title": "Tool approvals",
+       "href": "https://omp.sh/docs/approvals"
+      },
+      {
+       "title": "What leaves your machine",
+       "href": "https://omp.sh/docs/privacy"
+      },
+      {
+       "title": "Credentials & secrets",
+       "href": "https://omp.sh/docs/secrets"
+      },
+      {
+       "title": "Security scans",
+       "href": "https://omp.sh/docs/security"
+      }
+     ]
+    },
+    {
+     "title": "Customize",
+     "children": [
+      {
+       "title": "Settings",
+       "href": "https://omp.sh/docs/settings"
+      },
+      {
+       "title": "Ways to extend omp",
+       "href": "https://omp.sh/docs/extend"
+      },
+      {
+       "title": "Context files",
+       "href": "https://omp.sh/docs/context-files"
+      },
+      {
+       "title": "Skills",
+       "href": "https://omp.sh/docs/skills"
+      },
+      {
+       "title": "Prompt templates & keywords",
+       "href": "https://omp.sh/docs/prompt-templates"
+      },
+      {
+       "title": "Stream rules",
+       "href": "https://omp.sh/docs/ttsr"
+      },
+      {
+       "title": "MCP servers",
+       "href": "https://omp.sh/docs/mcp"
+      },
+      {
+       "title": "Plugins & marketplaces",
+       "href": "https://omp.sh/docs/plugins"
+      },
+      {
+       "title": "Themes & status line",
+       "href": "https://omp.sh/docs/themes"
+      }
+     ]
+    },
+    {
+     "title": "Build & integrate",
+     "children": [
+      {
+       "title": "Authoring extensions",
+       "href": "https://omp.sh/docs/extension-authoring"
+      },
+      {
+       "title": "Authoring subagents",
+       "href": "https://omp.sh/docs/subagent-authoring"
+      },
+      {
+       "title": "Authoring MCP servers",
+       "href": "https://omp.sh/docs/mcp-authoring"
+      },
+      {
+       "title": "Headless & CI",
+       "href": "https://omp.sh/docs/headless"
+      },
+      {
+       "title": "SDK",
+       "href": "https://omp.sh/docs/sdk"
+      },
+      {
+       "title": "RPC",
+       "href": "https://omp.sh/docs/rpc"
+      },
+      {
+       "title": "Editors (ACP)",
+       "href": "https://omp.sh/docs/acp"
+      }
+     ]
+    },
+    {
+     "title": "Reference & help",
+     "children": [
+      {
+       "title": "CLI reference",
+       "href": "https://omp.sh/docs/cli"
+      },
+      {
+       "title": "Slash commands",
+       "href": "https://omp.sh/docs/slash"
+      },
+      {
+       "title": "Keybindings",
+       "href": "https://omp.sh/docs/keybindings"
+      },
+      {
+       "title": "Environment variables",
+       "href": "https://omp.sh/docs/env"
+      },
+      {
+       "title": "Built-in tools",
+       "href": "https://omp.sh/docs/tools"
+      },
+      {
+       "title": "Session format",
+       "href": "https://omp.sh/docs/session-format"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://omp.sh/docs/troubleshooting"
       }
      ]
     }

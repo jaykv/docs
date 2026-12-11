@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-11T04:18:58.933Z",
- "pages_key": "dea0693c566fab9a",
+ "scraped": "2026-12-11T05:58:15.437Z",
+ "pages_key": "11515f7608ac96da",
  "tabs": [
   {
    "title": "Get started",
@@ -173,62 +173,54 @@
      "children": [
       {
        "title": "Projects",
-       "href": "https://antigravity.google/docs/projects/",
-       "children": []
+       "href": "https://antigravity.google/docs/projects/"
       },
       {
        "title": "Fork conversations",
-       "href": "https://antigravity.google/docs/fork/",
-       "children": []
+       "href": "https://antigravity.google/docs/fork/"
       },
       {
        "title": "Mentions and quoting",
-       "href": "https://antigravity.google/docs/at-mentions/",
-       "children": []
+       "href": "https://antigravity.google/docs/at-mentions/"
       },
       {
        "title": "Voice mode",
-       "href": "https://antigravity.google/docs/voice-mode/",
-       "children": []
+       "href": "https://antigravity.google/docs/voice-mode/"
       },
       {
        "title": "Search and command palette",
-       "href": "https://antigravity.google/docs/search/",
-       "children": []
+       "href": "https://antigravity.google/docs/search/"
       },
       {
        "title": "Side panel and Overview panel",
-       "href": "https://antigravity.google/docs/side-panel/",
-       "children": []
+       "href": "https://antigravity.google/docs/side-panel/"
       },
       {
        "title": "Jupyter notebooks",
-       "href": "https://antigravity.google/docs/jupyter-notebooks/",
+       "href": "https://antigravity.google/docs/jupyter-notebooks/"
+      },
+      {
+       "title": "Browser",
        "children": [
         {
-         "title": "Browser",
-         "children": [
-          {
-           "title": "Browser use",
-           "href": "https://antigravity.google/docs/browser/"
-          },
-          {
-           "title": "Allowlist and denylist",
-           "href": "https://antigravity.google/docs/ide/allowlist-denylist/"
-          },
-          {
-           "title": "IDE browser overview",
-           "href": "https://antigravity.google/docs/ide/browser/"
-          },
-          {
-           "title": "Browser recordings",
-           "href": "https://antigravity.google/docs/ide/browser-recordings/"
-          },
-          {
-           "title": "Chrome profile",
-           "href": "https://antigravity.google/docs/ide/separate-chrome-profile/"
-          }
-         ]
+         "title": "Browser use",
+         "href": "https://antigravity.google/docs/browser/"
+        },
+        {
+         "title": "Allowlist and denylist",
+         "href": "https://antigravity.google/docs/ide/allowlist-denylist/"
+        },
+        {
+         "title": "IDE browser overview",
+         "href": "https://antigravity.google/docs/ide/browser/"
+        },
+        {
+         "title": "Browser recordings",
+         "href": "https://antigravity.google/docs/ide/browser-recordings/"
+        },
+        {
+         "title": "Chrome profile",
+         "href": "https://antigravity.google/docs/ide/separate-chrome-profile/"
         }
        ]
       }
@@ -305,29 +297,26 @@
      "children": [
       {
        "title": "Permissions",
-       "href": "https://antigravity.google/docs/permissions/",
-       "children": []
+       "href": "https://antigravity.google/docs/permissions/"
       },
       {
        "title": "Terminal sandbox",
-       "href": "https://antigravity.google/docs/sandbox/",
+       "href": "https://antigravity.google/docs/sandbox/"
+      },
+      {
+       "title": "Settings",
        "children": [
         {
-         "title": "Settings",
-         "children": [
-          {
-           "title": "Overview",
-           "href": "https://antigravity.google/docs/settings/"
-          },
-          {
-           "title": "Agent settings",
-           "href": "https://antigravity.google/docs/agent-settings/"
-          },
-          {
-           "title": "Artifact review",
-           "href": "https://antigravity.google/docs/artifact-review/"
-          }
-         ]
+         "title": "Overview",
+         "href": "https://antigravity.google/docs/settings/"
+        },
+        {
+         "title": "Agent settings",
+         "href": "https://antigravity.google/docs/agent-settings/"
+        },
+        {
+         "title": "Artifact review",
+         "href": "https://antigravity.google/docs/artifact-review/"
         }
        ]
       }
@@ -338,28 +327,26 @@
      "children": [
       {
        "title": "Review changes",
-       "href": "https://antigravity.google/docs/review-changes/",
+       "href": "https://antigravity.google/docs/review-changes/"
+      },
+      {
+       "title": "Artifacts",
        "children": [
         {
-         "title": "Artifacts",
-         "children": [
-          {
-           "title": "Overview",
-           "href": "https://antigravity.google/docs/artifacts/"
-          },
-          {
-           "title": "Implementation plan",
-           "href": "https://antigravity.google/docs/implementation-plan/"
-          },
-          {
-           "title": "Walkthrough",
-           "href": "https://antigravity.google/docs/walkthrough/"
-          },
-          {
-           "title": "Visual screenshots",
-           "href": "https://antigravity.google/docs/screenshots/"
-          }
-         ]
+         "title": "Overview",
+         "href": "https://antigravity.google/docs/artifacts/"
+        },
+        {
+         "title": "Implementation plan",
+         "href": "https://antigravity.google/docs/implementation-plan/"
+        },
+        {
+         "title": "Walkthrough",
+         "href": "https://antigravity.google/docs/walkthrough/"
+        },
+        {
+         "title": "Visual screenshots",
+         "href": "https://antigravity.google/docs/screenshots/"
         }
        ]
       }

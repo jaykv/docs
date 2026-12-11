@@ -1,8 +1,8 @@
 {
  "slug": "opencode",
  "start": "https://opencode.ai/docs/",
- "scraped": "2026-12-11T04:19:18.490Z",
- "pages_key": "0b627f99a316ea2e",
+ "scraped": "2026-12-11T05:58:35.082Z",
+ "pages_key": "74ef44d17b89c519",
  "tabs": [
   {
    "title": "Overview",
@@ -10,117 +10,110 @@
    "items": [
     {
      "title": "Docs",
-     "href": "https://opencode.ai/docs/",
-     "children": []
+     "href": "https://opencode.ai/docs/"
     },
     {
-     "title": "",
-     "href": "https://opencode.ai/",
+     "title": "Intro",
+     "href": "https://opencode.ai/docs/"
+    },
+    {
+     "title": "Config",
+     "href": "https://opencode.ai/docs/config/"
+    },
+    {
+     "title": "Migrate from V1",
+     "href": "https://opencode.ai/docs/migrate-v1/"
+    },
+    {
+     "title": "Enterprise",
+     "href": "https://opencode.ai/docs/enterprise/"
+    },
+    {
+     "title": "Troubleshooting",
+     "href": "https://opencode.ai/docs/troubleshooting/"
+    },
+    {
+     "title": "Configure",
      "children": [
       {
-       "title": "Intro",
-       "href": "https://opencode.ai/docs/"
+       "title": "Agents",
+       "href": "https://opencode.ai/docs/agents/"
       },
       {
-       "title": "Config",
-       "href": "https://opencode.ai/docs/config/"
+       "title": "Models",
+       "href": "https://opencode.ai/docs/models/"
       },
       {
-       "title": "Migrate from V1",
-       "href": "https://opencode.ai/docs/migrate-v1/"
+       "title": "Skills",
+       "href": "https://opencode.ai/docs/skills/"
       },
       {
-       "title": "Enterprise",
-       "href": "https://opencode.ai/docs/enterprise/"
+       "title": "Themes",
+       "href": "https://opencode.ai/docs/themes/"
       },
       {
-       "title": "Troubleshooting",
-       "href": "https://opencode.ai/docs/troubleshooting/"
+       "title": "Commands",
+       "href": "https://opencode.ai/docs/commands/"
       },
       {
-       "title": "Configure",
-       "children": [
-        {
-         "title": "Agents",
-         "href": "https://opencode.ai/docs/agents/"
-        },
-        {
-         "title": "Models",
-         "href": "https://opencode.ai/docs/models/"
-        },
-        {
-         "title": "Skills",
-         "href": "https://opencode.ai/docs/skills/"
-        },
-        {
-         "title": "Themes",
-         "href": "https://opencode.ai/docs/themes/"
-        },
-        {
-         "title": "Commands",
-         "href": "https://opencode.ai/docs/commands/"
-        },
-        {
-         "title": "Plugins",
-         "href": "https://opencode.ai/docs/plugins/"
-        },
-        {
-         "title": "Providers",
-         "href": "https://opencode.ai/docs/providers/"
-        },
-        {
-         "title": "Web search",
-         "href": "https://opencode.ai/docs/websearch/"
-        },
-        {
-         "title": "Network",
-         "href": "https://opencode.ai/docs/network/"
-        },
-        {
-         "title": "Snapshots",
-         "href": "https://opencode.ai/docs/snapshots/"
-        },
-        {
-         "title": "Compaction",
-         "href": "https://opencode.ai/docs/compaction/"
-        },
-        {
-         "title": "Formatters",
-         "href": "https://opencode.ai/docs/formatters/"
-        },
-        {
-         "title": "References",
-         "href": "https://opencode.ai/docs/references/"
-        },
-        {
-         "title": "Attachments",
-         "href": "https://opencode.ai/docs/attachments/"
-        },
-        {
-         "title": "Tools",
-         "href": "https://opencode.ai/docs/tools/"
-        },
-        {
-         "title": "MCP servers",
-         "href": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-         "title": "Permissions",
-         "href": "https://opencode.ai/docs/permissions/"
-        },
-        {
-         "title": "Policies",
-         "href": "https://opencode.ai/docs/policies/"
-        },
-        {
-         "title": "Instructions",
-         "href": "https://opencode.ai/docs/instructions/"
-        },
-        {
-         "title": "Warming",
-         "href": "https://opencode.ai/docs/warming/"
-        }
-       ]
+       "title": "Plugins",
+       "href": "https://opencode.ai/docs/plugins/"
+      },
+      {
+       "title": "Providers",
+       "href": "https://opencode.ai/docs/providers/"
+      },
+      {
+       "title": "Web search",
+       "href": "https://opencode.ai/docs/websearch/"
+      },
+      {
+       "title": "Network",
+       "href": "https://opencode.ai/docs/network/"
+      },
+      {
+       "title": "Snapshots",
+       "href": "https://opencode.ai/docs/snapshots/"
+      },
+      {
+       "title": "Compaction",
+       "href": "https://opencode.ai/docs/compaction/"
+      },
+      {
+       "title": "Formatters",
+       "href": "https://opencode.ai/docs/formatters/"
+      },
+      {
+       "title": "References",
+       "href": "https://opencode.ai/docs/references/"
+      },
+      {
+       "title": "Attachments",
+       "href": "https://opencode.ai/docs/attachments/"
+      },
+      {
+       "title": "Tools",
+       "href": "https://opencode.ai/docs/tools/"
+      },
+      {
+       "title": "MCP servers",
+       "href": "https://opencode.ai/docs/mcp-servers/"
+      },
+      {
+       "title": "Permissions",
+       "href": "https://opencode.ai/docs/permissions/"
+      },
+      {
+       "title": "Policies",
+       "href": "https://opencode.ai/docs/policies/"
+      },
+      {
+       "title": "Instructions",
+       "href": "https://opencode.ai/docs/instructions/"
+      },
+      {
+       "title": "Warming",
+       "href": "https://opencode.ai/docs/warming/"
       }
      ]
     }
@@ -132,54 +125,47 @@
    "items": [
     {
      "title": "Docs",
-     "href": "https://opencode.ai/docs/",
-     "children": []
+     "href": "https://opencode.ai/docs/"
     },
     {
-     "title": "",
-     "href": "https://opencode.ai/",
-     "children": [
-      {
-       "title": "Intro",
-       "href": "https://opencode.ai/docs/cli/"
-      },
-      {
-       "title": "TUI",
-       "href": "https://opencode.ai/docs/cli/tui/"
-      },
-      {
-       "title": "Settings",
-       "href": "https://opencode.ai/docs/cli/config/"
-      },
-      {
-       "title": "Web",
-       "href": "https://opencode.ai/docs/cli/web/"
-      },
-      {
-       "title": "Providers",
-       "href": "https://opencode.ai/docs/cli/providers/"
-      },
-      {
-       "title": "Commands",
-       "href": "https://opencode.ai/docs/cli/commands/"
-      },
-      {
-       "title": "ACP",
-       "href": "https://opencode.ai/docs/cli/acp/"
-      },
-      {
-       "title": "Theme",
-       "href": "https://opencode.ai/docs/cli/theme/"
-      },
-      {
-       "title": "Plugins",
-       "href": "https://opencode.ai/docs/cli/plugins/"
-      },
-      {
-       "title": "Keybinds",
-       "href": "https://opencode.ai/docs/cli/keybinds/"
-      }
-     ]
+     "title": "Intro",
+     "href": "https://opencode.ai/docs/cli/"
+    },
+    {
+     "title": "TUI",
+     "href": "https://opencode.ai/docs/cli/tui/"
+    },
+    {
+     "title": "Settings",
+     "href": "https://opencode.ai/docs/cli/config/"
+    },
+    {
+     "title": "Web",
+     "href": "https://opencode.ai/docs/cli/web/"
+    },
+    {
+     "title": "Providers",
+     "href": "https://opencode.ai/docs/cli/providers/"
+    },
+    {
+     "title": "Commands",
+     "href": "https://opencode.ai/docs/cli/commands/"
+    },
+    {
+     "title": "ACP",
+     "href": "https://opencode.ai/docs/cli/acp/"
+    },
+    {
+     "title": "Theme",
+     "href": "https://opencode.ai/docs/cli/theme/"
+    },
+    {
+     "title": "Plugins",
+     "href": "https://opencode.ai/docs/cli/plugins/"
+    },
+    {
+     "title": "Keybinds",
+     "href": "https://opencode.ai/docs/cli/keybinds/"
     }
    ]
   },
@@ -189,97 +175,90 @@
    "items": [
     {
      "title": "Docs",
-     "href": "https://opencode.ai/docs/",
-     "children": []
+     "href": "https://opencode.ai/docs/"
     },
     {
-     "title": "",
-     "href": "https://opencode.ai/",
+     "title": "Intro",
+     "href": "https://opencode.ai/docs/build/"
+    },
+    {
+     "title": "Plugins",
      "children": [
       {
-       "title": "Intro",
-       "href": "https://opencode.ai/docs/build/"
-      },
-      {
-       "title": "Plugins",
-       "children": [
-        {
-         "title": "Overview",
-         "href": "https://opencode.ai/docs/build/plugins/"
-        },
-        {
-         "title": "Server",
-         "href": "https://opencode.ai/docs/build/plugins/server/"
-        },
-        {
-         "title": "TUI",
-         "href": "https://opencode.ai/docs/build/plugins/cli/"
-        },
-        {
-         "title": "GUI",
-         "href": "https://opencode.ai/docs/build/plugins/gui/"
-        },
-        {
-         "title": "RPC",
-         "href": "https://opencode.ai/docs/build/plugins/rpc/"
-        },
-        {
-         "title": "Migrate from V1",
-         "href": "https://opencode.ai/docs/build/plugins/migrate-v1/"
-        }
-       ]
-      },
-      {
-       "title": "Client",
-       "children": [
-        {
-         "title": "JavaScript",
-         "href": "https://opencode.ai/docs/build/client/"
-        }
-       ]
-      },
-      {
-       "title": "SDK",
-       "children": [
-        {
-         "title": "Overview",
-         "href": "https://opencode.ai/docs/build/sdk/"
-        },
-        {
-         "title": "Cloudflare",
-         "href": "https://opencode.ai/docs/build/sdk/cloudflare/"
-        }
-       ]
-      },
-      {
-       "title": "Effect",
-       "children": [
-        {
-         "title": "Plugins",
-         "href": "https://opencode.ai/docs/build/plugins/effect/"
-        },
-        {
-         "title": "RPC",
-         "href": "https://opencode.ai/docs/build/plugins/effect/rpc/"
-        },
-        {
-         "title": "Client",
-         "href": "https://opencode.ai/docs/build/client/effect/"
-        },
-        {
-         "title": "SDK",
-         "href": "https://opencode.ai/docs/build/sdk/effect/"
-        }
-       ]
+       "title": "Overview",
+       "href": "https://opencode.ai/docs/build/plugins/"
       },
       {
        "title": "Server",
-       "children": [
-        {
-         "title": "API",
-         "href": "https://opencode.ai/docs/build/api"
-        }
-       ]
+       "href": "https://opencode.ai/docs/build/plugins/server/"
+      },
+      {
+       "title": "TUI",
+       "href": "https://opencode.ai/docs/build/plugins/cli/"
+      },
+      {
+       "title": "GUI",
+       "href": "https://opencode.ai/docs/build/plugins/gui/"
+      },
+      {
+       "title": "RPC",
+       "href": "https://opencode.ai/docs/build/plugins/rpc/"
+      },
+      {
+       "title": "Migrate from V1",
+       "href": "https://opencode.ai/docs/build/plugins/migrate-v1/"
+      }
+     ]
+    },
+    {
+     "title": "Client",
+     "children": [
+      {
+       "title": "JavaScript",
+       "href": "https://opencode.ai/docs/build/client/"
+      }
+     ]
+    },
+    {
+     "title": "SDK",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://opencode.ai/docs/build/sdk/"
+      },
+      {
+       "title": "Cloudflare",
+       "href": "https://opencode.ai/docs/build/sdk/cloudflare/"
+      }
+     ]
+    },
+    {
+     "title": "Effect",
+     "children": [
+      {
+       "title": "Plugins",
+       "href": "https://opencode.ai/docs/build/plugins/effect/"
+      },
+      {
+       "title": "RPC",
+       "href": "https://opencode.ai/docs/build/plugins/effect/rpc/"
+      },
+      {
+       "title": "Client",
+       "href": "https://opencode.ai/docs/build/client/effect/"
+      },
+      {
+       "title": "SDK",
+       "href": "https://opencode.ai/docs/build/sdk/effect/"
+      }
+     ]
+    },
+    {
+     "title": "Server",
+     "children": [
+      {
+       "title": "API",
+       "href": "https://opencode.ai/docs/build/api"
       }
      ]
     }
@@ -291,127 +270,120 @@
    "items": [
     {
      "title": "Docs",
-     "href": "https://opencode.ai/docs/",
-     "children": []
+     "href": "https://opencode.ai/docs/"
     },
     {
-     "title": "",
-     "href": "https://opencode.ai/",
+     "title": "Intro",
+     "href": "https://opencode.ai/docs/console/"
+    },
+    {
+     "title": "Models",
+     "href": "https://opencode.ai/docs/console/models/"
+    },
+    {
+     "title": "Providers",
+     "href": "https://opencode.ai/docs/console/providers/"
+    },
+    {
+     "title": "Web search",
+     "href": "https://opencode.ai/docs/console/websearch/"
+    },
+    {
+     "title": "Go",
+     "href": "https://opencode.ai/docs/console/go/"
+    },
+    {
+     "title": "Workspace",
      "children": [
       {
-       "title": "Intro",
-       "href": "https://opencode.ai/docs/console/"
+       "title": "Basics",
+       "href": "https://opencode.ai/docs/console/workspaces/"
+      },
+      {
+       "title": "Members",
+       "href": "https://opencode.ai/docs/console/members/"
+      },
+      {
+       "title": "SSO",
+       "href": "https://opencode.ai/docs/console/sso/"
+      },
+      {
+       "title": "SCIM",
+       "href": "https://opencode.ai/docs/console/scim/"
+      },
+      {
+       "title": "Budgets",
+       "href": "https://opencode.ai/docs/console/budgets/"
+      },
+      {
+       "title": "Billing",
+       "href": "https://opencode.ai/docs/console/billing/"
+      }
+     ]
+    },
+    {
+     "title": "API",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://opencode.ai/docs/console/api/"
       },
       {
        "title": "Models",
-       "href": "https://opencode.ai/docs/console/models/"
+       "href": "https://opencode.ai/docs/console/api/models/"
+      },
+      {
+       "title": "Inference",
+       "href": "https://opencode.ai/docs/console/api/inference/"
+      },
+      {
+       "title": "Batches",
+       "href": "https://opencode.ai/docs/console/api/batches/"
+      },
+      {
+       "title": "AI SDK",
+       "href": "https://opencode.ai/docs/console/api/ai-sdk/"
       },
       {
        "title": "Providers",
-       "href": "https://opencode.ai/docs/console/providers/"
+       "href": "https://opencode.ai/docs/console/api/providers/"
       },
       {
-       "title": "Web search",
-       "href": "https://opencode.ai/docs/console/websearch/"
+       "title": "Usage export",
+       "href": "https://opencode.ai/docs/console/api/usage-export/"
+      }
+     ]
+    },
+    {
+     "title": "Harnesses",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://opencode.ai/docs/console/harnesses/"
       },
       {
-       "title": "Go",
-       "href": "https://opencode.ai/docs/console/go/"
+       "title": "Claude Code",
+       "href": "https://opencode.ai/docs/console/harnesses/claude-code/"
       },
       {
-       "title": "Workspace",
-       "children": [
-        {
-         "title": "Basics",
-         "href": "https://opencode.ai/docs/console/workspaces/"
-        },
-        {
-         "title": "Members",
-         "href": "https://opencode.ai/docs/console/members/"
-        },
-        {
-         "title": "SSO",
-         "href": "https://opencode.ai/docs/console/sso/"
-        },
-        {
-         "title": "SCIM",
-         "href": "https://opencode.ai/docs/console/scim/"
-        },
-        {
-         "title": "Budgets",
-         "href": "https://opencode.ai/docs/console/budgets/"
-        },
-        {
-         "title": "Billing",
-         "href": "https://opencode.ai/docs/console/billing/"
-        }
-       ]
+       "title": "Codex",
+       "href": "https://opencode.ai/docs/console/harnesses/codex/"
       },
       {
-       "title": "API",
-       "children": [
-        {
-         "title": "Overview",
-         "href": "https://opencode.ai/docs/console/api/"
-        },
-        {
-         "title": "Models",
-         "href": "https://opencode.ai/docs/console/api/models/"
-        },
-        {
-         "title": "Inference",
-         "href": "https://opencode.ai/docs/console/api/inference/"
-        },
-        {
-         "title": "Batches",
-         "href": "https://opencode.ai/docs/console/api/batches/"
-        },
-        {
-         "title": "AI SDK",
-         "href": "https://opencode.ai/docs/console/api/ai-sdk/"
-        },
-        {
-         "title": "Providers",
-         "href": "https://opencode.ai/docs/console/api/providers/"
-        },
-        {
-         "title": "Usage export",
-         "href": "https://opencode.ai/docs/console/api/usage-export/"
-        }
-       ]
+       "title": "Hermes",
+       "href": "https://opencode.ai/docs/console/harnesses/hermes/"
       },
       {
-       "title": "Harnesses",
-       "children": [
-        {
-         "title": "Overview",
-         "href": "https://opencode.ai/docs/console/harnesses/"
-        },
-        {
-         "title": "Claude Code",
-         "href": "https://opencode.ai/docs/console/harnesses/claude-code/"
-        },
-        {
-         "title": "Codex",
-         "href": "https://opencode.ai/docs/console/harnesses/codex/"
-        },
-        {
-         "title": "Hermes",
-         "href": "https://opencode.ai/docs/console/harnesses/hermes/"
-        },
-        {
-         "title": "OpenClaw",
-         "href": "https://opencode.ai/docs/console/harnesses/openclaw/"
-        },
-        {
-         "title": "Pi",
-         "href": "https://opencode.ai/docs/console/harnesses/pi/"
-        },
-        {
-         "title": "Raycast",
-         "href": "https://opencode.ai/docs/console/harnesses/raycast/"
-        }
-       ]
+       "title": "OpenClaw",
+       "href": "https://opencode.ai/docs/console/harnesses/openclaw/"
+      },
+      {
+       "title": "Pi",
+       "href": "https://opencode.ai/docs/console/harnesses/pi/"
+      },
+      {
+       "title": "Raycast",
+       "href": "https://opencode.ai/docs/console/harnesses/raycast/"
       }
      ]
     }

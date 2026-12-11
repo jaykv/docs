@@ -1,13 +1,69 @@
 {
  "slug": "aider",
  "start": "https://aider.chat/docs/",
- "scraped": "2026-12-11T04:22:10.966Z",
- "pages_key": "171c440de974c3a0",
+ "scraped": "2026-12-11T06:00:04.833Z",
+ "pages_key": "7026f2dc5c631fb2",
  "tabs": [
   {
    "title": "Aider",
    "href": "https://aider.chat/docs/",
    "items": [
+    {
+     "title": "Installation",
+     "href": "https://aider.chat/docs/install.html"
+    },
+    {
+     "title": "Usage",
+     "href": "https://aider.chat/docs/usage.html"
+    },
+    {
+     "title": "Connecting to LLMs",
+     "href": "https://aider.chat/docs/llms.html"
+    },
+    {
+     "title": "Configuration",
+     "href": "https://aider.chat/docs/config.html"
+    },
+    {
+     "title": "Troubleshooting",
+     "href": "https://aider.chat/docs/troubleshooting.html"
+    },
+    {
+     "title": "Screen recordings",
+     "href": "https://aider.chat/docs/recordings/"
+    },
+    {
+     "title": "Example chat transcripts",
+     "href": "https://aider.chat/examples/README.html"
+    },
+    {
+     "title": "More info",
+     "href": "https://aider.chat/docs/more-info.html"
+    },
+    {
+     "title": "FAQ",
+     "href": "https://aider.chat/docs/faq.html"
+    },
+    {
+     "title": "Release history",
+     "href": "https://aider.chat/HISTORY.html"
+    },
+    {
+     "title": "Aider LLM Leaderboards",
+     "href": "https://aider.chat/docs/leaderboards/"
+    },
+    {
+     "title": "Aider blog",
+     "href": "https://aider.chat/blog/"
+    },
+    {
+     "title": "GitHub",
+     "href": "https://github.com/Aider-AI/aider"
+    },
+    {
+     "title": "Discord",
+     "href": "https://discord.gg/Y7X7bhMQFV"
+    },
     {
      "title": "Configuration",
      "children": [
@@ -38,56 +94,8 @@
       {
        "title": "Model Aliases",
        "href": "https://aider.chat/docs/config/model-aliases.html"
-      },
-      {
-       "title": "Advanced model settings",
-       "href": "https://aider.chat/docs/config/adv-model-settings.html"
       }
      ]
-    },
-    {
-     "title": "FAQ",
-     "href": "https://aider.chat/docs/faq.html",
-     "children": []
-    },
-    {
-     "title": "Release history",
-     "href": "https://aider.chat/HISTORY.html",
-     "children": [
-      {
-       "title": "Aider blog",
-       "href": "https://aider.chat/blog/"
-      },
-      {
-       "title": "Aider LLM Leaderboards",
-       "children": [
-        {
-         "title": "Code editing leaderboard",
-         "href": "https://aider.chat/docs/leaderboards/edit.html"
-        },
-        {
-         "title": "Refactoring leaderboard",
-         "href": "https://aider.chat/docs/leaderboards/refactor.html"
-        },
-        {
-         "title": "Benchmark notes",
-         "href": "https://aider.chat/docs/leaderboards/notes.html"
-        },
-        {
-         "title": "Contributing results",
-         "href": "https://aider.chat/docs/leaderboards/contrib.html"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "GitHub",
-     "href": "https://github.com/Aider-AI/aider"
-    },
-    {
-     "title": "Discord",
-     "href": "https://discord.gg/Y7X7bhMQFV"
     },
     {
      "title": "More info",
@@ -119,10 +127,6 @@
       {
        "title": "Privacy policy",
        "href": "https://aider.chat/docs/legal/privacy.html"
-      },
-      {
-       "title": "Git integration",
-       "href": "https://aider.chat/docs/git.html"
       }
      ]
     },
@@ -140,10 +144,27 @@
       {
        "title": "Replit",
        "href": "https://aider.chat/docs/install/replit.html"
+      }
+     ]
+    },
+    {
+     "title": "Aider LLM Leaderboards",
+     "children": [
+      {
+       "title": "Code editing leaderboard",
+       "href": "https://aider.chat/docs/leaderboards/edit.html"
       },
       {
-       "title": "GitHub Codespaces",
-       "href": "https://aider.chat/docs/install/codespaces.html"
+       "title": "Refactoring leaderboard",
+       "href": "https://aider.chat/docs/leaderboards/refactor.html"
+      },
+      {
+       "title": "Benchmark notes",
+       "href": "https://aider.chat/docs/leaderboards/notes.html"
+      },
+      {
+       "title": "Contributing results",
+       "href": "https://aider.chat/docs/leaderboards/contrib.html"
       }
      ]
     },
@@ -213,16 +234,8 @@
       {
        "title": "Model warnings",
        "href": "https://aider.chat/docs/llms/warnings.html"
-      },
-      {
-       "title": "Anthropic",
-       "href": "https://aider.chat/docs/llms/anthropic.html"
       }
      ]
-    },
-    {
-     "title": "Screen recordings",
-     "href": "https://aider.chat/docs/recordings/"
     },
     {
      "title": "Troubleshooting",
@@ -250,10 +263,6 @@
       {
        "title": "Using /help",
        "href": "https://aider.chat/docs/troubleshooting/support.html"
-      },
-      {
-       "title": "Aider not found",
-       "href": "https://aider.chat/docs/troubleshooting/aider-not-found.html"
       }
      ]
     },
@@ -311,10 +320,6 @@
       {
        "title": "Editing config & text files",
        "href": "https://aider.chat/docs/usage/not-code.html"
-      },
-      {
-       "title": "Aider in your browser",
-       "href": "https://aider.chat/docs/usage/browser.html"
       }
      ]
     }
