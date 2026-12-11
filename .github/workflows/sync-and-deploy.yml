@@ -28,7 +28,12 @@ jobs:
     outputs:
       sha: ${{ steps.commit.outputs.sha }}
     steps:
+      # Always start from the newest main: a re-run would otherwise check out
+      # the commit it was first started on and its push would be rejected.
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -55,7 +60,13 @@ jobs:
           else
             changed=$(git diff --cached --name-only | cut -d/ -f2 | sort -u | tr '\n' ' ')
             git commit -m "docs: sync ${changed}" -m "Automated sync $(date -u +%FT%TZ)"
-            git push
+            # main may have moved while syncing; replay our commit on top
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push && break
+              echo "push attempt $attempt failed; retrying"; sleep 5
+            done
+            git status -sb | head -1
+            git fetch origin main && git diff --quiet HEAD origin/main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
