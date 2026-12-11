@@ -19,6 +19,7 @@ CASES = [
     ("```md\n<Note>\nkeep\n</Note>\n```\n", "```md\n<Note>\nkeep\n</Note>\n```"),
     ('<CodeTabs\n  id="i"\n  tabs={[\n    { label: "curl", code: "curl -fsSL x | bash > /tmp/y" },\n    { label: "npm", code: "npm i -g a" },\n  ]}\n/>\n\nAfter.\n',
      '=== "curl"\n\n    ```bash\n    curl -fsSL x | bash > /tmp/y\n    ```'),
+    ("> [tab] A\n>\n> one\n>\n> > [tab] X\n> >\n> > deep\n\n> [tab] B\n>\n> two\n\nAfter.\n", '=== "A"\n\n    one\n\n    === "X"\n\n        deep\n\n=== "B"\n\n    two'),
     ("Intro.\n\nThis page covers safety,\n  approvals and\n  network access.\n\nNext.\n", "!!! info\n\n    This page covers safety,\n    approvals and\n    network access."),
     ('<ContentModeSwitch group="codex-surface" ids="app,cli">\n\nHi\n\n</ContentModeSwitch>\n',
      '=== "App / CLI"\n\n    Hi'),

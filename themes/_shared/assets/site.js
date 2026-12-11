@@ -108,7 +108,8 @@
       const root = document.documentElement;
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
-      try { localStorage.setItem('hd-mode-' + HD.slug, next); } catch (e) {}
+      try { localStorage.setItem('hd-mode', next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('hd-mode', { detail: next }));
     }),
   );
 

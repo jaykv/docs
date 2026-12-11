@@ -8,7 +8,7 @@
 {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
 <link rel="canonical" href="{{ page.upstream | replace('.md', '') }}">
 <meta name="robots" content="noindex">
-<script>try{var m=localStorage.getItem('hd-mode-{{ site.slug }}');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>try{var m=localStorage.getItem('hd-mode');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 {% if site.fonts_local %}<link rel="stylesheet" href="{{ theme_url }}fonts/fonts.css">
 {% endif %}
 <link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">

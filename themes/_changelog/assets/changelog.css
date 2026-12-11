@@ -90,9 +90,11 @@ kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px sol
 .h-oh-my-pi .md a { color: oklch(55% .24 340); }
 .h-codex .md a, .h-opencode .md a { color: #2b6cb0; }
 @media (prefers-color-scheme: dark) {
-  .h-codex .md a, .h-opencode .md a { color: #7ab3ff; }
-  .h-codex, .h-opencode { --accent: #e8e8e6; }
+  :root:not([data-theme="light"]) .h-codex .md a, :root:not([data-theme="light"]) .h-opencode .md a { color: #7ab3ff; }
+  :root:not([data-theme="light"]) .h-codex, :root:not([data-theme="light"]) .h-opencode { --accent: #e8e8e6; }
 }
+[data-theme="dark"] .h-codex .md a, [data-theme="dark"] .h-opencode .md a { color: #7ab3ff; }
+[data-theme="dark"] .h-codex, [data-theme="dark"] .h-opencode { --accent: #e8e8e6; }
 
 @media (max-width: 860px) {
   .cl-layout { grid-template-columns: 1fr; }

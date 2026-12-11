@@ -71,3 +71,33 @@
   if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1200);
 })();
 
+
+
+// One light/dark switch for the whole site (every harness, changelogs, Learn).
+// Until it is used, each docs site keeps its own default look.
+(function () {
+  var root = document.documentElement;
+  function current() {
+    if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function apply(m) {
+    root.dataset.theme = m;
+    try { localStorage.setItem('hd-mode', m); } catch (e) {}
+  }
+  document.querySelectorAll('[data-hb-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { apply(current() === 'dark' ? 'light' : 'dark'); });
+  });
+  // pages without their own toggle: "t" switches too
+  if (!document.querySelector('[data-mode]')) {
+    document.addEventListener('keydown', function (e) {
+      var t = e.target || {};
+      if (e.key !== 't' || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(t.tagName || '')) return;
+      apply(current() === 'dark' ? 'light' : 'dark');
+    });
+  }
+  // another tab switched: follow it
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'hd-mode' && (e.newValue === 'light' || e.newValue === 'dark')) root.dataset.theme = e.newValue;
+  });
+})();

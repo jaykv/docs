@@ -53,3 +53,8 @@ a.ext-down { text-decoration-style: dotted !important; text-decoration-line: und
 a.ext-down::after { content: "↗⊘"; }
 @media print { .hb { display: none; } body { padding-top: 0; } }
 .hb-acts { display: flex; gap: 8px; flex: none; margin-left: auto; }
+
+.hb-mode { padding-left: 9px !important; padding-right: 9px !important; }
+.hb-mode .hb-i-moon, [data-theme="dark"] .hb-mode .hb-i-sun { display: none; }
+[data-theme="dark"] .hb-mode .hb-i-moon { display: block; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .hb-mode .hb-i-sun { display: none; } html:not([data-theme]) .hb-mode .hb-i-moon { display: block; } }

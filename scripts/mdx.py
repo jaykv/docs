@@ -112,6 +112,42 @@ def hanging_callout(m: re.Match) -> str:
     return "!!! info\n\n" + "\n".join("    " + ln for ln in lines) + "\n"
 
 
+TAB_QUOTE_RE = re.compile(r"^>\s?\[tab\]\s+(.+?)\s*$")
+
+
+def tab_quotes(text: str) -> str:
+    """Mintlify's Markdown export writes <Tabs> as quote blocks that start with
+    "> [tab] Label" (nested tabs as "> > [tab]"). Turn each run back into tabs."""
+    lines = text.split("\n")
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        m = TAB_QUOTE_RE.match(lines[i])
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        while m:
+            label = m.group(1)
+            i += 1
+            body = []
+            while i < n and lines[i].startswith(">"):
+                body.append(re.sub(r"^> ?", "", lines[i]))
+                i += 1
+            inner = tab_quotes("\n".join(body)).strip("\n")
+            out.append(f"=== {q(label)}")
+            out.append("")
+            out.extend(("    " + ln) if ln.strip() else "" for ln in inner.split("\n"))
+            out.append("")
+            # the next tab of the same set follows after blank lines
+            j = i
+            while j < n and not lines[j].strip():
+                j += 1
+            m = TAB_QUOTE_RE.match(lines[j]) if j < n else None
+            if m:
+                i = j
+    return "\n".join(out)
+
+
 def strip_outside_fences(text: str) -> str:
     """Drop HTML comments, kramdown attribute lines, `{:toc}` lists and
     HTML-converted heading anchors, leaving code fences untouched."""
@@ -126,6 +162,8 @@ def strip_outside_fences(text: str) -> str:
         part = KRAMDOWN_IAL_RE.sub("", part)
         part = HEADING_LINK_RE.sub(r"\1 \2", part)
         part = HANGING_CALLOUT_RE.sub(hanging_callout, part)
+        if "[tab]" in part:
+            part = tab_quotes(part)
         out.append(part)
     return "".join(out)
 
@@ -342,21 +380,22 @@ def convert(text: str, title: str | None = None) -> str:
         if LIQUID_LINE_RE.match(s):
             return
 
-        # ---- GitHub alerts ----
-        if alert_depth:
-            if s.startswith(">"):
-                emit(re.sub(r"^>\s?", "", s), 1)
+        # ---- GitHub alerts (keep their indentation: they may sit inside a tab) ----
+        ind = " " * (len(line) - len(line.lstrip(" ")))
+        if alert_depth is not False:
+            if s.startswith(">") and line.startswith(alert_depth):
+                emit(alert_depth + "    " + re.sub(r"^>\s?", "", s))
                 return
             alert_depth = False
         ga = GH_ALERT_RE.match(s)
         if ga:
             kind = ADMON.get(ga.group(1).lower(), "note")
             out.append("")
-            emit(f"!!! {kind}")
+            emit(f"{ind}!!! {kind}")
             out.append("")
             if ga.group(2):
-                emit(ga.group(2), 1)
-            alert_depth = True
+                emit(ind + "    " + ga.group(2))
+            alert_depth = ind
             return
 
         # ---- ::: directives (Starlight / Docusaurus) ----

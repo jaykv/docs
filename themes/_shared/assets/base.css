@@ -218,3 +218,5 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .hd-help dd { margin: 0; }
 .hd-help kbd { font: 12px var(--font-mono); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
 .hd-help p { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
+.sidebar .hd-prog { flex: none !important; order: 1; }
+.sidebar .hd-prog:empty { display: none; }
