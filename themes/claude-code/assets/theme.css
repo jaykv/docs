@@ -3,7 +3,7 @@
   --font: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-head: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bg: #fff; --fg: #3e3e3e; --heading: #171717; --muted: #6b6b6b; --border: #eeeeee;
+  --bg: #fdfdf7; --fg: #3e3e3e; --heading: #171717; --muted: #6b6b6b; --border: #eeeeee;
   --link: #0e0e0e; --link-deco: #d97757; --accent: #d97757;
   --code-bg: rgba(242, 242, 242, .6); --code-fg: #1e293b; --code-border: #ededed; --code-radius: 6px;
   --pre-bg: #fff; --pre-border: #ececec; --pre-radius: 14px; --pre-size: 14px;

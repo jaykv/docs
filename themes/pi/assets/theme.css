@@ -3,11 +3,11 @@
   --font: "Mallos Serif", "Tinos", Georgia, "Times New Roman", serif;
   --font-head: var(--font);
   --font-mono: "Commit Mono", "JetBrains Mono", SFMono-Regular, ui-monospace, Menlo, monospace;
-  --bg: #f7f7f7; --fg: #141414; --heading: #141414; --muted: #555; --border: #dcdcdc;
+  --bg: #f8f8f8; --fg: #141414; --heading: #141414; --muted: #555; --border: #dcdcdc;
   --link: #1f6e8c; --link-deco: currentColor; --accent: #1f6e8c;
-  --code-bg: #e5e5e5; --code-fg: #444; --code-radius: 3px;
-  --pre-bg: #e5e5e5; --pre-fg: #444; --pre-border: transparent; --pre-radius: 3px; --pre-size: 15px;
-  --hdr-h: 64px; --hdr-bg: #f7f7f7; --hdr-border: #dcdcdc;
+  --code-bg: #e2e2e2; --code-fg: #444; --code-radius: 3px;
+  --pre-bg: #e2e2e2; --pre-fg: #444; --pre-border: transparent; --pre-radius: 3px; --pre-size: 15px;
+  --hdr-h: 64px; --hdr-bg: #f8f8f8; --hdr-border: #dcdcdc;
   --side-w: 233px; --nav-fg: #333; --nav-size: 15px; --nav-active-fg: #141414; --nav-active-bg: #e8e8e8;
   --nav-group-fg: #141414; --nav-item-py: 8px; --nav-item-px: 8px; --nav-radius: 3px; --nav-active-weight: 700;
   --toc-w: 330px; --toc-fg: #444; --toc-active: #141414; --toc-size: 15px;

@@ -22,6 +22,8 @@
 #   site_base   URL prefix of pages on the official site (maps their links to our pages)
 #   nav_start   official page whose sidebar (and header tabs) we copy for our nav
 #   nav_root    CSS selector of that sidebar, when it can't be found on its own
+#   nav_mode    tabs: each section has its own sidebar (header tabs); single: one sidebar
+#   nav_tab_selector  CSS selector of the header tab items, when they aren't plain links
 #
 # Order here = order of tabs on the site.
 
@@ -39,6 +41,8 @@ harnesses:
     nav_start: https://code.claude.com/docs/en/overview
     site_base: https://code.claude.com/docs/en/
     nav_root: '#navigation-items'
+    nav_mode: tabs
+    nav_tab_selector: '.nav-tabs-item'
 
   codex:
     name: Codex
@@ -53,6 +57,7 @@ harnesses:
     theme: codex
     nav_start: https://learn.chatgpt.com/docs/agent-approvals-security
     site_base: https://learn.chatgpt.com/docs/
+    nav_mode: tabs
 
   antigravity:
     name: Antigravity
@@ -66,6 +71,7 @@ harnesses:
     theme: antigravity
     nav_start: https://antigravity.google/docs/getting-started
     site_base: https://antigravity.google/docs/
+    nav_mode: tabs
 
   opencode:
     name: OpenCode
@@ -79,6 +85,7 @@ harnesses:
     theme: opencode
     nav_start: https://opencode.ai/docs/
     site_base: https://opencode.ai/docs/
+    nav_mode: tabs
 
   pi:
     name: Pi
@@ -92,6 +99,7 @@ harnesses:
     theme: pi
     nav_start: https://docs.pi.dev/latest
     site_base: https://docs.pi.dev/latest/
+    nav_mode: single
 
   oh-my-pi:
     name: Oh My Pi
@@ -106,6 +114,7 @@ harnesses:
     nav_start: https://omp.sh/docs
     site_base: https://omp.sh/docs/
     nav_root: 'nav.docs-sidebar'
+    nav_mode: single
 
   hermes:
     name: Hermes Agent
@@ -120,6 +129,8 @@ harnesses:
     theme: hermes
     nav_start: https://hermesagent.com/docs/getting-started/installation
     site_base: https://hermesagent.com/docs/
+    nav_mode: single
+    nav_root: '#nd-sidebar'
 
   aider:
     name: Aider
@@ -131,6 +142,7 @@ harnesses:
     ref: main
     path: aider/website/docs
     nav_root: '#site-nav'
+    nav_mode: single
 
     theme: aider
     nav_start: https://aider.chat/docs/

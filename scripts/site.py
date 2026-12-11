@@ -333,10 +333,13 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         _, _, body = split_front_matter(body)
         # the page's own H1 is the title (the theme renders it); text before it
         # on an HTML-converted page is a breadcrumb left over from the original
-        h1 = re.match(r"\A\s*(?:[^\n#][^\n]{0,80}\n\s*)?#[ \t]+([^\n]+)\n", body)
-        if h1 and (h1.group(0).lstrip().startswith("#") or info.get("converted_from_html")):
-            title = re.sub(r"[*_`]|\{#[^}]*\}", "", h1.group(1)).strip() or title
+        h1 = re.match(r"\A\s*(?:([^\n#][^\n]{0,80})\n\s*)?#[ \t]+([^\n]+)\n", body)
+        prefix = (h1.group(1) or "").strip() if h1 else ""
+        if h1 and (not prefix or info.get("converted_from_html") or re.fullmatch(r"(<[^>]+>\s*)+", prefix)):
+            title = re.sub(r"[*_`]|\{#[^}]*\}", "", h1.group(2)).strip() or title
             body = body[h1.end():]
+        # notes for AI agents some sites put at the top ("see llms.txt ...")
+        body = re.sub(r"\A\s*>[^\n]*(llms\.txt|Documentation Index)[^\n]*\n(>[^\n]*\n)*", "", body)
         # a leading "> summary" line (Mintlify) becomes the page description
         lead = re.match(r"\A\s*>\s*([^\n]+)\n(?!>)", body)
         if lead and not fm.get("description"):

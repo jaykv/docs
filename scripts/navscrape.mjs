@@ -184,12 +184,12 @@ function readTree() {
 
 // The highlighted item in the page's top bars (the current tab), plus the
 // texts of its siblings in order (the tab list), for naming and ordering tabs.
-function activeTab() {
+function activeTab(tabSel) {
   const root = document.querySelector('[data-hd-root]');
-  const els = [...document.querySelectorAll('a, button, [role="tab"]')].filter((e) => {
+  const els = [...document.querySelectorAll(tabSel || 'a, button, [role="tab"]')].filter((e) => {
     const r = e.getBoundingClientRect();
     const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
-    return r.top >= 0 && r.top < 180 && r.height > 0 && r.width > 0 && t && t.length < 40 && !(root && root.contains(e));
+    return (tabSel || r.top >= 0 && r.top < 180) && r.height > 0 && r.width > 0 && t && t.length < 40 && !(root && root.contains(e));
   });
   const txt = (e) => (e.innerText || '').replace(/\s+/g, ' ').trim();
   const marked = els.filter((e) =>
@@ -203,6 +203,7 @@ function activeTab() {
   const rowOf = (e) => {
     const box = e.parentElement && e.parentElement.parentElement && e.parentElement.parentElement.parentElement || document.body;
     const mine = new Set(classes(e));
+    if (tabSel) return els;
     return [...box.querySelectorAll('a, button, [role="tab"]')].filter((x) => els.includes(x) && classes(x).some((c) => mine.has(c)));
   };
   // prefer an explicitly marked item that sits in such a row
@@ -228,7 +229,7 @@ function activeTab() {
   return { title: txt(active), row: rowOf(active).map(txt) };
 }
 
-async function scrapeSidebar(page, url, rootSel) {
+async function scrapeSidebar(page, url, rootSel, tabSel) {
   await open(page, url);
   const found = await page.evaluate(findRoot, rootSel || null);
   if (!found.ok) {
@@ -237,7 +238,7 @@ async function scrapeSidebar(page, url, rootSel) {
   }
   await expandAll(page);
   const tree = await page.evaluate(readTree);
-  const tab = await page.evaluate(activeTab);
+  const tab = await page.evaluate(activeTab, tabSel || null);
   console.log(`    ${url}: root ${found.root}, ${count(tree)} links, tab ${JSON.stringify(tab.title)}  [${found.tried}]`);
   return { tree, root: found.root, tab };
 }
@@ -311,12 +312,13 @@ for (const [slug, src] of Object.entries(cfg)) {
     while (next && visits < MAX_VISITS) {
       visits++;
       covered.add(normUrl(next));
-      const r = await scrapeSidebar(page, next, src.nav_root);
+      const r = await scrapeSidebar(page, next, src.nav_root, src.nav_tab_selector);
       if (r.tree.length) {
         const hrefs = hrefsOf(r.tree);
         const fresh = [...hrefs].filter((h) => !covered.has(h)).length;
         const key = topKey(r.tree);
-        const same = tabs.find((t) => t.key === key);
+        const single = src.nav_mode === 'single';
+        const same = single ? tabs[0] : r.tab.title ? tabs.find((t) => t.title === r.tab.title) : tabs.find((t) => t.key === key);
         if (same) {
           same.items = mergeTrees(same.items, r.tree);
         } else if (tabs.length === 0 || fresh > 0) {
