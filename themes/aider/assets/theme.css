@@ -62,3 +62,4 @@ details .nav-link, .nav-group .nav-group .nav-link, .nav-l1 .nav-link { color: v
 .prose th, .prose td { border-bottom: 1px solid var(--border); font-size: 14px; }
 .pager a { border-radius: 4px; }
 @media (max-width: 860px) { .aider-bar .menu-btn { display: block; } }
+.lead { display: none; }

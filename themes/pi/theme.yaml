@@ -4,3 +4,4 @@ pygments_light: default
 pygments_dark: github-dark
 title_sep: " | "
 title_suffix: Pi Docs (mirror)
+collapsible_groups: true

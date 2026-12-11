@@ -369,7 +369,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
                      "converted": info.get("converted_from_html", False),
                      "prev": prev_, "next": nxt, "section": section, "path": rel,
                      "is_home": here == "" },
-            "nav": render_nodes(tab["items"], here, page_dirs),
+            "nav": render_nodes(tab["items"], here, page_dirs, collapsible=bool(tmeta.get("collapsible_groups"))),
             "top_tabs": [
                 {"title": t["title"], "href": rel_url(here, page_dirs[t["first"]]) if t.get("first") else t.get("url", "#"),
                  "active": k == ti}
@@ -428,9 +428,11 @@ def norm_link(u: str) -> str:
 def link_index(src: dict, files: list, doc_paths: list[str]) -> dict[str, str]:
     """official URL (normalised) -> our mirror path"""
     idx = {}
+    have = set(doc_paths)
     if src["type"] == "llms":
         for f in files:
-            idx[norm_link(f["url"])] = f["path"]
+            if f["path"] in have:
+                idx[norm_link(f["url"])] = f["path"]
     base = (src.get("site_base") or "").rstrip("/")
     if base:
         for rel in doc_paths:
@@ -490,8 +492,35 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
             "children": [{"title": titles[r], "rel": r} for r in sorted(rest, key=lambda r: titles[r].lower())],
         })
     for t in tabs:
+        t["items"] = dedupe_nodes(t["items"])
         t["first"] = next((n["rel"] for n in walk_nodes(t["items"]) if n.get("rel")), None)
     return tabs
+
+
+def dedupe_nodes(nodes: list[dict]) -> list[dict]:
+    """A page linked twice in one sidebar (e.g. the logo and 'Intro') keeps
+    only its deepest/last entry."""
+    seen: dict[str, int] = {}
+    order = list(walk_nodes(nodes))
+    for i, n in enumerate(order):
+        if n.get("rel") and not n.get("children"):
+            seen[n["rel"]] = i
+    keep = {i for i in seen.values()}
+
+    def prune(ns):
+        out = []
+        for n in ns:
+            idx = order.index(n)
+            if n.get("children"):
+                n = {**n, "children": prune(n["children"])}
+                if not n["children"] and not n.get("rel"):
+                    continue
+                out.append(n)
+            elif not n.get("rel") or idx in keep:
+                out.append(n)
+        return out
+
+    return prune(nodes)
 
 
 def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
@@ -510,7 +539,7 @@ def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
     return out
 
 
-def render_nodes(nodes, here, page_dirs, level=0):
+def render_nodes(nodes, here, page_dirs, level=0, collapsible=False):
     out = []
     for n in nodes:
         item = {"title": n["title"]}
@@ -521,9 +550,9 @@ def render_nodes(nodes, here, page_dirs, level=0):
             item["href"] = n["url"]
             item["external"] = True
         if n.get("children"):
-            item["children"] = render_nodes(n["children"], here, page_dirs, level + 1)
+            item["children"] = render_nodes(n["children"], here, page_dirs, level + 1, collapsible)
             item["open"] = item.get("active") or any(k.get("active") or k.get("open") for k in item["children"])
-            item["collapsible"] = bool(n.get("collapsed"))
+            item["collapsible"] = bool(n.get("collapsed")) or collapsible
         out.append(item)
     return out
 
