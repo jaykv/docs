@@ -239,6 +239,15 @@ def run(where: str, only: list[str], jobs: int, expect: str = "") -> dict:
                 break
             if not site.exists(f"changelog/{s}/{f}"):
                 probs.append(("missing-file", f"changelog/{s}/{f}", ""))
+        # every Markdown file the harness's llms.txt lists (on the web, these
+        # are the pages checked below, so a missing one shows up there)
+        if not site.web:
+            txt = (site.read(f"{s}/llms.txt") or b"").decode("utf-8", "replace")
+            for m in re.finditer(r"\]\(([^)\s#]+\.md)\)", txt):
+                ref = m.group(1)
+                p = posixpath.normpath(posixpath.join(s, ref))
+                if not re.match(r"^[a-z]+:", ref) and not site.exists(p):
+                    probs.append(("broken-link", f"{s}/llms.txt", f"-> {p}"))
     cl = (site.read("changelog/index.html") or b"").decode("utf-8", "replace")
     for s in slugs:
         if cl and f'href="{s}/"' not in cl and f"href='{s}/'" not in cl:

@@ -1287,6 +1287,10 @@ def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict
     def entry(rel):
         here, title, desc = info[rel]
         seen.add(rel)
+        # a summary's own links are relative to its page, not to this file:
+        # keep their words only
+        desc = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", desc or "")
+        desc = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", desc).strip()
         return f"- [{title}]({md_href(here)})" + (f": {desc}" if desc else "")
 
     def walk(nodes, depth):
