@@ -1,10 +1,590 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-11T02:50:09.150Z",
+ "scraped": "2026-12-11T02:59:34.481Z",
  "tabs": [
   {
-   "title": "Codex",
+   "title": "Overview",
+   "href": "https://learn.chatgpt.com/docs/app",
+   "items": [
+    {
+     "title": "Home",
+     "href": "https://learn.chatgpt.com/docs"
+    },
+    {
+     "title": "Get started",
+     "children": [
+      {
+       "title": "Quickstart",
+       "href": "https://learn.chatgpt.com/docs/quickstart"
+      },
+      {
+       "title": "Use ChatGPT",
+       "href": "https://learn.chatgpt.com/docs/use-chatgpt"
+      },
+      {
+       "title": "Get started with Work",
+       "href": "https://learn.chatgpt.com/docs/get-started-with-work"
+      },
+      {
+       "title": "Meet dots",
+       "href": "https://learn.chatgpt.com/docs/dots?nav=overview"
+      },
+      {
+       "title": "Import from another agent",
+       "href": "https://learn.chatgpt.com/docs/import"
+      }
+     ]
+    },
+    {
+     "title": "Foundations",
+     "children": [
+      {
+       "title": "Prompting",
+       "href": "https://learn.chatgpt.com/docs/prompting"
+      },
+      {
+       "title": "Working with agents",
+       "href": "https://learn.chatgpt.com/docs/working-with-agents"
+      },
+      {
+       "title": "Model selection",
+       "href": "https://learn.chatgpt.com/docs/model-selection"
+      },
+      {
+       "title": "Personalize ChatGPT",
+       "href": "https://learn.chatgpt.com/docs/personalize"
+      },
+      {
+       "title": "Skills & Plugins",
+       "href": "https://learn.chatgpt.com/docs/skills-and-plugins"
+      },
+      {
+       "title": "Permissions",
+       "href": "https://learn.chatgpt.com/docs/permission-modes"
+      }
+     ]
+    },
+    {
+     "title": "Explore",
+     "children": [
+      {
+       "title": "What's new",
+       "href": "https://learn.chatgpt.com/docs/whats-new"
+      },
+      {
+       "title": "Models",
+       "href": "https://learn.chatgpt.com/docs/models"
+      },
+      {
+       "title": "Pricing",
+       "href": "https://learn.chatgpt.com/docs/pricing"
+      },
+      {
+       "title": "Glossary",
+       "href": "https://learn.chatgpt.com/docs/glossary"
+      }
+     ]
+    },
+    {
+     "title": "Available on",
+     "children": [
+      {
+       "title": "ChatGPT desktop app",
+       "href": "https://learn.chatgpt.com/docs/app"
+      },
+      {
+       "title": "ChatGPT mobile app",
+       "href": "https://learn.chatgpt.com/docs/mobile"
+      },
+      {
+       "title": "ChatGPT on the web",
+       "href": "https://learn.chatgpt.com/docs/web"
+      },
+      {
+       "title": "Codex CLI",
+       "href": "https://learn.chatgpt.com/docs/codex/cli"
+      },
+      {
+       "title": "Codex IDE extension",
+       "href": "https://learn.chatgpt.com/docs/codex/ide"
+      },
+      {
+       "title": "Codex Cloud",
+       "href": "https://learn.chatgpt.com/docs/cloud"
+      }
+     ]
+    },
+    {
+     "title": "Releases",
+     "children": [
+      {
+       "title": "Changelog",
+       "href": "https://learn.chatgpt.com/docs/changelog"
+      },
+      {
+       "title": "Feature Maturity",
+       "href": "https://learn.chatgpt.com/docs/feature-maturity"
+      },
+      {
+       "title": "Open Source",
+       "href": "https://learn.chatgpt.com/docs/open-source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Features",
+   "href": "https://learn.chatgpt.com/docs/reference/commands",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs/features"
+    },
+    {
+     "title": "Workflows",
+     "children": [
+      {
+       "title": "Projects and chats",
+       "href": "https://learn.chatgpt.com/docs/projects"
+      },
+      {
+       "title": "Build plugins",
+       "href": "https://learn.chatgpt.com/docs/build-plugins"
+      },
+      {
+       "title": "Visualizations",
+       "href": "https://learn.chatgpt.com/docs/visualizations"
+      },
+      {
+       "title": "Scheduled tasks",
+       "href": "https://learn.chatgpt.com/docs/automations"
+      },
+      {
+       "title": "Long-running work",
+       "href": "https://learn.chatgpt.com/docs/long-running-work"
+      },
+      {
+       "title": "Notifications",
+       "href": "https://learn.chatgpt.com/docs/notifications"
+      },
+      {
+       "title": "Pets",
+       "href": "https://learn.chatgpt.com/docs/pets"
+      },
+      {
+       "title": "Codex Micro",
+       "href": "https://learn.chatgpt.com/docs/features/codex-micro"
+      }
+     ]
+    },
+    {
+     "title": "Capabilities",
+     "children": [
+      {
+       "title": "Browser",
+       "href": "https://learn.chatgpt.com/docs/browser"
+      },
+      {
+       "title": "Computer use",
+       "href": "https://learn.chatgpt.com/docs/computer-use"
+      },
+      {
+       "title": "Voice",
+       "href": "https://learn.chatgpt.com/docs/features/voice"
+      },
+      {
+       "title": "Composer Predictions",
+       "href": "https://learn.chatgpt.com/docs/features/composer-predictions"
+      },
+      {
+       "title": "Plugins",
+       "href": "https://learn.chatgpt.com/docs/plugins"
+      },
+      {
+       "title": "Sign in with ChatGPT",
+       "href": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+      },
+      {
+       "title": "Web search",
+       "href": "https://learn.chatgpt.com/docs/web-search"
+      },
+      {
+       "title": "Image generation",
+       "href": "https://learn.chatgpt.com/docs/image-generation"
+      },
+      {
+       "title": "Image inputs",
+       "href": "https://learn.chatgpt.com/docs/image-inputs"
+      },
+      {
+       "title": "Appshots",
+       "href": "https://learn.chatgpt.com/docs/appshots"
+      },
+      {
+       "title": "Browser extension",
+       "href": "https://learn.chatgpt.com/docs/chrome-extension"
+      },
+      {
+       "title": "Work with files",
+       "href": "https://learn.chatgpt.com/docs/artifacts-viewer"
+      }
+     ]
+    },
+    {
+     "title": "Sites",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://learn.chatgpt.com/docs/sites"
+      },
+      {
+       "title": "Create a site",
+       "href": "https://learn.chatgpt.com/docs/sites/creating-a-site"
+      },
+      {
+       "title": "Data and connections",
+       "href": "https://learn.chatgpt.com/docs/sites/data-and-connections"
+      },
+      {
+       "title": "Publish and share",
+       "href": "https://learn.chatgpt.com/docs/sites/publishing-and-sharing"
+      },
+      {
+       "title": "Manage a site",
+       "href": "https://learn.chatgpt.com/docs/sites/managing-a-site"
+      },
+      {
+       "title": "Usage and cost",
+       "href": "https://learn.chatgpt.com/docs/sites/usage-and-cost"
+      }
+     ]
+    },
+    {
+     "title": "dots",
+     "children": [
+      {
+       "title": "Meet dots",
+       "href": "https://learn.chatgpt.com/docs/dots?nav=features"
+      },
+      {
+       "title": "Getting started",
+       "href": "https://learn.chatgpt.com/docs/dots/getting-started"
+      },
+      {
+       "title": "Messaging",
+       "href": "https://learn.chatgpt.com/docs/dots/channels"
+      },
+      {
+       "title": "Tasks and memory",
+       "href": "https://learn.chatgpt.com/docs/dots/tasks-and-memory"
+      },
+      {
+       "title": "Computers and apps",
+       "href": "https://learn.chatgpt.com/docs/dots/computers-and-apps"
+      },
+      {
+       "title": "Controls",
+       "href": "https://learn.chatgpt.com/docs/dots/controls"
+      }
+     ]
+    },
+    {
+     "title": "ChatGPT Space",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://learn.chatgpt.com/docs/space"
+      },
+      {
+       "title": "Getting started",
+       "href": "https://learn.chatgpt.com/docs/space/getting-started"
+      },
+      {
+       "title": "Pages",
+       "href": "https://learn.chatgpt.com/docs/space/pages"
+      },
+      {
+       "title": "Work with agents",
+       "href": "https://learn.chatgpt.com/docs/space/agents"
+      },
+      {
+       "title": "Collaboration",
+       "href": "https://learn.chatgpt.com/docs/space/collaboration"
+      }
+     ]
+    },
+    {
+     "title": "Reference",
+     "children": [
+      {
+       "title": "Commands",
+       "href": "https://learn.chatgpt.com/docs/reference/commands"
+      },
+      {
+       "title": "Slash commands",
+       "href": "https://learn.chatgpt.com/docs/reference/slash-commands"
+      },
+      {
+       "title": "Settings",
+       "href": "https://learn.chatgpt.com/docs/reference/settings"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://learn.chatgpt.com/docs/reference/troubleshooting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Configuration",
+   "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs/configuration"
+    },
+    {
+     "title": "Customization",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://learn.chatgpt.com/docs/customization/overview"
+      },
+      {
+       "title": "Memories",
+       "href": "https://learn.chatgpt.com/docs/customization/memories"
+      },
+      {
+       "title": "Computer History",
+       "href": "https://learn.chatgpt.com/docs/customization/computer-history"
+      }
+     ]
+    },
+    {
+     "title": "Config file",
+     "children": [
+      {
+       "title": "Config Basics",
+       "href": "https://learn.chatgpt.com/docs/config-file/config-basic"
+      },
+      {
+       "title": "Advanced Config",
+       "href": "https://learn.chatgpt.com/docs/config-file/config-advanced"
+      },
+      {
+       "title": "Config Reference",
+       "href": "https://learn.chatgpt.com/docs/config-file/config-reference"
+      },
+      {
+       "title": "Environment Variables",
+       "href": "https://learn.chatgpt.com/docs/config-file/environment-variables"
+      },
+      {
+       "title": "Sample Config",
+       "href": "https://learn.chatgpt.com/docs/config-file/config-sample"
+      }
+     ]
+    },
+    {
+     "title": "Agent configuration",
+     "children": [
+      {
+       "title": "AGENTS.md",
+       "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+      },
+      {
+       "title": "Subagents",
+       "href": "https://learn.chatgpt.com/docs/agent-configuration/subagents"
+      },
+      {
+       "title": "Speed",
+       "href": "https://learn.chatgpt.com/docs/agent-configuration/speed"
+      },
+      {
+       "title": "Rules",
+       "href": "https://learn.chatgpt.com/docs/agent-configuration/rules"
+      }
+     ]
+    },
+    {
+     "title": "Extend ChatGPT and Codex",
+     "children": [
+      {
+       "title": "Record & Replay",
+       "href": "https://learn.chatgpt.com/docs/extend/record-and-replay"
+      },
+      {
+       "title": "MCP",
+       "href": "https://learn.chatgpt.com/docs/extend/mcp"
+      }
+     ]
+    },
+    {
+     "title": "Linux",
+     "children": [
+      {
+       "title": "Desktop app",
+       "href": "https://learn.chatgpt.com/docs/linux/linux-app"
+      }
+     ]
+    },
+    {
+     "title": "Windows",
+     "children": [
+      {
+       "title": "Desktop app",
+       "href": "https://learn.chatgpt.com/docs/windows/windows-app"
+      },
+      {
+       "title": "Windows sandbox",
+       "href": "https://learn.chatgpt.com/docs/windows/windows-sandbox"
+      },
+      {
+       "title": "WSL",
+       "href": "https://learn.chatgpt.com/docs/windows/wsl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developers",
+   "href": "https://learn.chatgpt.com/docs/annotations-extensibility",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs/developers"
+    },
+    {
+     "title": "Development workflows",
+     "children": [
+      {
+       "title": "Code review",
+       "href": "https://learn.chatgpt.com/docs/code-review"
+      },
+      {
+       "title": "Integrated terminal",
+       "href": "https://learn.chatgpt.com/docs/integrated-terminal"
+      }
+     ]
+    },
+    {
+     "title": "Extend and automate",
+     "children": [
+      {
+       "title": "Build skills",
+       "href": "https://learn.chatgpt.com/docs/build-skills"
+      },
+      {
+       "title": "Site tools (WebMCP)",
+       "href": "https://learn.chatgpt.com/docs/webmcp"
+      },
+      {
+       "title": "Annotations Extensibility",
+       "href": "https://learn.chatgpt.com/docs/annotations-extensibility"
+      },
+      {
+       "title": "Hooks",
+       "href": "https://learn.chatgpt.com/docs/hooks"
+      }
+     ]
+    },
+    {
+     "title": "Environments",
+     "children": [
+      {
+       "title": "Modes",
+       "href": "https://learn.chatgpt.com/docs/environments/modes"
+      },
+      {
+       "title": "Local environments",
+       "href": "https://learn.chatgpt.com/docs/environments/local-environment"
+      },
+      {
+       "title": "Git worktrees",
+       "href": "https://learn.chatgpt.com/docs/environments/git-worktrees"
+      },
+      {
+       "title": "Dev box",
+       "href": "https://learn.chatgpt.com/docs/environments/dev-box"
+      }
+     ]
+    },
+    {
+     "title": "Codex Cloud",
+     "children": [
+      {
+       "title": "Cloud environments",
+       "href": "https://learn.chatgpt.com/docs/environments/cloud-environments"
+      }
+     ]
+    },
+    {
+     "title": "Build with Codex",
+     "children": [
+      {
+       "title": "Codex SDK",
+       "href": "https://learn.chatgpt.com/docs/codex-sdk"
+      },
+      {
+       "title": "App Server",
+       "href": "https://learn.chatgpt.com/docs/app-server"
+      },
+      {
+       "title": "GitHub Action",
+       "href": "https://learn.chatgpt.com/docs/github-action"
+      },
+      {
+       "title": "Non-interactive mode",
+       "href": "https://learn.chatgpt.com/docs/non-interactive-mode"
+      }
+     ]
+    },
+    {
+     "title": "Third-party integrations",
+     "children": [
+      {
+       "title": "GitHub",
+       "href": "https://learn.chatgpt.com/docs/third-party/github"
+      },
+      {
+       "title": "GitLab (Beta)",
+       "href": "https://learn.chatgpt.com/docs/third-party/gitlab"
+      },
+      {
+       "title": "Slack",
+       "href": "https://learn.chatgpt.com/docs/third-party/slack"
+      },
+      {
+       "title": "Linear",
+       "href": "https://learn.chatgpt.com/docs/third-party/linear"
+      }
+     ]
+    },
+    {
+     "title": "Reference",
+     "children": [
+      {
+       "title": "CLI customization",
+       "href": "https://learn.chatgpt.com/docs/cli-customization"
+      },
+      {
+       "title": "Developer commands",
+       "href": "https://learn.chatgpt.com/docs/developer-commands"
+      },
+      {
+       "title": "Developer settings",
+       "href": "https://learn.chatgpt.com/docs/developer-settings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Security",
    "href": "https://learn.chatgpt.com/docs/agent-approvals-security",
    "items": [
     {
@@ -182,6 +762,315 @@
        "href": "https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration"
       }
      ]
+    }
+   ]
+  },
+  {
+   "title": "Administration",
+   "href": "https://learn.chatgpt.com/docs/amazon-bedrock",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs/administration"
+    },
+    {
+     "title": "Getting started",
+     "children": [
+      {
+       "title": "Admin rollout guide",
+       "href": "https://learn.chatgpt.com/docs/enterprise/admin-setup"
+      },
+      {
+       "title": "Admin plugin",
+       "href": "https://learn.chatgpt.com/docs/enterprise/admin-plugin"
+      }
+     ]
+    },
+    {
+     "title": "Feature Configuration",
+     "children": [
+      {
+       "title": "Dots",
+       "href": "https://learn.chatgpt.com/docs/enterprise/dots-admin-guide"
+      },
+      {
+       "title": "Space",
+       "href": "https://learn.chatgpt.com/docs/space/collaboration#for-workspace-admins"
+      },
+      {
+       "title": "Sites",
+       "href": "https://learn.chatgpt.com/docs/enterprise/sites"
+      },
+      {
+       "title": "Teams and Team Tasks",
+       "href": "https://learn.chatgpt.com/docs/enterprise/teams#for-workspace-admins"
+      },
+      {
+       "title": "ChatGPT in Slack and Teams",
+       "href": "https://learn.chatgpt.com/docs/enterprise/chatgpt-slack-and-teams"
+      },
+      {
+       "title": "Workspace connections",
+       "href": "https://learn.chatgpt.com/docs/enterprise/shared-connections"
+      },
+      {
+       "title": "Local computer access for Work Cloud and dots",
+       "href": "https://learn.chatgpt.com/docs/enterprise/cloud-local-access"
+      }
+     ]
+    },
+    {
+     "title": "Identity and access",
+     "children": [
+      {
+       "title": "Authentication overview",
+       "href": "https://learn.chatgpt.com/docs/auth"
+      },
+      {
+       "title": "Groups and provisioning",
+       "href": "https://learn.chatgpt.com/docs/enterprise/groups-and-provisioning"
+      },
+      {
+       "title": "Dynamic groups",
+       "href": "https://learn.chatgpt.com/docs/enterprise/dynamic-groups"
+      },
+      {
+       "title": "User lifecycle management",
+       "href": "https://learn.chatgpt.com/docs/enterprise/user-lifecycle"
+      },
+      {
+       "title": "Roles and workspace permissions",
+       "href": "https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions"
+      },
+      {
+       "title": "Personal access tokens",
+       "href": "https://learn.chatgpt.com/docs/enterprise/access-tokens"
+      },
+      {
+       "title": "Service accounts",
+       "href": "https://learn.chatgpt.com/docs/enterprise/service-accounts"
+      }
+     ]
+    },
+    {
+     "title": "Configuration",
+     "children": [
+      {
+       "title": "Windows app and CLI deployment",
+       "href": "https://learn.chatgpt.com/docs/enterprise/windows-deployment",
+       "children": []
+      },
+      {
+       "title": "NFS home directories",
+       "href": "https://learn.chatgpt.com/docs/environments/network-file-systems",
+       "children": []
+      },
+      {
+       "title": "Manage app updates",
+       "href": "https://learn.chatgpt.com/docs/enterprise/manage-app-updates",
+       "children": [
+        {
+         "title": "Managed configuration",
+         "href": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+         "children": [
+          {
+           "title": "Desktop browser policies",
+           "href": "https://learn.chatgpt.com/docs/enterprise/desktop-browser-policies"
+          },
+          {
+           "title": "Self-host configuration",
+           "href": "https://learn.chatgpt.com/docs/enterprise/configuration-server"
+          }
+         ]
+        },
+        {
+         "title": "Codex security cookbook",
+         "href": "https://learn.chatgpt.com/docs/enterprise/security-cookbook"
+        },
+        {
+         "title": "Remote connections",
+         "href": "https://learn.chatgpt.com/docs/remote-connections"
+        },
+        {
+         "title": "Workspace model availability",
+         "href": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Advanced deployment",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://learn.chatgpt.com/docs/enterprise/self-managed-overview"
+      },
+      {
+       "title": "Amazon Bedrock",
+       "href": "https://learn.chatgpt.com/docs/amazon-bedrock"
+      },
+      {
+       "title": "Google Cloud",
+       "href": "https://learn.chatgpt.com/docs/enterprise/connect-to-vertex-ai"
+      },
+      {
+       "title": "GovCloud deployment",
+       "href": "https://learn.chatgpt.com/docs/enterprise/govcloud-configuration"
+      },
+      {
+       "title": "Connect to a gateway",
+       "href": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway"
+      },
+      {
+       "title": "Roll out a gateway",
+       "href": "https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway"
+      }
+     ]
+    },
+    {
+     "title": "ChatGPT EDU",
+     "children": [
+      {
+       "title": "Education plans",
+       "href": "https://learn.chatgpt.com/docs/enterprise/education-plans"
+      },
+      {
+       "title": "Higher education setup",
+       "href": "https://learn.chatgpt.com/docs/enterprise/higher-education-roles-and-permissions"
+      }
+     ]
+    },
+    {
+     "title": "ChatGPT Work",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview"
+      },
+      {
+       "title": "Cloud security",
+       "href": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security"
+      },
+      {
+       "title": "Local security",
+       "href": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security"
+      },
+      {
+       "title": "Usage and cost",
+       "href": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost"
+      },
+      {
+       "title": "Admin FAQ",
+       "href": "https://learn.chatgpt.com/docs/enterprise/work-admin-faq"
+      }
+     ]
+    },
+    {
+     "title": "Collaboration and sharing",
+     "children": [
+      {
+       "title": "GPTs and sharing",
+       "href": "https://learn.chatgpt.com/docs/enterprise/gpts-and-sharing"
+      }
+     ]
+    },
+    {
+     "title": "Plugins and connections",
+     "children": [
+      {
+       "title": "Plugin controls",
+       "href": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors"
+      },
+      {
+       "title": "Import and sync plugins from GitHub",
+       "href": "https://learn.chatgpt.com/docs/enterprise/plugin-management"
+      },
+      {
+       "title": "Skill controls",
+       "href": "https://learn.chatgpt.com/docs/enterprise/skills"
+      },
+      {
+       "title": "Migrate custom GPTs to plugins",
+       "href": "https://learn.chatgpt.com/docs/migrate-custom-gpts"
+      }
+     ]
+    },
+    {
+     "title": "Usage and analytics",
+     "children": [
+      {
+       "title": "Workspace analytics",
+       "href": "https://learn.chatgpt.com/docs/enterprise/workspace-analytics"
+      },
+      {
+       "title": "Usage Insights",
+       "href": "https://learn.chatgpt.com/docs/enterprise/usage-insights"
+      },
+      {
+       "title": "Analytics API",
+       "href": "https://learn.chatgpt.com/docs/enterprise/analytics-api"
+      }
+     ]
+    },
+    {
+     "title": "Security and compliance",
+     "children": [
+      {
+       "title": "Governance",
+       "href": "https://learn.chatgpt.com/docs/enterprise/governance"
+      },
+      {
+       "title": "Agent security",
+       "href": "https://learn.chatgpt.com/docs/enterprise/agent-security"
+      },
+      {
+       "title": "Safety and security in dots",
+       "href": "https://learn.chatgpt.com/docs/enterprise/dots-security"
+      },
+      {
+       "title": "Prisma AIRS",
+       "href": "https://learn.chatgpt.com/docs/enterprise/prisma-airs"
+      },
+      {
+       "title": "HIPAA configuration",
+       "href": "https://learn.chatgpt.com/docs/hipaa-configuration"
+      },
+      {
+       "title": "Compliance API and audit events",
+       "href": "https://learn.chatgpt.com/docs/enterprise/compliance-api"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Docs",
+   "href": "https://learn.chatgpt.com/docs/administration",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs"
+    },
+    {
+     "title": "Features",
+     "href": "https://learn.chatgpt.com/docs/features"
+    },
+    {
+     "title": "Configuration",
+     "href": "https://learn.chatgpt.com/docs/configuration"
+    },
+    {
+     "title": "Developers",
+     "href": "https://learn.chatgpt.com/docs/developers"
+    },
+    {
+     "title": "Security",
+     "href": "https://learn.chatgpt.com/docs/security-administration"
+    },
+    {
+     "title": "Administration",
+     "href": "https://learn.chatgpt.com/docs/administration"
     }
    ]
   }

@@ -1,11 +1,11 @@
 {
  "slug": "pi",
  "start": "https://docs.pi.dev/latest",
- "scraped": "2026-12-11T02:50:59.918Z",
+ "scraped": "2026-12-11T03:00:28.584Z",
  "tabs": [
   {
-   "title": "Quickstart",
-   "href": "https://docs.pi.dev/latest/quickstart",
+   "title": "Pi",
+   "href": "https://docs.pi.dev/latest",
    "items": [
     {
      "title": "Get Started",

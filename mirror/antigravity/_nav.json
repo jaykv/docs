@@ -1,11 +1,11 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-11T02:50:17.278Z",
+ "scraped": "2026-12-11T03:00:06.330Z",
  "tabs": [
   {
    "title": "Get started",
-   "href": "https://antigravity.google/docs/overview/",
+   "href": "https://antigravity.google/docs/getting-started",
    "items": [
     {
      "title": "Overview",
@@ -156,13 +156,19 @@
        "href": "https://antigravity.google/docs/faq/"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Features",
+   "href": "https://antigravity.google/docs/at-mentions/",
+   "items": [
     {
      "title": "Overview",
      "href": "https://antigravity.google/docs/features/"
     },
     {
-     "title": "Work with agents",
+     "title": "WORK WITH AGENTS",
      "children": [
       {
        "title": "Projects",
@@ -228,7 +234,7 @@
      ]
     },
     {
-     "title": "Work remotely",
+     "title": "WORK REMOTELY",
      "children": [
       {
        "title": "Remote Control",
@@ -245,7 +251,7 @@
      ]
     },
     {
-     "title": "Extend",
+     "title": "EXTEND",
      "children": [
       {
        "title": "Custom subagents",
@@ -294,7 +300,7 @@
      ]
     },
     {
-     "title": "Security and settings",
+     "title": "SECURITY AND SETTINGS",
      "children": [
       {
        "title": "Permissions",
@@ -327,7 +333,7 @@
      ]
     },
     {
-     "title": "Review agent work",
+     "title": "REVIEW AGENT WORK",
      "children": [
       {
        "title": "Review changes",
@@ -359,7 +365,7 @@
      ]
     },
     {
-     "title": "CLI and editors",
+     "title": "CLI AND EDITORS",
      "children": [
       {
        "title": "Antigravity CLI",
@@ -441,7 +447,13 @@
        ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Commands",
+   "href": "https://antigravity.google/docs/slash-commands/",
+   "items": [
     {
      "title": "Overview",
      "href": "https://antigravity.google/docs/slash-commands/"
@@ -451,40 +463,40 @@
      "href": "https://antigravity.google/docs/cli/reference/"
     },
     {
-     "title": "Featured",
+     "title": "FEATURED",
      "children": [
       {
-       "title": "Planning/plan",
+       "title": "Planning /plan",
        "href": "https://antigravity.google/docs/plan/"
       },
       {
-       "title": "Design interview/grill-me",
+       "title": "Design interview /grill-me",
        "href": "https://antigravity.google/docs/commands/grill-me/"
       },
       {
-       "title": "Goals/goal",
+       "title": "Goals /goal",
        "href": "https://antigravity.google/docs/commands/goal/"
       },
       {
-       "title": "Deep reasoning/boost",
+       "title": "Deep reasoning /boost",
        "href": "https://antigravity.google/docs/boost/"
       },
       {
-       "title": "Swarms/swarm",
+       "title": "Swarms /swarm",
        "href": "https://antigravity.google/docs/swarm/"
       },
       {
-       "title": "Agent teams/teamwork",
+       "title": "Agent teams /teamwork",
        "href": "https://antigravity.google/docs/teamwork/"
       },
       {
-       "title": "Dynamic workflows/run-workflow",
+       "title": "Dynamic workflows /run-workflow",
        "href": "https://antigravity.google/docs/dynamic-workflows/"
       }
      ]
     },
     {
-     "title": "App and CLI",
+     "title": "APP AND CLI",
      "children": [
       {
        "title": "/agy-customizations",
@@ -545,7 +557,7 @@
      ]
     },
     {
-     "title": "App only",
+     "title": "APP ONLY",
      "children": [
       {
        "title": "/automation",
@@ -562,7 +574,7 @@
      ]
     },
     {
-     "title": "CLI only",
+     "title": "CLI ONLY",
      "children": [
       {
        "title": "/agents",
@@ -617,13 +629,19 @@
        "href": "https://antigravity.google/docs/cli/commands/voice/"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Learn",
+   "href": "https://antigravity.google/docs/learn/",
+   "items": [
     {
      "title": "Overview",
      "href": "https://antigravity.google/docs/learn/"
     },
     {
-     "title": "AI foundations",
+     "title": "AI FOUNDATIONS",
      "children": [
       {
        "title": "Prompting and instructions",
@@ -644,7 +662,7 @@
      ]
     },
     {
-     "title": "Choosing your workflow",
+     "title": "CHOOSING YOUR WORKFLOW",
      "children": [
       {
        "title": "Choosing a surface",
@@ -669,7 +687,7 @@
      ]
     },
     {
-     "title": "Build guides",
+     "title": "BUILD GUIDES",
      "children": [
       {
        "title": "Playable 3D browser world",
@@ -684,13 +702,19 @@
        "href": "https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio/"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "SDK",
+   "href": "https://antigravity.google/docs/sdk/overview/",
+   "items": [
     {
      "title": "Overview",
      "href": "https://antigravity.google/docs/sdk/overview/"
     },
     {
-     "title": "Start here",
+     "title": "START HERE",
      "children": [
       {
        "title": "Quickstart",
@@ -711,7 +735,7 @@
      ]
     },
     {
-     "title": "Work with agents",
+     "title": "WORK WITH AGENTS",
      "children": [
       {
        "title": "Personas and instructions",
@@ -732,7 +756,7 @@
      ]
     },
     {
-     "title": "Extend",
+     "title": "EXTEND",
      "children": [
       {
        "title": "Tools and skills",
@@ -757,7 +781,7 @@
      ]
     },
     {
-     "title": "Security and operations",
+     "title": "SECURITY AND OPERATIONS",
      "children": [
       {
        "title": "Policies and sandboxing",
@@ -770,7 +794,7 @@
      ]
     },
     {
-     "title": "Reference",
+     "title": "REFERENCE",
      "children": [
       {
        "title": "API reference",
