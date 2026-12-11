@@ -10,6 +10,8 @@ After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes connects to SMS through the [Twilio](https://www.twilio.com/) API. People text your Twilio phone number and get AI responses back — same conversational experience as Telegram or Discord, but over standard text messages.
 
+> [!NOTE]
+
 Shared Credentials
 
 The SMS gateway shares credentials with the optional [telephony skill](/docs/reference/skills-catalog). If you've already set up Twilio for voice calls or one-off SMS, the gateway works with the same `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_PHONE_NUMBER`.
@@ -70,6 +72,8 @@ Twilio needs to know where to send incoming messages. In the [Twilio Console](ht
 3. Under **Messaging → A MESSAGE COMES IN**, set:
    - **Webhook**: `https://your-server:8080/webhooks/twilio`
    - **HTTP Method**: `POST`
+
+> [!NOTE]
 
 Exposing Your Webhook
 
@@ -171,6 +175,8 @@ SMS_ALLOWED_USERS=+15559876543,+15551112222
 # Or allow all (NOT recommended for bots with terminal access)
 SMS_ALLOW_ALL_USERS=true
 ```
+
+> [!NOTE]
 
 warning
 

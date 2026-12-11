@@ -4,6 +4,8 @@ Messaging PlatformsChinese platforms
 
 # WeCom (Enterprise WeChat)
 
+> [!NOTE]
+
 Hermes Labs plugin
 
 WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome.
@@ -19,6 +21,8 @@ hermes plugins install wecom
 Answer yes when it asks to enable the plugin (or add `--enable`). Plugins are installed per agent; use `hermes -p <profile> plugins install wecom` for another agent. Restart the gateway afterwards so it serves the platform.
 
 Every name stays the same: the `WECOM_*` environment variables (`WECOM_BOT_ID`, `WECOM_SECRET`, `WECOM_WEBSOCKET_URL`, `WECOM_ALLOWED_USERS`, `WECOM_HOME_CHANNEL`, `WECOM_DM_POLICY`, `WECOM_GROUP_POLICY`, ...), the `platforms.wecom` block in `config.yaml` (`extra.bot_id`, `extra.secret`, `dm_policy`, `group_policy`, `allow_from`, `groups`, ...) and the `hermes-wecom` toolset name.
+
+> [!NOTE]
 
 Upgrading from a release that bundled WeCom
 

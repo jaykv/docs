@@ -65,6 +65,8 @@ hermes skills opt-in --sync      # undo: remove the marker and re-seed now
 
 All of these paths write a `.no-bundled-skills` marker into the agent directory. While the marker is present, the installer, `hermes update`, and any skill sync all skip bundled-skill seeding for that agent. Delete the marker (or run `hermes skills opt-in`) to re-enable.
 
+> [!NOTE]
+
 Safe by default
 
 `hermes skills opt-out` only stops *future* seeding — it never deletes anything already on disk. The optional `--remove` flag deletes bundled skills **only** when they are unmodified (byte-identical to the version Hermes installed). Skills you have edited, skills installed from the hub, and skills you wrote yourself are always kept.
@@ -661,6 +663,8 @@ write\_file). An op that carries another action's slot — e.g. `file_content` o
 emit it) and, if it arrives anyway, is rejected **before any op in the batch is
 applied**, with an error naming the key the text sits in and where to move it.
 
+> [!NOTE]
+
 tip
 
 The targeted `patch` is preferred for updates — it's more token-efficient than a full rewrite because only the changed text appears in the tool call.
@@ -955,6 +959,8 @@ Valid installs continue to use their source adapter’s existing synchronous fet
 
 Skills you have edited locally (the on-disk content no longer matches the hash recorded at install time) are **skipped** by `hermes skills update` so your changes are never silently overwritten. Pass `--force` to replace them with the upstream version anyway.
 
+> [!NOTE]
+
 GitHub rate limits
 
 Skills hub operations use the GitHub API, which has a rate limit of 60 requests/hour for unauthenticated users. An install costs about two API calls (the repo and its file tree); the skill's files themselves download from `raw.githubusercontent.com`, which the limit does not count. If you see rate-limit errors during install or search, set `GITHUB_TOKEN` in your `.env` file to increase the limit to 5,000 requests/hour. The error message includes an actionable hint when this happens.
@@ -1107,6 +1113,8 @@ The same command works in chat as a slash command:
 /skills reset google-workspace
 /skills reset google-workspace --restore
 ```
+
+> [!NOTE]
 
 Agents
 

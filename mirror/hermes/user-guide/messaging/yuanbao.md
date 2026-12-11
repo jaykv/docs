@@ -4,6 +4,8 @@ Messaging PlatformsChinese platforms
 
 # Yuanbao
 
+> [!NOTE]
+
 Hermes Labs plugin
 
 Yuanbao is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome.
@@ -19,6 +21,8 @@ hermes plugins install yuanbao
 Plugins are installed per agent; use `hermes -p <profile> plugins install yuanbao` for another agent. Restart the gateway afterwards so it serves the platform.
 
 Every name stays the same: the `YUANBAO_*` environment variables (`YUANBAO_APP_ID` or the legacy `YUANBAO_APP_KEY`, `YUANBAO_APP_SECRET`, `YUANBAO_HOME_CHANNEL`, ...), the `platforms.yuanbao` block (and the legacy `gateway.yuanbao` block) in `config.yaml`, the `yuanbao` toolset and the tool names.
+
+> [!NOTE]
 
 Upgrading from a release that bundled Yuanbao
 

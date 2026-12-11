@@ -33,6 +33,8 @@ Tasks where the agent does one turn and stops don't need `/goal`. Tasks where *y
 | Many independent tasks, with dependencies, handoffs, or multiple agents | [Kanban](/docs/user-guide/features/kanban) — `hermes kanban create …` |
 | One card on the board that should keep iterating until its acceptance criteria are met | A kanban card with `--goal` |
 
+> [!NOTE]
+
 note
 
 If you want work on the board, put it there yourself (`hermes kanban create …`) — `/goal` won't do it for you. The reverse is also true: pausing, resuming, or clearing a goal in this chat never creates, claims, or moves a kanban card.

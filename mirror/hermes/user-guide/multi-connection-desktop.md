@@ -180,6 +180,8 @@ Edit any non-local entry later with the pencil button, or remove it with the
 trash button — removal asks for confirmation and reminds you that *"The
 instance itself is not touched — you can add it again any time."*
 
+> [!NOTE]
+
 The remote backend is a running `hermes serve` process
 
 Nothing here works unless the backend is actually up and reachable on the

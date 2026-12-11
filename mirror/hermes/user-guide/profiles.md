@@ -10,6 +10,8 @@ Run multiple independent Hermes agents on the same machine — each with its own
 
 An agent is a separate Hermes home directory. Each agent gets its own directory containing its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Hermes recognises a directory under `~/.hermes/profiles/` as an agent only when it carries one of those identity files (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json`, `state.db`); a bare directory left behind by logging or cron is ignored by `profile list`, gateways and `-p`. Agents let you run separate assistants for different purposes — a coding assistant, a personal bot, a research agent — without mixing up Hermes state.
 
+> [!NOTE]
+
 Give every running agent its own home
 
 Never point two agent processes at the same Hermes home. Both write memory automatically, and each loads the other's writes into its system prompt at session start — so two writers on one home compound each other's state until it stops being anything you configured. Agents exist exactly to prevent this; agents that need shared memory should use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
@@ -49,6 +51,8 @@ coder chat                        # start chatting (keys and model come from the
 That's it. `coder` is now its own Hermes agent with its own config, memory, and state.
 
 ## Creating an agent
+
+> [!NOTE]
 
 tip
 
@@ -103,6 +107,8 @@ hermes profile create backup --clone-all
 ```
 
 Copies **everything** — config, API keys, personality, all memories, skills, plugins. A complete working snapshot. Per-agent history is excluded (session history, `state.db`, `backups/`, `state-snapshots/`, `checkpoints/`) — these belong to the source agent and can reach tens of GB. When cloning from the default agent, the local-model runtime trees (`models/`, `runtimes/`, `node/` — downloaded weights and managed binaries, re-fetched on demand) are skipped too, as `hermes backup` already does, along with the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Hermes Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent). Same-named folders inside a skill or a named agent are still copied. **Cron jobs are not cloned** either: they are scheduled work bound to the source agent and its delivery channel, and a clone that inherited them would run every job twice (two gateways, same job ids). The new agent starts with an empty `cron/`. For a full backup including history and cron jobs, use `hermes profile export` or `hermes backup` instead.
+
+> [!NOTE]
 
 OAuth logins are shared, not copied
 
@@ -171,6 +177,8 @@ Clones are built in a hidden staging directory beside `profiles/` and published 
 rename after the strip, so a running multiplexer (which rescans `profiles/` on create) can
 never start adapters on a half-copied tree. A symlinked source `.env`/`config.yaml` is
 materialized as a private copy first — the clone never writes through to the source.
+
+> [!NOTE]
 
 Honcho memory + agents
 
@@ -288,6 +296,8 @@ assistant gateway install     # creates hermes-gateway-assistant service
 
 Each agent gets its own service name. They run independently.
 
+> [!NOTE]
+
 Inside the official Docker image
 
 Per-agent gateways are supervised by [s6-overlay](https://github.com/just-containers/s6-overlay) (PID 1 in the container), so `hermes profile create <name>` automatically registers an s6 service slot at `/run/hermes-service/gateway-<name>/`. `hermes -p <name> gateway start/stop/restart` dispatches to `s6-svc` instead of spawning a bare process — crashes are auto-restarted and `docker restart` preserves the previously-running set of gateways. See [Per-agent gateway supervision](/docs/user-guide/docker#per-profile-gateway-supervision) for details.
@@ -384,6 +394,8 @@ hermes profile delete coder
 This stops the gateway, removes the systemd/launchd service, removes the command alias, and deletes all agent data. You'll be asked to type the agent name to confirm.
 
 Use `--yes` to skip confirmation: `hermes profile delete coder --yes`
+
+> [!NOTE]
 
 note
 

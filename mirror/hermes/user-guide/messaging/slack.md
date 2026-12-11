@@ -8,6 +8,8 @@ Connect Hermes Agent to Slack as a bot using Socket Mode. Socket Mode uses WebSo
 public HTTP endpoints, so your Hermes instance doesn't need to be publicly accessible — it works
 behind firewalls, on your laptop, or on a private server.
 
+> [!NOTE]
+
 Classic Slack Apps Deprecated
 
 Classic Slack apps (using RTM API) were **fully deprecated in March 2025**. Hermes uses the modern
@@ -96,6 +98,8 @@ Navigate to **Features → OAuth & Permissions** in the sidebar. Scroll to **Sco
 | `files:read` | Read and download attached files, including voice notes/audio |
 | `files:write` | Upload files (images, audio, documents) |
 
+> [!NOTE]
+
 Missing scopes = missing features
 
 Without `channels:history` and `groups:history`, the bot **will not receive messages in channels** —
@@ -123,6 +127,8 @@ Socket Mode lets the bot connect via WebSocket instead of requiring a public URL
    - Click **Generate**
 4. **Copy the token** — it starts with `xapp-`. This is your `SLACK_APP_TOKEN`
 
+> [!NOTE]
+
 tip
 
 You can always find or regenerate app-level tokens under **Settings → Basic Information → App-Level Tokens**.
@@ -147,6 +153,8 @@ This step is critical — it controls what messages the bot can see.
 
 4. Click **Save Changes** at the bottom of the page
 
+> [!NOTE]
+
 Missing event subscriptions is the #1 setup issue
 
 If the bot works in DMs but **not in channels**, you almost certainly forgot to add
@@ -164,6 +172,8 @@ This step enables direct messages to the bot. Without it, users see **"Sending m
 3. Toggle **Messages Tab** to ON
 4. Check **"Allow users to send Slash commands and messages from the messages tab"**
 
+> [!NOTE]
+
 Without this step, DMs are completely blocked
 
 Even with all the correct scopes and event subscriptions, Slack will not allow users to send direct messages to the bot unless the Messages Tab is enabled. This is a Slack platform requirement, not a Hermes configuration issue.
@@ -177,6 +187,8 @@ Even with all the correct scopes and event subscriptions, Slack will not allow u
 3. Review the permissions and click **Allow**
 4. After authorization, you'll see a **Bot User OAuth Token** starting with `xoxb-`
 5. **Copy this token** — this is your `SLACK_BOT_TOKEN`
+
+> [!NOTE]
 
 tip
 
@@ -228,6 +240,8 @@ hermes gateway              # Foreground
 hermes gateway install      # Install as a user service
 sudo hermes gateway install --system   # Linux only: boot-time system service
 ```
+
+> [!NOTE]
 
 Codex reasoning-effort safety
 
@@ -378,6 +392,8 @@ Understanding how Hermes behaves in different contexts:
 | **Channels** | Bot **only responds when @mentioned** (e.g., `@Hermes Agent what time is it?`). In channels, Hermes replies in a thread attached to that message. |
 | **Threads** | If you @mention Hermes inside an existing thread, it replies in that same thread. Once the bot has an active session in a thread, **subsequent replies in that thread do not require @mention** — the bot follows the conversation naturally. |
 
+> [!NOTE]
+
 tip
 
 In channels, always @mention the bot to start a conversation. Once the bot is active in a thread, you can reply in that thread without mentioning it. Outside of threads, messages without @mention are ignored to prevent noise in busy channels.
@@ -499,6 +515,8 @@ platforms:
 | Key | Default | Description |
 | --- | --- | --- |
 | `platforms.slack.typing_status_text` | `"is thinking..."` | Text of the working-state status line shown while the agent processes a message. Requires the `assistant:write` scope — without it the status call fails silently and Slack renders its own generic placeholder, whatever this is set to. Set `typing_indicator: false` to disable the status line entirely. |
+
+> [!NOTE]
 
 Where the status renders
 
@@ -668,21 +686,31 @@ slack:
     - "hermes,"
 ```
 
+> [!NOTE]
+
 When to use `strict_mention`
 
 Set this to `true` in busy workspaces where Slack's default "the bot remembers this thread" behavior surprises users — for example, a long tech-support thread where the bot helped at the start and you'd rather it stay silent unless explicitly pinged again. DMs and active interactive sessions are unaffected.
+
+> [!NOTE]
 
 When to use `ignore_other_user_mentions`
 
 Set this to `true` when the bot follows busy threads (via thread auto-engagement or `free_response_channels`) and butts in on messages humans address to each other. It is a narrower tool than `strict_mention`: plain follow-ups in an engaged thread still get answers; only messages that open by @mentioning another person are skipped. **1:1 DMs are unaffected**; group DMs (MPIMs) and channels both apply it, matching the shared-surface policy below. Broadcast tokens (`@here`, `@channel`) and channel references address the room, not a person, so they are never skipped.
 
+> [!NOTE]
+
 Silence markers on messages not addressed to the bot
 
 When the bot answers a human message with only a [silence token](/docs/user-guide/messaging#intentional-silence-tokens), Hermes normally posts a short notice instead so a question never goes unanswered. On Slack the token is allowed to stand when the message opened by @mentioning someone else, or was an unmentioned top-level message in a `free_response_channels` channel that starts its own thread (the default `reply_in_thread: true`). A 1:1 DM, a mention of the bot, a command, a reaction trigger, or a plain follow-up in a conversation the bot is part of (a thread, or a `reply_in_thread: false` channel) still gets the notice. Set `thread_followup_silence: true` to let the token stand on unaddressed replies in a channel thread too, for threads where people often talk to each other without @mentioning; DMs (1:1 and group), mentions of the bot, and flat channels keep the notice. To let a bare token stand in every Slack chat (including relay-fronted Slack and DMs), set `allow_silence: true` under `platforms.slack`; see [Per-Platform and Per-Room Intentional Silence](/docs/user-guide/messaging#per-platform-and-per-room-intentional-silence).
 
+> [!NOTE]
+
 info
 
 Slack supports both patterns: `@mention` required to start a conversation by default, but you can opt specific channels out via `SLACK_FREE_RESPONSE_CHANNELS` (comma-separated channel IDs) or `slack.free_response_channels` in `config.yaml`. Once the bot has an active session in a thread, subsequent thread replies do not require a mention. In **1:1 DMs** the bot always responds without needing a mention. These gating keys can be set in the top-level `slack:` block or under `platforms.slack.extra`; within user YAML, when the same key is set in both, `platforms.slack.extra` wins and the gateway logs a warning. Administrator-managed pins remain authoritative, and explicit environment settings retain their existing precedence.
+
+> [!NOTE]
 
 Group DMs (MPIMs) are shared surfaces, not 1:1 DMs
 
@@ -1088,6 +1116,8 @@ If the bot isn't working in channels, verify **all** of the following:
 ---
 
 ## Security
+
+> [!NOTE]
 
 warning
 

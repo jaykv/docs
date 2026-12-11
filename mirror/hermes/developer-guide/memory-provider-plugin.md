@@ -6,6 +6,8 @@ Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
+> [!NOTE]
+
 tip
 
 Memory providers are one of two **provider plugin** types. The other is [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), which replace the built-in context compressor. Both follow the same pattern: single-select, config-driven, managed via `hermes plugins`.
@@ -23,6 +25,8 @@ Hermes discovers memory providers from four sources, in this precedence order:
 
 Earlier sources win on a name collision, so a directory dropped into a working
 tree can never shadow a shipped provider.
+
+> [!NOTE]
 
 note
 
@@ -405,6 +409,8 @@ def get_config_schema(self):
 ```
 
 Fields with `secret: True` and `env_var` go to `.env`. Non-secret fields are passed to `save_config()`.
+
+> [!NOTE]
 
 Minimal vs Full Schema
 

@@ -14,6 +14,8 @@ When a managed scope is present, the values it specifies win over the user's
 `~/.hermes/config.yaml`, `~/.hermes/.env`, and even the shell environment — for
 exactly the keys it pins. Everything else stays fully user-controlled.
 
+> [!NOTE]
+
 Different from a package-manager–locked install
 
 A package-manager–managed install (declarative-distro / formula) blocks *all*
@@ -84,6 +86,8 @@ whichever folder it names. A machine-wide environment variable alone does not
 pin the value for interactive sessions, because a per-user variable of the same
 name takes precedence when Windows builds that user's environment.
 
+> [!NOTE]
+
 warning
 
 A user who can set `HERMES_MANAGED_DIR` can repoint managed scope at a directory
@@ -112,6 +116,8 @@ model:
 
 forces `model.default` for every user while leaving `model.fallback` (and every
 other key) under user control.
+
+> [!NOTE]
 
 Precedence note
 

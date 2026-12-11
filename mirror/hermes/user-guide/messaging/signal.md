@@ -8,6 +8,8 @@ Hermes connects to Signal through the [signal-cli](https://github.com/AsamK/sign
 
 Signal is the most privacy-focused mainstream messenger — end-to-end encrypted by default, open-source protocol, minimal metadata collection. This makes it ideal for security-sensitive agent workflows.
 
+> [!NOTE]
+
 No New Python Dependencies
 
 The Signal adapter uses `httpx` (already a core Hermes dependency) for all communication. No additional Python packages are required. You just need signal-cli installed externally.
@@ -33,6 +35,8 @@ curl -L -O "https://github.com/AsamK/signal-cli/releases/download/v${VERSION}/si
 sudo tar xf "signal-cli-${VERSION}.tar.gz" -C /opt
 sudo ln -sf "/opt/signal-cli-${VERSION}/bin/signal-cli" /usr/local/bin/
 ```
+
+> [!NOTE]
 
 caution
 
@@ -62,6 +66,8 @@ signal-cli link -n "HermesAgent"
 # Replace +1234567890 with your Signal phone number (E.164 format)
 signal-cli --account +1234567890 daemon --http 127.0.0.1:8080
 ```
+
+> [!NOTE]
 
 tip
 
@@ -166,6 +172,8 @@ All outgoing media goes through Signal's standard attachment API. Unlike some pl
 
 Attachment size limit: **100 MB** (both directions).
 
+> [!NOTE]
+
 warning
 
 **Signal servers will rate-limit attachment uploads**, the adapter uses a scheduler for multiple image sending that batches images in groups of 32 and throttles uploads to match the Signal server policy.
@@ -239,6 +247,8 @@ The adapter monitors the SSE connection and automatically reconnects if:
 ---
 
 ## Security
+
+> [!NOTE]
 
 warning
 

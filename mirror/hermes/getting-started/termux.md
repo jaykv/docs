@@ -4,6 +4,8 @@ Getting Started
 
 # Hermes on Android with Termux
 
+> [!NOTE]
+
 Termux is currently broken
 
 The Termux package does not work reliably right now. A fix is in progress and
@@ -126,6 +128,8 @@ For a background process:
 mkdir -p "${HERMES_HOME:-$HOME/.hermes}/logs"
 nohup hermes gateway run >> "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log" 2>&1 &
 ```
+
+> [!NOTE]
 
 Android process limits
 

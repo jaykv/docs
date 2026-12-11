@@ -8,6 +8,8 @@ Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Dock
 
 If you just want to install, the one-liner on the [landing page](/docs) or [Installation page](/docs/getting-started/installation#windows-native) is all you need. Come back here when something surprises you.
 
+> [!NOTE]
+
 Want WSL instead?
 
 If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[Windows (WSL2) Guide](/docs/user-guide/windows-wsl-quickstart)**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
@@ -109,6 +111,8 @@ The runtime launcher executes PM's store Python and selects the dependency
 environment before imports. PM can publish a new writable environment without
 replacing libraries already loaded by a running process. There is no tiered
 pip fallback to silently reduce the installed feature set.
+
+> [!NOTE]
 
 Skip provider hunting on Windows
 
@@ -377,6 +381,8 @@ and application files. Review `hermes uninstall --dry-run` before removal.
 `--full` also removes data; `--data` removes data without removing packaged code.
 For MSIX or Store installations, remove the app through Windows Settings →
 Apps → Installed apps. The CLI refuses to delete package-owned code.
+
+> [!NOTE]
 
 User-data deletion
 

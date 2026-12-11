@@ -123,6 +123,8 @@ Because `hermes send` reuses your Hermes config, the same script works on
 any host where Hermes is installed — no need to export bot tokens into
 each machine's environment manually.
 
+> [!NOTE]
+
 Don't alert the gateway about itself
 
 For watchdogs that might fire when the gateway itself is struggling (OOM

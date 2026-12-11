@@ -27,6 +27,8 @@ hermes webapp --host 0.0.0.0
 
 Running `hermes webapp register` without a target flag also auto-detects the callback URL from `webapp.public_url`, else a specific `webapp.host`, else this machine's LAN IPv4 address and `webapp.port` (default `9120`).
 
+> [!NOTE]
+
 What plain HTTP on another host loses
 
 Browsers disable secure-context APIs on plain `http://` origins other than `localhost` / `127.0.0.1`: the Agent Screen viewer, microphone (dictation, live voice, remote wake word), clipboard reads (terminal paste, pasting images), and system notifications will not work over `http://<lan-ip>:9120`. To keep all features, serve the Webapp over HTTPS using a reverse proxy or tunnel (`webapp.public_url`) or reach `127.0.0.1` over an SSH tunnel.
@@ -191,6 +193,8 @@ For a self-hosted homelab or VPN setup without an external identity provider, th
 
 Sessions are HMAC-signed tokens minted by the server itself (no database, no external IdP). Password hashing uses stdlib `scrypt`. The signing key is bound to the configured username and password, so changing either immediately ends every existing session. Logging out revokes that session (and its renewals) via `dashboard_auth/basic-revoked-sessions.json` in the Hermes home.
 
+> [!NOTE]
+
 Use on trusted networks only — not the public internet
 
 Username/password protects a single shared credential with no external identity provider, MFA, or per-user accounts. Use it only on a **trusted LAN** or behind a **VPN** (such as Tailscale). For any internet-facing Webapp, use [Nous Research](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc) instead.
@@ -238,6 +242,8 @@ dashboard:
 | `HERMES_DASHBOARD_BASIC_AUTH_SECRET` | `dashboard.basic_auth.secret` | Token-signing key (32+ random bytes) |
 | `HERMES_DASHBOARD_BASIC_AUTH_TTL_SECONDS` | `dashboard.basic_auth.session_ttl_seconds` | Access-token lifetime in seconds |
 
+> [!NOTE]
+
 Set an explicit `secret` for stable sessions
 
 When `secret` is empty, a random per-process key is generated, so **every session is logged out on restart**. `hermes webapp password` generates and saves a persistent `secret` automatically; if configuring via env vars in Docker or systemd, set `HERMES_DASHBOARD_BASIC_AUTH_SECRET` to a real random value (e.g. `openssl rand -base64 32`) — never a literal unexpanded shell string.
@@ -253,6 +259,8 @@ Any plugin can register a custom password provider (for LDAP bind, a credentials
 The bundled `plugins/dashboard_auth/session_token` plugin makes `HERMES_DASHBOARD_SESSION_TOKEN` a first-class gated-mode credential for secret-managed, token-only deployments (such as Nix/agenix provisioning `HERMES_DASHBOARD_SESSION_TOKEN=file:<path>` and Hermes Desktop remote connections configured with **Session token** auth).
 
 When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned, the provider registers automatically and constant-time-compares presented credentials on both REST (`X-Hermes-Session-Token` or `Authorization: Bearer`, with Bearer winning if both are sent; only this provider accepts `X-Hermes-Session-Token`) and WebSockets (`/api/ws?token=`). There is **no browser login flow**: `/login` displays a note explaining the token channel instead of sign-in buttons, and the provider is excluded from auto-SSO redirects.
+
+> [!NOTE]
 
 Treat the token like a password
 
@@ -399,6 +407,8 @@ hermes webapp --host 0.0.0.0 --port 9120 --no-open
 > If you expose the Webapp on a different origin (e.g. `https://hermes.example.com`), update `webapp.public_url` and add `https://hermes.example.com/auth/callback` to **Valid redirect URIs** in Keycloak.
 
 ## Public URL and trusted proxies
+
+> [!NOTE]
 
 Use `webapp.public_url` — not `HERMES_DASHBOARD_PUBLIC_URL`
 

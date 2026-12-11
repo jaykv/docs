@@ -79,6 +79,8 @@ The single most important setup step. Use `hermes model` to walk through the cho
 hermes model
 ```
 
+> [!NOTE]
+
 Easiest path: Nous Portal
 
 One subscription covers 300+ models plus the [Tool Gateway](/docs/user-guide/features/tool-gateway) (web search, image generation, TTS, cloud browser). On a fresh install:
@@ -88,6 +90,8 @@ hermes setup --portal
 ```
 
 That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
+
+> [!NOTE]
 
 Setup modes
 
@@ -150,9 +154,13 @@ Good defaults:
 
 For most first-time users: choose a provider, accept the defaults unless you know why you're changing them. The full provider catalog with env vars and setup steps lives on the [Providers](/docs/integrations/providers) page.
 
+> [!NOTE]
+
 Minimum context: 64K tokens
 
 Hermes Agent requires a model with at least **64,000 tokens** of context. Models with smaller windows cannot maintain enough working memory for multi-step tool-calling workflows and will be rejected at startup. Most hosted models (Claude, GPT, Gemini, Qwen, DeepSeek) meet this easily. If you're running a local model, set its context size to at least 64K (e.g. `--ctx-size 65536` for llama.cpp or `-c 65536` for Ollama).
+
+> [!NOTE]
 
 tip
 
@@ -183,6 +191,8 @@ hermes --tui      # modern TUI (recommended)
 ```
 
 You'll see a welcome banner with your model, available tools, and skills. Use a prompt that's specific and easy to verify:
+
+> [!NOTE]
 
 Pick your interface
 

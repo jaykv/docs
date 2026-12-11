@@ -8,6 +8,8 @@ The Hermes desktop app is a native app built around the **same** agent you get f
 
 It runs on **macOS (Apple Silicon), Windows, and Linux**. Packaged bundles cover macOS (DMG/ZIP) and Windows (Microsoft Store and `.appinstaller` MSIX). Linux AppImages are built on canary and opt-in `--with linux` stable releases, but no download page lists them yet. [Platform Support](/docs/getting-started/platform-support) lists the OS versions each bundle requires and the installers to use on other systems.
 
+> [!NOTE]
+
 Which interface is which?
 
 Hermes ships several front ends that all talk to the same agent and share state:
@@ -136,6 +138,8 @@ When the sign-in gate is active, `hermes webapp` opens the Webapp's address dire
 4. Otherwise `127.0.0.1:<port>` (for password sign-in or manually configured auth).
 
 **What plain HTTP loses.** Browsers disable secure-context APIs on plain HTTP outside loopback (`http://localhost` and `http://127.0.0.1` count as secure): the Agent Screen viewer, microphone (dictation, live voice, remote wake word), clipboard reads (terminal paste, pasting images), and system notifications. `hermes webapp` and `hermes webapp --status` print a reminder whenever the address is plain HTTP on another host. To keep those features, serve the Webapp over HTTPS (`webapp.public_url`) or tunnel over SSH to `127.0.0.1`.
+
+> [!NOTE]
 
 Treat Webapp access like shell access on the host
 
@@ -657,6 +661,8 @@ For self-managed installations, you can do the same from the terminal — `herme
 
 Preview GUI cleanup with `hermes uninstall --gui --dry-run`. It lists the removal targets and returns without prompting or removing anything, including when `--yes` is also supplied.
 
+> [!NOTE]
+
 note
 
 Running `hermes uninstall --gui` from a **source checkout** (a `hermes desktop` dev build) removes `apps/desktop/{dist,release,node_modules}` and the desktop build stamp. The workspace-root `node_modules` stays installed because it is shared with the TUI, dashboard and other workspaces. Rebuild the GUI with `hermes desktop` if you need it again.
@@ -721,6 +727,8 @@ Under **Settings → Machines → Saved connections**, the registry manages a na
 
 Side-by-side routing is live: each registered machine dials its own backends and sockets on demand (keyed per connection + agent), the plugin SDK exposes the union agent roster (`host.agents()` / `host.ensureAgent()`), and **Update all instances** on the Machines page dispatches `hermes update` to every eligible machine at once — Hermes Cloud entries are skipped (the platform updates them), and each instance reports its own result.
 
+> [!NOTE]
+
 The remote backend is the running Hermes gateway
 
 "Remote backend" means the **Hermes gateway** running on the remote machine with the Webapp listener enabled (`hermes webapp --host 0.0.0.0 --no-open`, default port `9120`). The desktop app does not start a remote gateway for you; keep it running under `systemd`, `launchd`, or Docker (`hermes gateway install`), and the app attaches to it. Legacy standalone `hermes serve` processes (port `9119`, deprecated) use the same sign-in settings if you are still migrating off them.
@@ -749,6 +757,8 @@ hermes webapp --host 0.0.0.0 --no-open
 For headless scripts, containers, or systemd services, pass the password via stdin (`hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password`) or configure `HERMES_DASHBOARD_BASIC_AUTH_USERNAME`, `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH` (or `_PASSWORD`), and `HERMES_DASHBOARD_BASIC_AUTH_SECRET` in `~/.hermes/.env` (mode 0600). Full configuration surface (config.yaml keys, every env var, the rate limiter): [Webapp Authentication → Username and password](/docs/user-guide/features/webapp-auth#username-password).
 
 The gateway serves both the Webapp and your messaging channels (Telegram, Discord, Slack, etc.) in one process — keep it running under `systemd`, `launchd`, or Docker (`hermes gateway install`) so it survives logout and reboots. (If you still run a legacy standalone `hermes serve` process instead of the gateway Webapp, it reads the same sign-in provider settings.)
+
+> [!NOTE]
 
 warning
 
@@ -788,9 +798,13 @@ replaces the app's own backend instead of adding a saved connection. Enter the
 
 For a non-interactive setup, set **both** `HERMES_DESKTOP_REMOTE_URL` and `HERMES_DESKTOP_REMOTE_TOKEN` before launching the app. That pair connects with session-token auth and overrides the saved connection; the Machines panel shows an **env override** badge and its connection controls are read-only, so there is no in-app sign-in in this mode. Setting only the URL is an error.
 
+> [!NOTE]
+
 Transport security
 
 Sign-in proves who you are; it does not encrypt the connection. For any backend reachable beyond a trusted private network, put the dashboard behind HTTPS (WSS for the chat socket) with a valid TLS certificate, for example a reverse proxy. Keep plain `http://` URLs for loopback, LAN or VPN-only (e.g. Tailscale) backends.
+
+> [!NOTE]
 
 Saved connections and agent scope
 

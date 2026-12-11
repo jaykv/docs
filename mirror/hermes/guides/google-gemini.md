@@ -28,6 +28,8 @@ For enterprise Google Cloud billing using service accounts or Application Defaul
 
 Use your personal Google Account to run Gemini models in Hermes Agent against your **Google AI Ultra plan**. All sign-in exchanges and model requests run directly between your machine and Google.
 
+> [!NOTE]
+
 Data Terms
 
 Requests made with your Google AI Ultra plan follow Google's [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), under which prompts, context, and outputs may be logged for model improvement and human review (no Zero Data Retention). For Paid Services data governance or confidential codebases, use a [Gemini API key](#option-2-gemini-api-key) on a billing-enabled Google Cloud project or [Google Vertex AI](/docs/guides/google-vertex).
@@ -59,6 +61,8 @@ hermes chat
 
 Open **Settings → Providers → Accounts** (or expand **Other providers** during onboarding) and select **Sign in with Google (AI Ultra)**. Your system browser opens Google's consent screen; after you approve access, Hermes displays your connected email under **Google AI Ultra plan** and shows **Using your Google AI Ultra plan** while active.
 
+> [!NOTE]
+
 Security and 7-Day Session Lifetime
 
 - **Credential storage:** Hermes stores credentials in your operating system's credential vault whenever available (macOS Keychain, Windows Credential Manager, or Linux Secret Service). On headless Linux hosts, WSL, or containers without a keyring, credentials are stored in a `0600` file outside your project workspaces. Credentials are stripped from agent shell subprocesses and scrubbed from logs.
@@ -67,6 +71,8 @@ Security and 7-Day Session Lifetime
 ### Sign In on Remote VMs, Containers, and SSH Hosts
 
 When Hermes runs on a remote Linux VM, cloud devbox, WSL environment, or container without a local browser, always initiate sign-in **from the remote machine itself**.
+
+> [!NOTE]
 
 Do not copy credentials from your laptop
 
@@ -135,6 +141,8 @@ Hermes separates local sign-out from revoking Google Account access:
 
 You can also inspect or revoke connected apps at any time in [Google Account Connections](https://myaccount.google.com/connections). Revocations made there take effect on the next token refresh.
 
+> [!NOTE]
+
 Local data stays intact
 
 Signing out or disconnecting your Google Account only removes authentication credentials. It does not delete your local Hermes sessions, memory, skills, or configuration files — those are managed separately.
@@ -154,6 +162,8 @@ Use a **Gemini API key** from Google AI Studio (or a Vertex AI express-mode key)
 - **Gemini API key** — create one at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 - **Billing-enabled Google Cloud project** — strongly recommended for agent use. Gemini API free-tier quotas are too small for long-running agent sessions because Hermes makes multiple model calls per user turn.
 - **Hermes installed** — no extra Python package is required for the native Gemini provider.
+
+> [!NOTE]
 
 Environment variable names
 
@@ -208,6 +218,8 @@ Hermes detects this endpoint and uses its native Gemini adapter, translating its
 
 Tool parameter type arrays such as `"type": ["number", "null"]` are translated into Gemini's scalar type plus `nullable` form. Multi-type unions keep every alternative through `anyOf`, including nested properties and array items. This happens automatically with no MCP server or provider configuration change required.
 
+> [!NOTE]
+
 Thought signatures on tool loops
 
 For Gemini 3 and Gemini 4 tool use, Hermes preserves the thought signatures attached to reasoning and function-call steps and replays them on the next turn so multi-step agent workflows stay valid.
@@ -255,6 +267,8 @@ Google issues `AQ.…`-prefixed keys for **both** Google AI Studio and Vertex AI
 
 Models served only in the `global` location (Gemini 4 Argon) are not reachable on the bare express host, which routes to `us-central1`. For those, set the base URL to the project-scoped form, `https://aiplatform.googleapis.com/v1beta1/projects/<project>/locations/global`, and Hermes completes it to `…/publishers/google` the same way.
 
+> [!NOTE]
+
 Upgrade note for existing express-key users
 
 Earlier Hermes releases detected the `AQ.` prefix and rerouted such keys to `aiplatform.googleapis.com` automatically, so the documented setup was "set `GEMINI_API_KEY` to the express key and leave `GEMINI_BASE_URL` unset". That automatic reroute is gone: with `GEMINI_BASE_URL` unset, every request — chat, `hermes doctor`, TTS — now goes to the AI Studio host and a Vertex express key gets `403 PERMISSION_DENIED` there. Add `GEMINI_BASE_URL=https://aiplatform.googleapis.com` to `~/.hermes/.env` (or set `base_url` on the provider) once and restart.
@@ -274,6 +288,8 @@ The `hermes model` picker shows Gemini models maintained in Hermes' provider reg
 | Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` | Reasoning, math, and coding model |
 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Fastest and lowest-cost option for lightweight tasks |
 
+> [!NOTE]
+
 Gemini 2.5 Deprecation (December 1)
 
 Google is deprecating the Gemini 2.5 chat models on **December 1**. If your `config.yaml` or auxiliary task overrides still reference Gemini 2.5 models, migrate to their current replacements:
@@ -282,6 +298,8 @@ Google is deprecating the Gemini 2.5 chat models on **December 1**. If your `con
 - `gemini-2.5-flash` → `gemini-3.5-flash-lite` (or `gemini-3.8-flash`)
 
 Model availability changes over time. If a model disappears or is not enabled for your key, run `hermes model` again and pick one from the current list.
+
+> [!NOTE]
 
 Model IDs
 

@@ -52,6 +52,8 @@ Gemini fallback entries accept `gemini`, `google`, `google-gemini`, and
 client, including its `generationConfig.thinkingConfig` translation. A custom
 OpenAI-compatible base URL continues to use the compatible client instead.
 
+> [!NOTE]
+
 `fallback_model` vs `fallback_providers`
 
 `fallback_providers` (plural, list) is the current config shape and supports multiple fallbacks tried in order. `fallback_model` (singular) is the legacy single-fallback key — Hermes still honors it for back-compat, but `hermes fallback` writes the current `fallback_providers` key and migrates legacy config on write. When both are set, `fallback_providers` takes priority.
@@ -153,9 +155,13 @@ Every surface (CLI, TUI, Desktop, messaging platforms) shows a notice the moment
 
 The same re-resolution happens when the CLI falls back at **startup** because the primary provider's auth fails before the first request: the fallback model is sent its own configured effort, not the primary's. An explicit `hermes chat --reasoning <level>` is kept across that startup switch — it is your intent for the run.
 
+> [!NOTE]
+
 Fallback resets the prompt cache
 
 Prompt caches are keyed to the model (and on most providers, the account) serving the request. When fallback fires, the new provider:model has no cached prefix for your conversation, so the next request re-reads the entire history at full input-token price instead of the ~75–90% discounted cached rate. The same applies when the turn ends and the primary is restored — that first request back on the primary is a full re-read too (unless the primary's cache TTL hasn't expired). This is unavoidable — it's the cost of staying alive through an outage — but it's why a long session that bounces between providers can cost noticeably more than one that stays put.
+
+> [!NOTE]
 
 Per-Turn, Not Per-Session
 
@@ -219,6 +225,8 @@ fallback_providers:
 | Subagent delegation | ✔ (`delegation.fallback_providers` when set; otherwise only unpinned children inherit the parent chain; `[]` disables) |
 | Cron jobs | ✔ (unpinned jobs inherit the configured chain; a job with its own provider/model/base\_url never falls back to it) |
 | Auxiliary tasks on `provider: auto` | ✔ (try per-task fallback, then the main fallback chain before built-in aux discovery) |
+
+> [!NOTE]
 
 tip
 
@@ -412,6 +420,8 @@ auxiliary:
     provider: "auto"                              # auto | openrouter | nous | main
     model: "google/gemini-3-flash-preview"
 ```
+
+> [!NOTE]
 
 Legacy migration
 

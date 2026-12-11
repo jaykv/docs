@@ -12,6 +12,8 @@ Start with a local trace file, then choose whether to keep files, send traces to
 
 Beyond observability, Hermes also runs model and tool calls through Relay's [middleware](https://docs.nvidia.com/nemo/relay/v0.11.1/about-nemo-relay/concepts/middleware), including asynchronous middleware. Configured plugins can inspect or modify requests and results, apply policy checks, and serve cached responses. Observability redaction is separate: it changes exported copies without changing the live model or tool payload.
 
+> [!NOTE]
+
 Different from Hermes Relay
 
 NeMo Relay handles agent observability and middleware. [Hermes Relay](/docs/user-guide/messaging/relay) connects a Hermes gateway to messaging platforms.
@@ -282,6 +284,8 @@ The manifest path is relative to the configuration file. If the plugin documents
 Hermes passes configuration to Relay's plugin host, which applies its validation, compatibility, integrity, and trust rules. A manifest entry alone does not bypass those checks. Use a plugin release compatible with your Relay version and follow Relay's [installation and validation instructions](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/discoverable-plugins).
 
 Hermes does not download artifacts or install dependencies when a conversation starts. Native plugins run inside the Hermes process; worker plugins run in separate processes, but are not security sandboxes. Restart Hermes after changing the configuration and exercise the plugin's documented behavior to confirm that it works.
+
+> [!NOTE]
 
 Enforcement coverage
 

@@ -4,6 +4,8 @@ Guides & Tutorials
 
 # Run Local LLMs on Mac
 
+> [!NOTE]
+
 Desktop users: there's a one-click path
 
 On the Hermes desktop app, **Settings → Providers → Local Models** installs
@@ -22,6 +24,8 @@ We cover two backends:
 | **omlx** | [omlx.ai](https://omlx.ai) | Fastest token generation, native Metal optimization | MLX (safetensors) |
 
 Both expose an OpenAI-compatible `/v1/chat/completions` endpoint. Hermes works with either one — just point it at `http://localhost:8080` or `http://localhost:8000`.
+
+> [!NOTE]
 
 Apple Silicon only
 
@@ -69,6 +73,8 @@ Then download:
 ```
 huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-dir ~/models
 ```
+
+> [!NOTE]
 
 Gated models
 
@@ -242,6 +248,8 @@ HERMES_STREAM_READ_TIMEOUT=1800
 | API call (non-streaming) | 1800s | No change needed | `HERMES_API_TIMEOUT` |
 
 The stream read timeout is the one most likely to cause issues — it's the socket-level deadline for receiving the next chunk of data. During prefill on large contexts, local models may produce no output for minutes while processing the prompt. The auto-detection handles this transparently.
+
+> [!NOTE]
 
 A silent first turn is usually prefill, not a hang
 

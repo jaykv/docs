@@ -663,6 +663,8 @@ platforms:
 
 ### Authenticated does not mean trusted
 
+> [!NOTE]
+
 warning
 
 **HMAC validation authenticates the *sender*, not the *content*.** A valid signature only proves the request came from a party holding the route's secret (e.g. GitHub). It says nothing about who wrote the *business fields* inside the payload — PR titles, commit messages, issue descriptions, and any other upstream text are authored by arbitrary third parties and must be treated as untrusted.

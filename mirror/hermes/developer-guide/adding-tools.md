@@ -6,6 +6,8 @@ Developer GuideExtending
 
 Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-guide/creating-skills) instead?**
 
+> [!NOTE]
+
 Built-in Core Tools Only
 
 This page is for adding a **built-in Hermes tool** to the repository itself.
@@ -105,6 +107,8 @@ registry.register(
 ```
 
 ### Key Rules
+
+> [!NOTE]
 
 Important
 

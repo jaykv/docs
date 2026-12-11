@@ -6,6 +6,8 @@ FeaturesMedia & Web
 
 Hermes Agent supports **multimodal vision** — you can paste images from your clipboard directly into the CLI and ask the agent to analyze, describe, or work with them. Images are sent to the model as base64-encoded content blocks, so any vision-capable model can process them.
 
+> [!NOTE]
+
 tip
 
 Portal subscribers get vision-capable models (Claude, GPT-5, Gemini) in the same catalog — no extra credentials needed. See [Nous Portal](/docs/integrations/nous-portal).
@@ -45,6 +47,8 @@ Hermes now treats paste as a layered flow:
 - image attach when the clipboard or pasted payload resolves to an image or image path
 
 This means pasted macOS screenshot temp paths and `file://...` image URIs can attach immediately instead of sitting in the composer as raw text.
+
+> [!NOTE]
 
 warning
 
@@ -116,6 +120,8 @@ sudo dnf install wl-clipboard
 sudo pacman -S wl-clipboard
 ```
 
+> [!NOTE]
+
 How to check if you're on Wayland
 
 ```
@@ -128,6 +134,8 @@ echo $XDG_SESSION_TYPE
 **No extra setup required.** Hermes detects WSL2 automatically (via `/proc/version`) and uses `powershell.exe` to access the Windows clipboard through .NET's `System.Windows.Forms.Clipboard`. This is built into WSL2's Windows interop — `powershell.exe` is available by default.
 
 The clipboard data is transferred as base64-encoded PNG over stdout, so no file path conversion or temp files are needed.
+
+> [!NOTE]
 
 WSLg Note
 

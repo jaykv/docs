@@ -38,6 +38,8 @@ Every Telegram bot requires an API token issued by [@BotFather](https://t.me/Bot
 123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
 ```
 
+> [!NOTE]
+
 warning
 
 Keep your bot token secret. Anyone with this token can control your bot. If it leaks, revoke it immediately via `/revoke` in BotFather.
@@ -53,6 +55,8 @@ These BotFather commands improve the user experience. Message @BotFather and use
 | `/setuserpic` | Upload an avatar for your bot |
 | `/setcommands` | Define the command menu (the `/` button in chat) |
 | `/setprivacy` | Control whether the bot sees all group messages (see Step 3) |
+
+> [!NOTE]
 
 tip
 
@@ -268,9 +272,13 @@ Telegram bots have a **privacy mode** that is **enabled by default**. This is th
 3. Select your bot
 4. Go to **Bot Settings → Group Privacy → Turn off**
 
+> [!NOTE]
+
 warning
 
 **You must remove and re-add the bot to any group** after changing the privacy setting. Telegram caches the privacy state when a bot joins a group, and it will not update until the bot is removed and re-added.
+
+> [!NOTE]
 
 tip
 
@@ -485,6 +493,8 @@ TELEGRAM_HOME_CHANNEL=-1001234567890
 TELEGRAM_HOME_CHANNEL_NAME="My Notes"
 ```
 
+> [!NOTE]
+
 tip
 
 Group chat IDs are negative numbers (e.g., `-1001234567890`). Your personal DM chat ID is the same as your user ID.
@@ -605,6 +615,8 @@ docker compose up -d tg-bot-api
 docker logs --tail 20 tg-bot-api
 ```
 
+> [!NOTE]
+
 Security
 
 The local Bot API server takes your bot token in the URL path (e.g. `/bot<TOKEN>/getMe`) with **no additional auth**. Anyone who can reach the port can fully control your bot — read every message it can see, send messages as it, etc. Bind the container to `127.0.0.1` and/or front it with a reverse proxy on a private network. **Never expose port 8081 to the public internet.**
@@ -640,6 +652,8 @@ platforms:
       local_mode: true        # see Step 5 below — only set this if the bot's data
                               # directory is readable by the Hermes process
 ```
+
+> [!NOTE]
 
 Use `platforms.telegram.extra`, not `telegram.extra`
 
@@ -873,6 +887,8 @@ platforms:
 
 ### Configuration
 
+> [!NOTE]
+
 Prerequisites
 
 Before adding topics to your config, the bot owner must **enable Threaded Mode** for the bot in **@BotFather**:
@@ -919,6 +935,8 @@ platforms:
 4. Messages in each topic have their own conversation history, memory flush, and context window
 5. Every topic with a `thread_id` (in `dm_topics` and `group_topics`) is listed in `channel_directory.json`, so `send_message` can target it by name even when it has no recent session. A topic name used in more than one chat is listed as `<chat_id> / <name>`. A topic named like another directory entry (a DM or group of that name) is listed as `<chat_id>:<thread_id> / <name>`, and that entry as `<its id> / <name>`, so the bare name resolves to neither
 
+> [!NOTE]
+
 Read-state limitation
 
 Telegram private DM topics have a Bot API read-state limitation. Hermes can receive messages from a user-created topic and route replies back into that topic, but normal bot accounts don't expose a reliable API for marking the topic copy of an incoming user message as read. Telegram may show the root "All Messages" chat and the topic with different unread/read indicators. This is expected Telegram behaviour, not necessarily a Hermes processing failure.
@@ -950,6 +968,8 @@ unaffected.
 Topics with a `skill` field automatically load that skill when a new session starts in the topic. This works exactly like typing `/skill-name` at the start of a conversation — the skill content is injected into the first message, and subsequent messages see it in the conversation history.
 
 For example, a topic with `skill: arxiv` will have the arxiv skill pre-loaded whenever its session resets (after an explicit `/new` or `/reset`).
+
+> [!NOTE]
 
 tip
 
@@ -1171,6 +1191,8 @@ platforms:
 | `icon_color` / `icon_custom_emoji_id` | Supported | Not applicable (admin controls appearance) |
 | Skill binding | ✓ | ✓ |
 | Session isolation | ✓ | ✓ (already built-in for forum topics) |
+
+> [!NOTE]
 
 tip
 
@@ -1417,6 +1439,8 @@ When you send `/model` with no arguments in a Telegram chat, Hermes shows an int
 
 The current model and provider are displayed at the top. All navigation happens by editing the same message in-place (no chat clutter).
 
+> [!NOTE]
+
 tip
 
 If you know the exact model name, type `/model <name>` directly to skip the picker. You can also type `/model <name> --global` to persist the change across sessions.
@@ -1455,6 +1479,8 @@ platforms:
         - "149.154.167.220"
 ```
 
+> [!NOTE]
+
 tip
 
 You usually don't need to configure this manually. The auto-discovery via DoH handles most restricted-network scenarios. The `TELEGRAM_FALLBACK_IPS` env var is only needed if DoH is also blocked on your network. If IPv6 is broken on the host, you can also set `network.force_ipv4: true` in `config.yaml` to skip AAAA lookups process-wide.
@@ -1488,6 +1514,8 @@ HTTPS_PROXY=http://proxy.example.com:8080
 ```
 
 The proxy applies to both the primary transport and all fallback IP transports. No additional Hermes configuration is needed — if the environment variable is set, it's used automatically.
+
+> [!NOTE]
 
 note
 
@@ -1543,9 +1571,13 @@ Or via environment variable:
 TELEGRAM_REACTIONS=true
 ```
 
+> [!NOTE]
+
 note
 
 Unlike Discord (where reactions are additive), Telegram's Bot API replaces all bot reactions in a single call. The transition from 👀 to 👍/👎 happens atomically — you won't see both at once.
+
+> [!NOTE]
 
 tip
 
@@ -1667,6 +1699,8 @@ The Telegram adapter routes recurring agent status callbacks (e.g. "Compressing 
 When a user sends a message that triggers an agent turn, the Telegram adapter pins that incoming message for the duration of the turn and unpins it when the response is finished — a lightweight visual indicator that the bot is actively working on the message rather than ignoring it. The pin uses `disable_notification=true` to avoid extra pings. No config required.
 
 ## Security
+
+> [!NOTE]
 
 warning
 

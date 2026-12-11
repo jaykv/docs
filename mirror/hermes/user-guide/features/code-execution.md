@@ -232,6 +232,8 @@ The response always includes `status` (success/error/timeout/interrupted), `outp
 
 ## Security
 
+> [!NOTE]
+
 Security Model
 
 The child process runs with a **minimal environment**. API keys, tokens, and credentials are stripped by default. The script accesses tools exclusively via the RPC channel — it cannot read secrets from environment variables unless explicitly allowed.
@@ -267,6 +269,8 @@ variables by exact name:
 
 (plus `HERMES_RPC_DIR` / `HERMES_RPC_SOCKET` / `TZ` / `HOME`, which Hermes
 injects explicitly so the RPC channel works).
+
+> [!NOTE]
 
 Behavior change
 

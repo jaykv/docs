@@ -109,6 +109,8 @@ They look similar; they are not the same primitive.
 
 **One-sentence distinction:** `delegate_task` runs child agents inside one conversation and returns their summaries to it; Kanban is a work queue where every handoff is a row any agent (or human) can read.
 
+> [!NOTE]
+
 Don't link a support card to the card it is meant to unblock
 
 A worker that is blocked on `t_parent` and creates a support card for the missing piece must **not** `kanban_link(t_parent, t_support)`: the link makes the support card a *child* of the blocked parent, so it is gated behind the parent it exists to unblock and neither card ever runs. Reference the parent id in the support card's body instead. `link`/`kanban_link` report `gated: true` and record a `dependency_wait` event when they demote a `ready` child (and `kanban_create` with `parents` does the same when it parks the new card), so the deadlock is visible on the board; `hermes kanban unlink <parent> <child>` releases it.
@@ -274,6 +276,8 @@ body and hoping it finds them.
   row still references it (a file shared by several tasks stays until its
   last reference is removed). From the CLI, `hermes kanban attach-rm ATTACHMENT_ID` removes an attachment the same way.
 
+> [!NOTE]
+
 Remote terminal backends
 
 Attachment paths resolve directly on the **local** terminal backend, which
@@ -403,6 +407,8 @@ hermes kanban archive  t_abc t_def t_hij
 hermes kanban unblock  t_abc t_def
 hermes kanban block    t_abc "need input" --ids t_def t_hij
 ```
+
+> [!NOTE]
 
 Where an unblocked task lands
 
@@ -722,6 +728,8 @@ Use it for open-ended, multi-step, or "keep going until X is true" cards. Skip i
 The judge gate on `kanban complete` / `kanban request-review` (and the matching `kanban_complete` / `kanban_request_review` tools) only rejects on a **real verdict**. If the judge call itself fails — relay error, auth, timeout — the handoff is allowed and a `goal judge unreachable … allowing lifecycle handoff` warning lands in the log, so an unreachable judge never blocks a human approval. The headless CLI gate sends the same per-task relay-affinity key (`kanban:<task-id>`) as `specify`/`decompose`, so relays that require a session key accept the judge request.
 
 A goal-mode worker's **Worker log** (dashboard drawer, `hermes kanban log <id>`) carries the same live tool feed as any other worker's, plus one `kanban goal loop: turn N/M verdict=…` line per judged turn, so you can follow what the loop is doing while the card is running.
+
+> [!NOTE]
 
 Goal-mode cards borrow the `/goal` engine — they don't connect to it
 

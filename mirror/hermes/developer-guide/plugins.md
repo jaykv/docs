@@ -6,6 +6,8 @@ Developer GuideExtending
 
 This guide walks through building a complete Hermes plugin from scratch. By the end you'll have a working plugin with multiple tools, lifecycle hooks, shipped data files, and a bundled skill — everything the plugin system supports.
 
+> [!NOTE]
+
 Not sure which guide you need?
 
 Hermes has several distinct pluggable interfaces — some use Python `register_*` APIs, others are config-driven or drop-in directories. Use this map first:
@@ -37,9 +39,13 @@ Hermes has several distinct pluggable interfaces — some use Python `register_*
 
 See the full [Pluggable interfaces table](/docs/user-guide/features/plugins#pluggable-interfaces--where-to-go-for-each) for a consolidated view of every extension surface including config-driven (TTS, STT, MCP, shell hooks) and drop-in directory (gateway hooks) styles.
 
+> [!NOTE]
+
 Third-party-product plugins ship standalone — not into the core tree
 
 Plugins that integrate **someone else's product or project** — observability/metrics backends, vendor SaaS connectors, analytics dashboards, paid-service tie-ins — are built and distributed as **standalone plugin repos**, not merged into `NousResearch/hermes-agent`. Users install them into `~/.hermes/plugins/` or via a pip entry point; everything in this guide works the same way from a standalone repo. This is a coupling-and-maintenance decision (the core moves fast and we don't own your backend), not a quality bar — a plugin can be excellent and still belong in its own repo. Promote it in the Nous Research Discord `#plugins-skills-and-skins` channel. See [CONTRIBUTING.md](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md) for the policy.
+
+> [!NOTE]
 
 Already built in: check here before you hand-roll it
 
@@ -843,6 +849,8 @@ config_schema:
   api_url: {type: str, default: "", description: "Service endpoint"}
 ```
 
+> [!NOTE]
+
 Shared dependency admission
 
 Plugin installation requests Python dependency consent. Enabling the plugin
@@ -1464,6 +1472,8 @@ skill_view("my-workflow")              # → built-in version (unchanged)
 - Plugin skills are **not** listed in the system prompt's `<available_skills>` index — they're opt-in explicit loads.
 - Bare skill names are unaffected — the namespace prevents collisions with built-in skills.
 - When the agent loads a plugin skill, a bundle context banner is prepended listing sibling skills from the same plugin.
+
+> [!NOTE]
 
 Legacy pattern
 
@@ -2776,6 +2786,8 @@ reports the failure separately. A successful gateway reload does not mean that t
 backend loaded the plugin. `backend_error` alone does not change `restart_required`; missing backend
 dependencies still do.
 
+> [!NOTE]
+
 tip
 
 This guide covers **general plugins** (tools, hooks, slash commands, CLI commands). The sections below sketch the authoring pattern for each specialized plugin type; each links to its full guide for field reference and examples.
@@ -3174,6 +3186,8 @@ can admit it transactionally. Restart Hermes after a new environment is selected
 `hermes pm install` accepts managed tool names, not arbitrary PyPI packages.
 
 ## Distribute for NixOS
+
+> [!NOTE]
 
 Nix is no longer explicitly supported
 

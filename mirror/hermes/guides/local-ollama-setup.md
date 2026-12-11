@@ -2,6 +2,8 @@
 
 # Run Hermes Locally with Ollama — Zero API Cost
 
+> [!NOTE]
+
 Desktop users: there's a one-click path
 
 On the Hermes desktop app, **Settings → Providers → Local Models** installs
@@ -33,6 +35,8 @@ By the end, you'll have:
 | **Storage** | 5 GB free | 30+ GB (for multiple models) |
 | **CPU** | 4 cores | 8+ cores (AMD EPYC, Ryzen, Intel Xeon) |
 | **GPU** | Not required | NVIDIA GPU with 8+ GB VRAM speeds things up significantly |
+
+> [!NOTE]
 
 CPU-only works, but expect slower responses
 
@@ -67,6 +71,8 @@ Choose based on your hardware:
 | `gemma2:9b` | ~5 GB | 8+ GB | No | Fast chat, Q&A — cannot call tools |
 | `llama3.2:3b` | ~2 GB | 4+ GB | No | Lightweight quick answers only |
 
+> [!NOTE]
+
 Tool calling matters
 
 Hermes is an **agentic** assistant — it edits files, runs commands, and browses the web through tool calls. Models without tool-call support can only chat; they can't take actions. For the full Hermes experience, use a model that supports tools (like `gemma4:31b`).
@@ -76,6 +82,8 @@ Pull your chosen model:
 ```
 ollama pull gemma4:31b
 ```
+
+> [!NOTE]
 
 Multiple models
 
@@ -145,6 +153,8 @@ Not every task needs the biggest model. Here's a practical guide:
 | File edits, code, terminal commands | `gemma4:31b` | Only model with reliable tool calling |
 | Quick Q&A (no tool use needed) | `gemma2:9b` | Fast responses for conversational tasks |
 | Lightweight chat | `llama3.2:3b` | Fastest, but very limited capabilities |
+
+> [!NOTE]
 
 note
 

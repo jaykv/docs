@@ -25,6 +25,8 @@ Where the browser comes from is a separate choice:
 - **Your own browser** — attach to a running Chrome, Brave, Chromium or Edge with `/browser connect`.
 - **Your real profile** — a managed copy of your everyday browser profile, logins included (opt-in).
 
+> [!NOTE]
+
 tip
 
 For simple information retrieval, prefer `web_search` or `web_extract` — they are faster and cheaper. Use the browser when the agent needs to **interact** with a page (click buttons, fill forms, handle dynamic content).
@@ -78,6 +80,8 @@ providers), so parallel subagents or simultaneous chats don't clobber one
 shared browser. Omitting `session` uses the shared default session, which is
 fine for one-at-a-time browsing. When [real-profile browsing](#real-profile-browsing-use-your-own-logins)
 is on, the tool also exposes a `local` flag (see that section).
+
+> [!NOTE]
 
 note
 
@@ -180,6 +184,8 @@ unaffected.
 
 ## Cloud browsers
 
+> [!NOTE]
+
 Nous Subscribers
 
 If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, you can use a cloud browser through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without any separate API keys. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the browser provider via `hermes model` or `hermes tools`.
@@ -245,6 +251,8 @@ FIRECRAWL_BROWSER_TTL=600
 ```
 
 Get your API key at [firecrawl.dev](https://firecrawl.dev), then select **Firecrawl** in `hermes tools` → Browser Automation.
+
+> [!NOTE]
 
 Selecting the provider
 
@@ -351,6 +359,8 @@ message naming the bad pin.
 When you turn the toggle back off, Hermes deletes the snapshot store
 (`~/.hermes/browser-profile/`) on the next browser use, so the copied
 credentials don't linger after you revoke consent.
+
+> [!NOTE]
 
 When your profile can't be copied, the browser still works
 
@@ -463,6 +473,8 @@ Lightpanda has no graphical renderer, so `capture_screenshot()` is unavailable a
 
 Instead of the Chromium Hermes launches or a cloud provider, you can attach the browser tools to your own running Chrome, Brave, Chromium, or Edge instance via the Chrome DevTools Protocol (CDP). This is useful when you want to see what the agent is doing in real-time, interact with pages that require your own cookies/sessions, or avoid cloud browser costs.
 
+> [!NOTE]
+
 note
 
 `/browser connect` is an **interactive-CLI slash command** — it is not dispatched by the gateway. If you try to run it inside a WebUI, Telegram, Discord, or other gateway chat, the message will be sent to the agent as plain text and the command will not execute. Start Hermes from the terminal (`hermes` or `hermes chat`) and issue `/browser connect` there.
@@ -477,6 +489,8 @@ In the CLI, use:
 ```
 
 If a browser isn't already running with remote debugging, Hermes will attempt to auto-launch a supported Chromium-family browser with `--remote-debugging-port=9222`. Detection includes Brave, Brave Origin/Nightly, Google Chrome, Chromium, and Microsoft Edge, with common Linux install paths and binary names such as `brave-origin`, `brave-origin-nightly`, `/opt/brave.com/brave-origin/brave-origin`, `/opt/brave.com/brave-origin-nightly/brave-origin`, `/opt/brave-bin/brave`, and `/snap/bin/brave`.
+
+> [!NOTE]
 
 tip
 

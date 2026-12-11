@@ -25,6 +25,8 @@ The timer services its backend's agent. In-flight maintenance runs in a worker t
 
 If both are true, it spawns a background fork of `AIAgent` — the same pattern used by the memory/skill self-improvement nudges. The fork runs in its own prompt cache and never touches the active conversation.
 
+> [!NOTE]
+
 First-run behavior
 
 On a brand-new install (or the first time a pre-curator install ticks after `hermes update`), the curator **does not run immediately**. The first observation seeds `last_run_at` to "now" and defers the first real pass by one full `interval_hours`. This gives you a full interval to review your skill library, pin anything important, or opt out entirely before the curator ever touches it.
@@ -37,6 +39,8 @@ A run has two phases:
    - **Pinned skills** and **skills referenced by any cron job** (including paused/disabled jobs) are skipped entirely — treated like pin for auto-transitions so a slow or paused schedule cannot archive a skill out from under a job. Consolidation also rewrites cron skill references when it merges umbrellas.
    - **Never-used skills** (`use_count == 0`) get a grace floor: they are not archived until they are at least `stale_after_days` old. Zero uses is absence of evidence, not proof the skill is disposable.
 2. **LLM consolidation** (single aux-model pass with a high iteration ceiling — a full curation sweep typically takes 50–100 API calls) — **OFF by default**. When `curator.consolidate: true`, the forked agent surveys the agent-created skills, can read any of them with `skill_view`, and decides per-skill whether to keep, patch (via `skill_manage`), consolidate overlapping ones into class-level umbrellas, or archive (via `skill_manage action=delete` with an `absorbed_into` target — the pass has no terminal). The candidate list it is given contains only skills it can actually read and write: bundled built-ins (even with `prune_builtins: true`, which only affects the deterministic archival pass) and skills in `skills.disabled` (which `skill_view` refuses) are never offered to it, so the pass cannot burn its tool budget on refused reads or writes. Consolidation treats a skill as a full package: if a skill has `references/`, `templates/`, `scripts/`, `assets/`, or relative links to those paths, the curator must either keep it standalone, re-home the needed support files and rewrite paths, or archive the entire package unchanged — not flatten only `SKILL.md` into another skill's `references/` file.
+
+> [!NOTE]
 
 Consolidation is opt-in
 
@@ -85,6 +89,8 @@ auxiliary:
 ```
 
 Leaving `provider: auto` (the default) routes the review pass through whatever your main chat model is, matching the behavior of every other auxiliary task.
+
+> [!NOTE]
 
 Legacy config
 
@@ -220,6 +226,8 @@ recorded as `created_by: learn`, which makes them show up in the
 curator opt-in. They are considered user-directed and the curator intentionally
 leaves them alone.
 
+> [!NOTE]
+
 Your hand-written skills are NOT curated
 
 If you manually created a `SKILL.md` or pointed Hermes at an external skill
@@ -286,6 +294,8 @@ pinned ones. To review those writes before they land, turn on
 A bundled or hub-installed skill the review has edited counts as locally
 modified, so `hermes update` / `hermes skills update` stop overwriting it.
 
+> [!NOTE]
+
 `created_by` is a policy flag, not a provenance claim
 
 The stored field is named `created_by`, but it is consumed as "may autonomous
@@ -294,6 +304,8 @@ questions, and for records predating the marker the authorship answer is simply
 unrecoverable. The name is kept because it is already on disk in every
 `.usage.json`; read it as policy. `hermes curator adopt` changes the policy, and
 says nothing about who authored the file.
+
+> [!NOTE]
 
 Provenance is declared, never inferred
 
@@ -410,6 +422,8 @@ Every curator run writes a timestamped directory under `~/.hermes/logs/curator/`
 ```
 
 `REPORT.md` is a quick way to see what a given run did — which skills transitioned, what the LLM reviewer said, which skills it patched. Good for auditing without having to grep `agent.log`.
+
+> [!NOTE]
 
 No candidates? Report shows `(not resolved)`
 

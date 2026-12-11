@@ -6,6 +6,8 @@ Guides & Tutorials
 
 A quick-wins collection of practical tips that make you immediately more effective with Hermes Agent. Each section targets a different aspect — scan the headers and jump to what's relevant.
 
+> [!NOTE]
+
 Confused which model to pick?
 
 Run `hermes setup --portal` — you get 300+ models including Claude, GPT-5, and Gemini under one subscription. See [Nous Portal](/docs/integrations/nous-portal).
@@ -60,6 +62,8 @@ Press **Ctrl+V** to paste an image from your clipboard directly into the chat. T
 
 Type `/` and press **Tab** to see all available commands. This includes built-in commands (`/compress`, `/model`, `/title`) and every installed skill. You don't need to memorize anything — Tab completion has you covered.
 
+> [!NOTE]
+
 tip
 
 Use `/verbose` to cycle through tool output display modes: **off → new → all → verbose**. The "all" mode is great for watching what the agent does; "off" is cleanest for simple Q&A.
@@ -101,6 +105,8 @@ Already have a `.cursorrules` or `.cursor/rules/*.mdc` file? Hermes reads those 
 
 Hermes loads the top-level `AGENTS.md` from the current working directory at session start. Subdirectory `AGENTS.md` files are discovered lazily during tool calls (via `subdirectory_hints.py`) and injected into tool results — they are not loaded upfront into the system prompt.
 
+> [!NOTE]
+
 tip
 
 Keep context files focused and concise. Every character counts against your token budget since they're injected into every single message.
@@ -122,6 +128,8 @@ Memory is intentionally bounded (~2,200 chars for MEMORY.md, ~1,375 chars for US
 ### Let the Agent Remember
 
 After a productive session, say "remember this for next time" and the agent will save the key takeaways. You can also be specific: "save to memory that our CI uses GitHub Actions with the `deploy.yml` workflow."
+
+> [!NOTE]
 
 warning
 
@@ -149,6 +157,8 @@ Instead of running terminal commands one at a time, ask the agent to write a scr
 
 Use `/model` to switch models mid-session. Use a frontier model (Claude Sonnet/Opus, GPT-4o) for complex reasoning and architecture decisions. Switch to a faster model for simple tasks like formatting, renaming, or boilerplate generation. Keep in mind each switch resets the prompt cache (see above), so on long sessions it's often cheaper to start a fresh session on the other model than to bounce back and forth.
 
+> [!NOTE]
+
 tip
 
 Run `/usage` periodically to see your token consumption. Run `/insights` for a broader view of usage patterns over the last 30 days. To see what your *fixed* per-message cost is before any conversation — system prompt, skills index, memory, tool schemas — run [`hermes prompt-size`](/docs/reference/cli-commands#hermes-prompt-size) (works offline).
@@ -170,6 +180,8 @@ Instead of manually collecting user IDs for allowlists, enable DM pairing. When 
 ### Tool Progress Display Modes
 
 Use `/verbose` to control how much tool activity you see. In messaging platforms, less is usually more — keep it on "new" to see just new tool calls. In the CLI, "all" gives you a satisfying live view of everything the agent does.
+
+> [!NOTE]
 
 tip
 
@@ -213,6 +225,8 @@ When the agent triggers a dangerous command approval (`rm -rf`, `DROP TABLE`, et
 ### Command Approval Is Your Safety Net
 
 Hermes checks every command against a curated list of dangerous patterns before execution. This includes recursive deletes, SQL drops, piping curl to shell, and more. Don't disable this in production — it exists for good reasons.
+
+> [!NOTE]
 
 warning
 

@@ -6,6 +6,8 @@ Developer GuideExtending
 
 This guide covers adding a new messaging platform to the Hermes gateway. A platform adapter connects Hermes to an external messaging service (Telegram, Discord, WeCom, etc.) so users can interact with the agent through that service.
 
+> [!NOTE]
+
 tip
 
 There are two ways to add a platform:
@@ -767,6 +769,8 @@ See `plugins/platforms/irc/` in the repo for a complete working example — a fu
 ---
 
 ## Step-by-Step Checklist (Built-in Path)
+
+> [!NOTE]
 
 note
 

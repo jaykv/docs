@@ -86,6 +86,8 @@ This path includes everything from Path A plus:
 7. tests
 8. user-facing docs under `apps/docs/content/en/`
 
+> [!NOTE]
+
 tip
 
 `hermes_cli/setup.py` does **not** need changes. The setup wizard delegates provider/model selection to `select_provider_and_model()` in `main.py` — any provider added there is automatically available in `hermes setup`.
@@ -243,6 +245,8 @@ Update these in `hermes_cli/main.py`:
 - `--provider` argument choices
 - login/logout choices if the provider supports those flows
 - a `_model_flow_<provider>()` function, or reuse `_model_flow_api_key_provider()` if it fits
+
+> [!NOTE]
 
 tip
 

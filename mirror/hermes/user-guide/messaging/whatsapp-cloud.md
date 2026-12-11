@@ -19,6 +19,8 @@ In exchange:
 
 If those constraints don't work for your use case, the [Baileys bridge integration](/docs/user-guide/messaging/whatsapp) is the alternative — personal account, no public URL needed, but unofficial and ban-prone.
 
+> [!NOTE]
+
 Which one should I use?
 
 - **Cloud API (this guide)** — running a real business bot, want stability, fine with the Meta verification + template paperwork
@@ -116,6 +118,8 @@ cloudflared tunnel --url http://localhost:8090
 ```
 
 Note the printed URL — that's what you'll give Meta.
+
+> [!NOTE]
 
 Quick tunnels rotate
 

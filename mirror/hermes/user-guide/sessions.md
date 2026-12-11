@@ -90,6 +90,8 @@ repeated status reports, and detailed proof dumps. Prefer summaries, file
 paths, focused excerpts, and tool-backed lookups over copying large artifacts
 into chat.
 
+> [!NOTE]
+
 tip
 
 Use `/compress` when a session gets long, `/new` for a fresh thread, and
@@ -193,6 +195,8 @@ hermes chat --resume 20250305_091523_a1b2c3d4
 
 Session IDs are shown when you exit a CLI session, and can be found with `hermes sessions list`.
 
+> [!NOTE]
+
 note
 
 `latest` is a reserved keyword for `--resume`. A session literally titled "latest" is still reachable by its ID or via `-c latest` (title match).
@@ -255,6 +259,8 @@ To disable the recap and keep the minimal one-liner behavior, set in `~/.hermes/
 display:
   resume_display: minimal   # default: full
 ```
+
+> [!NOTE]
 
 tip
 
@@ -653,6 +659,8 @@ session before asking for confirmation.
 
 Archived sessions are skipped by default; pass `--include-archived` to
 delete them too.
+
+> [!NOTE]
 
 info
 
@@ -1170,6 +1178,8 @@ holds across gateway crashes, restarts, and updates:
 
 The SQLite database uses WAL mode for concurrent readers and a single writer, which suits the gateway's multi-platform architecture well.
 
+> [!NOTE]
+
 `sessions.json` is not the session list
 
 The gateway routing index lives in the `gateway_routing` table inside
@@ -1194,6 +1204,8 @@ Routing entries idle longer than `gateway.session_store_max_age_days`
 (default `90`, `0` disables) are dropped once an hour; the transcripts stay in
 `state.db`. Headless cron and local runs each add one, so a busy install can
 lower it (for example `3`) to keep the index small.
+
+> [!NOTE]
 
 Legacy JSONL transcripts
 
@@ -1326,6 +1338,8 @@ hermes sessions delete <session_id>
 hermes sessions export backup.jsonl
 hermes sessions prune --older-than 30 --yes
 ```
+
+> [!NOTE]
 
 tip
 

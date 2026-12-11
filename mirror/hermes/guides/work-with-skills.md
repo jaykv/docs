@@ -104,6 +104,8 @@ What happens:
 2. It appears in your `skills_list` output
 3. It becomes available as a slash command
 
+> [!NOTE]
+
 tip
 
 Installed skills take effect in new sessions. If you want it available in the current session, use `/reset` to start fresh, or add `--now` to invalidate the prompt cache immediately (costs more tokens on the next turn).
@@ -240,6 +242,8 @@ hermes chat -q "/my-skill help me with the thing"
 ```
 
 The skill appears automatically — no registration needed. Drop it in `~/.hermes/skills/` and it's live.
+
+> [!NOTE]
 
 info
 

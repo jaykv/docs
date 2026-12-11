@@ -8,6 +8,8 @@ Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This
 
 > Run `hermes gateway setup` and pick **WhatsApp** for a guided walk-through.
 
+> [!NOTE]
+
 Two WhatsApp integrations
 
 This page is for the **Baileys bridge** — quick to set up, personal accounts, no public URL needed, ban risk.
@@ -16,6 +18,8 @@ If you're running a real business bot and want stability, see the **[WhatsApp Bu
 
 The two adapters can also run in parallel against different phone numbers if you have a reason to.
 
+> [!NOTE]
+
 Unofficial API — Ban Risk
 
 WhatsApp does **not** officially support third-party bots outside the Business API. Using a third-party bridge carries a small risk of account restrictions. To minimize risk:
@@ -23,6 +27,8 @@ WhatsApp does **not** officially support third-party bots outside the Business A
 - **Use a dedicated phone number** for the bot (not your personal number)
 - **Don't send bulk/spam messages** — keep usage conversational
 - **Don't automate outbound messaging** to people who haven't messaged first
+
+> [!NOTE]
 
 WhatsApp Web Protocol Updates
 
@@ -174,6 +180,8 @@ running setup. It is not available through dashboard onboarding or a headless
 SSH session. The browser is needed during passkey pairing, not for normal
 messaging after pairing.
 
+> [!NOTE]
+
 tip
 
 If the QR code looks garbled, make sure your terminal is at least 60 columns wide and supports
@@ -213,6 +221,8 @@ WHATSAPP_ALLOWED_USERS=15551234567         # Comma-separated phone numbers (with
 # WHATSAPP_ALLOWED_USERS=*                 # OR use * to allow everyone
 # WHATSAPP_ALLOW_ALL_USERS=true            # OR set this flag instead (same effect as *)
 ```
+
+> [!NOTE]
 
 Allow-all shorthand
 
@@ -479,6 +489,8 @@ platforms:
 ---
 
 ## Security
+
+> [!NOTE]
 
 warning
 

@@ -6,6 +6,8 @@ Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Browser provider plugins register a **cloud browser backend**: when `browser.cloud_provider` selects it, `browser_exec` (and the CDP tools `browser_cdp`, `browser_dialog`, `browser_vault`) drive a remote browser session it creates instead of a local Chromium. Built-in providers — Browserbase, Browser Use, and Firecrawl — all ship as plugins under `plugins/browser/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
+> [!NOTE]
+
 tip
 
 Browser backends are one of several **backend plugins** Hermes supports. The others (with their own ABCs) are [Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin) (which this ABC deliberately mirrors), [Image Generation](/docs/developer-guide/image-gen-provider-plugin), [Video Generation](/docs/developer-guide/video-gen-provider-plugin), [Memory Providers](/docs/developer-guide/memory-provider-plugin), [Context Engines](/docs/developer-guide/context-engine-plugin), [Secret Sources](/docs/developer-guide/secret-source-plugin), and [Model Providers](/docs/developer-guide/model-provider-plugin). General tool/hook/CLI plugins live in [Build a Hermes Plugin](/docs/developer-guide/plugins).

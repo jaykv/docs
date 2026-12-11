@@ -13,6 +13,8 @@ The Agents view ships **built into [Hermes Desktop](/docs/user-guide/desktop)** 
 
 In the Webapp, Agents, Bot Chats, group chats, `@mentions`, and Routines work the same way as in native Desktop. Viewing an **Agent Screen** over the network requires HTTPS (or an SSH tunnel to `127.0.0.1`), and cross-machine agent-to-agent DMs via the client relay require a Desktop window or Webapp tab to stay connected (use [`hermes peer`](#bot-initiated-dms-across-machines-hermes-peer) for always-on headless delivery).
 
+> [!NOTE]
+
 An agent is a Hermes home
 
 There is no new primitive to learn: an agent **is** an isolated Hermes home — its own config, memory, skills, credentials, and chat history under `~/.hermes/profiles/<name>/`. The Agents view is a UI over that primitive, so everything you do in it is visible from the CLI too: `hermes -p <bot> chat` opens the same agent, and agent routines appear in `hermes cron list`. No core patches, no background daemons, no extra storage.
@@ -44,6 +46,8 @@ In the default **Redesigned interface** (Desktop and Webapp), your agents live i
 - **Hide an agent** — hiding is display-only: `@mentions` still resolve, group-chat memberships are untouched, and routines keep running.
   - **Redesigned sidebar:** open the agent's menu (**⋯** or right-click) → **Hide from chat list**. Hidden agents move into a collapsible **Hidden agents** drawer at the bottom of the **Agents** section (showing an attention dot when a hidden agent needs approval, input, or has unread/failed activity); expand it and click **Show** to bring one back.
   - **Classic Bots tab:** right-click a row → **Hide** to take an agent out of the roster and Active-now strip. Once at least one agent is hidden, an **eye toggle** appears in the pane header — click it to reveal hidden agents dimmed in place, then right-click → **Unhide** to bring one back. Hidden agents never toast, but they accumulate unread activity silently and the eye badges a dot. Classic hidden state is saved in the agent's metadata, so it follows the agent to every desktop connected to that backend.
+
+> [!NOTE]
 
 The canonical Bot Chat is a forever-chat
 
@@ -234,6 +238,8 @@ ui_meta:
 
 From the next turn in that Bot Chat the teammate roster, the protocol section, and `message_agent` are all picked up — including over `hermes -p <bot> chat` on a purely terminal box.
 
+> [!NOTE]
+
 note
 
 Agent-to-agent delivery is per-invocation: the receiving agent picks the message up when it next runs. Live interrupt of an agent mid-conversation is future work.
@@ -302,6 +308,8 @@ with that exact run ID to interrupt it without targeting another turn.
 Once a peer is registered, the messaging protocol taught to every Bot Chat (`agent.bot_mode_protocol`) automatically includes the peer roster, and `message_agent` accepts peer targets directly — `message_agent(target="spark/researcher", …)`, or `target="spark"` for the peer's main agent (if that bare name is also a local agent's folder id or friendly name, it is refused as ambiguous: use `spark/<agent>` for the peer, or a name only the local agent answers to) — so **your agents learn on their own** that teammates exist on other machines and how to reach them. Registering or removing a peer refreshes each Bot Chat's protocol on its next message (capability epoch).
 
 Requirements: the peer machine runs the `api_server` gateway platform with a strong `API_SERVER_KEY`; reachability is your network's business (LAN, Tailscale, VPN). The key is a credential and lives in `~/.hermes/.env` as `HERMES_PEER_<NAME>_KEY`; peer names/URLs live in `config.yaml` under `bot_peers`.
+
+> [!NOTE]
 
 One-way reachability (NAT)
 
@@ -464,6 +472,8 @@ Authority takeover is an **operator recovery procedure**, not an atomic handover
 Use the existing JSON-RPC methods `groups.promote` and `groups.demote` on the
 appropriate gateway. There are no `groups.peer.promote` or `groups.peer.demote`
 methods; `groups.capabilities` lists the methods your gateway supports.
+
+> [!NOTE]
 
 Fence the old writer before promotion
 

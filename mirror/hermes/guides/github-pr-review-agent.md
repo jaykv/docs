@@ -24,6 +24,8 @@ Guides & Tutorials
 
 This guide uses **cron jobs** to poll for PRs on a schedule — no server or public endpoint needed. Works behind NAT and firewalls.
 
+> [!NOTE]
+
 Want real-time reviews instead?
 
 If you have a public endpoint available, check out [Automated GitHub PR Comments with Webhooks](/docs/guides/webhook-github-pr-review) — GitHub pushes events to Hermes instantly when PRs are opened or updated.
@@ -51,6 +53,8 @@ If you have a public endpoint available, check out [Automated GitHub PR Comments
   gh auth login
   ```
 - **Messaging configured** (optional) — [Telegram](/docs/user-guide/messaging/telegram) or [Discord](/docs/user-guide/messaging/discord)
+
+> [!NOTE]
 
 No messaging? No problem
 
@@ -241,6 +245,8 @@ After reviewing, post your review:
 - For critical issues: gh pr review NUMBER --repo REPO --request-changes --body "YOUR_REVIEW"
 - For clean PRs: gh pr review NUMBER --repo REPO --approve --body "Looks good"
 ```
+
+> [!NOTE]
 
 caution
 

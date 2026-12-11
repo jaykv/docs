@@ -19,6 +19,8 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 | **Threads** | If `MATTERMOST_REPLY_MODE=thread`, Hermes replies in a thread under your message. Thread context stays isolated from the parent channel. |
 | **Shared channels with multiple users** | By default, Hermes isolates session history per user inside the channel. Two people talking in the same channel do not share one transcript unless you explicitly disable that. |
 
+> [!NOTE]
+
 tip
 
 If you want Hermes to reply as threaded conversations (nested under your original message), set `MATTERMOST_REPLY_MODE=thread`. The default is `off`, which sends flat messages in the channel.
@@ -60,6 +62,8 @@ Bot accounts must be enabled on your Mattermost server before you can create one
 3. Set **Enable Bot Account Creation** to **true**.
 4. Click **Save**.
 
+> [!NOTE]
+
 info
 
 If you don't have System Admin access, ask your Mattermost administrator to enable bot accounts and create one for you.
@@ -76,11 +80,15 @@ If you don't have System Admin access, ask your Mattermost administrator to enab
 4. Click **Create Bot Account**.
 5. Mattermost will display the **bot token**. **Copy it immediately.**
 
+> [!NOTE]
+
 Token shown only once
 
 The bot token is only displayed once when you create the bot account. If you lose it, you'll need to regenerate it from the bot account settings. Never share your token publicly or commit it to Git — anyone with this token has full control of the bot.
 
 Store the token somewhere safe (a password manager, for example). You'll need it in Step 5.
+
+> [!NOTE]
 
 tip
 
@@ -116,9 +124,13 @@ Use one of these (see Mattermost's [Identify a user's ID](https://docs.mattermos
 
 Your User ID is a 26-character alphanumeric string like `3uo8dkh1p7g1mfk49ear5fzs5c`.
 
+> [!NOTE]
+
 warning
 
 Your User ID is **not** your username. The username is what appears after `@` (e.g., `@alice`). The User ID is a long alphanumeric identifier that Mattermost uses internally.
+
+> [!NOTE]
 
 tip
 
@@ -184,6 +196,8 @@ hermes gateway
 ```
 
 The bot should connect to your Mattermost server within a few seconds. Send it a message — either a DM or in a channel where it's been added — to test.
+
+> [!NOTE]
 
 tip
 
@@ -336,6 +350,8 @@ mattermost:
 Keys are Mattermost channel IDs (find them in the channel URL or via the API). All messages in the matching channel get the prompt injected as an ephemeral system instruction.
 
 ## Security
+
+> [!NOTE]
 
 warning
 

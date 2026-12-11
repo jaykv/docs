@@ -708,6 +708,8 @@ plugin, and the turn-scoped `pre_api_request` /
 
 ## Forking the session's own agent (`ctx.fork_session`)
 
+> [!NOTE]
+
 Experimental
 
 `ctx.fork_session` and [`ctx.register_idle_task`](#idle-tasks-ctxregister_idle_task) are

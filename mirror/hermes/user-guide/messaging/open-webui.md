@@ -18,6 +18,8 @@ flowchart LR
 
 Open WebUI connects to Hermes Agent's API server just like it would connect to OpenAI. Hermes handles the requests with its full toolset — terminal, file operations, web search, memory, skills — and returns the final response.
 
+> [!NOTE]
+
 Runtime location
 
 The API server is a **Hermes agent runtime**, not a pure LLM proxy. For each request, Hermes creates a server-side `AIAgent` on the API-server host. Tool calls run where that API server is running.
@@ -134,6 +136,8 @@ If you prefer to configure the connection through the UI instead of environment 
 
 Your agent model should now appear in the model dropdown (listed under its name, or **hermes-agent** for the default agent).
 
+> [!NOTE]
+
 warning
 
 Environment variables only take effect on Open WebUI's **first launch**. After that, connection settings are stored in its internal database. To change them later, use the Admin UI or delete the Docker volume and start fresh.
@@ -162,6 +166,8 @@ To use the Responses API mode:
 
 With the Responses API, Open WebUI sends requests in the Responses format (`input` array + `instructions`), and Hermes Agent can preserve full tool call history across turns via `previous_response_id`. When `stream: true`, Hermes also streams spec-native `function_call` and `function_call_output` items, which enables custom structured tool-call UI in clients that render Responses events.
 
+> [!NOTE]
+
 note
 
 Open WebUI currently manages conversation history client-side even in Responses mode — it sends the full message history in each request rather than using `previous_response_id`. The main advantage of Responses mode today is the structured event stream: text deltas, `function_call`, and `function_call_output` items arrive as OpenAI Responses SSE events instead of Chat Completions chunks.
@@ -180,6 +186,8 @@ When you send a message in Open WebUI:
 Your agent has access to the same tools and capabilities as that API-server Hermes instance. If the API server is remote, those tools are remote too.
 
 If you need tools to run against your **local** workspace today, run Hermes locally and point it at a pure LLM provider or pure OpenAI-compatible model proxy (for example vLLM, LiteLLM, Ollama, llama.cpp, OpenAI, OpenRouter, etc.). A future split-runtime mode for "remote brain, local hands" is being tracked in [#18715](https://github.com/NousResearch/hermes-agent/issues/18715); it is not the behavior of the current API server.
+
+> [!NOTE]
 
 Tool Progress
 
@@ -224,6 +232,8 @@ Hermes Agent may be executing multiple tool calls (reading files, running comman
 ### "Invalid API key" errors
 
 Make sure your `OPENAI_API_KEY` in Open WebUI matches the `API_SERVER_KEY` in Hermes Agent.
+
+> [!NOTE]
 
 warning
 
@@ -270,6 +280,8 @@ In **Admin Settings** → **Connections** → **OpenAI API** → **Manage**, add
 | Bob | `http://host.docker.internal:8651/v1` | `bob-secret` |
 
 The model dropdown will show `alice` and `bob` as distinct models. You can assign models to Open WebUI users via the admin panel, giving each user their own isolated Hermes agent.
+
+> [!NOTE]
 
 Custom Model Names
 

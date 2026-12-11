@@ -4,6 +4,8 @@ FeaturesManagement
 
 # Hermes Web Dashboard
 
+> [!NOTE]
+
 Deprecated — slated for removal
 
 The standalone web dashboard (`hermes dashboard`) is **deprecated and being removed**. Use the gateway's
@@ -17,6 +19,8 @@ To migrate an existing dashboard backend to the gateway, preview the move with
 deprecated for hosting chats: the gateway is the supported backend for Hermes Desktop, the Webapp, and the mobile apps.
 
 The web dashboard is a legacy browser-based UI for managing your Hermes Agent installation.
+
+> [!NOTE]
 
 tip
 
@@ -85,6 +89,8 @@ Pass `--isolated` to opt out and run a dedicated server for that agent
 (the pre-unification behavior). Its agent list, `/api/status` agent
 names, unified session sidebar and the Desktop agent rail (and so its
 SOUL editor) show only the launch agent.
+
+> [!NOTE]
 
 `--isolated` is not a security boundary
 
@@ -193,6 +199,8 @@ To point [Hermes Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a d
 
 Hermes Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
 
+> [!NOTE]
+
 Prerequisite: a `hermes dashboard` must be running on the remote host
 
 The "remote backend" Desktop connects to **is** a `hermes dashboard` process running on the remote machine — the same server this page documents. It has to be up and reachable before any of the steps below matter; Desktop attaches to it, it doesn't start it for you. Keep it running under `systemd`/`tmux`/etc. so it survives logout and reboots. The **gateway** (Telegram/Discord/Slack/etc.) is a *separate* long-running process — start it independently if you rely on messaging channels; it is not the thing the desktop app connects to.
@@ -226,6 +234,8 @@ backend, or give the service its own dedicated server with `--isolated`. The Des
 loopback backends never claim host ownership, so the two can coexist without either flag.
 
 Configure a sign-in provider (`hermes webapp password` or `HERMES_DASHBOARD_BASIC_AUTH_*` in `~/.hermes/.env`), then in Desktop enter the **Remote URL** (e.g. `http://VM_IP:9119`) and **Sign in**. See [Webapp Authentication → Username and password](/docs/user-guide/features/webapp-auth#username-password) for the full configuration surface.
+
+> [!NOTE]
 
 Verify the gate is on before retrying Desktop
 
@@ -290,6 +300,8 @@ Fields with known valid values (terminal backend, skin, approval mode, etc.) ren
 - **Reset to defaults** — reverts all fields to their default values (doesn't save until you click Save)
 - **Export** — downloads the current config as JSON
 - **Import** — uploads a JSON config file to replace the current values
+
+> [!NOTE]
 
 tip
 
@@ -461,6 +473,8 @@ A consolidated administration panel for installation-wide operations:
 Creating a shell hook (note the consent checkbox and the run-arbitrary-commands warning):
 
 ![New shell hook modal](/docs/img/dashboard/admin-hook-create.png)
+
+> [!NOTE]
 
 Security
 
@@ -813,6 +827,8 @@ This re-reads `~/.hermes/.env` into the running process's environment. Useful wh
 ## REST API
 
 The web dashboard exposes a REST API that the frontend consumes. You can also call these endpoints directly for automation:
+
+> [!NOTE]
 
 Agent-scoped endpoints
 

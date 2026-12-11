@@ -6,9 +6,13 @@ Using Hermes
 
 Hermes Agent's CLI is a full terminal user interface (TUI) — not a web UI. It features multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Built for people who live in the terminal.
 
+> [!NOTE]
+
 First-time setup
 
 One command — `hermes setup --portal` — and you're ready to `hermes chat`. See [Nous Portal](/docs/integrations/nous-portal).
+
+> [!NOTE]
 
 tip
 
@@ -175,6 +179,8 @@ for the exact supported subset and trust boundary.
 
 ## Interface Layout
 
+> [!NOTE]
+
 The classic CLI is a gateway client
 
 `hermes chat` (and the bare `hermes` prompt when `display.interface` is `cli`) no longer runs the agent inside your terminal process. It discovers or starts the agent's gateway (`hermes gateway ensure`), creates or resumes the session there, and attaches over the gateway's local WebSocket — the same session a Desktop window, the TUI, or a Telegram topic can open at the same time. Closing the terminal detaches (`Detached; accepted work continues at the gateway.`); it does not cancel the turn. A lost terminal (closed tab, dropped SSH or VS Code remote link, SIGHUP/SIGTERM) is a disconnect: the session's background subagents keep running and their results still reach the session. `/exit`, `/quit`, `/new` and Ctrl+D close the chat and stop them. Your working directory, `--model`, `--provider`, `--reasoning`, `--toolsets`, `--max-turns`, `--skills`, `--checkpoints`, `--yolo`, `--accept-hooks`, `--pass-session-id`, `--ignore-rules`, `--base-url`/`--api-key`, and `--safe-mode`/`--ignore-user-config` are frozen into the session at creation; `--resume` may repeat the same values but cannot change them. `--resume <id-or-title>` and `-c <title>` name the session; the gateway resolves the title (exact id first, then the latest `"<title> #N"` continuation, followed to its live tip) among the sessions you may read, and reports `No session found matching '…'` (exit 1) otherwise. Bare `-c` and `--resume latest` resume this workspace's most recent CLI session through the gateway. `-c <title> --create-if-missing` creates a session with that title when none exists and resumes it when one does, so programmatic callers (the Agents view's `Bot Chat` turns) get a deterministic thread. Options that only make sense for an in-process agent — `--image`, `--worktree`/`-w`, `--no-restore-cwd`, `--run-budget`, `--verbose`/`-v`, `--compact`, and `--create-if-missing` without `-c <name>` — are refused up front (`Unsupported gateway CLI options: …`, exit 2); the refusal lists, per flag, where that capability lives now (the TUI flag, the `config.yaml` key, or the `hermes` subcommand), and nothing falls back to a local agent. A `--safe-mode` / `--ignore-user-config` launch reads no agent default model, so it must name one; the refusal prints a complete example such as `hermes chat --safe-mode --provider openrouter --model anthropic/claude-sonnet-4 -q "hello"`. In this mode the slash surface is `/stop`, `/approve <id> <choice>`, `/answer <id> <text>`, `/discard <admission_id>`, `/branch [title]`, `/model <model> [--provider name]`, `/compress [here [N] | <focus>] [--preview]`, `/yolo [on|off]`, `/help` and `/quit`; other slash commands print `Unsupported gateway CLI command; use /help.` Use the TUI (`hermes --tui`) for the full slash registry.
@@ -336,6 +342,8 @@ For the full built-in CLI and messaging lists, see [Slash Commands Reference](/d
 
 For setup, providers, silence tuning, and messaging/Discord voice usage, see [Voice Mode](/docs/user-guide/features/voice-mode).
 
+> [!NOTE]
+
 tip
 
 Commands are case-insensitive — `/HELP` works the same as `/help`. Installed skills also become slash commands automatically.
@@ -444,6 +452,8 @@ display:
   cli_multiline_shortcuts: false
 ```
 
+> [!NOTE]
+
 info
 
 Pasting multi-line text is supported — use any of the newline keys above, or simply paste content directly.
@@ -504,6 +514,8 @@ You can also change it inside the CLI:
 /busy interrupt
 /busy status
 ```
+
+> [!NOTE]
 
 First-touch hint
 
@@ -679,6 +691,8 @@ If the task fails, you'll see an error notification instead. If `display.bell_on
 - **Long-running research** — "/bg research the latest developments in quantum error correction" while you work on code
 - **File processing** — "/bg analyze all Python files in this repo and list any security issues" while you continue a conversation
 - **Parallel investigations** — start multiple background tasks to explore different angles simultaneously
+
+> [!NOTE]
 
 info
 

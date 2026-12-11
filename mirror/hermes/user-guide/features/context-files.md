@@ -18,6 +18,8 @@ Hermes Agent automatically discovers and loads context files that shape how it b
 | **.cursorrules** | Cursor IDE coding conventions | CWD only |
 | **.cursor/rules/\*.mdc** | Cursor IDE rule modules | CWD only |
 
+> [!NOTE]
+
 Priority system
 
 Only **one** project context type is loaded per session (first match wins): `.hermes.md` → `AGENTS.override.md` → `AGENTS.md` → `CLAUDE.md` → `.cursorrules`. **SOUL.md** is always loaded independently as the agent identity (slot #1).
@@ -64,6 +66,8 @@ This approach has two advantages over loading everything at startup:
 - **Prompt cache preservation** — the system prompt stays stable across turns
 
 Each subdirectory is checked at most once per session. The discovery also walks up parent directories, so reading `backend/src/main.py` will discover `backend/AGENTS.md` even if `backend/src/` has no context file of its own.
+
+> [!NOTE]
 
 info
 
@@ -190,6 +194,8 @@ keep working; if you did not write the flagged text, treat the warning as a sign
 the file. The exception does not extend to a `SOUL.md` shipped by an agent distribution: `hermes profile install <git-url>` and `hermes profile update` copy a third party's `SOUL.md` into the agent home without
 a scan or an approval prompt, so when `distribution.yaml` owns the file a scanner hit still blocks it.
 
+> [!NOTE]
+
 warning
 
 This scanner protects against common injection patterns, but it's not a substitute for reviewing context files in shared repositories. Always validate AGENTS.md content in projects you didn't author.
@@ -211,6 +217,8 @@ When a file exceeds the configured limit, the truncation message reads:
 ```
 
 ## Tips for Effective Context Files
+
+> [!NOTE]
 
 Best practices for AGENTS.md
 

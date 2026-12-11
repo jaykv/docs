@@ -10,6 +10,8 @@ After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent supports both text-to-speech output and voice message transcription across all messaging platforms.
 
+> [!NOTE]
+
 Nous Subscribers
 
 If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, OpenAI TTS is available through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without a separate OpenAI API key. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** for just TTS via `hermes model` or `hermes tools`.
@@ -221,6 +223,8 @@ sudo dnf install ffmpeg
 ```
 
 Without ffmpeg, Edge TTS, MiniMax TTS, NeuTTS, KittenTTS, and Piper audio are sent as regular audio files (playable, but shown as a rectangular player instead of a voice bubble).
+
+> [!NOTE]
 
 tip
 
@@ -497,6 +501,8 @@ Voice messages sent on Telegram, Discord, WhatsApp, Slack, or Signal are automat
 | **Local Whisper** (default) | Good | Free | None needed |
 | **Groq Whisper API** | Good–Best | Free tier | `GROQ_API_KEY` |
 | **OpenAI Whisper API** | Good–Best | Paid | `VOICE_TOOLS_OPENAI_KEY` or `OPENAI_API_KEY` |
+
+> [!NOTE]
 
 Zero Config
 

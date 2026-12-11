@@ -28,6 +28,8 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 | **Shared rooms with multiple users** | By default, Hermes isolates session history per user inside the room. Two people talking in the same room do not share one transcript unless you explicitly disable that. |
 | **LaTeX math** | `$...$` (inline) and `$$...$$` (display) in replies are sent as Element `data-mx-maths` markup, so clients with **Settings → Labs → Render LaTeX maths in messages** typeset them with KaTeX. Unpaired dollars (`$5 or $10`) stay literal, and the plain-text `body` keeps the raw TeX for other clients. |
 
+> [!NOTE]
+
 tip
 
 The bot automatically joins rooms when invited. Just invite the bot's Matrix user to any room and it will join and start responding.
@@ -119,13 +121,19 @@ MATRIX_REACTIONS=true          # default: true — emoji reactions during proces
 MATRIX_ALLOW_ROOM_MENTIONS=false
 ```
 
+> [!NOTE]
+
 Disabling reactions
 
 `MATRIX_REACTIONS=false` turns off the processing-lifecycle emoji reactions (👀/✅/❌) the bot posts on inbound messages. Useful for rooms where reaction events are noisy or aren't supported by all participating clients.
 
+> [!NOTE]
+
 Room-wide mentions
 
 Hermes sends structured Matrix user mentions for explicit Matrix IDs such as `@alice:example.org`. Room-wide `@room` notifications are disabled by default; set `MATRIX_ALLOW_ROOM_MENTIONS=true` only in rooms where the bot is allowed to notify everyone.
+
+> [!NOTE]
 
 note
 
@@ -218,6 +226,8 @@ curl -X POST https://your-server/_matrix/client/v3/login \
 
 The response includes an `access_token` field — copy it.
 
+> [!NOTE]
+
 Keep your access token safe
 
 The access token gives full access to the bot's Matrix account. Never share it publicly or commit it to Git. If compromised, revoke it by logging out all sessions for that user.
@@ -240,6 +250,8 @@ To find yours:
 1. Open [Element](https://app.element.io) (or your preferred Matrix client).
 2. Click your avatar → **Settings**.
 3. Your User ID is displayed at the top of the profile (e.g., `@alice:matrix.org`).
+
+> [!NOTE]
 
 tip
 
@@ -374,6 +386,8 @@ hermes gateway
 
 The bot should connect to your homeserver and start syncing within a few seconds. Send it a message — either a DM or in a room it has joined — to test.
 
+> [!NOTE]
+
 tip
 
 You can run `hermes gateway` in the background or as a systemd service for persistent operation. See the deployment docs for details.
@@ -479,6 +493,8 @@ If Hermes bootstraps a new Matrix recovery key, it never logs the raw key. Set
 startup to write a generated key once with file mode `0600`; the file is not
 overwritten if it already exists.
 
+> [!NOTE]
+
 Deleting the crypto store
 
 If you delete `~/.hermes/platforms/matrix/store/crypto.db`, the bot loses its encryption identity. Simply restarting with the same device ID will **not** fully recover — the homeserver still holds one-time keys signed with the old identity key, and peers cannot establish new Olm sessions.
@@ -518,6 +534,8 @@ Hermes detects this condition on startup and refuses to enable E2EE, logging: `d
    ```
 
 Other Matrix clients (Element, matrix-commander) may cache the old device keys. After recovery, type `/discardsession` in Element to force a new encryption session with the bot.
+
+> [!NOTE]
 
 info
 
@@ -566,6 +584,8 @@ Behavior:
 - Use the room's **internal ID** (`!abc...:server`), not its alias (`#room:server`). You can find a room's internal ID in Element via Room → Settings → Advanced.
 
 See also: [admin/user slash command split](/docs/reference/slash-commands#permissions-and-adminuser-split).
+
+> [!NOTE]
 
 tip
 
@@ -663,6 +683,8 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['matrix'], expl
 
 ### Upgrading from a previous version with E2EE
 
+> [!NOTE]
+
 tip
 
 If you also manually deleted `crypto.db`, see the "Deleting the crypto store" warning in the E2EE section above — there are additional steps to clear stale one-time keys from the homeserver.
@@ -723,11 +745,15 @@ changed identity keys for the same device as suspicious.
    If `MATRIX_RECOVERY_KEY` is set, you should see `Matrix: cross-signing verified via recovery key` in the logs.
 6. **Send a new message**. The bot should decrypt and respond normally.
 
+> [!NOTE]
+
 note
 
 After migration, messages sent *before* the upgrade cannot be decrypted -- the old
 encryption keys are gone. This only affects the transition; new messages work
 normally.
+
+> [!NOTE]
 
 tip
 
@@ -862,9 +888,13 @@ The host side needs:
 
 Proxy mode is not limited to Matrix. Any platform adapter can use it — set `GATEWAY_PROXY_URL` on any gateway instance and it will forward to the remote agent instead of running one locally. This is useful for any deployment where the platform adapter needs to run in a different environment from the agent (network isolation, E2EE requirements, resource constraints).
 
+> [!NOTE]
+
 tip
 
 Session continuity is maintained via the `X-Hermes-Session-Id` header. The host's API server tracks sessions by this ID, so conversations persist across messages just like they would with a local agent.
+
+> [!NOTE]
 
 note
 
@@ -916,6 +946,8 @@ the first sync and check logs for `sync event dispatch error`.
 **Fix**: Keep bridge ghosts out of `MATRIX_ALLOWED_USERS`, add a matching `MATRIX_IGNORE_USER_PATTERNS` entry, and leave `MATRIX_PROCESS_NOTICES=false` unless notices are part of a trusted workflow.
 
 ## Security
+
+> [!NOTE]
 
 warning
 

@@ -100,6 +100,8 @@ async def handle(event_type: str, context: dict):
 
 Handlers registered for `command:*` fire for any `command:` event (`command:model`, `command:reset`, etc.). Monitor all slash commands with a single subscription.
 
+> [!NOTE]
+
 Threaded replies
 
 A handler posting a follow-up message into the same Telegram forum topic should include `message_thread_id=int(thread_id)` when `chat_type == "forum"` and `thread_id` is non-empty.
@@ -359,6 +361,8 @@ An earlier version of Hermes shipped this as a built-in hook and silently spawne
 3. Handlers are registered for their declared events
 4. At each lifecycle point, `hooks.emit()` fires all matching handlers
 5. Errors in any handler are caught and logged — a broken hook never crashes the agent
+
+> [!NOTE]
 
 info
 
@@ -1337,6 +1341,8 @@ def register(ctx):
     ctx.register_hook("subagent_start", log_subagent_start)
 ```
 
+> [!NOTE]
+
 info
 
 `subagent_start` is useful for delegation observability, but it is not a blocking policy hook. To block delegation before a child is built, use [`pre_tool_call`](#pre_tool_call) to block the `delegate_task` tool call.
@@ -1385,6 +1391,8 @@ def log_subagent(parent_session_id, child_role, child_status, duration_ms, **kwa
 def register(ctx):
     ctx.register_hook("subagent_stop", log_subagent)
 ```
+
+> [!NOTE]
 
 info
 

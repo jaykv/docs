@@ -558,6 +558,8 @@ tail_token_budget    = 100,000 × 0.20 = 20,000
 max_summary_tokens   = min(200,000 × 0.05, 12,000) = 10,000
 ```
 
+> [!NOTE]
+
 Threshold is derived from the MAIN model's context window
 
 `threshold_tokens` is `threshold × context_length` (then capped by `compression.threshold_tokens` when set), where `context_length`
@@ -629,6 +631,8 @@ The `_align_boundary_backward()` method walks past consecutive tool results
 to find the parent assistant message, keeping groups intact.
 
 ### Phase 3: Generate Structured Summary
+
+> [!NOTE]
 
 Summary model context length
 

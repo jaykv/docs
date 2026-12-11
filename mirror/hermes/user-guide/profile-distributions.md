@@ -90,6 +90,8 @@ Not a fit:
 - **You want to share API keys alongside the agent.** `auth.json`, `.env` and the other credential stores Hermes reads from an agent (`.op.env`, `npmrc`, OAuth and bot token files, `honcho.json`, `mem0.json`, `teams_pipeline_store.json`, `mcp-tokens/`, `vault/`, `proxy/`, browser profiles, platform sessions, and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc` at the root or nested under a skill) are deliberately excluded from distributions. Each installer brings their own credentials. (Export files strip them too.)
 - **You want to share memories / sessions / conversation history.** Those are user data, not distribution content. Never shipped. (Export files are different here — read [what an export contains](#what-an-export-file-contains) before sending one.)
 
+> [!NOTE]
+
 caution
 
 **Hermes does not control git.** The file exclusions described on this page are applied by the **installer** when someone runs `hermes profile install` or `hermes profile update`. They are **not** applied when you run `git add` or `git commit`.
@@ -142,6 +144,8 @@ env_requires:
 That's the whole manifest. Every field except `name` has a sensible default.
 
 ### Step 3 — Create a `.gitignore` before the first commit
+
+> [!NOTE]
 
 warning
 
@@ -229,6 +233,8 @@ git push -u origin main --tags
 ```
 
 The repo is now a distribution. Anyone with access can install it.
+
+> [!NOTE]
 
 note
 
@@ -560,6 +566,8 @@ The install-delete cycle is cheap enough to be disposable.
 
 ### Pin to a specific version
 
+> [!NOTE]
+
 note
 
 Git ref pinning (`#v1.2.0`) is planned but not in the initial release — install currently tracks the default branch. Track your installed version via `hermes profile info <name>` and hold off on updates until you're ready.
@@ -682,6 +690,8 @@ The agent name is inferred from the archive unless you pass `--name`. Importing 
 
 Importing in the desktop app also applies the `desktop.json` overlay and drops you into the new agent on a fresh chat. Importing a desktop-made archive from the CLI is fine — the overlay file rides along on disk and applies the next time you open that agent in the desktop.
 
+> [!NOTE]
+
 note
 
 You cannot import as `default` — that name is the built-in root agent (`~/.hermes`). Pass `--name something-else`.
@@ -695,6 +705,8 @@ Always excluded, both agent types: `auth.json`, `.env` and the other credential 
 `config.yaml`, `SOUL.md`, `MEMORY.md`, `USER.md`, `todo.json`, `system_prompt.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `skills/`, `plugins/`, `cron/`, `scripts/`, `sessions/`, `memories/`, `knowledge/`, `preferences/`, and `desktop.json` when the desktop staged one.
 
 **A named agent** (`~/.hermes/profiles/<name>`) copies the whole directory minus those credential stores, `home/` (the `HOME` of Hermes' tool subprocesses, where `git`, `ssh`, `gh`, `npm` and skill CLIs keep their credentials), and the recovery copies Hermes keeps of them (`backups/`, `state-snapshots/`, any `auth.json.*` or `.env.bak*`, and the `config.yaml.bak-<timestamp>` copies `hermes update` writes). A copy you name yourself, such as `config.yaml.bak-my-note`, is exported, with its secrets redacted like `config.yaml`'s. That's broader — if the agent has `state.db`, logs, or caches, they go in the archive too, and the file gets big.
+
+> [!NOTE]
 
 Read your archive before you send it
 
@@ -725,6 +737,8 @@ The installer hard-excludes these paths even if an author accidentally ships the
 - `local/` — user-reserved customization namespace
 
 When you clone a distribution as an installer, these simply aren't copied into your agent directory. When you update, your copies stay put. If you installed the same distribution on five machines, you have five isolated sets of this data — one per machine.
+
+> [!NOTE]
 
 caution
 

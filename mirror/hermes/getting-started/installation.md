@@ -6,6 +6,8 @@ Getting Started
 
 Get Hermes Agent up and running in under two minutes!
 
+> [!NOTE]
+
 Platform Support
 
 For the full platform support matrix (which OSes, distribution methods, and
@@ -63,6 +65,8 @@ There is no separate remote-only Desktop download. To use Desktop with a Hermes
 backend on another machine, install one of the packages above and connect it
 from **Settings → Machines**; see
 [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
+
+> [!NOTE]
 
 Desktop bundle OS requirements and fallbacks
 
@@ -177,6 +181,8 @@ hermes config get     # Inspect individual config values
 hermes setup          # Or run the full setup wizard to configure everything at once
 ```
 
+> [!NOTE]
+
 Fastest path: Nous Portal
 
 One subscription covers 300+ models plus the [Tool Gateway](/docs/user-guide/features/tool-gateway) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
@@ -186,6 +192,8 @@ hermes setup --portal
 ```
 
 That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
+
+> [!NOTE]
 
 Already running Hermes on another machine?
 
@@ -220,6 +228,8 @@ on pacman). They run the package manager directly as root, or as
 before installing dependencies. `--non-interactive` runs never prompt. If
 the install cannot run, the error names the exact command for the package
 manager it found.
+
+> [!NOTE]
 
 Nix users
 

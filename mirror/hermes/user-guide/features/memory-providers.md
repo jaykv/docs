@@ -43,6 +43,8 @@ Everything Hermes hands a provider (turns, the transcript including tool output,
 
 ### Honcho
 
+> [!NOTE]
+
 Plugin catalog
 
 Honcho is maintained by [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. It is the same provider that used to ship in-tree: tools, config files and the `hermes honcho` commands are unchanged.
@@ -140,6 +142,8 @@ Minimal honcho.json (self-hosted)
   }
 }
 ```
+
+> [!NOTE]
 
 Migrating from `hermes honcho`
 
@@ -279,6 +283,8 @@ Earlier Hermes releases shipped Honcho in-tree. If an agent still has `memory.pr
 
 ### OpenViking
 
+> [!NOTE]
+
 Plugin catalog
 
 OpenViking is maintained by Volcengine and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Source: [volcengine/OpenViking — examples/hermes-plugin](https://github.com/volcengine/OpenViking/tree/main/examples/hermes-plugin). Existing setups are migrated automatically — see [Migrating from bundled OpenViking](#migrating-from-bundled-openviking).
@@ -373,6 +379,8 @@ OpenViking used to ship inside the Hermes tree. If your `config.yaml` already ha
 ---
 
 ### Mem0
+
+> [!NOTE]
 
 Plugin catalog
 
@@ -474,6 +482,8 @@ Mem0 used to ship inside the Hermes tree (and as the `hermes-agent[mem0]` pip ex
 
 ### Hindsight
 
+> [!NOTE]
+
 Plugin catalog
 
 Hindsight is maintained by [vectorize-io](https://github.com/vectorize-io/hindsight) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Setup details live in the upstream docs: [hindsight.vectorize.io/sdks/integrations/hermes](https://hindsight.vectorize.io/sdks/integrations/hermes).
@@ -534,6 +544,8 @@ Hindsight used to ship inside the Hermes tree (and as the `hermes-agent[hindsigh
 
 What changes on disk: the plugin appears in `~/.hermes/plugins/hindsight/` and `config.yaml` gains `plugins.enabled: [hindsight]`. `memory.provider`, `$HERMES_HOME/hindsight/config.json`, `HINDSIGHT_API_KEY` in `.env` and your memory bank data are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
 
+> [!NOTE]
+
 Where the plugin reads its config
 
 Hindsight reads `$HERMES_HOME/hindsight/config.json` (per agent home), `~/.hindsight/config.json` (legacy shared), and the `HINDSIGHT_*` variables in `.env`. It does not read a `memory.hindsight` section of `config.yaml`: a `memory.hindsight.*` key there is ignored. Edit the plugin's own `config.json` (key table above) or use `hermes memory setup`.
@@ -541,6 +553,8 @@ Hindsight reads `$HERMES_HOME/hindsight/config.json` (per agent home), `~/.hinds
 ---
 
 ### Holographic
+
+> [!NOTE]
 
 Plugin catalog
 
@@ -598,6 +612,8 @@ If you installed Nous Research's interim copy by URL (`NousResearch/hermes-plugi
 ---
 
 ### Supermemory
+
+> [!NOTE]
 
 Plugin catalog
 
@@ -695,6 +711,8 @@ Supermemory used to ship inside the Hermes tree (and as the `hermes-agent[superm
 What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and `config.yaml` gains `plugins.enabled: [supermemory]`. The Supermemory SDK is installed from the plugin's own package metadata, so the `hermes-agent[supermemory]` extra is no longer needed. `memory.provider`, `$HERMES_HOME/supermemory.json`, the `SUPERMEMORY_*` keys in `.env` and the memories stored in your Supermemory account are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
 
 ### ByteRover and RetainDB (Hermes Labs)
+
+> [!NOTE]
 
 Hermes Labs plugins: not supported
 

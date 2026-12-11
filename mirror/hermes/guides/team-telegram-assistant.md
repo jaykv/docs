@@ -26,6 +26,8 @@ Before starting, make sure you have:
 - **A Telegram account** for yourself (the bot owner)
 - **An LLM provider configured** — at minimum, an API key for OpenAI, Anthropic, or another supported provider in `~/.hermes/.env`
 
+> [!NOTE]
+
 tip
 
 A $5/month VPS is plenty for running the gateway. Hermes itself is lightweight — the LLM API calls are what cost money, and those happen remotely.
@@ -76,6 +78,8 @@ Every Telegram bot starts with **@BotFather** — Telegram's official bot for cr
    stop - Stop the current task
    ```
 
+> [!NOTE]
+
 warning
 
 Keep your bot token secret. Anyone with the token can control the bot. If it leaks, use `/revoke` in BotFather to generate a new one.
@@ -113,6 +117,8 @@ Your Telegram user ID is a numeric value (not your username). To find it:
 1. Message [@userinfobot](https://t.me/userinfobot) on Telegram
 2. It instantly replies with your numeric user ID
 3. Copy that number into `TELEGRAM_ALLOWED_USERS`
+
+> [!NOTE]
 
 info
 
@@ -175,6 +181,8 @@ hermes gateway start
 hermes gateway stop
 tail -f ~/.hermes/logs/gateway.log
 ```
+
+> [!NOTE]
 
 macOS PATH
 
@@ -239,6 +247,8 @@ hermes pairing revoke telegram 987654321
 # Clear expired pending codes
 hermes pairing clear-pending
 ```
+
+> [!NOTE]
 
 tip
 
@@ -317,6 +327,8 @@ If your team works on specific projects, create context files so the bot knows y
 - Always suggest writing tests for new code
 ```
 
+> [!NOTE]
+
 info
 
 Context files are injected into every session's system prompt. Keep them concise — every character counts against your token budget.
@@ -361,6 +373,8 @@ hermes cron status        # Check if scheduler is running
 /cron list                # View jobs
 /cron remove <job_id>     # Remove a job
 ```
+
+> [!NOTE]
 
 warning
 

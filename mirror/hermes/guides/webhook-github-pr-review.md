@@ -8,13 +8,19 @@ This guide walks you through connecting Hermes Agent to GitHub so it automatical
 
 When a PR is opened or updated, GitHub sends a webhook POST to your Hermes instance. Hermes runs the agent with a prompt that instructs it to retrieve the diff via the `gh` CLI, and the response is posted back to the PR thread.
 
+> [!NOTE]
+
 Want a simpler setup without a public endpoint?
 
 If you don't have a public URL or just want to get started quickly, check out [Build a GitHub PR Review Agent](/docs/guides/github-pr-review-agent) — uses cron jobs to poll for PRs on a schedule, works behind NAT and firewalls.
 
+> [!NOTE]
+
 Reference docs
 
 For the full webhook platform reference (all config options, delivery types, dynamic subscriptions, security model) see [Webhooks](/docs/user-guide/messaging/webhooks).
+
+> [!NOTE]
 
 Prompt injection risk
 
@@ -85,6 +91,8 @@ platforms:
 | `deliver_extra.repo` | Resolves to e.g. `org/repo` from the payload. |
 | `deliver_extra.pr_number` | Resolves to the PR number from the payload. |
 
+> [!NOTE]
+
 The payload does not contain code
 
 The GitHub webhook payload includes PR metadata (title, description, branch names, URLs) but **not the diff**. The prompt above instructs the agent to run `gh pr diff` to fetch the actual changes. The default `hermes-webhook` toolset is deliberately constrained (web search/extract, vision, clarify — **no terminal**) because webhook payloads can carry untrusted content. To let this route run `gh`, add a per-route toolset grant: `toolsets: ["terminal", "web"]` on the route config — see [Per-route toolsets](/docs/user-guide/messaging/webhooks#per-route-toolsets).
@@ -150,6 +158,8 @@ Copy the `https://...ngrok-free.app` URL and use it as your GitHub Payload URL. 
 
 You can smoke-test a static route directly with `curl` — no GitHub account or real PR needed.
 
+> [!NOTE]
+
 Use `deliver: log` when testing locally
 
 Change `deliver: github_comment` to `deliver: log` in your config while testing. Otherwise the agent will attempt to post a comment to the fake `org/repo#99` repo in the test payload, which will fail. Switch back to `deliver: github_comment` once you're satisfied with the prompt output.
@@ -174,6 +184,8 @@ Then watch the agent run:
 tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
 ```
 
+> [!NOTE]
+
 note
 
 `hermes webhook test <name>` only works for **dynamic subscriptions** created with `hermes webhook subscribe`. It does not read routes from `config.yaml`.
@@ -185,6 +197,8 @@ note
 GitHub sends `pull_request` events for many actions: `opened`, `synchronize`, `reopened`, `closed`, `labeled`, etc. The `events` list filters by the `X-GitHub-Event` header value, and route-level `filters` can narrow by payload fields such as `action`.
 
 The prompt in Step 1 already handles this by instructing the agent to stop early for `closed` and `labeled` events.
+
+> [!NOTE]
 
 The agent still runs and consumes tokens
 

@@ -82,9 +82,13 @@ Hermes persists the endpoint, provider, and base URL in `config.yaml` so it surv
 
 This works with Ollama, vLLM, llama.cpp server, SGLang, LocalAI, and others. See the [Configuration guide](/docs/user-guide/configuration) for details.
 
+> [!NOTE]
+
 Ollama users
 
 If you set a custom `num_ctx` in Ollama (e.g., `ollama run --num_ctx 64000`), make sure to set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured.
+
+> [!NOTE]
 
 Timeouts with local models
 
@@ -144,6 +148,8 @@ If it still doesn't work, verify the install location:
 which hermes
 ls ~/.local/bin/hermes
 ```
+
+> [!NOTE]
 
 tip
 
@@ -275,6 +281,8 @@ hermes model
 
 After adding a new provider via `hermes model`, start a new chat session — `/model` will now show all your configured providers.
 
+> [!NOTE]
+
 Quick reference
 
 | Want to... | Use |
@@ -300,6 +308,8 @@ hermes model
 # Or set directly
 hermes config set OPENROUTER_API_KEY sk-or-v1-xxxxxxxxxxxx
 ```
+
+> [!NOTE]
 
 warning
 
@@ -393,6 +403,8 @@ See [Context Length Detection](/docs/integrations/providers#context-length-detec
 
 - Ask the agent to use a safer alternative
 - See the full list of dangerous patterns in the [Security docs](/docs/user-guide/security)
+
+> [!NOTE]
 
 tip
 
@@ -519,6 +531,8 @@ If you want to try systemd anyway, make sure it's enabled:
 4. Reopen your WSL terminal
 5. Verify: `systemctl is-system-running` should say "running" or "degraded"
 
+> [!NOTE]
+
 Auto-start on Windows boot
 
 For reliable auto-start, use Windows Task Scheduler to launch WSL + the gateway on login:
@@ -578,6 +592,8 @@ hermes prompt-size
 ```
 
 If the baseline looks high before you've typed anything, that's the fixed prompt budget — the system prompt plus tool schemas sent on every call. Run [`hermes prompt-size`](/docs/reference/cli-commands#hermes-prompt-size) to measure it, then trim: disable toolsets you don't use (`hermes tools`) and uninstall or disable skills you don't need (`hermes skills`).
+
+> [!NOTE]
 
 tip
 
@@ -667,6 +683,8 @@ See also:
 - Check if the MCP server process is still running
 - For remote HTTP MCP servers, check network connectivity
 
+> [!NOTE]
+
 warning
 
 If an MCP server crashes mid-request, Hermes will report a timeout. Check the server's own logs (not just Hermes logs) to diagnose the root cause.
@@ -724,6 +742,8 @@ For one-off model switches without delegation, use `/model` in the CLI:
 # ... write your content ...
 /model openai/gpt-5.4                   # switch back
 ```
+
+> [!NOTE]
 
 warning
 
@@ -785,6 +805,8 @@ skills:
 ```
 
 After changing this, **restart the gateway** (`hermes gateway restart` or kill and relaunch). The Telegram bot command menu rebuilds on startup.
+
+> [!NOTE]
 
 tip
 
@@ -878,6 +900,8 @@ SQLite sidecars regenerate locally. The exclusions do not remove `.env` or
 ```
 rsync -av --exclude='hermes-agent' ~/.hermes/ newmachine:~/.hermes/
 ```
+
+> [!NOTE]
 
 tip
 

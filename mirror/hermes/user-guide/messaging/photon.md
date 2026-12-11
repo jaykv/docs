@@ -14,6 +14,8 @@ stays stable. The paid Business tier gives every user the same
 dedicated number; the plugin supports both, and the free tier is the
 recommended starting point.
 
+> [!NOTE]
+
 Free to start
 
 Photon's shared-line pool is free. No subscription is required to send

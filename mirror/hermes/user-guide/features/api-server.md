@@ -8,6 +8,8 @@ The API server exposes hermes-agent as an OpenAI-compatible HTTP endpoint. Any f
 
 Your agent handles requests with its full toolset (terminal, file operations, web search, memory, skills) and returns the final response. When streaming, tool progress indicators appear inline so frontends can show what the agent is doing.
 
+> [!NOTE]
+
 One backend covers models + tools
 
 Hermes itself needs a configured provider and tool backends for the API server to be useful. A [Nous Portal](/docs/user-guide/features/tool-gateway) subscription handles both — 300+ models plus web/image/TTS/browser via the Tool Gateway. Run `hermes setup --portal` once before starting the API server and frontends like Open WebUI or LobeChat get a fully tool-equipped backend.
@@ -136,6 +138,8 @@ removed only when a prune pass runs, and until then the key behaves as below.
   number, and `DELETE /v1/responses/{id}` removes one at once. A key whose identity is
   gone answers 409 `admission_conflict`, even on a live session. Once its identity is
   gone and its tombstones are pruned, the key can name new work.
+
+> [!NOTE]
 
 note
 
@@ -815,12 +819,16 @@ to the routed agent**:
   the run (including runs started via `/api/sessions/{id}/chat/stream`);
   another agent's run id returns `404`, never `403`.
 
+> [!NOTE]
+
 Breaking change (July 2026)
 
 Before this fix, a valid default-agent key was accepted on any
 `/p/<profile>/` prefix. If you relied on one shared key across agent
 prefixes, set a distinct `API_SERVER_KEY` in each agent's `.env` — reused
 default keys on named prefixes now return `401`.
+
+> [!NOTE]
 
 Security
 

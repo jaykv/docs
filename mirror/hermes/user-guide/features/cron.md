@@ -21,6 +21,8 @@ Cron jobs can:
 
 All of this is available to Hermes itself through the `cronjob_manage` tool, so you can create, pause, edit, and remove jobs by asking in plain language — no CLI required.
 
+> [!NOTE]
+
 tip
 
 **Which model does a cron job run on?** Resolution at fire time is: per-job pin → `cron.model` in `config.yaml` → the main agent model from `hermes model`.
@@ -33,9 +35,13 @@ Whichever provider a job resolves to, its provider-specific request settings (e.
 
 `hermes setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [Nous Portal](/docs/integrations/nous-portal).
 
+> [!NOTE]
+
 tip
 
 **Per-job reasoning effort.** A job can pin its own thinking level, independent of the model pin: one of `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra`. When set, it overrides both the global `agent.reasoning_effort` and per-model `agent.reasoning_overrides` for that job's runs (`none` disables thinking). Set it via `hermes cron create/edit --reasoning-effort high`; pass an empty string on edit to clear the pin and follow config again. (It is deliberately not exposed on the agent's `cronjob_manage` tool — model configuration stays a user decision.) Levels a model doesn't support are clamped or omitted by the provider at request time — pinning `xhigh` on a model that caps at `high` runs at `high`. The pin has no effect on `no_agent` jobs (there is no LLM call to tune). Use it to run heavy scheduled analyses at `high` while cheap recurring jobs run at `minimal`, without touching your global default.
+
+> [!NOTE]
 
 warning
 
@@ -204,6 +210,8 @@ When `workdir` is set:
 - The path must be an absolute directory that exists — relative paths and missing directories are rejected at create / update time
 - Pass `--workdir ""` (or `workdir=""` via the tool) on edit to clear it and restore the old behaviour
 
+> [!NOTE]
+
 Isolation
 
 Each agent run binds its `workdir` to that run's unique task identity. Workdir jobs therefore use the normal parallel pool without mutating process-global terminal state or leaking paths between concurrent runs. Set `cron.max_parallel_jobs` if you want to limit total cron concurrency.
@@ -255,6 +263,8 @@ hermes cron edit market-open --grace-minutes 180  # run up to 3h late
 ## Editing jobs
 
 You do not need to delete and recreate jobs just to change them.
+
+> [!NOTE]
 
 Job reference
 
@@ -1001,6 +1011,8 @@ to the `thread` surface (their continuation primitives differ); the choice is
 per-platform, set under each platform's config. It's a gateway-side config flag
 — a `/restart` picks it up; no Slack app reinstall is needed.
 
+> [!NOTE]
+
 1:1 DMs
 
 `cron_continuable_surface` is a **channel** setting — a 1:1 DM has no
@@ -1568,6 +1580,8 @@ cronjob(action="create", name="summarize-new-msgs",
 
 The same pattern works for any data source you can query from a script — Postgres, an HTTP API, your own state store — without baking a SQL evaluator into the cron subsystem.
 
+> [!NOTE]
+
 tip
 
 Hermes's own `~/.hermes/state.db` is an internal schema that changes between releases. Don't query it from a pre-run gate — point at your own database or feed instead.
@@ -1593,6 +1607,8 @@ Jobs are stored in `~/.hermes/cron/jobs.json`. Output from job runs is saved to 
 
 Job definitions are plain JSON on disk: they survive `hermes update`, gateway restarts, and machine reboots. A job that was mid-run during a restart is marked `unknown` in the execution ledger — it is not automatically retried, but the job's next scheduled tick fires normally. See [Execution history](#execution-history) for details.
 
+> [!NOTE]
+
 tip
 
 Ask the agent to manage jobs through the `cronjob_manage` tool, `hermes cron edit`, or `/cron` — not by patching `jobs.json` directly. Direct edits can fail silently when [file write safety](/docs/user-guide/security#file-write-safety) blocks the path (for example when `HERMES_WRITE_SAFE_ROOT` is set), and the [file-mutation verifier](/docs/user-guide/configuration#file-mutation-verifier) footer is the authoritative signal that nothing was saved.
@@ -1606,6 +1622,8 @@ A per-job `base_url` override needs an explicit `provider`. For a provider with 
 The storage uses atomic file writes so interrupted writes do not leave a partially written job file behind.
 
 ## Self-contained prompts still matter
+
+> [!NOTE]
 
 Important
 

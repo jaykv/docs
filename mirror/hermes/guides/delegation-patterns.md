@@ -88,6 +88,8 @@ delegate_task(
 )
 ```
 
+> [!NOTE]
+
 The Context Problem
 
 Subagents know **absolutely nothing** about your conversation. They start completely fresh. If you delegate "fix the bug we were discussing," the subagent has no idea what bug you mean. Always pass file paths, error messages, project structure, and constraints explicitly.
@@ -145,6 +147,8 @@ delegate_task(tasks=[
     }
 ])
 ```
+
+> [!NOTE]
 
 tip
 

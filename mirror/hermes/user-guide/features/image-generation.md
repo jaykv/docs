@@ -26,6 +26,8 @@ Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for
 
 ## Setup
 
+> [!NOTE]
+
 Nous Subscribers
 
 If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, you can use image generation through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without a FAL API key. Your model selection persists across both paths. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the image-gen backend via `hermes tools`.
@@ -310,6 +312,8 @@ FAL models with an editing endpoint: `flux-2/klein/9b`, `flux-2-pro`,
 `qwen-image`, plus GPT Image 2.5 Flare and Sunburst above. Pure text-to-image FAL models (`z-image/turbo`, `recraft`,
 `krea/*`) reject image inputs with a clear error pointing you at an
 edit-capable model.
+
+> [!NOTE]
 
 OpenAI (Codex auth): the backend decides quality and size
 

@@ -113,6 +113,8 @@ The catalog is designed so you know exactly what you're installing:
   any plugin it must still be enabled before it loads. See
   [Plugins → Enabling and disabling](/docs/user-guide/features/plugins).
 
+> [!NOTE]
+
 Catalog review is a point-in-time review
 
 A catalog entry means the pinned commit was looked at by a human, capability

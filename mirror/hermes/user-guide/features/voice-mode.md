@@ -18,9 +18,13 @@ Before using voice features, make sure you have:
 2. **An LLM provider configured** — run `hermes model` or set your preferred provider credentials in `~/.hermes/.env`
 3. **A working base setup** — run `hermes` to verify the agent responds to text before enabling voice
 
+> [!NOTE]
+
 tip
 
 The `~/.hermes/` directory and default `config.yaml` are created automatically the first time you run `hermes`. You only need to create `~/.hermes/.env` manually for API keys.
+
+> [!NOTE]
 
 Nous Portal covers both
 
@@ -63,6 +67,8 @@ not mean every voice or wake engine.
 NeuTTS is a separate optional runtime and downloads models on first use.
 Do not install its dependencies into a signed app or system Python.
 
+> [!NOTE]
+
 info
 
 `discord.py[voice]` installs **PyNaCl** (for voice encryption) and **opus bindings** automatically. This is required for Discord voice channel support.
@@ -100,6 +106,8 @@ VOICE_TOOLS_OPENAI_KEY=your-key       # OpenAI Whisper — paid (cloud)
 ELEVENLABS_API_KEY=***           # ElevenLabs — premium quality
 # VOICE_TOOLS_OPENAI_KEY above also enables OpenAI TTS
 ```
+
+> [!NOTE]
 
 tip
 
@@ -150,6 +158,8 @@ Then use these commands inside the CLI:
 8. Recording **automatically restarts** — speak again without pressing any key
 
 This loop continues until you press **Ctrl+B** during recording (exits continuous mode) or 3 consecutive recordings detect no speech.
+
+> [!NOTE]
 
 tip
 
@@ -303,6 +313,8 @@ The bot supports two interaction modes on Discord:
 
 **Server channels:** The bot only responds when you @mention it (e.g. `@hermesbyt4 hello`). Make sure you select the **bot user** from the mention popup, not the role with the same name.
 
+> [!NOTE]
+
 tip
 
 To disable the mention requirement in server channels, add to `~/.hermes/.env`:
@@ -383,6 +395,8 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&scope=bot+application
 
 Replace `YOUR_APP_ID` with your Application ID from the Developer Portal.
 
+> [!NOTE]
+
 warning
 
 Re-inviting the bot to a server it's already in will update its permissions without removing it. You won't lose any data or configuration.
@@ -451,6 +465,8 @@ Use these in the Discord text channel where the bot is present:
 /voice leave     Bot disconnects from voice channel
 /voice status    Show voice mode and connected channel
 ```
+
+> [!NOTE]
 
 info
 

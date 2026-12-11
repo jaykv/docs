@@ -930,6 +930,8 @@ compression:
   protect_last_n: 20         # minimum recent messages to keep uncompressed
 ```
 
+> [!NOTE]
+
 Legacy migration
 
 Older configs with `compression.summary_model`, `compression.summary_provider`, and `compression.summary_base_url` are automatically migrated to `auxiliary.compression.*` on first load.
@@ -942,6 +944,8 @@ Older configs with `compression.summary_model`, `compression.summary_provider`, 
 | `AUXILIARY_VISION_MODEL` | Override model for vision tasks |
 | `AUXILIARY_VISION_BASE_URL` | Direct OpenAI-compatible endpoint for vision tasks |
 | `AUXILIARY_VISION_API_KEY` | API key paired with `AUXILIARY_VISION_BASE_URL` |
+
+> [!NOTE]
 
 note
 
@@ -975,6 +979,8 @@ These go in `~/.hermes/config.yaml` under the `provider_routing` section:
 | `order` | List of provider slugs to try in order |
 | `require_parameters` | Only use providers supporting all request params (`true`/`false`) |
 | `data_collection` | `"allow"` (default) or `"deny"` to exclude data-storing providers |
+
+> [!NOTE]
 
 tip
 

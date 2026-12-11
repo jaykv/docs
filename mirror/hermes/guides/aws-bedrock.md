@@ -36,6 +36,8 @@ On the native Claude route, `AWS_BEARER_TOKEN_BEDROCK` takes precedence over IAM
   - `bedrock:ListFoundationModels` and `bedrock:ListInferenceProfiles` (for model discovery)
   - `bedrock:GetInferenceProfile` (only if `model.default` is an application inference profile ARN — used to size the context window from the wrapped model)
 
+> [!NOTE]
+
 EC2 / ECS / Lambda
 
 On AWS compute, attach an IAM role with `AmazonBedrockFullAccess` and you're done. No API keys, no `.env` configuration — Hermes detects the instance role automatically.
@@ -183,6 +185,8 @@ Bedrock models use **inference profile IDs** for on-demand invocation. The `herm
 | Amazon Nova Micro | `us.amazon.nova-micro-v1:0` | Fastest, cheapest |
 | DeepSeek V3.2 | `deepseek.v3.2` | Strong open model |
 | Llama 4 Scout 17B | `us.meta.llama4-scout-17b-instruct-v1:0` | Meta's latest |
+
+> [!NOTE]
 
 Cross-Region Inference
 

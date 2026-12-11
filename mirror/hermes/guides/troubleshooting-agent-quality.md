@@ -38,6 +38,8 @@ If the model is wrong, `/model <name>` fixes it for this session; add `--global`
 
 `/compress` summarizes the conversation history, dramatically reducing token count while preserving key context. `/compress here [N]` keeps the most recent N exchanges verbatim and summarizes the rest, and a focus topic (`/compress focus <topic>`) narrows what a full summary preserves.
 
+> [!NOTE]
+
 tip
 
 Use `/compress` regularly during long sessions rather than waiting for problems, and `/usage` periodically to see where you stand.
@@ -79,6 +81,8 @@ See [Context Length Detection](/docs/integrations/providers#context-length-detec
 **Check:** Nothing is broken — check the timing. Memory saved mid-session is written to disk immediately, but the system prompt won't reflect it until the next session.
 
 **What it means:** This is documented, intentional behavior. Memory is injected into the system prompt as a **frozen snapshot at session start**, and that injection never changes mid-session — it preserves the LLM's prefix cache for performance. When the agent adds or removes memory entries during a session, the changes persist to disk right away but appear in the system prompt only when the next session starts. Tool responses always show the live state, so the save itself is confirmed and real.
+
+> [!NOTE]
 
 info
 

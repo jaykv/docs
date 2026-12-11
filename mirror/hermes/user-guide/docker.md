@@ -31,6 +31,8 @@ Python 3.14). Its curated extras are not the native desktop bundle's
 
 If this is your first time running Hermes Agent, create a data directory on the host and start the container interactively to run the setup wizard:
 
+> [!NOTE]
+
 Avoid browser-based VPS consoles for the install commands
 
 Some VPS providers (Hetzner Cloud, and several others) offer a browser-based
@@ -53,6 +55,8 @@ docker run -it --rm \
 
 This drops you into the setup wizard, which will prompt you for your API keys and write them to `~/.hermes/.env`. You only need to do this once. It is highly recommended to set up a chat system for the gateway to work with at this point.
 
+> [!NOTE]
+
 tip
 
 Inside the container, run `hermes setup --portal` once — the refresh token persists in the mounted `~/.hermes` volume. See [Nous Portal](/docs/integrations/nous-portal).
@@ -72,6 +76,8 @@ docker run -d \
 
 Port 8642 exposes the gateway's [OpenAI-compatible API server](/docs/user-guide/features/api-server) and health endpoint. It's optional if you only use chat platforms (Telegram, Discord, etc.), but required if you want the dashboard or external tools to reach the gateway.
 
+> [!NOTE]
+
 Gateway runs supervised
 
 Inside the official Docker image, `gateway run` is **automatically supervised by s6-overlay**: if the gateway process crashes it's restarted within a couple of seconds without losing the container, and the dashboard (when `HERMES_DASHBOARD=1` is set) is supervised alongside it. The `gateway run` CMD process itself is a `sleep infinity` heartbeat that keeps the container alive while s6 manages the actual gateway process — so `docker stop` still shuts everything down cleanly, but `docker logs` shows the supervised gateway's output.
@@ -80,11 +86,15 @@ You'll see a one-line breadcrumb in `docker logs` confirming the upgrade. To opt
 
 This behavior applies to the s6-based image only. Earlier (tini-based) images still run `gateway run` as the foreground main process.
 
+> [!NOTE]
+
 Where gateway logs go
 
 See the [Where the logs go](#where-the-logs-go) section below for the full routing map (per-agent gateways, dashboard, boot reconciler, container-wide `docker logs`).
 
 The TUI uses this same supervised gateway as its local backend, including when no messaging platform is configured. An interactive `--tui` launch starts the registered s6 gateway automatically and waits for it to become ready. Normal named agents attach to the root gateway that serves them. Agents explicitly configured with `gateway.standalone: true` use their own registered slot. Client startup does not install a service or bypass s6 with an unmanaged process.
+
+> [!NOTE]
 
 Tool-loop hard stops for unattended gateways
 
@@ -201,6 +211,8 @@ For Nous Portal sign-in on the Webapp, run `docker exec hermes hermes webapp reg
 
 ## Running the dashboard (deprecated)
 
+> [!NOTE]
+
 Deprecated — slated for removal
 
 The standalone web dashboard (`HERMES_DASHBOARD=1`) is **deprecated and being removed**. For new container deployments, use the [Webapp](#running-the-webapp) instead. If you already run the dashboard in Docker, see [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway) below.
@@ -219,6 +231,8 @@ docker run -d \
 ```
 
 The dashboard is supervised by s6 — if it crashes, `s6-supervise` restarts it. Startup *refusals* are not crashes: when the dashboard exits with a fatal configuration error (e.g. the auth gate refuses a non-loopback bind with no provider registered — exit code 78), the s6 finish script parks the service instead of restarting, and the refusal message appears in `docker logs <container>`. A parked dashboard stays down until the container restarts: fix the configuration, then run `docker restart <container>`. A refusal a restart may clear (a sign-in plugin that failed to load) exits 1 and keeps restarting. Dashboard stdout/stderr is forwarded to `docker logs <container>` (no prefix; the gateway's own output now lives in a per-agent s6-log file — see [Where the logs go](#where-the-logs-go) below — so the two streams don't clash).
+
+> [!NOTE]
 
 Dashboard session relay and dormant gateway config
 
@@ -245,6 +259,8 @@ On a reused `/opt/data` volume where a gateway was previously started (persisted
 The dashboard inside the container defaults to binding `0.0.0.0` so `-p 9119:9119` is reachable from the host. To restrict the bind to container loopback (for sidecar / reverse-proxy setups), set `HERMES_DASHBOARD_HOST=127.0.0.1`.
 
 Because the bind is non-loopback, the auth gate engages automatically and requires one of the bundled [sign-in providers](/docs/user-guide/features/webapp-auth) (`HERMES_DASHBOARD_BASIC_AUTH_*`, `HERMES_DASHBOARD_OAUTH_CLIENT_ID`, or `HERMES_DASHBOARD_OIDC_*`). Without a provider, the dashboard **fails closed at startup** (`HERMES_DASHBOARD_INSECURE=1` is a deprecated no-op).
+
+> [!NOTE]
 
 Why `--insecure` was removed
 
@@ -391,6 +407,8 @@ If an operator needs to repair or inspect files outside `/opt/data`, use a root 
 
 Skill CLIs that store credentials under `~` must be initialized against the subprocess HOME, not just the data-volume root. For example, the [xurl skill](/docs/user-guide/skills/bundled/social-media/social-media-xurl) stores OAuth state in `~/.xurl`; in the official Docker layout, Hermes tool calls read that as `/opt/data/home/.xurl`, so run manual xurl auth with `HOME=/opt/data/home` and verify with `HOME=/opt/data/home xurl auth status`.
 
+> [!NOTE]
+
 warning
 
 Never run two Hermes **gateway** containers against the same data directory simultaneously — session files and memory stores are not designed for concurrent write access.
@@ -536,6 +554,8 @@ docker run -it --rm \
 
 Direct `-e` flags override values from `.env`. This is useful for CI/CD or secrets-manager integrations where you don't want keys on disk.
 
+> [!NOTE]
+
 Looking for Docker as the **terminal backend**?
 
 This page covers running Hermes itself inside Docker. If you want Hermes to execute the agent's `terminal` / `execute_code` calls inside a Docker sandbox container (one long-lived container shared across Hermes processes — see issue #20561), that's a separate config block — `terminal.backend: docker` plus `terminal.docker_image`, `terminal.docker_volumes`, `terminal.docker_forward_env`, `terminal.docker_env`, `terminal.docker_run_as_host_user`, `terminal.docker_extra_args`, `terminal.docker_persist_across_processes`, and `terminal.docker_orphan_reaper`. See [Configuration → Docker Backend](/docs/user-guide/configuration#docker-backend) for the full set including container-lifecycle rules.
@@ -574,6 +594,8 @@ Start with `docker compose up -d` and view logs with `docker compose logs -f`. T
 ## Optional: Linux desktop audio bridge
 
 Voice mode in Docker needs two separate things to work: Hermes must be allowed to probe audio devices inside the container, and the container must be able to reach your host audio server. The setup below covers the host audio plumbing for Linux desktops that expose a PulseAudio-compatible socket, including many PipeWire setups.
+
+> [!NOTE]
 
 caution
 
@@ -749,13 +771,19 @@ On the PID-1 path, `/init`:
    - anything else → `hermes <args>` (subcommand passthrough)
      The container exits when this main program exits, with its exit code.
 
+> [!NOTE]
+
 Breaking change vs. pre-s6 images
 
 The container ENTRYPOINT is now the `entrypoint-dispatch.sh` dispatcher (which delegates to s6-overlay's `/init` under PID 1), not `/usr/bin/tini`. All five documented `docker run` invocation patterns (no args, `chat -q "…"`, `sleep infinity`, `bash`, `--tui`) behave identically to the tini-based image. If you have a downstream wrapper that depended on tini-specific signal behavior or hard-coded `/usr/bin/tini --` invocation, pin to the previous image tag.
 
+> [!NOTE]
+
 Privilege model
 
 Do not override the image entrypoint unless you keep `/init` (or, equivalently, the legacy `docker/entrypoint.sh` shim that forwards to the stage2 hook) in the command chain. s6-overlay's `/init` runs as root so it can chown the volume on first boot, then drops to the `hermes` user via `s6-setuidgid` for every supervised service AND for the main program. Starting `hermes gateway run` as root inside the official image is refused by default because it can leave root-owned files in `/opt/data` and break later dashboard or gateway starts. Set `HERMES_ALLOW_ROOT_GATEWAY=1` only when you intentionally accept that risk.
+
+> [!NOTE]
 
 Overriding `entrypoint:` also removes the zombie reaper
 
@@ -978,6 +1006,8 @@ model:
   api_key: "none"
 ```
 
+> [!NOTE]
+
 Key points
 
 - Use the **container name** (`vllm`) as the hostname — not `localhost` or `127.0.0.1`, which refer to the Hermes container itself.
@@ -1026,6 +1056,8 @@ model:
   base_url: http://127.0.0.1:8000/v1
   api_key: "none"
 ```
+
+> [!NOTE]
 
 With `--network host`, the `-p` flag is ignored — all container ports are directly exposed on the host.
 

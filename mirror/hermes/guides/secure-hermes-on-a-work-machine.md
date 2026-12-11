@@ -24,6 +24,8 @@ Fresh install, no configuration — these protections are active:
 
 **Your data goes only where you point it.** API calls go **only to the LLM provider you configure**. Hermes Agent does not collect telemetry, usage data, or analytics. Your conversations, memory, and skills are stored locally in `~/.hermes/`. See the [FAQ](/docs/reference/faq#is-my-data-sent-anywhere).
 
+> [!NOTE]
+
 info
 
 There's more below the surface — SSRF protection on all URL-capable tools, filtered environments for MCP subprocesses, prompt-injection scanning of context files. The [Security](/docs/user-guide/security) page documents every layer.
@@ -66,6 +68,8 @@ export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 ```
 
 Sensitive paths inside the safe root are still blocked — pointing it at `$HOME` does not allow writing `~/.ssh/id_rsa`.
+
+> [!NOTE]
 
 caution
 
@@ -129,6 +133,8 @@ Then, in a session:
 | `/rollback diff <N>` | Preview what changed since checkpoint N |
 | `/rollback <N>` | Restore to checkpoint N (also undoes the last chat turn) |
 | `/rollback <N> <file>` | Restore a single file from checkpoint N |
+
+> [!NOTE]
 
 tip
 

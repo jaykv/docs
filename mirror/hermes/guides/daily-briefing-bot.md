@@ -8,6 +8,8 @@ In this tutorial, you'll build a personal briefing bot that wakes up every morni
 
 By the end, you'll have a fully automated workflow combining **web search**, **cron scheduling**, **delegation**, and **messaging delivery** — no code required.
 
+> [!NOTE]
+
 tip
 
 This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `hermes setup --portal`. See [Nous Portal](/docs/integrations/nous-portal).
@@ -39,6 +41,8 @@ Before starting, make sure you have:
   ```
 - **Firecrawl API key** — set `FIRECRAWL_API_KEY` in your environment for web search
 - **Messaging configured** (optional but recommended) — [Telegram](/docs/user-guide/messaging/telegram) or Discord set up with a home channel
+
+> [!NOTE]
 
 No messaging? No problem
 
@@ -85,6 +89,8 @@ Hermes will search the web, read through results, and produce something like:
 
 If this works, you're ready to automate it.
 
+> [!NOTE]
+
 Iterate on the format
 
 Try different prompts until you get output you love. Add instructions like "use emoji headers" or "keep each summary under 2 sentences." Whatever you settle on goes into the cron job.
@@ -116,6 +122,8 @@ Use the `/cron` command for more control:
 ```
 
 ### The Golden Rule: Self-Contained Prompts
+
+> [!NOTE]
 
 Critical concept
 
@@ -201,6 +209,8 @@ If you have [memory](/docs/user-guide/features/memory) enabled, you can store pr
 Search for the latest news on these topics. Summarize the top 3 stories with links. Be concise and technical — this reader doesn't need basic explanations."
 ```
 
+> [!NOTE]
+
 Tailor the persona
 
 Including details about who the briefing is *for* dramatically improves relevance. Tell the agent your role, interests, and what to skip.
@@ -271,6 +281,8 @@ You've built a working daily briefing bot. Here are some directions to explore n
 - **[Messaging Platforms](/docs/user-guide/messaging)** — Set up Telegram, Discord, or other delivery targets
 - **[Memory](/docs/user-guide/features/memory)** — Persistent context across sessions
 - **[Tips & Best Practices](/docs/guides/tips)** — More prompt engineering advice
+
+> [!NOTE]
 
 What else can you schedule?
 

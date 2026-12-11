@@ -4,6 +4,8 @@ Getting Started
 
 # Nix & NixOS Setup
 
+> [!NOTE]
+
 Tier 2 platform
 
 Nix and NixOS are [Tier 2 platforms](/docs/getting-started/platform-support#tier-2). The flake and NixOS module documented here are maintained on a best-effort basis only. Commits to `main` may break these packages at any point in time.
@@ -18,6 +20,8 @@ Hermes Agent ships a Nix flake, a NixOS module, and a Home Manager module.
 | **Home Manager module** | An agent for one person, on any distribution or on macOS | Declarative configuration and a user service, without root |
 | **NixOS module (native)** | NixOS server deployments | Declarative config, hardened systemd service, managed secrets |
 | **NixOS module (container)** | Agents that need self-modification | Everything above, plus a persistent Ubuntu container where the agent can `apt`/`pip`/`npm install` |
+
+> [!NOTE]
 
 What's different from the standard install
 
@@ -78,6 +82,8 @@ hermes --tui
 
 After `nix profile install`, `hermes`, `hermes-agent`, and `hermes-acp` are on your PATH. From here, the workflow is identical to the [standard installation](/docs/getting-started/installation) — `hermes setup` walks you through provider selection, `hermes gateway install` sets up a launchd (macOS) or systemd user service, and config lives in `~/.hermes/`.
 
+> [!NOTE]
+
 Messaging platforms (Discord, Telegram, Slack)
 
 The default package includes ALL libraries hermes-agent might need. if you want a smaller variant, check the other flake outputs.
@@ -98,6 +104,8 @@ hermes-checkout setup
 ## NixOS Module
 
 The flake exports `nixosModules.default` — a full NixOS service module that declaratively manages user creation, directories, config generation, secrets, documents, and service lifecycle.
+
+> [!NOTE]
 
 note
 
@@ -141,6 +149,8 @@ This module needs NixOS. Hermes is an agent for one person. If you want an agent
 
 That's it. `nixos-rebuild switch` creates the `hermes` user, generates `config.yaml`, wires up secrets, and starts the gateway — a long-running service that connects the agent to messaging platforms (Telegram, Discord, etc.) and listens for incoming messages.
 
+> [!NOTE]
+
 Secrets are required
 
 The `environmentFiles` line above assumes you have [sops-nix](https://github.com/Mic92/sops-nix) or [agenix](https://github.com/ryantm/agenix) configured. The file should contain at least one LLM provider key (e.g., `OPENROUTER_API_KEY=sk-or-...`). See [Secrets Management](#secrets-management) for full setup. If you don't have a secrets manager yet, you can use a plain file as a starting point — just ensure it's not world-readable:
@@ -153,11 +163,15 @@ echo "OPENROUTER_API_KEY=sk-or-your-key" | sudo install -m 0600 -o hermes /dev/s
 services.hermes-agent.environmentFiles = [ "/var/lib/hermes/env" ];
 ```
 
+> [!NOTE]
+
 addToSystemPackages
 
 Setting `addToSystemPackages = true` does two things: puts the `hermes` CLI on your system PATH **and** sets `HERMES_HOME` system-wide so the interactive CLI shares state (sessions, skills, cron) with the gateway service. Without it, running `hermes` in your shell creates a separate `~/.hermes/` directory.
 
 ### Container-aware CLI
+
+> [!NOTE]
 
 info
 
@@ -237,9 +251,13 @@ To enable container mode, add one line:
 }
 ```
 
+> [!NOTE]
+
 info
 
 Container mode auto-enables `virtualisation.docker.enable` via `mkDefault`. If you use Podman instead, set `container.backend = "podman"` and `virtualisation.docker.enable = false`.
+
+> [!NOTE]
 
 Cron on a native install needs a lingering service user
 
@@ -270,9 +288,13 @@ services.hermes-agent.settings = {
 
 Both are deep-merged at evaluation time. Nix-declared keys always win over keys in an existing `config.yaml` on disk, but **user-added keys that Nix doesn't touch are preserved**. This means if the agent or a manual edit adds keys like `skills.disabled` or `streaming.enabled`, they survive `nixos-rebuild switch`.
 
+> [!NOTE]
+
 Model naming
 
 `settings.model.default` uses the model identifier your provider expects. With [OpenRouter](https://openrouter.ai) (the default), these look like `"anthropic/claude-sonnet-4"` or `"google/gemini-3-flash"`. If you're using a provider directly (Anthropic, OpenAI), set `settings.model.base_url` to point at their API and use their native model IDs (e.g., `"claude-sonnet-4-20250514"`). When no `base_url` is set, Hermes defaults to OpenRouter.
+
+> [!NOTE]
 
 Discovering available config keys
 
@@ -377,6 +399,8 @@ Quick reference for the most common things Nix users want to customize:
 
 ## Secrets Management
 
+> [!NOTE]
+
 Never put API keys in `settings` or `environment`
 
 Values in Nix expressions end up in `/nix/store`, which is world-readable. Always use `environmentFiles` with a secrets manager.
@@ -457,6 +481,8 @@ Hermes reads files from two directories. Thus there are two options. Use the opt
 }
 ```
 
+> [!NOTE]
+
 documents needs an explicit workingDirectory
 
 The module refuses `documents` until you set `workingDirectory`. The default of
@@ -503,6 +529,8 @@ The `mcpServers` option declaratively configures [MCP (Model Context Protocol)](
   };
 }
 ```
+
+> [!NOTE]
 
 tip
 
@@ -650,6 +678,8 @@ Then import the module into your Home Manager configuration. The configuration c
 
 `home-manager switch` makes `~/.hermes`, writes `config.yaml`, builds `.env` and starts the gateway as a user service.
 
+> [!NOTE]
+
 Enable linger, or the service stops at logout
 
 CAUTION: Enable linger for your account. Without linger, systemd stops the user manager when your last session ends, and the gateway stops with it. Home Manager cannot set linger, because linger is a property of the account:
@@ -682,6 +712,8 @@ macOS has no equivalent option. A `launchd` agent with `RunAtLoad` starts at log
 ```
 
 `serve` runs without a user interface. It gives the `/api/ws` and `/api/pty` sockets that Hermes Desktop connects to, and it does not build the web application. `dashboard` gives all of that, and also serves the browser admin panel. Both processes use one `HERMES_HOME` with the gateway. Thus the sessions, the skills, the memory and the cron jobs are the same for all of them. `backend.mode` works in the same way on the NixOS module, but not in container mode.
+
+> [!NOTE]
 
 Binding to an address other than loopback
 
@@ -770,6 +802,8 @@ hermes config     # shows the configuration that Nix wrote
 
 ## Container Architecture
 
+> [!NOTE]
+
 info
 
 This section is only relevant if you're using `container.enable = true`. Skip it for native mode deployments.
@@ -815,6 +849,8 @@ The Nix-built binary works inside the Ubuntu container because `/nix/store` is b
 | `environment`/`environmentFiles` change | No | Persists | Persists | Persists |
 
 The container is only recreated when its **identity hash** changes. The hash covers: schema version, image, `extraVolumes`, `extraOptions`, and the entrypoint script. Changes to environment variables, settings, documents, or the hermes package itself do **not** trigger recreation.
+
+> [!NOTE]
 
 Writable layer loss
 
@@ -959,6 +995,8 @@ services.hermes-agent.settings.plugins.enabled = [
   "rtk-rewrite"
 ];
 ```
+
+> [!NOTE]
 
 note
 
@@ -1258,6 +1296,8 @@ In container mode, the `current-package` symlink is updated and the agent picks 
 ---
 
 ## Troubleshooting
+
+> [!NOTE]
 
 Podman users
 

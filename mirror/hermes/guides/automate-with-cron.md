@@ -8,9 +8,13 @@ The [daily briefing bot tutorial](/docs/guides/daily-briefing-bot) covers the ba
 
 For the full feature reference, see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).
 
+> [!NOTE]
+
 Key Concept
 
 Cron jobs run in fresh agent sessions with no memory of your current chat. Prompts must be **completely self-contained** — include everything the agent needs to know.
+
+> [!NOTE]
 
 Don't need the LLM? You have two zero-token options.
 
@@ -70,9 +74,13 @@ Set up the cron job:
 /cron add "every 1h" "If the script output says CHANGE DETECTED, summarize what changed on the page and why it might matter. If it says NO_CHANGE, respond with just [SILENT]." --script ~/.hermes/scripts/watch-site.py --name "Pricing monitor" --deliver telegram
 ```
 
+> [!NOTE]
+
 The [SILENT] Trick
 
 For cron monitoring jobs, instruct the agent to respond with only `[SILENT]` when nothing changed. Cron delivery treats `[SILENT]` as the quiet marker, so you only get notified when something actually happens — no spam on quiet hours.
+
+> [!NOTE]
 
 Keeping failure notices out of shared channels
 
@@ -125,6 +133,8 @@ Use the terminal to run gh commands:
 Filter to only items from the last 6 hours. If nothing new, respond with [SILENT].
 Otherwise, provide a concise summary of the activity." --name "Repo watcher" --deliver discord
 ```
+
+> [!NOTE]
 
 Self-Contained Prompts
 

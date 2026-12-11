@@ -19,6 +19,8 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 | **Shared channels with multiple users** | By default, Hermes isolates session history per user inside the channel for safety and clarity. Two people talking in the same channel do not share one transcript unless you explicitly disable that. |
 | **Messages mentioning other users** | When `DISCORD_IGNORE_NO_MENTION` is `true` (the default), Hermes stays silent if a message @mentions other users but does **not** mention the bot. This prevents the bot from jumping into conversations directed at other people. Set to `false` if you want the bot to respond to all messages regardless of who is mentioned. This only applies in server channels, not DMs. |
 
+> [!NOTE]
+
 tip
 
 If you want a normal bot-help channel where people can talk to Hermes without tagging it every time, add that channel to `DISCORD_FREE_RESPONSE_CHANNELS`.
@@ -103,6 +105,8 @@ Any knob at `0` disables the whole WebSocket liveness probe. Values that fail to
 
 `websocket_event_max_silence_seconds` is the exception: it guards a single dimension (event dispatch), so `0` opts out of **that check only** — ready/ACK/latency keep guarding. A socket can stay ESTABLISHED and keep ACKing heartbeats while delivering zero Gateway events; heartbeat ACKs are frames without an event type, so no transport-side check can see that state. The default (4 hours) matches the outage window operators have observed in the field; a quiet guild can legitimately go hours without a single Gateway event, so keep this bound generous unless you know your traffic.
 
+> [!NOTE]
+
 Shortcut: let the wizard do Steps 5–7
 
 Create the application and copy the bot token (Steps 1–4), then run `hermes gateway setup` and pick **Discord**. Hermes checks the token with Discord, tells you if **Message Content Intent** is off (with a link straight to the toggle), prints a ready-made invite link for your server, and allowlists you as the bot's owner — no Developer Mode needed.
@@ -124,9 +128,13 @@ You'll land on the **General Information** page. Note the **Application ID** —
    - Set **Public Bot** to **ON** — required to use the Discord-provided invite link (recommended). This allows the Installation tab to generate a default authorization URL.
    - Leave **Require OAuth2 Code Grant** set to **OFF**.
 
+> [!NOTE]
+
 tip
 
 You can set a custom avatar and banner for your bot on this page. This is what users will see in Discord.
+
+> [!NOTE]
 
 Private Bot Alternative
 
@@ -149,6 +157,8 @@ On the **Bot** page, scroll down to **Privileged Gateway Intents**. You'll see t
 - Without **Message Content Intent**, Discord rejects the connection; `gateway.log` shows "Discord rejected the connection because privileged Gateway Intents are not enabled".
 - Without **Server Members Intent**, the bot cannot resolve usernames for the allowed users list and may fail to identify who is messaging it.
 
+> [!NOTE]
+
 This is the #1 reason Discord bots don't work
 
 If your bot stays offline and `gateway.log` mentions privileged Gateway Intents, the **Message Content Intent** is disabled. Go back to the [Developer Portal](https://discord.com/developers/applications), select your application → Bot → Privileged Gateway Intents, and make sure **Message Content Intent** is toggled ON. Click **Save Changes**.
@@ -168,6 +178,8 @@ The bot token is the credential Hermes Agent uses to log in as your bot. Still o
 2. If you have two-factor authentication enabled on your Discord account, enter your 2FA code.
 3. Discord will display your new token. **Copy it immediately.**
 
+> [!NOTE]
+
 Token shown only once
 
 The token is only displayed once. If you lose it, you'll need to reset it and generate a new one. Never share your token publicly or commit it to Git — anyone with this token has full control of your bot.
@@ -179,6 +191,8 @@ Store the token somewhere safe (a password manager, for example). You'll need it
 You need an OAuth2 URL to invite the bot to your server. There are two ways to do this:
 
 ### Option A: Using the Installation Tab (Recommended)
+
+> [!NOTE]
 
 Requires Public Bot
 
@@ -236,6 +250,8 @@ grant **Create Public Threads**.
 3. Click **Continue**, then **Authorize**.
 4. Complete the CAPTCHA if prompted.
 
+> [!NOTE]
+
 info
 
 You need the **Manage Server** permission on the Discord server to invite a bot. If you don't see your server in the dropdown, ask a server admin to use the invite link instead.
@@ -252,6 +268,8 @@ Hermes Agent uses your Discord User ID to control who can interact with the bot.
 4. Right-click your own username (in a message, the member list, or your profile) → **Copy User ID**.
 
 Your User ID is a long number like `284102345871466496`.
+
+> [!NOTE]
 
 tip
 
@@ -289,6 +307,8 @@ hermes gateway
 ```
 
 The bot should come online in Discord within a few seconds. Send it a message — either a DM or in a channel it can see — to test.
+
+> [!NOTE]
 
 tip
 
@@ -774,6 +794,8 @@ doesn't reach the agent with nothing attached and no explanation.
 
 The legacy `discord.allow_any_attachment` flag is now a no-op — any file type is always accepted — and is kept only so existing configs don't error.
 
+> [!NOTE]
+
 Memory cost of unlimited
 
 Disabling the size cap (`max_attachment_bytes: 0`) means a user can drop a multi-GB file on the bot and the gateway will dutifully buffer it through memory while caching to disk. Only set this in trusted single-user installs. For shared bots, keep the default 32 MiB or raise it conservatively.
@@ -978,6 +1000,8 @@ If you intentionally want a shared room conversation, leave it off — just expe
 
 ## Security
 
+> [!NOTE]
+
 warning
 
 Always set `DISCORD_ALLOWED_USERS` (or `DISCORD_ALLOWED_ROLES`) to restrict who can interact with the bot. Without either, the gateway denies all users by default as a safety measure. Only authorize people you trust — authorized users have full access to the agent's capabilities, including tool use and system access.
@@ -1025,6 +1049,8 @@ DISCORD_ALLOW_MENTION_ROLES=false
 DISCORD_ALLOW_MENTION_USERS=true
 DISCORD_ALLOW_MENTION_REPLIED_USER=true
 ```
+
+> [!NOTE]
 
 tip
 

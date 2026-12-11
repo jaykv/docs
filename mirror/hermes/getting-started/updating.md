@@ -169,6 +169,8 @@ lock. Desktop post-update notices are scoped to the application, so launching
 canary cannot consume stable's pending notice. The `hermes://` URL scheme remains
 shared; the application that most recently registered it handles links.
 
+> [!NOTE]
+
 tip
 
 `hermes update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `hermes config check` to see missing options, then `hermes config migrate` to interactively add them.
@@ -539,6 +541,8 @@ updates:
 
 Legacy boolean values remain supported: `true` means `full`, and `false` means `off`.
 
+> [!NOTE]
+
 Moving to a new machine instead?
 
 Update backups protect an in-place update. If you're migrating your whole setup to different hardware, use `hermes backup` + `hermes import` instead — see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine) and [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export).
@@ -570,6 +574,8 @@ its About page and backend health instead of Git commands inside the package.
 3. `hermes --version` — confirm the version bumped as expected
 4. If you use the gateway: `hermes gateway status`
 5. `hermes pm status` — inspect dependency preparation and any failed steps.
+
+> [!NOTE]
 
 Dirty working tree after update
 
@@ -719,6 +725,8 @@ source-built desktop. Docker, Nix, and Termux use the
 same manager that installed them. Their package files are not removed by the
 source uninstaller. Data deletion is separate from package removal.
 
+> [!NOTE]
+
 Moving to a new machine rather than leaving?
 
 Run `hermes backup` before you remove the installation. The full archive includes
@@ -734,6 +742,8 @@ rm -f ~/.local/bin/hermes
 rm -rf /path/to/hermes-agent
 rm -rf ~/.hermes            # Optional — keep if you plan to reinstall
 ```
+
+> [!NOTE]
 
 info
 

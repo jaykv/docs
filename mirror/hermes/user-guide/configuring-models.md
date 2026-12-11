@@ -11,11 +11,15 @@ Hermes uses two kinds of model slots:
 
 This page covers configuring both from the dashboard. If you prefer config files or the CLI, jump to [Alternative methods](#alternative-methods) at the bottom. To run models on your own machine instead of a cloud provider, see [Local Models](/docs/user-guide/local-models).
 
+> [!NOTE]
+
 Fastest path: Nous Portal
 
 [Nous Portal](/docs/user-guide/features/tool-gateway) provides 300+ models under one subscription. On a fresh install, run `hermes setup --portal` to log in and set Nous as your provider in one command. Inspect what's wired up with `hermes portal info`.
 
 - Portal subscribers also get **10% off token-billed providers**.
+
+> [!NOTE]
 
 `model:` schema — empty string vs. mapping
 
@@ -56,6 +60,8 @@ Hermes creates a `-900k` choice (for example **GPT-6.2 Sol-900k**) for every mod
 ### Mid-session switches and context warnings
 
 When you switch models **inside an active session** (Herm TUI model picker, `hermes` CLI, or `/model` on Telegram/Discord), Hermes estimates whether your **next message** will run **preflight context compression** against the new model's window. If the session is already near or above that model's compression threshold (see [Context Compression](/docs/user-guide/configuration#context-compression)), the switch reply includes a warning — the same `warning_message` path used for expensive-model notices. The switch still applies immediately; compression runs on the **first user message after the switch**, before the model answers.
+
+> [!NOTE]
 
 Mid-session switches reset the prompt cache
 
@@ -286,6 +292,8 @@ gateway alike, so it survives a `/model` switch to another model on the same
 provider. A fallback or any other provider does not inherit it, and OpenRouter
 routes are never trusted, even with the flag set.
 
+> [!NOTE]
+
 Legacy format
 
 Older configs used a top-level `custom_providers:` list (with `base_url` instead of `api`). It still works and is auto-migrated to the `providers:` dict on `hermes update` (config v12).
@@ -348,6 +356,8 @@ Inside any `hermes chat` session:
 `--global` does the same thing the dashboard's **Change** button does, plus it switches the running session in-place.
 
 `--once` switches for a single turn and restores the previous model afterward — on success, error, or interrupt alike. Nothing is persisted: a gateway restart mid-turn comes back on the original model. Useful for escalating one hard question to an expensive model ("ask Opus just this once") or dropping to a cheap model for a throwaway query.
+
+> [!NOTE]
 
 Prompt-cache cost
 

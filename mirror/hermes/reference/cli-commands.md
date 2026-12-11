@@ -272,6 +272,8 @@ Use this when you want to:
 - configure a custom/self-hosted endpoint
 - save the new default into config
 
+> [!NOTE]
+
 hermes model vs /model — know the difference
 
 **`hermes model`** (run from your terminal, outside any Hermes session) is the **full provider setup wizard**. It can add new providers, run OAuth flows, prompt for API keys, and configure endpoints.
@@ -299,6 +301,8 @@ By default, `/model` changes apply **to the current session only**. Add `--globa
 ```
 /model claude-sonnet-4 --global     # Switch and save as new default
 ```
+
+> [!NOTE]
 
 What if I only see OpenRouter models?
 
@@ -353,6 +357,8 @@ unsuccessful exits. Without that policy, a requested restart leaves the gateway
 stopped.
 
 `hermes gateway enroll` accepts `--token`, `--connector-url`, `--gateway-id`, and `--wake-url`. It exchanges the enrollment token with the connector and writes the resulting `GATEWAY_RELAY_ID`, `GATEWAY_RELAY_SECRET`, `GATEWAY_RELAY_DELIVERY_KEY`, optional `GATEWAY_RELAY_URL`, and (when `--wake-url` is given) `GATEWAY_RELAY_WAKE_URL` values to the active agent's `.env`.
+
+> [!NOTE]
 
 WSL users
 
@@ -695,6 +701,8 @@ On-demand vulnerability scan against [OSV.dev](https://osv.dev). Covers the Herm
 | `--skip-mcp` | off | Skip scanning pinned MCP servers in `config.yaml`. |
 
 ## `hermes login` / `hermes logout` *(Deprecated)*
+
+> [!NOTE]
 
 caution
 
@@ -1098,6 +1106,8 @@ config_overrides:
 - Comparing your setup to someone else's
 - Quick sanity check when something isn't working
 
+> [!NOTE]
+
 tip
 
 `hermes dump` is specifically designed for sharing. For interactive diagnostics, use `hermes doctor`. For a visual overview, use `hermes status`.
@@ -1227,6 +1237,8 @@ A memory provider's files the backup carries from outside the Hermes home (the p
 | `--keep-host` | Replace this agent with the backup but keep what its host set up (a Hermes Cloud agent's Nous Portal sign-in and platform settings). Takes a full backup of this agent first: the undo point. See below. |
 | `--messaging-off` | With `--keep-host`: every messaging bot the backup would run arrives switched off, with its token and settings. See below. |
 | `--routines-paused` | With `--keep-host`: every scheduled job the backup brings arrives paused. See below. |
+
+> [!NOTE]
 
 warning
 
@@ -1417,6 +1429,8 @@ hermes prompt-size --platform telegram
 # Machine-readable output for scripts
 hermes prompt-size --json
 ```
+
+> [!NOTE]
 
 tip
 
@@ -1673,6 +1687,8 @@ Subcommands:
 | `setup` | Interactive provider selection and configuration. |
 | `status` | Show current memory provider config. |
 | `off` | Disable external provider (built-in only). |
+
+> [!NOTE]
 
 Provider-specific subcommands
 

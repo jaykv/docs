@@ -12,6 +12,8 @@ MCP lets Hermes Agent connect to external tool servers so the agent can use tool
 
 If you have ever wanted Hermes to use a tool that already exists somewhere else, MCP is usually the cleanest way to do it.
 
+> [!NOTE]
+
 Coming from Claude Code?
 
 The `mcpServers` block in your `~/.claude.json` maps to `mcp_servers` in Hermes' `config.yaml` — and `hermes import-agent claude-code` (from the `agent-importers` plugin) migrates it, along with skills and instructions. See [Import from Other Agents](/docs/user-guide/import-from-other-agents).
@@ -83,6 +85,8 @@ opens the browser by itself: click **Open in browser** on the desktop, or
 press Enter in the terminal. Over SSH the card tells you how to reach the
 callback port or paste the redirected URL. In messaging apps there is no card;
 the agent relays the link.
+
+> [!NOTE]
 
 The MCP catalog was removed
 
@@ -251,6 +255,8 @@ HTTP and SSE servers honor the standard proxy settings: `HTTPS_PROXY` / `HTTP_PR
 Most hosted MCP servers (Cloudflare, Linear, Sentry, Atlassian, Asana, Figma, Stripe, …) require OAuth 2.1 instead of a static bearer token. Set `auth: oauth` and Hermes handles discovery, client identification, PKCE, token exchange, refresh, and step-up auth via the MCP Python SDK.
 
 Hermes identifies itself with a [Client ID Metadata Document](/docs/reference/mcp-config-reference#client-identification-cimd-and-dcr) on servers that support one, and falls back to Dynamic Client Registration on those that don't. Both are automatic; there is nothing to configure.
+
+> [!NOTE]
 
 Figma remote MCP
 
@@ -875,6 +881,8 @@ mcp_servers:
 When `supports_parallel_tool_calls` is `true`, Hermes admits tools from that server to parallel tool-call batches. Calls to the **same server** overlap on Streamable HTTP only when both sampling and elicitation are disabled. These callbacks carry server-wide state, so enabling either retains serialized RPCs. Both are enabled by default.
 
 Stdio, explicit legacy SSE (`transport: sse`), and automatic SSE fallback retain serialized RPCs even with the opt-in. Discovery, resource and prompt utilities keep their existing locking. The opt-in belongs to the calling agent, including when agents share a connection. With the setting absent or `false`, calls remain serial. Tool approval and replay-safety rules are unchanged.
+
+> [!NOTE]
 
 caution
 

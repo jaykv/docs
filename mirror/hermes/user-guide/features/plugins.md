@@ -127,6 +127,8 @@ Every `ctx.*` API below is available inside a plugin's `register(ctx)` function.
 | Call an MCP tool (capability-gated) | `ctx.call_mcp(server, tool, arguments, timeout=30)` — see [Calling MCP servers from plugins](#calling-mcp-servers-from-plugins) |
 | Register an inference backend (LLM provider) | `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/__init__.py` — see [Model Provider Plugins](/docs/developer-guide/model-provider-plugin) (uses a separate discovery system) |
 
+> [!NOTE]
+
 Slash command handlers run in the gateway
 
 A `/command` registered with `ctx.register_command()` runs in the gateway process that owns the session, beside the plugin's hooks, tools and MCP servers. That includes commands typed in the classic `hermes chat` CLI. So a handler should:
@@ -170,6 +172,8 @@ User plugins at `~/.hermes/plugins/model-providers/<name>/` override bundled mod
 ## Plugins are opt-in (with a few exceptions)
 
 **General plugins and user-installed backends are disabled by default** — discovery finds them (so they show up in `hermes plugins` and `/plugins`), but nothing with hooks or tools loads until you add the plugin's name to `plugins.enabled` in `~/.hermes/config.yaml`. This stops third-party code from running without your explicit consent.
+
+> [!NOTE]
 
 `plugins.enabled` governs plugins only
 
@@ -394,6 +398,8 @@ The table above shows the four plugin categories, but within "General plugins" t
 | **Additional skill sources** (custom GitHub repos, private skill indexes) | CLI — `hermes skills tap add <repo>` | [Skills Hub](/docs/user-guide/features/skills#skills-hub) · [Publishing a custom tap](/docs/user-guide/features/skills#publishing-a-custom-skill-tap) |
 | **Gateway event hooks** (fire on `gateway:startup`, `session:start`, `agent:end`, `command:*`) | Drop `HOOK.yaml` + `handler.py` into `~/.hermes/hooks/<name>/` | [Event Hooks](/docs/user-guide/features/hooks#gateway-event-hooks) |
 | **Shell hooks** (run a shell command on events — notifications, audit logs, desktop alerts) | Config-driven — declare under `hooks:` in `config.yaml` | [Shell Hooks](/docs/user-guide/features/hooks#shell-hooks) |
+
+> [!NOTE]
 
 note
 
@@ -655,6 +661,8 @@ set — existing configs keep working unchanged.
 `llm.side_question`, `llm.session_fork` and `conversation.cards` have no legacy key: each is
 open only when declared and granted through the consent flow.
 
+> [!NOTE]
+
 Not a sandbox
 
 Capabilities are a **consent and audit layer**, not isolation. Plugins run as
@@ -699,6 +707,8 @@ Platforms supported in v1: Telegram and Discord. Telegram's `add_reaction`
 than stacking). Every action — allowed or denied — is written to the log with
 the plugin id, verb, platform, and outcome.
 
+> [!NOTE]
+
 Security note
 
 Platform actions are a **messaging-as-the-bot power**: a granted plugin can
@@ -737,6 +747,8 @@ flagged as custom (unreviewed) sources. An explicit
 
 See [Plugin Catalog](/docs/user-guide/features/plugin-catalog) for the full trust model, admission
 CI, and submission workflow.
+
+> [!NOTE]
 
 Cataloged ≠ audited
 
@@ -1068,6 +1080,8 @@ because the message can only reach the conversation that already invoked the plu
 
 ## Posting a card
 
+> [!NOTE]
+
 Experimental
 
 `ctx.post_card` is experimental, like [`ctx.fork_session`](/docs/developer-guide/plugin-llm-access#forking-the-sessions-own-agent-ctxfork_session):
@@ -1231,9 +1245,13 @@ plugins:
       allow_gateway_injection: true
 ```
 
+> [!NOTE]
+
 warning
 
 Only grant gateway injection to plugins you trust. Hermes checks this host API permission, restricts it to existing session routes or new sessions in the plugin's own agent, and applies current authorisation, but Python plugins run in-process and this setting is not a sandbox.
+
+> [!NOTE]
 
 note
 
@@ -1386,6 +1404,8 @@ plugins:
 - The grant is per-server and per-plugin — never ambient authority over every configured server, and `"*"` wildcards are not honored.
 - Every call has an enforced timeout (default 30 s) so a hung MCP server cannot stall the hook or tool pipeline that invoked it.
 - MCP servers return untrusted content. Treat `result` as data, not instructions — don't feed it into privileged decisions (approvals, command execution) without validation.
+
+> [!NOTE]
 
 warning
 

@@ -18,6 +18,8 @@ repo clone, no `pnpm run build`, no patching app source. Drop the file in
 `$HERMES_HOME/desktop-plugins/<id>/plugin.js` and the app loads it within seconds
 and hot-reloads every save.
 
+> [!NOTE]
+
 This is not the web-dashboard plugin SDK
 
 "Plugin" means several unrelated things across Hermes. This page is the **native
@@ -185,6 +187,8 @@ Save it. The app watches `desktop-plugins/`, loads the file within a few seconds
 and hot-reloads every later save in place. If it doesn't appear, run ⌘K →
 **Reload desktop plugins**. If loading fails, a toast names the error — fix and
 save again.
+
+> [!NOTE]
 
 No JSX, no build
 
@@ -2375,6 +2379,8 @@ a package into `~/.hermes/plugins` is inert on every surface until the user
 says otherwise. The desktop half degrades gracefully when the backend half is
 off — `ctx.rest` returns errors, not crashes.
 
+> [!NOTE]
+
 note
 
 The copy is local to the machine the desktop app runs on. Against a remote
@@ -2434,6 +2440,8 @@ Backend code runs inside the gateway process, so it can import from the
 hermes-agent codebase directly (`persistence_assembly`, `hermes_cli.config`, …). See
 [Extending the Dashboard → Backend API routes](/docs/user-guide/features/extending-the-dashboard#backend-api-routes)
 for the full backend reference — the mount is identical.
+
+> [!NOTE]
 
 The Python backend is gated separately
 

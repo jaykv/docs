@@ -359,6 +359,8 @@ The dashboard's **Start** button for a named agent returns the same refusal.
 
 ### Temporary: `gateway.standalone: true`
 
+> [!NOTE]
+
 Temporary backwards compatibility, not a topology we keep
 
 Multiplex-only is the direction: one gateway per host serves every agent. The
@@ -1038,6 +1040,8 @@ hermes-gateways status     # status across all
 hermes-gateways list       # delegates to `hermes gateway list`
 ```
 
+> [!NOTE]
+
 tip
 
 The `default` agent is targeted with `hermes gateway <action>` (no `-p`),
@@ -1171,6 +1175,8 @@ pkill caffeinate
 | `-u` | simulate user activity (prevents screen lock) |
 | `-t N` | auto-exit after `N` seconds |
 | `-w P` | exit when PID `P` exits |
+
+> [!NOTE]
 
 Lid-close still sleeps the Mac
 
@@ -1317,6 +1323,8 @@ The explicit command is different: `hermes gateway migrate --multiplex` with
 two or more agents and **no** standalone secondary gateway still applies the
 one remaining step — it sets `gateway.multiplex_profiles: true` and (re)starts
 the default gateway. You asked for multiplex; you get multiplex.
+
+> [!NOTE]
 
 Clones do not carry channels
 

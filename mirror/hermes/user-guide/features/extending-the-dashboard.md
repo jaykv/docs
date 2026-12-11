@@ -4,6 +4,8 @@ FeaturesManagement
 
 # Extending the Dashboard
 
+> [!NOTE]
+
 Deprecated — slated for removal
 
 The standalone web dashboard (`hermes dashboard`) and its UI/theme extension surface (`window.__HERMES_PLUGIN_SDK__`)
@@ -21,9 +23,13 @@ All three are **drop-in at runtime**: no repo clone, no `pnpm run build`, no pat
 
 If you just want to use the dashboard, see [Web Dashboard](/docs/user-guide/features/web-dashboard). If you want to reskin the terminal CLI (not the web dashboard), see [Skins & Themes](/docs/user-guide/features/skins) — the CLI skin system is unrelated to dashboard themes.
 
+> [!NOTE]
+
 Not the desktop app
 
 This page covers the **web dashboard** (`hermes dashboard`) plugin system — `window.__HERMES_PLUGIN_SDK__`, a `manifest.json`, and a pre-built JS bundle. The **native desktop app** (`hermes desktop`) has its own, unrelated SDK — `@hermes/plugin-sdk`, a single ESM file, no build step — documented at [Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk). Only the backend `plugin_api.py` namespace (`/api/plugins/<name>`) is shared between them.
+
+> [!NOTE]
 
 How the pieces compose
 
@@ -424,6 +430,8 @@ Write the JS bundle (a plain IIFE — no build step needed):
 ```
 
 Refresh the dashboard — your tab appears in the nav bar, after **Skills**.
+
+> [!NOTE]
 
 Skip React.createElement
 
@@ -826,6 +834,8 @@ The dashboard scans three directories for `dashboard/manifest.json`:
 | 3 | `./.hermes/plugins/<name>/dashboard/` | `project` — only when `HERMES_ENABLE_PROJECT_PLUGINS` is set |
 
 A user plugin's tab, files and backend are served only while it is turned on with `hermes plugins enable <directory name>` (its `plugin.yaml` name or its dashboard `name` also counts, each only when no other installed plugin has that name), and a plugin in `plugins.disabled` is never served. A dashboard `name` that is another installed plugin's name is not registered, so give each plugin its own `name` in `dashboard/manifest.json`.
+
+> [!NOTE]
 
 Upgrading
 

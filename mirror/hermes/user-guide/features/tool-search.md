@@ -14,6 +14,8 @@ problem. When activated, MCP and plugin tools are replaced in the
 model-visible tools array by three bridge tools, and the model loads each
 specific tool's schema on demand.
 
+> [!NOTE]
+
 Built-in tools and explicit deferral
 
 Hermes keeps its working-set core tools (`terminal`, `read_file`, `write_file`,

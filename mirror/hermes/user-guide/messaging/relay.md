@@ -4,6 +4,8 @@ Messaging PlatformsOther
 
 # Hermes Relay (Connector)
 
+> [!NOTE]
+
 Experimental
 
 Relay is **experimental**. The wire contract, auth scheme, and configuration
@@ -85,6 +87,8 @@ Flags:
 | `--connector-url` | Connector base or relay URL (`wss://…/relay` or `https://…`). Also settable via `GATEWAY_RELAY_URL` or `gateway.relay_url` in `config.yaml`. |
 | `--gateway-id` | Stable id for this gateway instance (used for kill-switch granularity). Defaults to `gw-<hostname>`. |
 | `--wake-url` | Optional reachable URL the connector pokes (payload-free GET) to wake this gateway when buffered work arrives while it is idle. Persisted as `GATEWAY_RELAY_WAKE_URL`. Without it the gateway still drains buffered messages whenever it next reconnects. |
+
+> [!NOTE]
 
 Managed installs
 

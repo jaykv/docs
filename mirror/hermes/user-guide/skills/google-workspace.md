@@ -15,6 +15,8 @@ The setup is fully agent-driven — ask Hermes to set up Google Workspace and it
 3. **Authorize** — Hermes generates an auth URL, you approve in the browser, paste back the redirect URL
 4. **Done** — token auto-refreshes from that point on
 
+> [!NOTE]
+
 Email-only users
 
 If you only need email (no Calendar/Drive/Sheets), use the **himalaya** skill instead — it works with a Gmail App Password and takes 2 minutes. No Google Cloud project needed.
@@ -121,6 +123,8 @@ $GAPI calendar create --summary "Lunch" \
 # Delete event
 $GAPI calendar delete EVENT_ID
 ```
+
+> [!NOTE]
 
 warning
 

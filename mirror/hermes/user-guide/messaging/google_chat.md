@@ -13,6 +13,8 @@ on a token.
 
 > Run `hermes gateway setup` and pick **Google Chat** for a guided walk-through.
 
+> [!NOTE]
+
 Workspace edition
 
 Google Chat is part of Google Workspace. You can use this integration with a
@@ -65,6 +67,8 @@ Both are free for the volumes a personal bot generates.
 After creation, open the SA, go to **Keys → Add Key → Create new key → JSON** and
 download the file. Save it somewhere only Hermes can read (e.g.,
 `~/.hermes/google-chat-sa.json`, `chmod 600`).
+
+> [!NOTE]
 
 There is NO "Chat Bot Caller" role
 

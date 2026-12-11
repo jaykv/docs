@@ -279,6 +279,8 @@ Make sure the public HTTPS endpoint is reachable from the internet and uses a va
 
 ## Security
 
+> [!NOTE]
+
 warning
 
 **Always set `TEAMS_ALLOWED_USERS`** with the AAD object IDs of authorized users. Without this, anyone who can find or install your bot can interact with it.

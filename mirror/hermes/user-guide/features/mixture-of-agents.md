@@ -8,6 +8,8 @@ Mixture of Agents is a virtual model provider. Each named MoA preset appears as 
 
 When you select a MoA preset, the preset's aggregator is the acting model. It is the model that writes the assistant response and emits tool calls. Reference models run first and provide analysis for the aggregator to use.
 
+> [!NOTE]
+
 Who pays for a MoA run
 
 The **aggregator is billed for the whole run**: it runs every step of the tool loop, so almost all of a preset's cost lands on the aggregator's provider. References only advise once per user turn (with the default `fanout`). If your main model is on a subscription provider but the aggregator sits elsewhere, the run is billed to the aggregator's provider, not to your subscription — `hermes moa configure` and `hermes moa list` print a one-line notice whenever the aggregator's provider differs from `model.provider`, and the Desktop editor, `hermes model`, and `/model` mark the aggregator slot as the acting, billed model.
@@ -148,6 +150,8 @@ moa:
 ```
 
 Unknown or malformed values fall back to `user_turn`.
+
+> [!NOTE]
 
 Default change
 

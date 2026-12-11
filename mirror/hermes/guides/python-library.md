@@ -23,6 +23,8 @@ For PowerShell preparation or an independent interpreter, see the
 [PM developer workflow](/docs/reference/package-management#developer-workflow).
 Hermes does not publish a supported wheel or source distribution for `requirements.txt` installs.
 
+> [!NOTE]
+
 tip
 
 The same environment variables used by the CLI are required when using Hermes as a library. At minimum, set `OPENROUTER_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` if using direct provider access).
@@ -45,6 +47,8 @@ print(response)
 ```
 
 `chat()` handles the full conversation loop internally — tool calls, retries, everything — and returns just the final text response.
+
+> [!NOTE]
 
 warning
 
@@ -108,6 +112,8 @@ agent = AIAgent(
     quiet_mode=True,
 )
 ```
+
+> [!NOTE]
 
 tip
 
@@ -214,6 +220,8 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
 for prompt, result in zip(prompts, results):
     print(f"Q: {prompt}\nA: {result}\n")
 ```
+
+> [!NOTE]
 
 warning
 
@@ -322,11 +330,15 @@ print(review)
 
 ## Important Notes
 
+> [!NOTE]
+
 tip
 
 - Set **`skip_context_files=True`** if you don't want `AGENTS.md` files from the working directory loaded into the system prompt.
 - Set **`skip_memory=True`** to prevent the agent from reading or writing persistent memory — recommended for stateless API endpoints.
 - The `platform` parameter (e.g., `"discord"`, `"telegram"`) injects platform-specific formatting hints so the agent adapts its output style.
+
+> [!NOTE]
 
 warning
 
