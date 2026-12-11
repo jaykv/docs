@@ -2,225 +2,225 @@
   "slug": "pi",
   "type": "git",
   "source": "https://github.com/earendil-works/pi",
-  "commit": "5a32becda7dede7a6bb683d9b7302110844b7670",
-  "updated": "2026-12-10T21:38:51+00:00",
-  "content_hash": "9e2b93db9ced377055e6872c1bffba191d77d1ed52c79b28a51b2520db8e86ef",
+  "commit": "6e65e748cd1f2912f90f18ae04d28f704b96aef2",
+  "updated": "2026-12-11T01:27:39+00:00",
+  "content_hash": "4e8999208acea792acc1273889dce3e31b71c84dd9bd78918663930c3d6f6a74",
   "pages": 43,
   "failed": [],
   "files": [
     {
       "path": "cli-integration.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/cli-integration.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/cli-integration.md",
       "sha256": "edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93"
     },
     {
       "path": "cli.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/cli.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/cli.md",
       "sha256": "e5fdf380a7de0e2ff8e46c2b5704c02d1357f69665df3bfb871594244cf41f14"
     },
     {
       "path": "codemode.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/codemode.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/codemode.md",
       "sha256": "1d1e02b12b830477b823ad922191a5b7e89e36979a893f9cb2c5cd8433de1200"
     },
     {
       "path": "compaction.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/compaction.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/compaction.md",
       "sha256": "b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf"
     },
     {
       "path": "configuration.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/configuration.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/configuration.md",
       "sha256": "fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb"
     },
     {
       "path": "containerization.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/containerization.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/containerization.md",
       "sha256": "e309fcb9a0a7592c0dba000ef8ee90f2d7ef1e01e6a1ac2f0cd9760dd63dee0c"
     },
     {
       "path": "custom-provider.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/custom-provider.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/custom-provider.md",
       "sha256": "321181b1a08bde19b7f741caa957a2f6b4ff9d3b579c838094bcfa386e912a47"
     },
     {
       "path": "environment-variables.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/environment-variables.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/environment-variables.md",
       "sha256": "f31a9c291a16894350eafb8e9fc963d3361d18adf91ae15593031f060ed94de0"
     },
     {
       "path": "extensions.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/extensions.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/extensions.md",
       "sha256": "7b0749f408b350f4583bcacea9defa1128503f011c08a420972b662ac75161db"
     },
     {
       "path": "how-pi-works.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/how-pi-works.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/how-pi-works.md",
       "sha256": "7d43ab8e2b886cd1047dcee503588a1c828b92333dd4f177526b89e6db8aaa8b"
     },
     {
       "path": "index.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/index.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/index.md",
       "sha256": "c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d"
     },
     {
       "path": "json.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/json.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/json.md",
       "sha256": "f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543"
     },
     {
       "path": "keybindings.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/keybindings.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/keybindings.md",
       "sha256": "36cdf6bd70b027cd3333fe8254c6ebfb35d81684c7ddfc7d5435ebc16aeb45d2"
     },
     {
       "path": "llama-cpp.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/llama-cpp.md",
-      "sha256": "882ba245a36ba6655c9955abb48c71ef15ad0e85eef5b00de2c906d8fc315d87"
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/llama-cpp.md",
+      "sha256": "4f963e7257cb324cd22728052e7c4f36d812e31d6b254b9c3119516f7ede053d"
     },
     {
       "path": "mcp.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/mcp.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/mcp.md",
       "sha256": "e47dc4ca9b6eafd405e7dbcb3685d53ac9766d8a9395badcef45438e1a6022d2"
     },
     {
       "path": "message-types.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/message-types.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/message-types.md",
       "sha256": "4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6"
     },
     {
       "path": "models-configuration.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/models-configuration.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/models-configuration.md",
       "sha256": "cfc99eab9eb60002b1384443ec86cf48f48d1bda09f9811cfd35ca4f305c4cf0"
     },
     {
       "path": "models.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/models.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/models.md",
       "sha256": "bfe85955c9364268098034d3817e62fb932b0524f98b5cc04cf980818b092e27"
     },
     {
       "path": "nvidia-rtx-llama-cpp.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/nvidia-rtx-llama-cpp.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/nvidia-rtx-llama-cpp.md",
       "sha256": "ebb5e1c1441aa27295447f09d566f9a5266be1ac78f3afd4eafc4da96c249843"
     },
     {
       "path": "packages.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/packages.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/packages.md",
       "sha256": "f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac"
     },
     {
       "path": "prompt-templates.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/prompt-templates.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/prompt-templates.md",
       "sha256": "3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267"
     },
     {
       "path": "providers.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/providers.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/providers.md",
       "sha256": "078ce3e4de8b1e2295decdceef9a5ac39c36ed09f1fc52d02340f40e9b9c8b66"
     },
     {
       "path": "quickstart.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/quickstart.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/quickstart.md",
       "sha256": "d3d2ca438dc2fff747bae69deccf2bb512027825fe1c9b3a7b7f478f3c889850"
     },
     {
       "path": "rpc-commands.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/rpc-commands.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/rpc-commands.md",
       "sha256": "a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9"
     },
     {
       "path": "rpc-extension-ui.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/rpc-extension-ui.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/rpc-extension-ui.md",
       "sha256": "3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e"
     },
     {
       "path": "rpc.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/rpc.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/rpc.md",
       "sha256": "54e29df00e080c962df4fbb516dc441a9ce6805287bea61d45f3c99f92078446"
     },
     {
       "path": "sdk.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/sdk.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/sdk.md",
       "sha256": "30f78a074aee6ba2f60e534efcf1d1a7edd2a48b9e526662fd6aec82d13c5af1"
     },
     {
       "path": "security.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/security.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/security.md",
       "sha256": "3b1e40a8d28b17c9eb7e496a7ba88fbe04665e3e6ae02873a58b943e325ad504"
     },
     {
       "path": "session-format.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/session-format.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/session-format.md",
       "sha256": "c2e26cb0da0d72eab1f875ba19ac29d6c958314bc42302c0921d7c8afe4f8a0a"
     },
     {
       "path": "sessions.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/sessions.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/sessions.md",
       "sha256": "9c2f3e11ec9ef40c404686f407aea4d7c60eb22848c3fa3ef26d6f79b2ee62cd"
     },
     {
       "path": "settings.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/settings.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/settings.md",
       "sha256": "53a5508bc3fdf29d042fdc05eb89470d86242d01f3fa3fe227be6a420688f721"
     },
     {
       "path": "shell-aliases.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/shell-aliases.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/shell-aliases.md",
       "sha256": "1c848606206e42fdc603d0d3f0bbba19919bd88b2ed5df4242b3c2ff562882e6"
     },
     {
       "path": "skills.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/skills.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/skills.md",
       "sha256": "33ec6c9d030d08e738d94a5273bf0f2f0bee3f6d7cfb776b356a14c0dd04d89f"
     },
     {
       "path": "slash-commands.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/slash-commands.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/slash-commands.md",
       "sha256": "8d44fc21253e7f0cdd468d0484e6a6ed50cc90f3e2b639d9e804a00f1ea93080"
     },
     {
       "path": "subscriptions.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/subscriptions.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/subscriptions.md",
       "sha256": "c21f08937cd4bad43fc40aeffd10366254a970f1f58ec978c037b9d525c83b7b"
     },
     {
       "path": "terminal-setup.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/terminal-setup.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/terminal-setup.md",
       "sha256": "0fd10e0260b49e0c04b508d4b0eb4e9e0b8982311a0e5129927402d510614e3a"
     },
     {
       "path": "termux.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/termux.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/termux.md",
       "sha256": "1b0687157f2384385d07800ec23e6c225ef28fbf6648f55453cc7ce62f4c64ea"
     },
     {
       "path": "themes.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/themes.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/themes.md",
       "sha256": "6f11eb43ca6dad4c71bcfa2fc72ac13c013e3cb9383688b88923e0139b2d097c"
     },
     {
       "path": "tmux.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/tmux.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/tmux.md",
       "sha256": "cba8048064e0f3322d5b693b5e7b50a0d17c2e0af2aabc59285eb6024775b7d4"
     },
     {
       "path": "tui.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/tui.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/tui.md",
       "sha256": "5fecd255d262bb2bb0746f0256c36aa6bdf686f8832bc2e7df180b78bb3f8181"
     },
     {
       "path": "usage.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/usage.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/usage.md",
       "sha256": "6dfe7446c81d601d5ebef5769523115229f802da364fe90fcdf96e322ae9fbcd"
     },
     {
       "path": "virtual-models.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/virtual-models.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/virtual-models.md",
       "sha256": "5ab04dee3b3712b317522bb0784e28a3fef2e6b7fe1aeb1c1ca27778685a38f7"
     },
     {
       "path": "windows.md",
-      "url": "https://github.com/earendil-works/pi/blob/5a32becda7dede7a6bb683d9b7302110844b7670/packages/coding-agent/docs/windows.md",
+      "url": "https://github.com/earendil-works/pi/blob/6e65e748cd1f2912f90f18ae04d28f704b96aef2/packages/coding-agent/docs/windows.md",
       "sha256": "65433b9fe5bb3186e8bd469c4e599d03cffdf4ec4f5534ad19cb972f5d4f3070"
     }
   ]
