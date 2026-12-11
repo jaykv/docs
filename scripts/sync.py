@@ -437,12 +437,36 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     if extras:
         log(f"   + {len(extras)} page(s) from the official sidebar not in llms.txt")
     pages = (pages + extras)[:MAX_PAGES]
+    # extra collections next to the docs (courses, use cases, guides): each
+    # becomes a tab of its own, its pages under `prefix/`
+    have = {norm(p["url"]) for p in pages}
+    for ex in src.get("extra_indexes") or []:
+        er = get(ex["index"])
+        if er is None or er.status_code != 200:
+            log(f"   ! extra index {ex['index']} unreadable; skipped")
+            continue
+        ex_inc = ex.get("include") or []
+        ex_exc = [re.compile(x) for x in ex.get("exclude") or []]
+        n = 0
+        for ep in parse_llms(er.text, ex["index"]):
+            u = ep["url"]
+            if (ex_inc and not any(u.startswith(i) for i in ex_inc)) or any(e.search(u) for e in ex_exc) \
+                    or norm(u) in have:
+                continue
+            have.add(norm(u))
+            ep["extra"] = {"tab": ex["tab"], "prefix": ex["prefix"].strip("/"), "strip": ex.get("strip", "")}
+            pages.append(ep)
+            n += 1
+        log(f"   + {n} page(s) for the {ex['tab']!r} tab from {ex['index']}")
     prev_by_url = {f["url"]: f for f in prev.get("files", [])} if prev.get("type") == "llms" else {}
 
     strip = src.get("strip", "")
     used: dict[str, str] = {}
     for p in pages:
-        if strip and p["url"] + "/" == strip:
+        if p.get("extra"):
+            x = p["extra"]
+            path = x["prefix"] + "/" + url_to_path(p["url"], x["strip"])
+        elif strip and p["url"] + "/" == strip:
             path = "index.md"
         else:
             path = url_to_path(p["url"], strip)
@@ -475,6 +499,7 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
                 "source": res["fetched"],
                 "converted_from_html": res["html"],
                 **({"converter": CONVERTER} if res["html"] else {}),
+                **({"tab": res["extra"]["tab"]} if res.get("extra") else {}),
                 "sha256": sha256(res["data"]),
             })
             if res["validators"]:

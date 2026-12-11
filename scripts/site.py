@@ -614,6 +614,26 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
                                      {r.rsplit(".", 1)[0] + ".md": titles[r] for r in doc_paths})
         tabs = [{"title": src["name"], "items": mk_to_nodes(mk, slug, doc_paths)}]
 
+    # collections synced from extra indexes (use cases, guides, courses): one tab each,
+    # grouped by their llms.txt headings
+    extra_tabs: dict[str, list] = {}
+    for f in files:
+        if f.get("tab") and f["path"] in doc_paths:
+            extra_tabs.setdefault(f["tab"], []).append(f)
+    if extra_tabs:
+        in_tabs = {n["rel"] for t in tabs for n in walk_nodes(t["items"]) if n.get("rel")}
+        for name, fs in extra_tabs.items():
+            fs = [f for f in fs if f["path"] not in in_tabs]
+            if not fs:
+                continue
+            groups: dict[str, list] = {}
+            for f in fs:
+                sec = (f.get("section") or [""])[-1] or name
+                groups.setdefault(sec, []).append({"title": f.get("title") or titles.get(f["path"], f["path"]),
+                                                   "rel": f["path"]})
+            items = [{"title": g, "children": kids} for g, kids in groups.items()] if len(groups) > 1 \
+                else next(iter(groups.values()))
+            tabs.append({"title": name, "items": items})
     covered = {n["rel"] for t in tabs for n in walk_nodes(t["items"]) if n.get("rel")}
     rest = [r for r in doc_paths if r not in covered]
     if rest:
@@ -1032,6 +1052,14 @@ def learn_paths(slug: str, tabs: list[dict], titles: dict, page_dirs: dict) -> d
         for n in leaves(t["items"]):
             title = n.get("title") or ""
             if n["rel"] in page_dirs and GUIDE_RE.search(title):
+                it = item(n)
+                if it["href"] not in have:
+                    have.add(it["href"])
+                    guides.append(it)
+    # whole tabs of learning material (use cases, guides, courses)
+    for t in tabs:
+        if re.search(r"use cases|guides|courses?|tutorials|learn|training", t["title"], re.I):
+            for n in leaves(t["items"])[:6]:
                 it = item(n)
                 if it["href"] not in have:
                     have.add(it["href"])

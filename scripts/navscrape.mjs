@@ -331,7 +331,7 @@ function mirroredUrls(slug, src) {
   if (!fs.existsSync(man)) return [];
   const m = JSON.parse(fs.readFileSync(man, 'utf8'));
   const base = (src.site_base || '').replace(/\/$/, '');
-  return m.files.map((f) => {
+  return m.files.filter((f) => !f.tab).map((f) => {
     if (m.type === 'llms') return f.url.replace(/\.md$/, '');
     const stem = f.path.replace(/\.(md|mdx|markdown)$/, '').replace(/(^|\/)(index|README)$/i, '');
     return base + (stem ? '/' + stem : '') + (/aider\.chat/.test(base) && stem ? '.html' : '');
