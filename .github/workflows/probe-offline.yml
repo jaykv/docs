@@ -1,0 +1,151 @@
+name: probe-offline
+on:
+  push:
+    branches: ["claude/probe-full"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Vendor fonts
+        run: python scripts/vendor_fonts.py && du -sh themes/*/assets/fonts
+      - name: Save media
+        run: |
+          time python scripts/media.py
+          echo "--- second pass"; time python scripts/media.py
+          du -sh mirror/*/_media 2>/dev/null || true
+          python - <<'PY'
+          import json,glob
+          for p in sorted(glob.glob('mirror/*/_media.json')):
+              d=json.load(open(p)); print(p, len(d['files']), 'failed', len(d['failed']))
+              for u,f in list(d['failed'].items())[:8]: print('   fail', u[:110], f['error'])
+          PY
+      - name: Build
+        run: |
+          python tests/test_mdx.py
+          time python scripts/site.py --out out
+          for d in out/*/; do slug=$(basename "$d"); case "$slug" in _*|changelog) continue;; esac
+            npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet; done
+          du -sh out; ls out out/_hb out/changelog/antigravity | head -40
+          head -40 out/llms.txt; head -30 out/claude-code/llms.txt; head -40 out/changelog/llms.txt; head -30 out/changelog/antigravity/llms.txt
+          head -20 out/changelog/antigravity/antigravity-app-v2.38.0.md
+          ls out/claude-code | head; ls out/claude-code/hooks* -d
+          grep -rl "fonts.googleapis\|fonts.gstatic" out --include=*.html | head -3 || true
+      - name: Screenshots and offline check
+        run: |
+          npm i --no-save playwright@latest
+          (cd out && python -m http.server 8123 >/dev/null 2>&1 &)
+          sleep 2
+          cat > shots.mjs <<'JS'
+          import { chromium } from 'playwright';
+          const b = await chromium.launch({ channel: 'chrome' });
+          const B = 'http://localhost:8123';
+          const ext = {};
+          async function page(w, h, scheme) {
+            const ctx = await b.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
+            await ctx.route('**/*', (r) => {
+              const u = r.request().url();
+              if (u.startsWith(B)) return r.continue();
+              ext[u] = (ext[u] || 0) + 1; return r.abort();
+            });
+            const p = await ctx.newPage();
+            p.on('console', m => { if (m.type() === 'error') console.log('console error:', p.url(), m.text().slice(0, 200)); });
+            p.on('pageerror', e => console.log('page error:', p.url(), e.message));
+            return [ctx, p];
+          }
+          const shots = [
+            ['cc', '/claude-code/', 1280, 860, 'light'],
+            ['cc-hooks', '/claude-code/hooks/', 1280, 860, 'light'],
+            ['codex', '/codex/', 1280, 860, 'light'],
+            ['antigravity', '/antigravity/', 1280, 860, 'light'],
+            ['opencode', '/opencode/', 1280, 860, 'light'],
+            ['pi', '/pi/', 1280, 860, 'light'],
+            ['omp', '/oh-my-pi/', 1280, 860, 'dark'],
+            ['hermes', '/hermes/', 1280, 860, 'light'],
+            ['aider', '/aider/', 1280, 860, 'light'],
+            ['landing', '/', 1280, 860, 'light'],
+            ['landing-dark', '/', 1280, 860, 'dark'],
+            ['cl-index', '/changelog/', 1280, 860, 'light'],
+            ['cl-antigravity', '/changelog/antigravity/', 1280, 860, 'light'],
+            ['m-cc', '/claude-code/', 390, 844, 'light'],
+            ['m-hermes', '/hermes/', 390, 844, 'light'],
+            ['m-landing', '/', 390, 844, 'light'],
+          ];
+          for (const [n, u, w, h, scheme] of shots) {
+            const [ctx, p] = await page(w, h, scheme);
+            await p.goto(B + u, { waitUntil: 'load' });
+            await p.waitForTimeout(500);
+            await p.screenshot({ path: `shots/${n}.png` });
+            if (['cc-hooks', 'codex', 'aider', 'hermes', 'cl-antigravity', 'm-cc', 'opencode'].includes(n)) {
+              await p.mouse.wheel(0, 900); await p.waitForTimeout(600);
+              await p.screenshot({ path: `shots/${n}-down.png` });
+              await p.mouse.wheel(0, -150); await p.waitForTimeout(600);
+              await p.screenshot({ path: `shots/${n}-up.png` });
+            }
+            await ctx.close();
+          }
+          // search across every harness
+          {
+            const [ctx, p] = await page(1280, 860, 'light');
+            await p.goto(B + '/codex/?scope=all&q=hooks', { waitUntil: 'load' });
+            await p.waitForTimeout(2500);
+            await p.screenshot({ path: 'shots/search-all.png' });
+            await p.click('[data-scope="one"]'); await p.waitForTimeout(1500);
+            await p.screenshot({ path: 'shots/search-one.png' });
+            await ctx.close();
+          }
+          // copy page
+          {
+            const [ctx, p] = await page(1280, 860, 'light');
+            await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+            await p.goto(B + '/claude-code/hooks/', { waitUntil: 'load' });
+            await p.click('[data-copy-md]'); await p.waitForTimeout(400);
+            const clip = await p.evaluate(() => navigator.clipboard.readText());
+            console.log('copied markdown:', clip.length, JSON.stringify(clip.slice(0, 120)));
+            await p.screenshot({ path: 'shots/copied.png', clip: { x: 0, y: 0, width: 1280, height: 140 } });
+            await ctx.close();
+          }
+          // offline sweep: every harness's first 25 pages, count outside requests
+          const fs = await import('fs');
+          for (const slug of ['claude-code','codex','antigravity','opencode','pi','oh-my-pi','hermes','aider']) {
+            const txt = fs.readFileSync(`out/${slug}/llms.txt`, 'utf8');
+            const links = [...txt.matchAll(/\]\(([^)]+\.md)\)/g)].map(m => m[1].replace(/\.md$/, '/').replace(/^index\/$/, '')).slice(0, 25);
+            const [ctx, p] = await page(1280, 860, 'light');
+            for (const l of links) { await p.goto(`${B}/${slug}/${l}`, { waitUntil: 'load' }).catch(e => console.log('nav fail', l)); await p.waitForTimeout(150); }
+            const imgs = await p.evaluate(() => [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.src));
+            await ctx.close();
+          }
+          console.log('OUTSIDE REQUESTS:', Object.keys(ext).length);
+          const hosts = {};
+          for (const u of Object.keys(ext)) { const h = new URL(u).host; hosts[h] = (hosts[h] || 0) + ext[u]; }
+          console.log(JSON.stringify(hosts, null, 1));
+          console.log(Object.keys(ext).slice(0, 40).join('\n'));
+          await b.close();
+          JS
+          mkdir -p shots && node shots.mjs
+      - name: Push outputs to claude/probe-out
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/o/fonts /tmp/o/media /tmp/o/samples
+          cp -r shots /tmp/o/
+          for t in themes/*/assets/fonts; do n=$(echo $t | cut -d/ -f2); cp -r $t /tmp/o/fonts/$n; done
+          for m in mirror/*/; do s=$(basename $m); [ -d $m/_media ] && mkdir -p /tmp/o/media/$s && cp -r $m/_media $m/_media.json /tmp/o/media/$s/; done
+          cp out/llms.txt /tmp/o/samples/root-llms.txt
+          cp out/claude-code/llms.txt /tmp/o/samples/cc-llms.txt
+          cp out/changelog/llms.txt /tmp/o/samples/cl-llms.txt
+          cp out/changelog/antigravity/llms.txt /tmp/o/samples/cl-ag-llms.txt
+          cp out/changelog/antigravity/latest.md /tmp/o/samples/cl-ag-latest.md
+          cp out/claude-code/hooks.md /tmp/o/samples/cc-hooks.md || true
+          du -sh /tmp/o/*
+          cd /tmp/o && git init -q && git checkout -q -b probe-out && git add -A && git commit -qm out && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/probe-out
