@@ -384,6 +384,10 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         titles[rel] = by_path.get(rel, {}).get("title") or guess_title(t, rel)
     tabs = build_tabs(slug, src, mdir, files, doc_paths, titles)
     page_tab = {}
+    # a tab owns its own landing page, even if another tab also links to it
+    for ti, tab in enumerate(tabs):
+        if tab.get("first"):
+            page_tab.setdefault(tab["first"], ti)
     for ti, tab in enumerate(tabs):
         for n in walk_nodes(tab["items"]):
             if n.get("rel") and n["rel"] not in page_tab:
@@ -594,7 +598,8 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
         # header, not to any one tab
         if len(tabs) > 1:
             def key(n):
-                return n.get("rel") or n.get("url")
+                # the same title AND target in every tab: a header/logo link
+                return (n.get("title", "").strip().lower(), n.get("rel") or n.get("url"))
             common = set.intersection(*[{key(n) for n in t["items"] if not n.get("children") and key(n)}
                                         for t in tabs])
             for t in tabs:
