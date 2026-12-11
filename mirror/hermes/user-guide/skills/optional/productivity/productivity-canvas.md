@@ -115,8 +115,10 @@ Canvas uses `Link` headers for pagination. The Python script handles pagination 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-canvas.md)
 
-[Box
+[Box](/docs/user-guide/skills/optional/productivity/productivity-box)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-box)[Decision Questionnaire
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
+[Decision Questionnaire](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
+
+Next Page

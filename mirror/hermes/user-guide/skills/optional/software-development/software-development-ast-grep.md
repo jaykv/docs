@@ -309,8 +309,10 @@ When summarizing for the user, **always include the count of files affected**, n
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-ast-grep.md)
 
-[Reddit Reading
+[Reddit Reading](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)
 
-Previous Page](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)[Code Wiki
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)
+[Code Wiki](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)
+
+Next Page

@@ -95,8 +95,10 @@ Email is an unauthenticated inbound channel — anyone can write to the agent's 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/agent-email-address.md)
 
-[Delegation & Parallel Work
+[Delegation & Parallel Work](/docs/guides/delegation-patterns)
 
-Previous Page](/docs/guides/delegation-patterns)[Tutorial: GitHub PR Review Agent
+Previous Page
 
-Next Page](/docs/guides/github-pr-review-agent)
+[Tutorial: GitHub PR Review Agent](/docs/guides/github-pr-review-agent)
+
+Next Page

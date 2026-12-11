@@ -122,8 +122,10 @@ was last fetched.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
 
-[Managed Scope
+[Managed Scope](/docs/user-guide/managed-scope)
 
-Previous Page](/docs/user-guide/managed-scope)[Configuring Models
+Previous Page
 
-Next Page](/docs/user-guide/configuring-models)
+[Configuring Models](/docs/user-guide/configuring-models)
+
+Next Page

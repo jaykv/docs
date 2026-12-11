@@ -607,8 +607,10 @@ Use `python scripts/health_check.py` to run the whole list at once. Manual:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-comfyui.md)
 
-[Brag Slim
+[Brag Slim](/docs/user-guide/skills/optional/creative/creative-brag-slim)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-brag-slim)[Concept Diagrams
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)
+[Concept Diagrams](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)
+
+Next Page

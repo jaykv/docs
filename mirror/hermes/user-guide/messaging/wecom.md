@@ -34,8 +34,10 @@ An agent that sets WeCom up after upgrading (credentials, or only `enabled: true
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/wecom.md)
 
-[Feishu / Lark
+[Feishu / Lark](/docs/user-guide/messaging/feishu)
 
-Previous Page](/docs/user-guide/messaging/feishu)[WeCom Callback (Self-Built App)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/wecom-callback)
+[WeCom Callback (Self-Built App)](/docs/user-guide/messaging/wecom-callback)
+
+Next Page

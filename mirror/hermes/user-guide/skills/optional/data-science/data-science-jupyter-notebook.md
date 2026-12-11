@@ -193,8 +193,10 @@ setup or heavy computation.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/data-science/data-science-jupyter-notebook.md)
 
-[Unreal Mcp
+[Unreal Mcp](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)[Actual Setup
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-actual-setup)
+[Actual Setup](/docs/user-guide/skills/optional/devops/devops-actual-setup)
+
+Next Page

@@ -28,8 +28,10 @@ One exception: an agent that sets `plugins.isolation: host` loads catalog plugin
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/feishu.md)
 
-[DingTalk
+[DingTalk](/docs/user-guide/messaging/dingtalk)
 
-Previous Page](/docs/user-guide/messaging/dingtalk)[WeCom (Enterprise WeChat)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/wecom)
+[WeCom (Enterprise WeChat)](/docs/user-guide/messaging/wecom)
+
+Next Page

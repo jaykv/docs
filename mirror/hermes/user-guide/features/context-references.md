@@ -141,8 +141,10 @@ Invalid references produce inline warnings rather than failures:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-references.md)
 
-[Context Files
+[Context Files](/docs/user-guide/features/context-files)
 
-Previous Page](/docs/user-guide/features/context-files)[Mixture of Agents
+Previous Page
 
-Next Page](/docs/user-guide/features/mixture-of-agents)
+[Mixture of Agents](/docs/user-guide/features/mixture-of-agents)
+
+Next Page

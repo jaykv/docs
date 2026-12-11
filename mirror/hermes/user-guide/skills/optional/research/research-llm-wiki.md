@@ -557,8 +557,10 @@ use llmwiki when you want batch compile of a source directory.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-llm-wiki.md)
 
-[Gitnexus Explorer
+[Gitnexus Explorer](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)[Osint Investigation
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-osint-investigation)
+[Osint Investigation](/docs/user-guide/skills/optional/research/research-osint-investigation)
+
+Next Page

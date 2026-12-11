@@ -251,8 +251,10 @@ GATEWAY_ALLOWED_USERS=123456789,987654321
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
 
-[Run Hermes Agent with Nous Portal
+[Run Hermes Agent with Nous Portal](/docs/guides/run-hermes-with-nous-portal)
 
-Previous Page](/docs/guides/run-hermes-with-nous-portal)[Running Hermes on a Personal or Work Machine
+Previous Page
 
-Next Page](/docs/guides/secure-hermes-on-a-work-machine)
+[Running Hermes on a Personal or Work Machine](/docs/guides/secure-hermes-on-a-work-machine)
+
+Next Page

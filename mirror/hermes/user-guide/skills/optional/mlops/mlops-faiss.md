@@ -242,8 +242,10 @@ vector_store = FaissVectorStore(faiss_index=faiss_index)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-faiss.md)
 
-[Evaluating Llms Harness
+[Evaluating Llms Harness](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)[Flash Attention
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)
+[Flash Attention](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)
+
+Next Page

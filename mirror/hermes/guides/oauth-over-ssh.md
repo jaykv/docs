@@ -171,8 +171,10 @@ The tokens are written under the Linux user that ran `hermes auth add ...`. If y
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
 
-[xAI Grok OAuth (SuperGrok / X Premium+)
+[xAI Grok OAuth (SuperGrok / X Premium+)](/docs/guides/xai-grok-oauth)
 
-Previous Page](/docs/guides/xai-grok-oauth)[Register a Microsoft Graph Application
+Previous Page
 
-Next Page](/docs/guides/microsoft-graph-app-registration)
+[Register a Microsoft Graph Application](/docs/guides/microsoft-graph-app-registration)
+
+Next Page

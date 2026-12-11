@@ -515,8 +515,10 @@ npx neuroskill label "breakthrough"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-neuroskill-bci.md)
 
-[Fitness Nutrition
+[Fitness Nutrition](/docs/user-guide/skills/optional/health/health-fitness-nutrition)
 
-Previous Page](/docs/user-guide/skills/optional/health/health-fitness-nutrition)[Fastmcp
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)
+[Fastmcp](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)
+
+Next Page

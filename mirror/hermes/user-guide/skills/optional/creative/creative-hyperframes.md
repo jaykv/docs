@@ -228,8 +228,10 @@ If `hyperframes render` fails, run `npx hyperframes doctor` and attach its outpu
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md)
 
-[Heartmula
+[Heartmula](/docs/user-guide/skills/optional/creative/creative-heartmula)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-heartmula)[Impeccable
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-impeccable)
+[Impeccable](/docs/user-guide/skills/optional/creative/creative-impeccable)
+
+Next Page

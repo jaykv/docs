@@ -161,8 +161,10 @@ Unread articles (2):
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-blogwatcher.md)
 
-[Bioinformatics
+[Bioinformatics](/docs/user-guide/skills/optional/research/research-bioinformatics)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-bioinformatics)[Darwinian Evolver
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-darwinian-evolver)
+[Darwinian Evolver](/docs/user-guide/skills/optional/research/research-darwinian-evolver)
+
+Next Page

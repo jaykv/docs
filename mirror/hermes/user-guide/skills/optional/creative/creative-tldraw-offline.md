@@ -293,8 +293,10 @@ below is required (run `scripts/validate_shapes.mjs`):
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
 
-[System Atlas
+[System Atlas](/docs/user-guide/skills/optional/creative/creative-system-atlas)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-system-atlas)[Unreal Mcp
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)
+[Unreal Mcp](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)
+
+Next Page

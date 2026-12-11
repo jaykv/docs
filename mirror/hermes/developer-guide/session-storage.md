@@ -647,8 +647,10 @@ The database file, WAL file (`state.db-wal`), and shared-memory file
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)
 
-[Completion backlogs
+[Completion backlogs](/docs/developer-guide/completion-backlog-delivery)
 
-Previous Page](/docs/developer-guide/completion-backlog-delivery)[State DB Recovery
+Previous Page
 
-Next Page](/docs/developer-guide/state-db-recovery)
+[State DB Recovery](/docs/developer-guide/state-db-recovery)
+
+Next Page

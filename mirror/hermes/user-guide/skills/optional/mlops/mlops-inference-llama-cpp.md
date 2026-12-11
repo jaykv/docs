@@ -266,8 +266,10 @@ Source URLs:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
 
-[Lambda Labs
+[Lambda Labs](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)[Modal
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-modal)
+[Modal](/docs/user-guide/skills/optional/mlops/mlops-modal)
+
+Next Page

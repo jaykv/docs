@@ -791,8 +791,10 @@ See `agent/transcription_provider.py` for the full ABC including docstrings.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tts.md)
 
-[Pets (Petdex Mascots)
+[Pets (Petdex Mascots)](/docs/user-guide/features/pets)
 
-Previous Page](/docs/user-guide/features/pets)[Deliverable Mode
+Previous Page
 
-Next Page](/docs/user-guide/features/deliverable-mode)
+[Deliverable Mode](/docs/user-guide/features/deliverable-mode)
+
+Next Page

@@ -1047,8 +1047,10 @@ Plugins that load after the adapters connected (install/enable from the CLI, Des
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-internals.md)
 
-[Micro-compaction
+[Micro-compaction](/docs/developer-guide/micro-compaction)
 
-Previous Page](/docs/developer-guide/micro-compaction)[Gateway Session Lifecycle
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-session-lifecycle)
+[Gateway Session Lifecycle](/docs/developer-guide/gateway-session-lifecycle)
+
+Next Page

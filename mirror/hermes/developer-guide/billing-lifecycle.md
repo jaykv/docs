@@ -180,8 +180,10 @@ default path.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/billing-lifecycle.md)
 
-[Streaming TTS Internals
+[Streaming TTS Internals](/docs/developer-guide/streaming-tts)
 
-Previous Page](/docs/developer-guide/streaming-tts)[Trajectory Format
+Previous Page
 
-Next Page](/docs/developer-guide/trajectory-format)
+[Trajectory Format](/docs/developer-guide/trajectory-format)
+
+Next Page

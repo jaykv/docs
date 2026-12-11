@@ -170,8 +170,10 @@ diagnostics and garbage collection rather than deleting the shared data root.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
 
-[Windows (WSL2)
+[Windows (WSL2)](/docs/user-guide/windows-wsl-quickstart)
 
-Previous Page](/docs/user-guide/windows-wsl-quickstart)[Hermes Agent Configuration
+Previous Page
 
-Next Page](/docs/user-guide/configuration)
+[Hermes Agent Configuration](/docs/user-guide/configuration)
+
+Next Page

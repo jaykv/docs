@@ -96,8 +96,10 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-product-price-monitor.md)
 
-[Pdf
+[Pdf](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-pdf)[Teams Meeting Pipeline
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)
+[Teams Meeting Pipeline](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)
+
+Next Page

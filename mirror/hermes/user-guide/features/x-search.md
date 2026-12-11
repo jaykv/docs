@@ -171,8 +171,10 @@ Causes worth checking:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/x-search.md)
 
-[Web Search
+[Web Search](/docs/user-guide/features/web-search)
 
-Previous Page](/docs/user-guide/features/web-search)[Browser
+Previous Page
 
-Next Page](/docs/user-guide/features/browser)
+[Browser](/docs/user-guide/features/browser)
+
+Next Page

@@ -357,8 +357,10 @@ Agent-level verification:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-memento-flashcards.md)
 
-[Live Dashboard
+[Live Dashboard](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)[Property Listings
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-property-listings)
+[Property Listings](/docs/user-guide/skills/optional/productivity/productivity-property-listings)
+
+Next Page

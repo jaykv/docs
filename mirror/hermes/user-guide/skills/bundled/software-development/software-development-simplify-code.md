@@ -294,8 +294,10 @@ the bug hunt; this is the cleanup.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
 
-[Requesting Code Review
+[Requesting Code Review](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)[Spike
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-spike)
+[Spike](/docs/user-guide/skills/bundled/software-development/software-development-spike)
+
+Next Page

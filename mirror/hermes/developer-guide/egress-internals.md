@@ -321,8 +321,10 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/egress-internals.md)
 
-[Chronos Managed-Cron Contract
+[Chronos Managed-Cron Contract](/docs/developer-guide/chronos-managed-cron-contract)
 
-Previous Page](/docs/developer-guide/chronos-managed-cron-contract)[Gateway Monitoring
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-monitoring)
+[Gateway Monitoring](/docs/developer-guide/gateway-monitoring)
+
+Next Page

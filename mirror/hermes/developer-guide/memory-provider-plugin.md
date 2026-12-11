@@ -637,8 +637,10 @@ For wrapper-style providers that keep their runtime in a sidecar venv outside He
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/memory-provider-plugin.md)
 
-[Desktop Plugin SDK
+[Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk)
 
-Previous Page](/docs/developer-guide/desktop-plugin-sdk)[Context Engine Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/context-engine-plugin)
+[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
+
+Next Page

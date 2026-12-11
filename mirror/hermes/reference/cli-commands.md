@@ -2356,8 +2356,10 @@ Additional behavior:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
 
-[PM audit remediation status
+[PM audit remediation status](/docs/developer-guide/pm-audit-status)
 
-Previous Page](/docs/developer-guide/pm-audit-status)[Package Management
+Previous Page
 
-Next Page](/docs/reference/package-management)
+[Package Management](/docs/reference/package-management)
+
+Next Page

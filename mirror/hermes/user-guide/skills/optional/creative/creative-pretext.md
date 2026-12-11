@@ -235,8 +235,10 @@ Official playground: [chenglou.me/pretext](https://chenglou.me/pretext/) — acc
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
 
-[Pixel Art
+[Pixel Art](/docs/user-guide/skills/optional/creative/creative-pixel-art)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-pixel-art)[Simple English
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-simple-english)
+[Simple English](/docs/user-guide/skills/optional/creative/creative-simple-english)
+
+Next Page

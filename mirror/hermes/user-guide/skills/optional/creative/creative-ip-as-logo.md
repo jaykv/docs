@@ -170,8 +170,10 @@ Constraints: Use no text or watermark. Add no borders, frames, cards, or present
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ip-as-logo.md)
 
-[Impeccable
+[Impeccable](/docs/user-guide/skills/optional/creative/creative-impeccable)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-impeccable)[Kanban Video Orchestrator
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)
+[Kanban Video Orchestrator](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)
+
+Next Page

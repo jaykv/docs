@@ -334,8 +334,10 @@ debug> bt
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
 
-[Inspecting Hermes Desktop Dom
+[Inspecting Hermes Desktop Dom](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)[Pr Lens
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)
+[Pr Lens](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)
+
+Next Page

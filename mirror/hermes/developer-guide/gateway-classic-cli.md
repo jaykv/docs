@@ -126,8 +126,10 @@ not install a service or alter the selected checkout.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-classic-cli.md)
 
-[Gateway local sessions
+[Gateway local sessions](/docs/developer-guide/gateway-local-sessions)
 
-Previous Page](/docs/developer-guide/gateway-local-sessions)[Gateway command parity
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-command-parity)
+[Gateway command parity](/docs/developer-guide/gateway-command-parity)
+
+Next Page

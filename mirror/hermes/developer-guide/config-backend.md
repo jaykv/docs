@@ -56,8 +56,10 @@ as one CAS write, so a lock on any of them refuses all of them.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
 
-[Provider Runtime Resolution
+[Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 
-Previous Page](/docs/developer-guide/provider-runtime)[Programmatic Integration
+Previous Page
 
-Next Page](/docs/developer-guide/programmatic-integration)
+[Programmatic Integration](/docs/developer-guide/programmatic-integration)
+
+Next Page

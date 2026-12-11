@@ -264,8 +264,10 @@ hermes teams-pipeline subscriptions
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams-meetings.md)
 
-[Microsoft Teams
+[Microsoft Teams](/docs/user-guide/messaging/teams)
 
-Previous Page](/docs/user-guide/messaging/teams)[Microsoft Graph Webhook Listener
+Previous Page
 
-Next Page](/docs/user-guide/messaging/msgraph-webhook)
+[Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook)
+
+Next Page

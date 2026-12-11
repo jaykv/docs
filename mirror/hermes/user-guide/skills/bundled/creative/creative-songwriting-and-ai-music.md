@@ -335,8 +335,10 @@ tags plus comma-separated style tags.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
 
-[Popular Web Designs
+[Popular Web Designs](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)[Sdlc Review
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)
+[Sdlc Review](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)
+
+Next Page

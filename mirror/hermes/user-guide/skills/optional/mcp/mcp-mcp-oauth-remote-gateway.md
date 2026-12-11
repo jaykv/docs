@@ -376,8 +376,10 @@ tools. Refresh happens automatically before `expires_in` elapses.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway.md)
 
-[Fastmcp
+[Fastmcp](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)
 
-Previous Page](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)[Mcporter
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mcp/mcp-mcporter)
+[Mcporter](/docs/user-guide/skills/optional/mcp/mcp-mcporter)
+
+Next Page

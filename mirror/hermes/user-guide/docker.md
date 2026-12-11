@@ -1165,8 +1165,10 @@ docker stats hermes                    # Resource usage
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
 
-[Git Worktrees
+[Git Worktrees](/docs/user-guide/git-worktrees)
 
-Previous Page](/docs/user-guide/git-worktrees)[Security
+Previous Page
 
-Next Page](/docs/user-guide/security)
+[Security](/docs/user-guide/security)
+
+Next Page

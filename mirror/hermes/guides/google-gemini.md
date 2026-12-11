@@ -483,8 +483,10 @@ Upgrade Hermes and rerun `hermes model`. The native Gemini adapter sanitizes too
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
 
-[AWS Bedrock
+[AWS Bedrock](/docs/guides/aws-bedrock)
 
-Previous Page](/docs/guides/aws-bedrock)[Google Vertex AI
+Previous Page
 
-Next Page](/docs/guides/google-vertex)
+[Google Vertex AI](/docs/guides/google-vertex)
+
+Next Page

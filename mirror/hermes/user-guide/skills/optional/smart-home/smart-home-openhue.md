@@ -126,8 +126,10 @@ openhue set room "Living Room" --off
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)
 
-[Web Pentest
+[Web Pentest](/docs/user-guide/skills/optional/security/security-web-pentest)
 
-Previous Page](/docs/user-guide/skills/optional/security/security-web-pentest)[Reddit Reading
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)
+[Reddit Reading](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)
+
+Next Page

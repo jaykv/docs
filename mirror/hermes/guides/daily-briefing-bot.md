@@ -290,8 +290,10 @@ The briefing bot pattern works for anything: competitor monitoring, GitHub repo 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/daily-briefing-bot.md)
 
-[Run Local LLMs on Mac
+[Run Local LLMs on Mac](/docs/guides/local-llm-on-mac)
 
-Previous Page](/docs/guides/local-llm-on-mac)[Tutorial: Team Telegram Assistant
+Previous Page
 
-Next Page](/docs/guides/team-telegram-assistant)
+[Tutorial: Team Telegram Assistant](/docs/guides/team-telegram-assistant)
+
+Next Page

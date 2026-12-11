@@ -172,8 +172,10 @@ curl -X POST http://your-host:9900/ \
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/a2a.md)
 
-[Yuanbao
+[Yuanbao](/docs/user-guide/messaging/yuanbao)
 
-Previous Page](/docs/user-guide/messaging/yuanbao)[Home Assistant
+Previous Page
 
-Next Page](/docs/user-guide/messaging/homeassistant)
+[Home Assistant](/docs/user-guide/messaging/homeassistant)
+
+Next Page

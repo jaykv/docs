@@ -117,8 +117,10 @@ audible, the gateway falls back to the legacy whole-file voice reply.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/streaming-tts.md)
 
-[Relay Shared Metrics
+[Relay Shared Metrics](/docs/developer-guide/relay-shared-metrics)
 
-Previous Page](/docs/developer-guide/relay-shared-metrics)[Billing Lifecycle (TUI)
+Previous Page
 
-Next Page](/docs/developer-guide/billing-lifecycle)
+[Billing Lifecycle (TUI)](/docs/developer-guide/billing-lifecycle)
+
+Next Page

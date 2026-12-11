@@ -34,8 +34,10 @@ An agent that sets DingTalk up after upgrading gets nothing installed: Hermes La
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/dingtalk.md)
 
-[Microsoft Graph Webhook Listener
+[Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook)
 
-Previous Page](/docs/user-guide/messaging/msgraph-webhook)[Feishu / Lark
+Previous Page
 
-Next Page](/docs/user-guide/messaging/feishu)
+[Feishu / Lark](/docs/user-guide/messaging/feishu)
+
+Next Page

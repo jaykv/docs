@@ -438,8 +438,10 @@ Claude Sonnet 4 is robust against all current techniques for clearly harmful con
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md)
 
-[1Password
+[1Password](/docs/user-guide/skills/optional/security/security-1password)
 
-Previous Page](/docs/user-guide/skills/optional/security/security-1password)[Oss Forensics
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-oss-forensics)
+[Oss Forensics](/docs/user-guide/skills/optional/security/security-oss-forensics)
+
+Next Page

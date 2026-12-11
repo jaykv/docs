@@ -404,8 +404,10 @@ That sequence gets you from "broken vibes" back to a known state fast.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/quickstart.mdx)
 
-[User Stories & Use Cases
+[User Stories & Use Cases](/docs/user-stories)
 
-Previous Page](/docs/user-stories)[Installation
+Previous Page
 
-Next Page](/docs/getting-started/installation)
+[Installation](/docs/getting-started/installation)
+
+Next Page

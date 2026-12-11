@@ -482,8 +482,10 @@ This skill is adapted from Anthropic's Claude for Financial Services plugin suit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md)
 
-[Agentmail
+[Agentmail](/docs/user-guide/skills/optional/email/email-agentmail)
 
-Previous Page](/docs/user-guide/skills/optional/email/email-agentmail)[Comps Analysis
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-comps-analysis)
+[Comps Analysis](/docs/user-guide/skills/optional/finance/finance-comps-analysis)
+
+Next Page

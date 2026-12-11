@@ -365,8 +365,10 @@ Verify the same `Azure AI User` (or `Foundry User`) role is assigned on the Foun
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/azure-foundry.md)
 
-[Google Vertex AI
+[Google Vertex AI](/docs/guides/google-vertex)
 
-Previous Page](/docs/guides/google-vertex)[xAI Grok OAuth (SuperGrok / X Premium+)
+Previous Page
 
-Next Page](/docs/guides/xai-grok-oauth)
+[xAI Grok OAuth (SuperGrok / X Premium+)](/docs/guides/xai-grok-oauth)
+
+Next Page

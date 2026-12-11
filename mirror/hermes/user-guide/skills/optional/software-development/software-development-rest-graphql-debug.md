@@ -535,8 +535,10 @@ Missing required field `email`. Server validation rejects before processing.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md)
 
-[Python Debugpy
+[Python Debugpy](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)[Subagent Driven Development
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
+[Subagent Driven Development](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
+
+Next Page

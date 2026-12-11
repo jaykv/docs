@@ -117,8 +117,10 @@ imsg send --to "+1555123456" --text "I'll be late"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-imessage.md)
 
-[Findmy
+[Findmy](/docs/user-guide/skills/bundled/apple/apple-findmy)
 
-Previous Page](/docs/user-guide/skills/bundled/apple/apple-findmy)[Claude Code
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)
+[Claude Code](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)
+
+Next Page

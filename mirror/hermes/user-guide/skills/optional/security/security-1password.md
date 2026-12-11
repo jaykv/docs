@@ -185,8 +185,10 @@ avoid interactive `op signin`. Service accounts require CLI v2.18.0+. Neither re
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
 
-[Scrapling
+[Scrapling](/docs/user-guide/skills/optional/research/research-scrapling)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-scrapling)[Godmode
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-godmode)
+[Godmode](/docs/user-guide/skills/optional/security/security-godmode)
+
+Next Page

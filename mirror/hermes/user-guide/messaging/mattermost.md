@@ -367,8 +367,10 @@ For more information on securing your Hermes Agent deployment, see the [Security
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/mattermost.md)
 
-[Home Assistant
+[Home Assistant](/docs/user-guide/messaging/homeassistant)
 
-Previous Page](/docs/user-guide/messaging/homeassistant)[Matrix
+Previous Page
 
-Next Page](/docs/user-guide/messaging/matrix)
+[Matrix](/docs/user-guide/messaging/matrix)
+
+Next Page

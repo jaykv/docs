@@ -525,8 +525,10 @@ That's expected for pages over the character budget. The footer names the on-dis
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-search.md)
 
-[Wake Word
+[Wake Word](/docs/user-guide/features/wake-word)
 
-Previous Page](/docs/user-guide/features/wake-word)[X (Twitter) Search
+Previous Page
 
-Next Page](/docs/user-guide/features/x-search)
+[X (Twitter) Search](/docs/user-guide/features/x-search)
+
+Next Page

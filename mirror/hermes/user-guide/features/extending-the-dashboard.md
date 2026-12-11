@@ -965,8 +965,10 @@ Dashboard plugins are installed by directory layout, not by pip entry point. The
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/extending-the-dashboard.md)
 
-[Web Dashboard (Deprecated)
+[Web Dashboard (Deprecated)](/docs/user-guide/features/web-dashboard)
 
-Previous Page](/docs/user-guide/features/web-dashboard)[API Server
+Previous Page
 
-Next Page](/docs/user-guide/features/api-server)
+[API Server](/docs/user-guide/features/api-server)
+
+Next Page

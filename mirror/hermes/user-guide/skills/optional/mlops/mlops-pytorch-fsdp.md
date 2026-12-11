@@ -105,8 +105,10 @@ To refresh this skill with updated documentation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-fsdp.md)
 
-[Peft
+[Peft](/docs/user-guide/skills/optional/mlops/mlops-peft)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-peft)[Pytorch Lightning
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)
+[Pytorch Lightning](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)
+
+Next Page

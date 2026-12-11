@@ -104,8 +104,10 @@ Follow the order — each step was earned by a correction the first time round.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-system-atlas.md)
 
-[Social Media Content Calendar
+[Social Media Content Calendar](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)[Tldraw Offline
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)
+[Tldraw Offline](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)
+
+Next Page

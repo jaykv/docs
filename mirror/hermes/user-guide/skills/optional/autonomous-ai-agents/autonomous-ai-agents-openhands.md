@@ -164,8 +164,10 @@ If the JSONL stream ends with a `FinishAction` whose `action.message` mentions `
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands.md)
 
-[Opencode
+[Opencode](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)[Evm
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/blockchain/blockchain-evm)
+[Evm](/docs/user-guide/skills/optional/blockchain/blockchain-evm)
+
+Next Page

@@ -829,8 +829,10 @@ See [Building a Hermes Plugin](/docs/developer-guide/plugins#distribute-via-pip)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/model-provider-plugin.md)
 
-[Browser Vault Plugins
+[Browser Vault Plugins](/docs/developer-guide/browser-vault-plugin)
 
-Previous Page](/docs/developer-guide/browser-vault-plugin)[Image Generation Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/image-gen-provider-plugin)
+[Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
+
+Next Page

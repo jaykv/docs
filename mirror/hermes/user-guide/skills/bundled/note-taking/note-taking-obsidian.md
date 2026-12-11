@@ -84,8 +84,10 @@ Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/note-taking/note-taking-obsidian.md)
 
-[Youtube Content
+[Youtube Content](/docs/user-guide/skills/bundled/media/media-youtube-content)
 
-Previous Page](/docs/user-guide/skills/bundled/media/media-youtube-content)[Document To Action Items
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
+[Document To Action Items](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
+
+Next Page

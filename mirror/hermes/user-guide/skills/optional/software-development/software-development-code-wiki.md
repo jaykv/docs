@@ -455,8 +455,10 @@ After writing, verify:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md)
 
-[Ast Grep
+[Ast Grep](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)[Grill Me
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-grill-me)
+[Grill Me](/docs/user-guide/skills/optional/software-development/software-development-grill-me)
+
+Next Page

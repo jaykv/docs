@@ -401,8 +401,10 @@ Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
 
-[Segment Anything Model
+[Segment Anything Model](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)[Simpo
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-simpo)
+[Simpo](/docs/user-guide/skills/optional/mlops/mlops-simpo)
+
+Next Page

@@ -352,8 +352,10 @@ platforms:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/webhook-github-pr-review.md)
 
-[Tutorial: GitHub PR Review Agent
+[Tutorial: GitHub PR Review Agent](/docs/guides/github-pr-review-agent)
 
-Previous Page](/docs/guides/github-pr-review-agent)[Migrate from OpenClaw
+Previous Page
 
-Next Page](/docs/guides/migrate-from-openclaw)
+[Migrate from OpenClaw](/docs/guides/migrate-from-openclaw)
+
+Next Page

@@ -216,8 +216,10 @@ outputs = llm.generate(
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
 
-[Slime
+[Slime](/docs/user-guide/skills/optional/mlops/mlops-slime)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-slime)[Torchtitan
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)
+[Torchtitan](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)
+
+Next Page

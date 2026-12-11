@@ -288,8 +288,10 @@ See [Memory Providers — Honcho](/docs/user-guide/features/memory-providers#hon
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/honcho.md)
 
-[Memory Providers
+[Memory Providers](/docs/user-guide/features/memory-providers)
 
-Previous Page](/docs/user-guide/features/memory-providers)[Context Files
+Previous Page
 
-Next Page](/docs/user-guide/features/context-files)
+[Context Files](/docs/user-guide/features/context-files)
+
+Next Page

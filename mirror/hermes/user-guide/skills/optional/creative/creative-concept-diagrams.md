@@ -389,8 +389,10 @@ skill_view(name="concept-diagrams", file_path="examples/<filename>")
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
 
-[Comfyui
+[Comfyui](/docs/user-guide/skills/optional/creative/creative-comfyui)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-comfyui)[Creative Ideation
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
+[Creative Ideation](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
+
+Next Page

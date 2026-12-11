@@ -1347,8 +1347,10 @@ Auto-prune is **off by default**, and Hermes asks you once when the disk holding
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/sessions.mdx)
 
-[Network Egress Isolation (Docker)
+[Network Egress Isolation (Docker)](/docs/user-guide/egress/network-isolation)
 
-Previous Page](/docs/user-guide/egress/network-isolation)[Session Storage Recovery
+Previous Page
 
-Next Page](/docs/user-guide/session-storage-recovery)
+[Session Storage Recovery](/docs/user-guide/session-storage-recovery)
+
+Next Page

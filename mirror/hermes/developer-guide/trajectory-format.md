@@ -229,8 +229,10 @@ batch runner to avoid polluting training data with non-reasoning examples.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/trajectory-format.md)
 
-[Billing Lifecycle (TUI)
+[Billing Lifecycle (TUI)](/docs/developer-guide/billing-lifecycle)
 
-Previous Page](/docs/developer-guide/billing-lifecycle)[Source update completion ownership
+Previous Page
 
-Next Page](/docs/developer-guide/source-update-completion)
+[Source update completion ownership](/docs/developer-guide/source-update-completion)
+
+Next Page

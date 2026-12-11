@@ -360,8 +360,10 @@ surfaces.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
 
-[Gateway Session Lifecycle
+[Gateway Session Lifecycle](/docs/developer-guide/gateway-session-lifecycle)
 
-Previous Page](/docs/developer-guide/gateway-session-lifecycle)[Classic gateway client
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-classic-cli)
+[Classic gateway client](/docs/developer-guide/gateway-classic-cli)
+
+Next Page

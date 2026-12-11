@@ -58,8 +58,10 @@ Full documentation: <https://github.com/latent-spaces/brag#readme>
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)
 
-[Brag
+[Brag](/docs/user-guide/skills/optional/creative/creative-brag)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-brag)[Comfyui
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-comfyui)
+[Comfyui](/docs/user-guide/skills/optional/creative/creative-comfyui)
+
+Next Page

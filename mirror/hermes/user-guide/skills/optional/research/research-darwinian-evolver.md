@@ -217,8 +217,10 @@ echo "darwinian-evolver: OK"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-darwinian-evolver.md)
 
-[Blogwatcher
+[Blogwatcher](/docs/user-guide/skills/optional/research/research-blogwatcher)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-blogwatcher)[Domain Intel
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-domain-intel)
+[Domain Intel](/docs/user-guide/skills/optional/research/research-domain-intel)
+
+Next Page

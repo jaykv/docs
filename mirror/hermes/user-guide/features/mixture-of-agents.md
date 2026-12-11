@@ -266,8 +266,10 @@ So MoA does not sacrifice prompt caching on either call type. Its only real cost
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mixture-of-agents.md)
 
-[Context References
+[Context References](/docs/user-guide/features/context-references)
 
-Previous Page](/docs/user-guide/features/context-references)[Personality & SOUL.md
+Previous Page
 
-Next Page](/docs/user-guide/features/personality)
+[Personality & SOUL.md](/docs/user-guide/features/personality)
+
+Next Page

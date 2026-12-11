@@ -178,8 +178,10 @@ so rather than approximating. For other sheets use
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
 
-[Meeting Action Items
+[Meeting Action Items](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)[Pdf
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
+[Pdf](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
+
+Next Page

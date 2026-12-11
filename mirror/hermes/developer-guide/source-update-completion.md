@@ -256,8 +256,10 @@ workflow files so a set lane always reaches its job. Related: [macOS bundle upda
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/source-update-completion.md)
 
-[Trajectory Format
+[Trajectory Format](/docs/developer-guide/trajectory-format)
 
-Previous Page](/docs/developer-guide/trajectory-format)[Shared bundle builds
+Previous Page
 
-Next Page](/docs/developer-guide/shared-bundle-builds)
+[Shared bundle builds](/docs/developer-guide/shared-bundle-builds)
+
+Next Page

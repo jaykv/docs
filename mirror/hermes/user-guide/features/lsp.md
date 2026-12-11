@@ -562,8 +562,10 @@ in-process syntax-only fallback applies.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
 
-[Skills System
+[Skills System](/docs/user-guide/features/skills)
 
-Previous Page](/docs/user-guide/features/skills)[Curator
+Previous Page
 
-Next Page](/docs/user-guide/features/curator)
+[Curator](/docs/user-guide/features/curator)
+
+Next Page

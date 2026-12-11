@@ -52,8 +52,10 @@ that have no subscriptions owned by their agents.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-multi-gateway.md)
 
-[Kanban worker lanes
+[Kanban worker lanes](/docs/user-guide/features/kanban-worker-lanes)
 
-Previous Page](/docs/user-guide/features/kanban-worker-lanes)[Persistent Goals
+Previous Page
 
-Next Page](/docs/user-guide/features/goals)
+[Persistent Goals](/docs/user-guide/features/goals)
+
+Next Page

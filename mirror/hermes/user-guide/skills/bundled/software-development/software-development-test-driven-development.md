@@ -397,8 +397,10 @@ No exceptions without the user's explicit permission.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
 
-[Systematic Debugging
+[Systematic Debugging](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)[Blocked Page Recovery
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)
+[Blocked Page Recovery](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)
+
+Next Page

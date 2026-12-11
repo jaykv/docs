@@ -163,8 +163,10 @@ Control token usage via `.blackboxcli/settings.json`:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md)
 
-[Antigravity Cli
+[Antigravity Cli](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)[Dynamic Workflow
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)
+[Dynamic Workflow](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)
+
+Next Page

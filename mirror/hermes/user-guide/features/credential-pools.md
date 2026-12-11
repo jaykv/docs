@@ -415,8 +415,10 @@ credential_pool_strategies:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
 
-[Fallback Providers
+[Fallback Providers](/docs/user-guide/features/fallback-providers)
 
-Previous Page](/docs/user-guide/features/fallback-providers)[Run Nemotron 3 Ultra free in Hermes Agent
+Previous Page
 
-Next Page](/docs/guides/run-nemotron-3-ultra-free)
+[Run Nemotron 3 Ultra free in Hermes Agent](/docs/guides/run-nemotron-3-ultra-free)
+
+Next Page

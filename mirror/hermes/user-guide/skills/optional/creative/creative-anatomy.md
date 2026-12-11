@@ -232,8 +232,10 @@ Read these as you need them:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-anatomy.md)
 
-[Ai Presenter Video
+[Ai Presenter Video](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)[Archify
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-archify)
+[Archify](/docs/user-guide/skills/optional/creative/creative-archify)
+
+Next Page

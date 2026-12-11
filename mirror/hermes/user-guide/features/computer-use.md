@@ -710,8 +710,10 @@ autostart pattern — see
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/computer-use.md)
 
-[Passwords & Logins
+[Passwords & Logins](/docs/user-guide/features/credential-vault)
 
-Previous Page](/docs/user-guide/features/credential-vault)[Execution on This Computer
+Previous Page
 
-Next Page](/docs/user-guide/features/execution-on-this-computer)
+[Execution on This Computer](/docs/user-guide/features/execution-on-this-computer)
+
+Next Page

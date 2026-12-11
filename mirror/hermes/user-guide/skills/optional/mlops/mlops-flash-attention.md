@@ -402,8 +402,10 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
 
-[Faiss
+[Faiss](/docs/user-guide/skills/optional/mlops/mlops-faiss)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-faiss)[Lambda Labs
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)
+[Lambda Labs](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)
+
+Next Page

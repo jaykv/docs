@@ -470,8 +470,10 @@ The session token rotates on every server restart unless you provision it: start
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuring-models.md)
 
-[Remote Config
+[Remote Config](/docs/user-guide/remote-config)
 
-Previous Page](/docs/user-guide/remote-config)[Secrets
+Previous Page
 
-Next Page](/docs/user-guide/secrets)
+[Secrets](/docs/user-guide/secrets)
+
+Next Page

@@ -358,8 +358,10 @@ is where lead buyers get it. The same engine, entered from the number:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-unbroker.md)
 
-[Sherlock
+[Sherlock](/docs/user-guide/skills/optional/security/security-sherlock)
 
-Previous Page](/docs/user-guide/skills/optional/security/security-sherlock)[Web Pentest
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-web-pentest)
+[Web Pentest](/docs/user-guide/skills/optional/security/security-web-pentest)
+
+Next Page

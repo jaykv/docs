@@ -124,8 +124,10 @@ Already set up with another model?
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-nemotron-3-ultra-free.md)
 
-[Credential Pools
+[Credential Pools](/docs/user-guide/features/credential-pools)
 
-Previous Page](/docs/user-guide/features/credential-pools)[Run Hermes Agent with Nous Portal
+Previous Page
 
-Next Page](/docs/guides/run-hermes-with-nous-portal)
+[Run Hermes Agent with Nous Portal](/docs/guides/run-hermes-with-nous-portal)
+
+Next Page

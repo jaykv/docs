@@ -253,8 +253,10 @@ gradient_checkpointing: true
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md)
 
-[Serving Llms Vllm
+[Serving Llms Vllm](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)[Slime
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-slime)
+[Slime](/docs/user-guide/skills/optional/mlops/mlops-slime)
+
+Next Page

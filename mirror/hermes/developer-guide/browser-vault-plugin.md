@@ -147,8 +147,10 @@ credential and must stay in the Hermes process.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-vault-plugin.md)
 
-[Secret Source Plugins
+[Secret Source Plugins](/docs/developer-guide/secret-source-plugin)
 
-Previous Page](/docs/developer-guide/secret-source-plugin)[Model Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/model-provider-plugin)
+[Model Provider Plugins](/docs/developer-guide/model-provider-plugin)
+
+Next Page

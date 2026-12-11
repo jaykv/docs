@@ -308,8 +308,10 @@ mcp_servers:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)
 
-[Shop
+[Shop](/docs/user-guide/skills/optional/productivity/productivity-shop)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-shop)[Telephony
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-telephony)
+[Telephony](/docs/user-guide/skills/optional/productivity/productivity-telephony)
+
+Next Page

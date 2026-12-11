@@ -863,8 +863,10 @@ The agent handles delegation automatically based on the task complexity. You don
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/delegation.md)
 
-[Automation Blueprints Catalog
+[Automation Blueprints Catalog](/docs/reference/automation-blueprints-catalog)
 
-Previous Page](/docs/reference/automation-blueprints-catalog)[Kanban (Multi-Agent Board)
+Previous Page
 
-Next Page](/docs/user-guide/features/kanban)
+[Kanban (Multi-Agent Board)](/docs/user-guide/features/kanban)
+
+Next Page

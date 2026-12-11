@@ -239,8 +239,10 @@ Success criteria:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
 
-[Grok
+[Grok](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)[Openhands
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
+[Openhands](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
+
+Next Page

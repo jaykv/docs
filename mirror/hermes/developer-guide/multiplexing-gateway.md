@@ -392,8 +392,10 @@ out of scope for this document.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/multiplexing-gateway.md)
 
-[Gateway command parity
+[Gateway command parity](/docs/developer-guide/gateway-command-parity)
 
-Previous Page](/docs/developer-guide/gateway-command-parity)[Completion backlogs
+Previous Page
 
-Next Page](/docs/developer-guide/completion-backlog-delivery)
+[Completion backlogs](/docs/developer-guide/completion-backlog-delivery)
+
+Next Page

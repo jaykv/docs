@@ -314,8 +314,10 @@ For CLI details, install targets, and deployment checks, read `references/fastmc
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
 
-[Neuroskill Bci
+[Neuroskill Bci](/docs/user-guide/skills/optional/health/health-neuroskill-bci)
 
-Previous Page](/docs/user-guide/skills/optional/health/health-neuroskill-bci)[Mcp Oauth Remote Gateway
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)
+[Mcp Oauth Remote Gateway](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)
+
+Next Page

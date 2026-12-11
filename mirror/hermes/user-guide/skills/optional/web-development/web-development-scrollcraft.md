@@ -256,8 +256,10 @@ build's row to `<workspace>/FINGERPRINTS.md`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
 
-[Publish Site
+[Publish Site](/docs/user-guide/skills/optional/web-development/web-development-publish-site)
 
-Previous Page](/docs/user-guide/skills/optional/web-development/web-development-publish-site)[Messaging Gateway
+Previous Page
 
-Next Page](/docs/user-guide/messaging)
+[Messaging Gateway](/docs/user-guide/messaging)
+
+Next Page

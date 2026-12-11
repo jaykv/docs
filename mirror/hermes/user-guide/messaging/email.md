@@ -243,8 +243,10 @@ warning
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
 
-[Signal
+[Signal](/docs/user-guide/messaging/signal)
 
-Previous Page](/docs/user-guide/messaging/signal)[SMS (Twilio)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/sms)
+[SMS (Twilio)](/docs/user-guide/messaging/sms)
+
+Next Page

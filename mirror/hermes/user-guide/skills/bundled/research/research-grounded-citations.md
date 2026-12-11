@@ -273,8 +273,10 @@ attribution during editing.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)
 
-[Competitor News Monitor
+[Competitor News Monitor](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)
 
-Previous Page](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)[Xurl
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
+[Xurl](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
+
+Next Page

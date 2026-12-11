@@ -227,8 +227,10 @@ Should print the top Hyperliquid perp markets by 24h notional volume.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-hyperliquid.md)
 
-[Evm
+[Evm](/docs/user-guide/skills/optional/blockchain/blockchain-evm)
 
-Previous Page](/docs/user-guide/skills/optional/blockchain/blockchain-evm)[Solana
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/blockchain/blockchain-solana)
+[Solana](/docs/user-guide/skills/optional/blockchain/blockchain-solana)
+
+Next Page

@@ -445,8 +445,10 @@ If you edited Hermes config or a skill on Windows using a non-UTF-8 editor (Note
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-native.md)
 
-[Agents
+[Agents](/docs/user-guide/bot-mode)
 
-Previous Page](/docs/user-guide/bot-mode)[Windows (WSL2)
+Previous Page
 
-Next Page](/docs/user-guide/windows-wsl-quickstart)
+[Windows (WSL2)](/docs/user-guide/windows-wsl-quickstart)
+
+Next Page

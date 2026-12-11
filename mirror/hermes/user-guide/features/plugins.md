@@ -1415,8 +1415,10 @@ See the **[full guide](/docs/developer-guide/plugins)** for handler contracts, s
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugins.md)
 
-[Language Packs
+[Language Packs](/docs/user-guide/features/language-packs)
 
-Previous Page](/docs/user-guide/features/language-packs)[Built-in Plugins
+Previous Page
 
-Next Page](/docs/user-guide/features/built-in-plugins)
+[Built-in Plugins](/docs/user-guide/features/built-in-plugins)
+
+Next Page

@@ -237,8 +237,10 @@ summary — WCAG findings are the most load-bearing reason to use the CLI.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
 
-[Creative Ideation
+[Creative Ideation](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-creative-ideation)[Draw Your Font
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
+[Draw Your Font](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
+
+Next Page

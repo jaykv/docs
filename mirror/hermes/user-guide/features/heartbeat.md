@@ -35,8 +35,10 @@ See [Recurring Loops](/docs/user-guide/features/loops) for everything `/loop` do
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/heartbeat.md)
 
-[Persistent Goals
+[Persistent Goals](/docs/user-guide/features/goals)
 
-Previous Page](/docs/user-guide/features/goals)[Recurring Loops
+Previous Page
 
-Next Page](/docs/user-guide/features/loops)
+[Recurring Loops](/docs/user-guide/features/loops)
+
+Next Page

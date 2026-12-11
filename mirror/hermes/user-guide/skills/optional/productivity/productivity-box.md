@@ -131,8 +131,10 @@ After any write, fetch the file or folder with the same actor or list its parent
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md)
 
-[Stripe Projects
+[Stripe Projects](/docs/user-guide/skills/optional/payments/payments-stripe-projects)
 
-Previous Page](/docs/user-guide/skills/optional/payments/payments-stripe-projects)[Canvas
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-canvas)
+[Canvas](/docs/user-guide/skills/optional/productivity/productivity-canvas)
+
+Next Page

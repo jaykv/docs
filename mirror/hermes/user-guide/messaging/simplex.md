@@ -189,8 +189,10 @@ hermes send simplex:<contact-id> "Done!"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/simplex.md)
 
-[LINE
+[LINE](/docs/user-guide/messaging/line)
 
-Previous Page](/docs/user-guide/messaging/line)[ntfy
+Previous Page
 
-Next Page](/docs/user-guide/messaging/ntfy)
+[ntfy](/docs/user-guide/messaging/ntfy)
+
+Next Page

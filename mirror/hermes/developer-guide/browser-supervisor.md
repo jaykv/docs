@@ -244,8 +244,10 @@ above.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
 
-[Tools Runtime
+[Tools Runtime](/docs/developer-guide/tools-runtime)
 
-Previous Page](/docs/developer-guide/tools-runtime)[ACP Internals
+Previous Page
 
-Next Page](/docs/developer-guide/acp-internals)
+[ACP Internals](/docs/developer-guide/acp-internals)
+
+Next Page

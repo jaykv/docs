@@ -303,8 +303,10 @@ Take a standard mathematical/technical visualization and transform it:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-manim-video.md)
 
-[Humanizer
+[Humanizer](/docs/user-guide/skills/bundled/creative/creative-humanizer)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-humanizer)[P5Js
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-p5js)
+[P5Js](/docs/user-guide/skills/bundled/creative/creative-p5js)
+
+Next Page

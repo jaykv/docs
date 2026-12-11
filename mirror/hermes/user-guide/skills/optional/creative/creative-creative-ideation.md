@@ -192,8 +192,10 @@ Constraint-dispatch core adapted from [wttdotm.com/prompts.html](https://wttdotm
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)
 
-[Concept Diagrams
+[Concept Diagrams](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)[Design Md
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-design-md)
+[Design Md](/docs/user-guide/skills/optional/creative/creative-design-md)
+
+Next Page

@@ -286,8 +286,10 @@ The TypeScript surfaces (`ui-tui/`, `apps/desktop/`) each need a `node_modules`,
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/git-worktrees.md)
 
-[Connecting Desktop to Many Hermes Instances
+[Connecting Desktop to Many Hermes Instances](/docs/user-guide/multi-connection-desktop)
 
-Previous Page](/docs/user-guide/multi-connection-desktop)[Hermes Docker Setup
+Previous Page
 
-Next Page](/docs/user-guide/docker)
+[Hermes Docker Setup](/docs/user-guide/docker)
+
+Next Page

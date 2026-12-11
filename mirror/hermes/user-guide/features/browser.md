@@ -693,8 +693,10 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
 
-[X (Twitter) Search
+[X (Twitter) Search](/docs/user-guide/features/x-search)
 
-Previous Page](/docs/user-guide/features/x-search)[Passwords & Logins
+Previous Page
 
-Next Page](/docs/user-guide/features/credential-vault)
+[Passwords & Logins](/docs/user-guide/features/credential-vault)
+
+Next Page

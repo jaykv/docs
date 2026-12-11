@@ -194,8 +194,10 @@ If any gate fails — fix and re-run. Report results honestly: "slopscan clean, 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-auteur.md)
 
-[Ascii Art
+[Ascii Art](/docs/user-guide/skills/optional/creative/creative-ascii-art)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-ascii-art)[Baoyu Article Illustrator
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)
+[Baoyu Article Illustrator](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)
+
+Next Page

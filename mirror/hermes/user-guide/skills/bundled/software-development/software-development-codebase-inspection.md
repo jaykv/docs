@@ -133,8 +133,10 @@ Special pseudo-languages:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-codebase-inspection.md)
 
-[Xurl
+[Xurl](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
 
-Previous Page](/docs/user-guide/skills/bundled/social-media/social-media-xurl)[Dogfood
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
+[Dogfood](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
+
+Next Page

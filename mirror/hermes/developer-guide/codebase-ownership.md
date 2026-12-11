@@ -34,8 +34,10 @@ A few conventions that fall out of this map:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/codebase-ownership.md)
 
-[Architecture
+[Architecture](/docs/developer-guide/architecture)
 
-Previous Page](/docs/developer-guide/architecture)[Agent Loop Internals
+Previous Page
 
-Next Page](/docs/developer-guide/agent-loop)
+[Agent Loop Internals](/docs/developer-guide/agent-loop)
+
+Next Page

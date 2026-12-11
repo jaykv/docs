@@ -130,8 +130,10 @@ server-request registry (`tui_gateway/user_device_sidecar.py`).
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/execution-on-this-computer.md)
 
-[Computer Use
+[Computer Use](/docs/user-guide/features/computer-use)
 
-Previous Page](/docs/user-guide/features/computer-use)[Agent Screen
+Previous Page
 
-Next Page](/docs/user-guide/features/bot-screen)
+[Agent Screen](/docs/user-guide/features/bot-screen)
+
+Next Page

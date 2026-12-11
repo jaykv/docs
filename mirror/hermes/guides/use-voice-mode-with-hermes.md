@@ -500,8 +500,10 @@ That progression keeps the debugging surface small.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-voice-mode-with-hermes.md)
 
-[Use SOUL.md with Hermes
+[Use SOUL.md with Hermes](/docs/guides/use-soul-with-hermes)
 
-Previous Page](/docs/guides/use-soul-with-hermes)[Automate Anything with Cron
+Previous Page
 
-Next Page](/docs/guides/automate-with-cron)
+[Automate Anything with Cron](/docs/guides/automate-with-cron)
+
+Next Page

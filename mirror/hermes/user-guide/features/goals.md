@@ -321,8 +321,10 @@ If you find a judge verdict unconvincing, the reason text in the `↻ Continuing
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/goals.md)
 
-[Kanban Multi-Gateway Deployment
+[Kanban Multi-Gateway Deployment](/docs/user-guide/features/kanban-multi-gateway)
 
-Previous Page](/docs/user-guide/features/kanban-multi-gateway)[Session Heartbeats
+Previous Page
 
-Next Page](/docs/user-guide/features/heartbeat)
+[Session Heartbeats](/docs/user-guide/features/heartbeat)
+
+Next Page

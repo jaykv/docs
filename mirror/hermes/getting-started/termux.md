@@ -175,8 +175,10 @@ For general diagnostics, run `hermes doctor`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/termux.md)
 
-[Platform Support
+[Platform Support](/docs/getting-started/platform-support)
 
-Previous Page](/docs/getting-started/platform-support)[Nix & NixOS Setup
+Previous Page
 
-Next Page](/docs/getting-started/nix-setup)
+[Nix & NixOS Setup](/docs/getting-started/nix-setup)
+
+Next Page

@@ -318,8 +318,10 @@ RUST_LOG=trace RUST_BACKTRACE=1 himalaya envelope list
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-himalaya.md)
 
-[Email Inbox Triage
+[Email Inbox Triage](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
 
-Previous Page](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)[Youtube Content
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/media/media-youtube-content)
+[Youtube Content](/docs/user-guide/skills/bundled/media/media-youtube-content)
+
+Next Page

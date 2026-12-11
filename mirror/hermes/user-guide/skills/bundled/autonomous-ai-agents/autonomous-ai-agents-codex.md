@@ -171,8 +171,10 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md)
 
-[Claude Code
+[Claude Code](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)
 
-Previous Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)[Computer Use
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)
+[Computer Use](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)
+
+Next Page

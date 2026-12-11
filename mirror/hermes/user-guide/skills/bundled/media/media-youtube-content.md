@@ -112,8 +112,10 @@ After fetching the transcript, format it based on what the user asks for:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/media/media-youtube-content.md)
 
-[Himalaya
+[Himalaya](/docs/user-guide/skills/bundled/email/email-himalaya)
 
-Previous Page](/docs/user-guide/skills/bundled/email/email-himalaya)[Obsidian
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)
+[Obsidian](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)
+
+Next Page

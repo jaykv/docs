@@ -245,8 +245,10 @@ After each turn:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/agent-loop.md)
 
-[Codebase Ownership Map
+[Codebase Ownership Map](/docs/developer-guide/codebase-ownership)
 
-Previous Page](/docs/developer-guide/codebase-ownership)[Prompt Assembly
+Previous Page
 
-Next Page](/docs/developer-guide/prompt-assembly)
+[Prompt Assembly](/docs/developer-guide/prompt-assembly)
+
+Next Page

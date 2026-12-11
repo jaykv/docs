@@ -112,8 +112,10 @@ truncated or the first paragraph only.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
 
-[Research Paper Writing
+[Research Paper Writing](/docs/user-guide/skills/optional/research/research-research-paper-writing)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-research-paper-writing)[Scrapling
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-scrapling)
+[Scrapling](/docs/user-guide/skills/optional/research/research-scrapling)
+
+Next Page

@@ -102,8 +102,10 @@ of the current head. See [PM audit status](/docs/developer-guide/pm-audit-status
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/macos-bundle-updates.md)
 
-[Stable release admission and promotion
+[Stable release admission and promotion](/docs/developer-guide/stable-releases)
 
-Previous Page](/docs/developer-guide/stable-releases)[PM audit remediation status
+Previous Page
 
-Next Page](/docs/developer-guide/pm-audit-status)
+[PM audit remediation status](/docs/developer-guide/pm-audit-status)
+
+Next Page

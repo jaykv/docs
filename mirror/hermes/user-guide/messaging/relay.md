@@ -229,8 +229,10 @@ rather than sending an op the connector can't handle.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
 
-[Open WebUI
+[Open WebUI](/docs/user-guide/messaging/open-webui)
 
-Previous Page](/docs/user-guide/messaging/open-webui)[Webhooks
+Previous Page
 
-Next Page](/docs/user-guide/messaging/webhooks)
+[Webhooks](/docs/user-guide/messaging/webhooks)
+
+Next Page

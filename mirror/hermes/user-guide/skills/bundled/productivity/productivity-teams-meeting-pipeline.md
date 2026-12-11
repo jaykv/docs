@@ -138,8 +138,10 @@ Point the user to these when they need more depth than this skill covers:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md)
 
-[Product Price Monitor
+[Product Price Monitor](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)[Weekly Review Planning
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)
+[Weekly Review Planning](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)
+
+Next Page

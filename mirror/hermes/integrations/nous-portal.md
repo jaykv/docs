@@ -289,8 +289,10 @@ Check `hermes portal info` first — if it shows you're using a different provid
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nous-portal.md)
 
-[Overview
+[Overview](/docs/integrations)
 
-Previous Page](/docs/integrations)[AI Providers
+Previous Page
 
-Next Page](/docs/integrations/providers)
+[AI Providers](/docs/integrations/providers)
+
+Next Page

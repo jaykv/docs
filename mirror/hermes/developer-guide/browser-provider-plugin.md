@@ -151,8 +151,10 @@ The three bundled providers under `plugins/browser/` are the canonical examples,
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-provider-plugin.md)
 
-[Web Search Provider Plugins
+[Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin)
 
-Previous Page](/docs/developer-guide/web-search-provider-plugin)[Terminal Environment Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/terminal-environment-plugin)
+[Terminal Environment Provider Plugins](/docs/developer-guide/terminal-environment-plugin)
+
+Next Page

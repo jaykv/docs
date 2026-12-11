@@ -120,8 +120,10 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)
 
-[Classic gateway client
+[Classic gateway client](/docs/developer-guide/gateway-classic-cli)
 
-Previous Page](/docs/developer-guide/gateway-classic-cli)[Multiplexing Gateway Internals
+Previous Page
 
-Next Page](/docs/developer-guide/multiplexing-gateway)
+[Multiplexing Gateway Internals](/docs/developer-guide/multiplexing-gateway)
+
+Next Page

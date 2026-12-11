@@ -230,8 +230,10 @@ After running sherlock, verify:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)
 
-[Oss Forensics
+[Oss Forensics](/docs/user-guide/skills/optional/security/security-oss-forensics)
 
-Previous Page](/docs/user-guide/skills/optional/security/security-oss-forensics)[Unbroker
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-unbroker)
+[Unbroker](/docs/user-guide/skills/optional/security/security-unbroker)
+
+Next Page

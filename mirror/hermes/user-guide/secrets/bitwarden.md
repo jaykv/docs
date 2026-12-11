@@ -164,8 +164,10 @@ The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes,
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
 
-[Secrets
+[Secrets](/docs/user-guide/secrets)
 
-Previous Page](/docs/user-guide/secrets)[1Password
+Previous Page
 
-Next Page](/docs/user-guide/secrets/onepassword)
+[1Password](/docs/user-guide/secrets/onepassword)
+
+Next Page

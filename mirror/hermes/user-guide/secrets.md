@@ -60,8 +60,10 @@ The bundled set is deliberately closed (same policy as memory providers): Bitwar
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/index.md)
 
-[Configuring Models
+[Configuring Models](/docs/user-guide/configuring-models)
 
-Previous Page](/docs/user-guide/configuring-models)[Bitwarden Secrets Manager
+Previous Page
 
-Next Page](/docs/user-guide/secrets/bitwarden)
+[Bitwarden Secrets Manager](/docs/user-guide/secrets/bitwarden)
+
+Next Page

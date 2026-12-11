@@ -266,8 +266,10 @@ files with `read_file`):
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli.md)
 
-[Agent Merge Conflict Arbiter
+[Agent Merge Conflict Arbiter](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter)[Blackbox
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)
+[Blackbox](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)
+
+Next Page

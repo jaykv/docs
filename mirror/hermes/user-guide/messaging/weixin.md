@@ -32,8 +32,10 @@ Nothing to do. `hermes update`, or the first start of each agent, installs the p
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/weixin.md)
 
-[WeCom Callback (Self-Built App)
+[WeCom Callback (Self-Built App)](/docs/user-guide/messaging/wecom-callback)
 
-Previous Page](/docs/user-guide/messaging/wecom-callback)[QQ Bot
+Previous Page
 
-Next Page](/docs/user-guide/messaging/qqbot)
+[QQ Bot](/docs/user-guide/messaging/qqbot)
+
+Next Page

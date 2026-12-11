@@ -232,8 +232,10 @@ A skill exists to make the agent's process more predictable — the agent reliab
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md)
 
-[Grill Me
+[Grill Me](/docs/user-guide/skills/optional/software-development/software-development-grill-me)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-grill-me)[Inspecting Hermes Desktop Dom
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)
+[Inspecting Hermes Desktop Dom](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)
+
+Next Page

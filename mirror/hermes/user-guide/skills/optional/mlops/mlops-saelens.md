@@ -450,8 +450,10 @@ cfg = LanguageModelSAERunnerConfig(
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)
 
-[Pytorch Lightning
+[Pytorch Lightning](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)[Segment Anything Model
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)
+[Segment Anything Model](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)
+
+Next Page

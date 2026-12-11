@@ -1018,8 +1018,10 @@ async def disconnect(self):
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-platform-adapters.md)
 
-[Adding Providers
+[Adding Providers](/docs/developer-guide/adding-providers)
 
-Previous Page](/docs/developer-guide/adding-providers)[Build a Plugin
+Previous Page
 
-Next Page](/docs/developer-guide/plugins)
+[Build a Plugin](/docs/developer-guide/plugins)
+
+Next Page

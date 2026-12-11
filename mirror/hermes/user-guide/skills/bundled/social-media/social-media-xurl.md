@@ -465,8 +465,10 @@ xurl --app staging /2/users/me             # one-off against staging
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/social-media/social-media-xurl.md)
 
-[Grounded Citations
+[Grounded Citations](/docs/user-guide/skills/bundled/research/research-grounded-citations)
 
-Previous Page](/docs/user-guide/skills/bundled/research/research-grounded-citations)[Codebase Inspection
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)
+[Codebase Inspection](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)
+
+Next Page

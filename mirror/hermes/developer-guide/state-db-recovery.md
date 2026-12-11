@@ -110,8 +110,10 @@ make a derived-index error disappear.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
 
-[Session Storage
+[Session Storage](/docs/developer-guide/session-storage)
 
-Previous Page](/docs/developer-guide/session-storage)[Provider Runtime Resolution
+Previous Page
 
-Next Page](/docs/developer-guide/provider-runtime)
+[Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
+
+Next Page

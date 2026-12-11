@@ -176,8 +176,10 @@ The template contains working examples of every component type (frontend, backen
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-architecture-diagram.md)
 
-[Hermes Agent
+[Hermes Agent](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-Previous Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)[Ascii Video
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-ascii-video)
+[Ascii Video](/docs/user-guide/skills/bundled/creative/creative-ascii-video)
+
+Next Page

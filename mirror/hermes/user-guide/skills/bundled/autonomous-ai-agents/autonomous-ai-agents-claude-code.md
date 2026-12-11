@@ -841,8 +841,10 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md)
 
-[Imessage
+[Imessage](/docs/user-guide/skills/bundled/apple/apple-imessage)
 
-Previous Page](/docs/user-guide/skills/bundled/apple/apple-imessage)[Codex
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)
+[Codex](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)
+
+Next Page

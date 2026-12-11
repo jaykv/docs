@@ -223,8 +223,10 @@ Match the design to the content:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-popular-web-designs.md)
 
-[P5Js
+[P5Js](/docs/user-guide/skills/bundled/creative/creative-p5js)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-p5js)[Songwriting And Ai Music
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music)
+[Songwriting And Ai Music](/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music)
+
+Next Page

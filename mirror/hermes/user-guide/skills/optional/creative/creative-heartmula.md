@@ -206,8 +206,10 @@ Bridge lyrics...
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-heartmula.md)
 
-[Excalidraw
+[Excalidraw](/docs/user-guide/skills/optional/creative/creative-excalidraw)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-excalidraw)[Hyperframes
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-hyperframes)
+[Hyperframes](/docs/user-guide/skills/optional/creative/creative-hyperframes)
+
+Next Page

@@ -211,8 +211,10 @@ Update the webhook URL in Twilio Console to match.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/sms.md)
 
-[Email
+[Email](/docs/user-guide/messaging/email)
 
-Previous Page](/docs/user-guide/messaging/email)[Microsoft Teams
+Previous Page
 
-Next Page](/docs/user-guide/messaging/teams)
+[Microsoft Teams](/docs/user-guide/messaging/teams)
+
+Next Page

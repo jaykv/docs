@@ -60,8 +60,10 @@ Quick decision guide
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/which-file-does-what.md)
 
-[Hermes Agent Configuration
+[Hermes Agent Configuration](/docs/user-guide/configuration)
 
-Previous Page](/docs/user-guide/configuration)[Managed Scope
+Previous Page
 
-Next Page](/docs/user-guide/managed-scope)
+[Managed Scope](/docs/user-guide/managed-scope)
+
+Next Page

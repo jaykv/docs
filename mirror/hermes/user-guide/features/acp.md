@@ -465,8 +465,10 @@ or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) ca
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/acp.md)
 
-[MCP (Model Context Protocol)
+[MCP (Model Context Protocol)](/docs/user-guide/features/mcp)
 
-Previous Page](/docs/user-guide/features/mcp)[Provider Routing
+Previous Page
 
-Next Page](/docs/user-guide/features/provider-routing)
+[Provider Routing](/docs/user-guide/features/provider-routing)
+
+Next Page

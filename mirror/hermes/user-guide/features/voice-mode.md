@@ -680,8 +680,10 @@ The hallucination filter catches most cases automatically. If you're still getti
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/voice-mode.md)
 
-[Batch Processing
+[Batch Processing](/docs/user-guide/features/batch-processing)
 
-Previous Page](/docs/user-guide/features/batch-processing)[Wake Word
+Previous Page
 
-Next Page](/docs/user-guide/features/wake-word)
+[Wake Word](/docs/user-guide/features/wake-word)
+
+Next Page

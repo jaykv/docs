@@ -433,8 +433,10 @@ The auth code is single-use and short-lived (typically a few minutes). Send
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
 
-[Photon iMessage
+[Photon iMessage](/docs/user-guide/messaging/photon)
 
-Previous Page](/docs/user-guide/messaging/photon)[LINE
+Previous Page
 
-Next Page](/docs/user-guide/messaging/line)
+[LINE](/docs/user-guide/messaging/line)
+
+Next Page

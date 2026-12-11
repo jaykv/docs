@@ -569,8 +569,10 @@ See [Agents](/docs/user-guide/profiles) for the underlying primitive and [Agent 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/bot-mode.md)
 
-[Webapp Authentication
+[Webapp Authentication](/docs/user-guide/features/webapp-auth)
 
-Previous Page](/docs/user-guide/features/webapp-auth)[Windows (Native)
+Previous Page
 
-Next Page](/docs/user-guide/windows-native)
+[Windows (Native)](/docs/user-guide/windows-native)
+
+Next Page

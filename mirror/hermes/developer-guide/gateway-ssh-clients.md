@@ -194,8 +194,10 @@ a client must not log them either.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
 
-[Programmatic Integration
+[Programmatic Integration](/docs/developer-guide/programmatic-integration)
 
-Previous Page](/docs/developer-guide/programmatic-integration)[Adding Tools
+Previous Page
 
-Next Page](/docs/developer-guide/adding-tools)
+[Adding Tools](/docs/developer-guide/adding-tools)
+
+Next Page

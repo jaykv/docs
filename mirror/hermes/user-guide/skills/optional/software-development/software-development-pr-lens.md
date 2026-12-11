@@ -156,8 +156,10 @@ Adapted from [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) (pa
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md)
 
-[Node Inspect Debugger
+[Node Inspect Debugger](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)[Python Debugpy
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
+[Python Debugpy](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
+
+Next Page

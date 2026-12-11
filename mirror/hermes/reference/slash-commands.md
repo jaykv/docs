@@ -362,8 +362,10 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
 
-[Package Management
+[Package Management](/docs/reference/package-management)
 
-Previous Page](/docs/reference/package-management)[Agent Commands Reference
+Previous Page
 
-Next Page](/docs/reference/profile-commands)
+[Agent Commands Reference](/docs/reference/profile-commands)
+
+Next Page

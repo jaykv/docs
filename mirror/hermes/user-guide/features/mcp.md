@@ -1051,8 +1051,10 @@ It used to be built in as `hermes mcp serve`. An MCP client configured with `"ar
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mcp.md)
 
-[NeMo Relay
+[NeMo Relay](/docs/integrations/nemo-relay)
 
-Previous Page](/docs/integrations/nemo-relay)[ACP Host Integration
+Previous Page
 
-Next Page](/docs/user-guide/features/acp)
+[ACP Host Integration](/docs/user-guide/features/acp)
+
+Next Page

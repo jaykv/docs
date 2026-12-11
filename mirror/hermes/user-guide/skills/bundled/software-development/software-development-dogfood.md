@@ -192,8 +192,10 @@ All browser actions are `browser_exec` calls; these are the helpers and idioms u
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
 
-[Codebase Inspection
+[Codebase Inspection](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)[Github
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-github)
+[Github](/docs/user-guide/skills/bundled/software-development/software-development-github)
+
+Next Page

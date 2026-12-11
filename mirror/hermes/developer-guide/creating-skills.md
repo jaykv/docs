@@ -452,8 +452,10 @@ If you want your skills to be discoverable without a GitHub-specific installer, 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/creating-skills.md)
 
-[Public plugin API
+[Public plugin API](/docs/developer-guide/plugins/public-api)
 
-Previous Page](/docs/developer-guide/plugins/public-api)[Extending the CLI
+Previous Page
 
-Next Page](/docs/developer-guide/extending-the-cli)
+[Extending the CLI](/docs/developer-guide/extending-the-cli)
+
+Next Page

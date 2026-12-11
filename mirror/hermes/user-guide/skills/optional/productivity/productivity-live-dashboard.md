@@ -125,8 +125,10 @@ Done when the user has either seen the rendered page or been told exactly where 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-live-dashboard.md)
 
-[Here Now
+[Here Now](/docs/user-guide/skills/optional/productivity/productivity-here-now)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-here-now)[Memento Flashcards
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)
+[Memento Flashcards](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)
+
+Next Page

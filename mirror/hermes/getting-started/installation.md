@@ -321,8 +321,10 @@ Nix, and Termux packages retain their package owner's update mechanism.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
 
-[Hermes Agent Quickstart
+[Hermes Agent Quickstart](/docs/getting-started/quickstart)
 
-Previous Page](/docs/getting-started/quickstart)[Platform Support
+Previous Page
 
-Next Page](/docs/getting-started/platform-support)
+[Platform Support](/docs/getting-started/platform-support)
+
+Next Page

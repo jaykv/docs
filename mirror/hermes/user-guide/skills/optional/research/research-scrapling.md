@@ -353,8 +353,10 @@ spider.start()  # Ctrl+C to pause, re-run to resume from checkpoint
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-scrapling.md)
 
-[Rss Feeds
+[Rss Feeds](/docs/user-guide/skills/optional/research/research-rss-feeds)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-rss-feeds)[1Password
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-1password)
+[1Password](/docs/user-guide/skills/optional/security/security-1password)
+
+Next Page

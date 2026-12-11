@@ -539,8 +539,10 @@ For implementation details, see [PR #24182](https://github.com/NousResearch/herm
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/codex-app-server-runtime.md)
 
-[Kanban (Multi-Agent Board)
+[Kanban (Multi-Agent Board)](/docs/user-guide/features/kanban)
 
-Previous Page](/docs/user-guide/features/kanban)[Kanban tutorial
+Previous Page
 
-Next Page](/docs/user-guide/features/kanban-tutorial)
+[Kanban tutorial](/docs/user-guide/features/kanban-tutorial)
+
+Next Page

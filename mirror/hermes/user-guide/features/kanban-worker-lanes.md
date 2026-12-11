@@ -149,8 +149,10 @@ So lane authors don't have to reimplement these:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-worker-lanes.md)
 
-[Kanban tutorial
+[Kanban tutorial](/docs/user-guide/features/kanban-tutorial)
 
-Previous Page](/docs/user-guide/features/kanban-tutorial)[Kanban Multi-Gateway Deployment
+Previous Page
 
-Next Page](/docs/user-guide/features/kanban-multi-gateway)
+[Kanban Multi-Gateway Deployment](/docs/user-guide/features/kanban-multi-gateway)
+
+Next Page

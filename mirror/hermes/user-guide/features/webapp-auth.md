@@ -565,8 +565,10 @@ After signing in through the browser (or with a token), `GET /api/auth/me` retur
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/webapp-auth.md)
 
-[Desktop & Webapp
+[Desktop & Webapp](/docs/user-guide/desktop)
 
-Previous Page](/docs/user-guide/desktop)[Agents
+Previous Page
 
-Next Page](/docs/user-guide/bot-mode)
+[Agents](/docs/user-guide/bot-mode)
+
+Next Page

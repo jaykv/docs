@@ -87,8 +87,10 @@ Present the approval batch. Publish/schedule only approved posts using available
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-social-media-content-calendar.md)
 
-[Sketch
+[Sketch](/docs/user-guide/skills/optional/creative/creative-sketch)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-sketch)[System Atlas
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-system-atlas)
+[System Atlas](/docs/user-guide/skills/optional/creative/creative-system-atlas)
+
+Next Page

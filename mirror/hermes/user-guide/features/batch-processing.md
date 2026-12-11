@@ -231,8 +231,10 @@ The batch runner verifies Docker images are accessible before running each promp
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/batch-processing.md)
 
-[Event Hooks
+[Event Hooks](/docs/user-guide/features/hooks)
 
-Previous Page](/docs/user-guide/features/hooks)[Voice Mode
+Previous Page
 
-Next Page](/docs/user-guide/features/voice-mode)
+[Voice Mode](/docs/user-guide/features/voice-mode)
+
+Next Page

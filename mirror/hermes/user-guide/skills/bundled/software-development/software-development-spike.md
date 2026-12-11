@@ -214,8 +214,10 @@ Adapted from the GSD (Get Shit Done) project's `/gsd-spike` workflow — MIT © 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-spike.md)
 
-[Simplify Code
+[Simplify Code](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)[Systematic Debugging
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)
+[Systematic Debugging](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)
+
+Next Page

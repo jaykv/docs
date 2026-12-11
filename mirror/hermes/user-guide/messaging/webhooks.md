@@ -734,8 +734,10 @@ A rendered prompt is always conversation text: one that starts with `/` (an issu
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
 
-[Hermes Relay
+[Hermes Relay](/docs/user-guide/messaging/relay)
 
-Previous Page](/docs/user-guide/messaging/relay)[Overview
+Previous Page
 
-Next Page](/docs/integrations)
+[Overview](/docs/integrations)
+
+Next Page

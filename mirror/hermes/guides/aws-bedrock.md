@@ -262,8 +262,10 @@ For a fully automated deployment on EC2 with CloudFormation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/aws-bedrock.md)
 
-[Migrate from OpenClaw
+[Migrate from OpenClaw](/docs/guides/migrate-from-openclaw)
 
-Previous Page](/docs/guides/migrate-from-openclaw)[Hermes Agent with Gemini
+Previous Page
 
-Next Page](/docs/guides/google-gemini)
+[Hermes Agent with Gemini](/docs/guides/google-gemini)
+
+Next Page

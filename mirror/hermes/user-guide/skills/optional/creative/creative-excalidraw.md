@@ -228,8 +228,10 @@ See `references/colors.md` for full color tables. Quick reference:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-excalidraw.md)
 
-[Dream Loop
+[Dream Loop](/docs/user-guide/skills/optional/creative/creative-dream-loop)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-dream-loop)[Heartmula
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-heartmula)
+[Heartmula](/docs/user-guide/skills/optional/creative/creative-heartmula)
+
+Next Page

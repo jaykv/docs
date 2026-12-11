@@ -584,8 +584,10 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-p5js.md)
 
-[Manim Video
+[Manim Video](/docs/user-guide/skills/bundled/creative/creative-manim-video)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-manim-video)[Popular Web Designs
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)
+[Popular Web Designs](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)
+
+Next Page

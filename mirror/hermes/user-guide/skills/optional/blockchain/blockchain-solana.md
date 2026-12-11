@@ -225,8 +225,10 @@ python ~/.hermes/skills/blockchain/solana/scripts/solana_client.py stats
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-solana.md)
 
-[Hyperliquid
+[Hyperliquid](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
 
-Previous Page](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)[One Three One Rule
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)
+[One Three One Rule](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)
+
+Next Page

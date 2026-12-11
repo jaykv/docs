@@ -145,8 +145,10 @@ Use the `terminal` tool for every step. Always pin the version (`wrangler@latest
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md)
 
-[Subagent Driven Development
+[Subagent Driven Development](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)[Har Derived Api Client
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)
+[Har Derived Api Client](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)
+
+Next Page

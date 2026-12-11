@@ -821,8 +821,10 @@ Changes take effect on gateway restart; no connector involvement.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-connector-contract.md)
 
-[Gateway Monitoring
+[Gateway Monitoring](/docs/developer-guide/gateway-monitoring)
 
-Previous Page](/docs/developer-guide/gateway-monitoring)[Relay Shared Metrics
+Previous Page
 
-Next Page](/docs/developer-guide/relay-shared-metrics)
+[Relay Shared Metrics](/docs/developer-guide/relay-shared-metrics)
+
+Next Page

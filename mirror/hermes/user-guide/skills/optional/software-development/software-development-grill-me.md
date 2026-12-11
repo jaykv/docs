@@ -137,8 +137,10 @@ Do not act on the plan until the user confirms shared understanding.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-grill-me.md)
 
-[Code Wiki
+[Code Wiki](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)[Hermes Agent Skill Authoring
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)
+[Hermes Agent Skill Authoring](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)
+
+Next Page

@@ -120,8 +120,10 @@ Use one object, an array of objects, or `{ "listings": [...] }` for a comparison
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
 
-[Memento Flashcards
+[Memento Flashcards](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)[Shop
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-shop)
+[Shop](/docs/user-guide/skills/optional/productivity/productivity-shop)
+
+Next Page

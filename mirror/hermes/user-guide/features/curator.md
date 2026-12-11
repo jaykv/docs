@@ -466,8 +466,10 @@ The curator also refuses to run if `min_idle_hours` hasn't elapsed, so on an act
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/curator.md)
 
-[LSP — Semantic Diagnostics
+[LSP — Semantic Diagnostics](/docs/user-guide/features/lsp)
 
-Previous Page](/docs/user-guide/features/lsp)[Persistent Memory
+Previous Page
 
-Next Page](/docs/user-guide/features/memory)
+[Persistent Memory](/docs/user-guide/features/memory)
+
+Next Page

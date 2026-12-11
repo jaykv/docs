@@ -137,8 +137,10 @@ Exit code 0 inside an initialized project means the plugin is healthy.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-projects.md)
 
-[Stripe Link Cli
+[Stripe Link Cli](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)
 
-Previous Page](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)[Box
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-box)
+[Box](/docs/user-guide/skills/optional/productivity/productivity-box)
+
+Next Page

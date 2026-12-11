@@ -222,8 +222,10 @@ Images: X/N generated
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md)
 
-[Auteur
+[Auteur](/docs/user-guide/skills/optional/creative/creative-auteur)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-auteur)[Baoyu Comic
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
+[Baoyu Comic](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
+
+Next Page

@@ -128,8 +128,10 @@ Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-symbols.md)
 
-[Optional Skills Catalog
+[Optional Skills Catalog](/docs/reference/optional-skills-catalog)
 
-Previous Page](/docs/reference/optional-skills-catalog)[FAQ & Troubleshooting
+Previous Page
 
-Next Page](/docs/reference/faq)
+[FAQ & Troubleshooting](/docs/reference/faq)
+
+Next Page

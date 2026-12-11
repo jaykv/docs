@@ -194,8 +194,10 @@ Before submitting the verdict, confirm:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/devops/devops-sdlc-review.md)
 
-[Songwriting And Ai Music
+[Songwriting And Ai Music](/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music)[Email Inbox Triage
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
+[Email Inbox Triage](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
+
+Next Page

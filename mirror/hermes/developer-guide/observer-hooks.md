@@ -384,8 +384,10 @@ exporters and execution middleware; see
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/observer-hooks.md)
 
-[Plugin LLM Access
+[Plugin LLM Access](/docs/developer-guide/plugin-llm-access)
 
-Previous Page](/docs/developer-guide/plugin-llm-access)[Middleware
+Previous Page
 
-Next Page](/docs/developer-guide/middleware)
+[Middleware](/docs/developer-guide/middleware)
+
+Next Page

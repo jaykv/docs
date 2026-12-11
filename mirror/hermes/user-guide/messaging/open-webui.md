@@ -308,8 +308,10 @@ docker run -e OPENAI_API_BASE_URL=http://172.17.0.1:8642/v1 ...
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/open-webui.md)
 
-[IRC
+[IRC](/docs/user-guide/messaging/irc)
 
-Previous Page](/docs/user-guide/messaging/irc)[Hermes Relay
+Previous Page
 
-Next Page](/docs/user-guide/messaging/relay)
+[Hermes Relay](/docs/user-guide/messaging/relay)
+
+Next Page

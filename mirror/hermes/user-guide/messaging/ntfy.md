@@ -163,8 +163,10 @@ If you only want Hermes to *push* notifications to ntfy (cron summaries, alerts)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/ntfy.md)
 
-[SimpleX Chat
+[SimpleX Chat](/docs/user-guide/messaging/simplex)
 
-Previous Page](/docs/user-guide/messaging/simplex)[IRC
+Previous Page
 
-Next Page](/docs/user-guide/messaging/irc)
+[IRC](/docs/user-guide/messaging/irc)
+
+Next Page

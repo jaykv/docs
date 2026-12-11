@@ -297,8 +297,10 @@ Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [ag
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skins.md)
 
-[Personality & SOUL.md
+[Personality & SOUL.md](/docs/user-guide/features/personality)
 
-Previous Page](/docs/user-guide/features/personality)[Language Packs
+Previous Page
 
-Next Page](/docs/user-guide/features/language-packs)
+[Language Packs](/docs/user-guide/features/language-packs)
+
+Next Page

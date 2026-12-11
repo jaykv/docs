@@ -250,8 +250,10 @@ python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py ens vitalik.eth
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-evm.md)
 
-[Openhands
+[Openhands](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)[Hyperliquid
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
+[Hyperliquid](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
+
+Next Page

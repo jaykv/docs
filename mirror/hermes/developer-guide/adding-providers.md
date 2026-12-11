@@ -466,8 +466,10 @@ If you are hunting for all the places a provider touches, search these symbols:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)
 
-[Adding Tools
+[Adding Tools](/docs/developer-guide/adding-tools)
 
-Previous Page](/docs/developer-guide/adding-tools)[Adding a Platform Adapter
+Previous Page
 
-Next Page](/docs/developer-guide/adding-platform-adapters)
+[Adding a Platform Adapter](/docs/developer-guide/adding-platform-adapters)
+
+Next Page

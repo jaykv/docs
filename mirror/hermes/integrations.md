@@ -133,8 +133,10 @@ Each platform's setup page walks through what to do once you're there.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/index.md)
 
-[Webhooks
+[Webhooks](/docs/user-guide/messaging/webhooks)
 
-Previous Page](/docs/user-guide/messaging/webhooks)[Nous Portal
+Previous Page
 
-Next Page](/docs/integrations/nous-portal)
+[Nous Portal](/docs/integrations/nous-portal)
+
+Next Page

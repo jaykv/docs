@@ -139,8 +139,10 @@ mcporter emit-ts <server> --mode types
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcporter.md)
 
-[Mcp Oauth Remote Gateway
+[Mcp Oauth Remote Gateway](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)
 
-Previous Page](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)[Gif Search
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/media/media-gif-search)
+[Gif Search](/docs/user-guide/skills/optional/media/media-gif-search)
+
+Next Page

@@ -839,8 +839,10 @@ See the [Developer Guide: Memory Provider Plugins](/docs/developer-guide/memory-
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory-providers.md)
 
-[Persistent Memory
+[Persistent Memory](/docs/user-guide/features/memory)
 
-Previous Page](/docs/user-guide/features/memory)[Honcho Memory
+Previous Page
 
-Next Page](/docs/user-guide/features/honcho)
+[Honcho Memory](/docs/user-guide/features/honcho)
+
+Next Page

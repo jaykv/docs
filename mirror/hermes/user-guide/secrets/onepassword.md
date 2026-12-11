@@ -173,8 +173,10 @@ The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes,
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
 
-[Bitwarden Secrets Manager
+[Bitwarden Secrets Manager](/docs/user-guide/secrets/bitwarden)
 
-Previous Page](/docs/user-guide/secrets/bitwarden)[Egress proxy
+Previous Page
 
-Next Page](/docs/user-guide/egress)
+[Egress proxy](/docs/user-guide/egress)
+
+Next Page

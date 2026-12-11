@@ -246,8 +246,10 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)
 
-[Computer Use
+[Computer Use](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)
 
-Previous Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)[Architecture Diagram
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
+[Architecture Diagram](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
+
+Next Page

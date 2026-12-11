@@ -1369,8 +1369,10 @@ nix-store --query --roots $(docker exec hermes-agent readlink /data/current-pack
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
 
-[Android / Termux
+[Android / Termux](/docs/getting-started/termux)
 
-Previous Page](/docs/getting-started/termux)[Updating & Uninstalling
+Previous Page
 
-Next Page](/docs/getting-started/updating)
+[Updating & Uninstalling](/docs/getting-started/updating)
+
+Next Page

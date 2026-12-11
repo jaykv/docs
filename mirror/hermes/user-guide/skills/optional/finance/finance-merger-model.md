@@ -163,8 +163,10 @@ This skill is adapted from Anthropic's Claude for Financial Services plugin suit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-merger-model.md)
 
-[Lbo Model
+[Lbo Model](/docs/user-guide/skills/optional/finance/finance-lbo-model)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-lbo-model)[Polymarket
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-polymarket)
+[Polymarket](/docs/user-guide/skills/optional/finance/finance-polymarket)
+
+Next Page

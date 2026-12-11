@@ -1641,8 +1641,10 @@ A `curl` that sends an `Authorization` header built from a secret variable is bl
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/cron.md)
 
-[Plugin Catalog
+[Plugin Catalog](/docs/user-guide/features/plugin-catalog)
 
-Previous Page](/docs/user-guide/features/plugin-catalog)[Automation Blueprints Catalog
+Previous Page
 
-Next Page](/docs/reference/automation-blueprints-catalog)
+[Automation Blueprints Catalog](/docs/reference/automation-blueprints-catalog)
+
+Next Page

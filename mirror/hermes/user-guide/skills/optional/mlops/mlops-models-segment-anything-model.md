@@ -523,8 +523,10 @@ mask_generator = SamAutomaticMaskGenerator(
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)
 
-[Saelens
+[Saelens](/docs/user-guide/skills/optional/mlops/mlops-saelens)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-saelens)[Serving Llms Vllm
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)
+[Serving Llms Vllm](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)
+
+Next Page

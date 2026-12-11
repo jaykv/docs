@@ -230,8 +230,10 @@ transformation layer, which is out of scope for the current shape.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
 
-[API Server
+[API Server](/docs/user-guide/features/api-server)
 
-Previous Page](/docs/user-guide/features/api-server)[Bundled Skills Catalog
+Previous Page
 
-Next Page](/docs/reference/skills-catalog)
+[Bundled Skills Catalog](/docs/reference/skills-catalog)
+
+Next Page

@@ -380,8 +380,10 @@ Enable with `--contribute` flag. No personal data is collected — only model na
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)
 
-[Nemo Curator
+[Nemo Curator](/docs/user-guide/skills/optional/mlops/mlops-nemo-curator)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-nemo-curator)[Peft
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-peft)
+[Peft](/docs/user-guide/skills/optional/mlops/mlops-peft)
+
+Next Page

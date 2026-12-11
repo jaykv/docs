@@ -967,6 +967,6 @@ If your issue isn't covered here:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
 
-[CLI Symbols Glossary
+[CLI Symbols Glossary](/docs/reference/cli-symbols)
 
-Previous Page](/docs/reference/cli-symbols)
+Previous Page

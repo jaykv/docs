@@ -259,8 +259,10 @@ After calculators: sanity-check outputs (e.g. TDEE should be 1500-3500 for most 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)
 
-[Pokemon Player
+[Pokemon Player](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)
 
-Previous Page](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)[Neuroskill Bci
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/health/health-neuroskill-bci)
+[Neuroskill Bci](/docs/user-guide/skills/optional/health/health-neuroskill-bci)
+
+Next Page

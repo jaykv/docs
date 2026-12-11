@@ -570,8 +570,10 @@ python inference.py \
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)
 
-[Flash Attention
+[Flash Attention](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)[Llama Cpp
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp)
+[Llama Cpp](/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp)
+
+Next Page

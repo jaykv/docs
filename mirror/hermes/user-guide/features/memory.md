@@ -563,8 +563,10 @@ See the [Memory Providers](/docs/user-guide/features/memory-providers) guide for
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory.md)
 
-[Curator
+[Curator](/docs/user-guide/features/curator)
 
-Previous Page](/docs/user-guide/features/curator)[Memory Providers
+Previous Page
 
-Next Page](/docs/user-guide/features/memory-providers)
+[Memory Providers](/docs/user-guide/features/memory-providers)
+
+Next Page

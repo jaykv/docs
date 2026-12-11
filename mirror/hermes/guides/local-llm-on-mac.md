@@ -257,8 +257,10 @@ Hermes sends its system prompt and tool schemas on every call, so on slower hard
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-llm-on-mac.md)
 
-[Running Hermes on a Personal or Work Machine
+[Running Hermes on a Personal or Work Machine](/docs/guides/secure-hermes-on-a-work-machine)
 
-Previous Page](/docs/guides/secure-hermes-on-a-work-machine)[Tutorial: Daily Briefing Bot
+Previous Page
 
-Next Page](/docs/guides/daily-briefing-bot)
+[Tutorial: Daily Briefing Bot](/docs/guides/daily-briefing-bot)
+
+Next Page

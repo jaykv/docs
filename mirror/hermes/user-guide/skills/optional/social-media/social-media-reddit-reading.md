@@ -145,8 +145,10 @@ account. Never ask for a Reddit password or browser cookies.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
 
-[Openhue
+[Openhue](/docs/user-guide/skills/optional/smart-home/smart-home-openhue)
 
-Previous Page](/docs/user-guide/skills/optional/smart-home/smart-home-openhue)[Ast Grep
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
+[Ast Grep](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
+
+Next Page

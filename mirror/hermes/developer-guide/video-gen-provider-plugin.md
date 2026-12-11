@@ -234,8 +234,10 @@ Drop a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py`. The xAI
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/video-gen-provider-plugin.md)
 
-[Image Generation Provider Plugins
+[Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
 
-Previous Page](/docs/developer-guide/image-gen-provider-plugin)[Web Search Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/web-search-provider-plugin)
+[Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin)
+
+Next Page

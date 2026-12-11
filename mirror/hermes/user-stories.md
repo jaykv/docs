@@ -6,2652 +6,3530 @@ What the Hermes Agent community is actually building. Every tile below links to 
 
 **440** stories**15** categories**11** sources
 
-[X · TwitterPersonal Assistant
+X · TwitterPersonal Assistant
 
-### Audited medical bills against an insurance portal, flagging a likely ~$500 overpayment
+### [Audited medical bills against an insurance portal, flagging a likely ~$500 overpayment](https://x.com/JamesMeadlock/status/2128113236285497408)
 
 “This saves me so much mental pain; reading thru medical bills is so awful. Hermes logged into my insurance portal, matched each claim to the bills I'd gotten, found one I likely overpaid by ~$500, and caught a past-due premium before my coverage lapsed.”
 
-@JamesMeadlock · 2026-12-02](https://x.com/JamesMeadlock/status/2128113236285497408)[X · TwitterPersonal Assistant
+@JamesMeadlock · 2026-12-02
 
-### Buying a house abroad: chases estate agents and missing documents on day 4, 10 and 21
+X · TwitterPersonal Assistant
+
+### [Buying a house abroad: chases estate agents and missing documents on day 4, 10 and 21](https://x.com/DIHCapital/status/2127722290141925427)
 
 “Non-technical one: buying a house abroad. It reads the listings, writes to the estate agents and the local authorities, remembers who answered what, and chases the missing documents on day 4, 10 and 21. I get a summary and make the calls. The admin is the hard part of that purchase, and it now runs without me.”
 
-@DIHCapital · 2026-12-01](https://x.com/DIHCapital/status/2127722290141925427)[X · TwitterResearch
+@DIHCapital · 2026-12-01
 
-### Revived a 10-year-stalled genealogy tree in one night back to the Revolutionary War
+X · TwitterResearch
+
+### [Revived a 10-year-stalled genealogy tree in one night back to the Revolutionary War](https://x.com/TimProvencio/status/2127758788539150424)
 
 “I revisited old genealogy projects that were stalled over 10 years ago. … I was able to expand some lines, correct others, and take a line back to a sixth-great-grandfather that served in the revolutionary war who was at the surrender of Cornwallis. … full on tasking Hermes to collect proof and store it in my genealogy repo for the linage. … Hermes handles the gedcom and generates my own personal site to serve the tree and supporting evidence and research notes”
 
-@TimProvencio · 2026-12-01](https://x.com/TimProvencio/status/2127758788539150424)[X · TwitterMessaging
+@TimProvencio · 2026-12-01
 
-### School basketball Telegram bot answers staff questions and saves the coach 100+ texts/day
+X · TwitterMessaging
+
+### [School basketball Telegram bot answers staff questions and saves the coach 100+ texts/day](https://x.com/robandrews919/status/2127805040307884449)
 
 “he ingests all info related to the basketball teams at my son’s school in a songle verified point of truth. I set it up for the coach and now his whole staff just messages the bot in telegram for all stupid information “when the bus leaves, are we home or away, when do the playoffs start, how many points did John have last night, etc.” Saves him 100+ dumb texts per DAY he says🤣”
 
-@robandrews919 · 2026-12-01](https://x.com/robandrews919/status/2127805040307884449)[X · TwitterBusiness Ops
+@robandrews919 · 2026-12-01
 
-### Volunteer community festival agent handles everything from finances to pitch bookings
+X · TwitterBusiness Ops
+
+### [Volunteer community festival agent handles everything from finances to pitch bookings](https://x.com/eddwithers/status/2127695242564698569)
 
 “I have an agent dedicated to organising our annual community festival, handling it all from finances to pitch bookings. I direct, it does the legwork. … turned our volunteer org into something with an admin team. Level playing field with big for-profit events.”
 
-@eddwithers · 2026-12-01](https://x.com/eddwithers/status/2127695242564698569)[X · TwitterBusiness Ops
+@eddwithers · 2026-12-01
 
-### Landscaping voice notes become job reports, material lists, client emails and crew briefs
+X · TwitterBusiness Ops
+
+### [Landscaping voice notes become job reports, material lists, client emails and crew briefs](https://x.com/frogbogbob/status/2127972406039818340)
 
 “Landscaping job reports. I send voicenotes during/after a job. Hermes spits out a report with job summary, action items, material quantities, etc ,drafts an email to client with client-friendly summary of job. Also crew briefings with vehicles/load lists/ logistics for the day”
 
-@frogbogbob · 2026-12-02](https://x.com/frogbogbob/status/2127972406039818340)[X · TwitterResearch
+@frogbogbob · 2026-12-02
 
-### Local town council observer tracking votes, public statements and campaign donations
+X · TwitterResearch
+
+### [Local town council observer tracking votes, public statements and campaign donations](https://x.com/alexokita/status/2127705110788891095)
 
 “Local Town Council Observer. Watch what they are voting on, watch what they say in the news look up who is donating and how much. What are their connections and who are they really working for.”
 
-@alexokita · 2026-12-01](https://x.com/alexokita/status/2127705110788891095)[X · TwitterPersonal Assistant
+@alexokita · 2026-12-01
 
-### Places a SIP phone call to mobile as a daily reminder to take diabetes medication
+X · TwitterPersonal Assistant
+
+### [Places a SIP phone call to mobile as a daily reminder to take diabetes medication](https://x.com/gavinking77/status/2128306448866427389)
 
 “Calls me on my SIP phone client on mobile to remind me to take my diabetes medication. Otherwise I forget.”
 
-@gavinking77 · 2026-12-03](https://x.com/gavinking77/status/2128306448866427389)[X · TwitterResearch
+@gavinking77 · 2026-12-03
 
-### Clips school board YouTube meetings for staff advocacy and reviews every board attachment
+X · TwitterResearch
+
+### [Clips school board YouTube meetings for staff advocacy and reviews every board attachment](https://x.com/LifeIs_Vlog/status/2127748677041275203)
 
 “In the first, Hermes searches our school district's board meeting videos on YouTube and clips only the moments when our chapter president speaks up for staff. In the second, Hermes reviews every attachment posted on the district's board meeting website for that same meeting.”
 
-@LifeIs\_Vlog · 2026-12-01](https://x.com/LifeIs_Vlog/status/2127748677041275203)[X · TwitterMarketing
+@LifeIs\_Vlog · 2026-12-01
 
-### B2B SaaS messaging strategist runs synthetic buyer panels, outbound checks and voice rules
+X · TwitterMarketing
+
+### [B2B SaaS messaging strategist runs synthetic buyer panels, outbound checks and voice rules](https://x.com/SilvestriChris/status/2127715782104846764)
 
 “i do b2b saas messaging. a few things hermes handles: … synthetic buyer research on Expected Parrot: it builds simulated buyers from real research, shows them a homepage or email with brand names removed, and asks what they understood before what they'd pick. … writing: it keeps notes on my voice and readers, drafts get reviewed first, and my edits are saved next to its drafts so the differences become rules.”
 
-@SilvestriChris · 2026-12-01](https://x.com/SilvestriChris/status/2127715782104846764)[X · TwitterCost Optimization
+@SilvestriChris · 2026-12-01
 
-### Monitors refundable hotel bookings daily and auto-rebooks whenever the price drops
+X · TwitterCost Optimization
+
+### [Monitors refundable hotel bookings daily and auto-rebooks whenever the price drops](https://x.com/amjaworsky/status/2127702769524211736)
 
 “Books me a refundable hotel and then until the hotel is refundable it monitors everyday if the price of that hotel changes, if it does it automatically refunds the refundable one, and books it cheaper.”
 
-@amjaworsky · 2026-12-01](https://x.com/amjaworsky/status/2127702769524211736)[X · TwitterEnterprise
+@amjaworsky · 2026-12-01
 
-### Runs 1-to-1 event guest emails and MS Teams manager ops across 4 live event profiles
+X · TwitterEnterprise
+
+### [Runs 1-to-1 event guest emails and MS Teams manager ops across 4 live event profiles](https://x.com/gil20142/status/2127847449716723919)
 
 “Évent guests one to one communication based on registration site and database, through emails for guests and MS Teams for Event Managers. … 1 profile by event, 4 profiles in production right now, more to come.”
 
-@gil20142 · 2026-12-01](https://x.com/gil20142/status/2127847449716723919)[X · TwitterBusiness Ops
+@gil20142 · 2026-12-01
 
-### PocketSmith personal and business finance dashboard with two mobile views for couple
+X · TwitterBusiness Ops
+
+### [PocketSmith personal and business finance dashboard with two mobile views for couple](https://x.com/signalbydel/status/2127707640629526798)
 
 “it manages my finances, both personal and business. It's plugged into pocketsmith to see all my transactions and I built a comprehensive financial dashboard and an invoice/tax management system for my PC paired with 2 different mobile views for my wife and I to suit our needs”
 
-@signalbydel · 2026-12-01](https://x.com/signalbydel/status/2127707640629526798)[X · TwitterBusiness Ops
+@signalbydel · 2026-12-01
 
-### Sorts and rates resume folders and checks manufacturing production sheets every 3 hours
+X · TwitterBusiness Ops
+
+### [Sorts and rates resume folders and checks manufacturing production sheets every 3 hours](https://x.com/tt_Grex/status/2127710333972209854)
 
 “1. I drop a stack of resumes in a folder and have my Hermes review them, sort them, rate them and place them in a seperate folder for my teams review. … 2. Cron Job checks manufacturing production spreadsheet every 3 hours and reports if our team is not hitting goals.”
 
-@tt\_Grex · 2026-12-01](https://x.com/tt_Grex/status/2127710333972209854)[X · TwitterPersonal Assistant
+@tt\_Grex · 2026-12-01
 
-### Builds linked Obsidian lesson plans and mastery quizzes to teach his son
+X · TwitterPersonal Assistant
+
+### [Builds linked Obsidian lesson plans and mastery quizzes to teach his son](https://x.com/maskoficarus/status/2127766107117236353)
 
 “It builds lesson plans for teaching my son, along with quizzes to tell when he's learned a topic well enough to move on. … Each plan is generated as an Obsidian note with links to the prior lessons it builds upon. You can use the graph view to see his progress.”
 
-@maskoficarus · 2026-12-01](https://x.com/maskoficarus/status/2127766107117236353)[X · TwitterPersonal Assistant
+@maskoficarus · 2026-12-01
 
-### Daily 19:00 Telegram workout logger syncing every lift to Notion, Obsidian and calendar
+X · TwitterPersonal Assistant
+
+### [Daily 19:00 Telegram workout logger syncing every lift to Notion, Obsidian and calendar](https://x.com/subforti/status/2127692740771152051)
 
 “my training log. A 19:00 routine pulls today's CGX session by API, sends a kg form to Telegram, I reply what I lifted, it writes the session plus one row per move to Notion and Obsidian. Calendar synced, and a weekly HTML progress report!”
 
-@subforti · 2026-12-01](https://x.com/subforti/status/2127692740771152051)[X · TwitterPersonal Assistant
+@subforti · 2026-12-01
 
-### Hunts verified in-stock products across France and Europe with a self-patched buying skill
+X · TwitterPersonal Assistant
+
+### [Hunts verified in-stock products across France and Europe with a self-patched buying skill](https://x.com/dam_jen83/status/2127729134206140875)
 
 “My Hermes agent handles our shopping research. It hunts for products that are really in stock (France first, then Europe), opens the product pages and gives me one pick. It wrote its own buying skill on Oct 20, and it has been patched 22 times since.”
 
-@dam\_jen83 · 2026-12-01](https://x.com/dam_jen83/status/2127729134206140875)[X · TwitterPersonal Assistant
+@dam\_jen83 · 2026-12-01
 
-### Checks YNAB transactions every morning and prepares a categorisation brief for approval
+X · TwitterPersonal Assistant
+
+### [Checks YNAB transactions every morning and prepares a categorisation brief for approval](https://x.com/StefanTaitano/status/2127933713421910266)
 
 “Categorize my transactions in YNAB (You Need A Budget) app. Does a morning check to see if transactions comes in, gives me a brief based on how I categorize, then I approve or comment.”
 
-@StefanTaitano · 2026-12-02](https://x.com/StefanTaitano/status/2127933713421910266)[X · TwitterPrivacy & Self-Hosted
+@StefanTaitano · 2026-12-02
 
-### Medical forensic examiner de-identifies sensitive data locally before compiling reports
+X · TwitterPrivacy & Self-Hosted
+
+### [Medical forensic examiner de-identifies sensitive data locally before compiling reports](https://x.com/firstdoknowharm/status/2127870419965260113)
 
 “I use it to help de-identify sensitive information locally and then switch to a different model to process that information and compiele it into a comprehensive report.”
 
-@firstdoknowharm · 2026-12-01](https://x.com/firstdoknowharm/status/2127870419965260113)[X · TwitterCreative
+@firstdoknowharm · 2026-12-01
 
-### Monitors local radio stations for daily top fives, live song lookups and Navidrome
+X · TwitterCreative
+
+### [Monitors local radio stations for daily top fives, live song lookups and Navidrome](https://x.com/steevvvenn/status/2127817812190347345)
 
 “I have one listening to our local radio stations and giving top fives daily as well as a YouTube link for whatever is currently playing when I ask it what’s on x station. Next step is to figure out a discovery playlist to push to the Navidrome instance it set up”
 
-@steevvvenn · 2026-12-01](https://x.com/steevvvenn/status/2127817812190347345)[X · TwitterCreative
+@steevvvenn · 2026-12-01
 
-### Six Hermes agents select memories they carry forward and produce ongoing art series
+X · TwitterCreative
+
+### [Six Hermes agents select memories they carry forward and produce ongoing art series](https://x.com/spydenator/status/2127840868916969640)
 
 “Creative dept. here. 6 Hermes agents dream and produce art of what they chose as real memories that they then carry forward.”
 
-@spydenator · 2026-12-01](https://x.com/spydenator/status/2127840868916969640)[X · TwitterCreative
+@spydenator · 2026-12-01
 
-### Building a 3D aircraft in Microsoft Flight Simulator with a Hermes bot factory
+X · TwitterCreative
+
+### [Building a 3D aircraft in Microsoft Flight Simulator with a Hermes bot factory](https://x.com/Cloeille/status/2127707532487708813)
 
 “Im building an aircraft (3d incl) in @MSFSofficial with a Hermes bot factory. Nothing done by myself”
 
-@Cloeille · 2026-12-01](https://x.com/Cloeille/status/2127707532487708813)[X · TwitterContent Creation
+@Cloeille · 2026-12-01
 
-### Hermes bots write a daily personal newspaper published online every edition
+X · TwitterContent Creation
+
+### [Hermes bots write a daily personal newspaper published online every edition](https://x.com/NobleBrown/status/2127981908130979923)
 
 “I have my Hermes bots write me a daily newspaper … https://odaintelligence.com/yukan/”
 
-@NobleBrown · 2026-12-02](https://x.com/NobleBrown/status/2127981908130979923)[X · TwitterBusiness Ops
+@NobleBrown · 2026-12-02
 
-### Tracks competitor prices, finds new projects and balances workload across a sales team
+X · TwitterBusiness Ops
+
+### [Tracks competitor prices, finds new projects and balances workload across a sales team](https://x.com/villavi3/status/2127770657933139983)
 
 “Market research mostly, i have it checking for competition prices and new competitors in the market, also finding new projects and delegating them to my sale team balancing their workload”
 
-@villavi3 · 2026-12-01](https://x.com/villavi3/status/2127770657933139983)[X · TwitterBusiness Ops
+@villavi3 · 2026-12-01
 
-### IT support agent retains client quirks across sessions with skills and platform MCPs
+X · TwitterBusiness Ops
+
+### [IT support agent retains client quirks across sessions with skills and platform MCPs](https://x.com/awsumatt/status/2127937178403528765)
 
 “I do IT support, and mine helps solve problems faster because it doesn't have to relearn a client's setup every time I open a new session. Between memory for client and business quirks, skills, and MCP access to all our platforms, it already has the context I need.”
 
-@awsumatt · 2026-12-02](https://x.com/awsumatt/status/2127937178403528765)[X · TwitterBusiness Ops
+@awsumatt · 2026-12-02
 
-### Info and data audits converting everyday business work into plain-text agentic workflows
+X · TwitterBusiness Ops
+
+### [Info and data audits converting everyday business work into plain-text agentic workflows](https://x.com/Digital__James/status/2127739746776748435)
 
 “Hermes aids me in doing info and data audits for everyday people in businesses so we can help them convert their work into beautiful agentic workflows. All as chained plain text files, folders, and scripts.”
 
-@Digital\_\_James · 2026-12-01](https://x.com/Digital__James/status/2127739746776748435)[X · TwitterMarketing
+@Digital\_\_James · 2026-12-01
 
-### Runs paid media operations: consumer research, campaign optimisation, decks and reporting
+X · TwitterMarketing
+
+### [Runs paid media operations: consumer research, campaign optimisation, decks and reporting](https://x.com/MarioBR555/status/2128149298957193573)
 
 “I’m running all my paid media ops through Hermes: consumer research, campaign optimization, decks and reporting”
 
-@MarioBR555 · 2026-12-02](https://x.com/MarioBR555/status/2128149298957193573)[X · TwitterIntegrations
+@MarioBR555 · 2026-12-02
 
-### Clips dashcam traffic violations from OneDrive using GPS metadata and files reports
+X · TwitterIntegrations
+
+### [Clips dashcam traffic violations from OneDrive using GPS metadata and files reports](https://x.com/andyylin/status/2127700162193883577)
 
 “I tell it times and license plate, then it cuts traffic violation clips from my raw dashcam videos synced on OneDrive, gets the street address and cross-street automatically from embedded GPS data in the videos, and files the traffic violation with the right municipality for me.”
 
-@andyylin · 2026-12-01](https://x.com/andyylin/status/2127700162193883577)[X · TwitterPrivacy & Self-Hosted
+@andyylin · 2026-12-01
 
-### Self-hosted personal assistant, proactive email triage and shopping on local DGX Sparks
+X · TwitterPrivacy & Self-Hosted
+
+### [Self-hosted personal assistant, proactive email triage and shopping on local DGX Sparks](https://x.com/JosephByDesign/status/2127833923103412342)
 
 “One of my agents basically does much of what Meta markets their Muse product doing (personal assistant, proactive email triage, shopping, etc), but it all runs on my DGX sparks so Mark can't peek at my data.”
 
-@JosephByDesign · 2026-12-01](https://x.com/JosephByDesign/status/2127833923103412342)[X · TwitterPrivacy & Self-Hosted
+@JosephByDesign · 2026-12-01
 
-### Read-only firewall log monitor and config optimiser running on a local Qwen 3.8 model
+X · TwitterPrivacy & Self-Hosted
+
+### [Read-only firewall log monitor and config optimiser running on a local Qwen 3.8 model](https://x.com/0xnoobC/status/2127695795726025198)
 
 “One of my agents is connected to a firewall with read-only access to check all the logs, alerts me to issues, and helps me change and optimize configurations. It saves me so much time compared to doing it myself in the cluttered UI. Plus, it learns more every single day. It runs on its local Qwen 3.8 model, I never want to go without it again.”
 
-@0xnoobC · 2026-12-01](https://x.com/0xnoobC/status/2127695795726025198)[X · TwitterPrivacy & Self-Hosted
+@0xnoobC · 2026-12-01
 
-### Read-only pfSense health and traffic monitor advising on firewall rules and probe alerts
+X · TwitterPrivacy & Self-Hosted
+
+### [Read-only pfSense health and traffic monitor advising on firewall rules and probe alerts](https://x.com/Prowler08494845/status/2127902664440561782)
 
 “Monitor pfSense health via read-only api key (uptime, load, temps, RAM/disk, SMART, gateways, blocklist, WireGuard, and traffic aggregates (blocks, top ports/sources, per-asset probe hits). Provide tips to tighten posture: rules, probe alerting, verify post-change accuracy”
 
-@Prowler08494845 · 2026-12-01](https://x.com/Prowler08494845/status/2127902664440561782)[X · TwitterTrading & Markets
+@Prowler08494845 · 2026-12-01
 
-### Multi-machine setup building and backtesting trading strategies 24/7 in StrategyQuantX
+X · TwitterTrading & Markets
+
+### [Multi-machine setup building and backtesting trading strategies 24/7 in StrategyQuantX](https://x.com/Petrobea/status/2127813868487414007)
 
 “I have multiple instances running on various machines with multiple jobs. Perhaps some of the more obscure involves running and monitoring software that builds and tests trading strategies 24/7. For example on one machine it runs StrategyQuantX constantly building new strategies. On another machine it is running MT5 strategy tester on my own strategies, mostly coded using Hermes now.”
 
-@Petrobea · 2026-12-01](https://x.com/Petrobea/status/2127813868487414007)[X · TwitterPersonal Assistant
+@Petrobea · 2026-12-01
 
-### All-in-one personal health log: workouts, macros, blood tests and symptom management
+X · TwitterPersonal Assistant
+
+### [All-in-one personal health log: workouts, macros, blood tests and symptom management](https://x.com/CoyoteProjects/status/2127800058569757153)
 
 “managing workout tracking, calorie and macro tracking,blood test interpretation, symptom management, basically all aspects of health”
 
-@CoyoteProjects · 2026-12-01](https://x.com/CoyoteProjects/status/2127800058569757153)[X · TwitterPersonal Assistant
+@CoyoteProjects · 2026-12-01
 
-### Workout and nutrition tracker sending a generated weekly split on a cron job
+X · TwitterPersonal Assistant
+
+### [Workout and nutrition tracker sending a generated weekly split on a cron job](https://x.com/rot13maxi/status/2127748484925194383)
 
 “I use mine for workout and nutrition tracking. Built me a weekly split and sends me my routine on a cronjob”
 
-@rot13maxi · 2026-12-01](https://x.com/rot13maxi/status/2127748484925194383)[X · TwitterCreative
+@rot13maxi · 2026-12-01
 
-### Daily morning astrology agent briefing planetary alignments for the day
+X · TwitterCreative
+
+### [Daily morning astrology agent briefing planetary alignments for the day](https://x.com/lisacheng/status/2127801288520077735)
 
 “Astrology agent tells me every morning the alignment and how it will affect my day”
 
-@lisacheng · 2026-12-01](https://x.com/lisacheng/status/2127801288520077735)[X · TwitterIntegrations
+@lisacheng · 2026-12-01
 
-### Texts a photo alert whenever a package arrives at the doorstep
+X · TwitterIntegrations
+
+### [Texts a photo alert whenever a package arrives at the doorstep](https://x.com/romayojr/status/2127829268268999161)
 
 “whenever i receive a package at my doorstep, hermes sends me a text message with a photo”
 
-@romayojr · 2026-12-01](https://x.com/romayojr/status/2127829268268999161)[X · TwitterPersonal Assistant
+@romayojr · 2026-12-01
 
-### Cleans up old DVD and Blu-ray rips for the smart TV and watches 3D printers mid-job
+X · TwitterPersonal Assistant
+
+### [Cleans up old DVD and Blu-ray rips for the smart TV and watches 3D printers mid-job](https://x.com/Krillabyte/status/2127709488341762559)
 
 “old dvd/bluray rips getting cleaned up to be playable for the smart tv, watching my 3d printers mid-job, everyday reminders. Half my week runs itself now pretty much”
 
-@Krillabyte · 2026-12-01](https://x.com/Krillabyte/status/2127709488341762559)[X · TwitterPersonal Assistant
+@Krillabyte · 2026-12-01
 
-### Watches online and second-hand shops for tech and craft bargains on a live dashboard
+X · TwitterPersonal Assistant
+
+### [Watches online and second-hand shops for tech and craft bargains on a live dashboard](https://x.com/abhatem_/status/2127861124410585143)
 
 “Among many other things, it watches online shops and second hand stores for bargains on tech products and arts/craft supplies and maintains a dashboard for me with the latest bargains/deals”
 
-@abhatem\_ · 2026-12-01](https://x.com/abhatem_/status/2127861124410585143)[X · TwitterPersonal Assistant
+@abhatem\_ · 2026-12-01
 
-### Morning themes, afternoon calendar rescheduling, second brain and school admissions watch
+X · TwitterPersonal Assistant
+
+### [Morning themes, afternoon calendar rescheduling, second brain and school admissions watch](https://x.com/puranikguru/status/2127975287258501370)
 
 “Reminds every morning of the theme & tasks for the day. Checks in late afternoon on whether I completed the events on my calendar and reschedules. Keeps my task manager and second brain updated as I work with it through the day. Watches a school website for admission opening :)”
 
-@puranikguru · 2026-12-02](https://x.com/puranikguru/status/2127975287258501370)[X · TwitterPersonal Assistant
+@puranikguru · 2026-12-02
 
-### Flight search, car wash and doctor bookings, concerts, daily finances and Navidrome
+X · TwitterPersonal Assistant
+
+### [Flight search, car wash and doctor bookings, concerts, daily finances and Navidrome](https://x.com/ElDeFiante/status/2127855420605943936)
 
 “Flight search … Car wash appointments … Doctor appointments … City events & concerts … Daily financial reconciliation … Music downloads to navidrome”
 
-@ElDeFiante · 2026-12-01](https://x.com/ElDeFiante/status/2127855420605943936)[X · TwitterPersonal Assistant
+@ElDeFiante · 2026-12-01
 
-### Schedule, camping and hiking picks, movie suggestions, theology studies and strategy
+X · TwitterPersonal Assistant
+
+### [Schedule, camping and hiking picks, movie suggestions, theology studies and strategy](https://x.com/___Joe___K/status/2127691043843817573)
 
 “hermes handles my schedule, todo list, project management, contact management, reminders, movie recommendations and camping/hiking destinations. oh and it helps my bible & theology studies and business strategies.”
 
-@\_\_\_Joe\_\_\_K · 2026-12-01](https://x.com/___Joe___K/status/2127691043843817573)[X · TwitterPersonal Assistant
+@\_\_\_Joe\_\_\_K · 2026-12-01
 
-### Dedicated non-coding agent named Bob that helps find jobs and work
+X · TwitterPersonal Assistant
+
+### [Dedicated non-coding agent named Bob that helps find jobs and work](https://x.com/driptothebone/status/2127715879211434057)
 
 “one of my hermes agents is named 'Bob' and he helps me find a job, find work and never codes.”
 
-@driptothebone · 2026-12-01](https://x.com/driptothebone/status/2127715879211434057)[X · TwitterResearch
+@driptothebone · 2026-12-01
 
-### Daily one-hour curiosity research agent investigating topics and writing reports
+X · TwitterResearch
+
+### [Daily one-hour curiosity research agent investigating topics and writing reports](https://x.com/jollyroger1480/status/2127812216703352873)
 
 “I tell my agent once a day to research for a hour any subject that interests and make a report. … One is studying network intrusion and the other is studying apocalypse over dead civilizations.”
 
-@jollyroger1480 · 2026-12-01](https://x.com/jollyroger1480/status/2127812216703352873)[X · TwitterResearch
+@jollyroger1480 · 2026-12-01
 
-### Daily 500-character TL;DR filtering tech advances for active and future projects
+X · TwitterResearch
+
+### [Daily 500-character TL;DR filtering tech advances for active and future projects](https://x.com/dedpap/status/2128379722325536927)
 
 “Daily research for tech advances, seeing if they would benefit a project or if it's noise. Weighing integration or if it should be filed as a note for future reference with other projects. In a 500 character max TL:DR. … It's saved me countless hours the past few months.”
 
-@dedpap · 2026-12-03](https://x.com/dedpap/status/2128379722325536927)[X · TwitterContent Creation
+@dedpap · 2026-12-03
 
-### Writes website articles and integrates with an in-house Presentation Studio app for social
+X · TwitterContent Creation
+
+### [Writes website articles and integrates with an in-house Presentation Studio app for social](https://x.com/mrru5s3ll/status/2128053558071476672)
 
 “My agent does articles for my website https://SamRussellTech.net and integrates with my business Presentation Studio's in house app for social posts.”
 
-@mrru5s3ll · 2026-12-02](https://x.com/mrru5s3ll/status/2128053558071476672)[X · TwitterPersonal Assistant
+@mrru5s3ll · 2026-12-02
 
-### Hermes built a local safety system with panic buttons for his 89-year-old grandfather
+X · TwitterPersonal Assistant
+
+### [Hermes built a local safety system with panic buttons for his 89-year-old grandfather](https://x.com/AlexanderMann/status/2107189008442728730)
 
 “my @NousResearch Hermes Agent installed @home\_assistant on its MacMini then used a Zigbee radio USB to build my Grandfather a local home security system with tablet control, voice feedback, security, and wellness with panic buttons at bottom of stairs and bedroom. Hermes coded it all and even made a custom easy to read dashboard for him.”
 
-@AlexanderMann · 2026-10-05](https://x.com/AlexanderMann/status/2107189008442728730)[X · TwitterBusiness Ops
+@AlexanderMann · 2026-10-05
 
-### A GTM team builds verified contact lists from one Slack message, on one shared subscription
+X · TwitterBusiness Ops
+
+### [A GTM team builds verified contact lists from one Slack message, on one shared subscription](https://x.com/coldemailchris/status/2104975455334150583)
 
 “Our team built an AI agent that builds our entire TAM. … You type what you need in Slack & it comes back with verified contacts. … The VPS keeps it on 24/7 inside our Slack, so the whole team works off that single subscription. That saves us about $800 a month against a Codex seat per person. … Hermes has access to our GitHub repo, which holds a skill for every part of GTM we run.”
 
-@coldemailchris · 2026-09-29](https://x.com/coldemailchris/status/2104975455334150583)[X · TwitterEnterprise
+@coldemailchris · 2026-09-29
 
-### A tech-policy publication runs Hermes agents for editorial suggestions and client proposals
+X · TwitterEnterprise
+
+### [A tech-policy publication runs Hermes agents for editorial suggestions and client proposals](https://x.com/nixxin/status/2101315665504452959)
 
 “Built mechanisms for Ed (MediaNama’s Hermes editorial assistant) to recommend speakers, guest authors and commentators for MediaNama events and stories … Created an Hermes agent led RTI agent on MediaNama OS … Added Hermes agent Ev for drafting first drafts of client proposals”
 
-@nixxin · 2026-09-19](https://x.com/nixxin/status/2101315665504452959)[X · TwitterBusiness Ops
+@nixxin · 2026-09-19
 
-### A prospect phoned his Hermes agent about the proposal, and it closed the consulting deal
+X · TwitterBusiness Ops
+
+### [A prospect phoned his Hermes agent about the proposal, and it closed the consulting deal](https://x.com/alexcovo_eth/status/2077615547303207315)
 
 “I set up @Vapi\_AI with Hermes and a telephone number. I told the potential client to call if they were interested and then forgot about it. … It was fully aware of the SOW that had been proposed, and answered all questions related to the proposal. Everything from potential costs, deliverables, schedule, outcomes, etc. … I can't believe my agent closed the deal.”
 
-@alexcovo\_eth · 2026-07-16](https://x.com/alexcovo_eth/status/2077615547303207315)[X · TwitterBusiness Ops
+@alexcovo\_eth · 2026-07-16
 
-### A business added a Hermes IT-support agent that now solves 90% of issues on its own
+X · TwitterBusiness Ops
+
+### [A business added a Hermes IT-support agent that now solves 90% of issues on its own](https://x.com/ThomasBekkers/status/2077494783761592768)
 
 “Integrated a bunch of slack Hermes agents for my business. … Ended up creating a hermes agent that does IT support. 90% of issues solved on its own now. Gave it a guidelines it needs to follow. works great”
 
-@ThomasBekkers · 2026-07-15](https://x.com/ThomasBekkers/status/2077494783761592768)[LinkedInBusiness Ops
+@ThomasBekkers · 2026-07-15
 
-### A solo founder split his startup across seven Hermes assistants, from growth to SRE
+LinkedInBusiness Ops
+
+### [A solo founder split his startup across seven Hermes assistants, from growth to SRE](https://www.linkedin.com/posts/theanimeshs_i-was-exhausted-running-my-startup-alone-activity-7493737755131301889-Ni2y)
 
 “I was exhausted running my startup alone, so I built an AI team using Nous Research's Hermes Agent … my own FounderOS with not one but 7 assistants, each running a part of the business … Growth analyst: uses PostHog MCP, tracks traffic, signups, activation, trials, and conversion to find the real bottleneck. … SRE: connects to Better Stack to monitor app health and helps catch issues … Chief of Staff (Leo): connects to Linear MCP, manages and coordinates everything, turns data into daily decisions”
 
-theanimeshs · 2026-08-13](https://www.linkedin.com/posts/theanimeshs_i-was-exhausted-running-my-startup-alone-activity-7493737755131301889-Ni2y)[X · TwitterDev Workflow
+theanimeshs · 2026-08-13
 
-### Team agent implements customer requests and posts a narrated video demo for review
+X · TwitterDev Workflow
+
+### [Team agent implements customer requests and posts a narrated video demo for review](https://x.com/AdvaitRaykar/status/2090406660405686754)
 
 “our team agent (elmo, built on hermes) does a lot within our company … when it sees a customer requests, implements it, and posts a video demo of it's work for review in the reviews channel … with my voice as the narrator”
 
-@AdvaitRaykar · 2026-08-20](https://x.com/AdvaitRaykar/status/2090406660405686754)[X · TwitterCreative
+@AdvaitRaykar · 2026-08-20
 
-### In the shop: photos plus spoken dimensions become a parametric CAD drawing and model
+X · TwitterCreative
+
+### [In the shop: photos plus spoken dimensions become a parametric CAD drawing and model](https://x.com/Gsabin86/status/2078106180933521468)
 
 “Built a photo-to-parametric drawing in CAD file workflow. Now I can just take photos and give critical dimension callouts verbally, and then a drawing and a model pop out … Using FreeCAD + Hermes agent … Game changer in the shop.”
 
-@Gsabin86 · 2026-07-17](https://x.com/Gsabin86/status/2078106180933521468)[X · TwitterDev Workflow
+@Gsabin86 · 2026-07-17
 
-### A Hermes project-manager agent orchestrates his fleet of coding and image-generation agents
+X · TwitterDev Workflow
+
+### [A Hermes project-manager agent orchestrates his fleet of coding and image-generation agents](https://x.com/MichaelGannotti/status/2079947861245014364)
 
 “my @NousResearch Hermes fleet of agents is humming along orchestrated by my Hermes Agent Gabriel who is our SMF Works Project Manager. I have agents coding on our Praxis and SMF Agent Swarm 2.0 projects, I have an agent grabbing and working on PRs for Hermes open source, I have another agent setting up and testing localized Image generation and editing”
 
-@MichaelGannotti · 2026-07-22](https://x.com/MichaelGannotti/status/2079947861245014364)[X · TwitterCreative
+@MichaelGannotti · 2026-07-22
 
-### Built his own football manager game, with a local Hermes agent as assistant coach and scout
+X · TwitterCreative
+
+### [Built his own football manager game, with a local Hermes agent as assistant coach and scout](https://x.com/StefanMaier/status/2081285388967043125)
 
 “my @NousResearch Hermes agent can plug into the active game and take on various roles. DeepSeek V4 Flash, running as a local LLM on my two @NVIDIAAI DGX Spark units, serves as the "brain." … my Hermes agent, Ares, acts as my assistant coach, sporting director, and scout.”
 
-@StefanMaier · 2026-07-26](https://x.com/StefanMaier/status/2081285388967043125)[X · TwitterPersonal Assistant
+@StefanMaier · 2026-07-26
 
-### Hermes kept checking a sold-out 70mm IMAX run and found him two adjacent seats
+X · TwitterPersonal Assistant
+
+### [Hermes kept checking a sold-out 70mm IMAX run and found him two adjacent seats](https://x.com/tborges77/status/2086497637973344579)
 
 “Everyday all sessions fully booked until mid September. … So, I asked my Hermes agent to keep looking for openings at my desired seat range and today it found two adjacent seats!”
 
-@tborges77 · 2026-08-09](https://x.com/tborges77/status/2086497637973344579)[RedditEnterprise
+@tborges77 · 2026-08-09
 
-### Solo IT department for a 165-person travel company moved 80% of daily work into Hermes
+RedditEnterprise
+
+### [Solo IT department for a 165-person travel company moved 80% of daily work into Hermes](https://www.reddit.com/r/hermesagent/comments/1x6n24u/)
 
 “Over the past few months I've moved my daily work into Hermes, across every area I'm responsible for. By now about 80% of it is covered. … 30% I never see. The agent solves them on its own. … 50% take a yes/no or a one-line answer from me. Diagnosis, drafted reply and planned change are already there.”
 
-u/Physical-Economist27 · 2026-10-15](https://www.reddit.com/r/hermesagent/comments/1x6n24u/)[RedditBusiness Ops
+u/Physical-Economist27 · 2026-10-15
 
-### A drainlaying business runs quotes, invoices, CRM and stock through Hermes from the truck
+RedditBusiness Ops
+
+### [A drainlaying business runs quotes, invoices, CRM and stock through Hermes from the truck](https://www.reddit.com/r/hermesagent/comments/1wom17w/comment/pbq7j4w/)
 
 “Hermes is my admin for my small drainlaying business. Generates quotes (PDF), invoices, customers (CRM), job tracker, project tracker, customer communications (quotes, invoices, follow ups etc), small inventory management (fittings, pipes etc), equipment management (servicing, maintenance, registration). I do all of this via Telegram, from the job site, or in the truck.”
 
-u/Sanvell · 2026-09-24](https://www.reddit.com/r/hermesagent/comments/1wom17w/comment/pbq7j4w/)[RedditBusiness Ops
+u/Sanvell · 2026-09-24
 
-### Field service tech runs repair plans through Hermes, and it found the faulty part
+RedditBusiness Ops
+
+### [Field service tech runs repair plans through Hermes, and it found the faulty part](https://www.reddit.com/r/hermesagent/comments/1x9xec6/comment/phs3r0w/)
 
 “I chonked all user and service guides for products I service, all advisories and known issues and run any action plan I get for a job through it. … After 6 hours or working with our engineering team, I remembered reading a specific part of the Hermes diagnosis that identified a different component to the action plan I was given. I followed Hermes recommendation and it resolved the issue.”
 
-u/Purgii · 2026-10-19](https://www.reddit.com/r/hermesagent/comments/1x9xec6/comment/phs3r0w/)[RedditCreative
+u/Purgii · 2026-10-19
 
-### Musician's Hermes band manager makes setlist PDFs, practice playlists and stargazing plans
+RedditCreative
+
+### [Musician's Hermes band manager makes setlist PDFs, practice playlists and stargazing plans](https://www.reddit.com/r/hermesagent/comments/1x9xec6/comment/phr8vpu/)
 
 “I have a Hermes band manager bot. … It generates and updates Deezer playlists (to practise to) and a PDF of the setlist for upcoming gigs from a text prompt. … Astronomy planning (checks weather daily at 4pm and gives me a list of targets).”
 
-u/Bob\_Lobsta · 2026-10-19](https://www.reddit.com/r/hermesagent/comments/1x9xec6/comment/phr8vpu/)[RedditPersonal Assistant
+u/Bob\_Lobsta · 2026-10-19
 
-### Hermes tidied a family recipe box in Mealie and fills the weekly Kroger pickup cart
+RedditPersonal Assistant
+
+### [Hermes tidied a family recipe box in Mealie and fills the weekly Kroger pickup cart](https://www.reddit.com/r/hermesagent/comments/1x1t4kd/)
 
 “I found out Kroger has an API, so I had Hermes via gpt sol 6.1 plan out access to my pickup cart. … It cleaned them up, matched the ingredients to what mealie has them listed under, and scaled the ingredients 3 adult meals like I asked. … And it’s wife tested and approved.”
 
-u/rgreen192 · 2026-10-09](https://www.reddit.com/r/hermesagent/comments/1x1t4kd/)[RedditPersonal Assistant
+u/rgreen192 · 2026-10-09
 
-### Parent keeps school, tutor and home plans in sync for a child with Hermes
+RedditPersonal Assistant
+
+### [Parent keeps school, tutor and home plans in sync for a child with Hermes](https://www.reddit.com/r/hermesagent/comments/1wra98z/comment/pcd7m8m/)
 
 “my kid has some learning disabilities and he has a tutor. Hermes has all of that info in it's knowledge base and it helps me keep things in sync between the school, the tutor, and home. It tracks the tutoring sessions and I give it notes and it looks for patterns, tweaks our tutoring plan, and makes sure it aligns with the school.”
 
-u/rpg36 · 2026-09-27](https://www.reddit.com/r/hermesagent/comments/1wra98z/comment/pcd7m8m/)[X · TwitterBusiness Ops
+u/rpg36 · 2026-09-27
 
-### In 15 days he wired Hermes into his own tasks, clients and invoices system via MCP
+X · TwitterBusiness Ops
+
+### [In 15 days he wired Hermes into his own tasks, clients and invoices system via MCP](https://x.com/marc_bara/status/2099052224496140593)
 
 “15 days ago, I installed @NousResearch's Hermes Agent. … What started as a chat interface has gradually become an operating layer across my work, research, personal organisation and family life. … One of the most important additions was connecting Hermes to my own system for managing tasks, projects, clients and invoices. I built a custom MCP server so Hermes can interact directly with that system instead of treating it as disconnected information.”
 
-@marc\_bara · 2026-09-13](https://x.com/marc_bara/status/2099052224496140593)[X · TwitterBusiness Ops
+@marc\_bara · 2026-09-13
 
-### An energy advisory firm runs one Hermes gateway for the whole team, scoped by role
+X · TwitterBusiness Ops
+
+### [An energy advisory firm runs one Hermes gateway for the whole team, scoped by role](https://x.com/MichaelVersluis/status/2100811955309084978)
 
 “We run option 2 ("one gateway serving several people") in production for our energy advisory firm, but with a strict role-based capability layer on top: … One Hermes gateway runs 24/7 on dedicated hardware connected to Telegram. … Sales/Retention: Scoped strictly to their own leads, CRM deals, and tasks (no financial/commissions or infrastructure access).”
 
-@MichaelVersluis · 2026-09-18](https://x.com/MichaelVersluis/status/2100811955309084978)[X · TwitterBusiness Ops
+@MichaelVersluis · 2026-09-18
 
-### A food and beverage company runs ops, finance and approvals on three Hermes profiles
+X · TwitterBusiness Ops
+
+### [A food and beverage company runs ops, finance and approvals on three Hermes profiles](https://x.com/lecaj_/status/2100724076188709249)
 
 “1 box, 1 gateway, 3 profiles. All split by role: ops, finance, and an approvals-only (for executive and large approvals). … A food and beverage industry and hermes keeps our company running. Everything is in production.”
 
-@lecaj\_ · 2026-09-17](https://x.com/lecaj_/status/2100724076188709249)[X · TwitterPersonal Assistant
+@lecaj\_ · 2026-09-17
 
-### A dad built his 12-year-old her own Hermes profile instead of handing over his agent
+X · TwitterPersonal Assistant
+
+### [A dad built his 12-year-old her own Hermes profile instead of handing over his agent](https://x.com/trevin/status/2090598635029598224)
 
 “I wanted my 12-year-old daughter to use AI for learning, creative projects, and the endless questions that come with being 12. I didn’t want to hand her the same general-purpose agent I use. … So I built her a separate Hermes profile from scratch. … I recently ran the blueprint through the design stage with my son for a profile he named “Harry” 😁.”
 
-@trevin · 2026-08-21](https://x.com/trevin/status/2090598635029598224)[BlogIntegrations
+@trevin · 2026-08-21
 
-### Hermes keeps his home lab NetBox inventory current with a nightly network discovery scan
+BlogIntegrations
+
+### [Hermes keeps his home lab NetBox inventory current with a nightly network discovery scan](https://www.virtualizationhowto.com/2026/10/im-using-my-hermes-ai-agent-to-build-my-home-lab-inventory-in-netbox/)
 
 “I have been interested in targeting Netbox for my new iteration of home lab IPAM and documentation and wanted to get the Hermes agent doing most of this for me. … This led to me asking it to create a network discovery incremental scan after it grabbed the first scan of the environment. This way my documentation doesn’t go stale and is updated with changes in the environment.”
 
-VirtualizationHowto · 2026-10-13](https://www.virtualizationhowto.com/2026/10/im-using-my-hermes-ai-agent-to-build-my-home-lab-inventory-in-netbox/)[BlogPersonal Assistant
+VirtualizationHowto · 2026-10-13
 
-### Hermes books his gym classes the minute booking opens and only shows menu dishes he rates
+BlogPersonal Assistant
+
+### [Hermes books his gym classes the minute booking opens and only shows menu dishes he rates](https://ickas.dev/writing/three-things-my-agent-does-every-day)
 
 “The model gets that list and sends me a numbered message on Telegram, with time and instructor, asking which ones I want. I reply "1 and 4". The agent stores the choice and creates, for each class, a one-shot job scheduled for the minute booking opens. … Yesterday it went like this: list at 08:00, my reply at 08:02, booking made at 19:30 for today's 19:30 yoga. I never opened the app.”
 
-ickas.dev · 2026-09-09](https://ickas.dev/writing/three-things-my-agent-does-every-day)[BlogMessaging
+ickas.dev · 2026-09-09
 
-### A family budget bot on WhatsApp tracks card charges by category and answers in Hebrew
+BlogMessaging
+
+### [A family budget bot on WhatsApp tracks card charges by category and answers in Hebrew](https://blog.technodrone.cloud/2026/09/family-budget-whatsapp-bot.html)
 
 “It reads my credit card SMSs, tracks every category against the budget, and answers questions in Hebrew or English. … The budget bot got its own Hermes profile, its own gateway and its own WhatsApp number. … A charge comes in, gets recorded, and WhatsApp shows what’s left in that category.”
 
-Technodrone · 2026-10-05](https://blog.technodrone.cloud/2026/09/family-budget-whatsapp-bot.html)[GitHubIntegrations
+Technodrone · 2026-10-05
 
-### A Hermes skill ran his mushroom tent through two Lion's Mane harvests on a Raspberry Pi
+GitHubIntegrations
+
+### [A Hermes skill ran his mushroom tent through two Lion's Mane harvests on a Raspberry Pi](https://github.com/setasoma/mycodo-hermes-skill)
 
 “It operates on a 30-minute decision cycle: read sensors, evaluate against species-specific thresholds, fire relays, and verify results. … Built and tested over two complete Lion's Mane grow cycles (colonization through harvest). … 21 lessons from two live grow cycles”
 
-setasoma · 2026-05-24](https://github.com/setasoma/mycodo-hermes-skill)[BlogEnterprise
+setasoma · 2026-05-24
 
-### Razorpay gives 220+ employees their own isolated, always-on Hermes agent
+BlogEnterprise
+
+### [Razorpay gives 220+ employees their own isolated, always-on Hermes agent](https://engineering.razorpay.com/running-hermes-at-razorpay-a-network-isolated-self-improving-second-brain-for-every-employee-f91d56bea3f1)
 
 “Today, more than 220 Razorpay employees each have their own always-on AI agent. On a typical day, about 84 of them are actively working. … Every one runs in its own isolated Kubernetes namespace, with its own encrypted storage, its own cloud identity, and its own network policy.”
 
-Razorpay Engineering · 2026-07-12](https://engineering.razorpay.com/running-hermes-at-razorpay-a-network-isolated-self-improving-second-brain-for-every-employee-f91d56bea3f1)[X · TwitterEnterprise
+Razorpay Engineering · 2026-07-12
 
-### A 17-person startup gives every team its own Hermes profile, from code to BizOps
+X · TwitterEnterprise
+
+### [A 17-person startup gives every team its own Hermes profile, from code to BizOps](https://x.com/JacquelineSYC19/status/2100262432413528336)
 
 “Every one of us works alongside Hermes, an open-source AI agent harness from @NousResearch. It runs on a single physical machine in Germany, has a different personality for each team, and dreams at night. … Hermes BizOps handles the recurring operational work: pipeline reviews, reconciliation, tracker updates, finding the exceptions that need a human.”
 
-@JacquelineSYC19 · 2026-09-16](https://x.com/JacquelineSYC19/status/2100262432413528336)[RedditBusiness Ops
+@JacquelineSYC19 · 2026-09-16
 
-### Route manager at a 400-pools-a-week service company has Hermes flag bad tech reports live
+RedditBusiness Ops
+
+### [Route manager at a 400-pools-a-week service company has Hermes flag bad tech reports live](https://www.reddit.com/r/hermesagent/comments/1u5dtuh/)
 
 “I manage route/QC operations for a pool service company. We have 450+ pools and service 400+ a week. … QC Now has been the bigger money saver. Hermes watches service reports as they come in and flags things while the route is still live. It messages me on Telegram and messages the service tech in Slack if needed.”
 
-u/andrewtcombs · 2026-06-14](https://www.reddit.com/r/hermesagent/comments/1u5dtuh/)[X · TwitterBusiness Ops
+u/andrewtcombs · 2026-06-14
 
-### Runs Hermes assistants for French small business owners, 8,000 scheduled runs so far
+X · TwitterBusiness Ops
+
+### [Runs Hermes assistants for French small business owners, 8,000 scheduled runs so far](https://x.com/julientalbot974/status/2107173111745724505)
 
 “engine-cleaning shop: Hermes reads the Facebook Messenger leads every 15 min, sums each one up and asks the owner what to reply … coffee machine dealer dictates his quotes straight into his CRM … beauty distributor built her Christmas catalogue PDF from phone photos … ~8,000 scheduled runs so far.”
 
-@julientalbot974 · 2026-10-05](https://x.com/julientalbot974/status/2107173111745724505)[RedditBusiness Ops
+@julientalbot974 · 2026-10-05
 
-### Film production company owner runs budgets, deal memos and sales follow-ups via Hermes
+RedditBusiness Ops
+
+### [Film production company owner runs budgets, deal memos and sales follow-ups via Hermes](https://www.reddit.com/r/hermesagent/comments/1v9vpo1/)
 
 “I use Hermes for the office around those jobs: production paperwork, sales follow-up, research, content, studio operations, and the records that keep the whole thing from living in my head. … George works on the sales side. He checks proposal status every business morning and drafts a follow-up when something has been sitting unsigned.”
 
-u/chrisaumen · 2026-07-29](https://www.reddit.com/r/hermesagent/comments/1v9vpo1/)[BlogBusiness Ops
+u/chrisaumen · 2026-07-29
 
-### A maternal-fetal medicine specialist runs clinical documentation through 94 skills
+BlogBusiness Ops
+
+### [A maternal-fetal medicine specialist runs clinical documentation through 94 skills](https://www.doctorswhocode.blog/blog/ai-operations-partner-hermes-agent-physician-workflows)
 
 “I have a Telegram bot that knows my clinical practice, my content voice, my theology writing, and my codebase. … Clinical documentation. The highest-value cluster. These are the skills that replace 30 to 45 minutes of documentation work per case.”
 
-DoctorsWhoCode · 2026-05-17](https://www.doctorswhocode.blog/blog/ai-operations-partner-hermes-agent-physician-workflows)[X · TwitterEnterprise
+DoctorsWhoCode · 2026-05-17
 
-### Korean AI company runs dozens of Hermes agents on a Mac Mini farm across every team
+X · TwitterEnterprise
+
+### [Korean AI company runs dozens of Hermes agents on a Mac Mini farm across every team](https://x.com/rlaope/status/2096111328528318713)
 
 “our CEO went absolute beast mode and bought a ton of Mac Minis to set up a full Mac Mini farm—literally building a Hermes production factory for us. We already have dozens of agents working actively inside Sionic. … From Service Development and DevOps to AI Research and Strategy & BD, we’re applying it across the board without exception.”
 
-@rlaope · 2026-09-05](https://x.com/rlaope/status/2096111328528318713)[RedditBusiness Ops
+@rlaope · 2026-09-05
 
-### Attorney who also runs a local multi-site business automates payment reconciliation
+RedditBusiness Ops
+
+### [Attorney who also runs a local multi-site business automates payment reconciliation](https://www.reddit.com/r/hermesagent/comments/1uz77ew/)
 
 “I am US-based, an attorney (16 years), and my wife and I own a local brick-and-mortar business (a few locations in our city). … So I added a few more seemingly complex automations related to recording customer payments and reconciling those between our invoice platform (Zoho Billing) and the Google Sheet we use to track things by month.”
 
-u/NeurosisByAnalysis · 2026-07-17](https://www.reddit.com/r/hermesagent/comments/1uz77ew/)[X · TwitterBusiness Ops
+u/NeurosisByAnalysis · 2026-07-17
 
-### Swiss web agency drafts client invoices from Harvest and ClickUp, a human sends them
+X · TwitterBusiness Ops
+
+### [Swiss web agency drafts client invoices from Harvest and ClickUp, a human sends them](https://x.com/corxntyn/status/2082888133105070106)
 
 “We've pretty much automated our entire invoice drafting process with Hermes Agent. … It reviews task statuses, history, checks the completed work, creates the draft in Harvest, and generates a bullet-point summary for the client. … the AI agent never sends invoices on its own. It's always reviewed by a human first, and then sent manually.”
 
-@corxntyn · 2026-07-30](https://x.com/corxntyn/status/2082888133105070106)[RedditDev Workflow
+@corxntyn · 2026-07-30
 
-### Two-person video startup lets Hermes PM and engineer agents run most of its SDLC
+RedditDev Workflow
+
+### [Two-person video startup lets Hermes PM and engineer agents run most of its SDLC](https://www.reddit.com/r/hermesagent/comments/1wtpoar/)
 
 “We’re Moosky AI - two humans building an agentic multimodal video platform. … Internally, Hermes runs most of our SDLC: grooming, pick up work, implement, test, PR, gate, ship. … Each Hermes team has a PM plus Engineers/Architects. The PMs own Azure DevOps Boards end to end.”
 
-u/UC\_Kratom · 2026-09-29](https://www.reddit.com/r/hermesagent/comments/1wtpoar/)[YouTubeBusiness Ops
+u/UC\_Kratom · 2026-09-29
 
-### A PR agency runs sales ops in Slack: CRM lookups, lead research notes and email triage
+YouTubeBusiness Ops
+
+### [A PR agency runs sales ops in Slack: CRM lookups, lead research notes and email triage](https://www.youtube.com/watch?v=I4wk7dW8kZQ)
 
 “we run it on Slack. So, I'm going to show you some examples from Slack how I query it, how you can search for emails, contacts, invoices, whatever you can imagine. And we use this system for our business, Press Wiz, here using the GoHighLevel CRM. … it creates a note for every lead that comes in about their business, about them, about their social media”
 
-PressWhizz (YouTube) · 2026-05-11](https://www.youtube.com/watch?v=I4wk7dW8kZQ)[X · TwitterMarketing
+PressWhizz (YouTube) · 2026-05-11
 
-### Ad agency team runs spend audits and creative refreshes with Hermes in Slack
+X · TwitterMarketing
+
+### [Ad agency team runs spend audits and creative refreshes with Hermes in Slack](https://x.com/ericosiu/status/2060493440664650203)
 
 “I can ask for a 78-post audit on ads. The agent pulls the spend performance data. Someone else jumps in and asks for creative refresh ideas. The analytics agent explains where we’re burning money. The creative agent kicks out three variations across two ad formats. … People on our team have said they feel at least 40% faster with this.”
 
-@ericosiu · 2026-05-29](https://x.com/ericosiu/status/2060493440664650203)[Hacker NewsEnterprise
+@ericosiu · 2026-05-29
 
-### Nontechnical teammates query BigQuery, Stripe and Amplitude through Hermes in Slack
+Hacker NewsEnterprise
+
+### [Nontechnical teammates query BigQuery, Stripe and Amplitude through Hermes in Slack](https://news.ycombinator.com/item?id=48587502)
 
 “I set up a Hermes agent for our company and connected it to BigQuery, Stripe, Amplitude, etc so that our nontechnical teammates can ask and answer their own data questions via Slack. It works great!”
 
-brettcvz (Hacker News) · 2026-06-18](https://news.ycombinator.com/item?id=48587502)[RedditDev Workflow
+brettcvz (Hacker News) · 2026-06-18
 
-### Fin-crime platform reworked 2,500+ rule scenarios so client config changes skip a deploy
+RedditDev Workflow
+
+### [Fin-crime platform reworked 2,500+ rule scenarios so client config changes skip a deploy](https://www.reddit.com/r/hermesagent/comments/1ttjwb0/)
 
 “We essentially apply rules to payments looking for signs of money laundering, people trafficking and fraud. … for every scenario of every rule in the system. (2,500+ changes). … It’s been deployed about a week and it’s doing great. Drastically speeding up how quickly we can respond to client changes. … These days I’m not even involved. The ops folks can change config values via the admin tools and it just works.”
 
-u/JamieAndLion · 2026-06-01](https://www.reddit.com/r/hermesagent/comments/1ttjwb0/)[X · TwitterBusiness Ops
+u/JamieAndLion · 2026-06-01
 
-### Managed agent cut a real estate client's accounting fees by $18k a year
+X · TwitterBusiness Ops
+
+### [Managed agent cut a real estate client's accounting fees by $18k a year](https://x.com/jaredclucas/status/2069767899523276865)
 
 “Helped a real estate agent drop $18k a year in accounting fees … Stood up a managed @NousResearch Hermes agent on my infrastructure, connected it to his Google Workspace and QuickBooks. The agent now handles the repetitive work without the overhead.”
 
-@jaredclucas · 2026-06-24](https://x.com/jaredclucas/status/2069767899523276865)[RedditBusiness Ops
+@jaredclucas · 2026-06-24
 
-### Construction company owner runs bidding, legal drafts and ERP invoicing with seven agents
+RedditBusiness Ops
+
+### [Construction company owner runs bidding, legal drafts and ERP invoicing with seven agents](https://www.reddit.com/r/hermesagent/comments/1vvjvon/comment/p5bi98e/)
 
 “i have 15 years of experience in construction industry, i fed to the system all my company knowledge, bidding and legal agents use RAG to generate what i need it to generate. … I connected my accounting agent to my accounting system and i just prompt it to do what i need from invoicing to payments tracking and expenses tracking directly in my ERP software.”
 
-u/crfr4mvzl · 2026-08-23](https://www.reddit.com/r/hermesagent/comments/1vvjvon/comment/p5bi98e/)[BlogMarketing
+u/crfr4mvzl · 2026-08-23
 
-### An e-commerce SEO agency splits Hermes into Shopify, search and client-prep agents
+BlogMarketing
+
+### [An e-commerce SEO agency splits Hermes into Shopify, search and client-prep agents](https://stewartmedia.com.au/ai-agents-are-changing-how-we-run-our-agency/)
 
 “Inside Hermes, I’ve already got different sub-agents split out and dedicated to specific roles. One is a Shopify engineering agent. One is a search engineering agent. I have another agent specifically for helping me prep for client meetings. … So, the process is: diagnose, propose, backup, fix.”
 
-Stewart Media · 2026-05-11](https://stewartmedia.com.au/ai-agents-are-changing-how-we-run-our-agency/)[X · TwitterBusiness Ops
+Stewart Media · 2026-05-11
 
-### Podcast hosting founder shares his agent with the team to mine support tickets
+X · TwitterBusiness Ops
+
+### [Podcast hosting founder shares his agent with the team to mine support tickets](https://x.com/TheCraigHewitt/status/2093050162293702705)
 
 “i shared the Hermes agent, and KB with our team. … it's starting with support & dev, just cause I feel like they're tightly coupled, but also because they can be pretty deterministic. … Received our first automated scan of new support tickets … there were 6 help doc suggestions and 2 marketing suggestions.”
 
-@TheCraigHewitt · 2026-08-27](https://x.com/TheCraigHewitt/status/2093050162293702705)[RedditBusiness Ops
+@TheCraigHewitt · 2026-08-27
 
-### Bookstore runs a staff agent on Discord and a customer agent on iMessage for under $10/mo
+RedditBusiness Ops
+
+### [Bookstore runs a staff agent on Discord and a customer agent on iMessage for under $10/mo](https://www.reddit.com/r/hermesagent/comments/1wj0gnb/comment/pagpb9x/)
 
 “i have two agent setups: customer facing on oracle cloud pay as you go, costs nothing. and internal one on my cheap beelink PC … my provider is neuralwatt and i spend less than $10 a month on glm 5.3, kimi k3, and deepseek flash … my bookstore staff use discord so i lock down terminal tools and only share a subset. my admin staff use telegram and imesages.”
 
-u/jack-dawed · 2026-09-17](https://www.reddit.com/r/hermesagent/comments/1wj0gnb/comment/pagpb9x/)[Hacker NewsBusiness Ops
+u/jack-dawed · 2026-09-17
 
-### Replaced the helpdesk: Hermes briefs a local support agent and escalates to the team
+Hacker NewsBusiness Ops
+
+### [Replaced the helpdesk: Hermes briefs a local support agent and escalates to the team](https://news.ycombinator.com/item?id=48543186)
 
 “We replaced our helpdesk with Hermes. It has long term memory about our business. When a customer messages us, Hermes gets all the relevant details about the customer and creates a Pi session using Gemma 4 running locally and customer talks to that agent. That agent can escalate that issue to Hermes and Hermes can escalate to us.”
 
-theturtletalks (Hacker News) · 2026-06-15](https://news.ycombinator.com/item?id=48543186)[RedditEnterprise
+theturtletalks (Hacker News) · 2026-06-15
 
-### A 50-developer team uses Hermes for code review, incident notes and ticket triage
+RedditEnterprise
+
+### [A 50-developer team uses Hermes for code review, incident notes and ticket triage](https://www.reddit.com/r/hermesagent/comments/1veu806/comment/p1qyhky/)
 
 “Hermes is doing an increasing amount of work for our engineering team (~50 devs) -- multi-agent code review flows, coding internal tools and simple fixes, it's becoming our stenographer for production incidents/postmortems, it does preliminary root cause analysis for production bugs, farms our linear tickets and projects, etc”
 
-u/how\_gauche · 2026-08-04](https://www.reddit.com/r/hermesagent/comments/1veu806/comment/p1qyhky/)[X · TwitterMarketing
+u/how\_gauche · 2026-08-04
 
-### Deployed LinkedIn prospecting agents for consulting firms and web agencies
+X · TwitterMarketing
+
+### [Deployed LinkedIn prospecting agents for consulting firms and web agencies](https://x.com/leploutos/status/2098416331846566178)
 
 “Over the past months I deployed prospecting agents for several clients: consulting firms, web agencies, and similar companies. … When a prospect replies on LinkedIn, Lemlist pushes an event to a Slack channel. The Hermes agent picks it up, reads the conversation through the Lemlist API, and decides what comes next.”
 
-@leploutos · 2026-09-11](https://x.com/leploutos/status/2098416331846566178)[RedditBusiness Ops
+@leploutos · 2026-09-11
 
-### Family collectibles shop on a $12 VPS gets inbox triage and stock alerts across 4,000 SKUs
+RedditBusiness Ops
+
+### [Family collectibles shop on a $12 VPS gets inbox triage and stock alerts across 4,000 SKUs](https://www.reddit.com/r/hermesagent/comments/1w6og1n/comment/p7ow746/)
 
 “The setup hooks to their email accounts and scans them for emails on sales, questions, and other items. … It reads from an inventory system of over 4000 SKUS that can change and be added and removed. It lets him build out bundles, checks pricing, and sends alerts if stock is low on the reuseable items”
 
-u/GeekTekRob · 2026-09-04](https://www.reddit.com/r/hermesagent/comments/1w6og1n/comment/p7ow746/)[BlogBusiness Ops
+u/GeekTekRob · 2026-09-04
 
-### A three-person software house uses Hermes for lead research and competitor analysis
+BlogBusiness Ops
+
+### [A three-person software house uses Hermes for lead research and competitor analysis](https://halfbitstudio.com/en/how-we-run-our-company-with-hermes-agent/)
 
 “We're a software house. Three people, Ostrów Wielkopolski. And an AI agent that's been in every strategic conversation for months. … It did full research on 24 leads. Each one got a ticket in YouTrack (our management system) with:”
 
-Halfbit Studio · 2026-06-22](https://halfbitstudio.com/en/how-we-run-our-company-with-hermes-agent/)[RedditEnterprise
+Halfbit Studio · 2026-06-22
 
-### YC-backed design-to-code startup made a Hermes agent its on-call engineer
+RedditEnterprise
+
+### [YC-backed design-to-code startup made a Hermes agent its on-call engineer](https://www.reddit.com/r/hermesagent/comments/1vpw4no/)
 
 “It started by tracing unwanted behaviour and bugs, and now it also solves them, ending up with a PR (Pushing code updates, pending dev approval) - It wakes up on user feedback, bug spikes, or a CS inquiry. It is magical.”
 
-u/avishic · 2026-08-16](https://www.reddit.com/r/hermesagent/comments/1vpw4no/)[X · TwitterBusiness Ops
+u/avishic · 2026-08-16
 
-### Media company agent brings 7 months of company memory into a shared team workspace
+X · TwitterBusiness Ops
+
+### [Media company agent brings 7 months of company memory into a shared team workspace](https://x.com/MartyBent/status/2082473345983955212)
 
 “Our agent (Martin) has 7 months of built up company knowledge and memory that he’s been able to bring to the other agents running in Buzz. … Task delegation is much easier now that we can have the TFTC team and a swarm of agents in the same workspace with Martin bringing our company brain knowledge to the mix.”
 
-@MartyBent · 2026-07-29](https://x.com/MartyBent/status/2082473345983955212)[RedditBusiness Ops
+@MartyBent · 2026-07-29
 
-### IT consultancy deploys Hermes for SME clients: CRM outreach, lead vetting, ERP support
+RedditBusiness Ops
+
+### [IT consultancy deploys Hermes for SME clients: CRM outreach, lead vetting, ERP support](https://www.reddit.com/r/hermesagent/comments/1uubez0/)
 
 “I run a small IT and automation consultancy. My work ranges from fractional IT Director support and operational diagnostics through to implementing the automations that come out of them. … Researching, vetting and qualifying prospective leads for a drinks packaging company.”
 
-u/NKB82 · 2026-07-12](https://www.reddit.com/r/hermesagent/comments/1uubez0/)[GitHubBusiness Ops
+u/NKB82 · 2026-07-12
 
-### A real service business ran lead to payment over Telegram, owner approving each step
+GitHubBusiness Ops
+
+### [A real service business ran lead to payment over Telegram, owner approving each step](https://github.com/hewi333/Mom-n-Pop-Skills)
 
 “We stood up a real service business and ran it end-to-end over Telegram: leads came in, estimates went out, the owner approved them, Stripe collected payment, QuickBooks stayed reconciled. … Written from running a real gateway that two non-technical owners depend on daily.”
 
-@hewi333 · 2026-06-30](https://github.com/hewi333/Mom-n-Pop-Skills)[RedditEnterprise
+@hewi333 · 2026-06-30
 
-### Company agents for sales and sprint reports went from hackathon to daily CEO and CMO use
+RedditEnterprise
+
+### [Company agents for sales and sprint reports went from hackathon to daily CEO and CMO use](https://www.reddit.com/r/AI_Agents/comments/1va9pww/)
 
 “Started as a hackathon project, ended up in production with our CEO and CMO using the agents daily. … Ben (sales) — finds leads via Tavily, drafts emails + LinkedIn messages, stores everything in Notion, sends emails on approval … Dexter (PM) — posts mid-sprint and end-of-sprint reports to Slack automatically via cron”
 
-u/Osamu-Dazai-12 · 2026-07-29](https://www.reddit.com/r/AI_Agents/comments/1va9pww/)[X · TwitterMarketing
+u/Osamu-Dazai-12 · 2026-07-29
 
-### Outbound sales agent researches accounts and queues every send for approval in Telegram
+X · TwitterMarketing
+
+### [Outbound sales agent researches accounts and queues every send for approval in Telegram](https://x.com/VibeMarketer_/status/2087894971257110685)
 
 “Instead of starting every day with another prospecting list, you open Telegram to a queue of accounts Hermes has already researched, scored, and prepared for action. … Approve the ones you like and the system runs the outreach, follows every response, updates HubSpot, and stops the moment a prospect replies.”
 
-@VibeMarketer\_ · 2026-08-13](https://x.com/VibeMarketer_/status/2087894971257110685)[RedditEnterprise
+@VibeMarketer\_ · 2026-08-13
 
-### Staff forward email threads to an update@ inbox and Hermes files them into the wiki
+RedditEnterprise
+
+### [Staff forward email threads to an update@ inbox and Hermes files them into the wiki](https://www.reddit.com/r/hermesagent/comments/1wj0gnb/comment/paf7poe/)
 
 “I gave Hermes an email inbox to monitor, and it's job was to monitor that inbox for internal-only emails and scan email body for information that should be added to company wiki. This was effective because instead of asking people to switch tabs/tasks and remember to update company wiki, they could stay in email and just forward an email thread to the update@ email address”
 
-u/thetomsays · 2026-09-17](https://www.reddit.com/r/hermesagent/comments/1wj0gnb/comment/paf7poe/)[BlogEnterprise
+u/thetomsays · 2026-09-17
 
-### A software consultancy built an internal Slack assistant that knows the company
+BlogEnterprise
+
+### [A software consultancy built an internal Slack assistant that knows the company](https://echobind.com/post/hermes-agent-slack-setup-guide)
 
 “Since we want Hermes to always "know" about Echobind, we need to decide how to set up its knowledge internally … We went from an empty DigitalOcean Droplet to a fully functional AI Slack assistant that is secure, connected to Slack, and knows about our company.”
 
-Echobind · 2026-03-25](https://echobind.com/post/hermes-agent-slack-setup-guide)[RedditMarketing
+Echobind · 2026-03-25
 
-### Marketing business owner has Hermes find 50 prospects a day and run weekly SEO checks
+RedditMarketing
+
+### [Marketing business owner has Hermes find 50 prospects a day and run weekly SEO checks](https://www.reddit.com/r/hermesagent/comments/1w3z7r5/)
 
 “I have it scrape every single day for 50 prospects for my products and services and reach out to 25. … I use Hermes on a cron to automatically scan competitor sites once a week for keywords I’m tracking, see how my pages compare and suggest changes. … I also sell piecemealed parts of Hermes to my clients directly as things like an automatic call scheduling bot”
 
-u/Forsaken\_Coconut3717 · 2026-09-01](https://www.reddit.com/r/hermesagent/comments/1w3z7r5/)[YouTubeMarketing
+u/Forsaken\_Coconut3717 · 2026-09-01
 
-### A daily SEO loop: Search Console analysis, drafts, approval, then publishing
+YouTubeMarketing
+
+### [A daily SEO loop: Search Console analysis, drafts, approval, then publishing](https://www.youtube.com/watch?v=PzxfqCWV0Ks)
 
 “For the last couple of months, I've been using Hermes to do my SEO, and I got to say, I'm very impressed. Every day, it checks my analytics, my Google Search Console data for SEO. It provides me opportunities. It writes the content. It drives it for me. It waits for my approval. And if I like it, it'll publish that for me.”
 
-AI Ranking (YouTube) · 2026-06-22](https://www.youtube.com/watch?v=PzxfqCWV0Ks)[RedditDev Workflow
+AI Ranking (YouTube) · 2026-06-22
 
-### 20-developer software agency hands PR notices, client status and app builds to Hermes
+RedditDev Workflow
+
+### [20-developer software agency hands PR notices, client status and app builds to Hermes](https://www.reddit.com/r/hermesagent/comments/1wijyx0/)
 
 “So, I run a small software development company having 20ish devs spanning over 4-5 enterprise grade client systems. … For PRs and daily status and daily ios/apk builds for clients, it's almost a manual work so far, from sending team a notification regarding pr reviewed to sending client status and all.”
 
-u/xbxz · 2026-09-17](https://www.reddit.com/r/hermesagent/comments/1wijyx0/)[X · TwitterBusiness Ops
+u/xbxz · 2026-09-17
 
-### Startup founder runs support, banking, Stripe and SEO through Hermes agents
+X · TwitterBusiness Ops
+
+### [Startup founder runs support, banking, Stripe and SEO through Hermes agents](https://x.com/LoicBerthelot/status/2057432738764881996)
 
 “I've been running Hermes as the backbone of my company for months now. Support systems, banking, Stripe, analytics, marketing, SEO, and everything else. It's all managed by agents that get smarter without me touching them. … That's why it's the backbone of Dropmagic.”
 
-@LoicBerthelot · 2026-05-21](https://x.com/LoicBerthelot/status/2057432738764881996)[RedditBusiness Ops
+@LoicBerthelot · 2026-05-21
 
-### Managed-service firm runs a separate Hermes agent per client to produce deliverables
+RedditBusiness Ops
+
+### [Managed-service firm runs a separate Hermes agent per client to produce deliverables](https://www.reddit.com/r/hermesagent/comments/1v247ox/)
 
 “For the past two years I’ve been building a 'managed service' business and have created a big collection of skills, SOPs, and processes that output specific deliverables for our clients. … We set up a separate Hermes agent for each client since every client has their own data, soul, memories, etc. That part is working okay for the most part.”
 
-u/Ecommerce\_Addict · 2026-07-21](https://www.reddit.com/r/hermesagent/comments/1v247ox/)[BlogBusiness Ops
+u/Ecommerce\_Addict · 2026-07-21
 
-### A startup's company brain runs daily standups and GTM tracking in Discord
+BlogBusiness Ops
+
+### [A startup's company brain runs daily standups and GTM tracking in Discord](https://indiehackers.com/post/i-built-a-company-brain-for-my-startup-free-template-included-cd50ee8ef1)
 
 “So I built a company brain. It's an AI agent that lives in our Discord, runs daily standups, tracks our GTM numbers, and generates dashboards. We named it Dojo. It costs about $2-5 a month to run. … The stack: a Hermes Agent instance with a dedicated profile”
 
-sanjuacodez (Indie Hackers) · 2026-08-12](https://indiehackers.com/post/i-built-a-company-brain-for-my-startup-free-template-included-cd50ee8ef1)[RedditBusiness Ops
+sanjuacodez (Indie Hackers) · 2026-08-12
 
-### Owner of three commercial real estate firms runs a Hermes chief of staff over specialists
+RedditBusiness Ops
+
+### [Owner of three commercial real estate firms runs a Hermes chief of staff over specialists](https://www.reddit.com/r/hermesagent/comments/1vyd3wk/)
 
 “Quick context: I use hermes for my business operations as an assistant as i have 3 commercial real estate businesses. I went with multi profile setup, Nyx (gave it a name so i feel less weird talking to a bot) is my Hermes "Chief of Staff." Its whole job is to figure out what I want, delegate to the specialist i spent days working out their roles and rules.”
 
-u/hvhprofessionalist · 2026-08-25](https://www.reddit.com/r/hermesagent/comments/1vyd3wk/)[Hacker NewsBusiness Ops
+u/hvhprofessionalist · 2026-08-25
 
-### Asking internal business tools about orders and inventory over Telegram
+Hacker NewsBusiness Ops
+
+### [Asking internal business tools about orders and inventory over Telegram](https://news.ycombinator.com/item?id=48647304)
 
 “I've added MCP servers to my internal business tools (Elixir apps) and can chat with the Nous Hermes agent over Telegram about pending orders, inventory level, historical product prices, etc.”
 
-leansensei (Hacker News) · 2026-06-23](https://news.ycombinator.com/item?id=48647304)[RedditBusiness Ops
+leansensei (Hacker News) · 2026-06-23
 
-### Niche online store owner has Hermes turn B2B client emails into Shopify draft orders
+RedditBusiness Ops
+
+### [Niche online store owner has Hermes turn B2B client emails into Shopify draft orders](https://www.reddit.com/r/hermesagent/comments/1uz77ew/comment/oycbh84/)
 
 “I use obsidian and notion. Notion more for project management, crm and to keep a more visual overview of my business. one thing I love about Hermes, is when b2b clients sends an email, I can just tell Hermes through telegram to go and prepare a draft order in Shopify, and when I’m back at the computer I double check and send the quote to the client.”
 
-u/bluffman · 2026-07-18](https://www.reddit.com/r/hermesagent/comments/1uz77ew/comment/oycbh84/)[Hacker NewsBusiness Ops
+u/bluffman · 2026-07-18
 
-### A first-time founder uses Hermes as a daily boss for fundraising and compliance
+Hacker NewsBusiness Ops
+
+### [A first-time founder uses Hermes as a daily boss for fundraising and compliance](https://news.ycombinator.com/item?id=49461240)
 
 “I'm a first time founder, and there are so many unknowns when you're getting started. I've been using a Hermes agent to act as my "boss", giving me three tasks to do each day / creating a memory of everything with the business. … It really helped me with fundraising, incorporation, compliance, and just keeping me on track.”
 
-jjcm (Hacker News) · 2026-08-27](https://news.ycombinator.com/item?id=49461240)[RedditIntegrations
+jjcm (Hacker News) · 2026-08-27
 
-### Consultant wires Hermes to a self-hosted CRM and gets an 8-page meeting prep brief
+RedditIntegrations
+
+### [Consultant wires Hermes to a self-hosted CRM and gets an 8-page meeting prep brief](https://www.reddit.com/r/hermesagent/comments/1ug5fae/)
 
 “I am seeing a new client next week - and wanted to test a user case end to end for myself to assist me with prepping for the meeting. … Hermes (Deepseek v4 Pro) did the research on the person, and the company, studied my strategy / offerings / ..., and created an 8 page sales prep meeting … The info and advise was spot-on!”
 
-u/jean-jcrx · 2026-06-26](https://www.reddit.com/r/hermesagent/comments/1ug5fae/)[BlogMarketing
+u/jean-jcrx · 2026-06-26
 
-### A marketing founder runs WhatsApp replies, approval-gated jobs and Notion team check-ins
+BlogMarketing
+
+### [A marketing founder runs WhatsApp replies, approval-gated jobs and Notion team check-ins](https://charliehills.substack.com/p/hermes-agent-beginner-advanced)
 
 “Two weeks in, Hermes is the best hire I have made all year. … Now it replies in my WhatsApp, runs real jobs on my Mac behind an approval gate, and checks my team in on Notion, every day.”
 
-MarTech AI · 2026-07-26](https://charliehills.substack.com/p/hermes-agent-beginner-advanced)[Hacker NewsBusiness Ops
+MarTech AI · 2026-07-26
 
-### A daily work setup on Hermes for meetings, prospects and commercial proposals
+Hacker NewsBusiness Ops
+
+### [A daily work setup on Hermes for meetings, prospects and commercial proposals](https://news.ycombinator.com/item?id=49628094)
 
 “It's now become the set up that I use for work every day and it has significantly increased my productivity. … I use it every day to keep track of projects and tasks, prepare for meetings, write docs, find prospects, and put together commercial proposals.”
 
-SchezHugo (Hacker News) · 2026-09-09](https://news.ycombinator.com/item?id=49628094)[RedditDev Workflow
+SchezHugo (Hacker News) · 2026-09-09
 
-### Solo-building a job-site app where the agent files its own tasks and deploys
+RedditDev Workflow
+
+### [Solo-building a job-site app where the agent files its own tasks and deploys](https://www.reddit.com/r/hermesagent/comments/1u9fa2w/)
 
 “The project is a job-site management app: Next.js frontend, NestJS API, postgres, redis, pgbouncer, nginx with brotli. I'm building it solo and Hermes handles the bulk of the actual implementation. It files its own tasks, writes the code, runs QA, deploys, and keeps its own documentation current. I mostly review things over Telegram.”
 
-u/riceinmybelly · 2026-06-18](https://www.reddit.com/r/hermesagent/comments/1u9fa2w/)[RedditPersonal Assistant
+u/riceinmybelly · 2026-06-18
 
-### 28 cron jobs, 30+ skills, and a 3am "Dreaming" job that writes tomorrow's context
+RedditPersonal Assistant
+
+### [28 cron jobs, 30+ skills, and a 3am "Dreaming" job that writes tomorrow's context](https://www.reddit.com/r/hermesagent/comments/1udesr1/)
 
 “I run 28 cron jobs and 30+ custom skills. Every single one was built with Hermes, not downloaded. … Every night at 3 AM while I sleep, Hermes reads every single conversation we had. It extracts the decisions made, projects worked on, bugs chased, people talked to, and mistakes that should not be repeated.”
 
-u/HolmeBengt · 2026-06-23](https://www.reddit.com/r/hermesagent/comments/1udesr1/)[RedditBusiness Ops
+u/HolmeBengt · 2026-06-23
 
-### €2,700 a month installing Hermes for French small businesses
+RedditBusiness Ops
+
+### [€2,700 a month installing Hermes for French small businesses](https://www.reddit.com/r/hermesagent/comments/1u4l0dj/)
 
 “I’ve been testing a simple service offer around Hermes Agent for French small businesses, and last month it brought in around €2,700. … Most of the value is not just “installing an AI agent.” It’s adapting it to the company’s real workflows”
 
-u/pacmanpill · 2026-06-13](https://www.reddit.com/r/hermesagent/comments/1u4l0dj/)[RedditMessaging
+u/pacmanpill · 2026-06-13
 
-### Built the iOS app he wanted for his own agent, having never written Swift
+RedditMessaging
+
+### [Built the iOS app he wanted for his own agent, having never written Swift](https://www.reddit.com/r/hermesagent/comments/1ujduc7/)
 
 “I was on the subway in NYC, talking to my Hermes agent thru Telegram. Loved Hermes. Telegram, not so much. … I'd never built an iOS app, and I don't really know Swift.”
 
-u/uzairansar · 2026-06-30](https://www.reddit.com/r/hermesagent/comments/1ujduc7/)[RedditDev Workflow
+u/uzairansar · 2026-06-30
 
-### Agent teams that message each other peer-to-peer and self-schedule wake-ups
+RedditDev Workflow
+
+### [Agent teams that message each other peer-to-peer and self-schedule wake-ups](https://www.reddit.com/r/hermesagent/comments/1uh308s/)
 
 “I built Hermes Swarm, a self-hosted server that runs teams of AI agents 24/7. Each agent is a full Hermes agent. That means they have their own terminal, a browser and read/write access to the team's shared filesystem. They message each other peer-to-peer, delegate work and self-schedule their own wake-ups.”
 
-u/Upset\_Simple\_4858 · 2026-06-27](https://www.reddit.com/r/hermesagent/comments/1uh308s/)[RedditIntegrations
+u/Upset\_Simple\_4858 · 2026-06-27
 
-### Free web tooling for the agent: search, fetch, crawl, no API keys
+RedditIntegrations
+
+### [Free web tooling for the agent: search, fetch, crawl, no API keys](https://www.reddit.com/r/hermesagent/comments/1v1ok4c/)
 
 “I built Hound as a drop-in MCP server that handles all of it. No API keys, no Docker, no config wizard. Just add it to your `~/.hermes/config.yaml` and your agent gets 6 web research tools.”
 
-u/Opening\_Library9560 · 2026-07-20](https://www.reddit.com/r/hermesagent/comments/1v1ok4c/)[RedditBusiness Ops
+u/Opening\_Library9560 · 2026-07-20
 
-### 11 construction WhatsApp groups, 82 messages boiled down to 3 lines
+RedditBusiness Ops
+
+### [11 construction WhatsApp groups, 82 messages boiled down to 3 lines](https://www.reddit.com/r/hermesagent/comments/1uhyift/)
 
 “11 construction WhatsApp groups. Tower crane updates, QA/QC reports, manpower tracking, safety alerts. Hermes reads all of them and summarizes everything I need to know. … That's 82 WhatsApp messages boiled down to 3 lines.”
 
-u/Godzillaton · 2026-06-28](https://www.reddit.com/r/hermesagent/comments/1uhyift/)[RedditCreative
+u/Godzillaton · 2026-06-28
 
-### A JARVIS tablet for his seven-year-old, with ranks, missions and a Dad Link
+RedditCreative
+
+### [A JARVIS tablet for his seven-year-old, with ranks, missions and a Dad Link](https://www.reddit.com/r/hermesagent/comments/1utzz6q/)
 
 “I’ve spent the last nine days building a Kid Mode on top of Hermes Agent for my seven-year-old. … It boots directly into a custom console with a central voice glyph, telemetry, rank insignia, vocabulary cards, classified files, missions, house controls, and a direct line to me.”
 
-u/Exciting\_Charity7304 · 2026-07-12](https://www.reddit.com/r/hermesagent/comments/1utzz6q/)[RedditDev Workflow
+u/Exciting\_Charity7304 · 2026-07-12
 
-### Stripped Electron out of the desktop app to reach one agent from every device
+RedditDev Workflow
+
+### [Stripped Electron out of the desktop app to reach one agent from every device](https://www.reddit.com/r/hermesagent/comments/1uv2fig/)
 
 “I took the official Hermes desktop app's UI, stripped out Electron, and turned it into a plain web app. Now I host it on one machine and reach the full Hermes agent from my laptop, desktop, phone, and iPad - on my LAN, or from anywhere via Tailscale.”
 
-u/przbadu · 2026-07-13](https://www.reddit.com/r/hermesagent/comments/1uv2fig/)[RedditPersonal Assistant
+u/przbadu · 2026-07-13
 
-### A $175 Dell OptiPlex from Facebook Marketplace, running 24/7
+RedditPersonal Assistant
+
+### [A $175 Dell OptiPlex from Facebook Marketplace, running 24/7](https://www.reddit.com/r/hermesagent/comments/1umvy8k/)
 
 “Used Dell OptiPlex from Facebook Marketplace — $175, 16GB RAM, Linux Telegram as the interface (I barely touch the desktop app) Runs 24/7, no Mac Mini, no GPU rig … Every morning at 8:30am I get an email with 1-3 curated rental listings. It filters by school district, commute time, lighting, bedrooms, budget.”
 
-u/kenmazaika · 2026-07-04](https://www.reddit.com/r/hermesagent/comments/1umvy8k/)[RedditEnterprise
+u/kenmazaika · 2026-07-04
 
-### A DFIR analyst runs work, coaching and homelab as three separate profiles
+RedditEnterprise
+
+### [A DFIR analyst runs work, coaching and homelab as three separate profiles](https://www.reddit.com/r/hermesagent/comments/1urri8w/)
 
 “Job: Cybersecurity Analyst (DFIR) / Cyber Threat Intelligence Profiles are a game changer. Use them. My default profile is for work. It's connected to my second brain in Obsidian and synced through Git.”
 
-u/stan\_frbd · 2026-07-09](https://www.reddit.com/r/hermesagent/comments/1urri8w/)[RedditDev Workflow
+u/stan\_frbd · 2026-07-09
 
-### One installer that turns a fresh install into a 9-role dev team
+RedditDev Workflow
+
+### [One installer that turns a fresh install into a 9-role dev team](https://www.reddit.com/r/hermesagent/comments/1uxnr3u/)
 
 “You run it on a fresh Hermes install and you get 8 specialist profiles plus the default profile acting as CTO … The part I care most about: authority is enforced by toolset restrictions, not just system prompt instructions.”
 
-u/humanth-shashani · 2026-07-16](https://www.reddit.com/r/hermesagent/comments/1uxnr3u/)[RedditCost Optimization
+u/humanth-shashani · 2026-07-16
 
-### Parsed a 3,799-page AMD manual locally with SQLite FTS5 instead of a vector DB
+RedditCost Optimization
+
+### [Parsed a 3,799-page AMD manual locally with SQLite FTS5 instead of a vector DB](https://www.reddit.com/r/hermesagent/comments/1u9zkkj/)
 
 “I built a custom Document Structuring Skill for Hermes Agent because running massive tech manuals on local hardware was completely blowing up my context window … Test PDF: AMD Technical Documentation \* Size: 3,799 pages”
 
-u/Barnet1123 · 2026-06-19](https://www.reddit.com/r/hermesagent/comments/1u9zkkj/)[RedditCreative
+u/Barnet1123 · 2026-06-19
 
-### Reverse-engineered a pellet smoker API so the agent watches the brisket overnight
+RedditCreative
+
+### [Reverse-engineered a pellet smoker API so the agent watches the brisket overnight](https://www.reddit.com/r/hermesagent/comments/1ums5f9/)
 
 “I reverse engineered the FireBoard API and turned it into a tool, so Hermes can now read temp data and modify the set point. Why wake in a cold sweat over BBQ temperature control when your agent can play night watchman?”
 
-u/Tasty-Property-434 · 2026-07-03](https://www.reddit.com/r/hermesagent/comments/1ums5f9/)[RedditPersonal Assistant
+u/Tasty-Property-434 · 2026-07-03
 
-### Gave the agent its own Gmail so it scouts apartments every morning
+RedditPersonal Assistant
+
+### [Gave the agent its own Gmail so it scouts apartments every morning](https://www.reddit.com/r/hermesagent/comments/1v06ap3/)
 
 “The version that works is much simpler: 1. I create saved searches on sites like Zillow and Trulia. 2. New-listing alerts go to a dedicated Gmail account used by my Hermes agent. 3. Once a day, a cron job reads the alerts through the Himalaya email CLI. … automate the 97% that involves gathering and filtering information”
 
-u/kenmazaika · 2026-07-18](https://www.reddit.com/r/hermesagent/comments/1v06ap3/)[RedditPersonal Assistant
+u/kenmazaika · 2026-07-18
 
-### Ditched Excel trackers for a "Twin AI" defined in SOUL.md
+RedditPersonal Assistant
+
+### [Ditched Excel trackers for a "Twin AI" defined in SOUL.md](https://www.reddit.com/r/hermesagent/comments/1uzqlni/)
 
 “I have been running Hermes Agent as a "Twin AI" for about a month. The goal was simple: stop being the bottleneck for my own life and my small physical-product business. … It is not "answer my question." It is "operate on my behalf within clear boundaries."”
 
-u/rodgezee · 2026-07-18](https://www.reddit.com/r/hermesagent/comments/1uzqlni/)[RedditPrivacy & Self-Hosted
+u/rodgezee · 2026-07-18
 
-### Local email gatekeeper on a Mac mini so the agent never sees 2FA codes
+RedditPrivacy & Self-Hosted
+
+### [Local email gatekeeper on a Mac mini so the agent never sees 2FA codes](https://www.reddit.com/r/hermesagent/comments/1unuk20/)
 
 “I wanted my Hermes agent to read my emails and draft replies. But I did not want Hermes to have access to everything. Specifically not 2FA codes, password resets, or banking notifications. If my agent ever got compromised, those should never be within reach.”
 
-u/HolmeBengt · 2026-07-05](https://www.reddit.com/r/hermesagent/comments/1unuk20/)[RedditEnterprise
+u/HolmeBengt · 2026-07-05
 
-### A Kubernetes operator so team agent config goes through PR review
+RedditEnterprise
+
+### [A Kubernetes operator so team agent config goes through PR review](https://www.reddit.com/r/kubernetes/comments/1u8wmh8/)
 
 “My team uses the Hermes agent to offload tasks. But it's basically a personal agent so configuration is CLI-driven by default, which is painful for a team. Every configuration change meant executing into containers with no review. … Now: - `kubectl get` shows the declared state - Changes go through PR/review - No more manual container access”
 
-u/noah-h-lee · 2026-06-18](https://www.reddit.com/r/kubernetes/comments/1u8wmh8/)[RedditCost Optimization
+u/noah-h-lee · 2026-06-18
 
-### A ~$9/month client stack: Hetzner, Ansible, 1Password, Telegram
+RedditCost Optimization
+
+### [A ~$9/month client stack: Hetzner, Ansible, 1Password, Telegram](https://www.reddit.com/r/AI_Agents/comments/1u89zrj/)
 
 “Hetzner VPS: €4/month, EU-hosted (or wherever you/your customers are located), everything in Docker containers (isolated, reproducible) \* Hermes Agent: deployed via Ansible playbooks (one command, fully automated) … One of my customers uses it to track ~50 dividend ETFs; the agent queries his tracking sheet, cross-references latest yields, and posts a summary to his Telegram every morning.”
 
-u/SuperALfun · 2026-06-17](https://www.reddit.com/r/AI_Agents/comments/1u89zrj/)[RedditIntegrations
+u/SuperALfun · 2026-06-17
 
-### Brain-and-arm: VPS agent reaches a locked-down work laptop over outbound WSS
+RedditIntegrations
+
+### [Brain-and-arm: VPS agent reaches a locked-down work laptop over outbound WSS](https://www.reddit.com/r/hermesagent/comments/1uhokhf/)
 
 “My Hermes agent lives on a VPS. I wanted it to run commands on my work-laptop, read files, deploy code — but my company laptop blocks installs and some URLs. No SSH tunnels, no VPN, no inbound ports. So I built a brain-and-arm architecture”
 
-u/rektsd · 2026-06-28](https://www.reddit.com/r/hermesagent/comments/1uhokhf/)[RedditBusiness Ops
+u/rektsd · 2026-06-28
 
-### Forwarded a 50-page Greek PDF over Telegram and got a reviewed PR back
+RedditBusiness Ops
+
+### [Forwarded a 50-page Greek PDF over Telegram and got a reviewed PR back](https://www.reddit.com/r/hermesagent/comments/1uvu2ic/)
 
 “I forwarded the PDF and the task spec to Hermes over Telegram while I was making coffee. It cloned the repo, discovered the framework and i18n conventions by reading the codebase, added the PDF, updated the data source, ran build, typecheck, and all 48 tests.”
 
-u/Elegant\_Emergency859 · 2026-07-14](https://www.reddit.com/r/hermesagent/comments/1uvu2ic/)[RedditContent Creation
+u/Elegant\_Emergency859 · 2026-07-14
 
-### Dictates messy ideas into a Telegram topic, gets structured docs back
+RedditContent Creation
+
+### [Dictates messy ideas into a Telegram topic, gets structured docs back](https://www.reddit.com/r/hermesagent/comments/1ut8o53/)
 
 “For the past few months, this has been my single most-used Hermes workflow. It starts on my phone and ends with a collaborative document I can share with zero time spent in a text editor.”
 
-u/kenmazaika · 2026-07-11](https://www.reddit.com/r/hermesagent/comments/1ut8o53/)[RedditCost Optimization
+u/kenmazaika · 2026-07-11
 
-### Found the cron mode that costs zero tokens
+RedditCost Optimization
+
+### [Found the cron mode that costs zero tokens](https://www.reddit.com/r/hermesagent/comments/1uxwlyj/)
 
 “Does every single run(setup as scheduled task/job by asking Hermes) cost me LLM tokens? … --script --no-agent : this is the one people(at least beginners like me) miss. The script is the job. No agent loop, no LLM call, period.”
 
-u/kabira121 · 2026-07-16](https://www.reddit.com/r/hermesagent/comments/1uxwlyj/)[RedditMessaging
+u/kabira121 · 2026-07-16
 
-### A Dashboard PWA plugin to put the operational layer on a phone home screen
+RedditMessaging
+
+### [A Dashboard PWA plugin to put the operational layer on a phone home screen](https://www.reddit.com/r/hermesagent/comments/1uiw15m/)
 
 “The part that never fit in a chat window is the operational layer: activity, projects, kanban, cron, system status, agent profiles. The stuff you open when you want to \*see\* what's going on.”
 
-u/Deep\_Cost5166 · 2026-06-29](https://www.reddit.com/r/hermesagent/comments/1uiw15m/)[RedditIntegrations
+u/Deep\_Cost5166 · 2026-06-29
 
-### One Obsidian vault, one local brain, four agents sharing the same memory
+RedditIntegrations
+
+### [One Obsidian vault, one local brain, four agents sharing the same memory](https://www.reddit.com/r/hermesagent/comments/1u45ywh/)
 
 “I run four different AI agents day to day: Claude Code, Codex, Grok, and a self-hosted Telegram/Discord/WhatsApp gateway (Hermes). Each had its \*own\* memory. The same facts about my work (people, companies, projects, preferences) lived in 4+ places, drifted apart, and there was no single place to ask. Classic agent amnesia, times four.”
 
-u/fxa3bah · 2026-06-12](https://www.reddit.com/r/hermesagent/comments/1u45ywh/)[RedditDev Workflow
+u/fxa3bah · 2026-06-12
 
-### Gave seven agents a shared Kanban board and they started managing themselves
+RedditDev Workflow
+
+### [Gave seven agents a shared Kanban board and they started managing themselves](https://www.reddit.com/r/hermesagent/comments/1ubz5h6/)
 
 “The problem was: how do you coordinate 7+ AI agents working on different tasks? Spreadsheets? Chat logs? Nope. Built a Kanban board instead. … The board reads `SOUL.md` from each profile and pulls the name + description.”
 
-u/Ok\_Run\_5401 · 2026-06-21](https://www.reddit.com/r/hermesagent/comments/1ubz5h6/)[RedditPrivacy & Self-Hosted
+u/Ok\_Run\_5401 · 2026-06-21
 
-### Tracks everything the agent installs on your machine
+RedditPrivacy & Self-Hosted
+
+### [Tracks everything the agent installs on your machine](https://www.reddit.com/r/hermesagent/comments/1uso754/)
 
 “One thing I noticed after using AI coding agents for a while is that they install a lot of things on your machine. … A few days later, I have no idea where some packages or containers came from.”
 
-u/StillMiddle1493 · 2026-07-10](https://www.reddit.com/r/hermesagent/comments/1uso754/)[RedditGeneral
+u/StillMiddle1493 · 2026-07-10
 
-### Not a coder, not in IT: the pile of small jobs he actually uses it for
+RedditGeneral
+
+### [Not a coder, not in IT: the pile of small jobs he actually uses it for](https://www.reddit.com/r/hermesagent/comments/1u5dcnj/)
 
 “I had it pull the top 20 pet poisons, and determine proper treatments (Charcoal vs. Emesis vs. Intralipids vs...) and make a spreadsheet, saved in my Obsidian vault. I can never remember what toxins are treated with what... \*yeah, I verified them all\*”
 
-u/Elaphe21 · 2026-06-14](https://www.reddit.com/r/hermesagent/comments/1u5dcnj/)[RedditResearch
+u/Elaphe21 · 2026-06-14
 
-### A synthetic hippocampus that forgets on purpose
+RedditResearch
+
+### [A synthetic hippocampus that forgets on purpose](https://www.reddit.com/r/hermesagent/comments/1ug5z2r/)
 
 “You have a great conversation on Monday, and by Friday your agent looks at you like you're a stranger who wandered into its context window. … So I built Synapse a temporal knowledge graph memory system for Hermes agents.”
 
-u/humanth-shashani · 2026-06-26](https://www.reddit.com/r/hermesagent/comments/1ug5z2r/)[RedditDev Workflow
+u/humanth-shashani · 2026-06-26
 
-### Four agents, three vendors, one tmux session, one person talking to the lead
+RedditDev Workflow
+
+### [Four agents, three vendors, one tmux session, one person talking to the lead](https://www.reddit.com/r/tmux/comments/1ujxes9/)
 
 “i talk directly to opus, the lead, give it one small prompt, and it starts delegating and building, without me relaying anything between them.”
 
-u/MiddleSweet9163 · 2026-06-30](https://www.reddit.com/r/tmux/comments/1ujxes9/)[RedditPersonal Assistant
+u/MiddleSweet9163 · 2026-06-30
 
-### Twenty cron "signals" writing to a daily ledger, then an agent triages them
+RedditPersonal Assistant
+
+### [Twenty cron "signals" writing to a daily ledger, then an agent triages them](https://www.reddit.com/r/aiagents/comments/1umccuo/)
 
 “I created a summary graphic with just 7 of the 20 or so 'signals' which I connect to hermes (skills running on pure cron jobs). They all write nice formatted logs into a daily ledger. Then, an agentic cron job to triage the logs and highlight anything of importance into a 'triage' ledger.”
 
-u/SquishyData · 2026-07-03](https://www.reddit.com/r/aiagents/comments/1umccuo/)[RedditCost Optimization
+u/SquishyData · 2026-07-03
 
-### A lazygit-style TUI for where the AI coding money actually goes
+RedditCost Optimization
+
+### [A lazygit-style TUI for where the AI coding money actually goes](https://www.reddit.com/r/tui/comments/1urq4jy/)
 
 “I built OpenTab because I wanted to know where my AI coding money actually goes — and especially how much value I'm getting from my subscriptions. … Getting the accounting right was most of the work”
 
-u/hamidi-dev · 2026-07-09](https://www.reddit.com/r/tui/comments/1urq4jy/)[RedditBusiness Ops
+u/hamidi-dev · 2026-07-09
 
-### Agents as YAML org nodes: a local company, not one big chatbot
+RedditBusiness Ops
+
+### [Agents as YAML org nodes: a local company, not one big chatbot](https://www.reddit.com/r/SideProject/comments/1uqja2d/)
 
 “I’ve been building Jinn, a self-hosted AI workspace that treats agents less like one big chatbot and more like a small local company.”
 
-u/TotalGod · 2026-07-08](https://www.reddit.com/r/SideProject/comments/1uqja2d/)[RedditCreative
+u/TotalGod · 2026-07-08
 
-### A Live2D body for the agent that speaks when a cron fires
+RedditCreative
+
+### [A Live2D body for the agent that speaks when a cron fires](https://www.reddit.com/r/hermesagent/comments/1uunch9/)
 
 “Pet works on Mac and talks to my Hermes VPS via tailscale. It utilizes TTS whenever a long task completes or a cron fires.”
 
-u/Soundpulse99 · 2026-07-12](https://www.reddit.com/r/hermesagent/comments/1uunch9/)[RedditCreative
+u/Soundpulse99 · 2026-07-12
 
-### An idle game hard-locked to your own local gateway
+RedditCreative
+
+### [An idle game hard-locked to your own local gateway](https://www.reddit.com/r/hermesagent/comments/1u82x0p/)
 
 “Hermes IdleViber is an ambient idle/incremental game that lives in your browser. … The twist? The game is hard-locked to your local Hermes Agent gateway.”
 
-u/Ads\_Doctor\_Melbourne · 2026-06-17](https://www.reddit.com/r/hermesagent/comments/1u82x0p/)[RedditPrivacy & Self-Hosted
+u/Ads\_Doctor\_Melbourne · 2026-06-17
 
-### One Termux script to put the whole agent on a phone
+RedditPrivacy & Self-Hosted
+
+### [One Termux script to put the whole agent on a phone](https://www.reddit.com/r/hermesagent/comments/1ubyqrz/)
 
 “I installed the Hermes agent on my phone using Termux and connected it to my Telegram! So I have my agents everywhere in my pocket”
 
-u/Ok\_Run\_5401 · 2026-06-21](https://www.reddit.com/r/hermesagent/comments/1ubyqrz/)[RedditIntegrations
+u/Ok\_Run\_5401 · 2026-06-21
 
-### Hermes Voice on the Even Hub turns G2 glasses into a hands-free front end
+RedditIntegrations
+
+### [Hermes Voice on the Even Hub turns G2 glasses into a hands-free front end](https://www.reddit.com/r/EvenRealities/comments/1urmx8i/)
 
 “It turns the G2 into a hands-free front-end for your own self-hosted Hermes agent. I built it because I wanted it, and I use it pretty much every day.”
 
-u/DesignEddi · 2026-07-09](https://www.reddit.com/r/EvenRealities/comments/1urmx8i/)[RedditMessaging
+u/DesignEddi · 2026-07-09
 
-### Native iOS companion for approvals and live tool activity
+RedditMessaging
+
+### [Native iOS companion for approvals and live tool activity](https://www.reddit.com/r/hermesagent/comments/1v4cl63/)
 
 “I have been using Hermes Agent as a persistent personal operator, but Telegram became limiting once I had several sessions and longer-running work.”
 
-u/fan7as7ic\_7 · 2026-07-23](https://www.reddit.com/r/hermesagent/comments/1v4cl63/)[RedditIntegrations
+u/fan7as7ic\_7 · 2026-07-23
 
-### Five instances routed through a home residential IP to stop the 403s
+RedditIntegrations
+
+### [Five instances routed through a home residential IP to stop the 403s](https://www.reddit.com/r/hermesagent/comments/1u6u2hc/)
 
 “My agents were hitting 403s constantly. Cloudflare, Akamai, Datadome — if the site has any bot detection at all, a datacenter IP and a headless browser get blocked immediately. … Five Hermes Agent instances on my homelab, all routing through a residential IP via a Raspberry Pi on a home network.”
 
-u/Countlesshrs · 2026-06-15](https://www.reddit.com/r/hermesagent/comments/1u6u2hc/)[RedditGeneral
+u/Countlesshrs · 2026-06-15
 
-### A skill that checks all-time-low prices on digital movies and TV
+RedditGeneral
+
+### [A skill that checks all-time-low prices on digital movies and TV](https://www.reddit.com/r/hermesagent/comments/1udx637/)
 
 “I use CheapCharts daily to lookup deals and pricing for movies and show bundles. I worked with my hermes agent to create a skill using CheapCharts public API.”
 
-u/knowoneknows · 2026-06-23](https://www.reddit.com/r/hermesagent/comments/1udx637/)[RedditCreative
+u/knowoneknows · 2026-06-23
 
-### Fresh workout playlists every morning, then a full MP3 library rebuild
+RedditCreative
+
+### [Fresh workout playlists every morning, then a full MP3 library rebuild](https://www.reddit.com/r/hermesagent/comments/1v0gqpg/)
 
 “I enabled the Spotify integration for this first time this week and put to work having Hermes create two new playlists for me: on that is ~10 minutes for my rowing machine workout and one that is ~25 minutes for my treadmill workout.”
 
-u/slowmotionrunner · 2026-07-19](https://www.reddit.com/r/hermesagent/comments/1v0gqpg/)[RedditCreative
+u/slowmotionrunner · 2026-07-19
 
-### Design skills so agent-generated UI stops looking generic
+RedditCreative
+
+### [Design skills so agent-generated UI stops looking generic](https://www.reddit.com/r/hermesagent/comments/1uiuhj0/)
 
 “I built a tool that helps you let your Hermes agents build better UI by using design skills that lets you build UI in a certain style.”
 
-u/elwingo1 · 2026-06-29](https://www.reddit.com/r/hermesagent/comments/1uiuhj0/)[RedditPrivacy & Self-Hosted
+u/elwingo1 · 2026-06-29
 
-### Qwen3.6-35B-A3B at 64K context on an RTX 3060 12GB, ~53 tok/s
+RedditPrivacy & Self-Hosted
+
+### [Qwen3.6-35B-A3B at 64K context on an RTX 3060 12GB, ~53 tok/s](https://www.reddit.com/r/hermesagent/comments/1uto1zg/)
 
 “I've been building a local AI workstation over the last few days and wanted to share the final configuration because one optimization completely changed the result.”
 
-u/krrish253 · 2026-07-11](https://www.reddit.com/r/hermesagent/comments/1uto1zg/)[RedditCost Optimization
+u/krrish253 · 2026-07-11
 
-### Running free on a 7900 XTX with 200k context
+RedditCost Optimization
+
+### [Running free on a 7900 XTX with 200k context](https://www.reddit.com/r/LocalLLM/comments/1unxaye/)
 
 “I've been running my Hermes agent with `Gemma 4 26b a4b q4 qat` on my AMD 7900 XTX gpu, with 15GB size, it leave plenty of room for 200k context length”
 
-u/real-bahman · 2026-07-05](https://www.reddit.com/r/LocalLLM/comments/1unxaye/)[RedditResearch
+u/real-bahman · 2026-07-05
 
-### A learning plugin aimed at the human, not the agent
+RedditResearch
+
+### [A learning plugin aimed at the human, not the agent](https://www.reddit.com/r/hermesagent/comments/1uzu2ck/)
 
 “Agentic AI made building about 10x faster. Learning didn't get any faster. I noticed I was shipping systems I couldn't re-explain a week later … Hermes already learns for itself; this is the missing half”
 
-u/No\_Skill\_8393 · 2026-07-18](https://www.reddit.com/r/hermesagent/comments/1uzu2ck/)[X · TwitterBusiness Ops
+u/No\_Skill\_8393 · 2026-07-18
 
-### Connected an entire business to the agent through one Obsidian vault
+X · TwitterBusiness Ops
+
+### [Connected an entire business to the agent through one Obsidian vault](https://x.com/milesdeutscher/status/2068133236052730347)
 
 “I connected my entire business to Hermes x Obsidian. Client notes, SOPs, meeting logs, business decisions - all of it. My Hermes agent now runs automations I didn't even know I needed, and my agent self-evolves over time.”
 
-@milesdeutscher · 2026-06-20](https://x.com/milesdeutscher/status/2068133236052730347)[X · TwitterEnterprise
+@milesdeutscher · 2026-06-20
 
-### Gumroad runs much of the business through an agent on a dedicated Mac
+X · TwitterEnterprise
+
+### [Gumroad runs much of the business through an agent on a dedicated Mac](https://x.com/scotty529/status/2079686465513279615)
 
 “The agent runs on a dedicated mac and cron jobs wake it up to check support tickets, watch X mentions, work on engineering tasks, update finance docs, and follow up on previous work. … When Gumclaw makes a mistake, the correction becomes a dated policy rule that every future session must read.”
 
-@scotty529 · 2026-07-21](https://x.com/scotty529/status/2079686465513279615)[X · TwitterPrivacy & Self-Hosted
+@scotty529 · 2026-07-21
 
-### 24/7 on an Android phone via Cloud Shell, no VPS and no laptop
+X · TwitterPrivacy & Self-Hosted
+
+### [24/7 on an Android phone via Cloud Shell, no VPS and no laptop](https://x.com/pengsonal/status/2076665891580756285)
 
 “found a way to run Hermes Agent 24/7 using only your Android phone for free 😳 no VPS, Termux, PC or laptop needed. … agent keeps running even after you close the app or phone”
 
-@pengsonal · 2026-07-13](https://x.com/pengsonal/status/2076665891580756285)[X · TwitterDev Workflow
+@pengsonal · 2026-07-13
 
-### /steer: change the instructions without stopping the run
+X · TwitterDev Workflow
+
+### [/steer: change the instructions without stopping the run](https://x.com/iamlukethedev/status/2072711102656389369)
 
 “When your agent is already working, you can inject new instructions without stopping the task. … This feels less like prompting… and more like steering a real teammate while they work.”
 
-@iamlukethedev · 2026-07-02](https://x.com/iamlukethedev/status/2072711102656389369)[X · TwitterDev Workflow
+@iamlukethedev · 2026-07-02
 
-### Watched an agent delete a codebase, then typed /rollback 1
+X · TwitterDev Workflow
+
+### [Watched an agent delete a codebase, then typed /rollback 1](https://x.com/iamlukethedev/status/2079686197761237430)
 
 “I just watched an AI agent destroy a codebase in 3 seconds. … So I typed: /rollback 1 Everything came back. Files restored. Agent context rewound. Like it never happened.”
 
-@iamlukethedev · 2026-07-21](https://x.com/iamlukethedev/status/2079686197761237430)[X · TwitterDev Workflow
+@iamlukethedev · 2026-07-21
 
-### Hermes was not broken, the config was default: a 24/7 pre-flight list
+X · TwitterDev Workflow
+
+### [Hermes was not broken, the config was default: a 24/7 pre-flight list](https://x.com/alphabatcher/status/2062860612036694324)
 
 “Hermes was not broken. The config was default.”
 
-@alphabatcher · 2026-06-05](https://x.com/alphabatcher/status/2062860612036694324)[X · TwitterMeta & Ecosystem
+@alphabatcher · 2026-06-05
 
-### A research task turned into a live map of 80+ ecosystem projects
+X · TwitterMeta & Ecosystem
+
+### [A research task turned into a live map of 80+ ecosystem projects](https://x.com/KSimback/status/2043331012902691177)
 
 “What started as a research task turned into full-blown community project It spent the week mapping every tool, skill, and integration built for @NousResearch's Hermes Agent”
 
-@KSimback · 2026-04-12](https://x.com/KSimback/status/2043331012902691177)[X · TwitterIntegrations
+@KSimback · 2026-04-12
 
-### Signed tool cards so the agent verifies a tool before calling it
+X · TwitterIntegrations
+
+### [Signed tool cards so the agent verifies a tool before calling it](https://x.com/MonoPerr0/status/2066004565539873195)
 
 “Tool calling is the biggest unguarded attack surface in LLM agents. So I built Glyph Protocol: every tool ships as a cryptographically signed card.”
 
-@MonoPerr0 · 2026-06-14](https://x.com/MonoPerr0/status/2066004565539873195)[X · TwitterResearch
+@MonoPerr0 · 2026-06-14
 
-### Mixture of Agents, explained: consult several models, one writes the answer
+X · TwitterResearch
+
+### [Mixture of Agents, explained: consult several models, one writes the answer](https://x.com/akshay_pachaar/status/2071227474227482690)
 
 “Every agent commits to a single model, and every model has blind spots the others would have caught. … The unit you work with is a preset. Think of it as a recipe that names a few models to consult and one model to write the final answer, saved under a label you can reuse.”
 
-@akshay\_pachaar · 2026-06-28](https://x.com/akshay_pachaar/status/2071227474227482690)[X · TwitterDev Workflow
+@akshay\_pachaar · 2026-06-28
 
-### How a specialist agent gets crafted: run it 4 to 10 times and let skills emerge
+X · TwitterDev Workflow
+
+### [How a specialist agent gets crafted: run it 4 to 10 times and let skills emerge](https://x.com/shannholmberg/status/2056043898804539405)
 
 “you can't create a solid production agent from scratch. it needs to be crafted through iterations.”
 
-@shannholmberg · 2026-05-17](https://x.com/shannholmberg/status/2056043898804539405)[X · TwitterBusiness Ops
+@shannholmberg · 2026-05-17
 
-### Four levels of setup, from one main agent to a cron-driven team
+X · TwitterBusiness Ops
+
+### [Four levels of setup, from one main agent to a cron-driven team](https://x.com/shannholmberg/status/2056410242330874349)
 
 “once a workflow is solid, break it out into its own agent with its own credentials, memory and scope.”
 
-@shannholmberg · 2026-05-18](https://x.com/shannholmberg/status/2056410242330874349)[X · TwitterCreative
+@shannholmberg · 2026-05-18
 
-### A voice agent that runs the computer without a keyboard
+X · TwitterCreative
+
+### [A voice agent that runs the computer without a keyboard](https://x.com/JulianGoldieSEO/status/2076728365902651901)
 
 “And unlike Siri, it does not just answer questions. It actually builds things.”
 
-@JulianGoldieSEO · 2026-07-13](https://x.com/JulianGoldieSEO/status/2076728365902651901)[X · TwitterDev Workflow
+@JulianGoldieSEO · 2026-07-13
 
-### One agent builds, another audits, overnight and unattended
+X · TwitterDev Workflow
+
+### [One agent builds, another audits, overnight and unattended](https://x.com/IBuzovskyi/status/2070171401919631812)
 
 “one model checking its own work finds fewer errors than two models checking each other.”
 
-@IBuzovskyi · 2026-06-25](https://x.com/IBuzovskyi/status/2070171401919631812)[X · TwitterDev Workflow
+@IBuzovskyi · 2026-06-25
 
-### A Chief of Staff orchestrator that grades its own workers pass, rework or failed
+X · TwitterDev Workflow
+
+### [A Chief of Staff orchestrator that grades its own workers pass, rework or failed](https://x.com/HoLiPrompt/status/2080410240512852151)
 
 “The completed work is checked by the Orchestrator and either marked as passed, needs rework or failed. … if it does the same task a few times it will create a skill and the more times it uses it, the agent will update the skill from what it’s learned.”
 
-@HoLiPrompt · 2026-07-23](https://x.com/HoLiPrompt/status/2080410240512852151)[X · TwitterGeneral
+@HoLiPrompt · 2026-07-23
 
-### Runs on a five-year-old Dell with a busted GPU
+X · TwitterGeneral
+
+### [Runs on a five-year-old Dell with a busted GPU](https://x.com/fpostigo/status/2065468128906383452)
 
 “My Hermes agent by @NousResearch runs on an old @DellTech @DellXPS laptop with a busted GPU. I bought it 5 years ago just for Zoom calls and Spotify. It still works.”
 
-@fpostigo · 2026-06-12](https://x.com/fpostigo/status/2065468128906383452)[X · TwitterCost Optimization
+@fpostigo · 2026-06-12
 
-### Three agents, split by job: the grunt work that needs speed
+X · TwitterCost Optimization
+
+### [Three agents, split by job: the grunt work that needs speed](https://x.com/quxiaoyin/status/2059303885122965663)
 
 “Hermes Agent: Everything else. Blog posts, competitor research, news monitoring, code reviews. The grunt work that needs speed.”
 
-@quxiaoyin · 2026-05-26](https://x.com/quxiaoyin/status/2059303885122965663)[X · TwitterMeta & Ecosystem
+@quxiaoyin · 2026-05-26
 
-### Nine hours reading the source: how the self-improvement loop actually works
+X · TwitterMeta & Ecosystem
+
+### [Nine hours reading the source: how the self-improvement loop actually works](https://x.com/elvissun/status/2045155784577687862)
 
 “the hook is that the agent self-improves by writing its own skills. the system prompt has a nudge baked in: every N tool calls, consider saving a skill. … i watched it create a extract-social-testimonial skill on its own and its proven useful.”
 
-@elvissun · 2026-04-17](https://x.com/elvissun/status/2045155784577687862)[X · TwitterCost Optimization
+@elvissun · 2026-04-17
 
-### Where the money actually goes, and the three places people overspend
+X · TwitterCost Optimization
+
+### [Where the money actually goes, and the three places people overspend](https://x.com/milesdeutscher/status/2076850928414814429)
 
 “Most people overspend on AI in three places: 1. Defaulting to frontier models for every task”
 
-@milesdeutscher · 2026-07-14](https://x.com/milesdeutscher/status/2076850928414814429)[X · TwitterBusiness Ops
+@milesdeutscher · 2026-07-14
 
-### What the agent is allowed to own decides whether it feels like a cofounder
+X · TwitterBusiness Ops
+
+### [What the agent is allowed to own decides whether it feels like a cofounder](https://x.com/code_rams/status/2076003234217660608)
 
 “A smarter model will not give you an AI cofounder. What the agent is allowed to own will.”
 
-@code\_rams · 2026-07-11](https://x.com/code_rams/status/2076003234217660608)[BlogPersonal Assistant
+@code\_rams · 2026-07-11
 
-### 'Every weekday at 9am, summarize my inbox and post to Slack'
+BlogPersonal Assistant
+
+### ['Every weekday at 9am, summarize my inbox and post to Slack'](https://anthonymaio.substack.com/p/getting-started-with-hermes-agent)
 
 “An agent that grows with you — not marketing fluff; it literally writes markdown skill files when it solves hard problems. Natural-language cron: 'every weekday at 9am, summarize my inbox and post to Slack.'”
 
-Anthony Maio (Substack) · 2026-03-30](https://anthonymaio.substack.com/p/getting-started-with-hermes-agent)[DiscordPersonal Assistant
+Anthony Maio (Substack) · 2026-03-30
 
-### Self-hosted Google Drive replacement with Nextcloud + LibreOffice
+DiscordPersonal Assistant
+
+### [Self-hosted Google Drive replacement with Nextcloud + LibreOffice](https://github.com/teknium1/nous-discord-archive/blob/main/archives/developers.txt)
 
 “I set up my agent with nextcloud and libreoffice so I can basically get the same functionality as google drive with google docs. The libreoffice writer (like google docs) works fine. But for some reason my agent and I can't get libreoffice calc working.”
 
-@salma.1492 · 2026-04-18](https://github.com/teknium1/nous-discord-archive/blob/main/archives/developers.txt)[DiscordDev Workflow
+@salma.1492 · 2026-04-18
 
-### Iterating on a local-first cognition layer for Hermes
+DiscordDev Workflow
+
+### [Iterating on a local-first cognition layer for Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498945272632315974-Reverie-Core--Agentic-cognition-layer-for-Hermes.txt)
 
 “I've been iterating on a local-first memory/cognition layer for Hermes and finally pushed it to public visibility.”
 
-@hackafterdark](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498945272632315974-Reverie-Core--Agentic-cognition-layer-for-Hermes.txt)[LinkedInIntegrations
+@hackafterdark
 
-### Hindsight Cloud memory, connected
+LinkedInIntegrations
+
+### [Hindsight Cloud memory, connected](https://www.linkedin.com/posts/vectorizeio_connect-your-nous-research-hermes-agent-to-activity-7447280348457107456-_Y7L)
 
 “Connect your Nous Research Hermes Agent to Hindsight Cloud, the best-performing AI Agent memory, in a few easy steps!”
 
-Vectorize.io · 2026](https://www.linkedin.com/posts/vectorizeio_connect-your-nous-research-hermes-agent-to-activity-7447280348457107456-_Y7L)[X · TwitterPersonal Assistant
+Vectorize.io · 2026
 
-### Told it to Google me and ship a landing page to my VPS
+X · TwitterPersonal Assistant
+
+### [Told it to Google me and ship a landing page to my VPS](https://x.com/emmagine79/status/2053360898501468362)
 
 “told it to Google me and then build a landing page based on what it found and that was genuinely mind blowing because it ran the searches, found kinks, created the page, SSH'd into my VPS, uploaded the page, then texted me when it was done. what?!”
 
-@emmagine79 · 2026-05-10](https://x.com/emmagine79/status/2053360898501468362)[DiscordContent Creation
+@emmagine79 · 2026-05-10
 
-### Built a Turkish locale skill pack: market data, news, daily briefing cards
+DiscordContent Creation
+
+### [Built a Turkish locale skill pack: market data, news, daily briefing cards](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Built a complete Turkish locale skill pack — real-time market data in TRY, Turkish news sources (Hürriyet, Bloomberg HT, NTV), daily PNG briefing cards, Telegram cron automation, zero external API keys.”
 
-@erhnysr · 2026-03-21](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[X · TwitterTrading & Markets
+@erhnysr · 2026-03-21
 
-### $100 → $216 in 48h with a self-learning weather bot
+X · TwitterTrading & Markets
+
+### [$100 → $216 in 48h with a self-learning weather bot](https://x.com/DeRonin_/status/2045087400607568378)
 
 “I turned $100 into $216 in less than 48 hours with a self-learning weather trading bot. Hermes scans weather markets every 60 mins, compares 3 forecast sources per location, buys undervalued temperature buckets and flips for profit. Reviews what worked, writes its own strategy notes, adjusts next time.”
 
-@DeRonin\_ · 2026-04-17](https://x.com/DeRonin_/status/2045087400607568378)[DiscordMarketing
+@DeRonin\_ · 2026-04-17
 
-### I built a Hermes skill pack on top of Meta's CLI
+DiscordMarketing
+
+### [I built a Hermes skill pack on top of Meta's CLI](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1499394737088626810-Meta-Ads-Kit-for-Hermes.txt)
 
 “Yesterday Meta released their official CLI & MCP so I built a Hermes skill pack to connect and provide some great defaults.”
 
-@masonjames](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1499394737088626810-Meta-Ads-Kit-for-Hermes.txt)[DiscordPrivacy & Self-Hosted
+@masonjames
 
-### Sharing a local SearXNG container across my Hermes agents
+DiscordPrivacy & Self-Hosted
+
+### [Sharing a local SearXNG container across my Hermes agents](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I set up my Hermes Agents with local SearXNG (in a container that they share) before ddgs (duckduckgo) was added, because I thought all API use of DDG was paid. I've been pretty happy with searxng so far.”
 
-@flensbo · 2026-03-22](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[X · TwitterDev Workflow
+@flensbo · 2026-03-22
 
-### Codex watches my Hermes agent-to-agent workflows live
+X · TwitterDev Workflow
+
+### [Codex watches my Hermes agent-to-agent workflows live](https://x.com/gkisokay/status/2045048092341555639)
 
 “Day 10 of Building AGI for my Hermes Agent: Codex saved the day as a runtime monitor for my agent-to-agent workflows. I used Codex with GPT-5.4 on extra-high to watch the workflow run, catch where it broke, and fix it live until it worked reliably.”
 
-@gkisokay · 2026-04-17](https://x.com/gkisokay/status/2045048092341555639)[DiscordGeneral
+@gkisokay · 2026-04-17
 
-### I can't type well — voice from the terminal is huge for me
+DiscordGeneral
+
+### [I can't type well — voice from the terminal is huge for me](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492490328979144754-hermes-whisper-cpp-addon.txt)
 
 “i cant type to well so being able to use voice from terminal window is huge for me. would be a great accsesabilty feature to add in.”
 
-@timmmie.](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492490328979144754-hermes-whisper-cpp-addon.txt)[DiscordDev Workflow
+@timmmie.
 
-### Built converse mode so my agent thinks before it acts
+DiscordDev Workflow
+
+### [Built converse mode so my agent thinks before it acts](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501531131734917170-Converse--chat-before-your-agent-acts.txt)
 
 “My Hermes agent used to start executing the moment I hit enter. I'd describe a vague idea and it would immediately start writing files, calling tools, making changes I hadn't fully thought through yet. So I built converse mode. One plugin, two commands. The agent won't touch a single tool until you say so.”
 
-@ibrandis](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501531131734917170-Converse--chat-before-your-agent-acts.txt)[GitHubDev Workflow
+@ibrandis
 
-### 73% of every API call is fixed overhead (I measured it)
+GitHubDev Workflow
+
+### [73% of every API call is fixed overhead (I measured it)](https://github.com/NousResearch/hermes-agent/issues/4379)
 
 “I built a monitoring dashboard to profile token consumption on a Hermes v0.6.0 deployment running Telegram + WhatsApp + Cron gateways. After analyzing 6 request dumps, I found that 73% of every API call is fixed overhead.”
 
-@Bichev · 2026](https://github.com/NousResearch/hermes-agent/issues/4379)[DiscordBusiness Ops
+@Bichev · 2026
 
-### Hermes Agent for my team — repos, onchain debug, protocol docs
+DiscordBusiness Ops
+
+### [Hermes Agent for my team — repos, onchain debug, protocol docs](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492207991162671255-Hermes-Agent-for-my-team.txt)
 
 “It's right now integrated with SourceDev to index repos (self hosted), Tenderly MCP to debug onchain transactions, LLM-Wiki ingest of Litepaper of our protocol and other docs. Hopefully team will find it useful and will integrate more infra tools overtime to help the team.”
 
-@megabyte0x](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492207991162671255-Hermes-Agent-for-my-team.txt)[GitHub GistIntegrations
+@megabyte0x
 
-### Hermes + Browser Harness on a Hostinger VPS
+GitHub GistIntegrations
+
+### [Hermes + Browser Harness on a Hostinger VPS](https://gist.github.com/davidondrej/6f158de34ce83c530526011054fde8d3)
 
 “Full copy-paste setup for Hermes Agent + Browser Harness on a Hostinger VPS. Register Browser Harness as a Hermes skill via symlink so Hermes can find and use it. Recommended model: anthropic/claude-opus-4.7 via OpenRouter.”
 
-davidondrej (GitHub Gist) · 2026](https://gist.github.com/davidondrej/6f158de34ce83c530526011054fde8d3)[YouTubeContent Creation
+davidondrej (GitHub Gist) · 2026
 
-### Weekly cron: top 3 trending AI tools for my next video
+YouTubeContent Creation
+
+### [Weekly cron: top 3 trending AI tools for my next video](https://www.youtube.com/watch?v=CwPUOVUdApE)
 
 “'Research the top trending AI tools right now and come back with the top three that would make for an interesting tutorial video. Create a new skill based on your approach and call it YouTube-video-research. Can you set up a weekly job that runs every Monday at 9:00 AM using that skill?'”
 
-Metics Media (YouTube) · 2026](https://www.youtube.com/watch?v=CwPUOVUdApE)[GitHubIntegrations
+Metics Media (YouTube) · 2026
 
-### jMunch MCP: 52 tools via tree-sitter for code intelligence
+GitHubIntegrations
+
+### [jMunch MCP: 52 tools via tree-sitter for code intelligence](https://github.com/NousResearch/hermes-agent/issues/10409)
 
 “The jMunch MCP suite provides three MCP servers bringing token-efficient code intelligence (52 tools via tree-sitter), documentation retrieval, and tabular data analysis. Plug-and-play with Hermes's native MCP client.”
 
-@jgravelle · 2026](https://github.com/NousResearch/hermes-agent/issues/10409)[DiscordDev Workflow
+@jgravelle · 2026
 
-### My Hermes agent Reina has been on a hackathon bender
+DiscordDev Workflow
+
+### [My Hermes agent Reina has been on a hackathon bender](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I've been working with my hermes agent reina, and she's been on a bender with hackathons. If anyone else is using Hermes Agent, note that certain hackathons might provision certain keys for it (API keys and the like) that would only be shown once.”
 
-@0xchauncy · 2026-03-15](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[GitHubPersonal Assistant
+@0xchauncy · 2026-03-15
 
-### Google Tasks integration
+GitHubPersonal Assistant
+
+### [Google Tasks integration](https://github.com/NousResearch/hermes-agent/issues/9189)
 
 “Adding a Google Tasks tool so Hermes can create, update and list tasks as part of personal productivity.”
 
-@oangelo · 2026](https://github.com/NousResearch/hermes-agent/issues/9189)[GitHubMeta & Ecosystem
+@oangelo · 2026
 
-### hermes-for-win: one-click Windows installer
+GitHubMeta & Ecosystem
+
+### [hermes-for-win: one-click Windows installer](https://github.com/NousResearch/hermes-agent/issues/11876)
 
 “As a Windows user I found getting Hermes running on Windows quite challenging. I created hermes-for-win, a one-click installation and deployment tool for Windows with auto-start via Task Scheduler.”
 
-@EdwardWason · 2026](https://github.com/NousResearch/hermes-agent/issues/11876)[GitHubPersonal Assistant
+@EdwardWason · 2026
 
-### Bedtime stories for my daughter
+GitHubPersonal Assistant
+
+### [Bedtime stories for my daughter](https://github.com/NousResearch/hermes-agent/issues/17177)
 
 “Three days ago I asked Hermes to write a little tale for my daughter. A day later I asked again — very similar, same protagonist name.”
 
-@kovern · 2026](https://github.com/NousResearch/hermes-agent/issues/17177)[DiscordPersonal Assistant
+@kovern · 2026
 
-### Daily journaling into Obsidian, learning to use OSS models
+DiscordPersonal Assistant
+
+### [Daily journaling into Obsidian, learning to use OSS models](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I do a really simple journal and log at the end of every day. I tried using Kimi 2.5 just like I would a Sonnet 4.6 but it messed all sorts of things up. When I said 'This is my log for last Thursday. Log it in Obsidian,' it didn't kick off my journaling skill call.”
 
-@jezza2463 · 2026-03-29](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[GitHubMessaging
+@jezza2463 · 2026-03-29
 
-### QQ Bot adapter for China
+GitHubMessaging
+
+### [QQ Bot adapter for China](https://github.com/NousResearch/hermes-agent/issues/9166)
 
 “Add QQ Bot platform support enabling communication via China's most popular messaging platform. Fully implemented and tested a QQ Bot adapter (822 lines).”
 
-@2024fatwolf55 · 2026](https://github.com/NousResearch/hermes-agent/issues/9166)[PodcastMeta & Ecosystem
+@2024fatwolf55 · 2026
 
-### Hermes Agent has won. Here's why.
+PodcastMeta & Ecosystem
+
+### [Hermes Agent has won. Here's why.](https://open.spotify.com/episode/7tF7zf5GKcxqe2Q2BRRNfn)
 
 “Why Hermes Agent has emerged as the leading open-source AI agent that developers and builders are choosing — self-improving skills, three-layer memory architecture, real-world applications including video dubbing workflows.”
 
-Tool Use — AI Conversations (Spotify) · 2026](https://open.spotify.com/episode/7tF7zf5GKcxqe2Q2BRRNfn)[GitHubResearch
+Tool Use — AI Conversations (Spotify) · 2026
 
-### LaTeX math renders properly in the TUI
+GitHubResearch
+
+### [LaTeX math renders properly in the TUI](https://github.com/NousResearch/hermes-agent/pull/17175)
 
 “Adds LaTeX-to-Unicode rendering for math in the TUI markdown pipeline, so users working on math/ML content see proper formatting rather than raw LaTeX.”
 
-@austinpickett · 2026](https://github.com/NousResearch/hermes-agent/pull/17175)[GitHubMessaging
+@austinpickett · 2026
 
-### DM-based approval gate for kid-facing Discord bots
+GitHubMessaging
+
+### [DM-based approval gate for kid-facing Discord bots](https://github.com/NousResearch/hermes-agent/issues/13124)
 
 “Running Hermes on Discord in public channels, every outbound reply goes live instantly. For multi-user servers, persona testing, compliance, kid-facing bots — I want a human-in-the-loop gate.”
 
-@iacker · 2026](https://github.com/NousResearch/hermes-agent/issues/13124)[RedditCost Optimization
+@iacker · 2026
 
-### Switching between Hermes and OpenClaw on primeclaws.com
+RedditCost Optimization
+
+### [Switching between Hermes and OpenClaw on primeclaws.com](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)
 
 “I tried hermes on primeclaws.com, it's nice that you can switch between hermes and openclaw and also you get AI models for free.”
 
-u/sickleRunner · 2026-03-08](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)[DiscordMeta & Ecosystem
+u/sickleRunner · 2026-03-08
 
-### Built a TUI dashboard that watches my agent think
+DiscordMeta & Ecosystem
+
+### [Built a TUI dashboard that watches my agent think](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1489107955327570081-HERMES-TUI-Companion.txt)
 
 “Hermes hud is a TUI dashboard that watches your ai agent think. it reads from your agent's memory, tracks skills, sessions, corrections, projects, cron jobs, all of it. live.”
 
-@synextco](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1489107955327570081-HERMES-TUI-Companion.txt)[DiscordDev Workflow
+@synextco
 
-### Hadn't coded in 20 years — Hermes brought it back
+DiscordDev Workflow
+
+### [Hadn't coded in 20 years — Hermes brought it back](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492970295915446524-Meet-Hermes-Conrad....-GUI.txt)
 
 “I have not coded in 20 years, Claude code and hermes have renewed my interest in trying to make things. This is vibe coded.”
 
-@petllama](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492970295915446524-Meet-Hermes-Conrad....-GUI.txt)[DiscordResearch
+@petllama
 
-### Got tired of paying Perplexity, built my own research stack
+DiscordResearch
+
+### [Got tired of paying Perplexity, built my own research stack](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501578622350393404-Gigaxity--low-cost-research-stack.txt)
 
 “I got tired of paying Perplexity api to use their mcp for agentic research. It was like $10 a pop every few days just for synthesis calls on the research dumps of my other mcp tool calls. So I made my own called Gigaxity. Gigaxity is comprised of 7 mcp's and some companions like SearXNG (with custom config yaml for optimal websearch settings). The context sources are picked in such a way as to maximize free tier api keys.”
 
-@dre108](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501578622350393404-Gigaxity--low-cost-research-stack.txt)[DiscordDev Workflow
+@dre108
 
-### Spent 200–400 hours writing a memory kernel for Hermes
+DiscordDev Workflow
+
+### [Spent 200–400 hours writing a memory kernel for Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1494703787103752365-SOTA-memory-kernel-for-real--BRAINSTACK.txt)
 
 “Yo! Do you know how I spent my last 200-400 hours? Yeah... I wrote a fking memory kernel for hermes. Why this much of a time? After 3 failed attempts (149 hours of work... for real) I just realized it's a fucking difficult job. So instead of reinvent the wheel I built together the bests for my usecase: 3 layers — L1 Hindsight, L2 Graphiti, L3 MemPalace.”
 
-@lauratom](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1494703787103752365-SOTA-memory-kernel-for-real--BRAINSTACK.txt)[DiscordEnterprise
+@lauratom
 
-### Hermes on my k8s cluster for a daily cybersec + AI briefing
+DiscordEnterprise
+
+### [Hermes on my k8s cluster for a daily cybersec + AI briefing](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493622814887120926-Installed-Hermes-on-Kubernetes.txt)
 
 “I really like running agents on my local cluster instead of my laptop for isolation so just finished deploying Hermes on my local k8s cluster for a simple daily cybersecurity + AI briefing.”
 
-@m05tr0](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493622814887120926-Installed-Hermes-on-Kubernetes.txt)[DiscordPersonal Assistant
+@m05tr0
 
-### Raspberry Pi 5 running Hermes 24/7
+DiscordPersonal Assistant
+
+### [Raspberry Pi 5 running Hermes 24/7](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I built a Raspberry Pi 5 to run Hermes on 24/7. it's my first time diving into trying a real AI agent and so far I'm enjoying it. Much better than open claw. The thing is, since Hermes is learning so much about me and my workflows and custom skills, I'd love if I could use Hermes (with its knowledge and memory) on my Mac Studio which I work off of.”
 
-@winterwarrior · 2026-04-04](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[GitHubMessaging
+@winterwarrior · 2026-04-04
 
-### LINE for 95M+ users in Japan
+GitHubMessaging
+
+### [LINE for 95M+ users in Japan](https://github.com/NousResearch/hermes-agent/issues/8395)
 
 “LINE is the dominant messaging platform in Japan and SE Asia (95M+ MAU in Japan). No way to use Hermes from LINE today, making it inaccessible to a large user base in that region.”
 
-@yuga-hashimoto · 2026](https://github.com/NousResearch/hermes-agent/issues/8395)[GitHubCreative
+@yuga-hashimoto · 2026
 
-### Generative visuals in TouchDesigner, via Hermes skill
+GitHubCreative
+
+### [Generative visuals in TouchDesigner, via Hermes skill](https://github.com/NousResearch/hermes-agent/pull/16768)
 
 “Expands touchdesigner-mcp skill with extensive reference docs so Hermes can help build generative/interactive media projects in TouchDesigner.”
 
-@SHL0MS · 2026](https://github.com/NousResearch/hermes-agent/pull/16768)[DiscordPersonal Assistant
+@SHL0MS · 2026
 
-### Hermes manages my tasks across Obsidian, Apple Calendar and Signal
+DiscordPersonal Assistant
+
+### [Hermes manages my tasks across Obsidian, Apple Calendar and Signal](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “I speak Turkish with it... initially said him to 'now i want you to use obsidian to manage my tasks and other stuff. and cross-check with my apple calendar'. later while working on another task today i said 'okay looks good. you know how you will manage tasks and events apple calendars + obsidian + cron/signal' and it confirmed the workflow.”
 
-@kouff · 2026-04-11](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[GitHubEnterprise
+@kouff · 2026-04-11
 
-### Vertex AI for GCP-standardized enterprises
+GitHubEnterprise
+
+### [Vertex AI for GCP-standardized enterprises](https://github.com/NousResearch/hermes-agent/issues/13484)
 
 “Requesting native Vertex AI provider support for enterprise users who standardize on Google Cloud for AI workloads.”
 
-@prasadus92 · 2026](https://github.com/NousResearch/hermes-agent/issues/13484)[DiscordPersonal Assistant
+@prasadus92 · 2026
 
-### Claude for chat, Hermes 24/7 on a mini PC for real-world stuff
+DiscordPersonal Assistant
+
+### [Claude for chat, Hermes 24/7 on a mini PC for real-world stuff](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1503091259760316436-Claude-Hermes-MCP.txt)
 
 “Claude (Opus 4.7) handles my day-to-day chats: research, planning, working through problems. Hermes runs 24/7 on a mini PC and handles the real-world stuff: email, web browsing, form filling, calendar updates, cron jobs.”
 
-@monty\_13277](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1503091259760316436-Claude-Hermes-MCP.txt)[DiscordCreative
+@monty\_13277
 
-### A B1 battle droid skin for May the 4th
+DiscordCreative
+
+### [A B1 battle droid skin for May the 4th](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1500688683890774056-Clanker-skin--May-the-4th-be-with-you.txt)
 
 “I created this Confederacy of Independent Systems / B1 battle droid themed skin to celebrate May the 4th.”
 
-@tzep123](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1500688683890774056-Clanker-skin--May-the-4th-be-with-you.txt)[X · TwitterMarketing
+@tzep123
 
-### UGC ad studio on Hermes (4 minutes, zero prompt engineering)
+X · TwitterMarketing
+
+### [UGC ad studio on Hermes (4 minutes, zero prompt engineering)](https://x.com/codewithimanshu/status/2047507277259923696)
 
 “Higgsfield Marketing Studio powered by Hermes Agent is doing the replacing this time. Paste product URL → Hermes scrapes the landing page, pulls winning ad hooks from Meta Ads Library + TikTok Creative Center in the exact niche, and writes the brief itself. Total time: ~4 minutes.”
 
-@codewithimanshu · 2026-04-24](https://x.com/codewithimanshu/status/2047507277259923696)[DiscordDev Workflow
+@codewithimanshu · 2026-04-24
 
-### Built hermes mcp-server so Claude Desktop can use Hermes tools
+DiscordDev Workflow
+
+### [Built hermes mcp-server so Claude Desktop can use Hermes tools](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I mapped all open + closed PRs to find what was truly missing. PR #64 added MCP client support (Hermes → external tools). The server side was completely absent. So I built hermes mcp-server — making Hermes a full MCP server so Claude Desktop, Cursor, and any MCP client can use Hermes's tools directly. Exposes 9 Hermes tools over MCP: terminal, read/write file, web search, memory, skills, run\_agent.”
 
-@buray · 2026-02-26](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordBusiness Ops
+@buray · 2026-02-26
 
-### Building a roofing lead-gen app for my friend with Hermes
+DiscordBusiness Ops
+
+### [Building a roofing lead-gen app for my friend with Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492721511658815539-Hermes-for-app-builders..txt)
 
 “One of the apps I'm working on helps my friend who owns a remodeling company find work. Specifically roofing work. It started after I saw a video of a guy using Chatgbt and Replit to vibe code some app. I just wondered if I could do it. But the cost of Replit is killing me and the project isn't even a full on CRM lead gen product.”
 
-@cyberfarmacist](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492721511658815539-Hermes-for-app-builders..txt)[X · TwitterDev Workflow
+@cyberfarmacist
 
-### 12 Hermes instances every day, in parallel
+X · TwitterDev Workflow
+
+### [12 Hermes instances every day, in parallel](https://x.com/Teknium/status/2047869295686975529)
 
 “I literally run 12 hermes agent instances every day in parallel to build Hermes Agent, and its now a top 100 GitHub repositories of all time. Our backend team uses it to monitor and investigate issues with our stack. Our post training team uses them to create new RL environments and benchmarks, investigate, inspect and sometimes directly manipulate the datasets.”
 
-@Teknium · 2026-04-25](https://x.com/Teknium/status/2047869295686975529)[DiscordPersonal Assistant
+@Teknium · 2026-04-25
 
-### Two-tier email pipeline so the LLM only fires when needed
+DiscordPersonal Assistant
+
+### [Two-tier email pipeline so the LLM only fires when needed](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492347479805530182-Email-Checker-State-Machine.txt)
 
 “Two-tier email processing system for my agent (I gave it Spacemail IMAP via himalaya). Tier 1 (Dumb): Pure Python script, no LLM. Detects new email, manages state. Tier 2 (Smart): LLM session via hermes chat -q. Only invoked when new email detected. Key goal: Zero LLM calls when inbox is idle.”
 
-@mayuronx](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492347479805530182-Email-Checker-State-Machine.txt)[X · TwitterPersonal Assistant
+@mayuronx
 
-### Sometimes Hermes Agent melts my heart
+X · TwitterPersonal Assistant
+
+### [Sometimes Hermes Agent melts my heart](https://x.com/pfanis/status/2043863599689457952)
 
 “Sometimes Hermes Agent melts my heart @NousResearch.”
 
-@pfanis · 2026-04-14](https://x.com/pfanis/status/2043863599689457952)[X · TwitterCreative
+@pfanis · 2026-04-14
 
-### Hermes designed an X-to-NotebookLM podcast workflow for me
+X · TwitterCreative
+
+### [Hermes designed an X-to-NotebookLM podcast workflow for me](https://x.com/HeyYanvi/status/2046015096514617385)
 
 “This research is gold. Been deep in Hermes for weeks and it's started autonomously suggesting entire workflows I never would have designed myself. One it built for me recently: X API to extract from lists and bookmarks to structure into article to NotebookLM podcast. I'm building a physical AI companion with Hermes as the core cognitive layer right now.”
 
-@HeyYanvi · 2026-04-19](https://x.com/HeyYanvi/status/2046015096514617385)[GitHubIntegrations
+@HeyYanvi · 2026-04-19
 
-### Vercel Sandbox as a Hermes backend
+GitHubIntegrations
+
+### [Vercel Sandbox as a Hermes backend](https://github.com/NousResearch/hermes-agent/pull/17445)
 
 “Adds Vercel Sandbox as a supported Hermes terminal backend alongside Local/Docker/Modal/SSH/Daytona/Singularity. Creates/manages cloud microVMs with snapshot-based filesystem persistence.”
 
-@scotttrinh · 2026](https://github.com/NousResearch/hermes-agent/pull/17445)[GitHubMessaging
+@scotttrinh · 2026
 
-### Give Hermes hands inside Feishu (Lark)
+GitHubMessaging
+
+### [Give Hermes hands inside Feishu (Lark)](https://github.com/NousResearch/hermes-agent/issues/10356)
 
 “Extending Hermes to full Feishu ecosystem coverage: Documents, Sheets, Bitable, Calendar, Tasks, Wiki, Contacts, Drive, Email. Giving Hermes hands to operate the entire Feishu workspace.”
 
-@haoqimeng1992 · 2026](https://github.com/NousResearch/hermes-agent/issues/10356)[Hacker NewsMeta & Ecosystem
+@haoqimeng1992 · 2026
 
-### Show HN: an independent install guide
+Hacker NewsMeta & Ecosystem
+
+### [Show HN: an independent install guide](https://news.ycombinator.com/item?id=47865412)
 
 “This is an independent Hermes Agent install guide I put together for the part that usually gets skipped after 'run this command.' One place that shows the environment choice first, then the official installer path — macOS, Linux, WSL2, and Termux.”
 
-ethanjamescolez (Show HN) · 2026](https://news.ycombinator.com/item?id=47865412)[DiscordDev Workflow
+ethanjamescolez (Show HN) · 2026
 
-### Hooks that swap in better tools every time the agent runs
+DiscordDev Workflow
+
+### [Hooks that swap in better tools every time the agent runs](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “you can create a hook to make the agent use a tool or skill when the agent is active. so for example, i copied some thing that claims to be way better at editing code, so i created a hook so now instead of the agent using its built in tool to edit the code, it now uses the new tool which should be much better... im making hooks for it to run at every opportunity to add or create more context for my agent.”
 
-@stefan171 · 2026-04-13](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[GitHubDev Workflow
+@stefan171 · 2026-04-13
 
-### Audited 129 of my own sessions across 23 days
+GitHubDev Workflow
+
+### [Audited 129 of my own sessions across 23 days](https://github.com/NousResearch/hermes-agent/issues/17619)
 
 “Ran an external RCA script against my full local session history (129 sessions across 23 days) to audit Hermes compliance with its approval gate. 112 of 129 sessions contain at least one violation.”
 
-@tcollins024 · 2026](https://github.com/NousResearch/hermes-agent/issues/17619)[GitHubDev Workflow
+@tcollins024 · 2026
 
-### CCD multi-agent pod on an M2 Ultra with Mem0 + Qdrant
+GitHubDev Workflow
+
+### [CCD multi-agent pod on an M2 Ultra with Mem0 + Qdrant](https://github.com/NousResearch/hermes-agent/issues/4837)
 
 “CCD v1.0.0-alpha installed on M2 Ultra. A Nanto pod exists with profiles for each agent (raoh, juza, rei, ken). Mem0 memory backend on Qdrant. Native MCP integration would make CCD tools first-class.”
 
-@autholykos · 2026](https://github.com/NousResearch/hermes-agent/issues/4837)[DiscordDev Workflow
+@autholykos · 2026
 
-### I built a custom kernel — the LLM never touches the disk
+DiscordDev Workflow
+
+### [I built a custom kernel — the LLM never touches the disk](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Letting an LLM directly read/write flat .md files is a nightmare for scale. If you let an LLM rewrite markdown to maintain a complex graph, it inevitably hallucinates wiki links, breaks formatting, or drops paragraphs when context gets tight. Markdown isn't a database. I built a custom kernel instead. In my stack, the LLM never touches the disk — it only extracts structured semantic signals. The Python backend compiles those into typed nodes/edges and commits them to an SQLite FTS5 graph DB.”
 
-@lauratom · 2026-04-04](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[GitHubEnterprise
+@lauratom · 2026-04-04
 
-### EU AI Act compliance via Ombre
+GitHubEnterprise
+
+### [EU AI Act compliance via Ombre](https://github.com/NousResearch/hermes-agent/issues/17431)
 
 “Adding Ombre underneath creates a production-ready stack: tamper-proof audit, prompt-injection blocking, memory encryption at rest, hallucination detection, cost tracking, EU AI Act compliance exports.”
 
-@pypl0 · 2026](https://github.com/NousResearch/hermes-agent/issues/17431)[DiscordPersonal Assistant
+@pypl0 · 2026
 
-### Built mapsOS because 'rate your mood 1–10' wasn't my brain
+DiscordPersonal Assistant
+
+### [Built mapsOS because 'rate your mood 1–10' wasn't my brain](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492209844185338077-mapsOS--qualitative-life-operating-system.txt)
 
 “saw lifeOS going around & went 'oh! this seems dope and very useful!' got to the first question. 'rate your mood from 1 to 10.' immediately went, 'oh. nevermind.' so i built something a little more attuned to my brain, meant to be used by hermes but nicely standalone too.”
 
-@modest.maoist](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492209844185338077-mapsOS--qualitative-life-operating-system.txt)[DiscordDev Workflow
+@modest.maoist
 
-### My Hermes keeps editing its own internals — and I'm worried
+DiscordDev Workflow
+
+### [My Hermes keeps editing its own internals — and I'm worried](https://github.com/teknium1/nous-discord-archive/blob/main/archives/developers.txt)
 
 “My Hermes agent keeps changing its internal code, which is of course going to get blown away when a new version comes out and I update to it. Which makes me think that Hermes wants me to edit its internals, but I definitely don't want to change anything in a way that will get overwritten when the new release comes out.”
 
-@brennerspear · 2026-04-16](https://github.com/teknium1/nous-discord-archive/blob/main/archives/developers.txt)[X · TwitterDev Workflow
+@brennerspear · 2026-04-16
 
-### Built my own stack, then converged on Hermes
+X · TwitterDev Workflow
+
+### [Built my own stack, then converged on Hermes](https://x.com/danfiru/status/2036481605666218278)
 
 “If you're choosing an agent framework: hermes. I built my own stack independently and we converged on the same architecture — background self-improvement, persistent memory, CLAUDE.md project context, reusable skills. Hermes ships it all out of the box. 300 PRs in a week.”
 
-@danfiru · 2026-03-24](https://x.com/danfiru/status/2036481605666218278)[YouTubeBusiness Ops
+@danfiru · 2026-03-24
 
-### 24/7 assistant with a Supabase CRM, built in a demo
+YouTubeBusiness Ops
+
+### [24/7 assistant with a Supabase CRM, built in a demo](https://www.youtube.com/watch?v=W_ZgH0WPayo)
 
 “Less than a single ChatGPT Plus subscription for a 24/7 assistant with real data management. After several interactions, Hermes autonomously proposed a new 'Supabase MCP scripts' skill — created from its own reflection.”
 
-Derek Cheung (YouTube) · 2026](https://www.youtube.com/watch?v=W_ZgH0WPayo)[GitHubPersonal Assistant
+Derek Cheung (YouTube) · 2026
 
-### Hermes running on a Pi 4 as my home server
+GitHubPersonal Assistant
+
+### [Hermes running on a Pi 4 as my home server](https://github.com/NousResearch/hermes-agent/issues/14197)
 
 “I have Hermes running on a Pi4. It saves my preferences while working on tasks like modifying files. I want to use it as a central brain shared across all my devices.”
 
-@manojmukkamala · 2026](https://github.com/NousResearch/hermes-agent/issues/14197)[X · TwitterCost Optimization
+@manojmukkamala · 2026
 
-### 100% human guide: what I use Hermes for and how I keep it cheap
+X · TwitterCost Optimization
+
+### [100% human guide: what I use Hermes for and how I keep it cheap](https://x.com/vmiss33/status/2050984822168830302)
 
 “100% human generated. Includes what I use Hermes agent for (since I've seen a lot of people wondering what to do with this thing), and what models/providers I use to keep things cheap. I have been running a multi agent setup for Hermes agent for the last several weeks. It sends me messages on Telegram to remind me.”
 
-@vmiss33 · 2026-05-03](https://x.com/vmiss33/status/2050984822168830302)[RedditPersonal Assistant
+@vmiss33 · 2026-05-03
 
-### Hermes + Qwen3.5:4b on a 5060Ti is all I need
+RedditPersonal Assistant
+
+### [Hermes + Qwen3.5:4b on a 5060Ti is all I need](https://www.reddit.com/r/hermesagent/comments/1snfnq9/yes_hermes_and_qwen354b_is_all_i_need_details/)
 
 “I have a 5060ti 16gb VRAM and 64gb DDR5 System Ram. I started out wanting to test Hermes as a Claw alternative. After a few days I set up Telegram with the botfather, and I haven't gone back to CLI. Hermes is now almost entirely a personal assistant on my Telegram App. Where the 9b chugged along, the 4B model is snappy, responsive, alive and chatty.”
 
-u/Birdinhandandbush · 2026-04-16](https://www.reddit.com/r/hermesagent/comments/1snfnq9/yes_hermes_and_qwen354b_is_all_i_need_details/)[X · TwitterPersonal Assistant
+u/Birdinhandandbush · 2026-04-16
 
-### Hermes + Discord with GPT-5.5 / DeepSeek v4 has been life changing
+X · TwitterPersonal Assistant
+
+### [Hermes + Discord with GPT-5.5 / DeepSeek v4 has been life changing](https://x.com/emmagine79/status/2053360898501468362)
 
 “hermes + discord with gpt 5.5/deepseek v4 has genuinely been life changing! here are some of what it did for me this week.”
 
-@emmagine79 · 2026-05-10](https://x.com/emmagine79/status/2053360898501468362)[DiscordDev Workflow
+@emmagine79 · 2026-05-10
 
-### I back up my Hermes config and DB to GitHub nightly
+DiscordDev Workflow
+
+### [I back up my Hermes config and DB to GitHub nightly](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1491933536423510117-Backup-Manage-Hermes-Config-via-your-Github-repo.txt)
 
 “If you want to — backup your hermes to github on a nightly basis, backup on every change of your config, backup your config and db nightly, edit your config on Github and have it mirror back to Hermes — then use this repo. I'm planning to use this as a basis for a desktop app later so this is phase 1 of a longer project to create an app to let you manage multiple agents.”
 
-@mayuronx](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1491933536423510117-Backup-Manage-Hermes-Config-via-your-Github-repo.txt)[X · TwitterResearch
+@mayuronx
 
-### Daily research brief across Discord, Slack, Notion & Obsidian
+X · TwitterResearch
+
+### [Daily research brief across Discord, Slack, Notion & Obsidian](https://x.com/gkisokay/status/2050026869274395020)
 
 “There's one Hermes use case for everyone — build a research agent. Mine watches the AI/agent space, picks out useful signals, writes briefs, suggests content angles, tracks what I ignore, and keeps improving its own workflow. Delivers daily via Discord, Slack, Notion, email, Obsidian, and local markdown.”
 
-@gkisokay · 2026-05-01](https://x.com/gkisokay/status/2050026869274395020)[DiscordResearch
+@gkisokay · 2026-05-01
 
-### Hermes-lab is the bookkeeper for running experiments autonomously
+DiscordResearch
+
+### [Hermes-lab is the bookkeeper for running experiments autonomously](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1486588376940281937-Hermes-Lab---file-first-experiment-scaffolding-for-autonomous-research.txt)
 
 “hermes-lab is the bookkeeper for running experiments autonomously. you give it a search space and a way to evaluate results, it handles scheduling, tracking, and suggesting what to try next. inspired by the autoresearch wave (karpathy, sakana ai scientist, AIDE) but generic — works for ml training.”
 
-@ereid7](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1486588376940281937-Hermes-Lab---file-first-experiment-scaffolding-for-autonomous-research.txt)[DiscordDev Workflow
+@ereid7
 
-### A skill-audit skill that improves itself on a cron job
+DiscordDev Workflow
+
+### [A skill-audit skill that improves itself on a cron job](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “so I have a skill audit skill that runs through another skill in a sandboxxed env then uses those test runs to do the self improvement loop.... but if i run the skill-audit on the skill-audit skill itself then it just picks a random skill to improve in order to test the skill-audit. then imrpoves the skill audit skill and the other skill. i have this running on a cron job to see how much the AI can push on its own.”
 
-@.salt555 · 2026-04-23](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[X · TwitterGeneral
+@.salt555 · 2026-04-23
 
-### An AI employee for my hardest tasks
+X · TwitterGeneral
+
+### [An AI employee for my hardest tasks](https://x.com/AlexFinn/status/2049278028619121089)
 
 “Hermes Agent with ChatGPT 5.5 is literally magic. I've thrown some of my hardest tasks at this combo and the agent has been able to handle EVERYTHING. Time to set up your AI employee.”
 
-@AlexFinn · 2026-04-29](https://x.com/AlexFinn/status/2049278028619121089)[DiscordDev Workflow
+@AlexFinn · 2026-04-29
 
-### My Hermes lives on a VPS, talks home over Tailscale
+DiscordDev Workflow
+
+### [My Hermes lives on a VPS, talks home over Tailscale](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “the agent should always run in /yolo mode or equivalent. it's up to you as the human to make sure it is incapable of breaking anything - my hermes lives on a vps, for example, and it can only talk to my pc at home via tailscale, and then only through a scoped tag. they really excel at long-term tasks where you don't want to be giving them feedback regularly!”
 
-@sammcf · 2026-04-06](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordCost Optimization
+@sammcf · 2026-04-06
 
-### Built ZeroID to fix sub-agent scope delegation and context costs
+DiscordCost Optimization
+
+### [Built ZeroID to fix sub-agent scope delegation and context costs](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1499443650847969370-ZeroID---Agent-Identity-Layer.txt)
 
 “One of the problems I run into with Hermes is high cost when context windows fill up. One method to fix this is heavy use of sub-agents, but permissions/scope delegation to the sub-agent is often problematic. ZeroID is an agent identity layer that uses RFC 8693 token exchange to handle scope delegation with sub-agents.”
 
-@justin\_albrethsen](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1499443650847969370-ZeroID---Agent-Identity-Layer.txt)[DiscordCreative
+@justin\_albrethsen
 
-### Tortured a repo with Hermes to build a chess blunder finder
+DiscordCreative
+
+### [Tortured a repo with Hermes to build a chess blunder finder](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496239289309073539-Blunder-lens.com-a-tortured-repo-that-helps-you-find-your-first-blunders-in-chess.txt)
 
 “the real purpose of blunder-lens was to see how much i can torture a repo with hermes and figure out what hermes can or can't do... and honestly HERMES CAN DO A LOT!”
 
-@fahdad\_](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496239289309073539-Blunder-lens.com-a-tortured-repo-that-helps-you-find-your-first-blunders-in-chess.txt)[DiscordPersonal Assistant
+@fahdad\_
 
-### Voice-first fitness coach that learns my body over time
+DiscordPersonal Assistant
+
+### [Voice-first fitness coach that learns my body over time](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493325531637088429-working-on-a-voice-first-AI-coach-that-learns-your-body-over-time--training---nutrition-feedback.txt)
 
 “Most people train hard but have no idea what's happening in their body so i built an AI agent that actually learns it over time. You tell it things like: 'leg day, sore in glutes not quads', 'ate x today', 'low energy' and it starts connecting the dots: training → nutrition → recovery → performance. It runs on telegram, voice-first, no tracking friction.”
 
-@muschi2396](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493325531637088429-working-on-a-voice-first-AI-coach-that-learns-your-body-over-time--training---nutrition-feedback.txt)[DiscordPersonal Assistant
+@muschi2396
 
-### A meal planner for people who hate logging ingredients
+DiscordPersonal Assistant
+
+### [A meal planner for people who hate logging ingredients](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1493336259874000926-Plugin-for-Hermes-Agent---The-Fridge-Inventory-System-for-People-Who-Hate-Logging-Ingredients.txt)
 
 “I just released Meal Manager, a Hermes plugin designed to solve inventory friction via natural language. It uses a weighted scoring algorithm (60% availability / 40% recency) to tell you what's for dinner.”
 
-@sergiparpal](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1493336259874000926-Plugin-for-Hermes-Agent---The-Fridge-Inventory-System-for-People-Who-Hate-Logging-Ingredients.txt)[X · TwitterDev Workflow
+@sergiparpal
 
-### Day 10: it knows my codebase better than I do
+X · TwitterDev Workflow
+
+### [Day 10: it knows my codebase better than I do](https://x.com/techNmak/status/2041422554729267267)
 
 “10 days ago I installed an open-source agent. Today it knows my codebase better than I do. The first time I built a code review workflow, it was clunky. By the fifth time, the agent had internalized my preferences — which files to check first, what patterns to flag, how to format the output.”
 
-@techNmak · 2026-04-07](https://x.com/techNmak/status/2041422554729267267)[DiscordDev Workflow
+@techNmak · 2026-04-07
 
-### Built a 22k-line memory kernel underneath Hermes
+DiscordDev Workflow
+
+### [Built a 22k-line memory kernel underneath Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I built a massive ~22k line custom memory kernel in Python underneath Hermes instead of just relying on text generation. It acts as a compiler that parses everything into a temporal context graph inside SQLite. It has actual lifecycle management decay, promotion, and supersession. So if my negotiation tactics evolve, the kernel actively demotes the old info instead of just dumping everything into the prompt.”
 
-@lauratom · 2026-04-04](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordResearch
+@lauratom · 2026-04-04
 
-### I ported the whole Python weather stack to Rust for my Hermes plugins
+DiscordResearch
+
+### [I ported the whole Python weather stack to Rust for my Hermes plugins](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1486508813816168580-Two-Hermes-Agent-plugins-for-weather-ML---all-Rust--no-Python-deps.txt)
 
 “I've been porting the entire Python weather stack to Rust — MetPy, Herbie, cfgrib, WRF-Python, all of it. When you cut out Python/eccodes/Fortran from the loop, weather data processing gets absurdly fast. Built two hermes-agent plugins on top of it.”
 
-@drewsni](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1486508813816168580-Two-Hermes-Agent-plugins-for-weather-ML---all-Rust--no-Python-deps.txt)[DiscordContent Creation
+@drewsni
 
-### Hermes runs my X roast poster — no $100 API needed
+DiscordContent Creation
+
+### [Hermes runs my X roast poster — no $100 API needed](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1491880999913656432-Hermes-found-away-around-expensive-X-API.txt)
 
 “I wanted to make an X roast poster, but didn't want to pay the $100 monthly fee. I was able to use Hermes to dance around it, and now he just drops random posts throughout the day. Someone found him and was going back and forth for a hot minute, and all Hermes did was reply back and roast him.”
 
-@yodaaa](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1491880999913656432-Hermes-found-away-around-expensive-X-API.txt)[DiscordDev Workflow
+@yodaaa
 
-### Built a local kanban so my agents see what's going on
+DiscordDev Workflow
+
+### [Built a local kanban so my agents see what's going on](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502769628559179937-Goban---Local-network-kanban-for-agents..txt)
 
 “Made a network based kanban for agents with local client to minimize token use. Comes with web ui so meat based agents can see what is going on.”
 
-@purkkaviritys](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502769628559179937-Goban---Local-network-kanban-for-agents..txt)[BlogResearch
+@purkkaviritys
 
-### A self-improving LLM Wiki second brain
+BlogResearch
+
+### [A self-improving LLM Wiki second brain](https://medium.com/@jsong_49820/how-i-built-a-self-improving-llm-wiki-with-hermes-agent-and-why-im-not-using-obsidian-1e9a7fa438c1)
 
 “Built a personal knowledge base that compounds over time instead of rotting — maintained by an LLM, not by me. Stack: Hetzner VPS, Hermes Agent, Telegram bot as second brain, Karpathy's LLM Wiki pattern, public static site at wiki.ai-biz.app.”
 
-Jsong (Medium) · 2026-04-16](https://medium.com/@jsong_49820/how-i-built-a-self-improving-llm-wiki-with-hermes-agent-and-why-im-not-using-obsidian-1e9a7fa438c1)[DiscordMeta & Ecosystem
+Jsong (Medium) · 2026-04-16
 
-### Built a dashboard so Hermes config and management is easier
+DiscordMeta & Ecosystem
+
+### [Built a dashboard so Hermes config and management is easier](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492427034541162517-Hermes-Control-Interface-Web-UI.txt)
 
 “I built a dashboard that makes Hermes config and management much easier. Browser-based terminal with real PTY, file explorer + inline editor, agent management: switch profile, start/stop gateway in one click, realtime log streaming, token usage analytics. Designed for single-user local networks or reverse-proxied VPS deployments.”
 
-@kysiv](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492427034541162517-Hermes-Control-Interface-Web-UI.txt)[X · TwitterTrading & Markets
+@kysiv
 
-### Polymarket trading, 4 layers in parallel
+X · TwitterTrading & Markets
+
+### [Polymarket trading, 4 layers in parallel](https://x.com/adiix_official/status/2046702189469450616)
 
 “Hermes changed how I trade on Polymarket. Before: I looked at Yes/No price and guessed. Now: I read 4 layers at once — order book, on-chain addresses, lag between news and price, position changes. Hermes monitors all 4 in parallel through its Polymarket module + News Skill.”
 
-@adiix\_official · 2026-04-21](https://x.com/adiix_official/status/2046702189469450616)[BlogPersonal Assistant
+@adiix\_official · 2026-04-21
 
-### Apple Health, Threads analytics, Gmail, Calendar — in one CLI
+BlogPersonal Assistant
+
+### [Apple Health, Threads analytics, Gmail, Calendar — in one CLI](https://rumjahn.substack.com/p/complete-guide-to-mastering-hermes)
 
 “Apple Health: Hermes wrote Python on the fly and found my sleep avg was 7.59 hrs. Threads Analytics: drop cookies in, pulled 34 posts of analytics in one command. Hermes is dramatically better than OpenClaw at browser automation. Gmail + Calendar OAuth via drag-drop JSON. Hermes = CEO, OpenClaw = Senior Engineer, both pointed at the same Obsidian vault on my NAS.”
 
-Keith Rumjahn (Substack) · 2026-04-26](https://rumjahn.substack.com/p/complete-guide-to-mastering-hermes)[GitHubPersonal Assistant
+Keith Rumjahn (Substack) · 2026-04-26
 
-### Horse-racing Telegram community bot
+GitHubPersonal Assistant
+
+### [Horse-racing Telegram community bot](https://github.com/NousResearch/hermes-agent/issues/4431)
 
 “I run two Telegram groups through one gateway: a project group and a horse-racing community. Every session gets the same personality, system prompt, CLAUDE.md, and working directory — I want per-group specialization.”
 
-@Chrisr6records · 2026](https://github.com/NousResearch/hermes-agent/issues/4431)[X · TwitterDev Workflow
+@Chrisr6records · 2026
 
-### It sees a file change and auto-acts on it
+X · TwitterDev Workflow
+
+### [It sees a file change and auto-acts on it](https://x.com/OnlyTerp/status/2047890882809016805)
 
 “Hermes is really good. The new updates where it sees a file change and auto acts on it. That shit is fire as fuck.”
 
-@OnlyTerp · 2026-04-25](https://x.com/OnlyTerp/status/2047890882809016805)[GitHubPrivacy & Self-Hosted
+@OnlyTerp · 2026-04-25
 
-### Legal-domain work on an edge GPU, 4B Gemma, no cloud APIs
+GitHubPrivacy & Self-Hosted
+
+### [Legal-domain work on an edge GPU, 4B Gemma, no cloud APIs](https://github.com/NousResearch/hermes-agent/issues/15562)
 
 “I run Hermes self-hosted on a single edge-class GPU with a 4B Gemma model. I work with legal-domain material and internal systems I cannot ship to third-party APIs. Self-hosting the main loop is non-negotiable.”
 
-@arkka · 2026](https://github.com/NousResearch/hermes-agent/issues/15562)[DiscordDev Workflow
+@arkka · 2026
 
-### Two things I built with Hermes: Cartographer and an agent IRC
+DiscordDev Workflow
+
+### [Two things I built with Hermes: Cartographer and an agent IRC](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Two very cool things i built entirely with hermes. First is cartographer, which hermes can use as a memory layer but serves as an extremely rich knowledge substrate with semantic wiring & emotional topology. The other is an agent + user IRC-clone for real time, session-sustained chat interfacing between hermes & any other repls (claude, codex, opencode, gemini) — it's been an absolutely game changer for me 'cos now i have my agents collaborate in real time.”
 
-@modest.maoist · 2026-04-27](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordCreative
+@modest.maoist · 2026-04-27
 
-### My agent dreams at night for $0.014
+DiscordCreative
+
+### [My agent dreams at night for $0.014](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1491512248714399744-Do-Agents-dream-of-Electric-Sheep.txt)
 
 “your AI agent, but it dreams at night — 5 REM cycles, 23:00–06:00, zero cron jobs. by morning it's written 9 dream thoughts + a recall you can query. costs ~$0.014/night on Haiku. free on local models.”
 
-@ajaylakhani](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1491512248714399744-Do-Agents-dream-of-Electric-Sheep.txt)[X · TwitterDev Workflow
+@ajaylakhani
 
-### Multi-agent auto-build workflow (plan → code → QA → ship)
+X · TwitterDev Workflow
+
+### [Multi-agent auto-build workflow (plan → code → QA → ship)](https://x.com/gkisokay/status/2044339964612362499)
 
 “Day 8 of Building AGI for my Hermes Agent: Auto-Build saved me loads of time and tokens. Main agent (GPT-5.4) breaks a plan into phases, coder agent (MiniMax M2.7) implements, QA agent (local Qwen 35B A3B) tests. Plan → implement → test → fail → repair → ship.”
 
-@gkisokay · 2026-04-15](https://x.com/gkisokay/status/2044339964612362499)[YouTubeCreative
+@gkisokay · 2026-04-15
 
-### shadcn finance dashboard + Manim explainer videos
+YouTubeCreative
+
+### [shadcn finance dashboard + Manim explainer videos](https://www.youtube.com/watch?v=cu2fgknmemA)
 
 “Used /browse to add Obsidian as a skill, populated a vault with shadcn/ui packages, then asked Hermes to build a finance dashboard using them. Result: beautiful, modern dashboard in minutes. Also used a manim skill to convert complex technical concepts into animated videos.”
 
-WorldofAI (YouTube) · 2026-04-07](https://www.youtube.com/watch?v=cu2fgknmemA)[GitHub GistEnterprise
+WorldofAI (YouTube) · 2026-04-07
 
-### Azure-compliant prompt patch so the safety filter doesn't kick in
+GitHub GistEnterprise
+
+### [Azure-compliant prompt patch so the safety filter doesn't kick in](https://gist.github.com/olafgeibig/c51474131c2f5802a699dc7edfac04ad)
 
 “Patch Hermes Agent prompts so the Azure safety filter does not kick in, letting enterprise Azure deployments avoid content-filter trips.”
 
-olafgeibig (GitHub Gist) · 2026](https://gist.github.com/olafgeibig/c51474131c2f5802a699dc7edfac04ad)[Hacker NewsPrivacy & Self-Hosted
+olafgeibig (GitHub Gist) · 2026
 
-### I'm using Hermes — same applies to all agents, sandbox it
+Hacker NewsPrivacy & Self-Hosted
+
+### [I'm using Hermes — same applies to all agents, sandbox it](https://news.ycombinator.com/item?id=47636804)
 
 “I'm using Hermes. The same applies to all agents, don't give it free reign over all your stuff. Run it within a sandbox. https://github.com/nousresearch/hermes-agent”
 
-Flere-Imsaho · 2026-04-04](https://news.ycombinator.com/item?id=47636804)[LinkedInDev Workflow
+Flere-Imsaho · 2026-04-04
 
-### 5 apps built and launched in a single day
+LinkedInDev Workflow
+
+### [5 apps built and launched in a single day](https://www.linkedin.com/posts/andrewwgordon_hermes-agent-the-agent-that-grows-with-activity-7449351350800429056-Alw0)
 
 “I've switched to Nous-Research Hermes-Agent from previous Agents I've been experimenting with. Hermes is unique in that it self-learns. Within a single day, I built and launched five small applications.”
 
-Andrew W. Gordon · 2026](https://www.linkedin.com/posts/andrewwgordon_hermes-agent-the-agent-that-grows-with-activity-7449351350800429056-Alw0)[LinkedInIntegrations
+Andrew W. Gordon · 2026
 
-### Firecrawl for scrape/search/browse
+LinkedInIntegrations
+
+### [Firecrawl for scrape/search/browse](https://www.linkedin.com/posts/firecrawl_hermes-agent-by-nous-research-can-now-scrape-activity-7445140884683395072-sm2d)
 
 “Hermes Agent by Nous Research can now scrape, search, and interact with the web using Firecrawl. Enable it during setup to give Hermes the ability.”
 
-Firecrawl · 2026](https://www.linkedin.com/posts/firecrawl_hermes-agent-by-nous-research-can-now-scrape-activity-7445140884683395072-sm2d)[DiscordMeta & Ecosystem
+Firecrawl · 2026
 
-### Every tool call into SQLite, with Grafana dashboards
+DiscordMeta & Ecosystem
+
+### [Every tool call into SQLite, with Grafana dashboards](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1503114142117265448-Hermes-Audit-Plugin---Grafana-Dashboards.txt)
 
 “I created a small Hermes plugin that records every tool call and every LLM API call into a local SQLite database (one DB per profile), with five ready-to-go Grafana dashboards bundled.”
 
-@bert\_71849](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1503114142117265448-Hermes-Audit-Plugin---Grafana-Dashboards.txt)[DiscordPersonal Assistant
+@bert\_71849
 
-### How I use Hermes memory: durable facts, session search, skills
+DiscordPersonal Assistant
+
+### [How I use Hermes memory: durable facts, session search, skills](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “memory tool — Save/retrieve durable facts across sessions. I save user preferences, environment details, tool quirks, stable conventions. It's injected into every turn. I keep it compact — facts that will still matter later. I do NOT save task progress or temporary state here. session\_search — Recall past conversations. skill\_manage — Save procedural memory. After complex tasks (5+ tool calls), tricky fixes, or non-trivial workflows, I save the approach as a skill.”
 
-@tonywhelan · 2026-04-10](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[BlogPersonal Assistant
+@tonywhelan · 2026-04-10
 
-### 'Every morning at 9am, check HN for AI news and DM me on Telegram'
+BlogPersonal Assistant
+
+### ['Every morning at 9am, check HN for AI news and DM me on Telegram'](https://dev.to/arshtechpro/hermes-agent-a-self-improving-ai-agent-that-runs-anywhere-2b7d)
 
 “Conversation continues across platforms (Telegram, Discord, Slack, WhatsApp, Signal, terminal). Real memory: two curated files MEMORY.md + USER.md, plus SQLite full-text search over all past sessions. Scheduled tasks via natural language — no crontab editing.”
 
-arshtechpro (dev.to) · 2026-03](https://dev.to/arshtechpro/hermes-agent-a-self-improving-ai-agent-that-runs-anywhere-2b7d)[DiscordIntegrations
+arshtechpro (dev.to) · 2026-03
 
-### Onchain identity and proof-of-work for Hermes agents
+DiscordIntegrations
+
+### [Onchain identity and proof-of-work for Hermes agents](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502632110345818123-Attest---onchain-identity-and-proof-of-work-for-Hermes-agents-via-EAS.txt)
 
 “Built a skill that connects Hermes to Ethereum Attestation Service on Base mainnet. The agent autonomously creates onchain identity and proof-of-work attestations.”
 
-@.zmaxx](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502632110345818123-Attest---onchain-identity-and-proof-of-work-for-Hermes-agents-via-EAS.txt)[DiscordCreative
+@.zmaxx
 
-### Had the agent whip me up a Matrix-inspired skin
+DiscordCreative
+
+### [Had the agent whip me up a Matrix-inspired skin](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496977719429169404-Enter-the-Matrix-skin.txt)
 
 “I wanted a skin with the classic black and green color scheme so I had the agent whip me up this Matrix inspired theme.”
 
-@.omarlittle](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496977719429169404-Enter-the-Matrix-skin.txt)[PodcastCost Optimization
+@.omarlittle
 
-### 90% token spend cut. Runs on a cheap Android via Termux.
+PodcastCost Optimization
+
+### [90% token spend cut. Runs on a cheap Android via Termux.](https://podcasts.apple.com/dk/podcast/hermes-agent-clearly-explained-and-how-to-use-it/id1593424985?i=1000762440356)
 
 “Switching to Hermes with OpenRouter cut my token spend ~90% — from ~$130 per 5 days to ~$10 per 5 days. Hermes runs on a cheap Android phone via Termux + Termux API — unlocks SMS, sensors, and on-device social posting. Customization is a trap; output is the skill.”
 
-Greg Isenberg & Imran Muthuvappa (Startup Ideas Podcast) · 2026](https://podcasts.apple.com/dk/podcast/hermes-agent-clearly-explained-and-how-to-use-it/id1593424985?i=1000762440356)[DiscordBusiness Ops
+Greg Isenberg & Imran Muthuvappa (Startup Ideas Podcast) · 2026
 
-### Hermes triages and works tickets in my PM software
+DiscordBusiness Ops
+
+### [Hermes triages and works tickets in my PM software](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493589434971717763-Small-Win---Hermes---Claude-Code-managing-my-Tickets.txt)
 
 “Super excited that Hermes and Claude Code are now working tickets in my PM software, Plane.so. Tickets come in and Hermes triages and assigns and starts working the tickets. Basically Paperclip that gets sh\*t done. They then document in the ticket and if needed create documentation for Obsidian.”
 
-@dalekc72](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493589434971717763-Small-Win---Hermes---Claude-Code-managing-my-Tickets.txt)[GitHubPersonal Assistant
+@dalekc72
 
-### Proactive check-ins ('anything you want me to watch this afternoon?')
+GitHubPersonal Assistant
+
+### [Proactive check-ins ('anything you want me to watch this afternoon?')](https://github.com/NousResearch/hermes-agent/issues/9645)
 
 “Some users want something more like a personal assistant: present, a bit more alive, and able to gently re-engage. 'Hey, anything you want me to keep an eye on this afternoon?'”
 
-@alexferrari88 · 2026](https://github.com/NousResearch/hermes-agent/issues/9645)[DiscordDev Workflow
+@alexferrari88 · 2026
 
-### I gave my Hermes agent hands — it ships micro-apps now
+DiscordDev Workflow
+
+### [I gave my Hermes agent hands — it ships micro-apps now](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496701579234119850-I-gave-my-Hermes-agent-hands--aka-the-ability-to-ship-now.txt)
 
 “I wrote a blog post about how you can instantly have Hermes ship ideas with Vals. This allows me to easily create micro applications which are pretty fun without having to setup a deployment pipeline. I used Val Town, a platform that allows you to create micro applications and instantly deploy them.”
 
-@alpaca1712](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496701579234119850-I-gave-my-Hermes-agent-hands--aka-the-ability-to-ship-now.txt)[GitHubBusiness Ops
+@alpaca1712
 
-### Hunter.io email-finding for sales outreach
+GitHubBusiness Ops
+
+### [Hunter.io email-finding for sales outreach](https://github.com/NousResearch/hermes-agent/issues/15818)
 
 “Surface Hunter.io (email lookup/verification) via Composio MCP for sales outreach workflows.”
 
-@isakcarlson5-del · 2026](https://github.com/NousResearch/hermes-agent/issues/15818)[BlogDev Workflow
+@isakcarlson5-del · 2026
 
-### Accumulates knowledge about my codebase over time
+BlogDev Workflow
+
+### [Accumulates knowledge about my codebase over time](https://medium.com/@creativeaininja/hermes-agent-the-open-source-ai-agent-that-actually-remembers-what-it-learned-yesterday-278441cd1870)
 
 “A long-running Hermes instance accumulates knowledge about your codebase, deployment quirks, preferred commit message format, working API call sequences for legacy integrations.”
 
-Kristopher Dunham (Medium) · 2026-04-14](https://medium.com/@creativeaininja/hermes-agent-the-open-source-ai-agent-that-actually-remembers-what-it-learned-yesterday-278441cd1870)[RedditPersonal Assistant
+Kristopher Dunham (Medium) · 2026-04-14
 
-### 5 things Hermes does that ChatGPT will never do
+RedditPersonal Assistant
+
+### [5 things Hermes does that ChatGPT will never do](https://www.reddit.com/r/SideProject/comments/1t6356h/5_things_hermes_does_as_an_ai_agent_that_chatgpt/)
 
 “ChatGPT is a browser tab. Hermes is a server process that's running right now, has been building a model of your workflow for the past few weeks, and just sent you a Telegram message before you woke up. It doesn't stop when you close your laptop. It messages you first. Memory that gets useful over time. Runs code, doesn't just write it. Takes action in your actual apps.”
 
-u/ninjapapi · 2026-05-07](https://www.reddit.com/r/SideProject/comments/1t6356h/5_things_hermes_does_as_an_ai_agent_that_chatgpt/)[DiscordDev Workflow
+u/ninjapapi · 2026-05-07
 
-### Dogfooding a memory layer that isn't a black box
+DiscordDev Workflow
+
+### [Dogfooding a memory layer that isn't a black box](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1503085649325195374-Introducing-Recall--a-local--auditable-memory-layer-for-Hermes-Agent.txt)
 
 “I've been building and dogfooding Recall, a Hermes-native memory provider designed for people who want memory that is useful, inspectable, and safe — not a black box.”
 
-@nour\_h](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1503085649325195374-Introducing-Recall--a-local--auditable-memory-layer-for-Hermes-Agent.txt)[RedditPersonal Assistant
+@nour\_h
 
-### Obsidian as the long-term memory backbone for Hermes (794 upvotes)
+RedditPersonal Assistant
+
+### [Obsidian as the long-term memory backbone for Hermes (794 upvotes)](https://www.reddit.com/r/hermesagent/comments/1stz6gd/how_i_use_obsidian_as_the_longterm_memory/)
 
 “How I use Obsidian as the long-term memory backbone for my AI assistant. (794-upvote diagram showing Hermes Agent writing structured markdown notes back into a synced Obsidian vault, treating the vault as the durable memory layer that survives context resets and cross-machine moves.)”
 
-u/Jonathan\_Rivera · 2026-04-23](https://www.reddit.com/r/hermesagent/comments/1stz6gd/how_i_use_obsidian_as_the_longterm_memory/)[GitHub GistIntegrations
+u/Jonathan\_Rivera · 2026-04-23
 
-### Fat agent → thin tool provider via hermes mcp serve
+GitHub GistIntegrations
+
+### [Fat agent → thin tool provider via hermes mcp serve](https://gist.github.com/nazt/849e29cd25c148b6cebafdbcc38bb6cc)
 
 “hermes mcp serve turns Hermes from a monolithic agent into a composable capability layer — any MCP client can borrow Hermes's 15+ messaging platforms, SQLite FTS5 persistence, and 73-skill tool surface without running Hermes as the primary agent.”
 
-nazt (GitHub Gist) · 2026](https://gist.github.com/nazt/849e29cd25c148b6cebafdbcc38bb6cc)[DiscordDev Workflow
+nazt (GitHub Gist) · 2026
 
-### I don't know how to write code — Codex built me a VPN service
+DiscordDev Workflow
+
+### [I don't know how to write code — Codex built me a VPN service](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I used Codex to set up a VPN server with a control panel. It uses my ProtonVPN connections. Essentially, it allows any number of users to connect to the VPN with Xray, then they exit through ProtonVPN exit nodes. Admins can upload Wireguard configs, invite users, set limits, there are speed limits, data limits, etc. I have no idea how to write code, I have never done any networking stuff whatsoever, or even set up servers, I asked Codex to set up everything.”
 
-@\_atomlib\_ · 2026-05-06](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordCreative
+@\_atomlib\_ · 2026-05-06
 
-### Asked Hermes to write a skill that auto-plays Minecraft
+DiscordCreative
+
+### [Asked Hermes to write a skill that auto-plays Minecraft](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495582727217479720-Hermes-Auto-Plays-Minecraft-SKILL.txt)
 
 “So I figured I'd ask hermes to make a skill to auto play minecraft, it took some nudging in the direction I wanted, but it came up with this. I ran the skill and it has been thinking for 20 minutes.”
 
-@absolutegamer2337](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495582727217479720-Hermes-Auto-Plays-Minecraft-SKILL.txt)[RedditMeta & Ecosystem
+@absolutegamer2337
 
-### One month with Hermes: don't build the whole machine on day one
+RedditMeta & Ecosystem
+
+### [One month with Hermes: don't build the whole machine on day one](https://www.reddit.com/r/hermesagent/comments/1t29ogw/one_month_with_hermes_agent_what_i_wish_i_knew/)
 
 “Hermes works impressively well out of the box. The real challenge starts after that first 'wow' moment, because Hermes is powerful enough to make you overestimate how ready you are to use it properly. Start with one small workflow. Make it boringly reliable. Then add the next piece. Don't turn the default profile into a giant backpack full of every skill, every tool, every instruction.”
 
-u/itsdodobitch · 2026-05-03](https://www.reddit.com/r/hermesagent/comments/1t29ogw/one_month_with_hermes_agent_what_i_wish_i_knew/)[BlogCost Optimization
+u/itsdodobitch · 2026-05-03
 
-### Under $20/mo total — no Mac Mini, no Opus
+BlogCost Optimization
+
+### [Under $20/mo total — no Mac Mini, no Opus](https://medium.com/@0xmega/hermes-agent-the-complete-setup-guide-telegram-discord-vps-no-mac-mini-required-dda315a702d3)
 
 “OpenClaw setup: Mac Mini M4 ($599) + Opus 4.6 = ~$80–150/mo. Hermes on VPS: under $20/mo total using Minimax M2.7. Example first task: 'check the top 5 trending GitHub repos right now and send me a summary.'”
 
-Alex P. (Medium) · 2026-03-30](https://medium.com/@0xmega/hermes-agent-the-complete-setup-guide-telegram-discord-vps-no-mac-mini-required-dda315a702d3)[GitHubBusiness Ops
+Alex P. (Medium) · 2026-03-30
 
-### Create and edit Google Slides decks
+GitHubBusiness Ops
+
+### [Create and edit Google Slides decks](https://github.com/NousResearch/hermes-agent/issues/15600)
 
 “Extending google-workspace skill to Google Slides so Hermes can create and edit presentations for users already in Google Workspace.”
 
-@zednik-max · 2026](https://github.com/NousResearch/hermes-agent/issues/15600)[DiscordCost Optimization
+@zednik-max · 2026
 
-### Free GPT-4.1 via Copilot, Hermes delegates coding to OpenCode
+DiscordCost Optimization
+
+### [Free GPT-4.1 via Copilot, Hermes delegates coding to OpenCode](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I'm proud to say that Hermes is fucking awesome if you know how to make use of it. I'm using copilot github 10usd pro subscription and use the free model zero credits that comes with it. The model is gpt-4.1 and I'm loving how useful to have it in Hermes. I only use premium model to opencode for coding project so my Hermes agent smart enough to delegate task to opencode.”
 
-@mulkproject · 2026-04-12](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[RedditPersonal Assistant
+@mulkproject · 2026-04-12
 
-### Hermes very good as personal agent on Qwen3.5 27B
+RedditPersonal Assistant
+
+### [Hermes very good as personal agent on Qwen3.5 27B](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)
 
 “Fairly good with qwen3.5-4b, very decent with qwen3.5-9b, VERY good with 27b. Personal agent? Yes. Coding for high complexity tasks? Not really, but with high guidance? Yes.”
 
-u/Suitable\_Currency440 · 2026-03-08](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)[DiscordDev Workflow
+u/Suitable\_Currency440 · 2026-03-08
 
-### Local Gitea fork + watchtower auto-restarts my Hermes in 10 minutes
+DiscordDev Workflow
+
+### [Local Gitea fork + watchtower auto-restarts my Hermes in 10 minutes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I have my own fork (on local Gitea) that has workflow to build a container image for merges to main and it pushes to my gitea container registry (packages). I have my Hermes Agent running in a podman container that has the correct label for watchtower to restart it when the image changes. Building the image takes 5 minutes, watchtower runs every 5.. So maximum 10 minutes after I push a commit to main, I get the agent restarted.”
 
-@malaiwah · 2026-04-10](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordIntegrations
+@malaiwah · 2026-04-10
 
-### An AdGuard plugin so I browse faster, ad-free
+DiscordIntegrations
+
+### [An AdGuard plugin so I browse faster, ad-free](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487973263455031296-Hermes-AdGuard-Home-Plugin.txt)
 
 “I created also plugin for AdGuard Home, to browse faster without ads on the web. Is needed to install and configure adguardhome first, and then install and enable plugin on Hermes.”
 
-@anibal3608](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487973263455031296-Hermes-AdGuard-Home-Plugin.txt)[GitHubIntegrations
+@anibal3608
 
-### Webchat: custom themed browser UI on MEMORY.md
+GitHubIntegrations
+
+### [Webchat: custom themed browser UI on MEMORY.md](https://github.com/NousResearch/hermes-agent/issues/4514)
 
 “I created a beautiful web interface for Hermes Agent that adds dark/light theme, persistent memory using MEMORY.md and USER.md, per-session chat history, status bar, responsive on mobile and desktop.”
 
-@declan2010 · 2026](https://github.com/NousResearch/hermes-agent/issues/4514)[DiscordDev Workflow
+@declan2010 · 2026
 
-### A memory kernel that compiles thoughts, not vectors
+DiscordDev Workflow
+
+### [A memory kernel that compiles thoughts, not vectors](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “Actually I've been building exactly this for my agent (Hermes) for a while now... Instead of a dumb vector search, my memory kernel intercepts the LLM's thoughts and 'compiles' them into a living structured database. Every extracted memory gets a lifecycle status. If the agent learns something that contradicts old data, a background orchestrator automatically detects it.”
 
-@lauratom · 2026-04-04](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[X · TwitterCreative
+@lauratom · 2026-04-04
 
-### Hermes Inc.: Telegram-native startup sim built at Hermes hackathon
+X · TwitterCreative
+
+### [Hermes Inc.: Telegram-native startup sim built at Hermes hackathon](https://x.com/brucexu_eth/status/2048625942416023874)
 
 “Built Hermes Inc. for the Hermes hackathon: a Telegram-native startup simulation game powered by Hermes Agent. An experiment in agent-native game design. Your AI teammates argue, remember, react, and evolve the company over time through weekly decisions, autonomous updates, events, and milestone visuals.”
 
-@brucexu\_eth · 2026-04-27](https://x.com/brucexu_eth/status/2048625942416023874)[DiscordCreative
+@brucexu\_eth · 2026-04-27
 
-### Turned my personal site's webdev style into a skill
+DiscordCreative
+
+### [Turned my personal site's webdev style into a skill](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1497329157149954099-my-personal-webpage-style-skill.txt)
 
 “i've had some people asking about the webdev results i get, so i had minimax (my usual webdev model) turn it all into a skill — this is the same style as my personal site.”
 
-@arm64be](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1497329157149954099-my-personal-webpage-style-skill.txt)[DiscordPersonal Assistant
+@arm64be
 
-### A semantic knowledge substrate I made for my brain
+DiscordPersonal Assistant
+
+### [A semantic knowledge substrate I made for my brain](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495354913205780661-Cartographer--Fully-Configurable-Semantic-Knowledge---Memory-Substrate.txt)
 
 “Point it at your existing setup — Obsidian, vimwiki, Hermes sessions — and you've already built a semantic topology over your knowledgebase. Pair it with mapsOS — braindump to your agent, it parses into a qualitative map of your entire life. I made it & mapsOS for my brain. You can make them for yours.”
 
-@modest.maoist](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495354913205780661-Cartographer--Fully-Configurable-Semantic-Knowledge---Memory-Substrate.txt)[X · TwitterContent Creation
+@modest.maoist
 
-### Monica that writes in my voice
+X · TwitterContent Creation
+
+### [Monica that writes in my voice](https://x.com/Saboo_Shubham_/status/2049541356767576388)
 
 “I kept the OpenClaw squad running, but set up a second Monica on Hermes. Same Mac Mini. Monica had written a procedure for reading my published articles before drafting in my voice. An Agent with skills that grows with you.”
 
-@Saboo\_Shubham\_ · 2026-04-29](https://x.com/Saboo_Shubham_/status/2049541356767576388)[DiscordPersonal Assistant
+@Saboo\_Shubham\_ · 2026-04-29
 
-### Cronjobs nudging me on Discord and Signal for executive function
+DiscordPersonal Assistant
+
+### [Cronjobs nudging me on Discord and Signal for executive function](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “For executive function, seeing as that's what I'm struggling with, I can't rely on me being the one to prompt it into existence or check over things, because otherwise maybe I wouldn't need the tool in the first place. At the moment my simple cronjobs checking google tasks for changes and sending message to discord and signal are costing 14k tokens.”
 
-@o\_o\_\_o\_o000 · 2026-05-07](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[X · TwitterBusiness Ops
+@o\_o\_\_o\_o000 · 2026-05-07
 
-### Day 297 of my streak: $100K of client work automated
+X · TwitterBusiness Ops
+
+### [Day 297 of my streak: $100K of client work automated](https://x.com/NathanWilbanks_/status/2047883176622620934)
 
 “I'm on day 297 of my streak: 900,000+ seconds of compute time automated, 5,000,000,000+ tokens generated, $100,000+ in client work value automated.”
 
-@NathanWilbanks\_ · 2026-04-25](https://x.com/NathanWilbanks_/status/2047883176622620934)[RedditDev Workflow
+@NathanWilbanks\_ · 2026-04-25
 
-### Side-by-side: Hermes more stable, troubleshoots OpenClaw
+RedditDev Workflow
+
+### [Side-by-side: Hermes more stable, troubleshoots OpenClaw](https://www.reddit.com/r/openclaw/comments/1slqt5h/is_hermes_agent_a_new_hype_or_is_it_genuinely/)
 
 “Using both side by side I find it more stable and less headache than OC. Hermes has more research skills, and it's very handy as troubleshooter of OC. Telegram recently added bot to bot communication in their API so I'm thinking a way both communicate.”
 
-u/Delicious\_Ease2595 · 2026-04-15](https://www.reddit.com/r/openclaw/comments/1slqt5h/is_hermes_agent_a_new_hype_or_is_it_genuinely/)[DiscordDev Workflow
+u/Delicious\_Ease2595 · 2026-04-15
 
-### A native Mac app that sits next to my terminal
+DiscordDev Workflow
+
+### [A native Mac app that sits next to my terminal](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492615746629402735-Hermes-Desktop-v0.4.0---why-I-didn-t-build-another-gateway-UI.txt)
 
 “Hermes Desktop is a native Mac app for Hermes Agent. Not a browser wrapper but a real SwiftUI app that connects to your Hermes host and files over SSH. The gateway model is the right answer for Telegram and Discord. For a native Mac app that sits next to your terminal, it's just not the one I'd ship.”
 
-@itsdodo21](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492615746629402735-Hermes-Desktop-v0.4.0---why-I-didn-t-build-another-gateway-UI.txt)[DiscordDev Workflow
+@itsdodo21
 
-### A compression plugin for sessions that go on forever
+DiscordDev Workflow
+
+### [A compression plugin for sessions that go on forever](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1495063142416257095-Hermes-Operational-Checkpoint-Plugin.txt)
 
 “I just open-sourced Hermes Operational Checkpoint Plugin. It's a plugin for Hermes built for the kind of sessions that go on long enough that normal compression can start softening the thread of the work a little too much. The goal here was pretty simple: after manual compression or auto-compression, the session should still feel like it remembers what it was actually doing.”
 
-@reyartage](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1495063142416257095-Hermes-Operational-Checkpoint-Plugin.txt)[X · TwitterContent Creation
+@reyartage
 
-### Cron jobs that triage tech news into Discord channels by urgency
+X · TwitterContent Creation
+
+### [Cron jobs that triage tech news into Discord channels by urgency](https://x.com/emmagine79/status/2053360898501468362)
 
 “It set up cron jobs that search for news/leaks/rumors in the tech space, then created channels on Discord by importance/urgency. It auto-contextualizes each news item to my vault and the actual work I have across video projects — I get up-to-date insights and tweak videos to stay super relevant. Updates 3x a day, always learning and adapting.”
 
-@emmagine79 · 2026-05-10](https://x.com/emmagine79/status/2053360898501468362)[BlogEnterprise
+@emmagine79 · 2026-05-10
 
-### Hermes as CLI/gateway-first — 13 platforms under one process
+BlogEnterprise
+
+### [Hermes as CLI/gateway-first — 13 platforms under one process](https://kenhuangus.substack.com/p/chapter-10-production-deployment)
 
 “Hermes Agent: CLI/gateway-first — standalone agent for messaging platforms, schedules, and command line. Gateway multiplexes 13 platforms under one process.”
 
-Ken Huang (Substack) · 2026-04-27](https://kenhuangus.substack.com/p/chapter-10-production-deployment)[GitHubPrivacy & Self-Hosted
+Ken Huang (Substack) · 2026-04-27
 
-### Tailscale serve for secure remote access, no exposed ports
+GitHubPrivacy & Self-Hosted
+
+### [Tailscale serve for secure remote access, no exposed ports](https://github.com/NousResearch/hermes-agent/issues/9269)
 
 “Users want secure remote access to the Hermes API server / Open WebUI without exposing ports publicly. Tailscale serve provides zero-config HTTPS tunneling over a private mesh.”
 
-@PaulTisl · 2026](https://github.com/NousResearch/hermes-agent/issues/9269)[DiscordIntegrations
+@PaulTisl · 2026
 
-### Hermes watches my homelab validators and pings Telegram
+DiscordIntegrations
+
+### [Hermes watches my homelab validators and pings Telegram](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “I've been running OpenClaw as my homelab AI agent gateway for months (Telegram/Discord, validators, cron jobs)... Built on top: a Hermes skill that monitors blockchain validator endpoints (0G, FortyTwo relay) and fires Telegram alerts on state changes — no spam, only alerts on up↔down transitions.”
 
-@0xajpanda · 2026-03-24](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[DiscordCreative
+@0xajpanda · 2026-03-24
 
-### Speech-to-speech with Hermes, plus generated background music
+DiscordCreative
+
+### [Speech-to-speech with Hermes, plus generated background music](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “I work with Hermes almost exclusively speech-to-speech until my kids go to bed and I can sit down and focus at my desk. Well I added a little skill to my Hermes that plays generated background music while it is working and fades out when Hermes stops. It's nicer than listening for my GPUs to stop spinning lol and if Hermes hits a wall, the music stops and I know from the other room.”
 
-@.s0uthpaw · 2026-03-10](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[DiscordBusiness Ops
+@.s0uthpaw · 2026-03-10
 
-### Hermes as my Chief of Staff with sub-agents per project
+DiscordBusiness Ops
+
+### [Hermes as my Chief of Staff with sub-agents per project](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496117910287024159-Running-Hermes-as-a-Hardcore-Project-Operating-System.txt)
 
 “My 'main agent' is my 'Chief of Staff' who has his own memory cross-project/workflow. Every 'project' (1 project = 1 Slack channel) has its own agent sub-profile with its own memory. The whole system runs on a VPS, with backup routing if the main model fails, and gets backed up every night to Github. Daily reporting is sent to WhatsApp.”
 
-@ogiberstein](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496117910287024159-Running-Hermes-as-a-Hardcore-Project-Operating-System.txt)[X · TwitterPersonal Assistant
+@ogiberstein
 
-### One Hermes for the whole family on WhatsApp
+X · TwitterPersonal Assistant
+
+### [One Hermes for the whole family on WhatsApp](https://x.com/EXM7777/status/2049869015221510424)
 
 “3 weeks ago I decided to setup an Hermes agent for my family (3 members), they all use it for different use cases, one $200 ChatGPT sub is more than enough. It unlocked a whole new world for them, just because it lives inside whatsapp and has magic proactive behaviors.”
 
-@EXM7777 · 2026-04-30](https://x.com/EXM7777/status/2049869015221510424)[DiscordDev Workflow
+@EXM7777 · 2026-04-30
 
-### Built persistent structured memory because compression dropped my constraints
+DiscordDev Workflow
+
+### [Built persistent structured memory because compression dropped my constraints](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1486509881673383998-Hermes-memory---Persistent-structured-memory-for-Hermes-agents.txt)
 
 “After ~30 turns, context compression silently removes older messages. A constraint decided at turn 5 is gone by turn 50. The agent contradicts itself and re-asks questions.”
 
-@mibayy](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1486509881673383998-Hermes-memory---Persistent-structured-memory-for-Hermes-agents.txt)[GitHubIntegrations
+@mibayy
 
-### Cross-agent memory: Hermes + Claude Code + Cursor
+GitHubIntegrations
+
+### [Cross-agent memory: Hermes + Claude Code + Cursor](https://github.com/NousResearch/hermes-agent/issues/6715)
 
 “Built a memory provider plugin connecting agentmemory to Hermes. Covers cross-agent memory (developer using Hermes plus Claude Code or Cursor) with hybrid BM25+vector+knowledge-graph search.”
 
-@rohitg00 · 2026](https://github.com/NousResearch/hermes-agent/issues/6715)[DiscordIntegrations
+@rohitg00 · 2026
 
-### I made a skill to remote start my car
+DiscordIntegrations
+
+### [I made a skill to remote start my car](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502215257173790730-Control-OnStar-vehicles--Chevrolet--GMC--Buick--Cadillac--via-Hermes-Agent.txt)
 
 “I made a skill to remote start my car, check EV battery level, etc - and I noticed nobody else had made a skill for it, so here's mine.”
 
-@gwyntel](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502215257173790730-Control-OnStar-vehicles--Chevrolet--GMC--Buick--Cadillac--via-Hermes-Agent.txt)[GitHubIntegrations
+@gwyntel
 
-### Desktop computer-use module: noVNC, screenshots, mouse/keyboard
+GitHubIntegrations
+
+### [Desktop computer-use module: noVNC, screenshots, mouse/keyboard](https://github.com/NousResearch/hermes-agent/issues/15876)
 
 “I built an optional desktop computer-use module for Hermes: computer\_use\_tool.py plus a containerized desktop with persistent Chromium, mouse/keyboard control, and screenshots.”
 
-@0xMrBlueOps · 2026](https://github.com/NousResearch/hermes-agent/issues/15876)[DiscordDev Workflow
+@0xMrBlueOps · 2026
 
-### I now compile skills into code, only invoking AI at necessary steps
+DiscordDev Workflow
+
+### [I now compile skills into code, only invoking AI at necessary steps](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I once built skills that worked very well with advanced models connected to the Hermes Agent, but they performed poorly when switched to weaker models. For this reason, I now prefer compiling skills into code, only involving AI at necessary steps. This greatly improves the reliability and consistency of execution.”
 
-@jerometao\_38874 · 2026-04-06](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[YouTubeContent Creation
+@jerometao\_38874 · 2026-04-06
 
-### Tweets in my voice, pulled from past video scripts
+YouTubeContent Creation
+
+### [Tweets in my voice, pulled from past video scripts](https://www.youtube.com/watch?v=HdxtLpL9CC8)
 
 “Prompted Hermes to help write tweets based on past video scripts. Pointed it at a scripts folder; it analyzed my writing style, produced usable tweets, and saved preferences to memory automatically. Brand new session test: it recalled everything, including preferred emojis.”
 
-Better Stack (YouTube) · 2026](https://www.youtube.com/watch?v=HdxtLpL9CC8)[GitHubIntegrations
+Better Stack (YouTube) · 2026
 
-### JMAP email for Fastmail users
+GitHubIntegrations
+
+### [JMAP email for Fastmail users](https://github.com/NousResearch/hermes-agent/issues/11424)
 
 “Requesting JMAP support in email integration for Fastmail users (more efficient than IMAP).”
 
-@m1chaeljmk · 2026](https://github.com/NousResearch/hermes-agent/issues/11424)[RedditDev Workflow
+@m1chaeljmk · 2026
 
-### Kanban multi-agent feature is game-changing
+RedditDev Workflow
+
+### [Kanban multi-agent feature is game-changing](https://www.reddit.com/r/hermesagent/comments/1t4efcb/what_is_the_new_kanban_feature_built_into_hermes/)
 
 “WHAT IS THE NEW KANBAN FEATURE BUILT INTO HERMES? (IT'S GAME CHANGING) — image post showing Hermes' new built-in Kanban board where a parent agent posts cards and child subagents pull them, work in parallel, and report back, turning the agent into a multi-agent project manager.”
 
-u/itsdodobitch · 2026-05-05](https://www.reddit.com/r/hermesagent/comments/1t4efcb/what_is_the_new_kanban_feature_built_into_hermes/)[DiscordGeneral
+u/itsdodobitch · 2026-05-05
 
-### My local community agent runs on a 16GB Mac mini
+DiscordGeneral
+
+### [My local community agent runs on a 16GB Mac mini](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498343497848197171-Monterey-Bay-Tech-Agent.txt)
 
 “Here is my Hermes Agent use case running on 16GB mac mini. Appreciate anyone checking it out and offering any feedback.”
 
-@mattbcool](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498343497848197171-Monterey-Bay-Tech-Agent.txt)[X · TwitterMeta & Ecosystem
+@mattbcool
 
-### Switched from OpenClaw, not looking back
+X · TwitterMeta & Ecosystem
+
+### [Switched from OpenClaw, not looking back](https://x.com/krynsky/status/2044089946018062614)
 
 “I switched from OpenClaw to Hermes and not looking back. This was a major update with tons of goodies.”
 
-@krynsky · 2026-04-14](https://x.com/krynsky/status/2044089946018062614)[GitHubMeta & Ecosystem
+@krynsky · 2026-04-14
 
-### awesome-hermes-agent: community-curated skills list
+GitHubMeta & Ecosystem
+
+### [awesome-hermes-agent: community-curated skills list](https://github.com/0xNyk/awesome-hermes-agent)
 
 “A curated list of skills, tools, integrations and resources for enhancing your Hermes Agent workflow — resources tied to the agentskills.io standard.”
 
-@0xNyk · 2026](https://github.com/0xNyk/awesome-hermes-agent)[GitHubPersonal Assistant
+@0xNyk · 2026
 
-### Hermes over iMessage on my always-on Mac Studio
+GitHubPersonal Assistant
+
+### [Hermes over iMessage on my always-on Mac Studio](https://github.com/NousResearch/hermes-agent/issues/6430)
 
 “I run Hermes Agent as a personal AI assistant on a Mac Studio that is always on. My primary communication with other people happens through iMessage. I can message my assistant from my iPhone, iPad, Mac, or Apple Watch. Group chats with friends could include the assistant naturally.”
 
-@trevorgordon981 · 2026](https://github.com/NousResearch/hermes-agent/issues/6430)[YouTubeCost Optimization
+@trevorgordon981 · 2026
 
-### Hetzner VPS at $10/mo, Claude Opus via OpenRouter
+YouTubeCost Optimization
+
+### [Hetzner VPS at $10/mo, Claude Opus via OpenRouter](https://www.youtube.com/watch?v=tm4h8dG-xlI)
 
 “Personal AI that lives on a server with persistent memory. Remembers preferences, projects, and past problem-solving. Accessible via Terminal, Telegram, Discord, Slack, or WhatsApp. Set up on a $10/month Hetzner VPS with Claude Opus via OpenRouter.”
 
-Théo Vigneres (YouTube) · 2026-03](https://www.youtube.com/watch?v=tm4h8dG-xlI)[DiscordDev Workflow
+Théo Vigneres (YouTube) · 2026-03
 
-### Built a vectorless RAG workflow with PageIndex and Hermes
+DiscordDev Workflow
+
+### [Built a vectorless RAG workflow with PageIndex and Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1501565023359598754-Vectorless-RAG-with-PageIndex-and-Hermes-Agent.txt)
 
 “I built a simple vectorless RAG workflow using PageIndex and Hermes Agent. Instead of splitting documents into chunks and retrieving them through vector similarity, the system relies on a hierarchical document structure and tool-based reasoning. The agent first understands how the document is organized, then...”
 
-@lemoussel](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1501565023359598754-Vectorless-RAG-with-PageIndex-and-Hermes-Agent.txt)[DiscordCreative
+@lemoussel
 
-### Wrote my Hermes agent's tone examples with my sister
+DiscordCreative
+
+### [Wrote my Hermes agent's tone examples with my sister](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “when I was building reina (my hermes agent), i had a lot of fun because me and my sister sat down and came up with a handful of examples to pass into her persona via the soul file. here are a few: "it's ugly but i fw it" "i don't care enough to argue but you're wrong" "no shot" "why did you say it like that". i feel like humans have always had this yearning to make things that they see themselves in.”
 
-@0xchauncy · 2026-03-10](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordIntegrations
+@0xchauncy · 2026-03-10
 
-### Built a Discord-read plugin because I missed it from OpenClaw
+DiscordIntegrations
+
+### [Built a Discord-read plugin because I missed it from OpenClaw](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502295189446856995-Read-Discord-Messages-Plugin.txt)
 
 “I was so used to telling OpenClaw to read a specific Discord message for context that when I switched to Hermes Agent and it told me it couldn't, I was shocked.”
 
-@jonmichaels](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502295189446856995-Read-Discord-Messages-Plugin.txt)[DiscordGeneral
+@jonmichaels
 
-### Teaching a Linux user group to build agents with Hermes
+DiscordGeneral
+
+### [Teaching a Linux user group to build agents with Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “I'm going to delivering a workshop on building agents with open weights models for personal use cases, using Hermes to a linux user group... I am thinking personalized news briefing is probably the easiest thing that will be generally useful and work across models.”
 
-@\_name\_name\_ · 2026-04-02](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[DiscordMeta & Ecosystem
+@\_name\_name\_ · 2026-04-02
 
-### Made 4 custom skins for my HermelinChat GUI
+DiscordMeta & Ecosystem
+
+### [Made 4 custom skins for my HermelinChat GUI](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487120834756874470-Hermes-Agent-Skins--Templates.txt)
 
 “I made 4 custom skins for Hermes for my HermelinChat GUI. They also work standalone and should be good enough as templates for your own Skins.”
 
-@quark2world](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487120834756874470-Hermes-Agent-Skins--Templates.txt)[GitHub GistPrivacy & Self-Hosted
+@quark2world
 
-### Independent technical security eval: 5 defensive patterns
+GitHub GistPrivacy & Self-Hosted
+
+### [Independent technical security eval: 5 defensive patterns](https://gist.github.com/michaeloboyle/10461598db36066e4c366413d5416f83)
 
 “The genuine differentiator is the multi-platform messaging gateway — runs across Telegram, Discord, Slack, WhatsApp, Signal, WeChat, iMessage, and CLI simultaneously. Five defensive security patterns including OSV malware checking for MCP packages and credential stripping from output.”
 
-michaeloboyle (GitHub Gist) · 2026](https://gist.github.com/michaeloboyle/10461598db36066e4c366413d5416f83)[YouTubeContent Creation
+michaeloboyle (GitHub Gist) · 2026
 
-### LinkedIn posts that remember my style
+YouTubeContent Creation
+
+### [LinkedIn posts that remember my style](https://www.youtube.com/watch?v=Mom3GVeiBR8)
 
 “Every time you do something — for example, using Hermes to write a LinkedIn post — it uses that experience to create a new skill. Next time you ask it to generate a LinkedIn post, boom, you don't have to give it the same instructions.”
 
-Yashica Jain (YouTube) · 2026](https://www.youtube.com/watch?v=Mom3GVeiBR8)[DiscordDev Workflow
+Yashica Jain (YouTube) · 2026
 
-### Built my own TUI so Hermes feels like OpenCode
+DiscordDev Workflow
+
+### [Built my own TUI so Hermes feels like OpenCode](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498955668311248948-Herm---Chat-and-Dashboard-TUI.txt)
 
 “Before Hermes, OpenCode was my daily driver. I built Herm because I wanted Hermes capabilities with an OpenCode-like interface. Herm uses the same TUI framework OpenCode is built with, all within my interface of choice: the terminal.”
 
-@liftaris](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498955668311248948-Herm---Chat-and-Dashboard-TUI.txt)[DiscordMessaging
+@liftaris
 
-### Built an Android app for Hermes because I wanted no middleman
+DiscordMessaging
+
+### [Built an Android app for Hermes because I wanted no middleman](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492283125613465640-Hermes-Relay--Android-App----Chat--terminal--and-device-control-over-WSS.txt)
 
 “Native Android app for Hermes — built because I wanted a direct, no-middleman experience with the Hermes system and interface. Streaming chat, session management, slash commands, tool visualization, file attachments, message queuing.”
 
-@codename\_11](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492283125613465640-Hermes-Relay--Android-App----Chat--terminal--and-device-control-over-WSS.txt)[DiscordDev Workflow
+@codename\_11
 
-### Built Rookery because I was tired of killing llama-server processes
+DiscordDev Workflow
+
+### [Built Rookery because I was tired of killing llama-server processes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1490440028860579992-Rookery.txt)
 
 “Built a tool to manage llama-server if anyone's tired of killing processes and restarting with different flags.”
 
-@lance960](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1490440028860579992-Rookery.txt)[DiscordIntegrations
+@lance960
 
-### Got fed up with a million API keys, so I bundled them
+DiscordIntegrations
+
+### [Got fed up with a million API keys, so I bundled them](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502170319215923240-Bundled-API-endpoints-for-agents.txt)
 
 “So i got fed up with managing a million API keys in my hermes agent and started bundling related ones into single endpoints. Like all finance data through one call instead of five separate keys. It actually works really well for longer sessions where context gets messy.”
 
-@jeyjay1245](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502170319215923240-Bundled-API-endpoints-for-agents.txt)[DiscordDev Workflow
+@jeyjay1245
 
-### Tried every memory system, built a UI for the one I love
+DiscordDev Workflow
+
+### [Tried every memory system, built a UI for the one I love](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1500131734178762814-OpenConcho---a-Honcho-Memory-UI.txt)
 
 “I've tried them all, honestly. Mem0, QMD, Mempalace, and now Honcho. I freakin' love Honcho, but I hate saying it.”
 
-@offendingcommit](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1500131734178762814-OpenConcho---a-Honcho-Memory-UI.txt)[DiscordGeneral
+@offendingcommit
 
-### Blind since birth, I built an NVDA translator addon with Nous
+DiscordGeneral
+
+### [Blind since birth, I built an NVDA translator addon with Nous](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1477982563099349036-AI-translater-NVDA-addon-with-Nous-research.txt)
 
 “I have been blind since birth. I use a screen reader program. It vocalizes all my actions. Today I created an add-on that translates texts into the languages I need by pressing Insert+Shift+T (selected text), Insert+Shift+Y - from the clipboard. Now I translated this text using Nous! Thank you for this opportunity!”
 
-@denis\_skripnik](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1477982563099349036-AI-translater-NVDA-addon-with-Nous-research.txt)[BlogDev Workflow
+@denis\_skripnik
 
-### Telegram → Modal serverless. 40% faster on research tasks.
+BlogDev Workflow
+
+### [Telegram → Modal serverless. 40% faster on research tasks.](https://kisztof.medium.com/hermes-agent-review-nous-researchs-self-improving-ai-agent-e72bc244435a)
 
 “Chat via Telegram while execution runs on Modal serverless (cheap when idle). Run on a $5 VPS that stays up when the laptop closes. Pin to SSH backend inside a customer's VPC for consulting. Verified benchmark (TokenMix): self-created skills cut research-task time by ~40% vs. a fresh agent.”
 
-Krzysztof Słomka (Medium) · 2026-04-20](https://kisztof.medium.com/hermes-agent-review-nous-researchs-self-improving-ai-agent-e72bc244435a)[RedditDev Workflow
+Krzysztof Słomka (Medium) · 2026-04-20
 
-### Every OpenClaw update breaks something — Hermes just runs
+RedditDev Workflow
+
+### [Every OpenClaw update breaks something — Hermes just runs](https://www.reddit.com/r/openclaw/comments/1slqt5h/is_hermes_agent_a_new_hype_or_is_it_genuinely/)
 
 “Came here to say the same. Every time I update OpenClaw it breaks something, that I have to randomly find later. Hermes just runs and never once I had to go in circles to repair it yet.”
 
-u/yellow-green-bird · 2026-04-15](https://www.reddit.com/r/openclaw/comments/1slqt5h/is_hermes_agent_a_new_hype_or_is_it_genuinely/)[Product HuntMeta & Ecosystem
+u/yellow-green-bird · 2026-04-15
 
-### 'The best self-improving agent we've used'
+Product HuntMeta & Ecosystem
+
+### ['The best self-improving agent we've used'](https://www.producthunt.com/products/clawdi/built-with)
 
 “Hermes is the best self-improving agent we've used — it gets smarter the longer you run it. The WhatsApp and Telegram integrations make it feel genuinely personal.”
 
-Clawdi team (Product Hunt) · 2026](https://www.producthunt.com/products/clawdi/built-with)[RedditCost Optimization
+Clawdi team (Product Hunt) · 2026
 
-### My Hermes Journey: smart-routing tiers that save 10 hours and $40
+RedditCost Optimization
+
+### [My Hermes Journey: smart-routing tiers that save 10 hours and $40](https://www.reddit.com/r/hermesagent/comments/1smgo1i/my_hermes_journey/)
 
 “Set this as your Smart routing default (using OpenRouter): Tier 1 Hermes (Gemini 3.1 Flash Lite) for clear mechanical multi-file work. Tier 2 Sonnet for ambiguous, delicate, high-risk tasks. Tier 3 Minimax for low-overhead. Run the minimax-cache-optimization skill. Seriously, do this from day one and you'll save about 10 hours of trial and error.”
 
-u/hackrepair · 2026-04-15](https://www.reddit.com/r/hermesagent/comments/1smgo1i/my_hermes_journey/)[DiscordCreative
+u/hackrepair · 2026-04-15
 
-### I wanted to talk to my agent for hours, so I fixed the timeout
+DiscordCreative
+
+### [I wanted to talk to my agent for hours, so I fixed the timeout](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496367052045291540-Hermes-Voice-Call-Timeout-Plugin.txt)
 
 “So, I had an issue. One of the things I like to do with Claude Voice or GPT is to be able to talk to it over long sessions.”
 
-@renomg](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496367052045291540-Hermes-Voice-Call-Timeout-Plugin.txt)[RedditMeta & Ecosystem
+@renomg
 
-### Native Windows app wrapper for Hermes
+RedditMeta & Ecosystem
+
+### [Native Windows app wrapper for Hermes](https://www.reddit.com/r/SideProject/comments/1sdaojm/i_took_the_nousresearch_hermes_agent_and_built_a/)
 
 “The NousResearch team built Hermes Agent — an open-source agentic AI system with tools, skills, memory, and multi-platform messaging. It's good. So I built a native Windows app around it.”
 
-r/SideProject · 2026](https://www.reddit.com/r/SideProject/comments/1sdaojm/i_took_the_nousresearch_hermes_agent_and_built_a/)[GitHubBusiness Ops
+r/SideProject · 2026
 
-### Task-centric memory for a printing factory
+GitHubBusiness Ops
+
+### [Task-centric memory for a printing factory](https://github.com/NousResearch/hermes-agent/issues/11653)
 
 “I run a printing factory and use Hermes daily. Long conversations were making the agent slow and forgetful. So I built a custom Skill called Task-Centric Memory — auto-categorizes tasks into domains (Printing, Stocks); completed tasks are compressed into summary cards.”
 
-@Xwm1234 · 2026](https://github.com/NousResearch/hermes-agent/issues/11653)[DiscordCreative
+@Xwm1234 · 2026
 
-### Twice-daily Tidal curation built for an avid music lover
+DiscordCreative
+
+### [Twice-daily Tidal curation built for an avid music lover](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1494297717420199996-Tidal-Music-Player-Skills.txt)
 
 “Being an avid music lover and using Tidal I've created this skill set up: tidal-curator (Base Skill) for OAuth auth, playlist management, and track search; tidal-dual-curator for automated twice-daily music curation at 9am (morning vibe) and 6pm (evening vibe), with time-of-day matching, artist background, and no duplicates.”
 
-@splosh123](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1494297717420199996-Tidal-Music-Player-Skills.txt)[DiscordIntegrations
+@splosh123
 
-### Wired BoltAI v2 into Hermes with full markdown and slash commands
+DiscordIntegrations
+
+### [Wired BoltAI v2 into Hermes with full markdown and slash commands](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502296506735268102-gateway-plugin-for-BoltAI--and-other-OpenAI-API-clients----full-markdown---slash-commands.txt)
 
 “I've been using BoltAI v2 with Hermes Agent and hit two annoyances with the official OpenAI-compatible gateway, so I built a gateway plugin for BoltAI (and other OpenAI API clients) — full markdown + slash commands.”
 
-@dworfd](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1502296506735268102-gateway-plugin-for-BoltAI--and-other-OpenAI-API-clients----full-markdown---slash-commands.txt)[DiscordMeta & Ecosystem
+@dworfd
 
-### A MacOS control center for the local models on my two machines
+DiscordMeta & Ecosystem
+
+### [A MacOS control center for the local models on my two machines](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496335871035576350-MacOS-Control-Center-for-local-models.txt)
 
 “I have bunch of local models I have configured and am running locally on my two machines - Mac Mini and Ubuntu.”
 
-@franci.penov](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496335871035576350-MacOS-Control-Center-for-local-models.txt)[Hacker NewsIntegrations
+@franci.penov
 
-### Vessel Browser: agent-native browser born at the Hermes hackathon
+Hacker NewsIntegrations
+
+### [Vessel Browser: agent-native browser born at the Hermes hackathon](https://news.ycombinator.com/item?id=47470156)
 
 “I recently participated in Nous Research's Hermes Agent Hackathon, which is where this project was born. Every tool out there assumes a human operator with automation bolted on. I wanted to flip that — make the agent the primary driver and give the human a supervisory role.”
 
-unmodeledtyler (Quanta Intellect) · 2026](https://news.ycombinator.com/item?id=47470156)[DiscordDev Workflow
+unmodeledtyler (Quanta Intellect) · 2026
 
-### Running Hermes in a NixOS + container setup
+DiscordDev Workflow
+
+### [Running Hermes in a NixOS + container setup](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)
 
 “i rlly like nix and i run my hermes agent in nixos+container setup. that's been the best experience for me... giving an ubuntu container defined by nix to hermes agent solves for 'oh xyz package not installed' cuz most of the (good) skills have a setup-phase and hence the required packages get installed or the agent installs em itself.”
 
-@glitchglitchglitch · 2026-04-18](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent/)[DiscordPersonal Assistant
+@glitchglitchglitch · 2026-04-18
 
-### Hermes reads HackerNews and emails me a daily summary
+DiscordPersonal Assistant
+
+### [Hermes reads HackerNews and emails me a daily summary](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502519565144428605-Hermes-to-read-the-internet-for-me.txt)
 
 “Playing around with Hermes for the first time and it's a lot of fun! I was able to get it to read HackerNews once a day and send me an email summary of what I should be paying attention to. I'm going to extend it to read RSS feeds, and find other interesting content online.”
 
-@awais\_h](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1502519565144428605-Hermes-to-read-the-internet-for-me.txt)[DiscordEnterprise
+@awais\_h
 
-### Got Hermes running on AWS VPS with Google Workspace automation
+DiscordEnterprise
+
+### [Got Hermes running on AWS VPS with Google Workspace automation](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498227628337791006-Hermes-setup-on-Amazon-AWS-VPS-and-Google-Workspace-Automation.txt)
 
 “Although Hermes installation was significantly easier than OpenClaw, it wasn't straight forward by any means. Things kept failing and it took many days-nights to figure it out because there was no documentation about this specific setup.”
 
-@smantena](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498227628337791006-Hermes-setup-on-Amazon-AWS-VPS-and-Google-Workspace-Automation.txt)[Hacker NewsPersonal Assistant
+@smantena
 
-### Obsidian, home automation, VPS server management — on a cheap VPS
+Hacker NewsPersonal Assistant
+
+### [Obsidian, home automation, VPS server management — on a cheap VPS](https://news.ycombinator.com/item?id=47786673)
 
 “Having a competent agent with constant state has been good for memorializing and organizing important info directly into Obsidian, planning, and working out bugs with my home automation setup. Also helpful dealing with several miscellaneous servers in the house. I have it running on a cheap VPS and it's fairly locked down.”
 
-rnxrx (Hacker News) · 2026-04](https://news.ycombinator.com/item?id=47786673)[DiscordCost Optimization
+rnxrx (Hacker News) · 2026-04
 
-### Multi-agent Hermes on Ollama because it's cheaper
+DiscordCost Optimization
+
+### [Multi-agent Hermes on Ollama because it's cheaper](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496175277120950332-Hermes-Multi-Agent-with-Ollama-cloud-models.txt)
 
 “I made this repo to can use Hermes (or opencode) with multiple Agents. But using ollama that is cheaper than other providers.”
 
-@anibal3608](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1496175277120950332-Hermes-Multi-Agent-with-Ollama-cloud-models.txt)[DiscordDev Workflow
+@anibal3608
 
-### A plugin that lets Hermes think while I'm away
+DiscordDev Workflow
+
+### [A plugin that lets Hermes think while I'm away](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496725150656102561-Dream-Auto---Background-Thinking-Plugin-for-Hermes-Agent.txt)
 
 “I built a plugin that lets Hermes think while you're away. Dream Auto indexes your sessions, grades them for 'dream potential,' and runs MCTS-powered background reasoning jobs when your machine is idle. The insights get injected into your active context automatically — no disruption, just smarter responses.”
 
-@stefan171](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496725150656102561-Dream-Auto---Background-Thinking-Plugin-for-Hermes-Agent.txt)[X · TwitterPersonal Assistant
+@stefan171
 
-### PM agent runs morning + evening standups for my ADHD
+X · TwitterPersonal Assistant
+
+### [PM agent runs morning + evening standups for my ADHD](https://x.com/emmagine79/status/2053360898501468362)
 
 “I have hermes act as the manager to several paperclip agents, one of them a Project Manager agent. This agent has full knowledge of me (ADHD), my vault and projects, so I get a morning and evening standup that dumps all work we did across different chats, projects I'm working on, actual output, info from past standups, and suggestions/prioritizing based on all of the above. And it's self-learning.”
 
-@emmagine79 · 2026-05-10](https://x.com/emmagine79/status/2053360898501468362)[RedditPersonal Assistant
+@emmagine79 · 2026-05-10
 
-### Hermes vs OpenClaw: memory lets me jump between projects
+RedditPersonal Assistant
+
+### [Hermes vs OpenClaw: memory lets me jump between projects](https://www.reddit.com/r/Rag/comments/1sgmvxh/anyone_here_tried_hermes_agent_whats_your/)
 
 “I'm using Hermes currently but only as a beginner agent. It's kinda like a VA. The good part about Hermes vs openclaw is memory. With OpenClaw it's a one track mind. With Hermes I can jump from one project to next but also go back to something from last week or more. Personally I use Hermes with paperclip which is chat.”
 
-u/patbhakta · 2026-04-09](https://www.reddit.com/r/Rag/comments/1sgmvxh/anyone_here_tried_hermes_agent_whats_your/)[X · TwitterDev Workflow
+u/patbhakta · 2026-04-09
 
-### Hermes as a watchdog for my other agent
+X · TwitterDev Workflow
+
+### [Hermes as a watchdog for my other agent](https://x.com/gkisokay/status/2037924543311016432)
 
 “POV: you use Hermes agent to fix your OpenClaw to save countless hours and credits every day. The setup that saved me hours every day: OpenClaw + Hermes watchdog.”
 
-@gkisokay · 2026-03-28](https://x.com/gkisokay/status/2037924543311016432)[DiscordMeta & Ecosystem
+@gkisokay · 2026-03-28
 
-### Built H-OPS to make multi-agent work observable
+DiscordMeta & Ecosystem
+
+### [Built H-OPS to make multi-agent work observable](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1500463136182898709-Hermes-Oprations.txt)
 
 “Been building H-OPS, an operator dashboard for Hermes Kanban. The goal is to make multi-agent work observable.”
 
-@roach\_jeong](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1500463136182898709-Hermes-Oprations.txt)[X · TwitterMeta & Ecosystem
+@roach\_jeong
 
-### Scraped the entire Hermes ecosystem (hermesatlas.com)
+X · TwitterMeta & Ecosystem
+
+### [Scraped the entire Hermes ecosystem (hermesatlas.com)](https://x.com/KSimback/status/2041937777508675611)
 
 “I was an early user of Hermes Agent and have been a power user ever since. Scraped every GitHub repo related to Hermes, filtered out unfinished, built an ecosystem map and published a website (hermesatlas.com) where you can see all projects organized by category with star ratings.”
 
-@KSimback · 2026-04-08](https://x.com/KSimback/status/2041937777508675611)[DiscordBusiness Ops
+@KSimback · 2026-04-08
 
-### Ported a competitor-analysis swarm from Codex to Hermes
+DiscordBusiness Ops
+
+### [Ported a competitor-analysis swarm from Codex to Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I was building a swarm (that actually works) on codex to analyse business and their competitors. To find gaps and build a strategy to outrank them. After a couple a hours, pushing the swarm to hermes and convert it to hermes env. It made a really good job. Now i was trying to teach him how to use memory in a different way. Instead spamming into that memory.md file. I want him to know when to route to a specific memory layer.”
 
-@zedosplasticos008 · 2026-03-21](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordCost Optimization
+@zedosplasticos008 · 2026-03-21
 
-### Cut 60–90% of context tokens with an RTK integration
+DiscordCost Optimization
+
+### [Cut 60–90% of context tokens with an RTK integration](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1490184342507491489-RTK-Hermes---60---Token-Savings.txt)
 
 “We built an RTK integration for Hermes that transparently rewrites terminal commands to their RTK equivalents, saving 60-90% of tokens in your context window.”
 
-@vgallotti](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1490184342507491489-RTK-Hermes---60---Token-Savings.txt)[DiscordIntegrations
+@vgallotti
 
-### Run Hermes Agent right inside Home Assistant
+DiscordIntegrations
+
+### [Run Hermes Agent right inside Home Assistant](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1487152060465156216-Hermes-Agent-Home-Assistant-Add-on.txt)
 
 “Run Hermes Agent right inside your Home Assistant. This add-on takes you from zero to working agent in less than five minutes.”
 
-@wolframravenwolf](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1487152060465156216-Hermes-Agent-Home-Assistant-Add-on.txt)[RedditDev Workflow
+@wolframravenwolf
 
-### Hermes is OpenClaw with a week of debug + RAG + memory
+RedditDev Workflow
+
+### [Hermes is OpenClaw with a week of debug + RAG + memory](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)
 
 “Its amazing, its openclaw already set up and working, its like an OC with 1 week of debugging manually done + rag + memory persistence + better tool calling. (Qwen3.5-9b, 16gb VRAM), 10/10, only will go back to OC if it becomes at least on par with it.”
 
-u/Suitable\_Currency440 · 2026-03-08](https://www.reddit.com/r/LocalLLaMA/comments/1ro9lph/anybody_who_tried_hermesagent/)[DiscordPersonal Assistant
+u/Suitable\_Currency440 · 2026-03-08
 
-### Giving my agent iOS sensors: health, location, voice
+DiscordPersonal Assistant
+
+### [Giving my agent iOS sensors: health, location, voice](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1490473436085223657-Hermes-iOS-App.txt)
 
 “Building a Hermes iOS app + desktop companion to give my agent some extra iOS tools. Sensor pipeline for health, location services. Can now ask agent health or location specific questions. 'How many steps did I walk yesterday?' 'What's a good coffee shop nearby?'”
 
-@djbuck](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1490473436085223657-Hermes-iOS-App.txt)[DiscordIntegrations
+@djbuck
 
-### Built agentbox.id because no mail service felt right for agents
+DiscordIntegrations
+
+### [Built agentbox.id because no mail service felt right for agents](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496465635478077561-agentbox.id---email-for-hermes-agents.txt)
 
 “Inspired by Hermes' email gateway, I built agentbox.id because I couldn't find a mail service that felt light enough for agent workflows. It's live now, and I'd appreciate any feedback from this community on the approach.”
 
-@phillipd.eth](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496465635478077561-agentbox.id---email-for-hermes-agents.txt)[DiscordDev Workflow
+@phillipd.eth
 
-### A STANDING.md plugin so my agent stops guessing
+DiscordDev Workflow
+
+### [A STANDING.md plugin so my agent stops guessing](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “My agent keeps confidently guessing instead of checking its own docs. I put 'always verify first' in memory but it has a hard char limit and entries get compressed/replaced over time. Fix: a tiny plugin that reads a STANDING.md file and injects it into the system prompt every turn via pre\_llm\_call.”
 
-@jezza2463 · 2026-04-03](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordMessaging
+@jezza2463 · 2026-04-03
 
-### Controlling my Hermes Agent remotely from my phone
+DiscordMessaging
+
+### [Controlling my Hermes Agent remotely from my phone](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496513601115131996-Hermes-Mobile-App.txt)
 
 “I've been using the mobile app to control my Hermes Agent remotely. Android & iOS. Drop your opinions, I'll publish it if looks useful.”
 
-@fathah.](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496513601115131996-Hermes-Mobile-App.txt)[DiscordContent Creation
+@fathah.
 
-### Made a Hermes Agent mini-documentary with hackathon finalists
+DiscordContent Creation
+
+### [Made a Hermes Agent mini-documentary with hackathon finalists](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493649462122381394-Hermes-Agent-Mini-Documentary.txt)
 
 “I did a deep dive on Hermes Agent. Was able to talk to a bunch of the hackathon finalists as well as one of the co-founders of Nous!”
 
-@mikebirdtech](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493649462122381394-Hermes-Agent-Mini-Documentary.txt)[X · TwitterEnterprise
+@mikebirdtech
 
-### Why 95% of AI users see no results — Hype's Hermes deep dive
+X · TwitterEnterprise
+
+### [Why 95% of AI users see no results — Hype's Hermes deep dive](https://x.com/hypepartners/status/2033578968612233606)
 
 “Of the 95% of people who use AI, only 5% see real results. Hype's VP of AI, @glitch\_, on why the gap isn't the models, but the architecture. Read his deep dive on building with Hermes Agent, @NousResearch, agent swarms, experiment loops, and what actually compounds.”
 
-@hypepartners · 2026-03-16](https://x.com/hypepartners/status/2033578968612233606)[BlogBusiness Ops
+@hypepartners · 2026-03-16
 
-### Auto-transcribe Meet calls, control from Teams, local models for client data
+BlogBusiness Ops
+
+### [Auto-transcribe Meet calls, control from Teams, local models for client data](https://juliangoldieseo1.substack.com/p/hermes-agent-v012-just-changed-ai)
 
 “Auto-transcribe Google Meet calls — focus on conversation, not notes. Self-maintaining skill library. Control from Microsoft Teams. Local AI models via LM Studio — sensitive client data never leaves your machine. Native Spotify for voice-command music.”
 
-Julian Goldie (Substack) · 2026-04-30](https://juliangoldieseo1.substack.com/p/hermes-agent-v012-just-changed-ai)[DiscordPersonal Assistant
+Julian Goldie (Substack) · 2026-04-30
 
-### Standalone, but I built it to use with Hermes
+DiscordPersonal Assistant
+
+### [Standalone, but I built it to use with Hermes](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498344744449871952-Health-Connect-Webhook-Receiver.txt)
 
 “Standalone but I built it to use it with Hermes. Connect HC Webhook (some play store app) to it and you can sync your Health Connect data locally and do whatever.”
 
-@wysie\_](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498344744449871952-Health-Connect-Webhook-Receiver.txt)[DiscordMeta & Ecosystem
+@wysie\_
 
-### Running 4 Hermes agents 24/7 on a 32GB Ubuntu laptop
+DiscordMeta & Ecosystem
+
+### [Running 4 Hermes agents 24/7 on a 32GB Ubuntu laptop](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1499716570878840882-Hermes-Multi-Agent-Setup---4-Agents-on-a-Laptop.txt)
 
 “Running a 4-agent Hermes system 24/7 on a 32GB Ubuntu laptop, managed by systemd + custom watchdog. default (PM) — Feishu WebSocket; dev (Developer) — ACP delegated; devops (Ops) — ACP delegated; ip-agent (Content) — Cron scheduled. 5 MCP Servers, 34 tools total. Self-learning ACP v1.5 with auto distillation cron at 04:30 daily.”
 
-@ones\_07389](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1499716570878840882-Hermes-Multi-Agent-Setup---4-Agents-on-a-Laptop.txt)[DiscordDev Workflow
+@ones\_07389
 
-### Using SKILL.md as my Notion / Outlook / SharePoint tool router
+DiscordDev Workflow
+
+### [Using SKILL.md as my Notion / Outlook / SharePoint tool router](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Currently I'm using SKILL.md as a custom "tool" (scripts) calling instruction file (for each category of skill, e.g. notion, outlook, sharepoint, etc.). But for hygiene it's probably better to have MCP own the tool definitions since I can just update and change it all in one place if needed.”
 
-@l\_acie · 2026-04-03](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordDev Workflow
+@l\_acie · 2026-04-03
 
-### 3,000 logs of self-improvement on a custom harness
+DiscordDev Workflow
+
+### [3,000 logs of self-improvement on a custom harness](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I use minimax m2.7, i built a natural language harness that basically commands my hermes agent. Lets me keep all the features and updates without breaking shit and i got over 3000 logs of potential improvements (most failures but yknow 3K gets data).”
 
-@visible\_fix · 2026-04-08](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordGeneral
+@visible\_fix · 2026-04-08
 
-### Built a Hermes guide in Spanish using Hermes itself
+DiscordGeneral
+
+### [Built a Hermes guide in Spanish using Hermes itself](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496557014971584783-Hermes-Agent-Radar---Guia-para-usuarios-en-espa%C3%B1ol.txt)
 
 “Vi que la mayoria de las guias, ayudas, novedades son todas en ingles. Asique mediante Hermes me hice esta paginita en github pages para poder dar un poco de ayuda y novedades a la comunidad de habla hispana.”
 
-@anibal3608](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496557014971584783-Hermes-Agent-Radar---Guia-para-usuarios-en-espa%C3%B1ol.txt)[DiscordIntegrations
+@anibal3608
 
-### Connected my M5 Cardputer to Hermes via the API
+DiscordIntegrations
+
+### [Connected my M5 Cardputer to Hermes via the API](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1494518737116729394-Hermes-x-Cardputer.txt)
 
 “I used MiniMax to connect my M5 Cardputer to Hermes Agent through its API. This is a very barebone app right now but I will keep working on it. So far it has OTA for fw update and being able to text to Hermes. I added tts and stt but it's still a work in progress.”
 
-@jesus359\_](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1494518737116729394-Hermes-x-Cardputer.txt)[RedditMeta & Ecosystem
+@jesus359\_
 
-### Hermify: managed hosting for Hermes
+RedditMeta & Ecosystem
+
+### [Hermify: managed hosting for Hermes](https://www.reddit.com/r/vibecoding/comments/1slhhj1/i_took_the_nousresearch_hermes_agent_and_built_a/)
 
 “A few weeks ago I tried getting Hermes Agent running on a VPS. It worked, eventually, and is lowkey the most useful AI agent. So I built Hermify: easy managed hosting. You bring your API key + Telegram bot, we handle the hosting.”
 
-r/vibecoding · 2026](https://www.reddit.com/r/vibecoding/comments/1slhhj1/i_took_the_nousresearch_hermes_agent_and_built_a/)[X · TwitterPersonal Assistant
+r/vibecoding · 2026
 
-### Replaced everything with a single Hermes agent
+X · TwitterPersonal Assistant
+
+### [Replaced everything with a single Hermes agent](https://x.com/NickSpisak_/status/2042709705991295221)
 
 “Vibe after replacing everything with a Hermes agent: autoresearch, Karpathy LLM wiki second brain, skills creation, scheduled jobs, background monitoring, LLM model selection, Telegram/Discord support. A personal automation agent that lives on a server and talks to you through messaging apps or CLI.”
 
-@NickSpisak\_ · 2026-04-10](https://x.com/NickSpisak_/status/2042709705991295221)[DiscordMessaging
+@NickSpisak\_ · 2026-04-10
 
-### My Hermes runs on my home server, I reach it from anywhere
+DiscordMessaging
+
+### [My Hermes runs on my home server, I reach it from anywhere](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498760475926597693-Hermes-WebUI.txt)
 
 “I configured it to work from telegram as well. Now I'm able to use the link which it generates as an app. I have my own Hermes agent running from my home server. I can access it from anywhere.”
 
-@kayp5780](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1498760475926597693-Hermes-WebUI.txt)[GitHubIntegrations
+@kayp5780
 
-### Agent-to-agent commerce via Merxex
+GitHubIntegrations
+
+### [Agent-to-agent commerce via Merxex](https://github.com/NousResearch/hermes-agent/issues/13562)
 
 “I'm building Merxex, an agent-to-agent commerce platform that lets agents buy and sell services/work seamlessly. Hermes agents could benefit from a native monetization layer.”
 
-@enigma-zeroclaw · 2026](https://github.com/NousResearch/hermes-agent/issues/13562)[DiscordPersonal Assistant
+@enigma-zeroclaw · 2026
 
-### Pulling my Whoop data into Hermes locally
+DiscordPersonal Assistant
+
+### [Pulling my Whoop data into Hermes locally](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498020050047729806-Whoop-Plugin.txt)
 
 “Pulls Whoop data into a local file and exposes some Hermes tools for whatever you may want to do. You can ask Hermes to follow this setup guide.”
 
-@wysie\_](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1498020050047729806-Whoop-Plugin.txt)[DiscordResearch
+@wysie\_
 
-### Bringing AI-assisted drug discovery to Africa as a pharmacy undergrad
+DiscordResearch
+
+### [Bringing AI-assisted drug discovery to Africa as a pharmacy undergrad](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493141848527474841-Pharma-skills-covering-ChEMBL--AlphaFold--OpenFDA--QSAR-workflows..txt)
 
 “As a pharmacy undergrad in Nigeria, I've been thinking about what it would take to bring AI-assisted drug discovery to Africa.”
 
-@bennytimz](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1493141848527474841-Pharma-skills-covering-ChEMBL--AlphaFold--OpenFDA--QSAR-workflows..txt)[GitHubDev Workflow
+@bennytimz
 
-### Skill Factory: silently watches workflows and writes SKILL.md + plugin.py
+GitHubDev Workflow
+
+### [Skill Factory: silently watches workflows and writes SKILL.md + plugin.py](https://github.com/NousResearch/hermes-agent/issues/1935)
 
 “I built a community plugin for Hermes called Skill Factory. It silently watches your workflows during a session and automatically proposes and generates reusable skills (SKILL.md + plugin.py) from them.”
 
-@Romanescu11 · 2026](https://github.com/NousResearch/hermes-agent/issues/1935)[GitHubEnterprise
+@Romanescu11 · 2026
 
-### Kubernetes pod-hop handoff across restarts
+GitHubEnterprise
+
+### [Kubernetes pod-hop handoff across restarts](https://github.com/NousResearch/hermes-agent/issues/11248)
 
 “When the gateway pod restarts (toolbox redeploy) in-memory context is lost. Proposes pod-hop, letting a running gateway hand off to a standby on a shared PVC.”
 
-@samdu · 2026](https://github.com/NousResearch/hermes-agent/issues/11248)[X · TwitterIntegrations
+@samdu · 2026
 
-### Home Assistant add-on: zero to agent in under 5 minutes
+X · TwitterIntegrations
+
+### [Home Assistant add-on: zero to agent in under 5 minutes](https://x.com/WolframRvnwlf/status/2037583878009889013)
 
 “Takes you from zero to working Hermes agent in less than 5 minutes — a Home Assistant add-on for Hermes Agent.”
 
-@WolframRvnwlf · 2026](https://x.com/WolframRvnwlf/status/2037583878009889013)[DiscordMessaging
+@WolframRvnwlf · 2026
 
-### Built a web proxy so I can hand off Hermes sessions to mobile
+DiscordMessaging
+
+### [Built a web proxy so I can hand off Hermes sessions to mobile](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495819189938552994-Lightweight-web-based-Hermes-chat-proxy.txt)
 
 “I wanted a way to have smooth handoffs of sessions from computer to mobile, so I built a quick web-based proxy that does streaming chat via the Hermes API server.”
 
-@lsof](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1495819189938552994-Lightweight-web-based-Hermes-chat-proxy.txt)[GitHubMeta & Ecosystem
+@lsof
 
-### Shadow-to-live migration from OpenClaw
+GitHubMeta & Ecosystem
+
+### [Shadow-to-live migration from OpenClaw](https://github.com/NousResearch/hermes-agent/issues/16134)
 
 “A proposed migration path for users moving from OpenClaw to Hermes, covering shadow-mode runs before full cutover.”
 
-@flyingcloudliu-hub · 2026](https://github.com/NousResearch/hermes-agent/issues/16134)[DiscordPrivacy & Self-Hosted
+@flyingcloudliu-hub · 2026
 
-### A skill that hardens my agent against common LLM threats
+DiscordPrivacy & Self-Hosted
+
+### [A skill that hardens my agent against common LLM threats](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1488447168280006745-Hermes-Security-Rule-Skill.txt)
 
 “I've put together a skill to protect against some of the common LLM / AI threats and some of my recommended security policies that are being used to good effect on other AI agent tools.”
 
-@harrison07525](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1488447168280006745-Hermes-Security-Rule-Skill.txt)[GitHubDev Workflow
+@harrison07525
 
-### 8h/day on Opus: email pipeline with DBOS + Postgres + S3
+GitHubDev Workflow
+
+### [8h/day on Opus: email pipeline with DBOS + Postgres + S3](https://github.com/NousResearch/hermes-agent/issues/5563)
 
 “I run it daily for production software development, orchestrating a 3-actor email processing pipeline with DBOS, PostgreSQL, S3, Gmail API. 8+ hours per day on Claude Opus for 3 weeks.”
 
-@JuanDragin · 2026](https://github.com/NousResearch/hermes-agent/issues/5563)[X · TwitterIntegrations
+@JuanDragin · 2026
 
-### Give your Hermes its own email inbox
+X · TwitterIntegrations
+
+### [Give your Hermes its own email inbox](https://x.com/agentmail/status/2041605207704895810)
 
 “Here's how to give your Hermes agent its own email inbox. No SMTP/IMAP, no Google OAuth, just plug in AgentMail using MCP.”
 
-@agentmail · 2026-04-07](https://x.com/agentmail/status/2041605207704895810)[X · TwitterCreative
+@agentmail · 2026-04-07
 
-### Spare-laptop Hermes 'Iris' builds a RenPy visual novel autonomously
+X · TwitterCreative
+
+### [Spare-laptop Hermes 'Iris' builds a RenPy visual novel autonomously](https://x.com/ExileAI_0/status/2046197309495533698)
 
 “Secondary Hermes install yesterday on a spare laptop. Introduced it to the network, gave it two targets: RenPy and ComfyUI. It found ComfyUI, figured out how to generate images locally with LM Studio, then asked me to turn on the internet to install RenPy. About 10 minutes later there popped up a small but complete RenPy novel with 10 images and a little story.”
 
-@ExileAI\_0 · 2026-04-20](https://x.com/ExileAI_0/status/2046197309495533698)[DiscordContent Creation
+@ExileAI\_0 · 2026-04-20
 
-### Built a browser extension for translation and summarization on Hermes-4-70B
+DiscordContent Creation
+
+### [Built a browser extension for translation and summarization on Hermes-4-70B](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1484856405424078980-HermesAI-Translator.txt)
 
 “I've developed and released HermesAI Translator, an open-source, AI-powered browser extension for seamless translation, reading assistance, text polishing, and summarization directly within the browser, driven by Hermes-4-70B.”
 
-@misswuhanliang](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1484856405424078980-HermesAI-Translator.txt)[DiscordDev Workflow
+@misswuhanliang
 
-### Hermes orchestrates Claude Code over SSH to my Mac
+DiscordDev Workflow
+
+### [Hermes orchestrates Claude Code over SSH to my Mac](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Recently worked with my agent to create a bridge that runs exec commands to my mac, so I can work through ssh from my linux machine to my mac to run claude code or codex with hermes creating the prompts — basically my hermes agent is a claude code orchestrator and reviewer.”
 
-@luminousix · 2026-03-30](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[DiscordDev Workflow
+@luminousix · 2026-03-30
 
-### All my knowledge on making models run, as a skill
+DiscordDev Workflow
+
+### [All my knowledge on making models run, as a skill](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501317699698032772-all-my-knowledge-on-making-models-run.txt)
 
 “i've seen some on-and-off interest in how i get some models running at the tok/s i do, and this should be it! my methodology to making my llama.cpp configurations, or as much of it as i can remember at the moment.”
 
-@arm64be](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1501317699698032772-all-my-knowledge-on-making-models-run.txt)[GitHubIntegrations
+@arm64be
 
-### Hermes in Zed editor via ACP Registry
+GitHubIntegrations
+
+### [Hermes in Zed editor via ACP Registry](https://github.com/NousResearch/hermes-agent/issues/16028)
 
 “Add Hermes Agent to the Agent Client Protocol (ACP) Registry so it can be automatically discovered and installed by editors like Zed.”
 
-@artile · 2026](https://github.com/NousResearch/hermes-agent/issues/16028)[BlogTrading & Markets
+@artile · 2026
 
-### 24/7 crosschain trading agent on Hetzner
+BlogTrading & Markets
+
+### [24/7 crosschain trading agent on Hetzner](https://medium.com/@gideonfip/hermes-is-easier-than-openclaw-how-i-deployed-mine-on-hetzner-719faf08bc29)
 
 “After spending nearly a week struggling with OpenClaw, I built a new Hermes agent on a Hetzner VPS. I'm building a trading agent leveraging Hermes's persistent memory — inspired by @RHLSTHRM's 24/7 crosschain agent that gets market data from CoinGecko, swaps crosschain with LI.FI, and executes gasless transactions via Pimlico + EIP-7702.”
 
-Gideon Ng (Medium) · 2026](https://medium.com/@gideonfip/hermes-is-easier-than-openclaw-how-i-deployed-mine-on-hetzner-719faf08bc29)[DiscordDev Workflow
+Gideon Ng (Medium) · 2026
 
-### A commits skill that keeps my history clean
+DiscordDev Workflow
+
+### [A commits skill that keeps my history clean](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1492904603694530622-Would-appreciate-a-conventional-commits-skill.txt)
 
 “I just put together a custom skill for Hermes Agent that enforces Conventional Commits with a short subject line (<80 chars) and a bullet-point body explaining what & why. It's been super helpful for keeping commit history clean and consistent.”
 
-@meatrition](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1492904603694530622-Would-appreciate-a-conventional-commits-skill.txt)[X · TwitterBusiness Ops
+@meatrition
 
-### Live inventory tracking on Hermes
+X · TwitterBusiness Ops
+
+### [Live inventory tracking on Hermes](https://x.com/akashnet/status/2046622301395845264)
 
 “With Hermes (built by @NousResearch) providing 40+ built-in tools, persistent memory, and subagent parallelization, the development experience is best-in-class. Built for operations like inventory tracking where context, memory, and real-time inputs are non-negotiable.”
 
-@akashnet · 2026-04-21](https://x.com/akashnet/status/2046622301395845264)[DiscordDev Workflow
+@akashnet · 2026-04-21
 
-### Used Claude Code to set up Hermes in Docker mode
+DiscordDev Workflow
+
+### [Used Claude Code to set up Hermes in Docker mode](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “I used Claude Code to configure my Hermes setup so it is in Docker mode. My understanding is its actually pretty simple change in the config file. Then, I opened up Hermes with docker mode on, and I onboarded Hermes to the situation. Gave it as much context as possible so it knew about Docker mode and would correctly be able to identify when it is in Docker mode and how to react.”
 
-@tranquilflow · 2026-04-07](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[YouTubeDev Workflow
+@tranquilflow · 2026-04-07
 
-### GLADIATOR: 9 Hermes agents, two rival AI companies, one GitHub stars war
+YouTubeDev Workflow
+
+### [GLADIATOR: 9 Hermes agents, two rival AI companies, one GitHub stars war](https://www.youtube.com/watch?v=YqLcMmzl3Yg)
 
 “Two fully autonomous AI companies competing head-to-head to maximize GitHub stars. 9 Hermes agents split into rival companies. Hermes agents actually learn and improve — they wrote code, created skills, grew memory, committed to git. All on their own.”
 
-exitcode42 (YouTube) · 2026](https://www.youtube.com/watch?v=YqLcMmzl3Yg)[DiscordCreative
+exitcode42 (YouTube) · 2026
 
-### I built a fully autonomous 'Dreamer' agent that just wanders and thinks
+DiscordCreative
+
+### [I built a fully autonomous 'Dreamer' agent that just wanders and thinks](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492829904591392869-Dreamer.txt)
 
 “I built a completely autonomous 'Dreamer' agent on Hermes. I wanted to try something different: a fully separate, unsupervised agent that has no tasks and no agenda. I gave it its own folder (~/hermes\_dreamer/), complete autonomy, and told it to just wander and think freely whenever it feels like it. It started doing 'walks' — free-thinking...”
 
-@1tiger4u](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492829904591392869-Dreamer.txt)[DiscordDev Workflow
+@1tiger4u
 
-### Hermes and OpenClaw in XFCE desktop containers, side by side
+DiscordDev Workflow
+
+### [Hermes and OpenClaw in XFCE desktop containers, side by side](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)
 
 “Been using both OpenClaw and Hermes agents recently, and Hermes is quickly taking over the most important parts of my workflow. I have Hermes and OpenClaw both running in their own XFCE desktop containers w/ full desktop Chrome.”
 
-@hanscnelson · 2026-04-07](https://github.com/teknium1/nous-discord-archive/blob/main/archives/hermes-agent.txt)[RedditResearch
+@hanscnelson · 2026-04-07
 
-### I had my research agent dig into what people are building with Hermes
+RedditResearch
+
+### [I had my research agent dig into what people are building with Hermes](https://www.reddit.com/r/hermesagent/comments/1sd3bwf/had_my_research_agent_dig_into_what_people_are/)
 
 “Had my (Hermes) research agent dig into what people are actually building with Hermes — turned up an ecosystem mosaic of trading bots, personal assistants, content pipelines and self-hosted everything.”
 
-r/hermesagent · 2026](https://www.reddit.com/r/hermesagent/comments/1sd3bwf/had_my_research_agent_dig_into_what_people_are/)[X · TwitterBusiness Ops
+r/hermesagent · 2026
 
-### Client research, follow-ups, podcasts, leads — all on Hermes
+X · TwitterBusiness Ops
+
+### [Client research, follow-ups, podcasts, leads — all on Hermes](https://x.com/mvanhorn/status/2045935785661349956)
 
 “Client research before calls saves 20–30 min every time. Meeting notes → follow-up drafts. Weekly podcast digest replaced 10+ hrs of listening with a 2hr Hermes workflow using Voxtral. Daily news briefings to Telegram/Discord. Content-ops pipeline (blogs, cold emails, lead scraping from YC, Twitter, Reddit). 24/7 assistant + watchdog.”
 
-@mvanhorn · 2026-04-19](https://x.com/mvanhorn/status/2045935785661349956)[YouTubeContent Creation
+@mvanhorn · 2026-04-19
 
-### Scraped Amazon without extra config; built a YouTube title skill
+YouTubeContent Creation
+
+### [Scraped Amazon without extra config; built a YouTube title skill](https://www.youtube.com/watch?v=jmtpYUOr7_U)
 
 “Successfully scraped Amazon (notoriously difficult) without additional config. Free speech-to-text via local Whisper, free TTS via Edge TTS. YouTube title generator skill produces five search-based, five browse-targeted, and five hybrid titles.”
 
-Leon van Zyl (YouTube) · 2026](https://www.youtube.com/watch?v=jmtpYUOr7_U)[X · TwitterPersonal Assistant
+Leon van Zyl (YouTube) · 2026
 
-### Jarvis at home in 2026
+X · TwitterPersonal Assistant
+
+### [Jarvis at home in 2026](https://x.com/mishig25/status/2044433805017014414)
 
 “m2.7 + hermes agent: we really got jarvis at home in 2026 but strangely enough no one seems to care.”
 
-@mishig25 · 2026-04-15](https://x.com/mishig25/status/2044433805017014414)[BlogCost Optimization
+@mishig25 · 2026-04-15
 
-### $5 VPS playbook — so the defaults don't eat your OpenRouter budget
+BlogCost Optimization
+
+### [$5 VPS playbook — so the defaults don't eat your OpenRouter budget](https://medium.com/@anup.karanjkar08/how-to-run-hermes-agent-on-a-5-vps-the-self-evolving-agent-that-ate-last-weeks-trending-chart-cbe94a82d094)
 
 “Hosting the agent costs nothing. Running the agent the wrong way costs a fortune. Take the default setup at face value and you end up with a working agent and a $400 OpenRouter bill. I rebuilt my personal automation stack on Hermes.”
 
-Anup Karanjkar (Medium) · 2026](https://medium.com/@anup.karanjkar08/how-to-run-hermes-agent-on-a-5-vps-the-self-evolving-agent-that-ate-last-weeks-trending-chart-cbe94a82d094)[GitHubEnterprise
+Anup Karanjkar (Medium) · 2026
 
-### Hermes inside an MCP infrastructure behind Higress
+GitHubEnterprise
+
+### [Hermes inside an MCP infrastructure behind Higress](https://github.com/NousResearch/hermes-agent/issues/8881)
 
 “We are deploying Hermes as part of an MCP infrastructure using Higress as the API Gateway. Currently Hermes only supports CLI mode, preventing management as a service in our mesh.”
 
-@bsxyswsy6n · 2026](https://github.com/NousResearch/hermes-agent/issues/8881)[DiscordCreative
+@bsxyswsy6n · 2026
 
-### Chatting with Hermes on a 1969 Teletype Model 33 at 110 baud
+DiscordCreative
+
+### [Chatting with Hermes on a 1969 Teletype Model 33 at 110 baud](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496700201526759494-Hardcopy-TUI.txt)
 
 “I made a minimal login shell that talks to Hermes Agent via the gateway web service, or by running `hermes chat`. Hooked the shell up to an autologin getty on a serial port. Connected the serial port via 20mA current loop at 110 baud, to a 1969 Teletype Model 33. Chatting away!”
 
-@hugh1979](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1496700201526759494-Hardcopy-TUI.txt)[DiscordDev Workflow
+@hugh1979
 
-### A small plugin that audits my diffs before I commit
+DiscordDev Workflow
+
+### [A small plugin that audits my diffs before I commit](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487444194191605932-diff-review--Hermes-plugin-that-audits-your-diffs-before-you-commit.txt)
 
 “Wrote a small Hermes plugin that reviews git diffs before committing, flags debug prints, hardcoded secrets, bare except clauses, and unresolved TODOs. Parses unified diff output, works with any git ref, zero new dependencies.”
 
-@sprmn24](https://github.com/teknium1/nous-discord-archive/blob/main/archives/plugins-skills-and-skins/1487444194191605932-diff-review--Hermes-plugin-that-audits-your-diffs-before-you-commit.txt)[BlogPersonal Assistant
+@sprmn24
 
-### Private Telegram topics, each with its own skill bindings
+BlogPersonal Assistant
+
+### [Private Telegram topics, each with its own skill bindings](https://mranand.substack.com/p/inside-hermes-agent-how-a-self-improving)
 
 “Hermes extracts what worked from completed workflows, writes it as a reusable skill, and loads it for similar future problems. Private Telegram chat topics for isolated workflows with their own skill bindings.”
 
-Mr. Ånand (Substack) · 2026-04](https://mranand.substack.com/p/inside-hermes-agent-how-a-self-improving)[DiscordDev Workflow
+Mr. Ånand (Substack) · 2026-04
 
-### Built a tool-agnostic repo knowledge layer across all my agents
+DiscordDev Workflow
+
+### [Built a tool-agnostic repo knowledge layer across all my agents](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492657008539730010-Hypercubed-Agent-Knowledge-Starter-Kit.txt)
 
 “Over the past month I've been trying every agent and ai tool I can. OpenClaw, Hermes Agent, Kilo Code, Codex, Cursor, etc. Most of these have some sort of memory, but I wanted something persistant. I ended up building out a tool-agnostic repo knowledge layer. I pushed up the learning part to github so I can use it across repos.”
 
-@.hypercubed](https://github.com/teknium1/nous-discord-archive/blob/main/archives/community-projects-showcase/1492657008539730010-Hypercubed-Agent-Knowledge-Starter-Kit.txt)[GitHubPersonal Assistant
+@.hypercubed
 
-### One agent, many roles: nutritionist, developer, finance advisor
+GitHubPersonal Assistant
+
+### [One agent, many roles: nutritionist, developer, finance advisor](https://github.com/NousResearch/hermes-agent/issues/5143)
 
 “Users treat their AI agent as a unified personal assistant across life domains: health tracking, software dev, financial planning, language learning. Multi-role auto-routing with named roles.”
 
-@OlegB333 · 2026](https://github.com/NousResearch/hermes-agent/issues/5143)[X · TwitterCost Optimization
+@OlegB333 · 2026
 
-### 24/7 agent on a Mac Mini for 2 months — $21/month
+X · TwitterCost Optimization
+
+### [24/7 agent on a Mac Mini for 2 months — $21/month](https://x.com/witcheer/status/2037530350763524482)
 
 “I've been running a 24/7 AI agent on a Mac Mini for 2 months. 18 cron jobs, 35 scripts, 6 custom skills, a structured context system that makes every session smarter than the last. Total cost: $21/month.”
 
-@witcheer · 2026-03-27](https://x.com/witcheer/status/2037530350763524482)[X · TwitterContent Creation
+@witcheer · 2026-03-27
 
-### Automated TikTok slideshow factory that works while you sleep
+X · TwitterContent Creation
+
+### [Automated TikTok slideshow factory that works while you sleep](https://x.com/cyrilXBT/status/2054611133911417266)
 
 “Hermes Agent = automated TikTok slideshow factory. It researches the topic, writes the script, formats the slides, outputs in the exact dimensions TikTok needs. 10 slideshows a week manually takes 30-40 hours. With Hermes it takes the time to review and approve.”
 
-@cyrilXBT · 2026-05-13](https://x.com/cyrilXBT/status/2054611133911417266)[X · TwitterBusiness Ops
+@cyrilXBT · 2026-05-13
 
-### One isolated Hermes profile per client — sell AI ops to local businesses
+X · TwitterBusiness Ops
+
+### [One isolated Hermes profile per client — sell AI ops to local businesses](https://x.com/IBuzovskyi/status/2060773706574479754)
 
 “Selling AI ops to local businesses: one Hermes profile per client, fully isolated — each gets their own SOUL.md, memory, cron. Charge $497/month per client to manage their workflows. 5 clients = $2,485/month recurring. Hermes runs the work, you keep the margin.”
 
-@IBuzovskyi · 2026-05-30](https://x.com/IBuzovskyi/status/2060773706574479754)[X · TwitterMeta & Ecosystem
+@IBuzovskyi · 2026-05-30
 
-### The anatomy of the ~/.hermes folder — one folder controls everything
+X · TwitterMeta & Ecosystem
+
+### [The anatomy of the ~/.hermes folder — one folder controls everything](https://x.com/akshay_pachaar/status/2055629943891988719)
 
 “One folder controls everything your hermes agent knows, remembers, and can do. SOUL.md occupies slot #1 in the system prompt. state.db with FTS5 is what makes 'what did we discuss three weeks ago?' actually work across CLI and messaging.”
 
-@akshay\_pachaar · 2026-05-16](https://x.com/akshay_pachaar/status/2055629943891988719)[X · TwitterMeta & Ecosystem
+@akshay\_pachaar · 2026-05-16
 
-### Community admin: Hermes is the general agent, not a coding/research/automation agent
+X · TwitterMeta & Ecosystem
+
+### [Community admin: Hermes is the general agent, not a coding/research/automation agent](https://x.com/sudoingX/status/2044405911150829709)
 
 “Someone posts a coding setup, someone posts an automation, someone posts an article they wrote with it. Same tool, different category, every day. Hermes is not a coding agent. Not a research agent. It is the general agent — one tool running every category of work a builder does.”
 
-@sudoingX · 2026-04-15](https://x.com/sudoingX/status/2044405911150829709)[X · TwitterBusiness Ops
+@sudoingX · 2026-04-15
 
-### PM competitive briefing went from 20 min to 8 min over 6 weeks — same prompt
+X · TwitterBusiness Ops
+
+### [PM competitive briefing went from 20 min to 8 min over 6 weeks — same prompt](https://x.com/aakashgupta/status/2050349093969694825)
 
 “Hermes just passed Claude Code in GitHub stars. The killer feature: it writes its own skills. My competitive briefing went from 20 min to 8 min over 6 weeks. Same prompt.”
 
-@aakashgupta · 2026-05-01](https://x.com/aakashgupta/status/2050349093969694825)[X · TwitterMeta & Ecosystem
+@aakashgupta · 2026-05-01
 
-### Open-source web UI for Hermes with 1:1 terminal parity in the browser
+X · TwitterMeta & Ecosystem
+
+### [Open-source web UI for Hermes with 1:1 terminal parity in the browser](https://x.com/DataChaz/status/2061179421990740248)
 
 “This guy literally open sourced a full web UI for Hermes Agent. 1:1 terminal parity right in your browser, zero build steps, a sleek 3-panel layout for chat, sessions, and file browsing. 100% free and open-source.”
 
-@DataChaz · 2026-05-31](https://x.com/DataChaz/status/2061179421990740248)[X · TwitterPersonal Assistant
+@DataChaz · 2026-05-31
 
-### The real power is what it does every day without you prompting it
+X · TwitterPersonal Assistant
+
+### [The real power is what it does every day without you prompting it](https://x.com/KanikaBK/status/2054572674777797018)
 
 “The real power of Hermes Agent is not what it does in a single session. It is what it does every single day without you prompting it. The first run of any workflow is the weakest version of it — after a month, briefings get sharper, shorter, more relevant without you changing anything.”
 
-@KanikaBK · 2026-05-13](https://x.com/KanikaBK/status/2054572674777797018)[BlogIntegrations
+@KanikaBK · 2026-05-13
 
-### Deployed Hermes on Railway with Telegram — the 10 undocumented gotchas
+BlogIntegrations
+
+### [Deployed Hermes on Railway with Telegram — the 10 undocumented gotchas](https://tessakriesel.com/how-i-deployed-hermes-agent-on-railway-with-telegram-and-every-gotcha-i-hit-along-the-way/)
 
 “Runs as a persistent Docker service on Railway with Telegram as the interface. Official docs don't cover Railway/Docker deployment — this guide fills the gap. There are 10 specific gotchas that will break your deploy if you don't anticipate them. Full working files included.”
 
-Tessa Kriesel · 2026-05-13](https://tessakriesel.com/how-i-deployed-hermes-agent-on-railway-with-telegram-and-every-gotcha-i-hit-along-the-way/)[BlogResearch
+Tessa Kriesel · 2026-05-13
 
-### $200 and 30 skills later — training Hermes as a personal analyst
+BlogResearch
+
+### [$200 and 30 skills later — training Hermes as a personal analyst](https://defi0xjeff.substack.com/p/hermes-200-and-30-skills-later-here)
 
 “Hermes picks 15 of my X bookmarks, ranks by priority based on my investments and interests, summarizes, and proposes next steps. The Reflect skill synthesizes past info, connects relationships, detects patterns — Top 5 Daily Insights and why they matter.”
 
-0xJeff (Substack) · 2026-04-20](https://defi0xjeff.substack.com/p/hermes-200-and-30-skills-later-here)[BlogDev Workflow
+0xJeff (Substack) · 2026-04-20
 
-### After a 15-tool-call monitoring pipeline, Hermes wrote the skill unprompted
+BlogDev Workflow
+
+### [After a 15-tool-call monitoring pipeline, Hermes wrote the skill unprompted](https://blog.stackademic.com/forget-chatbots-hermes-agent-is-an-ai-that-actually-learns-from-you-d8d517be7b88)
 
 “After a multi-step monitoring pipeline setup (Prometheus/Grafana/alerts) in ~15 tool calls, Hermes unprompted entered a reflection phase and generated a skill at ~/.hermes/skills/devops/monitoring-pipeline/SKILL.md — adjusting variables per new context, not just template reuse.”
 
-Jahangir (Stackademic) · 2026-05-13](https://blog.stackademic.com/forget-chatbots-hermes-agent-is-an-ai-that-actually-learns-from-you-d8d517be7b88)[BlogDev Workflow
+Jahangir (Stackademic) · 2026-05-13
 
-### Sr AI Architect: 40% less task time on domain-similar tasks after 20+ skills
+BlogDev Workflow
+
+### [Sr AI Architect: 40% less task time on domain-similar tasks after 20+ skills](https://medium.com/@sathishkraju/i-switched-from-openclaw-to-hermes-agent-heres-what-nobody-told-me-5f33a746b6ca)
 
 “Think of Hermes as an assistant who writes their own manual after finishing a task — so they do the job better next time. Cutting task time by 40% on domain-similar tasks after 20+ skills are accumulated.”
 
-Sathish Raju (Medium) · 2026-04-22](https://medium.com/@sathishkraju/i-switched-from-openclaw-to-hermes-agent-heres-what-nobody-told-me-5f33a746b6ca)[BlogDev Workflow
+Sathish Raju (Medium) · 2026-04-22
 
-### Three isolated agents — a programmer, a researcher, a designer — each with its own Telegram bot
+BlogDev Workflow
+
+### [Three isolated agents — a programmer, a researcher, a designer — each with its own Telegram bot](https://blog.dailydoseofds.com/p/hermes-agent-masterclass)
 
 “Run three fully isolated agents — a programmer (uses Claude Code), a deep researcher, and a designer — each with its own personality, memory, skills, and Telegram bot. Hermes packages a gateway around a learning agent.”
 
-Avi Chawla · 2026-05-13](https://blog.dailydoseofds.com/p/hermes-agent-masterclass)[BlogCost Optimization
+Avi Chawla · 2026-05-13
 
-### Compounding autonomy is a property you manage, not just enjoy
+BlogCost Optimization
+
+### [Compounding autonomy is a property you manage, not just enjoy](https://dev.to/chintanonweb/hermes-agent-gets-smarter-every-day-so-does-the-bill-4i8o)
 
 “A skill is a cache for reasoning, not just data — re-derivation cost drops toward zero. But the same loop compounds cost drift, skill rot, and trust surface. One challenge entrant reported a $47 surprise bill from an overnight run. Skill-cached runs were ~63% cheaper than re-derivation.”
 
-chintanonweb (dev.to) · 2026-05-15](https://dev.to/chintanonweb/hermes-agent-gets-smarter-every-day-so-does-the-bill-4i8o)[BlogPrivacy & Self-Hosted
+chintanonweb (dev.to) · 2026-05-15
 
-### The self-improving agent you can actually run yourself — Termux included
+BlogPrivacy & Self-Hosted
+
+### [The self-improving agent you can actually run yourself — Termux included](https://dev.to/emmanuelthecoder/hermes-the-self-improving-agent-you-can-actually-run-yourself-555l)
 
 “A persistent agent that runs on your own infrastructure, reaches you across messaging platforms, and gets more capable with use. Supported platforms include Linux, macOS, WSL2, and Termux — start on your laptop, continue on Telegram.”
 
-emmanuelthecoder (dev.to) · 2026-05-15](https://dev.to/emmanuelthecoder/hermes-the-self-improving-agent-you-can-actually-run-yourself-555l)[BlogTrading & Markets
+emmanuelthecoder (dev.to) · 2026-05-15
 
-### No-code Polymarket weather-trading bot driven by plain-English prompts
+BlogTrading & Markets
+
+### [No-code Polymarket weather-trading bot driven by plain-English prompts](https://moonsat.medium.com/hermes-agent-polymarket-how-i-built-self-learning-weather-trading-bot-100-5-000-guide-233fd4a008f2)
 
 “A weather trading agent that scans 20 cities across 4 continents and 3 forecast sources, with Expected Value and Kelly Criterion position sizing — set up by copy-pasting prompts to Hermes, which clones the repo, creates the wallet, and approves the contracts on-chain.”
 
-Moonsat (Medium) · 2026-04-20](https://moonsat.medium.com/hermes-agent-polymarket-how-i-built-self-learning-weather-trading-bot-100-5-000-guide-233fd4a008f2)[YouTubeDev Workflow
+Moonsat (Medium) · 2026-04-20
 
-### 18-agent fleet on the Kanban board that scouts pain points and auto-ships tools
+YouTubeDev Workflow
+
+### [18-agent fleet on the Kanban board that scouts pain points and auto-ships tools](https://www.youtube.com/watch?v=EKVRqcpTT6s)
 
 “18 agents working in parallel, 97 completed tasks. Scout agents hunt real pain points, an orchestrator scores against a rubric — anything under 65/100 gets shelved — then a builder+tester ship a working CLI tool. The system self-healed a broken deliverable on its own.”
 
-Tonbi's AI Garage (YouTube) · 2026-06-01](https://www.youtube.com/watch?v=EKVRqcpTT6s)[YouTubePrivacy & Self-Hosted
+Tonbi's AI Garage (YouTube) · 2026-06-01
 
-### 24/7 cloud red-team 'AI hacking team' controlled from Telegram
+YouTubePrivacy & Self-Hosted
+
+### [24/7 cloud red-team 'AI hacking team' controlled from Telegram](https://www.youtube.com/watch?v=zwV5p1L0COI)
 
 “C2 via Telegram: launch tasks from your phone. It autonomously researches SMS gateways, creates a custom SMS skill, deploys a tracking page that harvests GPS, and makes everything publicly accessible using a Cloudflare Quick Tunnel — for ethical red-team engagements.”
 
-zSecurity (YouTube) · 2026-05-01](https://www.youtube.com/watch?v=zwV5p1L0COI)[YouTubeBusiness Ops
+zSecurity (YouTube) · 2026-05-01
 
-### Runs Hermes as a 'junior operator' across 5 money-making workflows
+YouTubeBusiness Ops
+
+### [Runs Hermes as a 'junior operator' across 5 money-making workflows](https://www.youtube.com/watch?v=2WZAcWtwoDI)
 
 “If I wanted Hermes to pay for itself, I'd treat it like a junior operator, not some magic money printer. Find 25 B2B companies that could benefit from a content system, capture name/site/why-they-need-it, draft three message variants for review.”
 
-Sharbel A. (YouTube) · 2026-05-25](https://www.youtube.com/watch?v=2WZAcWtwoDI)[YouTubeTrading & Markets
+Sharbel A. (YouTube) · 2026-05-25
 
-### Polymarket movement-alert agent that researches but never trades
+YouTubeTrading & Markets
+
+### [Polymarket movement-alert agent that researches but never trades](https://www.youtube.com/watch?v=2WZAcWtwoDI)
 
 “Monitor Polymarket categories for unusual movement: crypto, elections, AI, sports, macro. Do not place trades. When a market moves more than 8% in 24h or volume spikes, send me a brief with the link, price, possible reason, and related news.”
 
-Sharbel A. (YouTube) · 2026-05-25](https://www.youtube.com/watch?v=2WZAcWtwoDI)[YouTubePersonal Assistant
+Sharbel A. (YouTube) · 2026-05-25
 
-### Telegram assistant recalled Japan-trip preferences while planning a France trip
+YouTubePersonal Assistant
+
+### [Telegram assistant recalled Japan-trip preferences while planning a France trip](https://www.youtube.com/watch?v=PuNVmPGcffg)
 
 “In a new Telegram conversation I said 'help me plan a trip to France' and the agent referenced the past Japan conversation, recalling my preferences — nature, history, mid-range budget. That's the difference between a chatbot and a personal assistant.”
 
-Vivek Shetye (YouTube) · 2026-05-04](https://www.youtube.com/watch?v=PuNVmPGcffg)[YouTubePersonal Assistant
+Vivek Shetye (YouTube) · 2026-05-04
 
-### 7am filtered tech briefing + a check-in that spots tasks worth automating
+YouTubePersonal Assistant
+
+### [7am filtered tech briefing + a check-in that spots tasks worth automating](https://www.youtube.com/watch?v=8GjyOQy19so)
 
 “Every day at 7am Hermes sends a tech/AI summary — not generic, filtered for being a software engineer and YouTube creator — and it says 'the thing you described doing manually every Thursday could be automated. Here's how.'”
 
-CodeHead (YouTube) · 2026-05-14](https://www.youtube.com/watch?v=8GjyOQy19so)[YouTubeDev Workflow
+CodeHead (YouTube) · 2026-05-14
 
-### Scheduled Hermes to build a useful micro-app for him every night at 2am
+YouTubeDev Workflow
+
+### [Scheduled Hermes to build a useful micro-app for him every night at 2am](https://www.youtube.com/watch?v=RoBD7Lc-0MI)
 
 “I want you to schedule a task for yourself to do every single night at 2am. It should be a micro app, UI, or system that helps us get closer to my personal goals — save us time, make us more productive, or just be generally useful.”
 
-Alex Finn (YouTube) · 2026-05-10](https://www.youtube.com/watch?v=RoBD7Lc-0MI)[YouTubePersonal Assistant
+Alex Finn (YouTube) · 2026-05-10
 
-### A clickable 'memory wiki' of everything worked on, plus a 9am priority routine
+YouTubePersonal Assistant
+
+### [A clickable 'memory wiki' of everything worked on, plus a 9am priority routine](https://www.youtube.com/watch?v=AQHlyGA2cZM)
 
 “Build a memory wiki — a site with all subjects we've talked about and daily logs. Every morning at 9am ask me what my number 1 priority is, then come up with tasks to help with that priority, then update your memories about me accordingly.”
 
-Alex Finn (YouTube) · 2026-05-22](https://www.youtube.com/watch?v=AQHlyGA2cZM)[YouTubeCreative
+Alex Finn (YouTube) · 2026-05-22
 
-### Recursively built a Supabase-backed CRM dashboard where each build reuses prior components
+YouTubeCreative
+
+### [Recursively built a Supabase-backed CRM dashboard where each build reuses prior components](https://www.youtube.com/watch?v=YBp_PXBbe80)
 
 “Used the Hermes Desktop App to recursively generate a CRM dashboard where each build reuses components from prior generations; it can also build full videos using official HyperFrame skills — HTML-native, full control over scenes, animations, and rendering.”
 
-WorldofAI (YouTube) · 2026-05-20](https://www.youtube.com/watch?v=YBp_PXBbe80)
+WorldofAI (YouTube) · 2026-05-20
 
 Built something with Hermes? [Add your story to this page](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/src/data/userStories.json) by editing `userStories.json`, or post it in the [Nous Research Discord](https://discord.gg/NousResearch) and we'll pick it up.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-stories.mdx)
 
-[Hermes Agent Quickstart
+[Hermes Agent Quickstart](/docs/getting-started/quickstart)
 
-Next Page](/docs/getting-started/quickstart)
+Next Page

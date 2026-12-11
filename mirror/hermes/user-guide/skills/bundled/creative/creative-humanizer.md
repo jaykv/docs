@@ -704,8 +704,10 @@ Key insight from Wikipedia: "LLMs use statistical algorithms to guess what shoul
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-humanizer.md)
 
-[Claude Design
+[Claude Design](/docs/user-guide/skills/bundled/creative/creative-claude-design)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-claude-design)[Manim Video
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-manim-video)
+[Manim Video](/docs/user-guide/skills/bundled/creative/creative-manim-video)
+
+Next Page

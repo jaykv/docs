@@ -248,8 +248,10 @@ This clears both the singleton OAuth entry in `auth.json` and any credential-poo
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/xai-grok-oauth.md)
 
-[Microsoft Foundry
+[Microsoft Foundry](/docs/guides/azure-foundry)
 
-Previous Page](/docs/guides/azure-foundry)[OAuth over SSH / Remote Hosts
+Previous Page
 
-Next Page](/docs/guides/oauth-over-ssh)
+[OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh)
+
+Next Page

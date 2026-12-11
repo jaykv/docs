@@ -271,8 +271,10 @@ Full step-by-step workflow (analysis, storyboard, review gates, regeneration var
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md)
 
-[Baoyu Article Illustrator
+[Baoyu Article Illustrator](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)[Brag
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-brag)
+[Brag](/docs/user-guide/skills/optional/creative/creative-brag)
+
+Next Page

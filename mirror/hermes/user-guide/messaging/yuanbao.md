@@ -30,8 +30,10 @@ Nothing to do. Every agent that was already using Yuanbao (`YUANBAO_APP_ID` or `
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/yuanbao.md)
 
-[QQ Bot
+[QQ Bot](/docs/user-guide/messaging/qqbot)
 
-Previous Page](/docs/user-guide/messaging/qqbot)[A2A (Agent-to-Agent)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/a2a)
+[A2A (Agent-to-Agent)](/docs/user-guide/messaging/a2a)
+
+Next Page

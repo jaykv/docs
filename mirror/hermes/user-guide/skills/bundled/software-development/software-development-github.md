@@ -72,8 +72,10 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-github.md)
 
-[Dogfood
+[Dogfood](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)[Requesting Code Review
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
+[Requesting Code Review](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
+
+Next Page

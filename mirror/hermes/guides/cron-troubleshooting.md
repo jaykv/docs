@@ -236,8 +236,10 @@ If you've worked through this guide and the issue persists:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-troubleshooting.md)
 
-[Automation Blueprints
+[Automation Blueprints](/docs/guides/automation-blueprints)
 
-Previous Page](/docs/guides/automation-blueprints)[Troubleshooting: "My Agent Feels Dumber"
+Previous Page
 
-Next Page](/docs/guides/troubleshooting-agent-quality)
+[Troubleshooting: "My Agent Feels Dumber"](/docs/guides/troubleshooting-agent-quality)
+
+Next Page

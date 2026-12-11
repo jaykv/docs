@@ -148,8 +148,10 @@ See [Context Compression](/docs/user-guide/configuration#context-compression) fo
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/troubleshooting-agent-quality.md)
 
-[Cron Troubleshooting
+[Cron Troubleshooting](/docs/guides/cron-troubleshooting)
 
-Previous Page](/docs/guides/cron-troubleshooting)[Working with Skills
+Previous Page
 
-Next Page](/docs/guides/work-with-skills)
+[Working with Skills](/docs/guides/work-with-skills)
+
+Next Page

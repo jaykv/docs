@@ -290,8 +290,10 @@ The redirect URI must be allow-listed in your Spotify app's settings. The defaul
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/spotify.md)
 
-[Image Generation
+[Image Generation](/docs/user-guide/features/image-generation)
 
-Previous Page](/docs/user-guide/features/image-generation)[Pets (Petdex Mascots)
+Previous Page
 
-Next Page](/docs/user-guide/features/pets)
+[Pets (Petdex Mascots)](/docs/user-guide/features/pets)
+
+Next Page

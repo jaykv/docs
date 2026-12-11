@@ -426,8 +426,10 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
 
-[WhatsApp
+[WhatsApp](/docs/user-guide/messaging/whatsapp)
 
-Previous Page](/docs/user-guide/messaging/whatsapp)[Signal
+Previous Page
 
-Next Page](/docs/user-guide/messaging/signal)
+[Signal](/docs/user-guide/messaging/signal)
+
+Next Page

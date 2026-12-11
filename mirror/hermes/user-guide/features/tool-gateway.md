@@ -245,8 +245,10 @@ No — keep them in `.env`. While a tool's selection is **Nous Subscription**, d
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)
 
-[Overview
+[Overview](/docs/user-guide/features/overview)
 
-Previous Page](/docs/user-guide/features/overview)[Tools & Toolsets
+Previous Page
 
-Next Page](/docs/user-guide/features/tools)
+[Tools & Toolsets](/docs/user-guide/features/tools)
+
+Next Page

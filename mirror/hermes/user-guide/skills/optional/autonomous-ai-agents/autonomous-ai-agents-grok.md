@@ -324,8 +324,10 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md)
 
-[Dynamic Workflow
+[Dynamic Workflow](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)[Opencode
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)
+[Opencode](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)
+
+Next Page

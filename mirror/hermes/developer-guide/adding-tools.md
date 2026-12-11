@@ -220,8 +220,10 @@ OPTIONAL_ENV_VARS = {
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
 
-[Gateway over SSH: client contract
+[Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients)
 
-Previous Page](/docs/developer-guide/gateway-ssh-clients)[Adding Providers
+Previous Page
 
-Next Page](/docs/developer-guide/adding-providers)
+[Adding Providers](/docs/developer-guide/adding-providers)
+
+Next Page

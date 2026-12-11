@@ -429,8 +429,10 @@ reorganized as that lands.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-monitoring.md)
 
-[Egress proxy internals
+[Egress proxy internals](/docs/developer-guide/egress-internals)
 
-Previous Page](/docs/developer-guide/egress-internals)[Relay ↔ Connector Contract
+Previous Page
 
-Next Page](/docs/developer-guide/relay-connector-contract)
+[Relay ↔ Connector Contract](/docs/developer-guide/relay-connector-contract)
+
+Next Page

@@ -315,8 +315,10 @@ Status is `Running`. The active run appears in the Run History section with outc
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-tutorial.md)
 
-[Codex App-Server Runtime
+[Codex App-Server Runtime](/docs/user-guide/features/codex-app-server-runtime)
 
-Previous Page](/docs/user-guide/features/codex-app-server-runtime)[Kanban worker lanes
+Previous Page
 
-Next Page](/docs/user-guide/features/kanban-worker-lanes)
+[Kanban worker lanes](/docs/user-guide/features/kanban-worker-lanes)
+
+Next Page

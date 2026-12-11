@@ -98,8 +98,10 @@ Generous — unlikely to hit for normal usage:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-polymarket.md)
 
-[Merger Model
+[Merger Model](/docs/user-guide/skills/optional/finance/finance-merger-model)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-merger-model)[Pptx Author
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-pptx-author)
+[Pptx Author](/docs/user-guide/skills/optional/finance/finance-pptx-author)
+
+Next Page

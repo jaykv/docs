@@ -357,8 +357,10 @@ WSL2 stores its VM disk as a sparse VHDX under `%LOCALAPPDATA%\Packages\...`. It
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-wsl-quickstart.md)
 
-[Windows (Native)
+[Windows (Native)](/docs/user-guide/windows-native)
 
-Previous Page](/docs/user-guide/windows-native)[Switching to a Source Install
+Previous Page
 
-Next Page](/docs/user-guide/switching-to-source)
+[Switching to a Source Install](/docs/user-guide/switching-to-source)
+
+Next Page

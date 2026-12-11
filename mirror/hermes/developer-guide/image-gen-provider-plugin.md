@@ -321,8 +321,10 @@ my-backend-imggen = "my_backend_imggen_package"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/image-gen-provider-plugin.md)
 
-[Model Provider Plugins
+[Model Provider Plugins](/docs/developer-guide/model-provider-plugin)
 
-Previous Page](/docs/developer-guide/model-provider-plugin)[Video Generation Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/video-gen-provider-plugin)
+[Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin)
+
+Next Page

@@ -225,8 +225,10 @@ Fallback behavior is exercised across several suites:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)
 
-[State DB Recovery
+[State DB Recovery](/docs/developer-guide/state-db-recovery)
 
-Previous Page](/docs/developer-guide/state-db-recovery)[Config Backend Seam
+Previous Page
 
-Next Page](/docs/developer-guide/config-backend)
+[Config Backend Seam](/docs/developer-guide/config-backend)
+
+Next Page

@@ -412,8 +412,10 @@ PYTHONFAULTHANDLER=1 python -m pdb -c continue path/to/entrypoint.py
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-python-debugpy.md)
 
-[Pr Lens
+[Pr Lens](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)[Rest Graphql Debug
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)
+[Rest Graphql Debug](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)
+
+Next Page

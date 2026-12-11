@@ -2418,8 +2418,10 @@ Because `delivery_id` and `timestamp` live **inside the signed body**, a verifie
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/hooks.md)
 
-[Code Execution
+[Code Execution](/docs/user-guide/features/code-execution)
 
-Previous Page](/docs/user-guide/features/code-execution)[Batch Processing
+Previous Page
 
-Next Page](/docs/user-guide/features/batch-processing)
+[Batch Processing](/docs/user-guide/features/batch-processing)
+
+Next Page

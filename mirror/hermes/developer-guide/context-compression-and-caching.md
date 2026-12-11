@@ -905,8 +905,10 @@ Intermediate context-pressure warnings have been removed (see the iteration-budg
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-compression-and-caching.md)
 
-[Prompt Assembly
+[Prompt Assembly](/docs/developer-guide/prompt-assembly)
 
-Previous Page](/docs/developer-guide/prompt-assembly)[Micro-compaction
+Previous Page
 
-Next Page](/docs/developer-guide/micro-compaction)
+[Micro-compaction](/docs/developer-guide/micro-compaction)
+
+Next Page

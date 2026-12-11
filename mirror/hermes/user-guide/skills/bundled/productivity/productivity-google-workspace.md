@@ -352,8 +352,10 @@ $GSETUP --revoke
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-google-workspace.md)
 
-[Document To Action Items
+[Document To Action Items](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)[Maps
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-maps)
+[Maps](/docs/user-guide/skills/bundled/productivity/productivity-maps)
+
+Next Page

@@ -1689,8 +1689,10 @@ See [templates/README.md](https://github.com/NousResearch/hermes-agent/blob/main
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md)
 
-[Qmd
+[Qmd](/docs/user-guide/skills/optional/research/research-qmd)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-qmd)[Rss Feeds
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-rss-feeds)
+[Rss Feeds](/docs/user-guide/skills/optional/research/research-rss-feeds)
+
+Next Page

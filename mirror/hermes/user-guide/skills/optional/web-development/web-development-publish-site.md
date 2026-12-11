@@ -173,8 +173,10 @@ Then report the live URL to the user, along with the deploy tag they can roll ba
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md)
 
-[Page Agent
+[Page Agent](/docs/user-guide/skills/optional/web-development/web-development-page-agent)
 
-Previous Page](/docs/user-guide/skills/optional/web-development/web-development-page-agent)[Scrollcraft
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)
+[Scrollcraft](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)
+
+Next Page

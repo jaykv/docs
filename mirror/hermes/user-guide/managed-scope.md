@@ -199,8 +199,10 @@ The following are intentionally **out of scope for v1** and may come later:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
 
-[Which File Does What?
+[Which File Does What?](/docs/user-guide/which-file-does-what)
 
-Previous Page](/docs/user-guide/which-file-does-what)[Remote Config
+Previous Page
 
-Next Page](/docs/user-guide/remote-config)
+[Remote Config](/docs/user-guide/remote-config)
+
+Next Page

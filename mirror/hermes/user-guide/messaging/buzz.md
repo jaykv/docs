@@ -167,8 +167,10 @@ Check status with `hermes gateway status` — Buzz connection state is reported 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/buzz.md)
 
-[BlueBubbles (iMessage)
+[BlueBubbles (iMessage)](/docs/user-guide/messaging/bluebubbles)
 
-Previous Page](/docs/user-guide/messaging/bluebubbles)[Photon iMessage
+Previous Page
 
-Next Page](/docs/user-guide/messaging/photon)
+[Photon iMessage](/docs/user-guide/messaging/photon)
+
+Next Page

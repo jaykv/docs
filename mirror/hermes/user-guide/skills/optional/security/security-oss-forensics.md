@@ -446,8 +446,10 @@ If rate-limited mid-investigation, record the partial results in the evidence st
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md)
 
-[Godmode
+[Godmode](/docs/user-guide/skills/optional/security/security-godmode)
 
-Previous Page](/docs/user-guide/skills/optional/security/security-godmode)[Sherlock
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/security/security-sherlock)
+[Sherlock](/docs/user-guide/skills/optional/security/security-sherlock)
+
+Next Page

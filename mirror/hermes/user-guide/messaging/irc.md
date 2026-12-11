@@ -83,8 +83,10 @@ Check status with `hermes gateway status` — IRC connection state is reported t
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
 
-[ntfy
+[ntfy](/docs/user-guide/messaging/ntfy)
 
-Previous Page](/docs/user-guide/messaging/ntfy)[Open WebUI
+Previous Page
 
-Next Page](/docs/user-guide/messaging/open-webui)
+[Open WebUI](/docs/user-guide/messaging/open-webui)
+
+Next Page

@@ -236,8 +236,10 @@ are ported from [pixel-art-studio](https://github.com/Synero/pixel-art-studio)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pixel-art.md)
 
-[Mono Color
+[Mono Color](/docs/user-guide/skills/optional/creative/creative-mono-color)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-mono-color)[Pretext
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-pretext)
+[Pretext](/docs/user-guide/skills/optional/creative/creative-pretext)
+
+Next Page

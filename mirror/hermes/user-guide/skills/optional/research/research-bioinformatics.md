@@ -277,8 +277,10 @@ conda install -c bioconda samtools bcftools blast minimap2 bedtools fastp kraken
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-bioinformatics.md)
 
-[Telephony
+[Telephony](/docs/user-guide/skills/optional/productivity/productivity-telephony)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-telephony)[Blogwatcher
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-blogwatcher)
+[Blogwatcher](/docs/user-guide/skills/optional/research/research-blogwatcher)
+
+Next Page

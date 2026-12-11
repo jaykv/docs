@@ -264,8 +264,10 @@ vision:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/vision.md)
 
-[Agent Screen
+[Agent Screen](/docs/user-guide/features/bot-screen)
 
-Previous Page](/docs/user-guide/features/bot-screen)[Image Generation
+Previous Page
 
-Next Page](/docs/user-guide/features/image-generation)
+[Image Generation](/docs/user-guide/features/image-generation)
+
+Next Page

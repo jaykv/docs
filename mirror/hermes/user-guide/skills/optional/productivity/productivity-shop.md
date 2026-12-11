@@ -266,8 +266,10 @@ Never narrate tool usage or API parameters. Never fabricate URLs or information;
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md)
 
-[Property Listings
+[Property Listings](/docs/user-guide/skills/optional/productivity/productivity-property-listings)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-property-listings)[Siyuan
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-siyuan)
+[Siyuan](/docs/user-guide/skills/optional/productivity/productivity-siyuan)
+
+Next Page

@@ -88,8 +88,10 @@ its route. To change how `delegate_task` routes the model's subagents, write a
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/subagent-lifecycle-api.md)
 
-[Middleware
+[Middleware](/docs/developer-guide/middleware)
 
-Previous Page](/docs/developer-guide/middleware)[Desktop Plugin SDK
+Previous Page
 
-Next Page](/docs/developer-guide/desktop-plugin-sdk)
+[Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk)
+
+Next Page

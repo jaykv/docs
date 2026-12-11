@@ -1140,8 +1140,10 @@ Official optional skills still use identifiers like `official/security/1password
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skills.md)
 
-[Tool Search
+[Tool Search](/docs/user-guide/features/tool-search)
 
-Previous Page](/docs/user-guide/features/tool-search)[LSP — Semantic Diagnostics
+Previous Page
 
-Next Page](/docs/user-guide/features/lsp)
+[LSP — Semantic Diagnostics](/docs/user-guide/features/lsp)
+
+Next Page

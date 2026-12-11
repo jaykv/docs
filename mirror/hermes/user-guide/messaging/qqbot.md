@@ -26,8 +26,10 @@ Nothing to do. Every agent that was already using QQ Bot (`QQ_APP_ID` plus `QQ_C
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/qqbot.md)
 
-[Weixin (WeChat)
+[Weixin (WeChat)](/docs/user-guide/messaging/weixin)
 
-Previous Page](/docs/user-guide/messaging/weixin)[Yuanbao
+Previous Page
 
-Next Page](/docs/user-guide/messaging/yuanbao)
+[Yuanbao](/docs/user-guide/messaging/yuanbao)
+
+Next Page

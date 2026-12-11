@@ -257,8 +257,10 @@ OpenClaw migration used to ship inside Hermes core as `hermes claw migrate` and 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/migrate-from-openclaw.md)
 
-[GitHub PR Reviews via Webhook
+[GitHub PR Reviews via Webhook](/docs/guides/webhook-github-pr-review)
 
-Previous Page](/docs/guides/webhook-github-pr-review)[AWS Bedrock
+Previous Page
 
-Next Page](/docs/guides/aws-bedrock)
+[AWS Bedrock](/docs/guides/aws-bedrock)
+
+Next Page

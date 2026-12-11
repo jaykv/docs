@@ -278,8 +278,10 @@ code or Desktop UI at runtime.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
 
-[Built-in Plugins
+[Built-in Plugins](/docs/user-guide/features/built-in-plugins)
 
-Previous Page](/docs/user-guide/features/built-in-plugins)[Scheduled Tasks (Cron)
+Previous Page
 
-Next Page](/docs/user-guide/features/cron)
+[Scheduled Tasks (Cron)](/docs/user-guide/features/cron)
+
+Next Page

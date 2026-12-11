@@ -3626,8 +3626,10 @@ dashboard:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuration.mdx)
 
-[Switching to a Source Install
+[Switching to a Source Install](/docs/user-guide/switching-to-source)
 
-Previous Page](/docs/user-guide/switching-to-source)[Which File Does What?
+Previous Page
 
-Next Page](/docs/user-guide/which-file-does-what)
+[Which File Does What?](/docs/user-guide/which-file-does-what)
+
+Next Page

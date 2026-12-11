@@ -266,8 +266,10 @@ my-backend-web = "my_backend_web_package"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/web-search-provider-plugin.md)
 
-[Video Generation Provider Plugins
+[Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin)
 
-Previous Page](/docs/developer-guide/video-gen-provider-plugin)[Browser Provider Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/browser-provider-plugin)
+[Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
+
+Next Page

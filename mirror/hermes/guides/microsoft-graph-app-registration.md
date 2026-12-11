@@ -174,8 +174,10 @@ This credentials setup is a standalone prerequisite and is safe to complete in a
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/microsoft-graph-app-registration.md)
 
-[OAuth over SSH / Remote Hosts
+[OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh)
 
-Previous Page](/docs/guides/oauth-over-ssh)[Operate the Teams Meeting Pipeline
+Previous Page
 
-Next Page](/docs/guides/operate-teams-meeting-pipeline)
+[Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
+
+Next Page

@@ -246,8 +246,10 @@ rm -rf .claude/
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
 
-[Drug Discovery
+[Drug Discovery](/docs/user-guide/skills/optional/research/research-drug-discovery)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-drug-discovery)[Llm Wiki
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-llm-wiki)
+[Llm Wiki](/docs/user-guide/skills/optional/research/research-llm-wiki)
+
+Next Page

@@ -390,8 +390,10 @@ set_seed(42)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)
 
-[Songsee
+[Songsee](/docs/user-guide/skills/optional/media/media-songsee)
 
-Previous Page](/docs/user-guide/skills/optional/media/media-songsee)[Axolotl
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)
+[Axolotl](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)
+
+Next Page

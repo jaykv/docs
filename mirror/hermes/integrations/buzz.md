@@ -56,8 +56,10 @@ The Buzz integration was built with the community: @SHL0MS (PATH launcher + Desk
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/buzz.md)
 
-[AI Providers
+[AI Providers](/docs/integrations/providers)
 
-Previous Page](/docs/integrations/providers)[NeMo Relay
+Previous Page
 
-Next Page](/docs/integrations/nemo-relay)
+[NeMo Relay](/docs/integrations/nemo-relay)
+
+Next Page

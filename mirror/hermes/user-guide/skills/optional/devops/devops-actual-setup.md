@@ -169,8 +169,10 @@ For other OpenAI-compatible clients (e.g. OpenCode), see
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-actual-setup.md)
 
-[Jupyter Notebook
+[Jupyter Notebook](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)
 
-Previous Page](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)[Docker Management
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-docker-management)
+[Docker Management](/docs/user-guide/skills/optional/devops/devops-docker-management)
+
+Next Page

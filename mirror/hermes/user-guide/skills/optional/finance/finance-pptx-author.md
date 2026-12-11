@@ -227,8 +227,10 @@ Conventions adapted from Anthropic's Claude for Financial Services plugin suite,
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-pptx-author.md)
 
-[Polymarket
+[Polymarket](/docs/user-guide/skills/optional/finance/finance-polymarket)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-polymarket)[Stocks
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-stocks)
+[Stocks](/docs/user-guide/skills/optional/finance/finance-stocks)
+
+Next Page

@@ -241,8 +241,10 @@ Adapted from the GSD (Get Shit Done) project's `/gsd-sketch` workflow — MIT ©
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-sketch.md)
 
-[Simple English
+[Simple English](/docs/user-guide/skills/optional/creative/creative-simple-english)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-simple-english)[Social Media Content Calendar
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)
+[Social Media Content Calendar](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)
+
+Next Page

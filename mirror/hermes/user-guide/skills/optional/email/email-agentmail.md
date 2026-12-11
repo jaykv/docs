@@ -103,8 +103,10 @@ agentmail inboxes list --format json
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md)
 
-[Adversarial Ux Test
+[Adversarial Ux Test](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test)
 
-Previous Page](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test)[3 Statement Model
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
+[3 Statement Model](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
+
+Next Page

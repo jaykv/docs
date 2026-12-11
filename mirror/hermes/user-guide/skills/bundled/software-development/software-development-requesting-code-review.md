@@ -308,8 +308,10 @@ tests exist, tests pass, no regressions.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
 
-[Github
+[Github](/docs/user-guide/skills/bundled/software-development/software-development-github)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-github)[Simplify Code
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)
+[Simplify Code](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)
+
+Next Page

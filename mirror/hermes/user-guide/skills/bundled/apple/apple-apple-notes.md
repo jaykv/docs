@@ -109,8 +109,10 @@ memo notes -ex                    # Export to HTML/Markdown
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-notes.md)
 
-[Optional Skills Catalog
+[Optional Skills Catalog](/docs/reference/optional-skills-catalog)
 
-Previous Page](/docs/reference/optional-skills-catalog)[Apple Reminders
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
+[Apple Reminders](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
+
+Next Page

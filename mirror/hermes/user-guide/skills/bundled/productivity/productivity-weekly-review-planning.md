@@ -98,8 +98,10 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md)
 
-[Teams Meeting Pipeline
+[Teams Meeting Pipeline](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)[Arxiv
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/research/research-arxiv)
+[Arxiv](/docs/user-guide/skills/bundled/research/research-arxiv)
+
+Next Page

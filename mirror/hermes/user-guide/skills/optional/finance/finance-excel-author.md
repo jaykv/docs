@@ -302,8 +302,10 @@ Conventions (blue/black/green, formulas-over-hardcodes, named ranges, sensitivit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-excel-author.md)
 
-[Dcf Model
+[Dcf Model](/docs/user-guide/skills/optional/finance/finance-dcf-model)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-dcf-model)[Lbo Model
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-lbo-model)
+[Lbo Model](/docs/user-guide/skills/optional/finance/finance-lbo-model)
+
+Next Page

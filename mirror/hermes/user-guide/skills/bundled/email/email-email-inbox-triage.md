@@ -114,8 +114,10 @@ Send, label, archive, or create follow-ups only within approval. For ambiguous s
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-email-inbox-triage.md)
 
-[Sdlc Review
+[Sdlc Review](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)
 
-Previous Page](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)[Himalaya
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/email/email-himalaya)
+[Himalaya](/docs/user-guide/skills/bundled/email/email-himalaya)
+
+Next Page

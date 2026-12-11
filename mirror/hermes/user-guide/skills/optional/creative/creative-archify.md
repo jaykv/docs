@@ -64,8 +64,10 @@ Full documentation: <https://github.com/tt-a1i/archify#readme>
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-archify.md)
 
-[Anatomy
+[Anatomy](/docs/user-guide/skills/optional/creative/creative-anatomy)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-anatomy)[Ascii Art
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-ascii-art)
+[Ascii Art](/docs/user-guide/skills/optional/creative/creative-ascii-art)
+
+Next Page

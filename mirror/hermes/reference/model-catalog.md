@@ -124,8 +124,10 @@ You can also hand-edit the JSON directly for fine-grained metadata changes that 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/model-catalog.md)
 
-[MCP Config Reference
+[MCP Config Reference](/docs/reference/mcp-config-reference)
 
-Previous Page](/docs/reference/mcp-config-reference)[Built-in Tools Reference
+Previous Page
 
-Next Page](/docs/reference/tools-reference)
+[Built-in Tools Reference](/docs/reference/tools-reference)
+
+Next Page

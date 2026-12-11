@@ -1873,8 +1873,10 @@ Fallback is configured exclusively through `config.yaml` — or interactively vi
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
 
-[Nous Portal
+[Nous Portal](/docs/integrations/nous-portal)
 
-Previous Page](/docs/integrations/nous-portal)[Buzz Integration
+Previous Page
 
-Next Page](/docs/integrations/buzz)
+[Buzz Integration](/docs/integrations/buzz)
+
+Next Page

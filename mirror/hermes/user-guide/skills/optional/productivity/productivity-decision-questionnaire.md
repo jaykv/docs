@@ -132,8 +132,10 @@ Every question gets an answer stub (`>`) directly beneath it.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
 
-[Canvas
+[Canvas](/docs/user-guide/skills/optional/productivity/productivity-canvas)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-canvas)[Here Now
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-here-now)
+[Here Now](/docs/user-guide/skills/optional/productivity/productivity-here-now)
+
+Next Page

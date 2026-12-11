@@ -296,8 +296,10 @@ Both are persistent across sessions, but they serve different purposes:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/work-with-skills.md)
 
-[Troubleshooting: "My Agent Feels Dumber"
+[Troubleshooting: "My Agent Feels Dumber"](/docs/guides/troubleshooting-agent-quality)
 
-Previous Page](/docs/guides/troubleshooting-agent-quality)[Delegation & Parallel Work
+Previous Page
 
-Next Page](/docs/guides/delegation-patterns)
+[Delegation & Parallel Work](/docs/guides/delegation-patterns)
+
+Next Page

@@ -298,8 +298,10 @@ Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the A
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
 
-[SMS (Twilio)
+[SMS (Twilio)](/docs/user-guide/messaging/sms)
 
-Previous Page](/docs/user-guide/messaging/sms)[Teams Meetings
+Previous Page
 
-Next Page](/docs/user-guide/messaging/teams-meetings)
+[Teams Meetings](/docs/user-guide/messaging/teams-meetings)
+
+Next Page

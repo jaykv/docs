@@ -62,8 +62,10 @@ Hermes Agent is MIT-licensed and free to self-host. Nobody legitimate will ever 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/official-domains.md)
 
-[Learning Path
+[Learning Path](/docs/getting-started/learning-path)
 
-Previous Page](/docs/getting-started/learning-path)[CLI Interface
+Previous Page
 
-Next Page](/docs/user-guide/cli)
+[CLI Interface](/docs/user-guide/cli)
+
+Next Page

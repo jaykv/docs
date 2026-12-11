@@ -104,8 +104,10 @@ To refresh this skill with updated documentation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-unsloth.md)
 
-[Torchtitan
+[Torchtitan](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)[Stripe Link Cli
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)
+[Stripe Link Cli](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)
+
+Next Page

@@ -330,8 +330,10 @@ Counter-examples — things that should stay as user-installable plugins, not bu
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/built-in-plugins.md)
 
-[Plugins
+[Plugins](/docs/user-guide/features/plugins)
 
-Previous Page](/docs/user-guide/features/plugins)[Plugin Catalog
+Previous Page
 
-Next Page](/docs/user-guide/features/plugin-catalog)
+[Plugin Catalog](/docs/user-guide/features/plugin-catalog)
+
+Next Page

@@ -293,8 +293,10 @@ publication, OFAC public data). However:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
 
-[Llm Wiki
+[Llm Wiki](/docs/user-guide/skills/optional/research/research-llm-wiki)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-llm-wiki)[Parallel Cli
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-parallel-cli)
+[Parallel Cli](/docs/user-guide/skills/optional/research/research-parallel-cli)
+
+Next Page

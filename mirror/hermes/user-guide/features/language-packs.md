@@ -151,8 +151,10 @@ on the next start or the next `display.language` change.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
 
-[Skins & Themes
+[Skins & Themes](/docs/user-guide/features/skins)
 
-Previous Page](/docs/user-guide/features/skins)[Plugins
+Previous Page
 
-Next Page](/docs/user-guide/features/plugins)
+[Plugins](/docs/user-guide/features/plugins)
+
+Next Page

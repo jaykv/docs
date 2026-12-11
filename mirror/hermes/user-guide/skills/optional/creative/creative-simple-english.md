@@ -361,8 +361,10 @@ This skill is an unofficial aid. It is not affiliated with or endorsed by ASD or
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
 
-[Pretext
+[Pretext](/docs/user-guide/skills/optional/creative/creative-pretext)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-pretext)[Sketch
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-sketch)
+[Sketch](/docs/user-guide/skills/optional/creative/creative-sketch)
+
+Next Page

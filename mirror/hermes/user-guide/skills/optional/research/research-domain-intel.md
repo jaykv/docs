@@ -120,8 +120,10 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
 
-[Darwinian Evolver
+[Darwinian Evolver](/docs/user-guide/skills/optional/research/research-darwinian-evolver)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-darwinian-evolver)[Drug Discovery
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-drug-discovery)
+[Drug Discovery](/docs/user-guide/skills/optional/research/research-drug-discovery)
+
+Next Page

@@ -507,8 +507,10 @@ By contributing, you agree that your contributions will be licensed under the [M
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/contributing.md)
 
-[Operate the Teams Meeting Pipeline
+[Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
-Previous Page](/docs/guides/operate-teams-meeting-pipeline)[TUI & Desktop from Worktrees
+Previous Page
 
-Next Page](/docs/developer-guide/worktree-ui-dev)
+[TUI & Desktop from Worktrees](/docs/developer-guide/worktree-ui-dev)
+
+Next Page

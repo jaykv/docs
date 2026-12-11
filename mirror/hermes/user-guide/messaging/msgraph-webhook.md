@@ -141,8 +141,10 @@ Status code table:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/msgraph-webhook.md)
 
-[Teams Meetings
+[Teams Meetings](/docs/user-guide/messaging/teams-meetings)
 
-Previous Page](/docs/user-guide/messaging/teams-meetings)[DingTalk
+Previous Page
 
-Next Page](/docs/user-guide/messaging/dingtalk)
+[DingTalk](/docs/user-guide/messaging/dingtalk)
+
+Next Page

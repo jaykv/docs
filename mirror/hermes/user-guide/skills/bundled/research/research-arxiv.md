@@ -302,8 +302,10 @@ Papers can be withdrawn after submission. When this happens:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)
 
-[Weekly Review Planning
+[Weekly Review Planning](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)[Competitor News Monitor
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)
+[Competitor News Monitor](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)
+
+Next Page

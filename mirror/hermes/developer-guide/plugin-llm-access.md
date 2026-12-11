@@ -1075,8 +1075,10 @@ own model call — for any reason, structured or not — `ctx.llm`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
 
-[Build a Plugin
+[Build a Plugin](/docs/developer-guide/plugins)
 
-Previous Page](/docs/developer-guide/plugins)[Observer Hooks
+Previous Page
 
-Next Page](/docs/developer-guide/observer-hooks)
+[Observer Hooks](/docs/developer-guide/observer-hooks)
+
+Next Page

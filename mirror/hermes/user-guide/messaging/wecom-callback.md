@@ -34,8 +34,10 @@ An agent that sets WeCom up after upgrading (credentials, or only `enabled: true
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/wecom-callback.md)
 
-[WeCom (Enterprise WeChat)
+[WeCom (Enterprise WeChat)](/docs/user-guide/messaging/wecom)
 
-Previous Page](/docs/user-guide/messaging/wecom)[Weixin (WeChat)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/weixin)
+[Weixin (WeChat)](/docs/user-guide/messaging/weixin)
+
+Next Page

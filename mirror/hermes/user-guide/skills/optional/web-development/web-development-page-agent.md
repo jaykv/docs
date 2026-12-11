@@ -208,8 +208,10 @@ After Path 3:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
 
-[Har Derived Api Client
+[Har Derived Api Client](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)
 
-Previous Page](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)[Publish Site
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/web-development/web-development-publish-site)
+[Publish Site](/docs/user-guide/skills/optional/web-development/web-development-publish-site)
+
+Next Page

@@ -360,8 +360,10 @@ The architecture is intentionally optimized to:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/prompt-assembly.md)
 
-[Agent Loop Internals
+[Agent Loop Internals](/docs/developer-guide/agent-loop)
 
-Previous Page](/docs/developer-guide/agent-loop)[Context Compression and Caching
+Previous Page
 
-Next Page](/docs/developer-guide/context-compression-and-caching)
+[Context Compression and Caching](/docs/developer-guide/context-compression-and-caching)
+
+Next Page

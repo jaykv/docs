@@ -274,8 +274,10 @@ and system configuration, or through an explicit `plugins.toml` selected with
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/middleware.md)
 
-[Observer Hooks
+[Observer Hooks](/docs/developer-guide/observer-hooks)
 
-Previous Page](/docs/developer-guide/observer-hooks)[Subagent lifecycle API
+Previous Page
 
-Next Page](/docs/developer-guide/subagent-lifecycle-api)
+[Subagent lifecycle API](/docs/developer-guide/subagent-lifecycle-api)
+
+Next Page

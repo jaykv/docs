@@ -10,8 +10,10 @@ Optional outbound credential-injection firewall for remote terminal sandboxes. T
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/index.md)
 
-[1Password
+[1Password](/docs/user-guide/secrets/onepassword)
 
-Previous Page](/docs/user-guide/secrets/onepassword)[Egress credential-injection proxy (iron-proxy)
+Previous Page
 
-Next Page](/docs/user-guide/egress/iron-proxy)
+[Egress credential-injection proxy (iron-proxy)](/docs/user-guide/egress/iron-proxy)
+
+Next Page

@@ -68,8 +68,10 @@ The agent handles the warning on its own — it will offer to render or OCR the 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/document-extraction.md)
 
-[Tools & Toolsets
+[Tools & Toolsets](/docs/user-guide/features/tools)
 
-Previous Page](/docs/user-guide/features/tools)[Tool Search
+Previous Page
 
-Next Page](/docs/user-guide/features/tool-search)
+[Tool Search](/docs/user-guide/features/tool-search)
+
+Next Page

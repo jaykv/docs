@@ -340,8 +340,10 @@ to any progressive-disclosure design, not specific to this implementation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-search.md)
 
-[Document Extraction
+[Document Extraction](/docs/user-guide/features/document-extraction)
 
-Previous Page](/docs/user-guide/features/document-extraction)[Skills System
+Previous Page
 
-Next Page](/docs/user-guide/features/skills)
+[Skills System](/docs/user-guide/features/skills)
+
+Next Page

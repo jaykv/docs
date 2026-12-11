@@ -781,8 +781,10 @@ The short version:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
 
-[Agents: Running Multiple Agents
+[Agents: Running Multiple Agents](/docs/user-guide/profiles)
 
-Previous Page](/docs/user-guide/profiles)[Running Many Gateways at Once
+Previous Page
 
-Next Page](/docs/user-guide/multi-profile-gateways)
+[Running Many Gateways at Once](/docs/user-guide/multi-profile-gateways)
+
+Next Page

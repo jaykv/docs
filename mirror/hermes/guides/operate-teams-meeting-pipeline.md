@@ -305,8 +305,10 @@ Use this before changing the deployment:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
 
-[Register a Microsoft Graph Application
+[Register a Microsoft Graph Application](/docs/guides/microsoft-graph-app-registration)
 
-Previous Page](/docs/guides/microsoft-graph-app-registration)[Contributing
+Previous Page
 
-Next Page](/docs/developer-guide/contributing)
+[Contributing](/docs/developer-guide/contributing)
+
+Next Page

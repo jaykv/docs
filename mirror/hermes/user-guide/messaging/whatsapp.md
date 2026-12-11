@@ -514,8 +514,10 @@ whatsapp:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp.md)
 
-[Slack
+[Slack](/docs/user-guide/messaging/slack)
 
-Previous Page](/docs/user-guide/messaging/slack)[WhatsApp Business (Cloud API)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/whatsapp-cloud)
+[WhatsApp Business (Cloud API)](/docs/user-guide/messaging/whatsapp-cloud)
+
+Next Page

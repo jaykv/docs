@@ -422,8 +422,10 @@ Debug logs go to `./logs/image_tools_debug_<session_id>.json` with per-call deta
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/image-generation.md)
 
-[Vision & Image Paste
+[Vision & Image Paste](/docs/user-guide/features/vision)
 
-Previous Page](/docs/user-guide/features/vision)[Spotify
+Previous Page
 
-Next Page](/docs/user-guide/features/spotify)
+[Spotify](/docs/user-guide/features/spotify)
+
+Next Page

@@ -757,8 +757,10 @@ hermes gateway stop
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
 
-[Nix & NixOS Setup
+[Nix & NixOS Setup](/docs/getting-started/nix-setup)
 
-Previous Page](/docs/getting-started/nix-setup)[Learning Path
+Previous Page
 
-Next Page](/docs/getting-started/learning-path)
+[Learning Path](/docs/getting-started/learning-path)
+
+Next Page

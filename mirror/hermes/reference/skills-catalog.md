@@ -116,8 +116,10 @@ If a skill is missing from this list but present in the repo, the catalog is reg
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/skills-catalog.md)
 
-[Subscription Proxy
+[Subscription Proxy](/docs/user-guide/features/subscription-proxy)
 
-Previous Page](/docs/user-guide/features/subscription-proxy)[Optional Skills Catalog
+Previous Page
 
-Next Page](/docs/reference/optional-skills-catalog)
+[Optional Skills Catalog](/docs/reference/optional-skills-catalog)
+
+Next Page

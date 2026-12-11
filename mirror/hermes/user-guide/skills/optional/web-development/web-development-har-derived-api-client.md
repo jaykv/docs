@@ -178,8 +178,10 @@ Procedure snippet and confirm matching titles come back over plain HTTP.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
 
-[Cloudflare Temporary Deploy
+[Cloudflare Temporary Deploy](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)
 
-Previous Page](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)[Page Agent
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/web-development/web-development-page-agent)
+[Page Agent](/docs/user-guide/skills/optional/web-development/web-development-page-agent)
+
+Next Page

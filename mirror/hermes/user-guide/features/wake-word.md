@@ -369,8 +369,10 @@ hermes config set wake_word.input_device null
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
 
-[Voice Mode
+[Voice Mode](/docs/user-guide/features/voice-mode)
 
-Previous Page](/docs/user-guide/features/voice-mode)[Web Search
+Previous Page
 
-Next Page](/docs/user-guide/features/web-search)
+[Web Search](/docs/user-guide/features/web-search)
+
+Next Page

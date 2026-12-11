@@ -234,8 +234,10 @@ with a name allows that one name only.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)
 
-[Catalog submission
+[Catalog submission](/docs/developer-guide/plugins/catalog-submission)
 
-Previous Page](/docs/developer-guide/plugins/catalog-submission)[Creating Skills
+Previous Page
 
-Next Page](/docs/developer-guide/creating-skills)
+[Creating Skills](/docs/developer-guide/creating-skills)
+
+Next Page

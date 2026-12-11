@@ -205,8 +205,10 @@ delivery-report JSON, and a 9-frame contact sheet, exit 0.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
 
-[One Three One Rule
+[One Three One Rule](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)
 
-Previous Page](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)[Anatomy
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-anatomy)
+[Anatomy](/docs/user-guide/skills/optional/creative/creative-anatomy)
+
+Next Page

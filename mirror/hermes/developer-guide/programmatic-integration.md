@@ -295,8 +295,10 @@ Hermes does not have a `--mode rpc` flag. The three protocols above already cove
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/programmatic-integration.md)
 
-[Config Backend Seam
+[Config Backend Seam](/docs/developer-guide/config-backend)
 
-Previous Page](/docs/developer-guide/config-backend)[Gateway over SSH: client contract
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-ssh-clients)
+[Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients)
+
+Next Page

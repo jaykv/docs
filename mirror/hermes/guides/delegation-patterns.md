@@ -247,8 +247,10 @@ delegation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/delegation-patterns.md)
 
-[Working with Skills
+[Working with Skills](/docs/guides/work-with-skills)
 
-Previous Page](/docs/guides/work-with-skills)[Give Your Agent Its Own Email Address
+Previous Page
 
-Next Page](/docs/guides/agent-email-address)
+[Give Your Agent Its Own Email Address](/docs/guides/agent-email-address)
+
+Next Page

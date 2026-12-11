@@ -58,8 +58,10 @@ Don't know where to start?
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/overview.md)
 
-[Checkpoints & Rollback
+[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)
 
-Previous Page](/docs/user-guide/checkpoints-and-rollback)[Tool Gateway
+Previous Page
 
-Next Page](/docs/user-guide/features/tool-gateway)
+[Tool Gateway](/docs/user-guide/features/tool-gateway)
+
+Next Page

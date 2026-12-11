@@ -275,8 +275,10 @@ warning
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/signal.md)
 
-[WhatsApp Business (Cloud API)
+[WhatsApp Business (Cloud API)](/docs/user-guide/messaging/whatsapp-cloud)
 
-Previous Page](/docs/user-guide/messaging/whatsapp-cloud)[Email
+Previous Page
 
-Next Page](/docs/user-guide/messaging/email)
+[Email](/docs/user-guide/messaging/email)
+
+Next Page

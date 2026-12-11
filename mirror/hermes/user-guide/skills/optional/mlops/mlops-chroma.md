@@ -427,8 +427,10 @@ collection = client.get_or_create_collection("my_docs")
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-chroma.md)
 
-[Axolotl
+[Axolotl](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)[Dspy
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-research-dspy)
+[Dspy](/docs/user-guide/skills/optional/mlops/mlops-research-dspy)
+
+Next Page

@@ -130,8 +130,10 @@ token storage. No multi-tenant microVM. Same end result.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/deliverable-mode.md)
 
-[Voice & TTS
+[Voice & TTS](/docs/user-guide/features/tts)
 
-Previous Page](/docs/user-guide/features/tts)[Web Dashboard (Deprecated)
+Previous Page
 
-Next Page](/docs/user-guide/features/web-dashboard)
+[Web Dashboard (Deprecated)](/docs/user-guide/features/web-dashboard)
+
+Next Page

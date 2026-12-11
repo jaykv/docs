@@ -213,8 +213,10 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
 
-[Google Workspace
+[Google Workspace](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)[Meeting Action Items
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
+[Meeting Action Items](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
+
+Next Page

@@ -48,8 +48,10 @@ with `ctx.register_automation_blueprint()`; see
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/automation-blueprints-catalog.mdx)
 
-[Scheduled Tasks (Cron)
+[Scheduled Tasks (Cron)](/docs/user-guide/features/cron)
 
-Previous Page](/docs/user-guide/features/cron)[Subagent Delegation
+Previous Page
 
-Next Page](/docs/user-guide/features/delegation)
+[Subagent Delegation](/docs/user-guide/features/delegation)
+
+Next Page

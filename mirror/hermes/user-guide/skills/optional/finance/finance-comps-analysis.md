@@ -732,8 +732,10 @@ This skill is adapted from Anthropic's Claude for Financial Services plugin suit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-comps-analysis.md)
 
-[3 Statement Model
+[3 Statement Model](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-3-statement-model)[Dcf Model
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-dcf-model)
+[Dcf Model](/docs/user-guide/skills/optional/finance/finance-dcf-model)
+
+Next Page

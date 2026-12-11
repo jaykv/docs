@@ -122,8 +122,10 @@ All three scripts use the same template: load watermark, fetch, diff, save, emit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-watchers.md)
 
-[Setup Wizard Generator
+[Setup Wizard Generator](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator)[Adversarial Ux Test
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test)
+[Adversarial Ux Test](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test)
+
+Next Page

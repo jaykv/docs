@@ -146,8 +146,10 @@ Accepted by `--due` and date filters:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-reminders.md)
 
-[Apple Notes
+[Apple Notes](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
 
-Previous Page](/docs/user-guide/skills/bundled/apple/apple-apple-notes)[Findmy
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/apple/apple-findmy)
+[Findmy](/docs/user-guide/skills/bundled/apple/apple-findmy)
+
+Next Page

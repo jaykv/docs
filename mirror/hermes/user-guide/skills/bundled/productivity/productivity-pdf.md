@@ -180,8 +180,10 @@ python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments di
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)
 
-[Microsoft Office
+[Microsoft Office](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)[Product Price Monitor
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)
+[Product Price Monitor](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)
+
+Next Page

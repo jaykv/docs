@@ -207,8 +207,10 @@ The one-shot recipe does not scale to a whole-codebase pass. What did:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow.md)
 
-[Blackbox
+[Blackbox](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)
 
-Previous Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)[Grok
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)
+[Grok](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)
+
+Next Page

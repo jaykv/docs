@@ -380,8 +380,10 @@ trainer = L.Trainer(accelerator='gpu', devices=1)
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md)
 
-[Pytorch Fsdp
+[Pytorch Fsdp](/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp)[Saelens
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-saelens)
+[Saelens](/docs/user-guide/skills/optional/mlops/mlops-saelens)
+
+Next Page

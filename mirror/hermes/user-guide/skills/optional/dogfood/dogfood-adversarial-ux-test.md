@@ -215,8 +215,10 @@ These are starting points — customize for your specific product:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md)
 
-[Watchers
+[Watchers](/docs/user-guide/skills/optional/devops/devops-watchers)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-watchers)[Agentmail
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/email/email-agentmail)
+[Agentmail](/docs/user-guide/skills/optional/email/email-agentmail)
+
+Next Page

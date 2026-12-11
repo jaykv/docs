@@ -162,8 +162,10 @@ See also: [Tools Reference](/docs/reference/tools-reference) for the complete li
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)
 
-[Built-in Tools Reference
+[Built-in Tools Reference](/docs/reference/tools-reference)
 
-Previous Page](/docs/reference/tools-reference)[Bundled Skills Catalog
+Previous Page
 
-Next Page](/docs/reference/skills-catalog)
+[Bundled Skills Catalog](/docs/reference/skills-catalog)
+
+Next Page

@@ -194,8 +194,10 @@ To refresh this skill with updated documentation:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-axolotl.md)
 
-[Accelerate
+[Accelerate](/docs/user-guide/skills/optional/mlops/mlops-accelerate)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-accelerate)[Chroma
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-chroma)
+[Chroma](/docs/user-guide/skills/optional/mlops/mlops-chroma)
+
+Next Page

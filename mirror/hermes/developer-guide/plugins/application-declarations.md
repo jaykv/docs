@@ -141,8 +141,10 @@ Evaluation uses `locate`, optional version inspection and the cached GPU fact. I
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/application-declarations.md)
 
-[Delegation provider plugins
+[Delegation provider plugins](/docs/developer-guide/delegation-provider-plugin)
 
-Previous Page](/docs/developer-guide/delegation-provider-plugin)[Catalog submission
+Previous Page
 
-Next Page](/docs/developer-guide/plugins/catalog-submission)
+[Catalog submission](/docs/developer-guide/plugins/catalog-submission)
+
+Next Page

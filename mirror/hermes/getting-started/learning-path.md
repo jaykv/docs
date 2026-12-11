@@ -183,8 +183,10 @@ You don't need to read everything. Pick the path that matches your goal, follow 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/learning-path.md)
 
-[Updating & Uninstalling
+[Updating & Uninstalling](/docs/getting-started/updating)
 
-Previous Page](/docs/getting-started/updating)[Official Domains & Phishing Safety
+Previous Page
 
-Next Page](/docs/getting-started/official-domains)
+[Official Domains & Phishing Safety](/docs/getting-started/official-domains)
+
+Next Page

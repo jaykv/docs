@@ -1712,8 +1712,10 @@ For more details, see the [Security documentation](/docs/user-guide/security). Y
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
 
-[Messaging Gateway
+[Messaging Gateway](/docs/user-guide/messaging)
 
-Previous Page](/docs/user-guide/messaging)[Discord
+Previous Page
 
-Next Page](/docs/user-guide/messaging/discord)
+[Discord](/docs/user-guide/messaging/discord)
+
+Next Page

@@ -597,8 +597,10 @@ After installation, tab completion works for:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
 
-[Slash Commands Reference
+[Slash Commands Reference](/docs/reference/slash-commands)
 
-Previous Page](/docs/reference/slash-commands)[Environment Variables
+Previous Page
 
-Next Page](/docs/reference/environment-variables)
+[Environment Variables](/docs/reference/environment-variables)
+
+Next Page

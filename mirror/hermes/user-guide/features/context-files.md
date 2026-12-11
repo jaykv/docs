@@ -255,8 +255,10 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
 
-[Honcho Memory
+[Honcho Memory](/docs/user-guide/features/honcho)
 
-Previous Page](/docs/user-guide/features/honcho)[Context References
+Previous Page
 
-Next Page](/docs/user-guide/features/context-references)
+[Context References](/docs/user-guide/features/context-references)
+
+Next Page

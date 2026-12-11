@@ -269,8 +269,10 @@ Then hold B to speed through attack animations and text.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-pokemon-player.md)
 
-[Minecraft Modpack Server
+[Minecraft Modpack Server](/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server)
 
-Previous Page](/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server)[Fitness Nutrition
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/health/health-fitness-nutrition)
+[Fitness Nutrition](/docs/user-guide/skills/optional/health/health-fitness-nutrition)
+
+Next Page

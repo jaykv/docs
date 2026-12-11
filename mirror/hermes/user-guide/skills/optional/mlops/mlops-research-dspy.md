@@ -619,8 +619,10 @@ for call in dspy.settings.trace:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-research-dspy.md)
 
-[Chroma
+[Chroma](/docs/user-guide/skills/optional/mlops/mlops-chroma)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-chroma)[Evaluating Llms Harness
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)
+[Evaluating Llms Harness](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)
+
+Next Page

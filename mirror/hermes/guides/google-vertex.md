@@ -164,8 +164,10 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-vertex.md)
 
-[Hermes Agent with Gemini
+[Hermes Agent with Gemini](/docs/guides/google-gemini)
 
-Previous Page](/docs/guides/google-gemini)[Microsoft Foundry
+Previous Page
 
-Next Page](/docs/guides/azure-foundry)
+[Microsoft Foundry](/docs/guides/azure-foundry)
+
+Next Page

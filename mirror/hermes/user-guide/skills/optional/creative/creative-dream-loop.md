@@ -298,8 +298,10 @@ Chimala (MIT). Upstream license vendored as `LICENSE.txt`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
 
-[Draw Your Font
+[Draw Your Font](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-draw-your-font)[Excalidraw
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-excalidraw)
+[Excalidraw](/docs/user-guide/skills/optional/creative/creative-excalidraw)
+
+Next Page

@@ -200,8 +200,10 @@ Cron jobs with `deliver: line` route to `LINE_HOME_CHANNEL`. The adapter ships a
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/line.md)
 
-[Google Chat
+[Google Chat](/docs/user-guide/messaging/google_chat)
 
-Previous Page](/docs/user-guide/messaging/google_chat)[SimpleX Chat
+Previous Page
 
-Next Page](/docs/user-guide/messaging/simplex)
+[SimpleX Chat](/docs/user-guide/messaging/simplex)
+
+Next Page

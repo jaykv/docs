@@ -201,8 +201,10 @@ Exit code 0 means installed and logged in.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-link-cli.md)
 
-[Unsloth
+[Unsloth](/docs/user-guide/skills/optional/mlops/mlops-training-unsloth)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-training-unsloth)[Stripe Projects
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/payments/payments-stripe-projects)
+[Stripe Projects](/docs/user-guide/skills/optional/payments/payments-stripe-projects)
+
+Next Page

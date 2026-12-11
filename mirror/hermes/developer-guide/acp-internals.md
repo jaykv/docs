@@ -207,8 +207,10 @@ ACP temporarily installs an approval callback on the terminal tool during prompt
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
 
-[Browser CDP Supervisor
+[Browser CDP Supervisor](/docs/developer-guide/browser-supervisor)
 
-Previous Page](/docs/developer-guide/browser-supervisor)[Cron Internals
+Previous Page
 
-Next Page](/docs/developer-guide/cron-internals)
+[Cron Internals](/docs/developer-guide/cron-internals)
+
+Next Page

@@ -190,8 +190,10 @@ The default layout from top to bottom:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/extending-the-cli.md)
 
-[Creating Skills
+[Creating Skills](/docs/developer-guide/creating-skills)
 
-Previous Page](/docs/developer-guide/creating-skills)[Tools Runtime
+Previous Page
 
-Next Page](/docs/developer-guide/tools-runtime)
+[Tools Runtime](/docs/developer-guide/tools-runtime)
+
+Next Page

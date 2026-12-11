@@ -173,8 +173,10 @@ A symlink to a divergent `node_modules` is worse than no install — the worktre
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/worktree-ui-dev.md)
 
-[Contributing
+[Contributing](/docs/developer-guide/contributing)
 
-Previous Page](/docs/developer-guide/contributing)[Architecture
+Previous Page
 
-Next Page](/docs/developer-guide/architecture)
+[Architecture](/docs/developer-guide/architecture)
+
+Next Page

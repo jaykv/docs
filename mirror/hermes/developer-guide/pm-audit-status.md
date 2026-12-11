@@ -212,8 +212,10 @@ That audit did not publish a release; this is not a statement about later runs.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
 
-[macOS bundle updates
+[macOS bundle updates](/docs/developer-guide/macos-bundle-updates)
 
-Previous Page](/docs/developer-guide/macos-bundle-updates)[CLI Commands Reference
+Previous Page
 
-Next Page](/docs/reference/cli-commands)
+[CLI Commands Reference](/docs/reference/cli-commands)
+
+Next Page

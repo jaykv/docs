@@ -349,8 +349,10 @@ Registered on the `hermes-discord` platform toolset. Moderation actions require 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/tools-reference.md)
 
-[Model Catalog
+[Model Catalog](/docs/reference/model-catalog)
 
-Previous Page](/docs/reference/model-catalog)[Toolsets Reference
+Previous Page
 
-Next Page](/docs/reference/toolsets-reference)
+[Toolsets Reference](/docs/reference/toolsets-reference)
+
+Next Page

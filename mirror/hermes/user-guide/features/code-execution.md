@@ -335,8 +335,10 @@ Code execution is available on **Linux, macOS, and Windows**. On Linux and macOS
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/code-execution.md)
 
-[Recurring Loops
+[Recurring Loops](/docs/user-guide/features/loops)
 
-Previous Page](/docs/user-guide/features/loops)[Event Hooks
+Previous Page
 
-Next Page](/docs/user-guide/features/hooks)
+[Event Hooks](/docs/user-guide/features/hooks)
+
+Next Page

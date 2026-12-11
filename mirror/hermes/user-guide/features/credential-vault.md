@@ -248,8 +248,10 @@ a hard boundary give it a sandbox with `plugins.host.launcher`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-vault.md)
 
-[Browser
+[Browser](/docs/user-guide/features/browser)
 
-Previous Page](/docs/user-guide/features/browser)[Computer Use
+Previous Page
 
-Next Page](/docs/user-guide/features/computer-use)
+[Computer Use](/docs/user-guide/features/computer-use)
+
+Next Page

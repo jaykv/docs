@@ -274,8 +274,10 @@ For critical system-health watchdogs that must fire *even when the gateway is do
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-script-only.md)
 
-[Automate Anything with Cron
+[Automate Anything with Cron](/docs/guides/automate-with-cron)
 
-Previous Page](/docs/guides/automate-with-cron)[Automation Blueprints
+Previous Page
 
-Next Page](/docs/guides/automation-blueprints)
+[Automation Blueprints](/docs/guides/automation-blueprints)
+
+Next Page

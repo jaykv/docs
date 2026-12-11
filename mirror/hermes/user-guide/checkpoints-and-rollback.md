@@ -330,8 +330,10 @@ For running multiple agents in parallel on the same repo, see the guide on [Git 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
 
-[Security
+[Security](/docs/user-guide/security)
 
-Previous Page](/docs/user-guide/security)[Overview
+Previous Page
 
-Next Page](/docs/user-guide/features/overview)
+[Overview](/docs/user-guide/features/overview)
+
+Next Page

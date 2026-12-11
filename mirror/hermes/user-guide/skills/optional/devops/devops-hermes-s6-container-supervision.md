@@ -201,8 +201,10 @@ Check whether something is invoking `s6-svscanctl -t` or `/run/s6/basedir/bin/ha
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md)
 
-[Docker Management
+[Docker Management](/docs/user-guide/skills/optional/devops/devops-docker-management)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-docker-management)[Inference Sh Cli
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-inference-sh-cli)
+[Inference Sh Cli](/docs/user-guide/skills/optional/devops/devops-inference-sh-cli)
+
+Next Page

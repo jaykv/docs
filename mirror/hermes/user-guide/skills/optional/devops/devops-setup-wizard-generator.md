@@ -132,8 +132,10 @@ repeatable setup path living in the repo.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-setup-wizard-generator.md)
 
-[Pinggy Tunnel
+[Pinggy Tunnel](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)[Watchers
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-watchers)
+[Watchers](/docs/user-guide/skills/optional/devops/devops-watchers)
+
+Next Page

@@ -277,8 +277,10 @@ Move project instructions into `AGENTS.md` and keep `SOUL.md` focused on identit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-soul-with-hermes.md)
 
-[Manage Hermes Cloud with MCP
+[Manage Hermes Cloud with MCP](/docs/guides/manage-hermes-cloud-with-mcp)
 
-Previous Page](/docs/guides/manage-hermes-cloud-with-mcp)[Use Voice Mode with Hermes
+Previous Page
 
-Next Page](/docs/guides/use-voice-mode-with-hermes)
+[Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
+
+Next Page

@@ -412,8 +412,10 @@ able to break a session.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/micro-compaction.md)
 
-[Context Compression and Caching
+[Context Compression and Caching](/docs/developer-guide/context-compression-and-caching)
 
-Previous Page](/docs/developer-guide/context-compression-and-caching)[Gateway Internals
+Previous Page
 
-Next Page](/docs/developer-guide/gateway-internals)
+[Gateway Internals](/docs/developer-guide/gateway-internals)
+
+Next Page

@@ -1165,8 +1165,10 @@ To build your own theme, add a plugin tab, inject into shell slots, or expose pl
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-dashboard.md)
 
-[Deliverable Mode
+[Deliverable Mode](/docs/user-guide/features/deliverable-mode)
 
-Previous Page](/docs/user-guide/features/deliverable-mode)[Extending the Dashboard (Deprecated)
+Previous Page
 
-Next Page](/docs/user-guide/features/extending-the-dashboard)
+[Extending the Dashboard (Deprecated)](/docs/user-guide/features/extending-the-dashboard)
+
+Next Page

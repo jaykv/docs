@@ -255,8 +255,10 @@ Common issues:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
 
-[Buzz
+[Buzz](/docs/user-guide/messaging/buzz)
 
-Previous Page](/docs/user-guide/messaging/buzz)[Google Chat
+Previous Page
 
-Next Page](/docs/user-guide/messaging/google_chat)
+[Google Chat](/docs/user-guide/messaging/google_chat)
+
+Next Page

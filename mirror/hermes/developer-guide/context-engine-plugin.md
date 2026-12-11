@@ -385,8 +385,10 @@ Your engine must therefore assume:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
 
-[Memory Provider Plugins
+[Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
 
-Previous Page](/docs/developer-guide/memory-provider-plugin)[Secret Source Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/secret-source-plugin)
+[Secret Source Plugins](/docs/developer-guide/secret-source-plugin)
+
+Next Page

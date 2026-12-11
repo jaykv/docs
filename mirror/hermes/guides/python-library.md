@@ -348,8 +348,10 @@ warning
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
 
-[Tutorial: Team Telegram Assistant
+[Tutorial: Team Telegram Assistant](/docs/guides/team-telegram-assistant)
 
-Previous Page](/docs/guides/team-telegram-assistant)[Use MCP with Hermes
+Previous Page
 
-Next Page](/docs/guides/use-mcp-with-hermes)
+[Use MCP with Hermes](/docs/guides/use-mcp-with-hermes)
+
+Next Page

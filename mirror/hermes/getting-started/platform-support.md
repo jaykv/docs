@@ -86,8 +86,10 @@ If you are using an unsupported distribution method, please read the [the instal
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
 
-[Installation
+[Installation](/docs/getting-started/installation)
 
-Previous Page](/docs/getting-started/installation)[Android / Termux
+Previous Page
 
-Next Page](/docs/getting-started/termux)
+[Android / Termux](/docs/getting-started/termux)
+
+Next Page

@@ -52,8 +52,10 @@ It measures turn admission at the notification boundary, not model token savings
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/completion-backlog-delivery.md)
 
-[Multiplexing Gateway Internals
+[Multiplexing Gateway Internals](/docs/developer-guide/multiplexing-gateway)
 
-Previous Page](/docs/developer-guide/multiplexing-gateway)[Session Storage
+Previous Page
 
-Next Page](/docs/developer-guide/session-storage)
+[Session Storage](/docs/developer-guide/session-storage)
+
+Next Page

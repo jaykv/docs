@@ -236,8 +236,10 @@ For ADMET questions, reason through Absorption, Distribution, Metabolism, Excret
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)
 
-[Domain Intel
+[Domain Intel](/docs/user-guide/skills/optional/research/research-domain-intel)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-domain-intel)[Gitnexus Explorer
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)
+[Gitnexus Explorer](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)
+
+Next Page

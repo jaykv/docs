@@ -199,8 +199,10 @@ docker compose exec gateway \
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/network-isolation.md)
 
-[Egress credential-injection proxy (iron-proxy)
+[Egress credential-injection proxy (iron-proxy)](/docs/user-guide/egress/iron-proxy)
 
-Previous Page](/docs/user-guide/egress/iron-proxy)[Sessions
+Previous Page
 
-Next Page](/docs/user-guide/sessions)
+[Sessions](/docs/user-guide/sessions)
+
+Next Page

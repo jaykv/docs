@@ -371,8 +371,10 @@ calling the Hermes actions from this file — the wrapper does the translation.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
 
-[Codex
+[Codex](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)
 
-Previous Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)[Hermes Agent
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
+[Hermes Agent](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
+
+Next Page

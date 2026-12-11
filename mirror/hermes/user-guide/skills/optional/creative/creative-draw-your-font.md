@@ -167,8 +167,10 @@ shadow blobs, faint ballpoint strokes → see
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-draw-your-font.md)
 
-[Design Md
+[Design Md](/docs/user-guide/skills/optional/creative/creative-design-md)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-design-md)[Dream Loop
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-dream-loop)
+[Dream Loop](/docs/user-guide/skills/optional/creative/creative-dream-loop)
+
+Next Page

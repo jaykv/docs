@@ -422,8 +422,10 @@ parallel-cli config auto-update-check off
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)
 
-[Osint Investigation
+[Osint Investigation](/docs/user-guide/skills/optional/research/research-osint-investigation)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-osint-investigation)[Qmd
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-qmd)
+[Qmd](/docs/user-guide/skills/optional/research/research-qmd)
+
+Next Page

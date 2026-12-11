@@ -483,8 +483,10 @@ To keep fallback for a job, leave it unpinned and choose its model with `cron.mo
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
 
-[Provider Routing
+[Provider Routing](/docs/user-guide/features/provider-routing)
 
-Previous Page](/docs/user-guide/features/provider-routing)[Credential Pools
+Previous Page
 
-Next Page](/docs/user-guide/features/credential-pools)
+[Credential Pools](/docs/user-guide/features/credential-pools)
+
+Next Page

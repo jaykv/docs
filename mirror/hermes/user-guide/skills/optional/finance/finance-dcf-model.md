@@ -1379,8 +1379,10 @@ This skill is adapted from Anthropic's Claude for Financial Services plugin suit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md)
 
-[Comps Analysis
+[Comps Analysis](/docs/user-guide/skills/optional/finance/finance-comps-analysis)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-comps-analysis)[Excel Author
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-excel-author)
+[Excel Author](/docs/user-guide/skills/optional/finance/finance-excel-author)
+
+Next Page

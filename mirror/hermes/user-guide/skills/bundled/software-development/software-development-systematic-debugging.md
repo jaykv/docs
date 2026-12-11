@@ -437,8 +437,10 @@ From debugging sessions:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
 
-[Spike
+[Spike](/docs/user-guide/skills/bundled/software-development/software-development-spike)
 
-Previous Page](/docs/user-guide/skills/bundled/software-development/software-development-spike)[Test Driven Development
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)
+[Test Driven Development](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)
+
+Next Page

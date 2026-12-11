@@ -157,8 +157,10 @@ The output is correct if:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
 
-[Kanban Video Orchestrator
+[Kanban Video Orchestrator](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)[Mono Color
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-mono-color)
+[Mono Color](/docs/user-guide/skills/optional/creative/creative-mono-color)
+
+Next Page

@@ -211,8 +211,10 @@ scripts/
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md)
 
-[Ip As Logo
+[Ip As Logo](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)[Meme Generation
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-meme-generation)
+[Meme Generation](/docs/user-guide/skills/optional/creative/creative-meme-generation)
+
+Next Page

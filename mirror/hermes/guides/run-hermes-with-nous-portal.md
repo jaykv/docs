@@ -275,8 +275,10 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-hermes-with-nous-portal.md)
 
-[Run Nemotron 3 Ultra free in Hermes Agent
+[Run Nemotron 3 Ultra free in Hermes Agent](/docs/guides/run-nemotron-3-ultra-free)
 
-Previous Page](/docs/guides/run-nemotron-3-ultra-free)[Tips & Best Practices
+Previous Page
 
-Next Page](/docs/guides/tips)
+[Tips & Best Practices](/docs/guides/tips)
+
+Next Page

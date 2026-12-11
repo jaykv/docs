@@ -965,8 +965,10 @@ For more information on securing your Hermes Agent deployment, see the [Security
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/matrix.md)
 
-[Mattermost
+[Mattermost](/docs/user-guide/messaging/mattermost)
 
-Previous Page](/docs/user-guide/messaging/mattermost)[BlueBubbles (iMessage)
+Previous Page
 
-Next Page](/docs/user-guide/messaging/bluebubbles)
+[BlueBubbles (iMessage)](/docs/user-guide/messaging/bluebubbles)
+
+Next Page

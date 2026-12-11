@@ -371,8 +371,10 @@ against your provider.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
 
-[Browser Provider Plugins
+[Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
 
-Previous Page](/docs/developer-guide/browser-provider-plugin)[Delegation provider plugins
+Previous Page
 
-Next Page](/docs/developer-guide/delegation-provider-plugin)
+[Delegation provider plugins](/docs/developer-guide/delegation-provider-plugin)
+
+Next Page

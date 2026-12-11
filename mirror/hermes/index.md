@@ -4,7 +4,13 @@
 
 The self-improving AI agent built by [Nous Research](https://nousresearch.com). The only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, and builds a deepening model of who you are across sessions.
 
-[Get Started →](/docs/getting-started/installation)[Explore Agents](/docs/user-guide/bot-mode)[Download Desktop](https://hermesagent.com/)[View on GitHub](https://github.com/NousResearch/hermes-agent)
+[Get Started →](/docs/getting-started/installation)
+
+[Explore Agents](/docs/user-guide/bot-mode)
+
+[Download Desktop](https://hermesagent.com/)
+
+[View on GitHub](https://github.com/NousResearch/hermes-agent)
 
 ## Install
 

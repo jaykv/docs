@@ -423,8 +423,10 @@ cluster.close()
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md)
 
-[Modal
+[Modal](/docs/user-guide/skills/optional/mlops/mlops-modal)
 
-Previous Page](/docs/user-guide/skills/optional/mlops/mlops-modal)[Obliteratus
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-obliteratus)
+[Obliteratus](/docs/user-guide/skills/optional/mlops/mlops-obliteratus)
+
+Next Page

@@ -155,8 +155,10 @@ Upstream example artwork is not included: `examples/` in the source repo is all-
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md)
 
-[Meme Generation
+[Meme Generation](/docs/user-guide/skills/optional/creative/creative-meme-generation)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-meme-generation)[Pixel Art
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-pixel-art)
+[Pixel Art](/docs/user-guide/skills/optional/creative/creative-pixel-art)
+
+Next Page

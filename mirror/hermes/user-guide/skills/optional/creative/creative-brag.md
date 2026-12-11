@@ -68,8 +68,10 @@ Full documentation: <https://github.com/latent-spaces/brag#readme>
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag.md)
 
-[Baoyu Comic
+[Baoyu Comic](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)[Brag Slim
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-brag-slim)
+[Brag Slim](/docs/user-guide/skills/optional/creative/creative-brag-slim)
+
+Next Page

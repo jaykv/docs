@@ -480,8 +480,10 @@ Use an export file for a one-time handoff or a move; use a distribution for an a
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profiles.md)
 
-[Session Storage Recovery
+[Session Storage Recovery](/docs/user-guide/session-storage-recovery)
 
-Previous Page](/docs/user-guide/session-storage-recovery)[Agent Distributions: Share a Whole Agent
+Previous Page
 
-Next Page](/docs/user-guide/profile-distributions)
+[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)
+
+Next Page

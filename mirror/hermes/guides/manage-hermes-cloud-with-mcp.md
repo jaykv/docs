@@ -179,8 +179,10 @@ The OAuth browser callback runs on the machine where Hermes is running. On a rem
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/manage-hermes-cloud-with-mcp.md)
 
-[Use MCP with Hermes
+[Use MCP with Hermes](/docs/guides/use-mcp-with-hermes)
 
-Previous Page](/docs/guides/use-mcp-with-hermes)[Use SOUL.md with Hermes
+Previous Page
 
-Next Page](/docs/guides/use-soul-with-hermes)
+[Use SOUL.md with Hermes](/docs/guides/use-soul-with-hermes)
+
+Next Page

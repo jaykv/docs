@@ -285,8 +285,10 @@ This chain means tool registration happens at import time, before any agent inst
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/architecture.md)
 
-[TUI & Desktop from Worktrees
+[TUI & Desktop from Worktrees](/docs/developer-guide/worktree-ui-dev)
 
-Previous Page](/docs/developer-guide/worktree-ui-dev)[Codebase Ownership Map
+Previous Page
 
-Next Page](/docs/developer-guide/codebase-ownership)
+[Codebase Ownership Map](/docs/developer-guide/codebase-ownership)
+
+Next Page

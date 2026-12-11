@@ -416,8 +416,10 @@ The mount comes back on the next WSL restart; repeat the two commands then.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
 
-[Execution on This Computer
+[Execution on This Computer](/docs/user-guide/features/execution-on-this-computer)
 
-Previous Page](/docs/user-guide/features/execution-on-this-computer)[Vision & Image Paste
+Previous Page
 
-Next Page](/docs/user-guide/features/vision)
+[Vision & Image Paste](/docs/user-guide/features/vision)
+
+Next Page

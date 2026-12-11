@@ -1060,8 +1060,10 @@ For more information on securing your Hermes Agent deployment, see the [Security
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
 
-[Telegram
+[Telegram](/docs/user-guide/messaging/telegram)
 
-Previous Page](/docs/user-guide/messaging/telegram)[Slack
+Previous Page
 
-Next Page](/docs/user-guide/messaging/slack)
+[Slack](/docs/user-guide/messaging/slack)
+
+Next Page

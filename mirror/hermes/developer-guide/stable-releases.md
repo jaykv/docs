@@ -780,8 +780,10 @@ release-signing and container-publish environments before running this pipeline.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/stable-releases.md)
 
-[Shared bundle builds
+[Shared bundle builds](/docs/developer-guide/shared-bundle-builds)
 
-Previous Page](/docs/developer-guide/shared-bundle-builds)[macOS bundle updates
+Previous Page
 
-Next Page](/docs/developer-guide/macos-bundle-updates)
+[macOS bundle updates](/docs/developer-guide/macos-bundle-updates)
+
+Next Page

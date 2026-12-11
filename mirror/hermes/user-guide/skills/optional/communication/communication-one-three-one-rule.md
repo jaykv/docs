@@ -114,8 +114,10 @@ Agent:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
 
-[Solana
+[Solana](/docs/user-guide/skills/optional/blockchain/blockchain-solana)
 
-Previous Page](/docs/user-guide/skills/optional/blockchain/blockchain-solana)[Ai Presenter Video
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)
+[Ai Presenter Video](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)
+
+Next Page

@@ -297,8 +297,10 @@ When reviewing or creating a Dockerfile, suggest these improvements:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-docker-management.md)
 
-[Actual Setup
+[Actual Setup](/docs/user-guide/skills/optional/devops/devops-actual-setup)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-actual-setup)[Hermes S6 Container Supervision
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)
+[Hermes S6 Container Supervision](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)
+
+Next Page

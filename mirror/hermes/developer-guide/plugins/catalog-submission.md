@@ -306,8 +306,10 @@ consumer a new hook needs.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/catalog-submission.md)
 
-[Application declarations
+[Application declarations](/docs/developer-guide/plugins/application-declarations)
 
-Previous Page](/docs/developer-guide/plugins/application-declarations)[Public plugin API
+Previous Page
 
-Next Page](/docs/developer-guide/plugins/public-api)
+[Public plugin API](/docs/developer-guide/plugins/public-api)
+
+Next Page

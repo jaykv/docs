@@ -230,8 +230,10 @@ Full docs: <https://here.now/docs>
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
 
-[Decision Questionnaire
+[Decision Questionnaire](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)[Live Dashboard
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
+[Live Dashboard](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
+
+Next Page

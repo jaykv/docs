@@ -98,8 +98,10 @@ Multiple `--viz` types render as a grid in a single image.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-songsee.md)
 
-[Gif Search
+[Gif Search](/docs/user-guide/skills/optional/media/media-gif-search)
 
-Previous Page](/docs/user-guide/skills/optional/media/media-gif-search)[Accelerate
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/mlops/mlops-accelerate)
+[Accelerate](/docs/user-guide/skills/optional/mlops/mlops-accelerate)
+
+Next Page

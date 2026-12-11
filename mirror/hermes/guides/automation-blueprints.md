@@ -605,8 +605,10 @@ This means you only get notified when the agent has something to report.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automation-blueprints.md)
 
-[Script-Only Cron Jobs (No LLM)
+[Script-Only Cron Jobs (No LLM)](/docs/guides/cron-script-only)
 
-Previous Page](/docs/guides/cron-script-only)[Cron Troubleshooting
+Previous Page
 
-Next Page](/docs/guides/cron-troubleshooting)
+[Cron Troubleshooting](/docs/guides/cron-troubleshooting)
+
+Next Page

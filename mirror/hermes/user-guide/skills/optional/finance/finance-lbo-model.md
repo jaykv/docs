@@ -328,8 +328,10 @@ This skill is adapted from Anthropic's Claude for Financial Services plugin suit
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-lbo-model.md)
 
-[Excel Author
+[Excel Author](/docs/user-guide/skills/optional/finance/finance-excel-author)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-excel-author)[Merger Model
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/finance/finance-merger-model)
+[Merger Model](/docs/user-guide/skills/optional/finance/finance-merger-model)
+
+Next Page

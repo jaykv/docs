@@ -276,8 +276,10 @@ the webhook handler**. NAS-mediated (this contract) is the default.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
 
-[Cron Internals
+[Cron Internals](/docs/developer-guide/cron-internals)
 
-Previous Page](/docs/developer-guide/cron-internals)[Egress proxy internals
+Previous Page
 
-Next Page](/docs/developer-guide/egress-internals)
+[Egress proxy internals](/docs/developer-guide/egress-internals)
+
+Next Page

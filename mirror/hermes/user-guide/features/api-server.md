@@ -969,8 +969,10 @@ See [Matrix Proxy Mode](/docs/user-guide/messaging/matrix#proxy-mode-e2ee-on-mac
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/api-server.md)
 
-[Extending the Dashboard (Deprecated)
+[Extending the Dashboard (Deprecated)](/docs/user-guide/features/extending-the-dashboard)
 
-Previous Page](/docs/user-guide/features/extending-the-dashboard)[Subscription Proxy
+Previous Page
 
-Next Page](/docs/user-guide/features/subscription-proxy)
+[Subscription Proxy](/docs/user-guide/features/subscription-proxy)
+
+Next Page

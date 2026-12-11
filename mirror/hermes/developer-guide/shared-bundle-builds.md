@@ -461,8 +461,10 @@ device acceptance. No build-pass claim follows from this document.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
 
-[Source update completion ownership
+[Source update completion ownership](/docs/developer-guide/source-update-completion)
 
-Previous Page](/docs/developer-guide/source-update-completion)[Stable release admission and promotion
+Previous Page
 
-Next Page](/docs/developer-guide/stable-releases)
+[Stable release admission and promotion](/docs/developer-guide/stable-releases)
+
+Next Page

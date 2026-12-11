@@ -988,8 +988,10 @@ Use `hermes config set` to set environment variables — every `UPPER_SNAKE` nam
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/environment-variables.md)
 
-[Agent Commands Reference
+[Agent Commands Reference](/docs/reference/profile-commands)
 
-Previous Page](/docs/reference/profile-commands)[MCP Config Reference
+Previous Page
 
-Next Page](/docs/reference/mcp-config-reference)
+[MCP Config Reference](/docs/reference/mcp-config-reference)
+
+Next Page

@@ -150,8 +150,10 @@ Analyze each screenshot with vision to extract coordinates, then compile a route
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-findmy.md)
 
-[Apple Reminders
+[Apple Reminders](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
 
-Previous Page](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)[Imessage
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/apple/apple-imessage)
+[Imessage](/docs/user-guide/skills/bundled/apple/apple-imessage)
+
+Next Page

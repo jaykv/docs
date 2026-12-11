@@ -315,8 +315,10 @@ GitHub allows 5,000 API requests/hour for authenticated users. Each PR review us
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/github-pr-review-agent.md)
 
-[Give Your Agent Its Own Email Address
+[Give Your Agent Its Own Email Address](/docs/guides/agent-email-address)
 
-Previous Page](/docs/guides/agent-email-address)[GitHub PR Reviews via Webhook
+Previous Page
 
-Next Page](/docs/guides/webhook-github-pr-review)
+[GitHub PR Reviews via Webhook](/docs/guides/webhook-github-pr-review)
+
+Next Page

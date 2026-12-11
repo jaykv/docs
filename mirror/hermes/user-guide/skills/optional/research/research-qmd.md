@@ -467,8 +467,10 @@ export QMD_EMBED_MODEL="your-multilingual-model"
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
 
-[Parallel Cli
+[Parallel Cli](/docs/user-guide/skills/optional/research/research-parallel-cli)
 
-Previous Page](/docs/user-guide/skills/optional/research/research-parallel-cli)[Research Paper Writing
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-research-paper-writing)
+[Research Paper Writing](/docs/user-guide/skills/optional/research/research-research-paper-writing)
+
+Next Page

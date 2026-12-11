@@ -378,8 +378,10 @@ For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nemo-relay.md)
 
-[Buzz Integration
+[Buzz Integration](/docs/integrations/buzz)
 
-Previous Page](/docs/integrations/buzz)[MCP (Model Context Protocol)
+Previous Page
 
-Next Page](/docs/user-guide/features/mcp)
+[MCP (Model Context Protocol)](/docs/user-guide/features/mcp)
+
+Next Page

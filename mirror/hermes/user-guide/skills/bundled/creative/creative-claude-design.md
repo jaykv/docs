@@ -668,8 +668,10 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-claude-design.md)
 
-[Baoyu Infographic
+[Baoyu Infographic](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)[Humanizer
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-humanizer)
+[Humanizer](/docs/user-guide/skills/bundled/creative/creative-humanizer)
+
+Next Page

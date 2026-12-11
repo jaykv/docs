@@ -306,8 +306,10 @@ For terminal appearance, see [Skins & Themes](/docs/user-guide/features/skins).
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/personality.md)
 
-[Mixture of Agents
+[Mixture of Agents](/docs/user-guide/features/mixture-of-agents)
 
-Previous Page](/docs/user-guide/features/mixture-of-agents)[Skins & Themes
+Previous Page
 
-Next Page](/docs/user-guide/features/skins)
+[Skins & Themes](/docs/user-guide/features/skins)
+
+Next Page

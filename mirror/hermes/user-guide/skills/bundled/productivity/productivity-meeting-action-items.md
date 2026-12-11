@@ -104,8 +104,10 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-meeting-action-items.md)
 
-[Maps
+[Maps](/docs/user-guide/skills/bundled/productivity/productivity-maps)
 
-Previous Page](/docs/user-guide/skills/bundled/productivity/productivity-maps)[Microsoft Office
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)
+[Microsoft Office](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)
+
+Next Page

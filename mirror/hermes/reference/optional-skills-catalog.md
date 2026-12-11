@@ -289,8 +289,10 @@ To add a new optional skill to the repository:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
 
-[Bundled Skills Catalog
+[Bundled Skills Catalog](/docs/reference/skills-catalog)
 
-Previous Page](/docs/reference/skills-catalog)[Apple Notes
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
+[Apple Notes](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
+
+Next Page

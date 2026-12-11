@@ -325,8 +325,10 @@ If the TUI fails to launch (no Node, missing bundle, TTY issue), Hermes prints a
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/tui.mdx)
 
-[CLI Interface
+[CLI Interface](/docs/user-guide/cli)
 
-Previous Page](/docs/user-guide/cli)[Desktop & Webapp
+Previous Page
 
-Next Page](/docs/user-guide/desktop)
+[Desktop & Webapp](/docs/user-guide/desktop)
+
+Next Page

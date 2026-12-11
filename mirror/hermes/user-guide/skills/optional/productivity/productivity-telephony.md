@@ -467,8 +467,10 @@ After setup, you should be able to do all of the following with just this skill:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md)
 
-[Siyuan
+[Siyuan](/docs/user-guide/skills/optional/productivity/productivity-siyuan)
 
-Previous Page](/docs/user-guide/skills/optional/productivity/productivity-siyuan)[Bioinformatics
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/research/research-bioinformatics)
+[Bioinformatics](/docs/user-guide/skills/optional/research/research-bioinformatics)
+
+Next Page

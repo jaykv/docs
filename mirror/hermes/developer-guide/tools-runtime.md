@@ -242,8 +242,10 @@ Tool calls may execute sequentially or concurrently depending on the tool mix an
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/tools-runtime.md)
 
-[Extending the CLI
+[Extending the CLI](/docs/developer-guide/extending-the-cli)
 
-Previous Page](/docs/developer-guide/extending-the-cli)[Browser CDP Supervisor
+Previous Page
 
-Next Page](/docs/developer-guide/browser-supervisor)
+[Browser CDP Supervisor](/docs/developer-guide/browser-supervisor)
+
+Next Page

@@ -112,8 +112,10 @@ behind all of this are in the developer guide:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
 
-[Sessions
+[Sessions](/docs/user-guide/sessions)
 
-Previous Page](/docs/user-guide/sessions)[Agents: Running Multiple Agents
+Previous Page
 
-Next Page](/docs/user-guide/profiles)
+[Agents: Running Multiple Agents](/docs/user-guide/profiles)
+
+Next Page

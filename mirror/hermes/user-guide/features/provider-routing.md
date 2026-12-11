@@ -235,8 +235,10 @@ Provider routing controls which **sub-providers behind OpenRouter** handle your 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/provider-routing.md)
 
-[ACP Host Integration
+[ACP Host Integration](/docs/user-guide/features/acp)
 
-Previous Page](/docs/user-guide/features/acp)[Fallback Providers
+Previous Page
 
-Next Page](/docs/user-guide/features/fallback-providers)
+[Fallback Providers](/docs/user-guide/features/fallback-providers)
+
+Next Page

@@ -207,8 +207,10 @@ your parameter, and `agent.subagents.spawn.delegate_task(...)` hands each child 
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/delegation-provider-plugin.md)
 
-[Terminal Environment Provider Plugins
+[Terminal Environment Provider Plugins](/docs/developer-guide/terminal-environment-plugin)
 
-Previous Page](/docs/developer-guide/terminal-environment-plugin)[Application declarations
+Previous Page
 
-Next Page](/docs/developer-guide/plugins/application-declarations)
+[Application declarations](/docs/developer-guide/plugins/application-declarations)
+
+Next Page

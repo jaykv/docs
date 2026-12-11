@@ -1202,8 +1202,10 @@ ownership, diagnostics, and command boundaries.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
 
-[Hermes Docker Setup
+[Hermes Docker Setup](/docs/user-guide/docker)
 
-Previous Page](/docs/user-guide/docker)[Checkpoints & Rollback
+Previous Page
 
-Next Page](/docs/user-guide/checkpoints-and-rollback)
+[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)
+
+Next Page

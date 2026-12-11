@@ -773,8 +773,10 @@ download stays HTTPS-only.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/package-management.md)
 
-[CLI Commands Reference
+[CLI Commands Reference](/docs/reference/cli-commands)
 
-Previous Page](/docs/reference/cli-commands)[Slash Commands Reference
+Previous Page
 
-Next Page](/docs/reference/slash-commands)
+[Slash Commands Reference](/docs/reference/slash-commands)
+
+Next Page

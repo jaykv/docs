@@ -154,8 +154,10 @@ The `--until` judge routes through the `goal_judge` auxiliary task, so `auxiliar
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
 
-[Session Heartbeats
+[Session Heartbeats](/docs/user-guide/features/heartbeat)
 
-Previous Page](/docs/user-guide/features/heartbeat)[Code Execution
+Previous Page
 
-Next Page](/docs/user-guide/features/code-execution)
+[Code Execution](/docs/user-guide/features/code-execution)
+
+Next Page

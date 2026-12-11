@@ -582,8 +582,10 @@ When the pinned version moves to v0.40+ (which adds `log.audit_path`), per-reque
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/iron-proxy.md)
 
-[Egress proxy
+[Egress proxy](/docs/user-guide/egress)
 
-Previous Page](/docs/user-guide/egress)[Network Egress Isolation (Docker)
+Previous Page
 
-Next Page](/docs/user-guide/egress/network-isolation)
+[Network Egress Isolation (Docker)](/docs/user-guide/egress/network-isolation)
+
+Next Page

@@ -172,8 +172,10 @@ infsh app list --search twitter
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)
 
-[Hermes S6 Container Supervision
+[Hermes S6 Container Supervision](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)
 
-Previous Page](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)[Pinggy Tunnel
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)
+[Pinggy Tunnel](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)
+
+Next Page

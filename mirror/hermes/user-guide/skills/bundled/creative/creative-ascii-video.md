@@ -269,8 +269,10 @@ If the user asks for creative, experimental, surprising, or unconventional outpu
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-ascii-video.md)
 
-[Architecture Diagram
+[Architecture Diagram](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
 
-Previous Page](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)[Baoyu Infographic
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)
+[Baoyu Infographic](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)
+
+Next Page

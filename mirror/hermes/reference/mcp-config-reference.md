@@ -466,8 +466,10 @@ Opening the link never installs anything by itself: the desktop app shows a conf
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/mcp-config-reference.md)
 
-[Environment Variables
+[Environment Variables](/docs/reference/environment-variables)
 
-Previous Page](/docs/reference/environment-variables)[Model Catalog
+Previous Page
 
-Next Page](/docs/reference/model-catalog)
+[Model Catalog](/docs/reference/model-catalog)
+
+Next Page

@@ -229,8 +229,10 @@ Add hourly cron:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md)
 
-[Stocks
+[Stocks](/docs/user-guide/skills/optional/finance/finance-stocks)
 
-Previous Page](/docs/user-guide/skills/optional/finance/finance-stocks)[Pokemon Player
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)
+[Pokemon Player](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)
+
+Next Page

@@ -187,8 +187,10 @@ HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/secure-hermes-on-a-work-machine.md)
 
-[Tips & Best Practices
+[Tips & Best Practices](/docs/guides/tips)
 
-Previous Page](/docs/guides/tips)[Run Local LLMs on Mac
+Previous Page
 
-Next Page](/docs/guides/local-llm-on-mac)
+[Run Local LLMs on Mac](/docs/guides/local-llm-on-mac)
+
+Next Page

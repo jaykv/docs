@@ -272,8 +272,10 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
 
-[Tldraw Offline
+[Tldraw Offline](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)
 
-Previous Page](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)[Jupyter Notebook
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)
+[Jupyter Notebook](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)
+
+Next Page

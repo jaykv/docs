@@ -563,8 +563,10 @@ Not-great first servers:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-mcp-with-hermes.md)
 
-[Using Hermes as a Python Library
+[Using Hermes as a Python Library](/docs/guides/python-library)
 
-Previous Page](/docs/guides/python-library)[Manage Hermes Cloud with MCP
+Previous Page
 
-Next Page](/docs/guides/manage-hermes-cloud-with-mcp)
+[Manage Hermes Cloud with MCP](/docs/guides/manage-hermes-cloud-with-mcp)
+
+Next Page

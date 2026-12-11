@@ -105,8 +105,10 @@ Report per event: company, event, date, evidence links, what changed, why it mat
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-competitor-news-monitor.md)
 
-[Arxiv
+[Arxiv](/docs/user-guide/skills/bundled/research/research-arxiv)
 
-Previous Page](/docs/user-guide/skills/bundled/research/research-arxiv)[Grounded Citations
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/research/research-grounded-citations)
+[Grounded Citations](/docs/user-guide/skills/bundled/research/research-grounded-citations)
+
+Next Page

@@ -98,8 +98,10 @@ Use the user's approved destination — Notion, a calendar, a spreadsheet via `x
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-document-to-action-items.md)
 
-[Obsidian
+[Obsidian](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)
 
-Previous Page](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)[Google Workspace
+Previous Page
 
-Next Page](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
+[Google Workspace](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
+
+Next Page

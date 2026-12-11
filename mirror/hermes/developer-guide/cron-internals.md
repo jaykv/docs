@@ -482,8 +482,10 @@ hermes cron remove <job_id>         # Delete a job
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cron-internals.md)
 
-[ACP Internals
+[ACP Internals](/docs/developer-guide/acp-internals)
 
-Previous Page](/docs/developer-guide/acp-internals)[Chronos Managed-Cron Contract
+Previous Page
 
-Next Page](/docs/developer-guide/chronos-managed-cron-contract)
+[Chronos Managed-Cron Contract](/docs/developer-guide/chronos-managed-cron-contract)
+
+Next Page

@@ -379,8 +379,10 @@ Both references adapted from gsd-build/get-shit-done (MIT © 2025 Lex Christophe
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-subagent-driven-development.md)
 
-[Rest Graphql Debug
+[Rest Graphql Debug](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)
 
-Previous Page](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)[Cloudflare Temporary Deploy
+Previous Page
 
-Next Page](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)
+[Cloudflare Temporary Deploy](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)
+
+Next Page

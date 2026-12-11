@@ -458,8 +458,10 @@ You've got a working team Telegram assistant. Here are some next steps:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/team-telegram-assistant.md)
 
-[Tutorial: Daily Briefing Bot
+[Tutorial: Daily Briefing Bot](/docs/guides/daily-briefing-bot)
 
-Previous Page](/docs/guides/daily-briefing-bot)[Using Hermes as a Python Library
+Previous Page
 
-Next Page](/docs/guides/python-library)
+[Using Hermes as a Python Library](/docs/guides/python-library)
+
+Next Page

@@ -194,8 +194,10 @@ It checks the rules that break other people when violated: never-raises on malfo
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
 
-[Context Engine Plugins
+[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
 
-Previous Page](/docs/developer-guide/context-engine-plugin)[Browser Vault Plugins
+Previous Page
 
-Next Page](/docs/developer-guide/browser-vault-plugin)
+[Browser Vault Plugins](/docs/developer-guide/browser-vault-plugin)
+
+Next Page

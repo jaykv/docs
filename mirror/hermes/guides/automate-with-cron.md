@@ -305,8 +305,10 @@ Things to know:
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
 
-[Use Voice Mode with Hermes
+[Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
 
-Previous Page](/docs/guides/use-voice-mode-with-hermes)[Script-Only Cron Jobs (No LLM)
+Previous Page
 
-Next Page](/docs/guides/cron-script-only)
+[Script-Only Cron Jobs (No LLM)](/docs/guides/cron-script-only)
+
+Next Page

@@ -328,8 +328,10 @@ return `{"message": "API running."}`.
 
 [Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
 
-[A2A (Agent-to-Agent)
+[A2A (Agent-to-Agent)](/docs/user-guide/messaging/a2a)
 
-Previous Page](/docs/user-guide/messaging/a2a)[Mattermost
+Previous Page
 
-Next Page](/docs/user-guide/messaging/mattermost)
+[Mattermost](/docs/user-guide/messaging/mattermost)
+
+Next Page
