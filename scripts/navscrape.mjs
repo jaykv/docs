@@ -204,7 +204,11 @@ function activeTab(tabSel) {
     const box = e.parentElement && e.parentElement.parentElement && e.parentElement.parentElement.parentElement || document.body;
     const mine = new Set(classes(e));
     if (tabSel) return els;
-    return [...box.querySelectorAll('a, button, [role="tab"]')].filter((x) => els.includes(x) && classes(x).some((c) => mine.has(c)));
+    const same = [...box.querySelectorAll('a, button, [role="tab"]')].filter((x) => els.includes(x) && classes(x).some((c) => mine.has(c)));
+    if (same.length >= 3) return same;
+    // unclassed links: siblings of the same kind under the same parent
+    const p = e.parentElement && e.parentElement.parentElement;
+    return p ? [...p.querySelectorAll(e.tagName)].filter((x) => els.includes(x)) : [e];
   };
   // prefer an explicitly marked item that sits in such a row
   for (const e of marked) {
@@ -223,6 +227,12 @@ function activeTab(tabSel) {
       row.forEach((e) => { const k = sig(e); counts[k] = (counts[k] || 0) + 1; });
       const odd = row.filter((e) => counts[sig(e)] === 1);
       if (odd.length === 1) { active = odd[0]; break; }
+      if (odd.length > 1) {
+        // several stand out: the current tab is the boldest or underlined one
+        const score = (e) => { const cs = getComputedStyle(e); return parseInt(cs.fontWeight, 10) + 1000 * (parseFloat(cs.borderBottomWidth) > 0) + 1000 * !!e.querySelector('[class*="border-b"], [class*="underline"]'); };
+        const ranked = odd.slice().sort((a, b) => score(b) - score(a));
+        if (score(ranked[0]) > score(ranked[1])) { active = ranked[0]; break; }
+      }
     }
   }
   if (!active) return { title: null, row: [] };
