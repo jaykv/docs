@@ -1,0 +1,1357 @@
+{
+ "slug": "aider",
+ "name": "Aider",
+ "source": {
+  "kind": "github_file",
+  "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+  "label": "HISTORY.md in Aider-AI/aider"
+ },
+ "cache": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c:737c3ccc",
+ "versions": [
+  {
+   "version": "0.86.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added a reasoning_effort setting for GPT-5 models and disabled temperature by default for the GPT-5 family."
+  },
+  {
+   "version": "0.86.0",
+   "date": "2025-08-09",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Expanded GPT-5 model support across family variants and providers (OpenAI, Azure, OpenRouter), including dated and chat/mini/nano variants.\n- Aider wrote 88% of the code in this release."
+  },
+  {
+   "version": "0.85.5",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Enforced diff edit format for GPT-5 models.\n- Added support for the reasoning_effort setting for GPT-5 models.\n- Fixed model detection to correctly apply GPT-5 settings to versioned names (gpt-5 and gpt-5-2025-08-07)."
+  },
+  {
+   "version": "0.85.4",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for openai/gpt-5\n- Fixed analytics to support the latest PostHog SDK event-capture API.\n- Disabled temperature when using GPT-5 models for more deterministic outputs."
+  },
+  {
+   "version": "0.85.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bumped dependencies to pick up latest litellm==1.75.0."
+  },
+  {
+   "version": "0.85.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for Grok-4 via `xai/grok-4` and `openrouter/x-ai/grok-4` model names.\n- Added support for `gemini/gemini-2.5-flash-lite-preview-06-17` model, by Tamir Zahavi-Brunner.\n- `/clear` now prints “All chat history cleared.” so you know it worked, by Zexin Yuan.\n- `/undo` output now shows only the first line of each commit message, making it easier to read.\n- Fixed an issue where new settings for an existing model didn't replace the old ones, by Andrew Grigorev.\n- Added support for `openrouter/moonshotai/kimi-k2` model, by Jack Harrington."
+  },
+  {
+   "version": "0.85.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Display model announcements with no-arg `/model` command."
+  },
+  {
+   "version": "0.85.0",
+   "date": "2025-06-27",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for Responses API models like o1-pro, o3-pro.\n- Updated pricing for o3.\n- Added support for new Gemini models including `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-pro-preview-06-05` with thinking tokens support.\n- Updated model aliases: `flash` now points to `gemini-2.5-flash` and `gemini` now points to `gemini-2.5-pro`.\n- Added `--add-gitignore-files` flag to enable adding files listed in .gitignore to Aider's editing scope, by omarcinkonis.\n- Added `--commit-language` option to specify the language for commit messages, by Kyosuke Takayama.\n- Enhanced thinking tokens support: can now be disabled by setting to 0, and improved help text with examples.\n- Added MATLAB language support for repository maps, by Matthew Tofano.\n- Added support for OpenAI o3-pro model across multiple providers.\n- Improved GitHub Copilot token handling with better validation and error messages, by Vincent Taverna and Sebastian Estrella.\n- Fixed encoding issues in git diff output and LLM history logging.\n- Enhanced commit message generation to use system prompt prefixes, by Luke Reeves.\n- Improved inline code rendering in Rich markdown output, by Vamsi Talupula.\n- Fixed Vertex AI model name prefixes in settings, by Wietse Venema.\n- Improved `/read-only` command to resolve literal paths correctly, by Matteo Landi.\n- Skip expensive file tracking operations when `--skip-sanity-check-repo` is enabled for better performance, by Makar Ivashko.\n- Ensure pip is available before package installation.\n- Auto-create parent directories for chat history files to prevent startup errors, by contributor.\n- Fixed search block regex to accept optional closing tags when working with HTML content, by Mathis Beer.\n- Co-authored-by attribution is now enabled by default for commit messages.\n- Added Clojure language support for repository maps, by Garrett Hopper.\n- Added custom PostHog analytics configuration options with `--analytics-posthog-host` and `--analytics-posthog-project-api-key` flags, by Vasil Markoukin.\n- Optimized chat history summarization performance, by jayeshthk.\n- Improved kebab-case identifier recognition in repository maps for better code analysis.\n- Increased max tokens for Deepseek models to 65536 for better performance.\n- Aider wrote 21% of the code in this release."
+  },
+  {
+   "version": "0.84.0",
+   "date": "2025-05-30",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for new Claude models including the Sonnet 4 and Opus 4 series (e.g., `claude-sonnet-4-20250514`,\n`claude-opus-4-20250514`) across various providers. The default `sonnet` and `opus` aliases were updated to these newer\nversions.\n- Added support for the `vertex_ai/gemini-2.5-flash-preview-05-20` model.\n- Fixed OpenRouter token cost calculation for improved accuracy.\n- Updated default OpenRouter models during onboarding to `deepseek/deepseek-r1:free` for the free tier and\n`anthropic/claude-sonnet-4` for paid tiers.\n- Automatically refresh GitHub Copilot tokens when used as OpenAI API keys, by Lih Chen.\n- Aider wrote 79% of the code in this release."
+  },
+  {
+   "version": "0.83.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bumped configargparse to 1.7.1 as 1.7 was pulled.\n- Added shell tab completion for file path arguments (by saviour) and for `--edit-format`/`--editor-edit-format` options.\n- Improved OpenRouter model metadata handling by introducing a local cache, increasing reliability and performance.\n- The `/settings` command now displays detailed metadata for active main, editor, and weak models.\n- Fixed an issue where files explicitly added via the command line were not correctly ignored if listed in `.gitignore`.\n- Improved automatic commit messages by providing more context during their generation, by wangboxue."
+  },
+  {
+   "version": "0.83.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved user language detection by correctly normalizing hyphenated language codes (e.g., `en-US` to `en`) and enhancing the validation of locale results.\n- Prevented Aider from instructing the LLM to reply in 'C' or 'POSIX' when these are detected as the system locale.\n- Displayed a spinner with the model name when generating commit messages."
+  },
+  {
+   "version": "0.83.0",
+   "date": "2025-05-09",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `gemini-2.5-pro-preview-05-06` models.\n- Added support for `qwen3-235b` models.\n- Added repo-map support for OCaml and OCaml interface files, by Andrey Popp.\n- Added a spinner animation while waiting for the LLM to start streaming its response.\n- Updated the spinner animation to a Knight Rider style.\n- Introduced `--attribute-co-authored-by` option to add co-author trailer to commit messages, by Andrew Grigorev.\n- Updated Gemini model aliases (e.g., `gemini`, `gemini-2.5-pro`) to point to the `05-06` preview versions.\n- Marked Gemini 2.5 Pro preview models as `overeager` by default.\n- Commit message prompt specifies the user's language.\n- Updated the default weak model for Gemini 2.5 Pro models to `gemini/gemini-2.5-flash-preview-04-17`.\n- Corrected `gemini-2.5-pro-exp-03-25` model settings to reflect its lack of support for `thinking_budget`.\n- Ensured model-specific system prompt prefixes are placed on a new line before the main system prompt.\n- Added tracking of total tokens sent and received, now included in benchmark statistics.\n- Automatically fetch model parameters (context window, pricing) for OpenRouter models directly from their website, by Stefan Hladnik.\n- Enabled support for `thinking_tokens` and `reasoning_effort` parameters for OpenRouter models.\n- Improved cost calculation using `litellm.completion_cost` where available.\n- Added model settings for `openrouter/google/gemini-2.5-pro-preview-03-25`.\n- Added `--disable-playwright` flag to prevent Playwright installation prompts and usage, by Andrew Grigorev.\n- The `aider scrape` command-line tool will now use Playwright for web scraping if it is available, by Jon Keys.\n- Fixed linter command execution on Windows by adopting `oslex` for argument quoting, by Titusz Pan.\n- Improved cross-platform display of shell commands by using `oslex` for robust argument quoting, by Titusz Pan.\n- Improved `/ask` mode to instruct the LLM to elide unchanging code in its responses.\n- Ensured web scraping in the GUI also respects Playwright availability and the `--disable-playwright` flag.\n- Improved display of filenames in the prompt header using rich Text formatting.\n- Enabled `reasoning_effort` for Gemini 2.5 Flash models.\n- Added a `--shell-completions` argument to generate shell completion scripts (e.g., for bash, zsh).\n- Explicit `--attribute-author` or `--attribute-committer` flags now override the default behavior when `--attribute-co-authored-by` is used, allowing finer control over commit attribution, by Andrew Grigorev.\n- Fixed an issue where read-only status of files might not be preserved correctly by some commands (e.g. `/drop` after adding a read-only file).\n- The `aider-args` utility (or `python -m aider.args`) now defaults to printing a sample YAML configuration if no arguments are provided.\n- Displayed token count progress and the name of the file or identifier being processed during repo map updates.\n- Extended the waiting spinner to also show for non-streaming responses and further enhanced its animation with console width clipping, cursor hiding, and a more continuous appearance.\n- Dropped support for Python 3.9.\n- Aider wrote 55% of the code in this release."
+  },
+  {
+   "version": "0.82.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Add support for `gemini-2.5-flash-preview-04-17` models.\n- Improved robustness of edit block parsing when filenames start with backticks or fences.\n- Add new `udiff-simple` edit format, for Gemini 2.5 Pro.\n- Update default weak/editor models for Gemini 2.5 Pro models to use `gemini-2.5-flash-preview-04-17`.\n- Instruct models to reply in the user's detected system language.\n- Fix parsing of diffs for newly created files (`--- /dev/null`).\n- Add markdown syntax highlighting support when editing multi-line commit messages via `/commit`, by Kay Gosho.\n- Set Gemini 2.5 Pro models to use the `overeager` prompt setting by default.\n- Add common file types (`.svg`, `.pdf`) to the default list of ignored files for AI comment scanning (`--watch`).\n- Skip scanning files larger than 1MB for AI comments (`--watch`)."
+  },
+  {
+   "version": "0.82.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fix editing shell files with diff-fenced, by zjy1412.\n- Improve robustness of patch application by allowing multiple update/delete actions for the same file within a single response.\n- Update prompts to instruct LLMs to consolidate all edits for a given file into a single block within the patch."
+  },
+  {
+   "version": "0.82.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `o3` and `o4-mini` including provider-specific versions for OpenAI, OpenRouter, and Azure.\n- Added support for Azure specific `gpt-4.1` and `gpt-4.1-mini` models.\n- Disabled streaming for `o3` models since you need identity verification to stream.\n- Fixed handling of file paths in unified diffs, especially those generated by git."
+  },
+  {
+   "version": "0.82.0",
+   "date": "2025-04-14",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for GPT 4.1, mini and nano.\n- Added new `patch` edit format for OpenAI's GPT-4.1 model.\n- Improved support for using architect mode with Gemini 2.5 Pro.\n- Added new `editor-diff`, `editor-whole`, and `editor-diff-fenced` edit formats.\n- Bugfix for automatically selecting the best edit format to use in architect mode.\n- Added support for `grok-3-fast-beta` and `grok-3-mini-fast-beta` models.\n- Aider wrote 92% of the code in this release."
+  },
+  {
+   "version": "0.81.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Commit messages generated by aider are no longer forced to be entirely lowercase, by Peter Hadlaw.\n- Updated default settings for Grok models."
+  },
+  {
+   "version": "0.81.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Add support for `xai/grok-3-beta`, `xai/grok-3-mini-beta`, `openrouter/x-ai/grok-3-beta`, `openrouter/x-ai/grok-3-mini-beta`, and `openrouter/openrouter/optimus-alpha` models.\n- Add alias \"grok3\" for `xai/grok-3-beta`.\n- Add alias \"optimus\" for `openrouter/openrouter/optimus-alpha`.\n- Fix URL extraction from error messages.\n- Allow adding files by full path even if a file with the same basename is already in the chat.\n- Fix quoting of values containing '#' in the sample `aider.conf.yml`.\n- Add support for Fireworks AI model 'deepseek-v3-0324', by Felix Lisczyk.\n- Commit messages generated by aider are now lowercase, by Anton Ödman."
+  },
+  {
+   "version": "0.81.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for the `gemini/gemini-2.5-pro-preview-03-25` model.\n- Updated the `gemini` alias to point to `gemini/gemini-2.5-pro-preview-03-25`.\n- Added the `gemini-exp` alias for `gemini/gemini-2.5-pro-exp-03-25`."
+  },
+  {
+   "version": "0.81.0",
+   "date": "2025-04-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for the `openrouter/openrouter/quasar-alpha` model.\n  - Run with `aider --model quasar`\n- Offer OpenRouter OAuth authentication if an OpenRouter model is specified but the API key is missing.\n- Prevent retrying API calls when the provider reports insufficient credits.\n- Improve URL detection to exclude trailing double quotes.\n- Aider wrote 86% of the code in this release."
+  },
+  {
+   "version": "0.80.4",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bumped deps to pickup litellm change to properly display the root cause of OpenRouter \"choices\" errors."
+  },
+  {
+   "version": "0.80.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improve error message for OpenRouter API connection issues to mention potential rate limiting or upstream provider issues.\n- Configure weak models (`gemini/gemini-2.0-flash` and `openrouter/google/gemini-2.0-flash-exp:free`) for Gemini 2.5 Pro models.\n- Add model metadata for `openrouter/google/gemini-2.0-flash-exp:free`."
+  },
+  {
+   "version": "0.80.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bumped deps."
+  },
+  {
+   "version": "0.80.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Updated deps for yanked fsspec and aiohttp packages #3699\n- Removed redundant dependency check during OpenRouter OAuth flow, by Claudia Pellegrino."
+  },
+  {
+   "version": "0.80.0",
+   "date": "2025-03-31",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- OpenRouter OAuth integration:\n  - Offer to OAuth against OpenRouter if no model and keys are provided.\n  - Select OpenRouter default model based on free/paid tier status if `OPENROUTER_API_KEY` is set and no model is specified.\n- Prioritize `gemini/gemini-2.5-pro-exp-03-25` if `GEMINI_API_KEY` is set, and `vertex_ai/gemini-2.5-pro-exp-03-25` if `VERTEXAI_PROJECT` is set, when no model is specified.\n- Validate user-configured color settings on startup and warn/disable invalid ones.\n- Warn at startup if `--stream` and `--cache-prompts` are used together, as cost estimates may be inaccurate.\n- Boost repomap ranking for files whose path components match identifiers mentioned in the chat.\n- Change web scraping timeout from an error to a warning, allowing scraping to continue with potentially incomplete content.\n- Left-align markdown headings in the terminal output, by Peter Schilling.\n- Update edit format to the new model's default when switching models with `/model`, if the user was using the old model's default format.\n- Add `Ctrl-X Ctrl-E` keybinding to edit the current input buffer in an external editor, by Matteo Landi.\n- Fix linting errors for filepaths containing shell metacharacters, by Mir Adnan ALI.\n- Add the `openrouter/deepseek-chat-v3-0324:free` model.\n- Add repomap support for the Scala language, by Vasil Markoukin.\n- Fixed bug in `/run` that was preventing auto-testing.\n- Fix bug preventing `UnboundLocalError` during git tree traversal.\n- Handle `GitCommandNotFound` error if git is not installed or not in PATH.\n- Handle `FileNotFoundError` if the current working directory is deleted while aider is running.\n- Fix completion menu current item color styling, by Andrey Ivanov.\n- Aider wrote 87% of the code in this release."
+  },
+  {
+   "version": "0.79.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added 'gemini' alias for gemini-2.5-pro model.\n- Updated Gemini 2.5 Pro max output tokens to 64k.\n- Added support for Lisp-style semicolon comments in file watcher, by Matteo Landi.\n- Added OpenRouter API error detection and retries.\n- Added openrouter/deepseek-chat-v3-0324 model.\n- Aider wrote 93% of the code in this release."
+  },
+  {
+   "version": "0.79.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved model listing to include all models in fuzzy matching, including those provided by aider (not litellm)."
+  },
+  {
+   "version": "0.79.0",
+   "date": "2025-03-25",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for Gemini 2.5 Pro models.\n- Added support for DeepSeek V3 0324 model.\n- Added a new `/context` command that automatically identifies which files need to be edited for a given request.\n- Added `/edit` as an alias for the `/editor` command.\n- Added \"overeager\" mode for Claude 3.7 Sonnet models to try and keep it working within the requested scope.\n- Aider wrote 65% of the code in this release."
+  },
+  {
+   "version": "0.78.0",
+   "date": "2025-03-21",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for thinking tokens for OpenRouter Sonnet 3.7.\n- Added commands to switch between model types: `/editor-model` for Editor Model, and `/weak-model` for Weak Model, by csala.\n- Added model setting validation to ignore `--reasoning-effort` and `--thinking-tokens` if the model doesn't support them.\n- Added `--check-model-accepts-settings` flag (default: true) to force unsupported model settings.\n- Annotated which models support reasoning_effort and thinking_tokens settings in the model settings data.\n- Improved code block rendering in markdown output with better padding using NoInsetMarkdown.\n- Added `--git-commit-verify` flag (default: False) to control whether git commit hooks are bypassed.\n- Fixed autocompletion for `/ask`, `/code`, and `/architect` commands, by shladnik.\n- Added vi-like behavior when pressing enter in multiline-mode while in vi normal/navigation-mode, by Marco Mayer.\n- Added AWS_PROFILE support for Bedrock models, allowing use of AWS profiles instead of explicit credentials, by lentil32.\n- Enhanced `--aiderignore` argument to resolve both absolute and relative paths, by mopemope.\n- Improved platform information handling to gracefully handle retrieval errors.\n- Aider wrote 92% of the code in this release."
+  },
+  {
+   "version": "0.77.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bumped dependencies to pickup litellm fix for Ollama.\n- Added support for `openrouter/google/gemma-3-27b-it` model.\n- Updated exclude patterns for help documentation."
+  },
+  {
+   "version": "0.77.0",
+   "date": "2025-03-13",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Big upgrade in [programming languages supported](https://aider.chat/docs/languages.html) by adopting [tree-sitter-language-pack](https://github.com/Goldziher/tree-sitter-language-pack/).\n  - 130 new languages with linter support.\n  - 20 new languages with repo-map support.\n- Added `/think-tokens` command to set thinking token budget with support for human-readable formats (8k, 10.5k, 0.5M).\n- Added `/reasoning-effort` command to control model reasoning level.\n- The `/think-tokens` and `/reasoning-effort` commands display current settings when called without arguments.\n- Display of thinking token budget and reasoning effort in model information.\n- Changed `--thinking-tokens` argument to accept string values with human-readable formats.\n- Added `--auto-accept-architect` flag (default: true) to automatically accept changes from architect coder format without confirmation.\n- Added support for `cohere_chat/command-a-03-2025` and `gemini/gemma-3-27b-it`\n- The bare `/drop` command now preserves original read-only files provided via args.read.\n- Fixed a bug where default model would be set by deprecated `--shortcut` switches even when already specified in the command line.\n- Improved AutoCompleter to require 3 characters for autocompletion to reduce noise.\n- Aider wrote 72% of the code in this release."
+  },
+  {
+   "version": "0.76.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed handling of JSONDecodeError when loading model cache file.\n- Fixed handling of GitCommandError when retrieving git user configuration.\n- Aider wrote 75% of the code in this release."
+  },
+  {
+   "version": "0.76.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added ignore_permission_denied option to file watcher to prevent errors when accessing restricted files, by Yutaka Matsubara.\n- Aider wrote 0% of the code in this release."
+  },
+  {
+   "version": "0.76.0",
+   "date": "2025-03-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved support for thinking/reasoningmodels:\n  - Added `--thinking-tokens` CLI option to control token budget for models that support thinking.\n  - Display thinking/reasoning content from LLMs which return it.\n  - Enhanced handling of reasoning tags to better clean up model responses.\n  - Added deprecation warning for `remove_reasoning` setting, now replaced by `reasoning_tag`.\n- Aider will notify you when it's completed the last request and needs your input:\n  - Added [notifications when LLM responses are ready](https://aider.chat/docs/usage/notifications.html) with `--notifications` flag.\n  - Specify desktop notification command with `--notifications-command`.\n- Added support for QWQ 32B.\n- Switch to `tree-sitter-language-pack` for tree sitter support.\n- Improved error handling for EOF (Ctrl+D) in user input prompts.\n- Added helper function to ensure hex color values have a # prefix.\n- Fixed handling of Git errors when reading staged files.\n- Improved SSL verification control for model information requests.\n- Improved empty LLM response handling with clearer warning messages.\n- Fixed Git identity retrieval to respect global configuration, by Akira Komamura.\n- Offer to install dependencies for Bedrock and Vertex AI models.\n- Deprecated model shortcut args (like --4o, --opus) in favor of the --model flag.\n- Aider wrote 85% of the code in this release."
+  },
+  {
+   "version": "0.75.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for V3 free on OpenRouter: `--model openrouter/deepseek/deepseek-chat:free`."
+  },
+  {
+   "version": "0.75.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for Claude 3.7 Sonnet models on OpenRouter, Bedrock and Vertex AI.\n- Updated default model to Claude 3.7 Sonnet on OpenRouter.\n- Added support for GPT-4.5-preview model.\n- Added support for Claude 3.7 Sonnet:beta on OpenRouter.\n- Fixed weak_model_name patterns to match main model name patterns for some models."
+  },
+  {
+   "version": "0.75.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `openrouter/anthropic/claude-3.7-sonnet`"
+  },
+  {
+   "version": "0.75.0",
+   "date": "2025-03-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Basic support for Claude 3.7 Sonnet\n  - Use `--model sonnet` to use the new 3.7\n  - Thinking support coming soon.\n- Bugfix to `/editor` command.\n- Aider wrote 46% of the code in this release."
+  },
+  {
+   "version": "0.74.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Downgrade streamlit dependency to avoid threading bug.\n- Added support for tree-sitter language pack.\n- Added openrouter/o3-mini-high model configuration.\n- Added build.gradle.kts to special files for Kotlin project support, by Lucas Shadler."
+  },
+  {
+   "version": "0.74.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Prevent more than one cache warming thread from becoming active.\n- Fixed continuation prompt \". \" for multiline input.\n- Added HCL (Terraform) syntax support, by Warren Krewenki."
+  },
+  {
+   "version": "0.74.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Have o1 & o3-mini generate markdown by sending the magic \"Formatting re-enabled.\" string.\n- Bugfix for multi-line inputs, which should not include the \". \" continuation prompt."
+  },
+  {
+   "version": "0.74.0",
+   "date": "2025-02-06",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Dynamically changes the Ollama context window to hold the current chat.\n- Better support for o3-mini, DeepSeek V3 & R1, o1-mini, o1 especially via third-party API providers.\n- Remove `<think>` tags from R1 responses for commit messages (and other weak model uses).\n- Can now specify `use_temperature: <float>` in model settings, not just true/false.\n- The full docker container now includes `boto3` for Bedrock.\n- Docker containers now set `HOME=/app` which is the normal project mount-point, to persist `~/.aider`.\n- Bugfix to prevent creating incorrect filenames like `python`, `php`, etc.\n- Bugfix for `--timeout`\n- Bugfix so that `/model` now correctly reports that the weak model is not changed.\n- Bugfix so that multi-line mode persists through ^C at confirmation prompts.\n- Watch files now fully ignores top-level directories named in ignore files, to reduce the chance of hitting OS watch limits. Helpful to ignore giant subtrees like `node_modules`.\n- Fast startup with more providers and when model metadata provided in local files.\n- Improved .gitignore handling:\n  - Honor ignores already in effect regardless of how they've been configured.\n  - Check for .env only when the file exists.\n- Yes/No prompts now accept All/Skip as alias for Y/N even when not processing a group of confirmations.\n- Aider wrote 77% of the code in this release."
+  },
+  {
+   "version": "0.73.0",
+   "date": "2025-01-31",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Full support for o3-mini: `aider --model o3-mini`\n- New `--reasoning-effort` argument: low, medium, high.\n- Improved handling of context window size limits, with better messaging and Ollama-specific guidance.\n- Added support for removing model-specific reasoning tags from responses with `remove_reasoning: tagname` model setting.\n- Auto-create parent directories when creating new files, by xqyz.\n- Support for R1 free on OpenRouter: `--model openrouter/deepseek/deepseek-r1:free`\n- Aider wrote 69% of the code in this release."
+  },
+  {
+   "version": "0.72.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Enforce user/assistant turn order to avoid R1 errors, by miradnanali.\n- Case-insensitive model name matching while preserving original case."
+  },
+  {
+   "version": "0.72.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Harden against user/assistant turn order problems which cause R1 errors."
+  },
+  {
+   "version": "0.72.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fix model metadata for `openrouter/deepseek/deepseek-r1`"
+  },
+  {
+   "version": "0.72.0",
+   "date": "2025-01-20",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for DeepSeek R1.\n  - Use shortcut: `--model r1`\n  - Also via OpenRouter: `--model openrouter/deepseek/deepseek-r1`\n- Added Kotlin syntax support to repo map, by Paul Walker.\n- Added `--line-endings` for file writing, by Titusz Pan.\n- Added examples_as_sys_msg=True for GPT-4o models, improves benchmark scores.\n- Bumped all dependencies, to pick up litellm support for o1 system messages.\n- Bugfix for turn taking when reflecting lint/test errors.\n- Aider wrote 52% of the code in this release."
+  },
+  {
+   "version": "0.71.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fix permissions issue in Docker images.\n- Added read-only file announcements.\n- Bugfix: ASCII fallback for unicode errors.\n- Bugfix: integer indices for list slicing in repomap calculations."
+  },
+  {
+   "version": "0.71.0",
+   "date": "2025-01-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Prompts to help DeepSeek work better when alternating between `/ask` and `/code`.\n- Streaming pretty LLM responses is smoother and faster for long replies.\n- Streaming automatically turns of for model that don't support it\n  - Can now switch to/from `/model o1` and a streaming model\n- Pretty output remains enabled even when editing files with triple-backtick fences\n- Bare `/ask`, `/code` and `/architect` commands now switch the chat mode.\n- Increased default size of the repomap.\n- Increased max chat history tokens limit from 4k to 8k.\n- Turn off fancy input and watch files if terminal is dumb.\n- Added support for custom voice format and input device settings.\n- Disabled Streamlit email prompt, by apaz-cli.\n- Docker container runs as non-root user.\n- Fixed lint command handling of nested spaced strings, by Aaron Weisberg.\n- Added token count feedback when adding command output to chat.\n- Improved error handling for large audio files with automatic format conversion.\n- Improved handling of git repo index errors, by Krazer.\n- Improved unicode handling in console output with ASCII fallback.\n- Added AssertionError, AttributeError to git error handling.\n- Aider wrote 60% of the code in this release."
+  },
+  {
+   "version": "0.70.0",
+   "date": "2024-12-26",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Full support for o1 models.\n- Watch files now honors `--subtree-only`, and only watches that subtree.\n- Improved prompting for watch files, to work more reliably with more models.\n- New install methods via uv, including one-liners.\n- Support for openrouter/deepseek/deepseek-chat model.\n- Better error handling when interactive commands are attempted via `/load` or `--load`.\n- Display read-only files with abs path if its shorter than rel path.\n- Ask 10% of users to opt-in to analytics.\n- Bugfix for auto-suggest.\n- Gracefully handle unicode errors in git path names.\n- Aider wrote 74% of the code in this release."
+  },
+  {
+   "version": "0.69.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fix for gemini model names in model metadata.\n- Show hints about AI! and AI? when user makes AI comments.\n- Support for running without git installed.\n- Improved environment variable setup messages on Windows."
+  },
+  {
+   "version": "0.69.0",
+   "date": "2024-12-13",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Watch files](https://aider.chat/docs/usage/watch.html) improvements:\n  - Use `# ... AI?` comments to trigger aider and ask questions about your code.\n  - Now watches *all* files, not just certain source files.\n  - Use `# AI comments`, `// AI comments`, or `-- AI comments` to give aider instructions in any text file.\n- Full support for Gemini Flash 2.0 Exp:\n  - `aider --model flash` or `aider --model gemini/gemini-2.0-flash-exp`\n- [New `--multiline` flag and `/multiline-mode` command](https://aider.chat/docs/usage/commands.html#entering-multi-line-chat-messages) makes ENTER a soft newline and META-ENTER send the message, by @miradnanali.\n- `/copy-context <instructions>` now takes optional \"instructions\" when [copying code context to the clipboard](https://aider.chat/docs/usage/copypaste.html#copy-aiders-code-context-to-your-clipboard-paste-into-the-web-ui).\n- Improved clipboard error handling with helpful requirements install info.\n- Ask 5% of users if they want to opt-in to analytics.\n- `/voice` now lets you edit the transcribed text before sending.\n- Disabled auto-complete in Y/N prompts.\n- Aider wrote 68% of the code in this release."
+  },
+  {
+   "version": "0.68.0",
+   "date": "2024-12-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Aider works with LLM web chat UIs](https://aider.chat/docs/usage/copypaste.html).\n  - New `--copy-paste` mode.\n  - New `/copy-context` command.\n- [Set API keys and other environment variables for all providers from command line or YAML conf file](https://aider.chat/docs/config/aider_conf.html#storing-llm-keys).\n  - New `--api-key provider=key` setting.\n  - New `--set-env VAR=value` setting.\n- Added bash and zsh support to `--watch-files`.\n- Better error messages when missing dependencies for Gemini and Bedrock models.\n- Control-D now properly exits the program.\n- Don't count token costs when API provider returns a hard error.\n- Bugfix so watch files works with files that don't have tree-sitter support.\n- Bugfix so o1 models can be used as weak model.\n- Updated shell command prompt.\n- Added docstrings for all Coders.\n- Reorganized command line arguments with improved help messages and grouping.\n- Use the exact `sys.python` for self-upgrades.\n- Added experimental Gemini models.\n- Aider wrote 71% of the code in this release."
+  },
+  {
+   "version": "0.67.0",
+   "date": "2024-12-06",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Use aider in your IDE or editor](https://aider.chat/docs/usage/watch.html).\n  - Run `aider --watch-files` and it will watch for instructions you add to your source files.\n  - One-liner `# ...` or `// ...` comments that start or end with \"AI\" are instructions to aider.\n  - When aider sees \"AI!\" it reads and follows all the instructions in AI comments.\n- Support for new Amazon Bedrock Nova models.\n- When `/run` or `/test` have non-zero exit codes, pre-fill \"Fix that\" into the next message prompt.\n- `/diff` now invokes `git diff` to use your preferred diff tool.\n- Added Ctrl-Z support for process suspension.\n- Spinner now falls back to ASCII art if fancy symbols throw unicode errors.\n- `--read` now expands `~` home dirs.\n- Enabled exception capture in analytics.\n- [Aider wrote 61% of the code in this release.](https://aider.chat/HISTORY.html)"
+  },
+  {
+   "version": "0.66.0",
+   "date": "2024-12-01",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- PDF support for Sonnet and Gemini models.\n- Added `--voice-input-device` to select audio input device for voice recording, by @preynal.\n- Added `--timeout` option to configure API call timeouts.\n- Set cwd to repo root when running shell commands.\n- Added Ctrl-Up/Down keyboard shortcuts for per-message history navigation.\n- Improved error handling for failed .gitignore file operations.\n- Improved error handling for input history file permissions.\n- Improved error handling for analytics file access.\n- Removed spurious warning about disabling pretty in VSCode.\n- Removed broken support for Dart.\n- Bugfix when scraping URLs found in chat messages.\n- Better handling of __version__ import errors.\n- Improved `/drop` command to support substring matching for non-glob patterns.\n- Aider wrote 82% of the code in this release."
+  },
+  {
+   "version": "0.65.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix to `--alias`."
+  },
+  {
+   "version": "0.65.0",
+   "date": "2024-11-26",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added `--alias` config to define [custom model aliases](https://aider.chat/docs/config/model-aliases.html).\n- Added `--[no-]detect-urls` flag to disable detecting and offering to scrape URLs found in the chat.\n- Ollama models now default to an 8k context window.\n- Added [RepoMap support for Dart language](https://aider.chat/docs/languages.html) by @malkoG.\n- Ask 2.5% of users if they want to opt-in to [analytics](https://aider.chat/docs/more/analytics.html).\n- Skip suggesting files that share names with files already in chat.\n- `/editor` returns and prefill the file content into the prompt, so you can use `/editor` to compose messages that start with `/commands`, etc.\n- Enhanced error handling for analytics.\n- Improved handling of UnknownEditFormat exceptions with helpful documentation links.\n- Bumped dependencies to pick up grep-ast 0.4.0 for Dart language support.\n- Aider wrote 81% of the code in this release."
+  },
+  {
+   "version": "0.64.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Disable streaming for o1 on OpenRouter."
+  },
+  {
+   "version": "0.64.0",
+   "date": "2024-11-21",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added [`/editor` command](https://aider.chat/docs/usage/commands.html) to open system editor for writing prompts, by @thehunmonkgroup.\n- Full support for `gpt-4o-2024-11-20`.\n- Stream o1 models by default.\n- `/run` and suggested shell commands are less mysterious and now confirm that they \"Added XX lines of output to the chat.\"\n- Ask 1% of users if they want to opt-in to [analytics](https://aider.chat/docs/more/analytics.html).\n- Added support for [optional multiline input tags](https://aider.chat/docs/usage/commands.html#entering-multi-line-chat-messages) with matching closing tags.\n- Improved [model settings configuration](https://aider.chat/docs/config/adv-model-settings.html#global-extra-params) with support for global `extra_params` for `litellm.completion()`.\n- Architect mode now asks to add files suggested by the LLM.\n- Fixed bug in fuzzy model name matching.\n- Added Timeout exception to handle API provider timeouts.\n- Added `--show-release-notes` to control release notes display on first run of new version.\n- Save empty dict to cache file on model metadata download failure, to delay retry.\n- Improved error handling and code formatting.\n- Aider wrote 74% of the code in this release.\n\n###  Aider v0.63.2\n\n- Fixed bug in fuzzy model name matching when litellm provider info is missing.\n- Modified model metadata file loading to allow override of resource file.\n- Allow recursive loading of dirs using `--read`.\n- Updated dependency versions to pick up litellm fix for ollama models.\n- Added exponential backoff retry when writing files to handle editor file locks.\n- Updated Qwen 2.5 Coder 32B model configuration."
+  },
+  {
+   "version": "0.63.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed bug in git ignored file handling.\n- Improved error handling for git operations."
+  },
+  {
+   "version": "0.63.0",
+   "date": "2024-11-13",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for Qwen 2.5 Coder 32B.\n- `/web` command just adds the page to the chat, without triggering an LLM response.\n- Improved prompting for the user's preferred chat language.\n- Improved handling of LiteLLM exceptions.\n- Bugfix for double-counting tokens when reporting cache stats.\n- Bugfix for the LLM creating new files.\n- Other small bug fixes.\n- Aider wrote 55% of the code in this release."
+  },
+  {
+   "version": "0.62.0",
+   "date": "2024-11-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Full support for Claude 3.5 Haiku\n  - Scored 75% on [aider's code editing leaderboard](https://aider.chat/docs/leaderboards/).\n  - Almost as good as Sonnet at much lower cost.\n  - Launch with `--haiku` to use it.\n- Easily apply file edits from ChatGPT, Claude or other web apps\n  - Chat with ChatGPT or Claude via their web app. \n  - Give it your source files and ask for the changes you want.\n  - Use the web app's \"copy response\" button to copy the entire reply from the LLM.\n  - Run `aider --apply-clipboard-edits file-to-edit.js`.\n  - Aider will edit your file with the LLM's changes.\n- Bugfix for creating new files.\n- Aider wrote 84% of the code in this release.  "
+  },
+  {
+   "version": "0.61.0",
+   "date": "2024-11-01",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Load and save aider slash-commands to files:\n  - `/save <fname>` command will make a file of `/add` and `/read-only` commands that recreate the current file context in the chat.\n  - `/load <fname>` will replay the commands in the file.\n  - You can use `/load` to run any arbitrary set of slash-commands, not just `/add` and `/read-only`.\n  - Use `--load <fname>` to run a list of commands on launch, before the interactive chat begins.\n- Anonymous, opt-in [analytics](https://aider.chat/docs/more/analytics.html) with no personal data sharing.\n- Aider follows litellm's `supports_vision` attribute to enable image support for models.\n- Bugfix for when diff mode flexibly handles the model using the wrong filename.\n- Displays filenames in sorted order for `/add` and `/read-only`.\n- New `--no-fancy-input` switch disables prompt toolkit input, now still available with `--no-pretty`.\n- Override browser config with `--no-browser` or `--no-gui`.\n- Offer to open documentation URLs when errors occur.\n- Properly support all o1 models, regardless of provider.\n- Improved layout of filenames above input prompt.\n- Better handle corrupted repomap tags cache.\n- Improved handling of API errors, especially when accessing the weak model.\n- Aider wrote 68% of the code in this release."
+  },
+  {
+   "version": "0.60.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Enable image support for Sonnet 10/22.\n- Display filenames in sorted order."
+  },
+  {
+   "version": "0.60.0",
+   "date": "2024-10-22",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Full support for Sonnet 10/22, the new SOTA model on aider's code editing benchmark.\n  - Aider uses Sonnet 10/22 by default.\n- Improved formatting of added and read-only files above chat prompt, by @jbellis.\n- Improved support for o1 models by more flexibly parsing their nonconforming code edit replies.\n- Corrected diff edit format prompt that only the first match is replaced.\n- Stronger whole edit format prompt asking for clean file names.\n- Now offers to add `.env` to the `.gitignore` file.\n- Ships with a small model metadata json file to handle models not yet updated in litellm.\n- Model settings for o1 models on azure.\n- Bugfix to properly include URLs in `/help` RAG results.\n- Aider wrote 49% of the code in this release."
+  },
+  {
+   "version": "0.59.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Check for obsolete `yes: true` in YAML config, show helpful error.\n- Model settings for openrouter/anthropic/claude-3.5-sonnet:beta"
+  },
+  {
+   "version": "0.59.0",
+   "date": "2024-10-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improvements to `/read-only`:\n  - Now supports shell-style auto-complete of the full file system.\n  - Still auto-completes the full paths of the repo files like `/add`.\n  - Now supports globs like `src/**/*.py`\n- Renamed `--yes` to `--yes-always`.\n  - Now uses `AIDER_YES_ALWAYS` env var and `yes-always:` YAML key.\n  - Existing YAML and .env files will need to be updated.\n  - Can still abbreviate to `--yes` on the command line.\n- Config file now uses standard YAML list syntax with `  - list entries`, one per line.  \n- `/settings` now includes the same announcement lines that would print at launch.\n- Sanity checks the `--editor-model` on launch now, same as main and weak models.\n- Added `--skip-sanity-check-repo` switch to speedup launch in large repos.\n- Bugfix so architect mode handles Control-C properly.\n- Repo-map is deterministic now, with improved caching logic.\n- Improved commit message prompt.\n- Aider wrote 77% of the code in this release."
+  },
+  {
+   "version": "0.58.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed bug where cache warming pings caused subsequent user messages to trigger a tight loop of LLM requests."
+  },
+  {
+   "version": "0.58.0",
+   "date": "2024-09-29",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Use a pair of Architect/Editor models for improved coding](https://aider.chat/2024/09/26/architect.html)\n  - Use a strong reasoning model like o1-preview as your Architect.\n  - Use a cheaper, faster model like gpt-4o as your Editor.\n- New `--o1-preview` and `--o1-mini` shortcuts.\n- Support for new Gemini 002 models.\n- Better support for Qwen 2.5 models.\n- Many confirmation questions can be skipped for the rest of the session with \"(D)on't ask again\" response.\n- Autocomplete for `/read-only` supports the entire filesystem.\n- New settings for completion menu colors.\n- New `/copy` command to copy the last LLM response to the clipboard.\n- Renamed `/clipboard` to `/paste`.\n- Will now follow HTTP redirects when scraping urls.\n- New `--voice-format` switch to send voice audio as wav/mp3/webm, by @mbailey.\n- ModelSettings takes `extra_params` dict to specify any extras to pass to `litellm.completion()`.\n- Support for cursor shapes when in vim mode.\n- Numerous bug fixes.\n- Aider wrote 53% of the code in this release."
+  },
+  {
+   "version": "0.57.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed dependency conflict between aider-chat[help] and [playwright]."
+  },
+  {
+   "version": "0.57.0",
+   "date": "2024-09-21",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for OpenAI o1 models:\n  - o1-preview now works well with diff edit format.\n  - o1-preview with diff now matches SOTA leaderboard result with whole edit format.\n  - `aider --model o1-mini`\n  - `aider --model o1-preview`\n- On Windows, `/run` correctly uses PowerShell or cmd.exe.\n- Support for new 08-2024 Cohere models, by @jalammar.\n- Can now recursively add directories with `/read-only`.\n- User input prompts now fall back to simple `input()` if `--no-pretty` or a Windows console is not available.\n- Improved sanity check of git repo on startup.\n- Improvements to prompt cache chunking strategy.\n- Removed \"No changes made to git tracked files\".\n- Numerous bug fixes for corner case crashes.\n- Updated all dependency versions.\n- Aider wrote 70% of the code in this release."
+  },
+  {
+   "version": "0.56.0",
+   "date": "2024-09-09",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Enables prompt caching for Sonnet via OpenRouter by @fry69\n- Enables 8k output tokens for Sonnet via VertexAI and DeepSeek V2.5.\n- New `/report` command to open your browser with a pre-populated GitHub Issue.\n- New `--chat-language` switch to set the spoken language.\n- Now `--[no-]suggest-shell-commands` controls both prompting for and offering to execute shell commands.\n- Check key imports on launch, provide helpful error message if dependencies aren't available.\n- Renamed `--models` to `--list-models` by @fry69.\n- Numerous bug fixes for corner case crashes.\n- Aider wrote 56% of the code in this release."
+  },
+  {
+   "version": "0.55.0",
+   "date": "2024-09-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Only print the pip command when self updating on Windows, without running it.\n- Converted many error messages to warning messages.\n- Added `--tool-warning-color` setting.\n- Blanket catch and handle git errors in any `/command`.\n- Catch and handle glob errors in `/add`, errors writing files.\n- Disabled built in linter for typescript.\n- Catch and handle terminals which don't support pretty output.\n- Catch and handle playwright and pandoc errors.\n- Catch `/voice` transcription exceptions, show the WAV file so the user can recover it.\n- Aider wrote 53% of the code in this release."
+  },
+  {
+   "version": "0.54.12",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Switched to `vX.Y.Z.dev` version naming."
+  },
+  {
+   "version": "0.54.11",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved printed pip command output on Windows."
+  },
+  {
+   "version": "0.54.10",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix to test command in platform info."
+  },
+  {
+   "version": "0.54.9",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Include important devops files in the repomap.\n- Print quoted pip install commands to the user.\n- Adopt setuptools_scm to provide dev versions with git hashes.\n- Share active test and lint commands with the LLM.\n- Catch and handle most errors creating new files, reading existing files.\n- Catch and handle most git errors.\n- Added --verbose debug output for shell commands."
+  },
+  {
+   "version": "0.54.8",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Startup QOL improvements:\n  - Sanity check the git repo and exit gracefully on problems.\n  - Pause for confirmation after model sanity check to allow user to review warnings.\n- Bug fix for shell commands on Windows.\n- Do not fuzzy match filenames when LLM is creating a new file, by @ozapinq\n- Numerous corner case bug fixes submitted via new crash report -> GitHub Issue feature.\n- Crash reports now include python version, OS, etc."
+  },
+  {
+   "version": "0.54.7",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Offer to submit a GitHub issue pre-filled with uncaught exception info.\n- Bugfix for infinite output."
+  },
+  {
+   "version": "0.54.6",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- New `/settings` command to show active settings.\n- Only show cache warming status update if `--verbose`."
+  },
+  {
+   "version": "0.54.5",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix for shell commands on Windows.\n- Refuse to make git repo in $HOME, warn user.\n- Don't ask again in current session about a file the user has said not to add to the chat.\n- Added `--update` as an alias for `--upgrade`."
+  },
+  {
+   "version": "0.54.4",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix to completions for `/model` command.\n- Bugfix: revert home dir special case."
+  },
+  {
+   "version": "0.54.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Dependency `watchdog<5` for docker image."
+  },
+  {
+   "version": "0.54.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- When users launch aider in their home dir, help them find/create a repo in a subdir.\n- Added missing `pexpect` dependency."
+  },
+  {
+   "version": "0.54.0",
+   "date": "2024-08-28",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added model settings for `gemini/gemini-1.5-pro-exp-0827` and `gemini/gemini-1.5-flash-exp-0827`.\n- Shell and `/run` commands can now be interactive in environments where a pty is available.\n- Optionally share output of suggested shell commands back to the LLM.\n- New `--[no-]suggest-shell-commands` switch to configure shell commands.\n- Performance improvements for autocomplete in large/mono repos.\n- New `--upgrade` switch to install latest version of aider from pypi.\n- Bugfix to `--show-prompt`.\n- Disabled automatic reply to the LLM on `/undo` for all models.\n- Removed pager from `/web` output.\n- Aider wrote 64% of the code in this release."
+  },
+  {
+   "version": "0.53.0",
+   "date": "2024-08-27",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Keep your prompt cache from expiring](https://aider.chat/docs/usage/caching.html#preventing-cache-expiration) with `--cache-keepalive-pings`.\n  - Pings the API every 5min to keep the cache warm.\n- You can now bulk accept/reject a series of add url and run shell confirmations.\n- Improved matching of filenames from S/R blocks with files in chat.\n- Stronger prompting for Sonnet to make edits in code chat mode.\n- Stronger prompting for the LLM to specify full file paths.\n- Improved shell command prompting.\n- Weak model now uses `extra_headers`, to support Anthropic beta features.\n- New `--install-main-branch` to update to the latest dev version of aider.\n- Improved error messages on attempt to add not-git subdir to chat.\n- Show model metadata info on `--verbose`.\n- Improved warnings when LLMs env variables aren't set.\n- Bugfix to windows filenames which contain `\\_`.\n- Aider wrote 59% of the code in this release."
+  },
+  {
+   "version": "0.52.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix for NameError when applying edits."
+  },
+  {
+   "version": "0.52.0",
+   "date": "2024-08-23",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Aider now offers to run shell commands:\n  - Launch a browser to view updated html/css/js.\n  - Install new dependencies.\n  - Run DB migrations. \n  - Run the program to exercise changes.\n  - Run new test cases.\n- `/read` and `/drop` now expand `~` to the home dir.\n- Show the active chat mode at aider prompt.\n- New `/reset` command to `/drop` files and `/clear` chat history.\n- New `--map-multiplier-no-files` to control repo map size multiplier when no files are in the chat.\n  - Reduced default multiplier to 2.\n- Bugfixes and improvements to auto commit sequencing.\n- Improved formatting of token reports and confirmation dialogs.\n- Default OpenAI model is now `gpt-4o-2024-08-06`.\n- Bumped dependencies to pickup litellm bugfixes.\n- Aider wrote 68% of the code in this release."
+  },
+  {
+   "version": "0.51.0",
+   "date": "2024-08-20",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Prompt caching for Anthropic models with `--cache-prompts`.\n  - Caches the system prompt, repo map and `/read-only` files.\n- Repo map recomputes less often in large/mono repos or when caching enabled.\n  - Use `--map-refresh <always|files|manual|auto>` to configure.\n- Improved cost estimate logic for caching.\n- Improved editing performance on Jupyter Notebook `.ipynb` files.\n- Show which config YAML file is loaded with `--verbose`.\n- Bumped dependency versions.\n- Bugfix: properly load `.aider.models.metadata.json` data.\n- Bugfix: Using `--msg /ask ...` caused an exception.\n- Bugfix: litellm tokenizer bug for images.\n- Aider wrote 56% of the code in this release."
+  },
+  {
+   "version": "0.50.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix for provider API exceptions."
+  },
+  {
+   "version": "0.50.0",
+   "date": "2024-08-13",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Infinite output for DeepSeek Coder, Mistral models in addition to Anthropic's models.\n- New `--deepseek` switch to use DeepSeek Coder.\n- DeepSeek Coder uses 8k token output.\n- New `--chat-mode <mode>` switch to launch in ask/help/code modes.\n- New `/code <message>` command request a code edit while in `ask` mode.\n- Web scraper is more robust if page never idles.\n- Improved token and cost reporting for infinite output.\n- Improvements and bug fixes for `/read` only files.\n- Switched from `setup.py` to `pyproject.toml`, by @branchvincent.\n- Bug fix to persist files added during `/ask`.\n- Bug fix for chat history size in `/tokens`.\n- Aider wrote 66% of the code in this release."
+  },
+  {
+   "version": "0.49.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix to `/help`."
+  },
+  {
+   "version": "0.49.0",
+   "date": "2024-08-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Add read-only files to the chat context with `/read` and `--read`,  including from outside the git repo.\n- `/diff` now shows diffs of all changes resulting from your request, including lint and test fixes.\n- New `/clipboard` command to paste images or text from the clipboard, replaces `/add-clipboard-image`.\n- Now shows the markdown scraped when you add a url with `/web`.\n- When [scripting aider](https://aider.chat/docs/scripting.html) messages can now contain in-chat `/` commands.\n- Aider in docker image now suggests the correct command to update to latest version.\n- Improved retries on API errors (was easy to test during Sonnet outage).\n- Added `--mini` for `gpt-4o-mini`.\n- Bugfix to keep session cost accurate when using `/ask` and `/help`.\n- Performance improvements for repo map calculation.\n- `/tokens` now shows the active model.\n- Enhanced commit message attribution options:\n  - New `--attribute-commit-message-author` to prefix commit messages with 'aider: ' if aider authored the changes, replaces `--attribute-commit-message`.\n  - New `--attribute-commit-message-committer` to prefix all commit messages with 'aider: '.\n- Aider wrote 61% of the code in this release."
+  },
+  {
+   "version": "0.48.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added `openai/gpt-4o-2024-08-06`.\n- Worked around litellm bug that removes OpenRouter app headers when using `extra_headers`.\n- Improved progress indication during repo map processing.\n- Corrected instructions for upgrading the docker container to latest aider version.\n- Removed obsolete 16k token limit on commit diffs, use per-model limits."
+  },
+  {
+   "version": "0.48.0",
+   "date": "2024-08-06",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Performance improvements for large/mono repos.\n- Added `--subtree-only` to limit aider to current directory subtree.\n  - Should help with large/mono repo performance.\n- New `/add-clipboard-image` to add images to the chat from your clipboard.\n- Use `--map-tokens 1024` to use repo map with any model.\n- Support for Sonnet's 8k output window.\n  - [Aider already supported infinite output from Sonnet.](https://aider.chat/2024/07/01/sonnet-not-lazy.html)\n- Workaround litellm bug for retrying API server errors.\n- Upgraded dependencies, to pick up litellm bug fixes.\n- Aider wrote 44% of the code in this release."
+  },
+  {
+   "version": "0.47.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improvements to conventional commits prompting."
+  },
+  {
+   "version": "0.47.0",
+   "date": "2024-07-31",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Commit message](https://aider.chat/docs/git.html#commit-messages) improvements:\n  - Added Conventional Commits guidelines to commit message prompt.\n  - Added `--commit-prompt` to customize the commit message prompt.\n  - Added strong model as a fallback for commit messages (and chat summaries).\n- [Linting](https://aider.chat/docs/usage/lint-test.html) improvements:\n  - Ask before fixing lint errors.\n  - Improved performance of `--lint` on all dirty files in repo.\n  - Improved lint flow, now doing code edit auto-commit before linting.\n  - Bugfix to properly handle subprocess encodings (also for `/run`).\n- Improved [docker support](https://aider.chat/docs/install/docker.html):\n  - Resolved permission issues when using `docker run --user xxx`.\n  - New `paulgauthier/aider-full` docker image, which includes all extras.\n- Switching to code and ask mode no longer summarizes the chat history.\n- Added graph of aider's contribution to each release.\n- Generic auto-completions are provided for `/commands` without a completion override.\n- Fixed broken OCaml tags file.\n- Bugfix in `/run` add to chat approval logic.\n- Aider wrote 58% of the code in this release."
+  },
+  {
+   "version": "0.46.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Downgraded stray numpy dependency back to 1.26.4."
+  },
+  {
+   "version": "0.46.0",
+   "date": "2024-07-29",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- New `/ask <question>` command to ask about your code, without making any edits.\n- New `/chat-mode <mode>` command to switch chat modes:\n  - ask: Ask questions about your code without making any changes.\n  - code: Ask for changes to your code (using the best edit format).\n  - help: Get help about using aider (usage, config, troubleshoot).\n- Add `file: CONVENTIONS.md` to `.aider.conf.yml` to always load a specific file.\n  - Or `file: [file1, file2, file3]` to always load multiple files.\n- Enhanced token usage and cost reporting. Now works when streaming too.\n- Filename auto-complete for `/add` and `/drop` is now case-insensitive.\n- Commit message improvements:\n  - Updated commit message prompt to use imperative tense.\n  - Fall back to main model if weak model is unable to generate a commit message.\n- Stop aider from asking to add the same url to the chat multiple times.\n- Updates and fixes to `--no-verify-ssl`:\n  - Fixed regression that broke it in v0.42.0.\n  - Disables SSL certificate verification when `/web` scrapes websites.\n- Improved error handling and reporting in `/web` scraping functionality\n- Fixed syntax error in Elm's tree-sitter scm file (by @cjoach).\n- Handle UnicodeEncodeError when streaming text to the terminal.\n- Updated dependencies to latest versions.\n- Aider wrote 45% of the code in this release."
+  },
+  {
+   "version": "0.45.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Use 4o-mini as the weak model wherever 3.5-turbo was used."
+  },
+  {
+   "version": "0.45.0",
+   "date": "2024-07-18",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- GPT-4o mini scores similar to the original GPT 3.5, using whole edit format.\n- Aider is better at offering to add files to the chat on Windows.\n- Bugfix corner cases for `/undo` with new files or new repos.\n- Now shows last 4 characters of API keys in `--verbose` output.\n- Bugfix to precedence of multiple `.env` files.\n- Bugfix to gracefully handle HTTP errors when installing pandoc.\n- Aider wrote 42% of the code in this release."
+  },
+  {
+   "version": "0.44.0",
+   "date": "2024-07-16",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Default pip install size reduced by 3-12x.\n- Added 3 package extras, which aider will offer to install when needed:\n  - `aider-chat[help]`\n  - `aider-chat[browser]`\n  - `aider-chat[playwright]`\n- Improved regex for detecting URLs in user chat messages.\n- Bugfix to globbing logic when absolute paths are included in `/add`.\n- Simplified output of `--models`.\n- The `--check-update` switch was renamed to `--just-check-updated`.\n- The `--skip-check-update` switch was renamed to `--[no-]check-update`.\n- Aider wrote 29% of the code in this release (157/547 lines)."
+  },
+  {
+   "version": "0.43.4",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added scipy back to main requirements.txt."
+  },
+  {
+   "version": "0.43.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added build-essentials back to main Dockerfile."
+  },
+  {
+   "version": "0.43.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Moved HuggingFace embeddings deps into [hf-embed] extra.\n- Added [dev] extra."
+  },
+  {
+   "version": "0.43.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Replace the torch requirement with the CPU only version, because the GPU versions are huge."
+  },
+  {
+   "version": "0.43.0",
+   "date": "2024-07-07",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Use `/help <question>` to [ask for help about using aider](https://aider.chat/docs/troubleshooting/support.html), customizing settings, troubleshooting, using LLMs, etc.\n- Allow multiple use of `/undo`.\n- All config/env/yml/json files now load from home, git root, cwd and named command line switch.\n- New `$HOME/.aider/caches` dir for app-wide expendable caches.\n- Default `--model-settings-file` is now `.aider.model.settings.yml`.\n- Default `--model-metadata-file` is now `.aider.model.metadata.json`.\n- Bugfix affecting launch with `--no-git`.\n- Aider wrote 9% of the 424 lines edited in this release."
+  },
+  {
+   "version": "0.42.0",
+   "date": "2024-07-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Performance release:\n  - 5X faster launch!\n  - Faster auto-complete in large git repos (users report ~100X speedup)!"
+  },
+  {
+   "version": "0.41.0",
+   "date": "2024-07-01",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Allow Claude 3.5 Sonnet to stream back >4k tokens!](https://aider.chat/2024/07/01/sonnet-not-lazy.html)\n  - It is the first model capable of writing such large coherent, useful code edits.\n  - Do large refactors or generate multiple files of new code in one go.\n- Aider now uses `claude-3-5-sonnet-20240620` by default if `ANTHROPIC_API_KEY` is set in the environment.\n- [Enabled image support](https://aider.chat/docs/usage/images-urls.html) for 3.5 Sonnet and for GPT-4o & 3.5 Sonnet via OpenRouter (by @yamitzky).\n- Added `--attribute-commit-message` to prefix aider's commit messages with \"aider:\".\n- Fixed regression in quality of one-line commit messages.\n- Automatically retry on Anthropic `overloaded_error`.\n- Bumped dependency versions."
+  },
+  {
+   "version": "0.40.6",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed `/undo` so it works regardless of `--attribute` settings."
+  },
+  {
+   "version": "0.40.5",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bump versions to pickup latest litellm to fix streaming issue with Gemini\n  - https://github.com/BerriAI/litellm/issues/4408"
+  },
+  {
+   "version": "0.40.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved context awareness of repomap.\n- Restored proper `--help` functionality."
+  },
+  {
+   "version": "0.40.0",
+   "date": "2024-06-24",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved prompting to discourage Sonnet from wasting tokens emitting unchanging code (#705).\n- Improved error info for token limit errors.\n- Options to suppress adding \"(aider)\" to the [git author and committer names](https://aider.chat/docs/git.html#commit-attribution).\n- Use `--model-settings-file` to customize per-model settings, like use of repo-map (by @caseymcc).\n- Improved invocation of flake8 linter for python code."
+  },
+  {
+   "version": "0.39.0",
+   "date": "2024-06-20",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Use `--sonnet` for Claude 3.5 Sonnet, which is the top model on [aider's LLM code editing leaderboard](https://aider.chat/docs/leaderboards/#claude-35-sonnet-takes-the-top-spot).\n- All `AIDER_xxx` environment variables can now be set in `.env` (by @jpshack-at-palomar).\n- Use `--llm-history-file` to log raw messages sent to the LLM (by @daniel-vainsencher).\n- Commit messages are no longer prefixed with \"aider:\". Instead the git author and committer names have \"(aider)\" added."
+  },
+  {
+   "version": "0.38.0",
+   "date": "2024-06-17",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Use `--vim` for [vim keybindings](https://aider.chat/docs/usage/commands.html#vi) in the chat.\n- [Add LLM metadata](https://aider.chat/docs/llms/warnings.html#specifying-context-window-size-and-token-costs) via `.aider.models.json` file (by @caseymcc).\n- More detailed [error messages on token limit errors](https://aider.chat/docs/troubleshooting/token-limits.html).\n- Single line commit messages, without the recent chat messages.\n- Ensure `--commit --dry-run` does nothing.\n- Have playwright wait for idle network to better scrape js sites.\n- Documentation updates, moved into website/ subdir.\n- Moved tests/ into aider/tests/."
+  },
+  {
+   "version": "0.37.0",
+   "date": "2024-06-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Repo map is now optimized based on text of chat history as well as files added to chat.\n- Improved prompts when no files have been added to chat to solicit LLM file suggestions.\n- Aider will notice if you paste a URL into the chat, and offer to scrape it.\n- Performance improvements the repo map, especially in large repos.\n- Aider will not offer to add bare filenames like `make` or `run` which may just be words.\n- Properly override `GIT_EDITOR` env for commits if it is already set.\n- Detect supported audio sample rates for `/voice`.\n- Other small bug fixes."
+  },
+  {
+   "version": "0.36.0",
+   "date": "2024-05-22",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Aider can now lint your code and fix any errors](https://aider.chat/2024/05/22/linting.html).\n  - Aider automatically lints and fixes after every LLM edit.\n  - You can manually lint-and-fix files with `/lint` in the chat or `--lint` on the command line.\n  - Aider includes built in basic linters for all supported tree-sitter languages.\n  - You can also configure aider to use your preferred linter with `--lint-cmd`.\n- Aider has additional support for running tests and fixing problems.\n  - Configure your testing command with `--test-cmd`.\n  - Run tests with `/test` or from the command line with `--test`.\n  - Aider will automatically attempt to fix any test failures.\n  "
+  },
+  {
+   "version": "0.35.0",
+   "date": "2024-05-13",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Aider now uses GPT-4o by default.\n  - GPT-4o tops the [aider LLM code editing leaderboard](https://aider.chat/docs/leaderboards/) at 72.9%, versus 68.4% for Opus.\n  - GPT-4o takes second on [aider's refactoring leaderboard](https://aider.chat/docs/leaderboards/#code-refactoring-leaderboard) with 62.9%, versus Opus at 72.3%.\n- Added `--restore-chat-history` to restore prior chat history on launch, so you can continue the last conversation.\n- Improved reflection feedback to LLMs using the diff edit format.\n- Improved retries on `httpx` errors."
+  },
+  {
+   "version": "0.34.0",
+   "date": "2024-05-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Updated prompting to use more natural phrasing about files, the git repo, etc. Removed reliance on read-write/read-only terminology.\n- Refactored prompting to unify some phrasing across edit formats.\n- Enhanced the canned assistant responses used in prompts.\n- Added explicit model settings for `openrouter/anthropic/claude-3-opus`, `gpt-3.5-turbo`\n- Added `--show-prompts` debug switch.\n- Bugfix: catch and retry on all litellm exceptions."
+  },
+  {
+   "version": "0.33.0",
+   "date": "2024-05-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added native support for [Deepseek models](https://aider.chat/docs/llms.html#deepseek) using `DEEPSEEK_API_KEY` and `deepseek/deepseek-chat`, etc rather than as a generic OpenAI compatible API."
+  },
+  {
+   "version": "0.32.0",
+   "date": "2024-05-07",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Aider LLM code editing leaderboards](https://aider.chat/docs/leaderboards/) that rank popular models according to their ability to edit code.\n  - Leaderboards include GPT-3.5/4 Turbo, Opus, Sonnet, Gemini 1.5 Pro, Llama 3, Deepseek Coder & Command-R+.\n- Gemini 1.5 Pro now defaults to a new diff-style edit format (diff-fenced), enabling it to work better with larger code bases.\n- Support for Deepseek-V2, via more a flexible config of system messages in the diff edit format.\n- Improved retry handling on errors from model APIs.\n- Benchmark outputs results in YAML, compatible with leaderboard."
+  },
+  {
+   "version": "0.31.0",
+   "date": "2024-05-02",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Aider is now also AI pair programming in your browser!](https://aider.chat/2024/05/02/browser.html) Use the `--browser` switch to launch an experimental browser based version of aider.\n- Switch models during the chat with `/model <name>` and search the list of available models with `/models <query>`."
+  },
+  {
+   "version": "0.30.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Adding missing `google-generativeai` dependency"
+  },
+  {
+   "version": "0.30.0",
+   "date": "2024-04-24",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added [Gemini 1.5 Pro](https://aider.chat/docs/llms.html#free-models) as a recommended free model.\n- Allow repo map for \"whole\" edit format.\n- Added `--models <MODEL-NAME>` to search the available models.\n- Added `--no-show-model-warnings` to silence model warnings."
+  },
+  {
+   "version": "0.29.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved [model warnings](https://aider.chat/docs/llms.html#model-warnings) for unknown or unfamiliar models"
+  },
+  {
+   "version": "0.29.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added better support for groq/llama3-70b-8192"
+  },
+  {
+   "version": "0.29.0",
+   "date": "2024-04-21",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for [directly connecting to Anthropic, Cohere, Gemini and many other LLM providers](https://aider.chat/docs/llms.html).\n- Added `--weak-model <model-name>` which allows you to specify which model to use for commit messages and chat history summarization.\n- New command line switches for working with popular models:\n  - `--4-turbo-vision`\n  - `--opus`\n  - `--sonnet`\n  - `--anthropic-api-key`\n- Improved \"whole\" and \"diff\" backends to better support [Cohere's free to use Command-R+ model](https://aider.chat/docs/llms.html#cohere).\n- Allow `/add` of images from anywhere in the filesystem.\n- Fixed crash when operating in a repo in a detached HEAD state.\n- Fix: Use the same default model in CLI and python scripting."
+  },
+  {
+   "version": "0.28.0",
+   "date": "2024-04-09",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for new `gpt-4-turbo-2024-04-09` and `gpt-4-turbo` models.\n  - Benchmarked at 61.7% on Exercism benchmark, comparable to `gpt-4-0613` and worse than the `gpt-4-preview-XXXX` models. See [recent Exercism benchmark results](https://aider.chat/2024/03/08/claude-3.html).\n  - Benchmarked at 34.1% on the refactoring/laziness benchmark, significantly worse than the `gpt-4-preview-XXXX` models. See [recent refactor bencmark results](https://aider.chat/2024/01/25/benchmarks-0125.html).\n  - Aider continues to default to `gpt-4-1106-preview` as it performs best on both benchmarks, and significantly better on the refactoring/laziness benchmark."
+  },
+  {
+   "version": "0.27.0",
+   "date": "2024-03-22",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved repomap support for typescript, by @ryanfreckleton.\n- Bugfix: Only /undo the files which were part of the last commit, don't stomp other dirty files\n- Bugfix: Show clear error message when OpenAI API key is not set.\n- Bugfix: Catch error for obscure languages without tags.scm file."
+  },
+  {
+   "version": "0.26.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed bug affecting parsing of git config in some environments."
+  },
+  {
+   "version": "0.26.0",
+   "date": "2024-03-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Use GPT-4 Turbo by default.\n- Added `-3` and `-4` switches to use GPT 3.5 or GPT-4 (non-Turbo).\n- Bug fix to avoid reflecting local git errors back to GPT.\n- Improved logic for opening git repo on launch."
+  },
+  {
+   "version": "0.25.0",
+   "date": "2024-03-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Issue a warning if user adds too much code to the chat.\n  - https://aider.chat/docs/faq.html#how-can-i-add-all-the-files-to-the-chat\n- Vocally refuse to add files to the chat that match `.aiderignore`\n  - Prevents bug where subsequent git commit of those files will fail.\n- Added `--openai-organization-id` argument.\n- Show the user a FAQ link if edits fail to apply.\n- Made past articles part of https://aider.chat/blog/"
+  },
+  {
+   "version": "0.24.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed bug with cost computations when --no-steam in effect"
+  },
+  {
+   "version": "0.24.0",
+   "date": "2024-02-10",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- New `/web <url>` command which scrapes the url, turns it into fairly clean markdown and adds it to the chat.\n- Updated all OpenAI model names, pricing info\n- Default GPT 3.5 model is now `gpt-3.5-turbo-0125`.\n- Bugfix to the `!` alias for `/run`."
+  },
+  {
+   "version": "0.23.0",
+   "date": "2024-02-03",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `--model gpt-4-0125-preview` and OpenAI's alias `--model gpt-4-turbo-preview`. The `--4turbo` switch remains an alias for `--model gpt-4-1106-preview` at this time.\n- New `/test` command that runs a command and adds the output to the chat on non-zero exit status.\n- Improved streaming of markdown to the terminal.\n- Added `/quit` as alias for `/exit`.\n- Added `--skip-check-update` to skip checking for the update on launch.\n- Added `--openrouter` as a shortcut for `--openai-api-base https://openrouter.ai/api/v1`\n- Fixed bug preventing use of env vars `OPENAI_API_BASE, OPENAI_API_TYPE, OPENAI_API_VERSION, OPENAI_API_DEPLOYMENT_ID`."
+  },
+  {
+   "version": "0.22.0",
+   "date": "2024-01-23",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improvements for unified diff editing format.\n- Added ! as an alias for /run.\n- Autocomplete for /add and /drop now properly quotes filenames with spaces.\n- The /undo command asks GPT not to just retry reverted edit."
+  },
+  {
+   "version": "0.21.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Bugfix for unified diff editing format.\n- Added --4turbo and --4 aliases for --4-turbo."
+  },
+  {
+   "version": "0.21.0",
+   "date": "2024-01-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for python 3.12.\n- Improvements to unified diff editing format.\n- New `--check-update` arg to check if updates are available and exit with status code."
+  },
+  {
+   "version": "0.20.0",
+   "date": "2024-01-04",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Add images to the chat to automatically use GPT-4 Vision, by @joshuavial\n\n- Bugfixes:\n  - Improved unicode encoding for `/run` command output, by @ctoth\n  - Prevent false auto-commits on Windows, by @ctoth"
+  },
+  {
+   "version": "0.19.1",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Removed stray debug output."
+  },
+  {
+   "version": "0.19.0",
+   "date": "2023-12-20",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Significantly reduced \"lazy\" coding from GPT-4 Turbo due to new unified diff edit format](https://aider.chat/docs/unified-diffs.html)\n  - Score improves from 20% to 61% on new \"laziness benchmark\".\n  - Aider now uses unified diffs by default for `gpt-4-1106-preview`.\n- New `--4-turbo` command line switch as a shortcut for `--model gpt-4-1106-preview`."
+  },
+  {
+   "version": "0.18.1",
+   "date": "2023-12-14",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Upgraded to new openai python client v1.3.7."
+  },
+  {
+   "version": "0.18.0",
+   "date": "2023-11-17",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Improved prompting for both GPT-4 and GPT-4 Turbo.\n  - Far fewer edit errors from GPT-4 Turbo (`gpt-4-1106-preview`).\n  - Significantly better benchmark results from the June GPT-4 (`gpt-4-0613`). Performance leaps from 47%/64% up to 51%/71%.\n- Fixed bug where in-chat files were marked as both read-only and ready-write, sometimes confusing GPT.\n- Fixed bug to properly handle repos with submodules."
+  },
+  {
+   "version": "0.17.0",
+   "date": "2023-11-07",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for OpenAI's new 11/06 models:\n  - gpt-4-1106-preview with 128k context window\n  - gpt-3.5-turbo-1106 with 16k context window\n- [Benchmarks for OpenAI's new 11/06 models](https://aider.chat/docs/benchmarks-1106.html)\n- Streamlined [API for scripting aider, added docs](https://aider.chat/docs/faq.html#can-i-script-aider)\n- Ask for more concise SEARCH/REPLACE blocks. [Benchmarked](https://aider.chat/docs/benchmarks.html) at 63.9%, no regression.\n- Improved repo-map support for elisp.\n- Fixed crash bug when `/add` used on file matching `.gitignore`\n- Fixed misc bugs to catch and handle unicode decoding errors."
+  },
+  {
+   "version": "0.16.3",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed repo-map support for C#."
+  },
+  {
+   "version": "0.16.2",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed docker image."
+  },
+  {
+   "version": "0.16.1",
+   "date": "2023-10-31",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Updated tree-sitter dependencies to streamline the pip install process"
+  },
+  {
+   "version": "0.16.0",
+   "date": "2023-10-29",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Improved repository map using tree-sitter](https://aider.chat/docs/repomap.html)\n- Switched from \"edit block\" to \"search/replace block\", which reduced malformed edit blocks. [Benchmarked](https://aider.chat/docs/benchmarks.html) at 66.2%, no regression.\n- Improved handling of malformed edit blocks targeting multiple edits to the same file. [Benchmarked](https://aider.chat/docs/benchmarks.html) at 65.4%, no regression.\n- Bugfix to properly handle malformed `/add` wildcards."
+  },
+  {
+   "version": "0.15.0",
+   "date": "2023-10-20",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `.aiderignore` file, which instructs aider to ignore parts of the git repo.\n- New `--commit` cmd line arg, which just commits all pending changes with a sensible commit message generated by gpt-3.5.\n- Added universal ctags and multiple architectures to the [aider docker image](https://aider.chat/docs/install/docker.html)\n- `/run` and `/git` now accept full shell commands, like: `/run (cd subdir; ls)`\n- Restored missing `--encoding` cmd line switch."
+  },
+  {
+   "version": "0.14.2",
+   "date": "2023-10-18",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Easily [run aider from a docker image](https://aider.chat/docs/install/docker.html)\n- Fixed bug with chat history summarization.\n- Fixed bug if `soundfile` package not available."
+  },
+  {
+   "version": "0.14.1",
+   "date": "2023-09-30",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- /add and /drop handle absolute filenames and quoted filenames\n- /add checks to be sure files are within the git repo (or root)\n- If needed, warn users that in-chat file paths are all relative to the git repo\n- Fixed /add bug in when aider launched in repo subdir\n- Show models supported by api/key if requested model isn't available"
+  },
+  {
+   "version": "0.14.0",
+   "date": "2023-09-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Support for Claude2 and other LLMs via OpenRouter](https://aider.chat/docs/faq.html#accessing-other-llms-with-openrouter) by @joshuavial\n- Documentation for [running the aider benchmarking suite](https://github.com/Aider-AI/aider/tree/main/benchmark)\n- Aider now requires Python >= 3.9"
+  },
+  {
+   "version": "0.13.0",
+   "date": "2023-08-22",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Only git commit dirty files that GPT tries to edit](https://aider.chat/docs/faq.html#how-did-v0130-change-git-usage)\n- Send chat history as prompt/context for Whisper voice transcription\n- Added `--voice-language` switch to constrain `/voice` to transcribe to a specific language\n- Late-bind importing `sounddevice`, as it was slowing down aider startup\n- Improved --foo/--no-foo switch handling for command line and yml config settings"
+  },
+  {
+   "version": "0.12.0",
+   "date": "2023-08-11",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Voice-to-code](https://aider.chat/docs/usage/voice.html) support, which allows you to code with your voice.\n- Fixed bug where /diff was causing crash.\n- Improved prompting for gpt-4, refactor of editblock coder.\n- [Benchmarked](https://aider.chat/docs/benchmarks.html) at 63.2% for gpt-4/diff, no regression."
+  },
+  {
+   "version": "0.11.1",
+   "date": "2023-08-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added a progress bar when initially creating a repo map.\n- Fixed bad commit message when adding new file to empty repo.\n- Fixed corner case of pending chat history summarization when dirty committing.\n- Fixed corner case of undefined `text` when using `--no-pretty`.\n- Fixed /commit bug from repo refactor, added test coverage.\n- [Benchmarked](https://aider.chat/docs/benchmarks.html) at 53.4% for gpt-3.5/whole (no regression)."
+  },
+  {
+   "version": "0.11.0",
+   "date": "2023-08-02",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Automatically summarize chat history to avoid exhausting context window.\n- More detail on dollar costs when running with `--no-stream`\n- Stronger GPT-3.5 prompt against skipping/eliding code in replies (51.9% [benchmark](https://aider.chat/docs/benchmarks.html), no regression)\n- Defend against GPT-3.5 or non-OpenAI models suggesting filenames surrounded by asterisks.\n- Refactored GitRepo code out of the Coder class."
+  },
+  {
+   "version": "0.10.1",
+   "date": "2023-07-24",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- /add and /drop always use paths relative to the git root\n- Encourage GPT to use language like \"add files to the chat\" to ask users for permission to edit them."
+  },
+  {
+   "version": "0.10.0",
+   "date": "2023-07-22",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added `/git` command to run git from inside aider chats.\n- Use Meta-ENTER (Esc+ENTER in some environments) to enter multiline chat messages.\n- Create a `.gitignore` with `.aider*` to prevent users from accidentally adding aider files to git.\n- Check pypi for newer versions and notify user.\n- Updated keyboard interrupt logic so that 2 ^C in 2 seconds always forces aider to exit.\n- Provide GPT with detailed error if it makes a bad edit block, ask for a retry.\n- Force `--no-pretty` if aider detects it is running inside a VSCode terminal.\n- [Benchmarked](https://aider.chat/docs/benchmarks.html) at 64.7% for gpt-4/diff (no regression)"
+  },
+  {
+   "version": "0.9.0",
+   "date": "2023-07-16",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Support for the OpenAI models in [Azure](https://aider.chat/docs/faq.html#azure)\n- Added `--show-repo-map`\n- Improved output when retrying connections to the OpenAI API\n- Redacted api key from `--verbose` output\n- Bugfix: recognize and add files in subdirectories mentioned by user or GPT\n- [Benchmarked](https://aider.chat/docs/benchmarks.html) at 53.8% for gpt-3.5-turbo/whole (no regression)"
+  },
+  {
+   "version": "0.8.3",
+   "date": "2023-07-12",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added `--dark-mode` and `--light-mode` to select colors optimized for terminal background\n- Install docs link to [NeoVim plugin](https://github.com/joshuavial/aider.nvim) by @joshuavial\n- Reorganized the `--help` output\n- Bugfix/improvement to whole edit format, may improve coding editing for GPT-3.5\n- Bugfix and tests around git filenames with unicode characters\n- Bugfix so that aider throws an exception when OpenAI returns InvalidRequest\n- Bugfix/improvement to /add and /drop to recurse selected directories\n- Bugfix for live diff output when using \"whole\" edit format"
+  },
+  {
+   "version": "0.8.2",
+   "date": "2023-07-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Disabled general availability of gpt-4 (it's rolling out, not 100% available yet)"
+  },
+  {
+   "version": "0.8.1",
+   "date": "2023-07-08",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Ask to create a git repo if none found, to better track GPT's code changes\n- Glob wildcards are now supported in `/add` and `/drop` commands\n- Pass `--encoding` into ctags, require it to return `utf-8`\n- More robust handling of filepaths, to avoid 8.3 windows filenames\n- Added [FAQ](https://aider.chat/docs/faq.html)\n- Marked GPT-4 as generally available\n- Bugfix for live diffs of whole coder with missing filenames\n- Bugfix for chats with multiple files\n- Bugfix in editblock coder prompt"
+  },
+  {
+   "version": "0.8.0",
+   "date": "2023-07-06",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- [Benchmark comparing code editing in GPT-3.5 and GPT-4](https://aider.chat/docs/benchmarks.html)\n- Improved Windows support:\n  - Fixed bugs related to path separators in Windows\n  - Added a CI step to run all tests on Windows\n- Improved handling of Unicode encoding/decoding\n  - Explicitly read/write text files with utf-8 encoding by default (mainly benefits Windows)\n  - Added `--encoding` switch to specify another encoding\n  - Gracefully handle decoding errors\n- Added `--code-theme` switch to control the pygments styling of code blocks (by @kwmiebach)\n- Better status messages explaining the reason when ctags is disabled"
+  },
+  {
+   "version": "0.7.2:",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed a bug to allow aider to edit files that contain triple backtick fences."
+  },
+  {
+   "version": "0.7.1:",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Fixed a bug in the display of streaming diffs in GPT-3.5 chats"
+  },
+  {
+   "version": "0.7.0:",
+   "date": null,
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Graceful handling of context window exhaustion, including helpful tips.\n- Added `--message` to give GPT that one instruction and then exit after it replies and any edits are performed.\n- Added `--no-stream` to disable streaming GPT responses.\n  - Non-streaming responses include token usage info.\n  - Enables display of cost info based on OpenAI advertised pricing.\n- Coding competence benchmarking tool against suite of programming tasks based on Execism's python repo.\n  - https://github.com/exercism/python\n- Major refactor in preparation for supporting new function calls api.\n- Initial implementation of a function based code editing backend for 3.5.\n  - Initial experiments show that using functions makes 3.5 less competent at coding.\n- Limit automatic retries when GPT returns a malformed edit response."
+  },
+  {
+   "version": "0.6.2",
+   "date": "2023-06-17",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "* Support for `gpt-3.5-turbo-16k`, and all OpenAI chat models\n* Improved ability to correct when gpt-4 omits leading whitespace in code edits\n* Added `--openai-api-base` to support API proxies, etc."
+  },
+  {
+   "version": "0.5.0",
+   "date": "2023-06-07",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/Aider-AI/aider/blob/HEAD/HISTORY.md",
+   "md": "- Added support for `gpt-3.5-turbo` and `gpt-4-32k`.\n- Added `--map-tokens` to set a token budget for the repo map, along with a PageRank based algorithm for prioritizing which files and identifiers to include in the map.\n- Added in-chat command `/tokens` to report on context window token usage.\n- Added in-chat command `/clear` to clear the conversation history."
+  }
+ ],
+ "updated": "2026-12-11T04:45:37Z"
+}
