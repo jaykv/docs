@@ -131,7 +131,7 @@ function readTree() {
   const isList = (el) => /^(UL|OL)$/.test(el.tagName) || !!el.querySelector('ul, ol');
   const hidden = (el) => {
     const cs = getComputedStyle(el);
-    return cs.display === 'none' && !el.closest('details');
+    return cs.display === 'none' || cs.visibility === 'hidden';
   };
   const clean = (s) => s.replace(/^\[[ \-x]?\]\s*/, '').replace(/\s*(↗|↙|›|»|→|NEW|New|BETA|Beta|🔬)\s*$/, '').trim();
 
@@ -141,7 +141,7 @@ function readTree() {
     let label = null;
     for (let i = 0; i < kids.length; i++) {
       const c = kids[i];
-      if (hidden(c) && !c.querySelector('[data-hd-keep]')) { /* skip hidden noise */ }
+      if (hidden(c)) continue;   // e.g. other tabs' groups kept in the DOM but hidden
       const later = kids.slice(i + 1);
       const laterHasList = later.some((s) => hasLinks(s) && isList(s));
       const t = text(c);
@@ -182,19 +182,42 @@ function readTree() {
   return walk(root);
 }
 
-function headerTabs(include) {
-  const hdr = document.querySelector('header') || document.body;
-  const seen = new Set();
-  const out = [];
-  for (const a of hdr.querySelectorAll('a[href]')) {
-    const u = a.href.replace(/[?#].*$/, '');
-    const t = (a.innerText || '').replace(/\s+/g, ' ').trim();
-    if (!t || t.length > 40 || seen.has(u)) continue;
-    if (!include.some((p) => u.startsWith(p))) continue;
-    seen.add(u);
-    out.push({ title: t, href: u });
+// The highlighted item in the page's top bars (the current tab), plus the
+// texts of its siblings in order (the tab list), for naming and ordering tabs.
+function activeTab() {
+  const root = document.querySelector('[data-hd-root]');
+  const els = [...document.querySelectorAll('a, button, [role="tab"]')].filter((e) => {
+    const r = e.getBoundingClientRect();
+    const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
+    return r.top >= 0 && r.top < 180 && r.height > 0 && r.width > 0 && t && t.length < 40 && !(root && root.contains(e));
+  });
+  const txt = (e) => (e.innerText || '').replace(/\s+/g, ' ').trim();
+  const marked = els.filter((e) =>
+    e.getAttribute('aria-current') === 'page' || e.getAttribute('aria-current') === 'true' ||
+    e.getAttribute('aria-selected') === 'true' || e.hasAttribute('data-active') && e.getAttribute('data-active') !== 'false' ||
+    e.getAttribute('data-state') === 'active' || /(^|[\s_-])(active|current|selected|is-active)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : ''));
+  const sig = (e) => { const cs = getComputedStyle(e); return [cs.fontWeight, cs.borderBottomWidth, cs.backgroundColor, cs.color].join('|'); };
+  let active = null;
+  // prefer an explicitly marked item that has siblings of the same kind (a tab row)
+  for (const e of marked) {
+    const sibs = [...e.parentElement.parentElement.querySelectorAll(e.tagName)].filter((x) => els.includes(x));
+    if (sibs.length >= 2) { active = e; break; }
   }
-  return out;
+  if (!active) {
+    // otherwise the one item styled differently from the rest of its row
+    const rows = new Map();
+    els.forEach((e) => { const k = e.parentElement.parentElement; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(e); });
+    for (const row of rows.values()) {
+      if (row.length < 3) continue;
+      const counts = {};
+      row.forEach((e) => { const k = sig(e); counts[k] = (counts[k] || 0) + 1; });
+      const odd = row.filter((e) => counts[sig(e)] === 1);
+      if (odd.length === 1) { active = odd[0]; break; }
+    }
+  }
+  if (!active) return { title: null, row: [] };
+  const row = [...active.parentElement.parentElement.querySelectorAll(active.tagName)].filter((x) => els.includes(x)).map(txt);
+  return { title: txt(active), row };
 }
 
 async function scrapeSidebar(page, url, rootSel) {
@@ -206,8 +229,9 @@ async function scrapeSidebar(page, url, rootSel) {
   }
   await expandAll(page);
   const tree = await page.evaluate(readTree);
-  console.log(`    ${url}: root ${found.root}, ${count(tree)} links  [${found.tried}]`);
-  return { tree, root: found.root };
+  const tab = await page.evaluate(activeTab);
+  console.log(`    ${url}: root ${found.root}, ${count(tree)} links, tab ${JSON.stringify(tab.title)}  [${found.tried}]`);
+  return { tree, root: found.root, tab };
 }
 
 function signature(tree) {
@@ -224,39 +248,76 @@ function count(tree) {
   return n;
 }
 
-let failures = 0;
+const normUrl = (u) => u.replace(/[?#].*$/, '').replace(/\/index(\.html?|\.md)?$/, '').replace(/\.(html?|md|mdx)$/, '').replace(/\/$/, '');
+
+// Official URLs of the pages we mirror, in manifest order.
+function mirroredUrls(slug, src) {
+  const man = path.join(ROOT, 'mirror', slug, '_manifest.json');
+  if (!fs.existsSync(man)) return [];
+  const m = JSON.parse(fs.readFileSync(man, 'utf8'));
+  const base = (src.site_base || '').replace(/\/$/, '');
+  return m.files.map((f) => {
+    if (m.type === 'llms') return f.url.replace(/\.md$/, '');
+    const stem = f.path.replace(/\.(md|mdx|markdown)$/, '').replace(/(^|\/)(index|README)$/i, '');
+    return base + (stem ? '/' + stem : '') + (/aider\.chat/.test(base) && stem ? '.html' : '');
+  });
+}
+
+function hrefsOf(tree) {
+  const out = new Set();
+  const walk = (xs) => xs.forEach((x) => { if (x.href) out.add(normUrl(x.href)); if (x.children) walk(x.children); });
+  walk(tree);
+  return out;
+}
+
+const MAX_VISITS = 30;
 for (const [slug, src] of Object.entries(cfg)) {
   if (only.length && !only.includes(slug)) continue;
   if (src.enabled === false || !src.nav_start) continue;
   const page = await ctx.newPage();
+  const t0 = Date.now();
   try {
-    const include = src.nav_include || [src.site_base || src.nav_start];
-    const first = await scrapeSidebar(page, src.nav_start, src.nav_root);
-    let tabs = [];
-    if (src.nav_tabs !== false) {
-      await open(page, src.nav_start);
-      tabs = await page.evaluate(headerTabs, include);
-    }
-    const result = { slug, start: src.nav_start, scraped: new Date().toISOString(), tabs: [] };
-    const seen = new Set();
-    if (tabs.length > 1) {
-      for (const tab of tabs) {
-        const r = await scrapeSidebar(page, tab.href, src.nav_root);
-        const sig = signature(r.tree);
-        if (!r.tree.length || seen.has(sig)) continue;
-        seen.add(sig);
-        result.tabs.push({ title: tab.title, href: tab.href, items: r.tree });
+    const pages = mirroredUrls(slug, src);
+    const covered = new Set();
+    const tabs = [];
+    let tabRow = [];
+    let visits = 0;
+    let next = src.nav_start;
+    while (next && visits < MAX_VISITS) {
+      visits++;
+      covered.add(normUrl(next));
+      const r = await scrapeSidebar(page, next, src.nav_root);
+      if (r.tree.length) {
+        const hrefs = hrefsOf(r.tree);
+        const fresh = [...hrefs].filter((h) => !covered.has(h)).length;
+        const dup = tabs.find((t) => t.sig === [...hrefs].slice(0, 12).join('|'));
+        if (!dup && (tabs.length === 0 || fresh > 0)) {
+          const title = r.tab.title || (r.tree[0] && !r.tree[0].href && r.tree[0].title) || src.name;
+          tabs.push({ title, href: next, items: r.tree, sig: [...hrefs].slice(0, 12).join('|') });
+          if (r.tab.row && r.tab.row.length > tabRow.length) tabRow = r.tab.row;
+        }
+        hrefs.forEach((h) => covered.add(h));
       }
+      next = pages.find((u) => !covered.has(normUrl(u)));
     }
-    if (!result.tabs.length) result.tabs.push({ title: src.name, href: src.nav_start, items: first.tree });
+    if (!tabs.length) throw new Error('no sidebar found');
+    // order tabs as the site's tab row does
+    if (tabRow.length) tabs.sort((a, b) => {
+      const ia = tabRow.indexOf(a.title), ib = tabRow.indexOf(b.title);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
+    // a single sidebar keeps the harness name as its tab title
+    if (tabs.length === 1) tabs[0].title = src.name;
+    const result = { slug, start: src.nav_start, scraped: new Date().toISOString(),
+      tabs: tabs.map(({ sig, ...t }) => t) };
     const total = result.tabs.reduce((n, t) => n + count(t.items), 0);
     if (total < 3) throw new Error(`only ${total} links found`);
     const dir = path.join(ROOT, 'mirror', slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, '_nav.json'), JSON.stringify(result, null, 1) + '\n');
-    console.log(`ok  ${slug}: ${result.tabs.length} tab(s), ${total} links`);
+    const uncovered = pages.filter((u) => !covered.has(normUrl(u))).length;
+    console.log(`ok  ${slug}: ${result.tabs.length} tab(s) [${result.tabs.map((t) => t.title).join(', ')}], ${total} links, ${visits} pages visited, ${uncovered} mirrored pages in no sidebar, ${Math.round((Date.now() - t0) / 1000)}s`);
   } catch (e) {
-    failures++;
     console.log(`x   ${slug}: ${String(e).slice(0, 200)} (keeping previous _nav.json)`);
   } finally {
     await page.close();
