@@ -3,10 +3,12 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T02:18:15+00:00",
-  "content_hash": "03b60c47a4967f669d312520927fce67fcd6b54438bb10153c1b782a83ebf926",
-  "pages": 254,
-  "failed": [],
+  "updated": "2026-12-11T02:22:38+00:00",
+  "content_hash": "6fe629d26d4caea6a9ca1d71d56e3c8643d1f82d99473f9f733e0c4959c46d19",
+  "pages": 253,
+  "failed": [
+    "https://hermesagent.com/docs/reference/slash-commands"
+  ],
   "files": [
     {
       "path": "getting-started/installation.md",
@@ -1062,7 +1064,7 @@
       ],
       "source": "https://hermesagent.com/docs/user-guide/messaging/slack",
       "converted_from_html": true,
-      "sha256": "85b73b4a465bb1ca0c70f94fef38d53f687fe515fb53af85aafaea162ad70311"
+      "sha256": "a159dbab81ae841b1496389431aa57c3f6f2068a1c1d1c54852f073644ce3667"
     },
     {
       "path": "user-guide/messaging/whatsapp.md",
@@ -2415,7 +2417,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
-      "sha256": "d3be1c9ec2bf64d8e596166a18d40762d86a2b786b20855c38cf049eaef268da"
+      "sha256": "87875c686b15fe444f6a49d0e5cbc265f4adf78bfdf07db71baa45260ba4bf0f"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",
@@ -2647,17 +2649,6 @@
       "source": "https://hermesagent.com/docs/reference/cli-commands",
       "converted_from_html": true,
       "sha256": "4264f0c917fb740496162204eb67f63c61fdf37966253385722685499c72f49b"
-    },
-    {
-      "path": "reference/slash-commands.md",
-      "title": "Slash Commands",
-      "url": "https://hermesagent.com/docs/reference/slash-commands",
-      "section": [
-        "Reference"
-      ],
-      "source": "https://hermesagent.com/docs/reference/slash-commands",
-      "converted_from_html": true,
-      "sha256": "008c5d0f4f735bfb8dc534f0e7cb716834fe339d1e3a9c9b6ac33e9936043534"
     },
     {
       "path": "reference/profile-commands.md",
