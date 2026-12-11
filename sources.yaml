@@ -34,6 +34,9 @@
 #   brand       CSS selectors of the header logo on `nav_start`: logo, logo_dark
 #               (an <img> or inline <svg>); the favicon is found on its own
 #               (see scripts/brand.py)
+#   html_images (llms) components whose picture the Markdown twin leaves out
+#               (a build-time import); the <img> with the same alt text is
+#               read from the rendered page and saved for offline use
 #
 #   changelog   where the harness publishes its release notes, for /changelog/
 #               (see scripts/changelogs.py):
@@ -87,6 +90,7 @@ harnesses:
     html_anchors: true   # the rendered pages' heading ids (links use them)
     html_fill: [ConfigTable]
     html_fill_selector: 'div.not-prose table.border-collapse'
+    html_images: [CodexScreenshot]
     strip: https://learn.chatgpt.com/docs/
     theme: codex
     nav_start: https://learn.chatgpt.com/docs/agent-approvals-security

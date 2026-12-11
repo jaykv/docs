@@ -3,8 +3,11 @@
 works with no internet (an air-gapped install, a laptop on a plane).
 
 For each harness this scans mirror/<slug>/**/*.md for <img>, <video>,
-<source>, <script src> (charts on a page) and ![](...) that point at another site (or at the docs site's own
-root, like "/images/x.png"), downloads each once into mirror/<slug>/_media/,
+<source>, <script src> (charts on a page), ![](...) and ![][ref] images, links
+to video files, and the src/poster of components like <VideoPlayer>, that
+point at another site (or at the docs site's own root, like "/images/x.png"),
+plus the pictures sync.py read from rendered pages (_fills.json, html_images),
+and downloads each once into mirror/<slug>/_media/,
 and records url -> file in mirror/<slug>/_media.json. site.py swaps the
 addresses for the saved copies when it builds the pages.
 
@@ -40,7 +43,16 @@ EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/we
        "text/javascript": ".js"}
 
 MD_IMG = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+# ![alt][id] / ![id] with a "[id]: url" definition elsewhere on the page
+MD_IMG_REF = re.compile(r"!\[([^\]]*)\](?:\[([^\]]*)\])?")
+MD_DEF = re.compile(r"^[ ]{0,3}\[([^\]]+)\]:\s*<?(\S+?)>?(?:\s+[\"'(].*)?$", re.M)
+VIDEO_EXT = r"\.(?:mp4|webm|mov|m4v|ogv)"
+# a link to a video file: the original page plays it, so we keep a copy
+MD_VIDEO_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(\s*<?([^)\s>]+" + VIDEO_EXT + r")>?(?:\s+\"[^\"]*\")?\s*\)", re.I)
 TAG = re.compile(r"<(?:img|video|source|script)\b[^>]*>", re.I)
+# components such as <VideoPlayer src="..." poster="..." /> (attributes may span lines)
+COMPONENT = re.compile(r"<[A-Z][\w.]*\b[^<>]*?/?>", re.S)
+MEDIA_EXT = re.compile(r"\.(?:png|jpe?g|gif|webp|avif|svg|mp4|webm|mov|m4v|ogv)(?:[?#]|$)", re.I)
 ATTR = re.compile(r"\b(src|poster|srcset)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*[\"']([^\"']*)[\"']\s*\})", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
@@ -52,6 +64,19 @@ def log(m: str) -> None:
 def refs(text: str) -> list[str]:
     text = CODE.sub("", text)
     out = [m.group(1) for m in MD_IMG.finditer(text)]
+    defs = {k.strip().lower(): v for k, v in MD_DEF.findall(text)}
+    for m in MD_IMG_REF.finditer(text):
+        if text[m.end():m.end() + 1] == "(":
+            continue   # an inline image, done above
+        key = (m.group(2) or m.group(1) or "").strip().lower()
+        if key in defs:
+            out.append(defs[key])
+    out += [m.group(1) for m in MD_VIDEO_LINK.finditer(text)]
+    for t in COMPONENT.finditer(text):
+        for m in ATTR.finditer(t.group(0)):
+            v = m.group(2) or m.group(3) or m.group(4) or ""
+            if m.group(1).lower() in ("src", "poster") and MEDIA_EXT.search(v):
+                out.append(v)
     for t in TAG.finditer(text):
         for m in ATTR.finditer(t.group(0)):
             v = m.group(2) or m.group(3) or m.group(4) or ""
@@ -140,6 +165,17 @@ def run_one(slug: str, src: dict, session: requests.Session) -> None:
             u = absolute(r, urls_of.get(rel, ""), base)
             if u:
                 wanted.add(u)
+    # pictures sync.py read from the rendered pages (html_images)
+    fp = mdir / "_fills.json"
+    if fp.exists():
+        try:
+            for fill in json.loads(fp.read_text()).values():
+                for pic in fill.get("images") or []:
+                    for k in ("light", "dark"):
+                        if pic and re.match(r"^https?://", pic.get(k) or ""):
+                            wanted.add(pic[k])
+        except (ValueError, AttributeError):
+            pass
     mp = mdir / "_media.json"
     old = json.loads(mp.read_text()) if mp.exists() else {}
     files = {u: m for u, m in old.get("files", {}).items() if u in wanted and (mdir / m["file"]).exists()}

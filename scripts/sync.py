@@ -19,8 +19,8 @@ Last-Modified each server last sent.
     once one is known.
   * git sources: `git ls-remote` first; an unchanged commit keeps the mirror
     as it is, with no clone.
-  * html_fill pages (see below) are the exception: their data is not in the
-    Markdown, so their rendered HTML is read every time.
+  * html_fill / html_images pages (see below) are the exception: their data
+    is not in the Markdown, so their rendered HTML is read every time.
 SYNC_NO_CACHE=1 ignores all of this and fetches everything.
 
 Usage:
@@ -408,41 +408,135 @@ def tables_from_html(text: str, selector: str, base: str = "") -> list[str]:
     return out
 
 
+# html_images: components whose picture is a build-time import, e.g. Codex's
+# `<CodexScreenshot alt="..." lightSrc={shot.src} darkSrc={shotDark.src} />`.
+# The Markdown twin has no address for the picture, so we find the <img> with
+# the same alt text on the rendered page and keep its address (one for the
+# light theme, one for dark when the page has both) in _fills.json. media.py
+# saves the pictures and the site build puts them in place of the component.
+ALT_RE = re.compile(r"""\balt=(?:"([^"]*)"|'([^']*)'|\{\s*["']([^"']*)["']\s*\})""")
+
+
+def norm_alt(t: str) -> str:
+    return re.sub(r"\s+", " ", t or "").strip()
+
+
+def image_alts(text: str, names: list[str]) -> list[str]:
+    """alt text of each listed component on a page, in order ("" when it has none)."""
+    out = []
+    for m in component_re(names).finditer(text):
+        a = ALT_RE.search(m.group(0))
+        out.append(norm_alt(next((g for g in a.groups() if g is not None), "")) if a else "")
+    return out
+
+
+def dark_only(tag) -> bool | None:
+    """True for a picture shown only in dark mode, False for light only, None
+    when its classes (or those of two parents) don't say."""
+    for el in [tag, tag.parent, getattr(tag.parent, "parent", None)]:
+        cls = " ".join(el.get("class") or []) if el is not None and hasattr(el, "get") else ""
+        if re.search(r"(^|\s)dark:hidden(\s|$)", cls):
+            return False
+        if re.search(r"(^|\s)hidden(\s|$)", cls) and re.search(r"(^|\s)dark:(block|inline|flex|inline-block|grid)(\s|$)", cls):
+            return True
+    return None
+
+
+def images_from_html(text: str, alts: list[str], base: str = "") -> list[dict | None]:
+    """For each alt text, the light (and dark) picture with that alt on the page."""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(text, "lxml")
+    by_alt: dict[str, list] = {}
+    for img in soup.find_all("img"):
+        src = img.get("src") or ""
+        if not src and img.get("srcset"):
+            src = img["srcset"].split(",")[0].strip().split(" ")[0]
+        if not src or src.startswith("data:"):
+            continue
+        by_alt.setdefault(norm_alt(img.get("alt")), []).append((urljoin(base, src) if base else src, dark_only(img)))
+    out: list[dict | None] = []
+    used: dict[str, int] = {}
+    for alt in alts:
+        cands = by_alt.get(alt) if alt else None
+        if not cands:
+            out.append(None)
+            continue
+        # the same alt can appear more than once on a page: take the pictures in turn
+        seen = []
+        for u, d in cands:
+            if u not in [x for x, _ in seen]:
+                seen.append((u, d))
+        light = [u for u, d in seen if d is False] or [u for u, d in seen if d is None]
+        dark = [u for u, d in seen if d is True] or [u for u, d in seen if d is None][1:]
+        k = used.get(alt, 0)
+        used[alt] = k + 1
+        pair = {"alt": alt, "light": light[min(k, len(light) - 1)] if light else seen[0][0]}
+        if dark:
+            pair["dark"] = dark[min(k, len(dark) - 1)]
+        out.append(pair)
+    return out
+
+
 def html_fills(src: dict, files: list[dict], out: Path, old_fills: dict) -> dict:
-    """The component's data lives in the page's scripts, not in its Markdown,
-    so it can change while the Markdown doesn't: these pages' HTML is read on
-    every sync. Only pages that use a listed component are fetched."""
+    """The component's data lives in the page's scripts or build, not in its
+    Markdown, so it can change while the Markdown doesn't: these pages' HTML is
+    read on every sync. Only pages that use a listed component are fetched."""
     names = src.get("html_fill") or []
-    if not names:
+    img_names = src.get("html_images") or []
+    if not names and not img_names:
         return {}
-    pat = component_re(names)
+    pat = component_re(names) if names else None
     sel = src.get("html_fill_selector", "table")
     todo = []
     for f in files:
         text = (out / f["path"]).read_text(encoding="utf-8", errors="replace")
-        n = len(pat.findall(text))
-        if n:
-            todo.append((f, n))
+        n = len(pat.findall(text)) if pat else 0
+        alts = image_alts(text, img_names) if img_names else []
+        if n or alts:
+            todo.append((f, n, alts))
 
     def page_url(f: dict) -> str:
         return re.sub(r"\.md(?=$|\?)", "", f["url"])
 
     def work(item):
-        f, n = item
-        return f, n, html_tables(page_url(f), sel)
+        f, n, alts = item
+        r = get(page_url(f))
+        if r is None or r.status_code != 200:
+            return f, n, alts, None, None
+        tables = tables_from_html(r.text, sel, page_url(f)) if n else []
+        images = images_from_html(r.text, alts, page_url(f)) if alts else []
+        return f, n, alts, tables, images
 
     fills = {}
     with cf.ThreadPoolExecutor(WORKERS) as pool:
-        for f, n, tables in pool.map(work, todo):
-            if tables is not None and len(tables) == n:
-                fills[f["path"]] = {"tables": tables}
-                continue
-            got = "unreadable" if tables is None else f"{len(tables)} rendered table(s)"
-            if f["path"] in old_fills and len(old_fills[f["path"]].get("tables", [])) == n:
-                fills[f["path"]] = old_fills[f["path"]]
-                log(f"   ! {f['path']}: {n} component(s), {got}; keeping the previous tables")
-            else:
-                log(f"   ! {f['path']}: {n} component(s), {got}; not filled")
+        for f, n, alts, tables, images in pool.map(work, todo):
+            old = old_fills.get(f["path"], {})
+            entry = {}
+            if n:
+                if tables is not None and len(tables) == n:
+                    entry["tables"] = tables
+                else:
+                    got = "unreadable" if tables is None else f"{len(tables)} rendered table(s)"
+                    if len(old.get("tables", [])) == n:
+                        entry["tables"] = old["tables"]
+                        log(f"   ! {f['path']}: {n} component(s), {got}; keeping the previous tables")
+                    else:
+                        log(f"   ! {f['path']}: {n} component(s), {got}; not filled")
+            if alts:
+                prev = {(x or {}).get("alt"): x for x in old.get("images", []) if x}
+                pics = []
+                for alt, pic in zip(alts, images if images is not None else [None] * len(alts)):
+                    if pic is None and prev.get(alt):
+                        pic = prev[alt]   # page unreadable now: keep what we found before
+                    pics.append(pic)
+                missing = sum(1 for x in pics if x is None)
+                if missing:
+                    log(f"   ! {f['path']}: {missing} of {len(alts)} picture(s) not found on the rendered page")
+                if any(pics):
+                    entry["images"] = pics
+            if entry:
+                fills[f["path"]] = entry
     if todo:
         log(f"   html_fill: {len(fills)}/{len(todo)} page(s) filled")
     return fills
