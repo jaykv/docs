@@ -6,7 +6,25 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - name: tables
+        run: |
+          for q in "" "?surface=cli" "?surface=ide"; do curl -sSL -m 30 -A 'Mozilla/5.0 Chrome/140' "https://learn.chatgpt.com/docs/developer-commands$q" -o "dc$q.html"; curl -sSL -m 30 "https://learn.chatgpt.com/docs/developer-commands.md$q" -o "dc$q.md"; done
+          curl -sSL -m 30 -A 'Mozilla/5.0 Chrome/140' https://learn.chatgpt.com/docs/configuration -o cfg.html; curl -sSL -m 30 https://learn.chatgpt.com/docs/configuration.md -o cfg.md
+          ls -la
+          python3 - <<'PY2'
+          import re,html,glob
+          for f in sorted(glob.glob('*.html')):
+              s=open(f).read()
+              md=open(f.replace('.html','.md')).read()
+              print('=====',f,'md ConfigTable',md.count('<ConfigTable'),'md pipe-tables',len(re.findall(r'^\|.*\|\s*\n\|[ :|-]+\|',md,re.M)),'html tables',s.count('<table'))
+              for m in re.finditer(r'<table[^>]*>', s):
+                  pre=s[max(0,m.start()-600):m.start()]
+                  wrappers=re.findall(r'<(div|section|astro-island)([^>]*)>', pre)[-3:]
+                  head=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s[m.end():m.end()+400]))[:90]
+                  print(' ',m.group(0)[:120],'|',[ (w[0],w[1][:100]) for w in wrappers],'|',head)
+          PY2
       - name: headers
+        if: false
         run: |
           for u in https://learn.chatgpt.com/docs/developer-commands.md https://learn.chatgpt.com/docs/llms.txt https://code.claude.com/docs/en/overview.md https://antigravity.google/docs/getting-started.md https://opencode.ai/docs/agents.md https://omp.sh/docs.md https://hermesagent.com/docs/getting-started/installation.md https://hermes-agent.nousresearch.com/docs/llms.txt; do
             echo "== $u"; curl -sSIL -m 20 -A 'harness-docs-mirror/1.0' "$u" | grep -iE '^(HTTP|etag|last-modified|content-type|cache-control|age|x-vercel-cache|cf-cache-status)' || true
@@ -16,6 +34,7 @@ jobs:
             [ -n "$lm" ] && echo "  if-modified-since -> $(curl -s -o /dev/null -w '%{http_code}' -m 20 -H "If-Modified-Since: $lm" "$u")"
           done
       - name: codex html
+        if: false
         run: |
           for p in developer-commands changelog reference/slash-commands config-schema; do
             curl -sSL -m 30 -A 'Mozilla/5.0 Chrome/140' "https://learn.chatgpt.com/docs/$p" -o "$(echo $p|tr / _).html"; echo "$p $(wc -c < $(echo $p|tr / _).html) bytes, tables: $(grep -o '<table' $(echo $p|tr / _).html | wc -l)"
