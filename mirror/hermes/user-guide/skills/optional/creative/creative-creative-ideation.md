@@ -21,6 +21,8 @@ Generate ideas via named methods from creative practice.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

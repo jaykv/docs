@@ -25,6 +25,8 @@ Setup is unchanged. Run `hermes gateway setup`, pick **Weixin**, and scan the QR
 Every name stays the same: the `WEIXIN_*` environment variables (`WEIXIN_ACCOUNT_ID`, `WEIXIN_TOKEN`, `WEIXIN_BASE_URL`, `WEIXIN_DM_POLICY`, `WEIXIN_HOME_CHANNEL`, ...), the `platforms.weixin` block in `config.yaml`, the saved accounts under `weixin/accounts/` in your Hermes home, and the `hermes-weixin` toolset.
 
 > [!NOTE]
+>
+>
 
 Upgrading from a release that bundled Weixin
 

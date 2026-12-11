@@ -931,21 +931,23 @@ compression:
 ```
 
 > [!NOTE]
-
-Legacy migration
-
-Older configs with `compression.summary_model`, `compression.summary_provider`, and `compression.summary_base_url` are automatically migrated to `auxiliary.compression.*` on first load.
-
-## Auxiliary Task Overrides
-
-| Variable | Description |
-| --- | --- |
-| `AUXILIARY_VISION_PROVIDER` | Override provider for vision tasks |
-| `AUXILIARY_VISION_MODEL` | Override model for vision tasks |
-| `AUXILIARY_VISION_BASE_URL` | Direct OpenAI-compatible endpoint for vision tasks |
-| `AUXILIARY_VISION_API_KEY` | API key paired with `AUXILIARY_VISION_BASE_URL` |
-
-> [!NOTE]
+>
+> 
+>
+> Legacy migration
+>
+> Older configs with `compression.summary_model`, `compression.summary_provider`, and `compression.summary_base_url` are automatically migrated to `auxiliary.compression.*` on first load.
+>
+> ## Auxiliary Task Overrides
+>
+> | Variable | Description |
+> | --- | --- |
+> | `AUXILIARY_VISION_PROVIDER` | Override provider for vision tasks |
+> | `AUXILIARY_VISION_MODEL` | Override model for vision tasks |
+> | `AUXILIARY_VISION_BASE_URL` | Direct OpenAI-compatible endpoint for vision tasks |
+> | `AUXILIARY_VISION_API_KEY` | API key paired with `AUXILIARY_VISION_BASE_URL` |
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
@@ -981,6 +983,8 @@ These go in `~/.hermes/config.yaml` under the `provider_routing` section:
 | `data_collection` | `"allow"` (default) or `"deny"` to exclude data-storing providers |
 
 > [!NOTE]
+>
+>
 
 tip
 

@@ -22,6 +22,8 @@ Generate one- or two-ink editorial print poster images.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -22,6 +22,8 @@ Stock quotes, history, search, compare, crypto via Yahoo.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

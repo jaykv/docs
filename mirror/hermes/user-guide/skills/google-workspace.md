@@ -16,115 +16,117 @@ The setup is fully agent-driven — ask Hermes to set up Google Workspace and it
 4. **Done** — token auto-refreshes from that point on
 
 > [!NOTE]
-
-Email-only users
-
-If you only need email (no Calendar/Drive/Sheets), use the **himalaya** skill instead — it works with a Gmail App Password and takes 2 minutes. No Google Cloud project needed.
-
-## Gmail
-
-### Searching
-
-```
-$GAPI gmail search "is:unread" --max 10
-$GAPI gmail search "from:boss@company.com newer_than:1d"
-$GAPI gmail search "has:attachment filename:pdf newer_than:7d"
-```
-
-Returns JSON with `id`, `from`, `subject`, `date`, `snippet`, and `labels` for each message.
-
-### Reading
-
-```
-$GAPI gmail get MESSAGE_ID
-```
-
-Returns the full message body as text (prefers plain text, falls back to HTML).
-
-### Sending
-
-```
-# Basic send
-$GAPI gmail send --to user@example.com --subject "Hello" --body "Message text"
-
-# HTML email
-$GAPI gmail send --to user@example.com --subject "Report" \
-  --body "<h1>Q4 Results</h1><p>Details here</p>" --html
-
-# Custom From header (display name + email)
-$GAPI gmail send --to user@example.com --subject "Hello" \
-  --from '"Research Agent" <user@example.com>' --body "Message text"
-
-# With CC
-$GAPI gmail send --to user@example.com --cc "team@example.com" \
-  --subject "Update" --body "FYI"
-```
-
-### Custom From Header
-
-The `--from` flag lets you customize the sender display name on outgoing emails. This is useful when multiple agents share the same Gmail account but you want recipients to see different names:
-
-```
-# Agent 1
-$GAPI gmail send --to client@co.com --subject "Research Summary" \
-  --from '"Research Agent" <shared@company.com>' --body "..."
-
-# Agent 2  
-$GAPI gmail send --to client@co.com --subject "Code Review" \
-  --from '"Code Assistant" <shared@company.com>' --body "..."
-```
-
-**How it works:** The `--from` value is set as the RFC 5322 `From` header on the MIME message. Gmail allows customizing the display name on your own authenticated email address without any additional configuration. Recipients see the custom display name (e.g. "Research Agent") while the email address stays the same.
-
-**Important:** If you use a *different email address* in `--from` (not the authenticated account), Gmail requires that address to be configured as a [Send As alias](https://support.google.com/mail/answer/22370) in Gmail Settings → Accounts → Send mail as.
-
-The `--from` flag works on both `send` and `reply`:
-
-```
-$GAPI gmail reply MESSAGE_ID \
-  --from '"Support Bot" <shared@company.com>' --body "We're on it"
-```
-
-### Replying
-
-```
-$GAPI gmail reply MESSAGE_ID --body "Thanks, that works for me."
-```
-
-Automatically threads the reply (sets `In-Reply-To` and `References` headers) and uses the original message's thread ID.
-
-### Labels
-
-```
-# List all labels
-$GAPI gmail labels
-
-# Add/remove labels
-$GAPI gmail modify MESSAGE_ID --add-labels LABEL_ID
-$GAPI gmail modify MESSAGE_ID --remove-labels UNREAD
-```
-
-## Calendar
-
-```
-# List events (defaults to next 7 days)
-$GAPI calendar list
-$GAPI calendar list --start 2026-03-01T00:00:00Z --end 2026-03-07T23:59:59Z
-
-# Create event (timezone required)
-$GAPI calendar create --summary "Team Standup" \
-  --start 2026-03-01T10:00:00-07:00 --end 2026-03-01T10:30:00-07:00
-
-# With location and attendees
-$GAPI calendar create --summary "Lunch" \
-  --start 2026-03-01T12:00:00Z --end 2026-03-01T13:00:00Z \
-  --location "Cafe" --attendees "alice@co.com,bob@co.com"
-
-# Delete event
-$GAPI calendar delete EVENT_ID
-```
-
-> [!NOTE]
+>
+> 
+>
+> Email-only users
+>
+> If you only need email (no Calendar/Drive/Sheets), use the **himalaya** skill instead — it works with a Gmail App Password and takes 2 minutes. No Google Cloud project needed.
+>
+> ## Gmail
+>
+> ### Searching
+>
+> ```
+> $GAPI gmail search "is:unread" --max 10
+> $GAPI gmail search "from:boss@company.com newer_than:1d"
+> $GAPI gmail search "has:attachment filename:pdf newer_than:7d"
+> ```
+>
+> Returns JSON with `id`, `from`, `subject`, `date`, `snippet`, and `labels` for each message.
+>
+> ### Reading
+>
+> ```
+> $GAPI gmail get MESSAGE_ID
+> ```
+>
+> Returns the full message body as text (prefers plain text, falls back to HTML).
+>
+> ### Sending
+>
+> ```
+> # Basic send
+> $GAPI gmail send --to user@example.com --subject "Hello" --body "Message text"
+>
+> # HTML email
+> $GAPI gmail send --to user@example.com --subject "Report" \
+>   --body "<h1>Q4 Results</h1><p>Details here</p>" --html
+>
+> # Custom From header (display name + email)
+> $GAPI gmail send --to user@example.com --subject "Hello" \
+>   --from '"Research Agent" <user@example.com>' --body "Message text"
+>
+> # With CC
+> $GAPI gmail send --to user@example.com --cc "team@example.com" \
+>   --subject "Update" --body "FYI"
+> ```
+>
+> ### Custom From Header
+>
+> The `--from` flag lets you customize the sender display name on outgoing emails. This is useful when multiple agents share the same Gmail account but you want recipients to see different names:
+>
+> ```
+> # Agent 1
+> $GAPI gmail send --to client@co.com --subject "Research Summary" \
+>   --from '"Research Agent" <shared@company.com>' --body "..."
+>
+> # Agent 2  
+> $GAPI gmail send --to client@co.com --subject "Code Review" \
+>   --from '"Code Assistant" <shared@company.com>' --body "..."
+> ```
+>
+> **How it works:** The `--from` value is set as the RFC 5322 `From` header on the MIME message. Gmail allows customizing the display name on your own authenticated email address without any additional configuration. Recipients see the custom display name (e.g. "Research Agent") while the email address stays the same.
+>
+> **Important:** If you use a *different email address* in `--from` (not the authenticated account), Gmail requires that address to be configured as a [Send As alias](https://support.google.com/mail/answer/22370) in Gmail Settings → Accounts → Send mail as.
+>
+> The `--from` flag works on both `send` and `reply`:
+>
+> ```
+> $GAPI gmail reply MESSAGE_ID \
+>   --from '"Support Bot" <shared@company.com>' --body "We're on it"
+> ```
+>
+> ### Replying
+>
+> ```
+> $GAPI gmail reply MESSAGE_ID --body "Thanks, that works for me."
+> ```
+>
+> Automatically threads the reply (sets `In-Reply-To` and `References` headers) and uses the original message's thread ID.
+>
+> ### Labels
+>
+> ```
+> # List all labels
+> $GAPI gmail labels
+>
+> # Add/remove labels
+> $GAPI gmail modify MESSAGE_ID --add-labels LABEL_ID
+> $GAPI gmail modify MESSAGE_ID --remove-labels UNREAD
+> ```
+>
+> ## Calendar
+>
+> ```
+> # List events (defaults to next 7 days)
+> $GAPI calendar list
+> $GAPI calendar list --start 2026-03-01T00:00:00Z --end 2026-03-07T23:59:59Z
+>
+> # Create event (timezone required)
+> $GAPI calendar create --summary "Team Standup" \
+>   --start 2026-03-01T10:00:00-07:00 --end 2026-03-01T10:30:00-07:00
+>
+> # With location and attendees
+> $GAPI calendar create --summary "Lunch" \
+>   --start 2026-03-01T12:00:00Z --end 2026-03-01T13:00:00Z \
+>   --location "Cafe" --attendees "alice@co.com,bob@co.com"
+>
+> # Delete event
+> $GAPI calendar delete EVENT_ID
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 

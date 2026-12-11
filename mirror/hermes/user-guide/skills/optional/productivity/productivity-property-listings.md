@@ -21,6 +21,8 @@ Present property and rental listings as desktop cards.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

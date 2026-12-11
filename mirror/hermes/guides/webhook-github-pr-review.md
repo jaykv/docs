@@ -9,89 +9,93 @@ This guide walks you through connecting Hermes Agent to GitHub so it automatical
 When a PR is opened or updated, GitHub sends a webhook POST to your Hermes instance. Hermes runs the agent with a prompt that instructs it to retrieve the diff via the `gh` CLI, and the response is posted back to the PR thread.
 
 > [!NOTE]
-
-Want a simpler setup without a public endpoint?
-
-If you don't have a public URL or just want to get started quickly, check out [Build a GitHub PR Review Agent](/docs/guides/github-pr-review-agent) — uses cron jobs to poll for PRs on a schedule, works behind NAT and firewalls.
-
-> [!NOTE]
+>
+> 
+>
+> Want a simpler setup without a public endpoint?
+>
+> If you don't have a public URL or just want to get started quickly, check out [Build a GitHub PR Review Agent](/docs/guides/github-pr-review-agent) — uses cron jobs to poll for PRs on a schedule, works behind NAT and firewalls.
+>
+> HDCALLOUTSTARTNOTE
 
 Reference docs
 
 For the full webhook platform reference (all config options, delivery types, dynamic subscriptions, security model) see [Webhooks](/docs/user-guide/messaging/webhooks).
 
 > [!NOTE]
-
-Prompt injection risk
-
-Webhook payloads contain attacker-controlled data — PR titles, commit messages, and descriptions can contain malicious instructions. When your webhook endpoint is exposed to the internet, run the gateway in a sandboxed environment (Docker, SSH backend). See the [security section](#security-notes) below.
-
----
-
-## Prerequisites
-
-- Hermes Agent installed and running (`hermes gateway`)
-- [`gh` CLI](https://cli.github.com/) installed and authenticated on the gateway host (`gh auth login`)
-- A publicly reachable URL for your Hermes instance (see [Local testing with ngrok](#local-testing-with-ngrok) if running locally)
-- Admin access to the GitHub repository (required to manage webhooks)
-
----
-
-## Step 1 — Enable the webhook platform
-
-Add the following to your `~/.hermes/config.yaml`:
-
-```
-platforms:
-  webhook:
-    enabled: true
-    extra:
-      port: 8644          # default; change if another service occupies this port
-      rate_limit: 30      # max requests per minute per route (not a global cap)
-
-      routes:
-        github-pr-review:
-          secret: "your-webhook-secret-here"   # must match the GitHub webhook secret exactly
-          signature: github                    # accept only X-Hub-Signature-256 on this route
-          events:
-            - pull_request
-
-          # The agent is instructed to fetch the actual diff before reviewing.
-          # {number} and {repository.full_name} are resolved from the GitHub payload.
-          prompt: |
-            A pull request event was received (action: {action}).
-
-            PR #{number}: {pull_request.title}
-            Author: {pull_request.user.login}
-            Branch: {pull_request.head.ref} → {pull_request.base.ref}
-            Description: {pull_request.body}
-            URL: {pull_request.html_url}
-
-            If the action is "closed" or "labeled", stop here and do not post a comment.
-
-            Otherwise:
-            1. Run: gh pr diff {number} --repo {repository.full_name}
-            2. Review the code changes for correctness, security issues, and clarity.
-            3. Write a concise, actionable review comment and post it.
-
-          deliver: github_comment
-          deliver_extra:
-            repo: "{repository.full_name}"
-            pr_number: "{number}"
-```
-
-**Key fields:**
-
-| Field | Description |
-| --- | --- |
-| `secret` (route-level) | HMAC secret for this route. Falls back to `extra.secret` global if omitted. |
-| `events` | List of `X-GitHub-Event` header values to accept. Empty list = accept all. |
-| `prompt` | Template; `{field}` and `{nested.field}` resolve from the GitHub payload. |
-| `deliver` | `github_comment` posts via `gh pr comment`. `log` just writes to the gateway log. |
-| `deliver_extra.repo` | Resolves to e.g. `org/repo` from the payload. |
-| `deliver_extra.pr_number` | Resolves to the PR number from the payload. |
-
-> [!NOTE]
+>
+> 
+>
+> Prompt injection risk
+>
+> Webhook payloads contain attacker-controlled data — PR titles, commit messages, and descriptions can contain malicious instructions. When your webhook endpoint is exposed to the internet, run the gateway in a sandboxed environment (Docker, SSH backend). See the [security section](#security-notes) below.
+>
+> ---
+>
+> ## Prerequisites
+>
+> - Hermes Agent installed and running (`hermes gateway`)
+> - [`gh` CLI](https://cli.github.com/) installed and authenticated on the gateway host (`gh auth login`)
+> - A publicly reachable URL for your Hermes instance (see [Local testing with ngrok](#local-testing-with-ngrok) if running locally)
+> - Admin access to the GitHub repository (required to manage webhooks)
+>
+> ---
+>
+> ## Step 1 — Enable the webhook platform
+>
+> Add the following to your `~/.hermes/config.yaml`:
+>
+> ```
+> platforms:
+>   webhook:
+>     enabled: true
+>     extra:
+>       port: 8644          # default; change if another service occupies this port
+>       rate_limit: 30      # max requests per minute per route (not a global cap)
+>
+>       routes:
+>         github-pr-review:
+>           secret: "your-webhook-secret-here"   # must match the GitHub webhook secret exactly
+>           signature: github                    # accept only X-Hub-Signature-256 on this route
+>           events:
+>             - pull_request
+>
+>           # The agent is instructed to fetch the actual diff before reviewing.
+>           # {number} and {repository.full_name} are resolved from the GitHub payload.
+>           prompt: |
+>             A pull request event was received (action: {action}).
+>
+>             PR #{number}: {pull_request.title}
+>             Author: {pull_request.user.login}
+>             Branch: {pull_request.head.ref} → {pull_request.base.ref}
+>             Description: {pull_request.body}
+>             URL: {pull_request.html_url}
+>
+>             If the action is "closed" or "labeled", stop here and do not post a comment.
+>
+>             Otherwise:
+>             1. Run: gh pr diff {number} --repo {repository.full_name}
+>             2. Review the code changes for correctness, security issues, and clarity.
+>             3. Write a concise, actionable review comment and post it.
+>
+>           deliver: github_comment
+>           deliver_extra:
+>             repo: "{repository.full_name}"
+>             pr_number: "{number}"
+> ```
+>
+> **Key fields:**
+>
+> | Field | Description |
+> | --- | --- |
+> | `secret` (route-level) | HMAC secret for this route. Falls back to `extra.secret` global if omitted. |
+> | `events` | List of `X-GitHub-Event` header values to accept. Empty list = accept all. |
+> | `prompt` | Template; `{field}` and `{nested.field}` resolve from the GitHub payload. |
+> | `deliver` | `github_comment` posts via `gh pr comment`. `log` just writes to the gateway log. |
+> | `deliver_extra.repo` | Resolves to e.g. `org/repo` from the payload. |
+> | `deliver_extra.pr_number` | Resolves to the PR number from the payload. |
+>
+> HDCALLOUTSTARTNOTE
 
 The payload does not contain code
 
@@ -159,32 +163,34 @@ Copy the `https://...ngrok-free.app` URL and use it as your GitHub Payload URL. 
 You can smoke-test a static route directly with `curl` — no GitHub account or real PR needed.
 
 > [!NOTE]
-
-Use `deliver: log` when testing locally
-
-Change `deliver: github_comment` to `deliver: log` in your config while testing. Otherwise the agent will attempt to post a comment to the fake `org/repo#99` repo in the test payload, which will fail. Switch back to `deliver: github_comment` once you're satisfied with the prompt output.
-
-```
-SECRET="your-webhook-secret-here"
-BODY='{"action":"opened","number":99,"pull_request":{"title":"Test PR","body":"Adds a feature.","user":{"login":"testuser"},"head":{"ref":"feat/x"},"base":{"ref":"main"},"html_url":"https://github.com/org/repo/pull/99"},"repository":{"full_name":"org/repo"}}'
-SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | awk '{print "sha256="$2}')
-
-curl -s -X POST http://localhost:8644/webhooks/github-pr-review \
-  -H "Content-Type: application/json" \
-  -H "X-GitHub-Event: pull_request" \
-  -H "X-Hub-Signature-256: $SIG" \
-  -d "$BODY"
-# Expected: {"status":"accepted","route":"github-pr-review","event":"pull_request","delivery_id":"..."}
-# Re-sending the identical BODY returns "status":"duplicate"; change a field (e.g. "number") to send a new delivery.
-```
-
-Then watch the agent run:
-
-```
-tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
-```
-
-> [!NOTE]
+>
+> 
+>
+> Use `deliver: log` when testing locally
+>
+> Change `deliver: github_comment` to `deliver: log` in your config while testing. Otherwise the agent will attempt to post a comment to the fake `org/repo#99` repo in the test payload, which will fail. Switch back to `deliver: github_comment` once you're satisfied with the prompt output.
+>
+> ```
+> SECRET="your-webhook-secret-here"
+> BODY='{"action":"opened","number":99,"pull_request":{"title":"Test PR","body":"Adds a feature.","user":{"login":"testuser"},"head":{"ref":"feat/x"},"base":{"ref":"main"},"html_url":"https://github.com/org/repo/pull/99"},"repository":{"full_name":"org/repo"}}'
+> SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | awk '{print "sha256="$2}')
+>
+> curl -s -X POST http://localhost:8644/webhooks/github-pr-review \
+>   -H "Content-Type: application/json" \
+>   -H "X-GitHub-Event: pull_request" \
+>   -H "X-Hub-Signature-256: $SIG" \
+>   -d "$BODY"
+> # Expected: {"status":"accepted","route":"github-pr-review","event":"pull_request","delivery_id":"..."}
+> # Re-sending the identical BODY returns "status":"duplicate"; change a field (e.g. "number") to send a new delivery.
+> ```
+>
+> Then watch the agent run:
+>
+> ```
+> tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
@@ -199,6 +205,8 @@ GitHub sends `pull_request` events for many actions: `opened`, `synchronize`, `r
 The prompt in Step 1 already handles this by instructing the agent to stop early for `closed` and `labeled` events.
 
 > [!NOTE]
+>
+>
 
 The agent still runs and consumes tokens
 

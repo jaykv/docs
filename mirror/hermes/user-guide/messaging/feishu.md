@@ -19,6 +19,8 @@ Plugins are installed per agent; use `hermes -p <profile> plugins install feishu
 Every name stays the same: the `FEISHU_*` environment variables (`FEISHU_APP_ID`, `FEISHU_APP_SECRET`, `FEISHU_DOMAIN`, `FEISHU_CONNECTION_MODE`, `FEISHU_ENCRYPT_KEY`, `FEISHU_VERIFICATION_TOKEN`, `FEISHU_HOME_CHANNEL`, ...), the `platforms.feishu` block in `config.yaml`, `feishu_comment_rules.json`, the `feishu_doc` / `feishu_drive` toolsets and the tool names.
 
 > [!NOTE]
+>
+>
 
 Upgrading from a release that bundled Feishu / Lark
 

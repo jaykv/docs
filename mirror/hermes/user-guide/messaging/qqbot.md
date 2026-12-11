@@ -19,6 +19,8 @@ Plugins are installed per agent; use `hermes -p <profile> plugins install qqbot`
 Every name stays the same: the `QQ_*` / `QQBOT_*` environment variables (`QQ_APP_ID`, `QQ_CLIENT_SECRET`, `QQ_ALLOWED_USERS`, `QQBOT_HOME_CHANNEL`, ...), the `platforms.qqbot` block in `config.yaml`, the `qqbot` platform name and the `hermes-qqbot` toolset (it resolves again once the plugin registers the platform).
 
 > [!NOTE]
+>
+>
 
 Upgrading from a release that bundled QQ Bot
 

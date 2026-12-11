@@ -5,24 +5,26 @@ Messaging PlatformsChinese platforms
 # WeCom Callback (Self-Built App)
 
 > [!NOTE]
-
-Hermes Labs plugin
-
-WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome.
-
-The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of Hermes core. It ships in the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](/docs/user-guide/messaging/wecom) mode; the plugin carries the full setup guide.
-
-## Install
-
-```
-hermes plugins install wecom
-```
-
-Answer yes when it asks to enable the plugin (or add `--enable`). Plugins are installed per agent; use `hermes -p <profile> plugins install wecom` for another agent. Restart the gateway afterwards so it serves the platform.
-
-Every name stays the same: the `WECOM_CALLBACK_*` environment variables (`WECOM_CALLBACK_CORP_ID`, `WECOM_CALLBACK_CORP_SECRET`, `WECOM_CALLBACK_AGENT_ID`, `WECOM_CALLBACK_TOKEN`, `WECOM_CALLBACK_ENCODING_AES_KEY`, `WECOM_CALLBACK_HOST`, `WECOM_CALLBACK_PORT`, `WECOM_CALLBACK_ALLOWED_USERS`, ...), the `platforms.wecom_callback` block in `config.yaml` (`extra.corp_id`, `extra.apps` for multi-corp routing, `extra.port`, ...) and the `hermes-wecom-callback` toolset name. The callback listener still defaults to port 8645.
-
-> [!NOTE]
+>
+> 
+>
+> Hermes Labs plugin
+>
+> WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward. Fixes from the community are welcome.
+>
+> The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of Hermes core. It ships in the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](/docs/user-guide/messaging/wecom) mode; the plugin carries the full setup guide.
+>
+> ## Install
+>
+> ```
+> hermes plugins install wecom
+> ```
+>
+> Answer yes when it asks to enable the plugin (or add `--enable`). Plugins are installed per agent; use `hermes -p <profile> plugins install wecom` for another agent. Restart the gateway afterwards so it serves the platform.
+>
+> Every name stays the same: the `WECOM_CALLBACK_*` environment variables (`WECOM_CALLBACK_CORP_ID`, `WECOM_CALLBACK_CORP_SECRET`, `WECOM_CALLBACK_AGENT_ID`, `WECOM_CALLBACK_TOKEN`, `WECOM_CALLBACK_ENCODING_AES_KEY`, `WECOM_CALLBACK_HOST`, `WECOM_CALLBACK_PORT`, `WECOM_CALLBACK_ALLOWED_USERS`, ...), the `platforms.wecom_callback` block in `config.yaml` (`extra.corp_id`, `extra.apps` for multi-corp routing, `extra.port`, ...) and the `hermes-wecom-callback` toolset name. The callback listener still defaults to port 8645.
+>
+> HDCALLOUTSTARTNOTE
 
 Upgrading from a release that bundled WeCom
 

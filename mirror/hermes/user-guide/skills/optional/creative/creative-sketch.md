@@ -22,6 +22,8 @@ Throwaway HTML mockups: 2-3 design variants to compare.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

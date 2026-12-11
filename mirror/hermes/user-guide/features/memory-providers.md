@@ -44,106 +44,112 @@ Everything Hermes hands a provider (turns, the transcript including tool output,
 ### Honcho
 
 > [!NOTE]
-
-Plugin catalog
-
-Honcho is maintained by [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. It is the same provider that used to ship in-tree: tools, config files and the `hermes honcho` commands are unchanged.
-
-AI-native cross-session user modeling with dialectic reasoning, session-scoped context injection, semantic search, and persistent conclusions. Base context now includes the session summary alongside user representation and peer cards, giving the agent awareness of what has already been discussed.
-
-|  |  |
-| --- | --- |
-| **Best for** | Multi-agent systems with cross-session context, user-agent alignment |
-| **Requires** | `hermes plugins install honcho` (installs the `honcho-ai` SDK with it); [API key](https://app.honcho.dev) or self-hosted instance |
-| **Data storage** | Honcho Cloud or self-hosted |
-| **Cost** | Honcho pricing (cloud) / free (self-hosted) |
-
-**Tools (5):** `honcho_profile` (read/update peer card), `honcho_search` (semantic search), `honcho_context` (session context — summary, representation, card, messages), `honcho_reasoning` (LLM-synthesized), `honcho_conclude` (create/delete conclusions)
-
-**Architecture:** Two-layer context injection — a base layer (session summary + representation + peer card, refreshed on `contextCadence`) plus a dialectic supplement (LLM reasoning, refreshed on `dialecticCadence`). The dialectic automatically selects cold-start prompts (general user facts) vs. warm prompts (session-scoped context) based on whether base context exists.
-
-**Three orthogonal config knobs** control cost and depth independently:
-
-- `contextCadence` — how often the base layer refreshes (API call frequency)
-- `dialecticCadence` — how often the dialectic LLM fires (LLM call frequency)
-- `dialecticDepth` — how many `.chat()` passes per dialectic invocation (1–3, depth of reasoning)
-
-The auto-injected dialectic also scales its reasoning level by query length (longer query → deeper reasoning, capped at `reasoningLevelCap`); see [Query-Adaptive Reasoning Level](/docs/user-guide/features/honcho#query-adaptive-reasoning-level).
-
-**Setup Wizard:**
-
-```
-hermes plugins install honcho   # from the plugin catalog
-hermes memory setup             # select "honcho" — runs the Honcho-specific post-setup
-```
-
-The legacy `hermes honcho setup` command still works (it now redirects to `hermes memory setup`), but is only registered after Honcho is selected as the active memory provider.
-
-**Headless / remote machines:** for cloud auth on a box without a browser (SSH, remote VM), pick **device** at the wizard's auth-method prompt. The CLI prints a short code and a verification link; open the link in a browser on any other machine, approve, and setup completes — no API key copy-paste. The wizard defaults to this option automatically when it detects no usable local browser.
-
-**Config:** `$HERMES_HOME/honcho.json` (agent-local) or `~/.honcho/config.json` (global). Resolution order: `$HERMES_HOME/honcho.json` > `~/.hermes/honcho.json` > `~/.honcho/config.json`. See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and the [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/hermes).
-
-Full config reference
-
-| Key | Default | Description |
-| --- | --- | --- |
-| `apiKey` | -- | API key from [app.honcho.dev](https://app.honcho.dev) |
-| `baseUrl` | -- | Base URL for self-hosted Honcho |
-| `peerName` | -- | User peer identity |
-| `aiPeer` | host key | AI peer identity (one per agent) |
-| `workspace` | host key | Shared workspace ID |
-| `contextTokens` | `null` (uncapped) | Token budget for auto-injected context per turn. Truncates at word boundaries |
-| `contextCadence` | `1` | Minimum turns between `context()` API calls (base layer refresh) |
-| `dialecticCadence` | `2` | Minimum turns between `peer.chat()` LLM calls. Recommended 1–5. Only applies to `hybrid`/`context` modes |
-| `dialecticDepth` | `1` | Number of `.chat()` passes per dialectic invocation. Clamped 1–3. Pass 0: cold/warm prompt, pass 1: self-audit, pass 2: reconciliation |
-| `dialecticDepthLevels` | `null` | Optional array of reasoning levels per pass, e.g. `["minimal", "low", "medium"]`. Overrides proportional defaults |
-| `dialecticReasoningLevel` | `'low'` | Base reasoning level: `minimal`, `low`, `medium`, `high`, `max` |
-| `dialecticDynamic` | `true` | When `true`, model can override reasoning level per-call via tool param |
-| `dialecticMaxChars` | `600` | Max chars of dialectic result injected into system prompt |
-| `recallMode` | `'hybrid'` | `hybrid` (auto-inject + tools), `context` (inject only), `tools` (tools only) |
-| `writeFrequency` | `'async'` | When to flush messages: `async` (background thread), `turn` (sync), `session` (batch on end), or integer N |
-| `saveMessages` | `true` | Whether to persist messages to Honcho API |
-| `observationMode` | `'directional'` | `directional` (all on) or `unified` (shared pool). Override with `observation` object |
-| `messageMaxChars` | `25000` | Max chars per message (chunked if exceeded) |
-| `dialecticMaxInputChars` | `10000` | Max chars for dialectic query input to `peer.chat()` |
-| `sessionStrategy` | `'per-directory'` | `per-directory`, `per-repo`, `per-session`, `global` |
-| `pinUserPeer` | `false` | Gateway only. When `true`, every non-agent gateway user collapses to `peerName`; the pin overrides all aliases |
-| `userPeerAliases` | `{}` | Gateway only. Maps runtime IDs to peers (`{"7654321": "alice"}`). Many-to-one |
-| `runtimePeerPrefix` | `""` | Gateway only. Namespaces unknown runtime IDs (`telegram_7654321`) when no alias matches |
-
-Minimal honcho.json (cloud)
-
-```
-{
-  "apiKey": "your-key-from-app.honcho.dev",
-  "hosts": {
-    "hermes": {
-      "enabled": true,
-      "aiPeer": "hermes",
-      "peerName": "your-name",
-      "workspace": "hermes"
-    }
-  }
-}
-```
-
-Minimal honcho.json (self-hosted)
-
-```
-{
-  "baseUrl": "http://localhost:8000",
-  "hosts": {
-    "hermes": {
-      "enabled": true,
-      "aiPeer": "hermes",
-      "peerName": "your-name",
-      "workspace": "hermes"
-    }
-  }
-}
-```
-
-> [!NOTE]
+>
+> 
+>
+> Plugin catalog
+>
+> Honcho is maintained by [Plastic Labs](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. It is the same provider that used to ship in-tree: tools, config files and the `hermes honcho` commands are unchanged.
+>
+> AI-native cross-session user modeling with dialectic reasoning, session-scoped context injection, semantic search, and persistent conclusions. Base context now includes the session summary alongside user representation and peer cards, giving the agent awareness of what has already been discussed.
+>
+> |  |  |
+> | --- | --- |
+> | **Best for** | Multi-agent systems with cross-session context, user-agent alignment |
+> | **Requires** | `hermes plugins install honcho` (installs the `honcho-ai` SDK with it); [API key](https://app.honcho.dev) or self-hosted instance |
+> | **Data storage** | Honcho Cloud or self-hosted |
+> | **Cost** | Honcho pricing (cloud) / free (self-hosted) |
+>
+> **Tools (5):** `honcho_profile` (read/update peer card), `honcho_search` (semantic search), `honcho_context` (session context — summary, representation, card, messages), `honcho_reasoning` (LLM-synthesized), `honcho_conclude` (create/delete conclusions)
+>
+> **Architecture:** Two-layer context injection — a base layer (session summary + representation + peer card, refreshed on `contextCadence`) plus a dialectic supplement (LLM reasoning, refreshed on `dialecticCadence`). The dialectic automatically selects cold-start prompts (general user facts) vs. warm prompts (session-scoped context) based on whether base context exists.
+>
+> **Three orthogonal config knobs** control cost and depth independently:
+>
+> - `contextCadence` — how often the base layer refreshes (API call frequency)
+> - `dialecticCadence` — how often the dialectic LLM fires (LLM call frequency)
+> - `dialecticDepth` — how many `.chat()` passes per dialectic invocation (1–3, depth of reasoning)
+>
+> The auto-injected dialectic also scales its reasoning level by query length (longer query → deeper reasoning, capped at `reasoningLevelCap`); see [Query-Adaptive Reasoning Level](/docs/user-guide/features/honcho#query-adaptive-reasoning-level).
+>
+> **Setup Wizard:**
+>
+> ```
+> hermes plugins install honcho   # from the plugin catalog
+> hermes memory setup             # select "honcho" — runs the Honcho-specific post-setup
+> ```
+>
+> The legacy `hermes honcho setup` command still works (it now redirects to `hermes memory setup`), but is only registered after Honcho is selected as the active memory provider.
+>
+> **Headless / remote machines:** for cloud auth on a box without a browser (SSH, remote VM), pick **device** at the wizard's auth-method prompt. The CLI prints a short code and a verification link; open the link in a browser on any other machine, approve, and setup completes — no API key copy-paste. The wizard defaults to this option automatically when it detects no usable local browser.
+>
+> **Config:** `$HERMES_HOME/honcho.json` (agent-local) or `~/.honcho/config.json` (global). Resolution order: `$HERMES_HOME/honcho.json` > `~/.hermes/honcho.json` > `~/.honcho/config.json`. See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and the [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/hermes).
+>
+> Full config reference
+>
+> | Key | Default | Description |
+> | --- | --- | --- |
+> | `apiKey` | -- | API key from [app.honcho.dev](https://app.honcho.dev) |
+> | `baseUrl` | -- | Base URL for self-hosted Honcho |
+> | `peerName` | -- | User peer identity |
+> | `aiPeer` | host key | AI peer identity (one per agent) |
+> | `workspace` | host key | Shared workspace ID |
+> | `contextTokens` | `null` (uncapped) | Token budget for auto-injected context per turn. Truncates at word boundaries |
+> | `contextCadence` | `1` | Minimum turns between `context()` API calls (base layer refresh) |
+> | `dialecticCadence` | `2` | Minimum turns between `peer.chat()` LLM calls. Recommended 1–5. Only applies to `hybrid`/`context` modes |
+> | `dialecticDepth` | `1` | Number of `.chat()` passes per dialectic invocation. Clamped 1–3. Pass 0: cold/warm prompt, pass 1: self-audit, pass 2: reconciliation |
+> | `dialecticDepthLevels` | `null` | Optional array of reasoning levels per pass, e.g. `["minimal", "low", "medium"]`. Overrides proportional defaults |
+> | `dialecticReasoningLevel` | `'low'` | Base reasoning level: `minimal`, `low`, `medium`, `high`, `max` |
+> | `dialecticDynamic` | `true` | When `true`, model can override reasoning level per-call via tool param |
+> | `dialecticMaxChars` | `600` | Max chars of dialectic result injected into system prompt |
+> | `recallMode` | `'hybrid'` | `hybrid` (auto-inject + tools), `context` (inject only), `tools` (tools only) |
+> | `writeFrequency` | `'async'` | When to flush messages: `async` (background thread), `turn` (sync), `session` (batch on end), or integer N |
+> | `saveMessages` | `true` | Whether to persist messages to Honcho API |
+> | `observationMode` | `'directional'` | `directional` (all on) or `unified` (shared pool). Override with `observation` object |
+> | `messageMaxChars` | `25000` | Max chars per message (chunked if exceeded) |
+> | `dialecticMaxInputChars` | `10000` | Max chars for dialectic query input to `peer.chat()` |
+> | `sessionStrategy` | `'per-directory'` | `per-directory`, `per-repo`, `per-session`, `global` |
+> | `pinUserPeer` | `false` | Gateway only. When `true`, every non-agent gateway user collapses to `peerName`; the pin overrides all aliases |
+> | `userPeerAliases` | `{}` | Gateway only. Maps runtime IDs to peers (`{"7654321": "alice"}`). Many-to-one |
+> | `runtimePeerPrefix` | `""` | Gateway only. Namespaces unknown runtime IDs (`telegram_7654321`) when no alias matches |
+>
+>
+> Minimal honcho.json (cloud)
+>
+>
+> ```
+> {
+>   "apiKey": "your-key-from-app.honcho.dev",
+>   "hosts": {
+>     "hermes": {
+>       "enabled": true,
+>       "aiPeer": "hermes",
+>       "peerName": "your-name",
+>       "workspace": "hermes"
+>     }
+>   }
+> }
+> ```
+>
+>
+> Minimal honcho.json (self-hosted)
+>
+>
+> ```
+> {
+>   "baseUrl": "http://localhost:8000",
+>   "hosts": {
+>     "hermes": {
+>       "enabled": true,
+>       "aiPeer": "hermes",
+>       "peerName": "your-name",
+>       "workspace": "hermes"
+>     }
+>   }
+> }
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 Migrating from `hermes honcho`
 
@@ -284,103 +290,105 @@ Earlier Hermes releases shipped Honcho in-tree. If an agent still has `memory.pr
 ### OpenViking
 
 > [!NOTE]
-
-Plugin catalog
-
-OpenViking is maintained by Volcengine and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Source: [volcengine/OpenViking — examples/hermes-plugin](https://github.com/volcengine/OpenViking/tree/main/examples/hermes-plugin). Existing setups are migrated automatically — see [Migrating from bundled OpenViking](#migrating-from-bundled-openviking).
-
-Context database by Volcengine (ByteDance) with filesystem-style knowledge hierarchy, tiered retrieval, and automatic memory extraction into 6 categories.
-
-|  |  |
-| --- | --- |
-| **Best for** | Self-hosted knowledge management with structured browsing |
-| **Requires** | `hermes plugins install openviking`; OpenViking initialized, validated, and running |
-| **Data storage** | Self-hosted (local or cloud) |
-| **Cost** | Free (open-source, AGPL-3.0) |
-
-**Tools (6):** `viking_search` (semantic search), `viking_read` (tiered: abstract/overview/full), `viking_browse` (filesystem navigation), `viking_remember` (store facts), `viking_forget` (delete a memory file by exact `viking://` URI), `viking_add_resource` (ingest URLs/docs)
-
-**Setup:**
-
-```
-# Prepare OpenViking first
-openviking-server init
-openviking-server doctor
-openviking-server
-
-# Then install and configure the Hermes plugin
-hermes plugins install openviking
-hermes memory setup    # select "openviking"
-# Or manually:
-hermes config set memory.provider openviking
-```
-
-`hermes memory setup` can reuse or copy connection values from
-`~/.openviking/ovcli.conf`. Manual setup uses the active agent's `.env` file;
-for the default agent that is `~/.hermes/.env`, and for named agents use
-`~/.hermes/profiles/<profile>/.env`.
-
-```
-OPENVIKING_ENDPOINT=http://127.0.0.1:1933
-# OPENVIKING_API_KEY=...
-# OPENVIKING_ACCOUNT=default
-# OPENVIKING_USER=default
-```
-
-OpenViking server settings live in `ov.conf` (`--config`,
-`OPENVIKING_CONFIG_FILE`, or `~/.openviking/ov.conf`). Client connection values
-live in `ovcli.conf` (`OPENVIKING_CLI_CONFIG_FILE` or
-`~/.openviking/ovcli.conf`).
-
-When the endpoint is local and nothing is listening, the plugin starts
-`openviking-server` in the background. At the cataloged version that server
-inherits the full Hermes process environment (minus `PYTHONPATH`), including
-any bot, gateway or relay tokens set there. If that matters to you, start
-`openviking-server` yourself before Hermes so the plugin never spawns it.
-The fix is tracked upstream in
-[volcengine/OpenViking#5553](https://github.com/volcengine/OpenViking/pull/5553).
-
-**Key features:**
-
-- Tiered context loading: L0 (~100 tokens) → L1 (~2k) → L2 (full)
-- Automatic memory extraction on session commit (profile, preferences, entities, events, cases, patterns)
-- `viking://` URI scheme for hierarchical knowledge browsing
-
-`OPENVIKING_ACCOUNT` and `OPENVIKING_USER` are used for local/trusted mode.
-Peer identity is optional. By default, Hermes sends no peer ID and writes
-explicit memories to `viking://user/<user>/memories/...`. Setup does not ask
-for a peer ID. For separate assistant context, set
-`memory.openviking.agent: work-assistant` in `config.yaml`.
-
-Existing non-empty peer settings keep their peer-scoped writes and recall.
-This includes `OPENVIKING_AGENT` and `actor_peer_id` or legacy `agent_id` in a
-linked OpenViking config. Existing memories are not moved or deleted.
-With no peer ID, default search covers user memory and existing peer memories
-under the same OpenViking user. Old peer memories remain searchable at their
-existing paths. Ranking and result limits determine which memories are returned.
-Set `memory.openviking.agent: hermes` to restore the old peer-scoped writes.
-Memories written at user scope before this change stay there and remain
-searchable. The setting changes future writes, not existing memory locations.
-
-Hermes sends `User-Agent: openviking-memory-hermes/<version>` on OpenViking
-requests. This standard harness identifier contains no per-user identifier and
-does not add a separate request.
-
-### Migrating from bundled OpenViking
-
-OpenViking used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: openviking`, there is nothing to do for most users:
-
-- `hermes update` installs the catalog plugin into every agent home that names the provider.
-- If the plugin is still missing on the first agent start (`hermes chat`, the gateway, Desktop), Hermes installs it and tells you it did.
-- With `security.allow_lazy_installs: false` the agent-start path does not install anything; it prints the exact `hermes plugins install openviking` command instead.
-
-`memory.provider`, `memory.openviking.*`, the `OPENVIKING_*` keys in `.env`, `~/.openviking/` and the memories on your OpenViking server are untouched. Verify with `hermes memory status` and `hermes plugins list`.
-
----
-
-### Mem0
-
-> [!NOTE]
+>
+> 
+>
+> Plugin catalog
+>
+> OpenViking is maintained by Volcengine and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Source: [volcengine/OpenViking — examples/hermes-plugin](https://github.com/volcengine/OpenViking/tree/main/examples/hermes-plugin). Existing setups are migrated automatically — see [Migrating from bundled OpenViking](#migrating-from-bundled-openviking).
+>
+> Context database by Volcengine (ByteDance) with filesystem-style knowledge hierarchy, tiered retrieval, and automatic memory extraction into 6 categories.
+>
+> |  |  |
+> | --- | --- |
+> | **Best for** | Self-hosted knowledge management with structured browsing |
+> | **Requires** | `hermes plugins install openviking`; OpenViking initialized, validated, and running |
+> | **Data storage** | Self-hosted (local or cloud) |
+> | **Cost** | Free (open-source, AGPL-3.0) |
+>
+> **Tools (6):** `viking_search` (semantic search), `viking_read` (tiered: abstract/overview/full), `viking_browse` (filesystem navigation), `viking_remember` (store facts), `viking_forget` (delete a memory file by exact `viking://` URI), `viking_add_resource` (ingest URLs/docs)
+>
+> **Setup:**
+>
+> ```
+> # Prepare OpenViking first
+> openviking-server init
+> openviking-server doctor
+> openviking-server
+>
+> # Then install and configure the Hermes plugin
+> hermes plugins install openviking
+> hermes memory setup    # select "openviking"
+> # Or manually:
+> hermes config set memory.provider openviking
+> ```
+>
+> `hermes memory setup` can reuse or copy connection values from
+> `~/.openviking/ovcli.conf`. Manual setup uses the active agent's `.env` file;
+> for the default agent that is `~/.hermes/.env`, and for named agents use
+> `~/.hermes/profiles/<profile>/.env`.
+>
+> ```
+> OPENVIKING_ENDPOINT=http://127.0.0.1:1933
+> # OPENVIKING_API_KEY=...
+> # OPENVIKING_ACCOUNT=default
+> # OPENVIKING_USER=default
+> ```
+>
+> OpenViking server settings live in `ov.conf` (`--config`,
+> `OPENVIKING_CONFIG_FILE`, or `~/.openviking/ov.conf`). Client connection values
+> live in `ovcli.conf` (`OPENVIKING_CLI_CONFIG_FILE` or
+> `~/.openviking/ovcli.conf`).
+>
+> When the endpoint is local and nothing is listening, the plugin starts
+> `openviking-server` in the background. At the cataloged version that server
+> inherits the full Hermes process environment (minus `PYTHONPATH`), including
+> any bot, gateway or relay tokens set there. If that matters to you, start
+> `openviking-server` yourself before Hermes so the plugin never spawns it.
+> The fix is tracked upstream in
+> [volcengine/OpenViking#5553](https://github.com/volcengine/OpenViking/pull/5553).
+>
+> **Key features:**
+>
+> - Tiered context loading: L0 (~100 tokens) → L1 (~2k) → L2 (full)
+> - Automatic memory extraction on session commit (profile, preferences, entities, events, cases, patterns)
+> - `viking://` URI scheme for hierarchical knowledge browsing
+>
+> `OPENVIKING_ACCOUNT` and `OPENVIKING_USER` are used for local/trusted mode.
+> Peer identity is optional. By default, Hermes sends no peer ID and writes
+> explicit memories to `viking://user/<user>/memories/...`. Setup does not ask
+> for a peer ID. For separate assistant context, set
+> `memory.openviking.agent: work-assistant` in `config.yaml`.
+>
+> Existing non-empty peer settings keep their peer-scoped writes and recall.
+> This includes `OPENVIKING_AGENT` and `actor_peer_id` or legacy `agent_id` in a
+> linked OpenViking config. Existing memories are not moved or deleted.
+> With no peer ID, default search covers user memory and existing peer memories
+> under the same OpenViking user. Old peer memories remain searchable at their
+> existing paths. Ranking and result limits determine which memories are returned.
+> Set `memory.openviking.agent: hermes` to restore the old peer-scoped writes.
+> Memories written at user scope before this change stay there and remain
+> searchable. The setting changes future writes, not existing memory locations.
+>
+> Hermes sends `User-Agent: openviking-memory-hermes/<version>` on OpenViking
+> requests. This standard harness identifier contains no per-user identifier and
+> does not add a separate request.
+>
+> ### Migrating from bundled OpenViking
+>
+> OpenViking used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: openviking`, there is nothing to do for most users:
+>
+> - `hermes update` installs the catalog plugin into every agent home that names the provider.
+> - If the plugin is still missing on the first agent start (`hermes chat`, the gateway, Desktop), Hermes installs it and tells you it did.
+> - With `security.allow_lazy_installs: false` the agent-start path does not install anything; it prints the exact `hermes plugins install openviking` command instead.
+>
+> `memory.provider`, `memory.openviking.*`, the `OPENVIKING_*` keys in `.env`, `~/.openviking/` and the memories on your OpenViking server are untouched. Verify with `hermes memory status` and `hermes plugins list`.
+>
+> ---
+>
+> ### Mem0
+>
+> HDCALLOUTSTARTNOTE
 
 Plugin catalog
 
@@ -483,68 +491,70 @@ Mem0 used to ship inside the Hermes tree (and as the `hermes-agent[mem0]` pip ex
 ### Hindsight
 
 > [!NOTE]
-
-Plugin catalog
-
-Hindsight is maintained by [vectorize-io](https://github.com/vectorize-io/hindsight) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Setup details live in the upstream docs: [hindsight.vectorize.io/sdks/integrations/hermes](https://hindsight.vectorize.io/sdks/integrations/hermes).
-
-Long-term memory with knowledge graph, entity resolution, and multi-strategy retrieval. The `hindsight_reflect` tool provides cross-memory synthesis that no other provider offers. Automatically retains full conversation turns (including tool calls) with session-level document tracking.
-
-|  |  |
-| --- | --- |
-| **Best for** | Knowledge graph-based recall with entity relationships |
-| **Requires** | `hermes plugins install hindsight`. Cloud: API key from [ui.hindsight.vectorize.io](https://ui.hindsight.vectorize.io). Local: LLM API key (OpenAI, Groq, OpenRouter, etc.) |
-| **Data storage** | Hindsight Cloud, local embedded PostgreSQL, or an external local Hindsight server |
-| **Cost** | Hindsight pricing (cloud) or free (local) |
-
-**Tools:** `hindsight_retain` (store with entity extraction), `hindsight_recall` (multi-strategy search), `hindsight_reflect` (cross-memory synthesis)
-
-**Setup:**
-
-```
-hermes plugins install hindsight   # from the plugin catalog; answer "Use 'hindsight' as the memory provider now?"
-hermes memory setup                # select "hindsight"
-# Or manually:
-hermes config set memory.provider hindsight
-echo "HINDSIGHT_API_KEY=your-key" >> ~/.hermes/.env
-```
-
-The plugin lands in `~/.hermes/plugins/hindsight/` (per agent home). A memory provider is activated by `memory.provider` in `config.yaml`, not `plugins.enabled`: accepting the install prompt (or passing `--enable`) sets it, and declining leaves it unchanged so `hermes memory setup` can pick it later. `hermes plugins enable hindsight` does not activate a memory provider. `hermes memory setup`, `hermes memory status`, `hermes plugins list` and the dashboard Memory settings all work with the catalog-installed plugin. In local embedded mode the plugin installs `hindsight-all` on first use through Hermes' lazy-install path, which honours `security.allow_lazy_installs`.
-
-**Local mode UI:** `hindsight-embed -p hermes ui start`
-
-**Config:** `$HERMES_HOME/hindsight/config.json`
-
-| Key | Default | Description |
-| --- | --- | --- |
-| `mode` | `cloud` | `cloud`, `local_embedded`, or `local_external` |
-| `bank_id` | `hermes` | Memory bank identifier |
-| `recall_budget` | `mid` | Recall thoroughness: `low` / `mid` / `high` |
-| `memory_mode` | `hybrid` | `hybrid` (context + tools), `context` (auto-inject only), `tools` (tools only) |
-| `auto_retain` | `true` | Automatically retain conversation turns |
-| `auto_recall` | `true` | Automatically recall memories before each turn |
-| `retain_async` | `true` | Process retain asynchronously on the server |
-| `retain_context` | `conversation between Hermes Agent and the User` | Context label for retained memories |
-| `retain_tags` | — | Default tags applied to retained memories; merged with per-call tool tags |
-| `retain_source` | — | Optional `metadata.source` attached to retained memories |
-| `retain_user_prefix` | `User` | Label used before user turns in auto-retained transcripts |
-| `retain_assistant_prefix` | `Assistant` | Label used before assistant turns in auto-retained transcripts |
-| `recall_tags` | — | Tags to filter on recall |
-
-See the [upstream Hermes integration docs](https://hindsight.vectorize.io/sdks/integrations/hermes) for the full configuration reference.
-
-#### Migrating from bundled Hindsight
-
-Hindsight used to ship inside the Hermes tree (and as the `hermes-agent[hindsight]` pip extra). If your `config.yaml` already has `memory.provider: hindsight`, there is nothing to do for most users:
-
-- `hermes update` installs the catalog plugin into every agent home that names the provider. Each line names the agent it is about. In a terminal it asks before preparing the plugin's Python dependencies; when several agents use the provider, the questions are asked once and the answers apply to all of them. Without a terminal (the Desktop app, a script, a service) nobody can answer, so each agent prepares them unattended when its `security.allow_lazy_installs` is on (the default); an agent with it off gets the exact `hermes -p <profile> plugins install hindsight` command instead, and the other agents still migrate.
-- If the plugin is still missing on the first agent start (`hermes chat`, Desktop, the gateway, …), Hermes installs it, dependencies included, and shows `` ✓ Memory provider 'hindsight' moved out of core — installed its plugin from the catalog (memory.provider and your stored memories are unchanged; check its settings with `hermes memory status`). `` Messaging platforms get the line with the first reply.
-- When the agent-start install cannot happen, you see why instead of silently running without external memory: with `security.allow_lazy_installs: false` the warning names the install command for that agent; offline or declined installs show the error and the same command. After a failed attempt, agent starts in the next hour skip the install and only repeat the command; `hermes update` always retries.
-- Agent start never asks a question (the chat prompt owns the terminal). A catalog provider that never shipped with Hermes (for example `mnemosyne`) is therefore not installed on agent start: the warning names `hermes plugins install <name>` for that agent, or install it from the dashboard/Desktop Plugins page.
-
-What changes on disk: the plugin appears in `~/.hermes/plugins/hindsight/` and `config.yaml` gains `plugins.enabled: [hindsight]`. `memory.provider`, `$HERMES_HOME/hindsight/config.json`, `HINDSIGHT_API_KEY` in `.env` and your memory bank data are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
-
-> [!NOTE]
+>
+> 
+>
+> Plugin catalog
+>
+> Hindsight is maintained by [vectorize-io](https://github.com/vectorize-io/hindsight) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. Setup details live in the upstream docs: [hindsight.vectorize.io/sdks/integrations/hermes](https://hindsight.vectorize.io/sdks/integrations/hermes).
+>
+> Long-term memory with knowledge graph, entity resolution, and multi-strategy retrieval. The `hindsight_reflect` tool provides cross-memory synthesis that no other provider offers. Automatically retains full conversation turns (including tool calls) with session-level document tracking.
+>
+> |  |  |
+> | --- | --- |
+> | **Best for** | Knowledge graph-based recall with entity relationships |
+> | **Requires** | `hermes plugins install hindsight`. Cloud: API key from [ui.hindsight.vectorize.io](https://ui.hindsight.vectorize.io). Local: LLM API key (OpenAI, Groq, OpenRouter, etc.) |
+> | **Data storage** | Hindsight Cloud, local embedded PostgreSQL, or an external local Hindsight server |
+> | **Cost** | Hindsight pricing (cloud) or free (local) |
+>
+> **Tools:** `hindsight_retain` (store with entity extraction), `hindsight_recall` (multi-strategy search), `hindsight_reflect` (cross-memory synthesis)
+>
+> **Setup:**
+>
+> ```
+> hermes plugins install hindsight   # from the plugin catalog; answer "Use 'hindsight' as the memory provider now?"
+> hermes memory setup                # select "hindsight"
+> # Or manually:
+> hermes config set memory.provider hindsight
+> echo "HINDSIGHT_API_KEY=your-key" >> ~/.hermes/.env
+> ```
+>
+> The plugin lands in `~/.hermes/plugins/hindsight/` (per agent home). A memory provider is activated by `memory.provider` in `config.yaml`, not `plugins.enabled`: accepting the install prompt (or passing `--enable`) sets it, and declining leaves it unchanged so `hermes memory setup` can pick it later. `hermes plugins enable hindsight` does not activate a memory provider. `hermes memory setup`, `hermes memory status`, `hermes plugins list` and the dashboard Memory settings all work with the catalog-installed plugin. In local embedded mode the plugin installs `hindsight-all` on first use through Hermes' lazy-install path, which honours `security.allow_lazy_installs`.
+>
+> **Local mode UI:** `hindsight-embed -p hermes ui start`
+>
+> **Config:** `$HERMES_HOME/hindsight/config.json`
+>
+> | Key | Default | Description |
+> | --- | --- | --- |
+> | `mode` | `cloud` | `cloud`, `local_embedded`, or `local_external` |
+> | `bank_id` | `hermes` | Memory bank identifier |
+> | `recall_budget` | `mid` | Recall thoroughness: `low` / `mid` / `high` |
+> | `memory_mode` | `hybrid` | `hybrid` (context + tools), `context` (auto-inject only), `tools` (tools only) |
+> | `auto_retain` | `true` | Automatically retain conversation turns |
+> | `auto_recall` | `true` | Automatically recall memories before each turn |
+> | `retain_async` | `true` | Process retain asynchronously on the server |
+> | `retain_context` | `conversation between Hermes Agent and the User` | Context label for retained memories |
+> | `retain_tags` | — | Default tags applied to retained memories; merged with per-call tool tags |
+> | `retain_source` | — | Optional `metadata.source` attached to retained memories |
+> | `retain_user_prefix` | `User` | Label used before user turns in auto-retained transcripts |
+> | `retain_assistant_prefix` | `Assistant` | Label used before assistant turns in auto-retained transcripts |
+> | `recall_tags` | — | Tags to filter on recall |
+>
+> See the [upstream Hermes integration docs](https://hindsight.vectorize.io/sdks/integrations/hermes) for the full configuration reference.
+>
+> #### Migrating from bundled Hindsight
+>
+> Hindsight used to ship inside the Hermes tree (and as the `hermes-agent[hindsight]` pip extra). If your `config.yaml` already has `memory.provider: hindsight`, there is nothing to do for most users:
+>
+> - `hermes update` installs the catalog plugin into every agent home that names the provider. Each line names the agent it is about. In a terminal it asks before preparing the plugin's Python dependencies; when several agents use the provider, the questions are asked once and the answers apply to all of them. Without a terminal (the Desktop app, a script, a service) nobody can answer, so each agent prepares them unattended when its `security.allow_lazy_installs` is on (the default); an agent with it off gets the exact `hermes -p <profile> plugins install hindsight` command instead, and the other agents still migrate.
+> - If the plugin is still missing on the first agent start (`hermes chat`, Desktop, the gateway, …), Hermes installs it, dependencies included, and shows `` ✓ Memory provider 'hindsight' moved out of core — installed its plugin from the catalog (memory.provider and your stored memories are unchanged; check its settings with `hermes memory status`). `` Messaging platforms get the line with the first reply.
+> - When the agent-start install cannot happen, you see why instead of silently running without external memory: with `security.allow_lazy_installs: false` the warning names the install command for that agent; offline or declined installs show the error and the same command. After a failed attempt, agent starts in the next hour skip the install and only repeat the command; `hermes update` always retries.
+> - Agent start never asks a question (the chat prompt owns the terminal). A catalog provider that never shipped with Hermes (for example `mnemosyne`) is therefore not installed on agent start: the warning names `hermes plugins install <name>` for that agent, or install it from the dashboard/Desktop Plugins page.
+>
+> What changes on disk: the plugin appears in `~/.hermes/plugins/hindsight/` and `config.yaml` gains `plugins.enabled: [hindsight]`. `memory.provider`, `$HERMES_HOME/hindsight/config.json`, `HINDSIGHT_API_KEY` in `.env` and your memory bank data are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
+>
+> HDCALLOUTSTARTNOTE
 
 Where the plugin reads its config
 
@@ -555,65 +565,67 @@ Hindsight reads `$HERMES_HOME/hindsight/config.json` (per agent home), `~/.hinds
 ### Holographic
 
 > [!NOTE]
-
-Plugin catalog
-
-Holographic is maintained by [itpartypattaya](https://github.com/itpartypattaya/hermes-plugin-holographic) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. It is the provider that used to ship in-tree, with the same provider name, settings and database. Existing setups are migrated automatically — see [Migrating from bundled Holographic](#migrating-from-bundled-holographic).
-
-Local SQLite fact store with FTS5 full-text search, trust scoring, and HRR (Holographic Reduced Representations) for compositional algebraic queries.
-
-|  |  |
-| --- | --- |
-| **Best for** | Local-only memory with advanced retrieval, no external dependencies |
-| **Requires** | Nothing (SQLite is always available). NumPy optional for HRR algebra. |
-| **Data storage** | Local SQLite |
-| **Cost** | Free |
-
-**Tools:** `fact_store` (9 actions: add, search, probe, related, reason, contradict, update, remove, list), `fact_feedback` (helpful/unhelpful rating that trains trust scores)
-
-**Setup:**
-
-```
-hermes plugins install holographic   # from the plugin catalog
-hermes memory setup                  # select "holographic"
-# Or manually:
-hermes config set memory.provider holographic
-```
-
-**Config:** `config.yaml` under `plugins.hermes-memory-store`
-
-| Key | Default | Description |
-| --- | --- | --- |
-| `db_path` | `$HERMES_HOME/memory_store.db` | SQLite database path |
-| `auto_extract` | `false` | Auto-extract facts at session end |
-| `default_trust` | `0.5` | Default trust score (0.0–1.0) |
-
-**Unique capabilities:**
-
-- `probe` — entity-specific algebraic recall (all facts about a person/thing)
-- `reason` — compositional AND queries across multiple entities
-- `contradict` — automated detection of conflicting facts
-- Trust scoring with asymmetric feedback (+0.05 helpful / -0.10 unhelpful)
-
-The catalog plugin has its own release notes and options beyond this list; see its [README](https://github.com/itpartypattaya/hermes-plugin-holographic) for the current tool actions and settings.
-
-#### Migrating from bundled Holographic
-
-Holographic used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: holographic`, there is nothing to do:
-
-- `hermes update` installs the catalog plugin into every agent home that names the provider.
-- If the plugin is still missing on the first agent start (`hermes chat`, the gateway, Desktop), Hermes installs it and tells you it did.
-- With `security.allow_lazy_installs: false` the agent-start path does not install anything; it prints the exact `hermes plugins install holographic` command instead.
-
-Your facts (`$HERMES_HOME/memory_store.db`, or the `db_path` you set) and your `plugins.hermes-memory-store` settings are read exactly as before, so no memory is lost. Verify with `hermes memory status` and `hermes plugins list`.
-
-If you installed Nous Research's interim copy by URL (`NousResearch/hermes-plugin-holographic`, now archived), `hermes plugins update holographic` moves it onto the catalog entry; your data stays where it is.
-
----
-
-### Supermemory
-
-> [!NOTE]
+>
+> 
+>
+> Plugin catalog
+>
+> Holographic is maintained by [itpartypattaya](https://github.com/itpartypattaya/hermes-plugin-holographic) and installed from the [plugin catalog](/docs/user-guide/features/plugins) rather than bundled with Hermes. It is the provider that used to ship in-tree, with the same provider name, settings and database. Existing setups are migrated automatically — see [Migrating from bundled Holographic](#migrating-from-bundled-holographic).
+>
+> Local SQLite fact store with FTS5 full-text search, trust scoring, and HRR (Holographic Reduced Representations) for compositional algebraic queries.
+>
+> |  |  |
+> | --- | --- |
+> | **Best for** | Local-only memory with advanced retrieval, no external dependencies |
+> | **Requires** | Nothing (SQLite is always available). NumPy optional for HRR algebra. |
+> | **Data storage** | Local SQLite |
+> | **Cost** | Free |
+>
+> **Tools:** `fact_store` (9 actions: add, search, probe, related, reason, contradict, update, remove, list), `fact_feedback` (helpful/unhelpful rating that trains trust scores)
+>
+> **Setup:**
+>
+> ```
+> hermes plugins install holographic   # from the plugin catalog
+> hermes memory setup                  # select "holographic"
+> # Or manually:
+> hermes config set memory.provider holographic
+> ```
+>
+> **Config:** `config.yaml` under `plugins.hermes-memory-store`
+>
+> | Key | Default | Description |
+> | --- | --- | --- |
+> | `db_path` | `$HERMES_HOME/memory_store.db` | SQLite database path |
+> | `auto_extract` | `false` | Auto-extract facts at session end |
+> | `default_trust` | `0.5` | Default trust score (0.0–1.0) |
+>
+> **Unique capabilities:**
+>
+> - `probe` — entity-specific algebraic recall (all facts about a person/thing)
+> - `reason` — compositional AND queries across multiple entities
+> - `contradict` — automated detection of conflicting facts
+> - Trust scoring with asymmetric feedback (+0.05 helpful / -0.10 unhelpful)
+>
+> The catalog plugin has its own release notes and options beyond this list; see its [README](https://github.com/itpartypattaya/hermes-plugin-holographic) for the current tool actions and settings.
+>
+> #### Migrating from bundled Holographic
+>
+> Holographic used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: holographic`, there is nothing to do:
+>
+> - `hermes update` installs the catalog plugin into every agent home that names the provider.
+> - If the plugin is still missing on the first agent start (`hermes chat`, the gateway, Desktop), Hermes installs it and tells you it did.
+> - With `security.allow_lazy_installs: false` the agent-start path does not install anything; it prints the exact `hermes plugins install holographic` command instead.
+>
+> Your facts (`$HERMES_HOME/memory_store.db`, or the `db_path` you set) and your `plugins.hermes-memory-store` settings are read exactly as before, so no memory is lost. Verify with `hermes memory status` and `hermes plugins list`.
+>
+> If you installed Nous Research's interim copy by URL (`NousResearch/hermes-plugin-holographic`, now archived), `hermes plugins update holographic` moves it onto the catalog entry; your data stays where it is.
+>
+> ---
+>
+> ### Supermemory
+>
+> HDCALLOUTSTARTNOTE
 
 Plugin catalog
 
@@ -713,6 +725,8 @@ What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and
 ### ByteRover and RetainDB (Hermes Labs)
 
 > [!NOTE]
+>
+>
 
 Hermes Labs plugins: not supported
 

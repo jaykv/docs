@@ -13,6 +13,8 @@ This guide is the practical companion to the [Voice Mode feature reference](/doc
 If the feature page explains what voice mode can do, this guide shows how to actually use it well.
 
 > [!NOTE]
+>
+>
 
 tip
 

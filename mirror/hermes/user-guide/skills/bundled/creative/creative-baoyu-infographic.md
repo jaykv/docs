@@ -21,6 +21,8 @@ Infographics: 21 layouts x 21 styles (信息图, 可视化).
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -22,6 +22,8 @@ Weekly reset: commitments, stalled work, next-week plan.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -22,6 +22,8 @@ Generate wiki docs + Mermaid diagrams for any codebase.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

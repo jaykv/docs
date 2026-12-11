@@ -7,12 +7,14 @@ Using Hermes
 Hermes Agent's CLI is a full terminal user interface (TUI) — not a web UI. It features multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Built for people who live in the terminal.
 
 > [!NOTE]
-
-First-time setup
-
-One command — `hermes setup --portal` — and you're ready to `hermes chat`. See [Nous Portal](/docs/integrations/nous-portal).
-
-> [!NOTE]
+>
+> 
+>
+> First-time setup
+>
+> One command — `hermes setup --portal` — and you're ready to `hermes chat`. See [Nous Portal](/docs/integrations/nous-portal).
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -180,169 +182,178 @@ for the exact supported subset and trust boundary.
 ## Interface Layout
 
 > [!NOTE]
-
-The classic CLI is a gateway client
-
-`hermes chat` (and the bare `hermes` prompt when `display.interface` is `cli`) no longer runs the agent inside your terminal process. It discovers or starts the agent's gateway (`hermes gateway ensure`), creates or resumes the session there, and attaches over the gateway's local WebSocket — the same session a Desktop window, the TUI, or a Telegram topic can open at the same time. Closing the terminal detaches (`Detached; accepted work continues at the gateway.`); it does not cancel the turn. A lost terminal (closed tab, dropped SSH or VS Code remote link, SIGHUP/SIGTERM) is a disconnect: the session's background subagents keep running and their results still reach the session. `/exit`, `/quit`, `/new` and Ctrl+D close the chat and stop them. Your working directory, `--model`, `--provider`, `--reasoning`, `--toolsets`, `--max-turns`, `--skills`, `--checkpoints`, `--yolo`, `--accept-hooks`, `--pass-session-id`, `--ignore-rules`, `--base-url`/`--api-key`, and `--safe-mode`/`--ignore-user-config` are frozen into the session at creation; `--resume` may repeat the same values but cannot change them. `--resume <id-or-title>` and `-c <title>` name the session; the gateway resolves the title (exact id first, then the latest `"<title> #N"` continuation, followed to its live tip) among the sessions you may read, and reports `No session found matching '…'` (exit 1) otherwise. Bare `-c` and `--resume latest` resume this workspace's most recent CLI session through the gateway. `-c <title> --create-if-missing` creates a session with that title when none exists and resumes it when one does, so programmatic callers (the Agents view's `Bot Chat` turns) get a deterministic thread. Options that only make sense for an in-process agent — `--image`, `--worktree`/`-w`, `--no-restore-cwd`, `--run-budget`, `--verbose`/`-v`, `--compact`, and `--create-if-missing` without `-c <name>` — are refused up front (`Unsupported gateway CLI options: …`, exit 2); the refusal lists, per flag, where that capability lives now (the TUI flag, the `config.yaml` key, or the `hermes` subcommand), and nothing falls back to a local agent. A `--safe-mode` / `--ignore-user-config` launch reads no agent default model, so it must name one; the refusal prints a complete example such as `hermes chat --safe-mode --provider openrouter --model anthropic/claude-sonnet-4 -q "hello"`. In this mode the slash surface is `/stop`, `/approve <id> <choice>`, `/answer <id> <text>`, `/discard <admission_id>`, `/branch [title]`, `/model <model> [--provider name]`, `/compress [here [N] | <focus>] [--preview]`, `/yolo [on|off]`, `/help` and `/quit`; other slash commands print `Unsupported gateway CLI command; use /help.` Use the TUI (`hermes --tui`) for the full slash registry.
-
-If a running turn loses its owner while your finite CLI query is queued, the CLI
-exits with code `3`. Your accepted input stays queued. Resume the printed session
-interactively, inspect the unknown turn, and use `/discard <admission_id>` to
-acknowledge it before continuing. Do not resend the queued input.
-
-![Stylized preview of the Hermes CLI layout showing the banner, conversation area, and fixed input prompt.](/docs/img/docs/cli-layout.svg)
-
-The Hermes CLI banner, conversation stream, and fixed input prompt rendered as a stable docs figure instead of fragile text art.
-
-### Layout styles
-
-`display.cli_layout` picks how the classic CLI draws. The default, `modern`, prints everything in the scrollback as plain rows that start with one glyph and never depend on the terminal width, so resizing the window can't garble earlier output:
-
-```
-❯ add a multiply function and run the tests
-∴ Thought for 3s · Planning the change
-📖 Read calc.py
-🔧 Patch  0.2s
-│ calc.py
-│ @@ -1,2 +1,6 @@
-│ +def multiply(a, b):
-│ +    return a * b
-✗ $ pytest -q  0.4s [exit 1]
-☤ Hermes
-Added multiply; pytest isn't installed here, so I ran the tests directly: 2 passed.
-─ 15.0s · edited 1 file +4 -0 · read 2 files · 8:27 AM
-── ⠹ Running tests · 14s ─────────────────────────── Add multiply to calc.py ─
-❯ type to redirect this turn · Tab queues it for after
-──────────────────────────────────────────────────────────────────────────────
- gpt-5-mini · ctx [░░░░░░░░] 4% · ~/project (main)     enter interrupt · tab queue · ctrl+c stop
-```
-
-- A 40-column bar opens each user message and answer (accent) and each reasoning block (dim); reasoning streams live as in classic and ends with a `∴ Thought for 3s · <title>` line. `❯` your message, a finished tool call led by its emoji (`📖 Read`, `💻 $`; `✗` in red when it failed, with its exit code; a refused `skill_manage` write keeps its emoji and shows the reason dim, since the agent retries it itself), `│` an edit's diff under its row, `☤` the answer, and `─` the turn's summary line.
-- The composer's top rule carries the live activity (spinner, what's running, elapsed time, streamed tokens) on the left and the session title on the right; no spinner row is printed into the scrollback.
-- The status line sits under the composer: the same fields as the classic status bar (model, context, cache hit, latency, tokens/s, background work, goal, duration, YOLO…) plus the working directory (with git branch) on the left; the keys that do something right now on the right.
-- The welcome banner is the same in both layouts.
-
-Set `display.cli_layout: classic` to keep the boxed reasoning and answer panels and the status bar above the input.
-
-In both layouts the answer's prose wraps between words at the window width, so a word is never cut in half at the edge. Code blocks, indented code, tables and links are printed whole, so copying them with the mouse gives the original line; copying a wrapped paragraph includes its line breaks, and `/copy` copies the answer as written. (With `display.final_response_markdown: render`, and for the classic layout's boxed answer when streaming is off, the markdown renderer wraps the answer itself and may split a long link.) Answers already on screen keep the wrapping they were printed with; if you make the window narrower, the terminal re-cuts those older rows. Set `display.answer_wrap: terminal` to print every answer line whole and let the terminal wrap it instead (whole-line mouse copy, but breaks can land inside a word).
-
-The welcome banner shows your model, terminal backend, working directory, available tools, and installed skills at a glance.
-
-### Status Bar
-
-In the `classic` layout a persistent status bar sits above the input area, updating in real time (the `modern` layout's status line under the composer reads the same data; an explicit `display.status_bar.fields` list chooses its left side too):
-
-```
- ☤ claude-sonnet-4-20250514 │ 12.4K/200K │ [██████░░░░] 6% │ $0.06 │ 15m
-```
-
-| Element | Description |
-| --- | --- |
-| Model name | Current model (truncated if longer than 26 chars) |
-| Token count | Context tokens used / max context window; `~` marks an estimate |
-| Context bar | Visual fill indicator with color-coded thresholds |
-| Cost | Estimated session cost (or `n/a` for unknown/zero-priced models). Rates come from Hermes' bundled official price table, then the provider's `/models` listing; on a direct first-party API (OpenAI, xAI, Anthropic, Google, DeepSeek, Xiaomi) a model missing from both is priced at the vendor's list price from models.dev. Proxies, relays and custom endpoints serving the same model id stay `n/a` rather than inherit that price. |
-| 🗜️ N | **Context compression count** — how many times the running session has been auto-compressed. Appears once the first compression fires. |
-| ▶ N | **Active background tasks** — how many `/bg` prompts are still running in the current session. Appears whenever at least one task is in flight. |
-| Duration | Elapsed session time |
-| Session title | Once the session has a title, it appears as a gold badge pinned to the far-right edge. Long titles truncate before displacing the essential model and context fields. |
-| ⚠ YOLO | **YOLO mode warning** — shown whenever `HERMES_YOLO_MODE` is on (either `hermes --yolo` at launch or `/yolo` toggled mid-session). Mirrors the banner-line warning so you can't forget you're in auto-approve mode. |
-
-A `~` before a context count or percentage means it includes a local estimate. This also applies to gateway `/status` and `/context`, the TUI, and the Desktop context gauge. An unchanged provider-usage reading has no `~`; a provider anchor plus unpriced new messages does. `/context` reports the selected source. Category, free-space, skill, and toolset breakdowns are always local estimates, even when the overall occupancy comes from provider usage. These display labels do not change compaction decisions or make extra provider requests.
-
-The bar adapts to terminal width — full layout at ≥ 76 columns, compact at 52–75, minimal (model + duration, plus the YOLO badge when active) below 52.
-
-**Context color coding:**
-
-| Color | Threshold | Meaning |
-| --- | --- | --- |
-| Green | < 50% | Plenty of room |
-| Yellow | 50–80% | Getting full |
-| Orange | 80–95% | Approaching limit |
-| Red | ≥ 95% | Near overflow — consider `/compress` |
-
-Use `/usage` for a detailed breakdown including per-category costs (input vs output tokens).
-
-On the `openai-codex` provider, `/usage` also shows any banked usage-limit resets on your ChatGPT account ("You have N resets banked - use /usage reset to activate"). `/usage reset` redeems one banked reset, fully restoring your 5-hour and weekly limits. Hermes refuses to redeem while your limits aren't exhausted (a banked reset restores the full allowance, so spending it early wastes it) — pass `/usage reset --force` to redeem anyway.
-
-### Session Resume Display
-
-When resuming a previous session (`hermes -c` or `hermes --resume <id>`), a "Previous Conversation" panel appears between the banner and the input prompt, showing a compact recap of the conversation history. See [Sessions — Conversation Recap on Resume](/docs/user-guide/sessions#conversation-recap-on-resume) for details and configuration.
-
-## Keybindings
-
-On macOS, `F6`/`F7` mean the physical function keys, not the media/system controls shown on the top row. Hold **Fn** (the **globe** key on newer keyboards) while pressing the function key, or enable **Use F1, F2, etc. keys as standard function keys** in **System Settings → Keyboard → Keyboard Shortcuts → Function Keys**. The reliable terminal fallbacks are **Ctrl+T** for `F6` and **Ctrl+R** for `F7`.
-
-| Key | Action |
-| --- | --- |
-| `Enter` | Send message |
-| `Alt+Enter`, `Ctrl+J`, or `Shift+Enter` | New line (multi-line input). `Shift+Enter` requires a terminal that distinguishes it from `Enter` — see below. On Windows Terminal, `Alt+Enter` is captured by the terminal (fullscreen toggle); use `Ctrl+Enter` or `Ctrl+J` instead. |
-| `Alt+V` | Paste an image from the clipboard when supported by the terminal |
-| `Ctrl+V` | Paste text and opportunistically attach clipboard images |
-| `Ctrl+B` | Start/stop voice recording when voice mode is enabled (`voice.record_key`, default: `ctrl+b`) |
-| `Ctrl+G` | Open the current input buffer in `$EDITOR` (vim/nvim/nano/VS Code/etc.). Save and quit to send the edited text as the next prompt — ideal for long, multi-paragraph prompts. |
-| `Ctrl+X Ctrl+E` | Emacs-style alternate binding for the external editor (same behavior as `Ctrl+G`). |
-| `Ctrl+S` | **Stash the prompt.** Parks the current draft and clears the composer so you can send something else first. Press `Ctrl+S` again on an empty composer to bring the draft back (cursor at the end, attached images restored). Repeated presses build a stack rather than overwriting, so an earlier draft is never silently lost — with two or more stashed, `Ctrl+S` opens a browse panel (`↑`/`↓` to navigate, `Enter` to restore, `D` to discard, `Esc` or `Ctrl+S` to close). A `📌 N` badge in the status bar shows how many drafts are parked. Multi-line drafts round-trip exactly, including blank lines. The stash lives in memory for the session only — nothing is written to disk, since drafts often contain secrets. |
-| `Ctrl+C` | Clear a typed draft first (even while the agent works); with an empty prompt, interrupt the agent (double-press within 2s to force exit) |
-| `Esc`, `Esc` | **Backtrack** (same as `/rewind`). On an idle, empty prompt the first `Esc` shows `esc again to edit previous message` (it waits for you; any other key cancels it and acts normally), the second opens a **transcript browser**: every prompt (`›`) and reply (`•`) of the session in a panel sized to the screen, the latest prompt selected in reverse video. `←`/`h` and `→`/`l` pick an older/newer prompt, `↑`/`↓` (`k`/`j`) scroll a row and `PgUp`/`PgDn` a page; `Enter` puts the selected prompt back in the composer for editing, and sending the edit cuts the session back to just before it (nothing is removed until you send; cancel with `Esc Esc`, `Ctrl+C` or an empty submit); `f` forks a new session from just before that prompt with it prefilled, leaving the original untouched; `Esc` or `q` closes, and any other key closes the browser and types normally. With a draft, `Esc Esc` discards it instead (Up recalls it). |
-| `Ctrl+T` / `F6` | Open the full-screen live work monitor (subagents and background processes) without losing the composer draft. The live dock appears automatically above the status bar; arrows select a worker or process, `Enter` shows its recent log, `s` steers a worker, and `x` requests stop with confirmation. See [Monitoring subagents](/docs/user-guide/features/delegation#monitoring-running-subagents-agents). |
-| `Ctrl+R` / `F7` | Toggle the live work dock between its multi-row preview and a single summary line without moving composer focus. `Ctrl+R` is the reliable fallback when macOS reserves the function-key row. Besides subagents and background processes, the dock shows a standing `/goal` (active, parked or paused, with turns used) on its top row and the prompts waiting in `/queue` on its bottom rows. |
-| `Ctrl+D` | Exit (on an empty prompt; with text it deletes under the cursor). While the gateway runs a turn, it exits and leaves the turn running: the gateway finishes it, ends the session afterwards, and `hermes --resume` shows the reply. A turn that asks a question (approval or clarify) meanwhile waits for its timeout or for you to resume. Use `Ctrl+C` to stop the turn instead. |
-| `Ctrl+Z` | Suspend Hermes to background (Unix only). Run `fg` in the shell to resume. |
-| `Tab` | Accept auto-suggestion (ghost text) or autocomplete slash commands. While the agent is working in the `modern` layout, `Tab` on a typed message queues it for the next turn |
-| `!<command>` | **Shell mode** — run a shell command yourself without spending a model turn (e.g. `!git status`, `!pytest -x`). See below. |
-
-**Multiline paste preview.** When you paste a multi-line block, the CLI echoes a compact single-line preview (`[pasted: 47 lines, 1,842 chars — press Enter to send]`) instead of dumping the whole payload into the scrollback. The full content is still what gets sent; this is just display polish.
-
-### `!` Shell Mode
-
-Start a line with `!` to run it as a shell command instead of sending it to the agent:
-
-```
-> !git status
-> !ls -la
-> !pytest -x tests/hermes_cli
-```
-
-- **Zero cost.** The model is never invoked — no API call, no tokens, no latency.
-- **Nothing enters the conversation.** The command and its output are not added to history, so your context stays clean and the prompt cache is untouched.
-- **Runs on your machine, in the session working directory.** With the default local terminal backend `!pwd` matches what the agent would see. A remote or sandboxed `terminal.backend` (`ssh`, `docker`, …) is **not** used for `!` commands — they always run on the host where Hermes itself runs, so `!hostname` names your machine while the agent's `terminal` tool names the backend. Ask the agent (or open a shell on the target) to run something *inside* the backend. Path completion in the composer, by contrast, does follow the configured backend and lists the target's filesystem.
-- **Approvals still apply.** A dangerous command (`rm -rf`, writes to `~/.hermes/config.yaml`, etc.) goes through the same approval prompt the agent's `terminal` tool uses. `!` is a cost/latency shortcut, not a security bypass.
-- **Non-zero exits are shown.** A failing command prints `! exited <code>` after its output.
-- `!` on its own prints a one-line usage reminder.
-
-Shell mode is CLI-only. Gateway platforms (Discord, Telegram, Slack) and cron runs ignore it — those users already have their own shells.
-
-**Markdown stripping in final responses.** The CLI strips the most verbose markdown fences and `**bold**` / `*italic*` wrappers from *final* agent replies so they render as readable terminal prose rather than raw source. Code blocks and lists are preserved. This does not affect gateway platforms or tool results — they keep their markdown for native rendering.
-
-## Slash Commands
-
-Type `/` to see the autocomplete dropdown. Hermes supports a large set of CLI slash commands, dynamic skill commands, and user-defined quick commands.
-
-Common examples:
-
-| Command | Description |
-| --- | --- |
-| `/help` | Show command help |
-| `/model` | Show or change the current model |
-| `/tools` | List currently available tools |
-| `/skills browse` | Browse the skills hub and official optional skills |
-| `/bg <prompt>` | Run a prompt in a separate background session |
-| `/btw <question>` | Ask a side question about the current conversation without interrupting it |
-| `/skin` | Show or switch the active CLI skin |
-| `/voice on` | Enable CLI voice mode (press `Ctrl+B` to record) |
-| `/voice tts` | Toggle spoken playback for Hermes replies |
-| `/reasoning high` | Increase reasoning effort |
-| `/title My Session` | Name the current session |
-| `/status` | Show session info — model/agent/tokens/duration — followed by a local **Session recap** block (recent turn counts, top tools used, files touched, latest user prompt + assistant reply). Pure local compute; no LLM call. |
-| `/context [all]` | Visual context-usage breakdown — glyph block grid + per-category token table (system prompt / tools / skills / memory / conversation / free space). `/context all` adds per-skill and per-toolset costs. |
-| `/resume` | List recent sessions in the classic CLI; type a number (or `/resume <number, title or id>`) to resume one. |
-
-For the full built-in CLI and messaging lists, see [Slash Commands Reference](/docs/reference/slash-commands).
-
-For setup, providers, silence tuning, and messaging/Discord voice usage, see [Voice Mode](/docs/user-guide/features/voice-mode).
-
-> [!NOTE]
+>
+> 
+>
+> The classic CLI is a gateway client
+>
+> `hermes chat` (and the bare `hermes` prompt when `display.interface` is `cli`) no longer runs the agent inside your terminal process. It discovers or starts the agent's gateway (`hermes gateway ensure`), creates or resumes the session there, and attaches over the gateway's local WebSocket — the same session a Desktop window, the TUI, or a Telegram topic can open at the same time. Closing the terminal detaches (`Detached; accepted work continues at the gateway.`); it does not cancel the turn. A lost terminal (closed tab, dropped SSH or VS Code remote link, SIGHUP/SIGTERM) is a disconnect: the session's background subagents keep running and their results still reach the session. `/exit`, `/quit`, `/new` and Ctrl+D close the chat and stop them. Your working directory, `--model`, `--provider`, `--reasoning`, `--toolsets`, `--max-turns`, `--skills`, `--checkpoints`, `--yolo`, `--accept-hooks`, `--pass-session-id`, `--ignore-rules`, `--base-url`/`--api-key`, and `--safe-mode`/`--ignore-user-config` are frozen into the session at creation; `--resume` may repeat the same values but cannot change them. `--resume <id-or-title>` and `-c <title>` name the session; the gateway resolves the title (exact id first, then the latest `"<title> #N"` continuation, followed to its live tip) among the sessions you may read, and reports `No session found matching '…'` (exit 1) otherwise. Bare `-c` and `--resume latest` resume this workspace's most recent CLI session through the gateway. `-c <title> --create-if-missing` creates a session with that title when none exists and resumes it when one does, so programmatic callers (the Agents view's `Bot Chat` turns) get a deterministic thread. Options that only make sense for an in-process agent — `--image`, `--worktree`/`-w`, `--no-restore-cwd`, `--run-budget`, `--verbose`/`-v`, `--compact`, and `--create-if-missing` without `-c <name>` — are refused up front (`Unsupported gateway CLI options: …`, exit 2); the refusal lists, per flag, where that capability lives now (the TUI flag, the `config.yaml` key, or the `hermes` subcommand), and nothing falls back to a local agent. A `--safe-mode` / `--ignore-user-config` launch reads no agent default model, so it must name one; the refusal prints a complete example such as `hermes chat --safe-mode --provider openrouter --model anthropic/claude-sonnet-4 -q "hello"`. In this mode the slash surface is `/stop`, `/approve <id> <choice>`, `/answer <id> <text>`, `/discard <admission_id>`, `/branch [title]`, `/model <model> [--provider name]`, `/compress [here [N] | <focus>] [--preview]`, `/yolo [on|off]`, `/help` and `/quit`; other slash commands print `Unsupported gateway CLI command; use /help.` Use the TUI (`hermes --tui`) for the full slash registry.
+>
+> If a running turn loses its owner while your finite CLI query is queued, the CLI
+> exits with code `3`. Your accepted input stays queued. Resume the printed session
+> interactively, inspect the unknown turn, and use `/discard <admission_id>` to
+> acknowledge it before continuing. Do not resend the queued input.
+>
+> A one-shot run (`hermes chat -q` without a terminal, `-Q`, `hermes -z`) that has to start the gateway
+> itself starts a sessions-only one, like the dashboard does: it runs your query but does not connect the
+> agent's messaging platforms or run scheduled jobs, and it exits on its own once idle. A gateway that is
+> already running is used as it is, an installed gateway service is started as the full gateway, and
+> starting the full gateway later (the service, `hermes gateway run`, Hermes Desktop, `hermes webapp`)
+> replaces the sessions-only one.
+>
+> ![Stylized preview of the Hermes CLI layout showing the banner, conversation area, and fixed input prompt.](/docs/img/docs/cli-layout.svg)
+>
+> The Hermes CLI banner, conversation stream, and fixed input prompt rendered as a stable docs figure instead of fragile text art.
+>
+> ### Layout styles
+>
+> `display.cli_layout` picks how the classic CLI draws. The default, `modern`, prints everything in the scrollback as plain rows that start with one glyph and never depend on the terminal width, so resizing the window can't garble earlier output:
+>
+> ```
+> ❯ add a multiply function and run the tests
+> ∴ Thought for 3s · Planning the change
+> 📖 Read calc.py
+> 🔧 Patch  0.2s
+> │ calc.py
+> │ @@ -1,2 +1,6 @@
+> │ +def multiply(a, b):
+> │ +    return a * b
+> ✗ $ pytest -q  0.4s [exit 1]
+> ☤ Hermes
+> Added multiply; pytest isn't installed here, so I ran the tests directly: 2 passed.
+> ─ 15.0s · edited 1 file +4 -0 · read 2 files · 8:27 AM
+> ── ⠹ Running tests · 14s ─────────────────────────── Add multiply to calc.py ─
+> ❯ type to redirect this turn · Tab queues it for after
+> ──────────────────────────────────────────────────────────────────────────────
+>  gpt-5-mini · ctx [░░░░░░░░] 4% · ~/project (main)     enter interrupt · tab queue · ctrl+c stop
+> ```
+>
+> - A 40-column bar opens each user message and answer (accent) and each reasoning block (dim); reasoning streams live as in classic and ends with a `∴ Thought for 3s · <title>` line. `❯` your message, a finished tool call led by its emoji (`📖 Read`, `💻 $`; `✗` in red when it failed, with its exit code; a refused `skill_manage` write keeps its emoji and shows the reason dim, since the agent retries it itself), `│` an edit's diff under its row, `☤` the answer, and `─` the turn's summary line.
+> - The composer's top rule carries the live activity (spinner, what's running, elapsed time, streamed tokens) on the left and the session title on the right; no spinner row is printed into the scrollback.
+> - The status line sits under the composer: the same fields as the classic status bar (model, context, cache hit, latency, tokens/s, background work, goal, duration, YOLO…) plus the working directory (with git branch) on the left; the keys that do something right now on the right.
+> - The welcome banner is the same in both layouts.
+>
+> Set `display.cli_layout: classic` to keep the boxed reasoning and answer panels and the status bar above the input.
+>
+> In both layouts the answer's prose wraps between words at the window width, so a word is never cut in half at the edge. Code blocks, indented code, tables and links are printed whole, so copying them with the mouse gives the original line; copying a wrapped paragraph includes its line breaks, and `/copy` copies the answer as written. (With `display.final_response_markdown: render`, and for the classic layout's boxed answer when streaming is off, the markdown renderer wraps the answer itself and may split a long link.) Answers already on screen keep the wrapping they were printed with; if you make the window narrower, the terminal re-cuts those older rows. Set `display.answer_wrap: terminal` to print every answer line whole and let the terminal wrap it instead (whole-line mouse copy, but breaks can land inside a word).
+>
+> The welcome banner shows your model, terminal backend, working directory, available tools, and installed skills at a glance.
+>
+> ### Status Bar
+>
+> In the `classic` layout a persistent status bar sits above the input area, updating in real time (the `modern` layout's status line under the composer reads the same data; an explicit `display.status_bar.fields` list chooses its left side too):
+>
+> ```
+>  ☤ claude-sonnet-4-20250514 │ 12.4K/200K │ [██████░░░░] 6% │ $0.06 │ 15m
+> ```
+>
+> | Element | Description |
+> | --- | --- |
+> | Model name | Current model (truncated if longer than 26 chars) |
+> | Token count | Context tokens used / max context window; `~` marks an estimate |
+> | Context bar | Visual fill indicator with color-coded thresholds |
+> | Cost | Estimated session cost (or `n/a` for unknown/zero-priced models). Rates come from Hermes' bundled official price table, then the provider's `/models` listing; on a direct first-party API (OpenAI, xAI, Anthropic, Google, DeepSeek, Xiaomi) a model missing from both is priced at the vendor's list price from models.dev. Proxies, relays and custom endpoints serving the same model id stay `n/a` rather than inherit that price. |
+> | 🗜️ N | **Context compression count** — how many times the running session has been auto-compressed. Appears once the first compression fires. |
+> | ▶ N | **Active background tasks** — how many `/bg` prompts are still running in the current session. Appears whenever at least one task is in flight. |
+> | Duration | Elapsed session time |
+> | Session title | Once the session has a title, it appears as a gold badge pinned to the far-right edge. Long titles truncate before displacing the essential model and context fields. |
+> | ⚠ YOLO | **YOLO mode warning** — shown whenever `HERMES_YOLO_MODE` is on (either `hermes --yolo` at launch or `/yolo` toggled mid-session). Mirrors the banner-line warning so you can't forget you're in auto-approve mode. |
+>
+> A `~` before a context count or percentage means it includes a local estimate. This also applies to gateway `/status` and `/context`, the TUI, and the Desktop context gauge. An unchanged provider-usage reading has no `~`; a provider anchor plus unpriced new messages does. `/context` reports the selected source. Category, free-space, skill, and toolset breakdowns are always local estimates, even when the overall occupancy comes from provider usage. These display labels do not change compaction decisions or make extra provider requests.
+>
+> The bar adapts to terminal width — full layout at ≥ 76 columns, compact at 52–75, minimal (model + duration, plus the YOLO badge when active) below 52.
+>
+> **Context color coding:**
+>
+> | Color | Threshold | Meaning |
+> | --- | --- | --- |
+> | Green | < 50% | Plenty of room |
+> | Yellow | 50–80% | Getting full |
+> | Orange | 80–95% | Approaching limit |
+> | Red | ≥ 95% | Near overflow — consider `/compress` |
+>
+> Use `/usage` for a detailed breakdown including per-category costs (input vs output tokens).
+>
+> On the `openai-codex` provider, `/usage` also shows any banked usage-limit resets on your ChatGPT account ("You have N resets banked - use /usage reset to activate"). `/usage reset` redeems one banked reset, fully restoring your 5-hour and weekly limits. Hermes refuses to redeem while your limits aren't exhausted (a banked reset restores the full allowance, so spending it early wastes it) — pass `/usage reset --force` to redeem anyway.
+>
+> ### Session Resume Display
+>
+> When resuming a previous session (`hermes -c` or `hermes --resume <id>`), a "Previous Conversation" panel appears between the banner and the input prompt, showing a compact recap of the conversation history. See [Sessions — Conversation Recap on Resume](/docs/user-guide/sessions#conversation-recap-on-resume) for details and configuration.
+>
+> ## Keybindings
+>
+> On macOS, `F6`/`F7` mean the physical function keys, not the media/system controls shown on the top row. Hold **Fn** (the **globe** key on newer keyboards) while pressing the function key, or enable **Use F1, F2, etc. keys as standard function keys** in **System Settings → Keyboard → Keyboard Shortcuts → Function Keys**. The reliable terminal fallbacks are **Ctrl+T** for `F6` and **Ctrl+R** for `F7`.
+>
+> | Key | Action |
+> | --- | --- |
+> | `Enter` | Send message |
+> | `Alt+Enter`, `Ctrl+J`, or `Shift+Enter` | New line (multi-line input). `Shift+Enter` requires a terminal that distinguishes it from `Enter` — see below. On Windows Terminal, `Alt+Enter` is captured by the terminal (fullscreen toggle); use `Ctrl+Enter` or `Ctrl+J` instead. |
+> | `Alt+V` | Paste an image from the clipboard when supported by the terminal |
+> | `Ctrl+V` | Paste text and opportunistically attach clipboard images |
+> | `Ctrl+B` | Start/stop voice recording when voice mode is enabled (`voice.record_key`, default: `ctrl+b`) |
+> | `Ctrl+G` | Open the current input buffer in `$EDITOR` (vim/nvim/nano/VS Code/etc.). Save and quit to send the edited text as the next prompt — ideal for long, multi-paragraph prompts. |
+> | `Ctrl+X Ctrl+E` | Emacs-style alternate binding for the external editor (same behavior as `Ctrl+G`). |
+> | `Ctrl+S` | **Stash the prompt.** Parks the current draft and clears the composer so you can send something else first. Press `Ctrl+S` again on an empty composer to bring the draft back (cursor at the end, attached images restored). Repeated presses build a stack rather than overwriting, so an earlier draft is never silently lost — with two or more stashed, `Ctrl+S` opens a browse panel (`↑`/`↓` to navigate, `Enter` to restore, `D` to discard, `Esc` or `Ctrl+S` to close). A `📌 N` badge in the status bar shows how many drafts are parked. Multi-line drafts round-trip exactly, including blank lines. The stash lives in memory for the session only — nothing is written to disk, since drafts often contain secrets. |
+> | `Ctrl+C` | Clear a typed draft first (even while the agent works); with an empty prompt, interrupt the agent (double-press within 2s to force exit) |
+> | `Esc`, `Esc` | **Backtrack** (same as `/rewind`). On an idle, empty prompt the first `Esc` shows `esc again to edit previous message` (it waits for you; any other key cancels it and acts normally), the second opens a **transcript browser**: every prompt (`›`) and reply (`•`) of the session in a panel sized to the screen, the latest prompt selected in reverse video. `←`/`h` and `→`/`l` pick an older/newer prompt, `↑`/`↓` (`k`/`j`) scroll a row and `PgUp`/`PgDn` a page; `Enter` puts the selected prompt back in the composer for editing, and sending the edit cuts the session back to just before it (nothing is removed until you send; cancel with `Esc Esc`, `Ctrl+C` or an empty submit); `f` forks a new session from just before that prompt with it prefilled, leaving the original untouched; `Esc` or `q` closes, and any other key closes the browser and types normally. With a draft, `Esc Esc` discards it instead (Up recalls it). |
+> | `Ctrl+T` / `F6` | Open the full-screen live work monitor (subagents and background processes) without losing the composer draft. The live dock appears automatically above the status bar; arrows select a worker or process, `Enter` shows its recent log, `s` steers a worker, and `x` requests stop with confirmation. See [Monitoring subagents](/docs/user-guide/features/delegation#monitoring-running-subagents-agents). |
+> | `Ctrl+R` / `F7` | Toggle the live work dock between its multi-row preview and a single summary line without moving composer focus. `Ctrl+R` is the reliable fallback when macOS reserves the function-key row. Besides subagents and background processes, the dock shows a standing `/goal` (active, parked or paused, with turns used) on its top row and the prompts waiting in `/queue` on its bottom rows. |
+> | `Ctrl+D` | Exit (on an empty prompt; with text it deletes under the cursor). While the gateway runs a turn, it exits and leaves the turn running: the gateway finishes it, ends the session afterwards, and `hermes --resume` shows the reply. A turn that asks a question (approval or clarify) meanwhile waits for its timeout or for you to resume. Use `Ctrl+C` to stop the turn instead. |
+> | `Ctrl+Z` | Suspend Hermes to background (Unix only). Run `fg` in the shell to resume. |
+> | `Tab` | Accept auto-suggestion (ghost text) or autocomplete slash commands. While the agent is working in the `modern` layout, `Tab` on a typed message queues it for the next turn |
+> | `!<command>` | **Shell mode** — run a shell command yourself without spending a model turn (e.g. `!git status`, `!pytest -x`). See below. |
+>
+> **Multiline paste preview.** When you paste a multi-line block, the CLI echoes a compact single-line preview (`[pasted: 47 lines, 1,842 chars — press Enter to send]`) instead of dumping the whole payload into the scrollback. The full content is still what gets sent; this is just display polish.
+>
+> ### `!` Shell Mode
+>
+> Start a line with `!` to run it as a shell command instead of sending it to the agent:
+>
+> ```
+> > !git status
+> > !ls -la
+> > !pytest -x tests/hermes_cli
+> ```
+>
+> - **Zero cost.** The model is never invoked — no API call, no tokens, no latency.
+> - **Nothing enters the conversation.** The command and its output are not added to history, so your context stays clean and the prompt cache is untouched.
+> - **Runs on your machine, in the session working directory.** With the default local terminal backend `!pwd` matches what the agent would see. A remote or sandboxed `terminal.backend` (`ssh`, `docker`, …) is **not** used for `!` commands — they always run on the host where Hermes itself runs, so `!hostname` names your machine while the agent's `terminal` tool names the backend. Ask the agent (or open a shell on the target) to run something *inside* the backend. Path completion in the composer, by contrast, does follow the configured backend and lists the target's filesystem.
+> - **Approvals still apply.** A dangerous command (`rm -rf`, writes to `~/.hermes/config.yaml`, etc.) goes through the same approval prompt the agent's `terminal` tool uses. `!` is a cost/latency shortcut, not a security bypass.
+> - **Non-zero exits are shown.** A failing command prints `! exited <code>` after its output.
+> - `!` on its own prints a one-line usage reminder.
+>
+> Shell mode is CLI-only. Gateway platforms (Discord, Telegram, Slack) and cron runs ignore it — those users already have their own shells.
+>
+> **Markdown stripping in final responses.** The CLI strips the most verbose markdown fences and `**bold**` / `*italic*` wrappers from *final* agent replies so they render as readable terminal prose rather than raw source. Code blocks and lists are preserved. This does not affect gateway platforms or tool results — they keep their markdown for native rendering.
+>
+> ## Slash Commands
+>
+> Type `/` to see the autocomplete dropdown. Hermes supports a large set of CLI slash commands, dynamic skill commands, and user-defined quick commands.
+>
+> Common examples:
+>
+> | Command | Description |
+> | --- | --- |
+> | `/help` | Show command help |
+> | `/model` | Show or change the current model |
+> | `/tools` | List currently available tools |
+> | `/skills browse` | Browse the skills hub and official optional skills |
+> | `/bg <prompt>` | Run a prompt in a separate background session |
+> | `/btw <question>` | Ask a side question about the current conversation without interrupting it |
+> | `/skin` | Show or switch the active CLI skin |
+> | `/voice on` | Enable CLI voice mode (press `Ctrl+B` to record) |
+> | `/voice tts` | Toggle spoken playback for Hermes replies |
+> | `/reasoning high` | Increase reasoning effort |
+> | `/title My Session` | Name the current session |
+> | `/status` | Show session info — model/agent/tokens/duration — followed by a local **Session recap** block (recent turn counts, top tools used, files touched, latest user prompt + assistant reply). Pure local compute; no LLM call. |
+> | `/context [all]` | Visual context-usage breakdown — glyph block grid + per-category token table (system prompt / tools / skills / memory / conversation / free space). `/context all` adds per-skill and per-toolset costs. |
+> | `/resume` | List recent sessions in the classic CLI; type a number (or `/resume <number, title or id>`) to resume one. |
+>
+> For the full built-in CLI and messaging lists, see [Slash Commands Reference](/docs/reference/slash-commands).
+>
+> For setup, providers, silence tuning, and messaging/Discord voice usage, see [Voice Mode](/docs/user-guide/features/voice-mode).
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -453,69 +464,71 @@ display:
 ```
 
 > [!NOTE]
-
-info
-
-Pasting multi-line text is supported — use any of the newline keys above, or simply paste content directly.
-
-In terminals using the Kitty keyboard protocol, `Alt+Enter` on the numeric keypad also inserts a newline, including next to a collapsed paste. Modified keypad navigation keys follow their non-keypad equivalents.
-
-### Shift+Enter compatibility
-
-Most terminals send the same byte sequence for `Enter` and `Shift+Enter` by default, so applications cannot distinguish them. Hermes recognises `Shift+Enter` only when the terminal sends a distinct sequence via the [Kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) or xterm's `modifyOtherKeys` mode.
-
-| Terminal | Status |
-| --- | --- |
-| Kitty, foot, WezTerm, Ghostty | Distinct `Shift+Enter` enabled by default |
-| iTerm2 (recent), Alacritty, VS Code terminal, Warp | Supported once the Kitty protocol is enabled in settings |
-| Windows Terminal Preview 1.25+ | Supported once the Kitty protocol is enabled in settings |
-| macOS Terminal.app, stock Windows Terminal (stable) | Not supported — `Shift+Enter` is indistinguishable from `Enter` |
-
-Where the terminal cannot distinguish them, `Alt+Enter` and `Ctrl+J` continue to work by default. **On Windows Terminal specifically, `Alt+Enter` is captured by the terminal (toggles fullscreen) and never reaches Hermes — use `Ctrl+Enter` (delivered as `Ctrl+J`) or `Ctrl+J` directly for a newline.**
-
-## Redirecting the Agent Mid-Turn
-
-While the agent is working, you can send a correction without starting a new turn:
-
-- **Type a new message + Enter** — redirects the active turn using your correction
-- **`Ctrl+C`** — interrupt the current operation (press twice within 2s to force exit); if the prompt holds a draft, the first press clears it and the turn keeps running
-- Completed tool work and reasoning already shown stay in context
-- A running tool reaches its safe boundary before the correction is applied
-
-### Busy Input Mode
-
-The `display.busy_input_mode` config key controls what happens when you press Enter while the agent is working:
-
-| Mode | Behavior |
-| --- | --- |
-| `"interrupt"` (default) | Your message redirects the active turn. Model generation restarts with displayed reasoning and completed work preserved. A running foreground terminal command is moved to the background (not killed — you get a completion notification) so your message is read immediately; other running tools finish first |
-| `"queue"` | Your message is queued as the next turn after the agent finishes. The queue lives on the gateway (crash-durable, visible to every attached client). |
-| `"steer"` | Your message is injected into the current run via `/steer`, arriving at the agent after the next tool call — no interrupt, no new turn |
-
-```
-# ~/.hermes/config.yaml
-display:
-  busy_input_mode: "steer"   # or "queue" or "interrupt" (default)
-```
-
-`"queue"` mode prepares a separate follow-up turn. `"steer"` always waits for the next tool-result boundary. The default `"interrupt"` mode responds sooner during model generation while avoiding cancellation of a running tool; a long foreground `terminal` command (a build, a poller) is handed to the background so the agent sees your message right away instead of after the command exits. Use `/stop` when you want to cancel the turn and its foreground work. Unknown values fall back to `"interrupt"`.
-
-`"steer"` has two automatic fallbacks: if the agent hasn't started yet, or if images are attached, the message falls back to `"queue"` behavior so nothing is lost.
-
-Whatever the mode, `/queue <prompt>` queues a follow-up turn explicitly, and `/queue list`, `/queue rm N`, `/queue edit N …` and `/queue move A B` act on the pending queue immediately, even mid-run. The live work dock lists what is waiting.
-
-When the CLI runs on the gateway's session (the default local setup), a prompt queued while a turn runs, by `/queue` or by queue-mode Enter, goes into the gateway's own queue for the session. It survives a gateway restart and runs once, in the order you entered it. Image follow-ups still wait in the CLI. That queue is shared: `/queue list`, `rm`, `edit` and `clear` show and change every prompt queued on the session, including ones another window or an automation queued. The gateway runs its queue in order and cannot reorder it, so `/queue move` refuses to move a prompt the gateway holds. A slash command typed while busy after your own `/queue` prompt runs after that prompt's turn starts; it waits at most a couple of seconds, so a paused queue never blocks typing.
-
-You can also change it inside the CLI:
-
-```
-/busy queue
-/busy steer
-/busy interrupt
-/busy status
-```
-
-> [!NOTE]
+>
+> 
+>
+> info
+>
+> Pasting multi-line text is supported — use any of the newline keys above, or simply paste content directly.
+>
+> In terminals using the Kitty keyboard protocol, `Alt+Enter` on the numeric keypad also inserts a newline, including next to a collapsed paste. Modified keypad navigation keys follow their non-keypad equivalents.
+>
+> ### Shift+Enter compatibility
+>
+> Most terminals send the same byte sequence for `Enter` and `Shift+Enter` by default, so applications cannot distinguish them. Hermes recognises `Shift+Enter` only when the terminal sends a distinct sequence via the [Kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) or xterm's `modifyOtherKeys` mode.
+>
+> | Terminal | Status |
+> | --- | --- |
+> | Kitty, foot, WezTerm, Ghostty | Distinct `Shift+Enter` enabled by default |
+> | iTerm2 (recent), Alacritty, VS Code terminal, Warp | Supported once the Kitty protocol is enabled in settings |
+> | Windows Terminal Preview 1.25+ | Supported once the Kitty protocol is enabled in settings |
+> | macOS Terminal.app, stock Windows Terminal (stable) | Not supported — `Shift+Enter` is indistinguishable from `Enter` |
+>
+> Where the terminal cannot distinguish them, `Alt+Enter` and `Ctrl+J` continue to work by default. **On Windows Terminal specifically, `Alt+Enter` is captured by the terminal (toggles fullscreen) and never reaches Hermes — use `Ctrl+Enter` (delivered as `Ctrl+J`) or `Ctrl+J` directly for a newline.**
+>
+> ## Redirecting the Agent Mid-Turn
+>
+> While the agent is working, you can send a correction without starting a new turn:
+>
+> - **Type a new message + Enter** — redirects the active turn using your correction
+> - **`Ctrl+C`** — interrupt the current operation (press twice within 2s to force exit); if the prompt holds a draft, the first press clears it and the turn keeps running
+> - Completed tool work and reasoning already shown stay in context
+> - A running tool reaches its safe boundary before the correction is applied
+>
+> ### Busy Input Mode
+>
+> The `display.busy_input_mode` config key controls what happens when you press Enter while the agent is working:
+>
+> | Mode | Behavior |
+> | --- | --- |
+> | `"interrupt"` (default) | Your message redirects the active turn. Model generation restarts with displayed reasoning and completed work preserved. A running foreground terminal command is moved to the background (not killed — you get a completion notification) so your message is read immediately; other running tools finish first |
+> | `"queue"` | Your message is queued as the next turn after the agent finishes. The queue lives on the gateway (crash-durable, visible to every attached client). |
+> | `"steer"` | Your message is injected into the current run via `/steer`, arriving at the agent after the next tool call — no interrupt, no new turn |
+>
+> ```
+> # ~/.hermes/config.yaml
+> display:
+>   busy_input_mode: "steer"   # or "queue" or "interrupt" (default)
+> ```
+>
+> `"queue"` mode prepares a separate follow-up turn. `"steer"` always waits for the next tool-result boundary. The default `"interrupt"` mode responds sooner during model generation while avoiding cancellation of a running tool; a long foreground `terminal` command (a build, a poller) is handed to the background so the agent sees your message right away instead of after the command exits. Use `/stop` when you want to cancel the turn and its foreground work. Unknown values fall back to `"interrupt"`.
+>
+> `"steer"` has two automatic fallbacks: if the agent hasn't started yet, or if images are attached, the message falls back to `"queue"` behavior so nothing is lost.
+>
+> Whatever the mode, `/queue <prompt>` queues a follow-up turn explicitly, and `/queue list`, `/queue rm N`, `/queue edit N …` and `/queue move A B` act on the pending queue immediately, even mid-run. The live work dock lists what is waiting.
+>
+> When the CLI runs on the gateway's session (the default local setup), a prompt queued while a turn runs, by `/queue` or by queue-mode Enter, goes into the gateway's own queue for the session. It survives a gateway restart and runs once, in the order you entered it. Image follow-ups still wait in the CLI. That queue is shared: `/queue list`, `rm`, `edit` and `clear` show and change every prompt queued on the session, including ones another window or an automation queued. The gateway runs its queue in order and cannot reorder it, so `/queue move` refuses to move a prompt the gateway holds. A slash command typed while busy after your own `/queue` prompt runs after that prompt's turn starts; it waits at most a couple of seconds, so a paused queue never blocks typing.
+>
+> You can also change it inside the CLI:
+>
+> ```
+> /busy queue
+> /busy steer
+> /busy interrupt
+> /busy status
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 First-touch hint
 
@@ -693,6 +706,8 @@ If the task fails, you'll see an error notification instead. If `display.bell_on
 - **Parallel investigations** — start multiple background tasks to explore different angles simultaneously
 
 > [!NOTE]
+>
+>
 
 info
 

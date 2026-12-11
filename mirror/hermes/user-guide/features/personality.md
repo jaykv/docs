@@ -254,6 +254,8 @@ To cancel the active personality overlay and return to base behavior (your `SOUL
 All three clear the selection (`display.personality`) and the change takes effect on your next message. Running `/personality` with no arguments also lists `none` alongside the available presets and marks the active one.
 
 > [!NOTE]
+>
+>
 
 One-time reset on upgrade
 

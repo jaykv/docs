@@ -11,6 +11,8 @@ Every blueprint works with **any model** — not locked to a single provider.
 For parameterized blueprints with forms instead of cron syntax, see the [Automation Blueprints Catalog](/docs/reference/automation-blueprints-catalog).
 
 > [!NOTE]
+>
+>
 
 Three Trigger Types
 

@@ -21,6 +21,8 @@ Passive recon of subdomains, SSL certs, WHOIS, and DNS.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

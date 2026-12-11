@@ -21,6 +21,8 @@ Embed an in-page natural-language GUI copilot in web apps.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -21,6 +21,8 @@ Exploratory QA of web apps: find bugs, evidence, reports.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

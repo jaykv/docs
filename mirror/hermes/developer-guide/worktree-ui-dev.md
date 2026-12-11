@@ -48,88 +48,90 @@ htui() {
 `--dev` compiles from source, so it links `ui-tui/node_modules` from `HERMES_MAIN_CHECKOUT` when the root lockfile matches and installs locally otherwise (see [`_hermes_root` / linking helpers](#shared-helpers)).
 
 > [!NOTE]
-
-`--dev` and `HERMES_TUI_DIR` are mutually exclusive
-
-`HERMES_TUI_DIR` points Hermes at a *prebuilt* bundle (Nix, system packages), which has no source to hot-reload. If it's set in your shell, `hermes --tui --dev` exits with an error. Run `unset HERMES_TUI_DIR` before `htui`.
-
-## `hgui` — desktop app from the worktree
-
-The desktop app needs dependencies at both the repo root and `apps/desktop/`, a Vite server, and a Python backend. The stock `pnpm run dev` pins Vite to `5174`; Electron also defaults to CDP port `9222` and takes a single-instance lock on its user-data directory. Changing only the Vite port is not enough to run two desktops.
-
-This **zsh** example gives each launch an explicit slot (`HGUI_SLOT`, default `0`). Use a different slot in each terminal. It uses the [shared helpers](#shared-helpers) below and requires `lsof`:
-
-```
-hgui() (
-  local root deps desktop slot="${HGUI_SLOT:-0}" vite_port cdp_port port
-  [[ "$slot" == [0-9] ]] || { print -u2 'hgui: HGUI_SLOT must be 0-9'; return 1; }
-  vite_port=$((5174 + slot))
-  cdp_port=$((9222 + slot))
-  for port in "$vite_port" "$cdp_port"; do
-    if lsof -nP -t -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
-      print -u2 "hgui: port $port is busy; choose another HGUI_SLOT"
-      return 1
-    fi
-  done
-
-  root="$(_hermes_root)" || { print -u2 'hgui: not in a Hermes checkout'; return 1; }
-  deps="${HERMES_GUI_DEPS_CHECKOUT:-$HERMES_MAIN_CHECKOUT}"
-  desktop="$root/apps/desktop"
-
-  if cmp -s "$root/pnpm-lock.yaml" "$deps/pnpm-lock.yaml"; then
-    _hermes_link_deps "$desktop" "$deps/apps/desktop" || return 1
-    _hermes_link_deps "$root" "$deps" || return 1
-  else
-    ( cd "$root" && pnpm install --frozen-lockfile ) || return 1
-  fi
-
-  cd "$desktop" || return 1
-  export PATH="$desktop/node_modules/.bin:$root/node_modules/.bin:$PATH"
-  export HERMES_DESKTOP_HERMES_ROOT="$root"
-  export HERMES_DESKTOP_PYTHON="$HERMES_MAIN_CHECKOUT/.venv/bin/python"
-  export HERMES_DESKTOP_CWD="$root"
-  export HERMES_DESKTOP_DEV_SERVER="http://127.0.0.1:$vite_port"
-  export HERMES_DESKTOP_CDP_PORT="$cdp_port"
-  export HERMES_DESKTOP_USER_DATA_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/hermes-hgui/slot-$slot"
-  # A userData override would otherwise also relocate the agent's home.
-  export HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
-  export XCURSOR_SIZE=24
-
-  # Mirror the dev scripts, replacing their fixed ports. No repo edits needed.
-  concurrently -k -n "vite,electron" \
-    "node scripts/assert-root-install.mjs && pnpm run clean:renderer && vite --host 127.0.0.1 --port $vite_port --strictPort" \
-    "tsc --build tsconfig.electron.json && wait-on http://127.0.0.1:$vite_port && node scripts/bundle-electron-main.mjs --dev && electron ."
-)
-```
-
-For example, after setting `HERMES_MAIN_CHECKOUT` and sourcing the helpers:
-
-```
-# Terminal 1: main checkout
-cd "$HERMES_MAIN_CHECKOUT"
-HGUI_SLOT=0 hgui
-
-# Terminal 2: an existing worktree
-cd /path/to/hermes-worktree
-HGUI_SLOT=1 hgui
-```
-
-Slot `0` uses ports `5174`/`9222`; slot `1` uses `5175`/`9223`. Slots are caller-assigned, not atomically reserved: always use distinct slots for simultaneous starts. Busy ports are rejected, never evicted. Use separate checkouts for separate builds because launches in the same checkout still share build outputs.
-
-| Variable | Role in `hgui` |
-| --- | --- |
-| `HGUI_SLOT` | Helper-only slot number, `0`–`9`; not a Hermes setting. |
-| `HERMES_DESKTOP_HERMES_ROOT` | Runs the backend from this worktree, not the packaged/PATH runtime. |
-| `HERMES_DESKTOP_PYTHON` | Reuses the main checkout's Python environment. Adjust for an installation that uses `venv` rather than `.venv`. |
-| `HERMES_DESKTOP_CWD` | Roots new desktop work in the worktree. |
-| `HERMES_DESKTOP_DEV_SERVER` | Points Electron at this instance's Vite server. |
-| `HERMES_DESKTOP_CDP_PORT` | Gives each instance its own renderer debugging port. |
-| `HERMES_DESKTOP_USER_DATA_DIR` | Separates Electron's single-instance lock, browser storage, and desktop preferences. |
-| `HERMES_HOME` | Explicitly preserves the agent home despite the Electron user-data override. |
-
-Each slot starts with fresh desktop preferences and remembers them on later launches. This example does not copy browser storage, saved navigation, or backend ownership from a running app.
-
-> [!NOTE]
+>
+> 
+>
+> `--dev` and `HERMES_TUI_DIR` are mutually exclusive
+>
+> `HERMES_TUI_DIR` points Hermes at a *prebuilt* bundle (Nix, system packages), which has no source to hot-reload. If it's set in your shell, `hermes --tui --dev` exits with an error. Run `unset HERMES_TUI_DIR` before `htui`.
+>
+> ## `hgui` — desktop app from the worktree
+>
+> The desktop app needs dependencies at both the repo root and `apps/desktop/`, a Vite server, and a Python backend. The stock `pnpm run dev` pins Vite to `5174`; Electron also defaults to CDP port `9222` and takes a single-instance lock on its user-data directory. Changing only the Vite port is not enough to run two desktops.
+>
+> This **zsh** example gives each launch an explicit slot (`HGUI_SLOT`, default `0`). Use a different slot in each terminal. It uses the [shared helpers](#shared-helpers) below and requires `lsof`:
+>
+> ```
+> hgui() (
+>   local root deps desktop slot="${HGUI_SLOT:-0}" vite_port cdp_port port
+>   [[ "$slot" == [0-9] ]] || { print -u2 'hgui: HGUI_SLOT must be 0-9'; return 1; }
+>   vite_port=$((5174 + slot))
+>   cdp_port=$((9222 + slot))
+>   for port in "$vite_port" "$cdp_port"; do
+>     if lsof -nP -t -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
+>       print -u2 "hgui: port $port is busy; choose another HGUI_SLOT"
+>       return 1
+>     fi
+>   done
+>
+>   root="$(_hermes_root)" || { print -u2 'hgui: not in a Hermes checkout'; return 1; }
+>   deps="${HERMES_GUI_DEPS_CHECKOUT:-$HERMES_MAIN_CHECKOUT}"
+>   desktop="$root/apps/desktop"
+>
+>   if cmp -s "$root/pnpm-lock.yaml" "$deps/pnpm-lock.yaml"; then
+>     _hermes_link_deps "$desktop" "$deps/apps/desktop" || return 1
+>     _hermes_link_deps "$root" "$deps" || return 1
+>   else
+>     ( cd "$root" && pnpm install --frozen-lockfile ) || return 1
+>   fi
+>
+>   cd "$desktop" || return 1
+>   export PATH="$desktop/node_modules/.bin:$root/node_modules/.bin:$PATH"
+>   export HERMES_DESKTOP_HERMES_ROOT="$root"
+>   export HERMES_DESKTOP_PYTHON="$HERMES_MAIN_CHECKOUT/.venv/bin/python"
+>   export HERMES_DESKTOP_CWD="$root"
+>   export HERMES_DESKTOP_DEV_SERVER="http://127.0.0.1:$vite_port"
+>   export HERMES_DESKTOP_CDP_PORT="$cdp_port"
+>   export HERMES_DESKTOP_USER_DATA_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/hermes-hgui/slot-$slot"
+>   # A userData override would otherwise also relocate the agent's home.
+>   export HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+>   export XCURSOR_SIZE=24
+>
+>   # Mirror the dev scripts, replacing their fixed ports. No repo edits needed.
+>   concurrently -k -n "vite,electron" \
+>     "node scripts/assert-root-install.mjs && pnpm run clean:renderer && vite --host 127.0.0.1 --port $vite_port --strictPort" \
+>     "tsc --build tsconfig.electron.json && wait-on http://127.0.0.1:$vite_port && node scripts/bundle-electron-main.mjs --dev && electron ."
+> )
+> ```
+>
+> For example, after setting `HERMES_MAIN_CHECKOUT` and sourcing the helpers:
+>
+> ```
+> # Terminal 1: main checkout
+> cd "$HERMES_MAIN_CHECKOUT"
+> HGUI_SLOT=0 hgui
+>
+> # Terminal 2: an existing worktree
+> cd /path/to/hermes-worktree
+> HGUI_SLOT=1 hgui
+> ```
+>
+> Slot `0` uses ports `5174`/`9222`; slot `1` uses `5175`/`9223`. Slots are caller-assigned, not atomically reserved: always use distinct slots for simultaneous starts. Busy ports are rejected, never evicted. Use separate checkouts for separate builds because launches in the same checkout still share build outputs.
+>
+> | Variable | Role in `hgui` |
+> | --- | --- |
+> | `HGUI_SLOT` | Helper-only slot number, `0`–`9`; not a Hermes setting. |
+> | `HERMES_DESKTOP_HERMES_ROOT` | Runs the backend from this worktree, not the packaged/PATH runtime. |
+> | `HERMES_DESKTOP_PYTHON` | Reuses the main checkout's Python environment. Adjust for an installation that uses `venv` rather than `.venv`. |
+> | `HERMES_DESKTOP_CWD` | Roots new desktop work in the worktree. |
+> | `HERMES_DESKTOP_DEV_SERVER` | Points Electron at this instance's Vite server. |
+> | `HERMES_DESKTOP_CDP_PORT` | Gives each instance its own renderer debugging port. |
+> | `HERMES_DESKTOP_USER_DATA_DIR` | Separates Electron's single-instance lock, browser storage, and desktop preferences. |
+> | `HERMES_HOME` | Explicitly preserves the agent home despite the Electron user-data override. |
+>
+> Each slot starts with fresh desktop preferences and remembers them on later launches. This example does not copy browser storage, saved navigation, or backend ownership from a running app.
+>
+> HDCALLOUTSTARTNOTE
 
 Separate desktops are not separate agent data
 
@@ -158,6 +160,8 @@ _hermes_link_deps() {
 ```
 
 > [!NOTE]
+>
+>
 
 Why link only when locks match
 

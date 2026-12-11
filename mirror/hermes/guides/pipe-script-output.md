@@ -124,6 +124,8 @@ any host where Hermes is installed — no need to export bot tokens into
 each machine's environment manually.
 
 > [!NOTE]
+>
+>
 
 Don't alert the gateway about itself
 

@@ -21,6 +21,8 @@ List, auth, and call MCP servers/tools from the terminal.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

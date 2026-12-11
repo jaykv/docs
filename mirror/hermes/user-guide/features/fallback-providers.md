@@ -53,180 +53,184 @@ client, including its `generationConfig.thinkingConfig` translation. A custom
 OpenAI-compatible base URL continues to use the compatible client instead.
 
 > [!NOTE]
-
-`fallback_model` vs `fallback_providers`
-
-`fallback_providers` (plural, list) is the current config shape and supports multiple fallbacks tried in order. `fallback_model` (singular) is the legacy single-fallback key — Hermes still honors it for back-compat, but `hermes fallback` writes the current `fallback_providers` key and migrates legacy config on write. When both are set, `fallback_providers` takes priority.
-
-### Checking the chain
-
-`hermes fallback check` reports whether each entry would work if the fallback switch reached it, without starting an agent session:
-
-```
-hermes fallback check            # static: resolve each entry and its credentials, no inference
-hermes fallback check --live     # also send one minimal request per entry, in parallel
-hermes fallback check --live --json
-```
-
-Each entry resolves exactly as the fallback switch resolves it (its `provider`, `model`, `base_url` and `api_key`/`key_env`), and the chain is never walked, so one entry can't hide another. `--live` sends one short completion per statically ready entry over that provider's own API (OpenAI-compatible, Anthropic Messages, Codex Responses, Bedrock, ACP). It is not retried (SDK retries are off; an Anthropic endpoint that refuses streaming gets the one non-streaming resend the adapter always makes) and never answered by another provider. An empty or malformed answer, one with a `failed`/`cancelled` status, or one that reports an error on the choice (OpenRouter's `finish_reason: "error"`) counts as a failure (`incomplete`, a token cap, still counts as answered); a provider error relayed in an HTTP 200 body is reported like the request error it describes. An entry fails as `model_mismatch` when the provider reports a different model (a dated snapshot of the requested model, such as `gpt-4o-2024-08-06` for `gpt-4o`, still counts as a match). The model check is skipped where the reported model proves nothing: Anthropic Messages and Codex Responses adapters don't expose the serving model, Azure reports the base model rather than your deployment name, router meta-models (`openrouter/auto`, `@preset/...`, `<model>@preset/...`) answer under the model they picked, Bedrock ARNs aren't echoed back, and local or private-network servers (llama.cpp, LM Studio, Ollama, a LAN box) often report a placeholder. The live request uses the provider's `request_timeout_seconds` when set (as the switch does), else 30 seconds; on a streamed request the timeout applies to each read, not the whole answer. A static pass for Bedrock (AWS SDK credential chain) or an external-process provider only means the route resolves; use `--live` to prove it. Static mode sends no inference request, but it resolves credentials the way a session does, so an expiring OAuth token may be refreshed and saved. Entries with `provider: auto` (backend picked per call) or `provider: moa` (a fan-out preset) are not one fixed route, so they are never sent a live request and keep their static verdict. The live request goes to the client the fallback switch would build; for Nous and Codex entries that client uses your stored login, as the switch does.
-
-The command exits with status 1 when any entry is not ready, so cron jobs and CI can gate on it. `--json` prints `profile`, `live`, `ready`, `checked_at`, `dropped_entries` (the position and reason of each declared entry the chain ignores) and one result per entry (`provider`, `model`, `base_url`, `api_mode`, `auth_source`, `configured`, `auth_ready`, `inference_ready`, `latency_ms`, `model_returned`, `error_class`, `error`, `ready`, `status`). `status` is `ready`, `ready (static)`, `config`, `auth`, `model_mismatch`, `live_response` (an answer with no usable completion) or `live_<reason>` for a failed request (`live_auth`, `live_timeout`, `live_rate_limit`, `live_model_not_found`, ...). Credentials are never printed, and provider error text is redacted. Use `hermes -p <profile> fallback check` to check another profile's chain.
-
-### Supported Providers
-
-| Provider | Value | Requirements |
-| --- | --- | --- |
-| AI Gateway | `ai-gateway` | `AI_GATEWAY_API_KEY` |
-| OpenRouter | `openrouter` | `OPENROUTER_API_KEY` |
-| Nous Portal | `nous` | `hermes setup --portal` (fresh) or `hermes auth add nous` (OAuth) |
-| OpenAI Codex | `openai-codex` | `hermes model` → **ChatGPT or Codex Subscription** (ChatGPT OAuth) |
-| Anthropic | `anthropic` | `ANTHROPIC_API_KEY` or Claude Code credentials |
-| z.ai / GLM | `zai` | `GLM_API_KEY` |
-| Kimi / Moonshot | `kimi-coding` | `KIMI_API_KEY` |
-| MiniMax | `minimax` | `MINIMAX_API_KEY` |
-| MiniMax (China) | `minimax-cn` | `MINIMAX_CN_API_KEY` |
-| DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` |
-| NVIDIA NIM | `nvidia` | `NVIDIA_API_KEY` (optional: `NVIDIA_BASE_URL`) |
-| GMI Cloud | `gmi` | `GMI_API_KEY` (optional: `GMI_BASE_URL`) |
-| Upstage Solar | `upstage` (alias `solar`) | `UPSTAGE_API_KEY` (optional: `UPSTAGE_BASE_URL`) |
-| StepFun | `stepfun` | `STEPFUN_API_KEY` (optional: `STEPFUN_BASE_URL`) |
-| Ollama Cloud | `ollama-cloud` | `OLLAMA_API_KEY` |
-| Google AI Studio | `gemini` | `GOOGLE_API_KEY` (alias: `GEMINI_API_KEY`) |
-| xAI (Grok) | `xai` (alias `grok`) | `XAI_API_KEY` (optional: `XAI_BASE_URL`) |
-| xAI Grok OAuth (SuperGrok) | `xai-oauth` (alias `grok-oauth`) | `hermes model` → xAI Grok OAuth (browser login; SuperGrok subscription) |
-| AWS Bedrock | `bedrock` | Standard boto3 auth (`AWS_REGION` + `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`) |
-| Qwen Portal (OAuth) | `qwen-oauth` | Discontinued; existing `~/.qwen/oauth_creds.json` token only (optional: `HERMES_QWEN_BASE_URL`) |
-| MiniMax (OAuth) | `minimax-oauth` | `hermes model` (MiniMax portal OAuth) |
-| OpenCode Zen | `opencode-zen` | `OPENCODE_ZEN_API_KEY` |
-| CommandCode | `commandcode` (alias `commandcode-chat`; Claude via `commandcode-anthropic`) | `COMMANDCODE_API_KEY` |
-| OpenCode Go | `opencode-go` | `OPENCODE_GO_API_KEY` |
-| Kilo Code | `kilocode` | `KILOCODE_API_KEY` |
-| Ramp Router | `router` | `RAMP_ROUTER_API_KEY` |
-| Xiaomi MiMo | `xiaomi` | `XIAOMI_API_KEY` |
-| Arcee AI | `arcee` | `ARCEEAI_API_KEY` |
-| GMI Cloud | `gmi` | `GMI_API_KEY` |
-| Nebius Token Factory | `nebius-token-factory` | `NEBIUS_API_KEY` |
-| Alibaba / DashScope | `alibaba` | `DASHSCOPE_API_KEY` |
-| Alibaba Coding Plan | `alibaba-coding-plan` | `ALIBABA_CODING_PLAN_API_KEY` (falls back to `DASHSCOPE_API_KEY`) |
-| Kimi / Moonshot (China) | `kimi-coding-cn` | `KIMI_CN_API_KEY` |
-| StepFun | `stepfun` | `STEPFUN_API_KEY` |
-| Tencent TokenHub | `tencent-tokenhub` | `TOKENHUB_API_KEY` |
-| Tencent TokenPlan | `tencent-tokenplan` | `TOKENPLAN_API_KEY` |
-| Microsoft Foundry | `azure-foundry` | `AZURE_FOUNDRY_API_KEY` + `AZURE_FOUNDRY_BASE_URL` |
-| LM Studio (local) | `lmstudio` | `LM_API_KEY` (or none for local) + `LM_BASE_URL` |
-| Local llama.cpp (managed) | `llamacpp` (aliases `llama.cpp`, `llama-cpp`) | The local model server Hermes manages (Desktop **Settings → Providers → Local models**), no `base_url` needed. If it is not running the entry is skipped — Hermes never sends the local model name to another provider |
-| Hugging Face | `huggingface` | `HF_TOKEN` |
-| Custom endpoint | `custom` | `base_url` + `key_env` (see below) |
-| Mixture of Agents preset | `moa` (`model` = preset name) | A configured MoA preset whose aggregator has credentials — the fallback runs the whole preset (references + aggregator), not the aggregator alone |
-
-### Custom Endpoint Fallback
-
-For a custom OpenAI-compatible endpoint, add `base_url` and optionally `key_env`:
-
-```
-fallback_providers:
-  - provider: custom
-    model: my-local-model
-    base_url: http://localhost:8000/v1
-    key_env: MY_LOCAL_KEY            # env var name containing the API key
-```
-
-### When Fallback Triggers
-
-The fallback activates automatically when the primary model fails with:
-
-- **Rate limits** (HTTP 429) — after exhausting retry attempts
-- **Server errors** (HTTP 500, 502, 503) — after exhausting retry attempts
-- **Auth failures** (HTTP 401, 403) — immediately (no point retrying)
-- **Not found** (HTTP 404) — immediately
-- **Invalid responses** — when the API returns malformed or empty responses repeatedly. An HTTP-200 body whose only assistant text is a router's `Connect timeout, please try again later.` with zero completion tokens counts as invalid too (streamed or not, in the main loop, the iteration-limit summary and auxiliary calls), so it is retried instead of shown as the answer. A streamed refusal (the model declining with an explanation on the refusal channel) is a terminal `content_filter` result, not an empty response, so it is surfaced rather than retried. On the native Anthropic wire a `stop_reason: refusal` arrives with an empty body; Hermes reports the reason from the response's `stop_details` (category and, when present, explanation) in the refusal message and in the log line (`native_stop_reason=… stop_details=…`).
-
-When triggered, Hermes:
-
-1. Resolves credentials for the fallback provider (including named custom providers using `key_cmd`)
-2. Builds a new API client, preserving a dynamic credential source across timeout and request-client rebuilds
-3. Swaps the model, provider, and client in-place
-4. Re-resolves the reasoning effort for the fallback model (its `agent.reasoning_overrides` entry, else the global `agent.reasoning_effort`)
-5. Resets the retry counter and continues the conversation
-
-The switch is seamless — your conversation history, tool calls, and context are preserved. The agent continues from exactly where it left off, just using a different model.
-
-Every surface (CLI, TUI, Desktop, messaging platforms) shows a notice the moment the switch happens, before the fallback model starts answering, for example: `⚠️ Model fallback: qwen4-max via alibaba could not respond (rate limit: HTTP 429: quota exceeded); using grok-5 via xai.` The parenthesis carries the provider's own error, shortened and with secrets masked. A switch decided while the chat is being set up (the primary's credentials fail before your message is sent) is announced at the start of that turn. The notice is display-only: it never enters the conversation the model reads. Like every warning, it is hidden when `display.suppress_warning_notifications` is on. Background turns that run without a message from you (a finished background process, a plugin's scheduled check) never show it, since most of them end without a reply; the switch is still written to the log. If the fallback is still answering when you next send a message (a quota error keeps it for a cooldown), that turn shows the notice before it runs.
-
-The same re-resolution happens when the CLI falls back at **startup** because the primary provider's auth fails before the first request: the fallback model is sent its own configured effort, not the primary's. An explicit `hermes chat --reasoning <level>` is kept across that startup switch — it is your intent for the run.
-
-> [!NOTE]
+>
+> 
+>
+> `fallback_model` vs `fallback_providers`
+>
+> `fallback_providers` (plural, list) is the current config shape and supports multiple fallbacks tried in order. `fallback_model` (singular) is the legacy single-fallback key — Hermes still honors it for back-compat, but `hermes fallback` writes the current `fallback_providers` key and migrates legacy config on write. When both are set, `fallback_providers` takes priority.
+>
+> ### Checking the chain
+>
+> `hermes fallback check` reports whether each entry would work if the fallback switch reached it, without starting an agent session:
+>
+> ```
+> hermes fallback check            # static: resolve each entry and its credentials, no inference
+> hermes fallback check --live     # also send one minimal request per entry, in parallel
+> hermes fallback check --live --json
+> ```
+>
+> Each entry resolves exactly as the fallback switch resolves it (its `provider`, `model`, `base_url` and `api_key`/`key_env`), and the chain is never walked, so one entry can't hide another. `--live` sends one short completion per statically ready entry over that provider's own API (OpenAI-compatible, Anthropic Messages, Codex Responses, Bedrock, ACP). It is not retried (SDK retries are off; an Anthropic endpoint that refuses streaming gets the one non-streaming resend the adapter always makes) and never answered by another provider. An empty or malformed answer, one with a `failed`/`cancelled` status, or one that reports an error on the choice (OpenRouter's `finish_reason: "error"`) counts as a failure (`incomplete`, a token cap, still counts as answered); a provider error relayed in an HTTP 200 body is reported like the request error it describes. An entry fails as `model_mismatch` when the provider reports a different model (a dated snapshot of the requested model, such as `gpt-4o-2024-08-06` for `gpt-4o`, still counts as a match). The model check is skipped where the reported model proves nothing: Anthropic Messages and Codex Responses adapters don't expose the serving model, Azure reports the base model rather than your deployment name, router meta-models (`openrouter/auto`, `@preset/...`, `<model>@preset/...`) answer under the model they picked, Bedrock ARNs aren't echoed back, and local or private-network servers (llama.cpp, LM Studio, Ollama, a LAN box) often report a placeholder. The live request uses the provider's `request_timeout_seconds` when set (as the switch does), else 30 seconds; on a streamed request the timeout applies to each read, not the whole answer. A static pass for Bedrock (AWS SDK credential chain) or an external-process provider only means the route resolves; use `--live` to prove it. Static mode sends no inference request, but it resolves credentials the way a session does, so an expiring OAuth token may be refreshed and saved. Entries with `provider: auto` (backend picked per call) or `provider: moa` (a fan-out preset) are not one fixed route, so they are never sent a live request and keep their static verdict. The live request goes to the client the fallback switch would build; for Nous and Codex entries that client uses your stored login, as the switch does.
+>
+> The command exits with status 1 when any entry is not ready, so cron jobs and CI can gate on it. `--json` prints `profile`, `live`, `ready`, `checked_at`, `dropped_entries` (the position and reason of each declared entry the chain ignores) and one result per entry (`provider`, `model`, `base_url`, `api_mode`, `auth_source`, `configured`, `auth_ready`, `inference_ready`, `latency_ms`, `model_returned`, `error_class`, `error`, `ready`, `status`). `status` is `ready`, `ready (static)`, `config`, `auth`, `model_mismatch`, `live_response` (an answer with no usable completion) or `live_<reason>` for a failed request (`live_auth`, `live_timeout`, `live_rate_limit`, `live_model_not_found`, ...). Credentials are never printed, and provider error text is redacted. Use `hermes -p <profile> fallback check` to check another profile's chain.
+>
+> ### Supported Providers
+>
+> | Provider | Value | Requirements |
+> | --- | --- | --- |
+> | AI Gateway | `ai-gateway` | `AI_GATEWAY_API_KEY` |
+> | OpenRouter | `openrouter` | `OPENROUTER_API_KEY` |
+> | Nous Portal | `nous` | `hermes setup --portal` (fresh) or `hermes auth add nous` (OAuth) |
+> | OpenAI Codex | `openai-codex` | `hermes model` → **ChatGPT or Codex Subscription** (ChatGPT OAuth) |
+> | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` or Claude Code credentials |
+> | z.ai / GLM | `zai` | `GLM_API_KEY` |
+> | Kimi / Moonshot | `kimi-coding` | `KIMI_API_KEY` |
+> | MiniMax | `minimax` | `MINIMAX_API_KEY` |
+> | MiniMax (China) | `minimax-cn` | `MINIMAX_CN_API_KEY` |
+> | DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` |
+> | NVIDIA NIM | `nvidia` | `NVIDIA_API_KEY` (optional: `NVIDIA_BASE_URL`) |
+> | GMI Cloud | `gmi` | `GMI_API_KEY` (optional: `GMI_BASE_URL`) |
+> | Upstage Solar | `upstage` (alias `solar`) | `UPSTAGE_API_KEY` (optional: `UPSTAGE_BASE_URL`) |
+> | StepFun | `stepfun` | `STEPFUN_API_KEY` (optional: `STEPFUN_BASE_URL`) |
+> | Ollama Cloud | `ollama-cloud` | `OLLAMA_API_KEY` |
+> | Google AI Studio | `gemini` | `GOOGLE_API_KEY` (alias: `GEMINI_API_KEY`) |
+> | xAI (Grok) | `xai` (alias `grok`) | `XAI_API_KEY` (optional: `XAI_BASE_URL`) |
+> | xAI Grok OAuth (SuperGrok) | `xai-oauth` (alias `grok-oauth`) | `hermes model` → xAI Grok OAuth (browser login; SuperGrok subscription) |
+> | AWS Bedrock | `bedrock` | Standard boto3 auth (`AWS_REGION` + `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`) |
+> | Qwen Portal (OAuth) | `qwen-oauth` | Discontinued; existing `~/.qwen/oauth_creds.json` token only (optional: `HERMES_QWEN_BASE_URL`) |
+> | MiniMax (OAuth) | `minimax-oauth` | `hermes model` (MiniMax portal OAuth) |
+> | OpenCode Zen | `opencode-zen` | `OPENCODE_ZEN_API_KEY` |
+> | CommandCode | `commandcode` (alias `commandcode-chat`; Claude via `commandcode-anthropic`) | `COMMANDCODE_API_KEY` |
+> | OpenCode Go | `opencode-go` | `OPENCODE_GO_API_KEY` |
+> | Kilo Code | `kilocode` | `KILOCODE_API_KEY` |
+> | Ramp Router | `router` | `RAMP_ROUTER_API_KEY` |
+> | Xiaomi MiMo | `xiaomi` | `XIAOMI_API_KEY` |
+> | Arcee AI | `arcee` | `ARCEEAI_API_KEY` |
+> | GMI Cloud | `gmi` | `GMI_API_KEY` |
+> | Nebius Token Factory | `nebius-token-factory` | `NEBIUS_API_KEY` |
+> | Alibaba / DashScope | `alibaba` | `DASHSCOPE_API_KEY` |
+> | Alibaba Coding Plan | `alibaba-coding-plan` | `ALIBABA_CODING_PLAN_API_KEY` (falls back to `DASHSCOPE_API_KEY`) |
+> | Kimi / Moonshot (China) | `kimi-coding-cn` | `KIMI_CN_API_KEY` |
+> | StepFun | `stepfun` | `STEPFUN_API_KEY` |
+> | Tencent TokenHub | `tencent-tokenhub` | `TOKENHUB_API_KEY` |
+> | Tencent TokenPlan | `tencent-tokenplan` | `TOKENPLAN_API_KEY` |
+> | Microsoft Foundry | `azure-foundry` | `AZURE_FOUNDRY_API_KEY` + `AZURE_FOUNDRY_BASE_URL` |
+> | LM Studio (local) | `lmstudio` | `LM_API_KEY` (or none for local) + `LM_BASE_URL` |
+> | Local llama.cpp (managed) | `llamacpp` (aliases `llama.cpp`, `llama-cpp`) | The local model server Hermes manages (Desktop **Settings → Providers → Local models**), no `base_url` needed. If it is not running the entry is skipped — Hermes never sends the local model name to another provider |
+> | Hugging Face | `huggingface` | `HF_TOKEN` |
+> | Custom endpoint | `custom` | `base_url` + `key_env` (see below) |
+> | Mixture of Agents preset | `moa` (`model` = preset name) | A configured MoA preset whose aggregator has credentials — the fallback runs the whole preset (references + aggregator), not the aggregator alone |
+>
+> ### Custom Endpoint Fallback
+>
+> For a custom OpenAI-compatible endpoint, add `base_url` and optionally `key_env`:
+>
+> ```
+> fallback_providers:
+>   - provider: custom
+>     model: my-local-model
+>     base_url: http://localhost:8000/v1
+>     key_env: MY_LOCAL_KEY            # env var name containing the API key
+> ```
+>
+> ### When Fallback Triggers
+>
+> The fallback activates automatically when the primary model fails with:
+>
+> - **Rate limits** (HTTP 429) — after exhausting retry attempts
+> - **Server errors** (HTTP 500, 502, 503) — after exhausting retry attempts
+> - **Auth failures** (HTTP 401, 403) — immediately (no point retrying)
+> - **Not found** (HTTP 404) — immediately
+> - **Invalid responses** — when the API returns malformed or empty responses repeatedly. An HTTP-200 body whose only assistant text is a router's `Connect timeout, please try again later.` with zero completion tokens counts as invalid too (streamed or not, in the main loop, the iteration-limit summary and auxiliary calls), so it is retried instead of shown as the answer. A streamed refusal (the model declining with an explanation on the refusal channel) is a terminal `content_filter` result, not an empty response, so it is surfaced rather than retried. On the native Anthropic wire a `stop_reason: refusal` arrives with an empty body; Hermes reports the reason from the response's `stop_details` (category and, when present, explanation) in the refusal message and in the log line (`native_stop_reason=… stop_details=…`).
+>
+> When triggered, Hermes:
+>
+> 1. Resolves credentials for the fallback provider (including named custom providers using `key_cmd`)
+> 2. Builds a new API client, preserving a dynamic credential source across timeout and request-client rebuilds
+> 3. Swaps the model, provider, and client in-place
+> 4. Re-resolves the reasoning effort for the fallback model (its `agent.reasoning_overrides` entry, else the global `agent.reasoning_effort`)
+> 5. Resets the retry counter and continues the conversation
+>
+> The switch is seamless — your conversation history, tool calls, and context are preserved. The agent continues from exactly where it left off, just using a different model.
+>
+> Every surface (CLI, TUI, Desktop, messaging platforms) shows a notice the moment the switch happens, before the fallback model starts answering, for example: `⚠️ Model fallback: qwen4-max via alibaba could not respond (rate limit: HTTP 429: quota exceeded); using grok-5 via xai.` The parenthesis carries the provider's own error, shortened and with secrets masked. A switch decided while the chat is being set up (the primary's credentials fail before your message is sent) is announced at the start of that turn. The notice is display-only: it never enters the conversation the model reads. Like every warning, it is hidden when `display.suppress_warning_notifications` is on. Background turns that run without a message from you (a finished background process, a plugin's scheduled check) never show it, since most of them end without a reply; the switch is still written to the log. If the fallback is still answering when you next send a message (a quota error keeps it for a cooldown), that turn shows the notice before it runs.
+>
+> The same re-resolution happens when the CLI falls back at **startup** because the primary provider's auth fails before the first request: the fallback model is sent its own configured effort, not the primary's. An explicit `hermes chat --reasoning <level>` is kept across that startup switch — it is your intent for the run.
+>
+> HDCALLOUTSTARTNOTE
 
 Fallback resets the prompt cache
 
 Prompt caches are keyed to the model (and on most providers, the account) serving the request. When fallback fires, the new provider:model has no cached prefix for your conversation, so the next request re-reads the entire history at full input-token price instead of the ~75–90% discounted cached rate. The same applies when the turn ends and the primary is restored — that first request back on the primary is a full re-read too (unless the primary's cache TTL hasn't expired). This is unavoidable — it's the cost of staying alive through an outage — but it's why a long session that bounces between providers can cost noticeably more than one that stays put.
 
 > [!NOTE]
-
-Per-Turn, Not Per-Session
-
-Fallback is **turn-scoped**: each new user message starts with the primary model restored. If the primary fails mid-turn, fallback activates for that turn only. On the next message, Hermes tries the primary again. Within a single turn, fallback activates at most once — if the fallback also fails, normal error handling takes over (retries, then error message). This prevents cascading failover loops within a turn while giving the primary model a fresh chance every turn.
-
-The per-turn retry is **reset-aware**: when the primary's credentials report a rate-limit reset time that hasn't elapsed yet (subscription windows like Claude Pro/Max's 5-hour blocks or Codex weekly limits report these as hours or days), Hermes skips the doomed retry and stays on the fallback until the reset passes — avoiding two pointless provider switches (and two prompt-cache invalidations) per turn. Expiry makes the primary eligible for a later retry; it does not schedule a retry or guarantee recovery. Transient 429s without a reset time use an exponential cooldown.
-
-When a switch arms that cooldown, the fallback notice includes its approximate remaining duration, for example: `Primary retry eligible in ~60 s; recovery is not guaranteed.` Non-rate-limit switches and switches from an already-active cross-provider fallback do not announce a new primary cooldown.
-
-### Examples
-
-**OpenRouter as fallback for Anthropic native:**
-
-```
-model:
-  provider: anthropic
-  default: claude-sonnet-4-6
-
-fallback_providers:
-  - provider: openrouter
-    model: anthropic/claude-sonnet-4
-```
-
-**Nous Portal as fallback for OpenRouter:**
-
-```
-model:
-  provider: openrouter
-  default: anthropic/claude-opus-4
-
-fallback_providers:
-  - provider: nous
-    model: nous-hermes-3
-```
-
-**Local model as fallback for cloud:**
-
-```
-fallback_providers:
-  - provider: custom
-    model: llama-3.1-70b
-    base_url: http://localhost:8000/v1
-    key_env: LOCAL_API_KEY
-```
-
-**Codex OAuth as fallback:**
-
-```
-fallback_providers:
-  - provider: openai-codex
-    model: gpt-6-sol
-```
-
-### Where Fallback Works
-
-| Context | Fallback Supported |
-| --- | --- |
-| CLI sessions (interactive and `hermes -z` one-shot) | ✔ (at startup when the primary's credentials/quota fail, mid-session, and a chain added or edited while a chat is open applies from its next turn) |
-| Messaging gateway (Telegram, Discord, etc.) | ✔ |
-| Desktop app / TUI chats | ✔ (a chain added or edited while a chat is open applies from its next turn) |
-| Subagent delegation | ✔ (`delegation.fallback_providers` when set; otherwise only unpinned children inherit the parent chain; `[]` disables) |
-| Cron jobs | ✔ (unpinned jobs inherit the configured chain; a job with its own provider/model/base\_url never falls back to it) |
-| Auxiliary tasks on `provider: auto` | ✔ (try per-task fallback, then the main fallback chain before built-in aux discovery) |
-
-> [!NOTE]
+>
+> 
+>
+> Per-Turn, Not Per-Session
+>
+> Fallback is **turn-scoped**: each new user message starts with the primary model restored. If the primary fails mid-turn, fallback activates for that turn only. On the next message, Hermes tries the primary again. Within a single turn, fallback activates at most once — if the fallback also fails, normal error handling takes over (retries, then error message). This prevents cascading failover loops within a turn while giving the primary model a fresh chance every turn.
+>
+> The per-turn retry is **reset-aware**: when the primary's credentials report a rate-limit reset time that hasn't elapsed yet (subscription windows like Claude Pro/Max's 5-hour blocks or Codex weekly limits report these as hours or days), Hermes skips the doomed retry and stays on the fallback until the reset passes — avoiding two pointless provider switches (and two prompt-cache invalidations) per turn. Expiry makes the primary eligible for a later retry; it does not schedule a retry or guarantee recovery. Transient 429s without a reset time use an exponential cooldown.
+>
+> When a switch arms that cooldown, the fallback notice includes its approximate remaining duration, for example: `Primary retry eligible in ~60 s; recovery is not guaranteed.` Non-rate-limit switches and switches from an already-active cross-provider fallback do not announce a new primary cooldown.
+>
+> ### Examples
+>
+> **OpenRouter as fallback for Anthropic native:**
+>
+> ```
+> model:
+>   provider: anthropic
+>   default: claude-sonnet-4-6
+>
+> fallback_providers:
+>   - provider: openrouter
+>     model: anthropic/claude-sonnet-4
+> ```
+>
+> **Nous Portal as fallback for OpenRouter:**
+>
+> ```
+> model:
+>   provider: openrouter
+>   default: anthropic/claude-opus-4
+>
+> fallback_providers:
+>   - provider: nous
+>     model: nous-hermes-3
+> ```
+>
+> **Local model as fallback for cloud:**
+>
+> ```
+> fallback_providers:
+>   - provider: custom
+>     model: llama-3.1-70b
+>     base_url: http://localhost:8000/v1
+>     key_env: LOCAL_API_KEY
+> ```
+>
+> **Codex OAuth as fallback:**
+>
+> ```
+> fallback_providers:
+>   - provider: openai-codex
+>     model: gpt-6-sol
+> ```
+>
+> ### Where Fallback Works
+>
+> | Context | Fallback Supported |
+> | --- | --- |
+> | CLI sessions (interactive and `hermes -z` one-shot) | ✔ (at startup when the primary's credentials/quota fail, mid-session, and a chain added or edited while a chat is open applies from its next turn) |
+> | Messaging gateway (Telegram, Discord, etc.) | ✔ |
+> | Desktop app / TUI chats | ✔ (a chain added or edited while a chat is open applies from its next turn) |
+> | Subagent delegation | ✔ (`delegation.fallback_providers` when set; otherwise only unpinned children inherit the parent chain; `[]` disables) |
+> | Cron jobs | ✔ (unpinned jobs inherit the configured chain; a job with its own provider/model/base\_url never falls back to it) |
+> | Auxiliary tasks on `provider: auto` | ✔ (try per-task fallback, then the main fallback chain before built-in aux discovery) |
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -422,6 +426,8 @@ auxiliary:
 ```
 
 > [!NOTE]
+>
+>
 
 Legacy migration
 

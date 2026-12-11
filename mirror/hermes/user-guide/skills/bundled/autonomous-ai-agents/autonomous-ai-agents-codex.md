@@ -24,6 +24,8 @@ Want the full side-by-side? Read [Hermes Agent vs Codex](https://hermesagent.com
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

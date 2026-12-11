@@ -22,6 +22,8 @@ Adversarial plan interview before implementation.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -7,6 +7,8 @@ Reference
 The Hermes terminal interfaces speak a compact visual language: dots, chevrons, braille spinners, and status glyphs. This page is the decoder ring. It covers the [TUI](/docs/user-guide/tui) (where most of these render) and notes the pieces shared with the [Classic CLI](/docs/user-guide/cli).
 
 > [!NOTE]
+>
+>
 
 Skins can restyle some of these
 

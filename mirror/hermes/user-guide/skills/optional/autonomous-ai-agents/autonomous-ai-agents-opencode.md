@@ -24,6 +24,8 @@ Want the full side-by-side? Read [Hermes Agent vs OpenCode](https://hermesagent.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

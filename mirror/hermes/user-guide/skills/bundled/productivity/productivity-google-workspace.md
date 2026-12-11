@@ -22,6 +22,8 @@ Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

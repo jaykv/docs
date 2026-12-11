@@ -25,51 +25,53 @@ Fresh install, no configuration — these protections are active:
 **Your data goes only where you point it.** API calls go **only to the LLM provider you configure**. Hermes Agent does not collect telemetry, usage data, or analytics. Your conversations, memory, and skills are stored locally in `~/.hermes/`. See the [FAQ](/docs/reference/faq#is-my-data-sent-anywhere).
 
 > [!NOTE]
-
-info
-
-There's more below the surface — SSRF protection on all URL-capable tools, filtered environments for MCP subprocesses, prompt-injection scanning of context files. The [Security](/docs/user-guide/security) page documents every layer.
-
-## Tightening for a Shared or Work Machine
-
-On a machine with employer data, production credentials, or other people's files, layer these on top of the defaults.
-
-### Switch approvals to manual
-
-`smart` mode auto-approves low-risk commands. If you want to see every flagged command yourself:
-
-```
-approvals:
-  mode: manual
-```
-
-Manual mode always prompts you before executing a flagged command.
-
-### Add your own deny rules
-
-`approvals.deny` is a list of glob patterns that block matching terminal commands unconditionally — even under `--yolo`, `/yolo`, or `mode: off`. It's the user-editable counterpart to the built-in hardline blocklist. Use it to declare things that must never run on this machine:
-
-```
-approvals:
-  deny:
-    - "git push --force*"
-    - "*curl*|*sh*"
-    - "dd if=* of=/dev/*"
-```
-
-Patterns are case-insensitive [fnmatch](https://docs.python.org/3/library/fnmatch.html) globs matched against the whole command text, and matching runs over the same normalized/deobfuscated variants the dangerous-pattern detector uses, so simple quoting tricks don't slip past a rule. Always quote patterns — a bare leading `*` is a YAML parse error. Changes take effect immediately, no restart needed. Details: [User-Defined Deny Rules](/docs/user-guide/security#user-defined-deny-rules-approvalsdeny).
-
-### Sandbox file writes
-
-`HERMES_WRITE_SAFE_ROOT` restricts `write_file` and `patch` to the directory prefix(es) you list — anything outside is hard-blocked. Multiple roots are separated by `:` on Unix:
-
-```
-export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
-```
-
-Sensitive paths inside the safe root are still blocked — pointing it at `$HOME` does not allow writing `~/.ssh/id_rsa`.
-
-> [!NOTE]
+>
+> 
+>
+> info
+>
+> There's more below the surface — SSRF protection on all URL-capable tools, filtered environments for MCP subprocesses, prompt-injection scanning of context files. The [Security](/docs/user-guide/security) page documents every layer.
+>
+> ## Tightening for a Shared or Work Machine
+>
+> On a machine with employer data, production credentials, or other people's files, layer these on top of the defaults.
+>
+> ### Switch approvals to manual
+>
+> `smart` mode auto-approves low-risk commands. If you want to see every flagged command yourself:
+>
+> ```
+> approvals:
+>   mode: manual
+> ```
+>
+> Manual mode always prompts you before executing a flagged command.
+>
+> ### Add your own deny rules
+>
+> `approvals.deny` is a list of glob patterns that block matching terminal commands unconditionally — even under `--yolo`, `/yolo`, or `mode: off`. It's the user-editable counterpart to the built-in hardline blocklist. Use it to declare things that must never run on this machine:
+>
+> ```
+> approvals:
+>   deny:
+>     - "git push --force*"
+>     - "*curl*|*sh*"
+>     - "dd if=* of=/dev/*"
+> ```
+>
+> Patterns are case-insensitive [fnmatch](https://docs.python.org/3/library/fnmatch.html) globs matched against the whole command text, and matching runs over the same normalized/deobfuscated variants the dangerous-pattern detector uses, so simple quoting tricks don't slip past a rule. Always quote patterns — a bare leading `*` is a YAML parse error. Changes take effect immediately, no restart needed. Details: [User-Defined Deny Rules](/docs/user-guide/security#user-defined-deny-rules-approvalsdeny).
+>
+> ### Sandbox file writes
+>
+> `HERMES_WRITE_SAFE_ROOT` restricts `write_file` and `patch` to the directory prefix(es) you list — anything outside is hard-blocked. Multiple roots are separated by `:` on Unix:
+>
+> ```
+> export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
+> ```
+>
+> Sensitive paths inside the safe root are still blocked — pointing it at `$HOME` does not allow writing `~/.ssh/id_rsa`.
+>
+> HDCALLOUTSTARTNOTE
 
 caution
 
@@ -135,6 +137,8 @@ Then, in a session:
 | `/rollback <N> <file>` | Restore a single file from checkpoint N |
 
 > [!NOTE]
+>
+>
 
 tip
 

@@ -24,39 +24,41 @@ hermes -p <profile> plugins install homeassistant
 The plugin declares its own Python dependency (`aiohttp`), so there is no pip extra to install. The old `hermes-agent[homeassistant]` extra has been removed.
 
 > [!NOTE]
-
-Upgrading from a release that bundled Home Assistant
-
-Nothing to do. Every agent that was already using Home Assistant — `HASS_TOKEN` in its `.env`, `platforms.homeassistant` enabled (or given a `token`) in `config.yaml`, or the `homeassistant` toolset listed in `platform_toolsets` — gets the plugin installed automatically from the catalog by `hermes update` (for all agents sharing the install). If that step could not run, Hermes installs it the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). After a failed attempt (offline, catalog unreachable) starts retry at most once an hour; `hermes update` always retries. The outcome is reported in the terminal, the Desktop app and chat. This happens once per agent: if you later remove the plugin (`hermes plugins remove homeassistant`), it stays removed.
-
-Your configuration carries over unchanged: the same `HASS_TOKEN` / `HASS_URL` variables, the same `homeassistant` platform name and `platforms.homeassistant` keys, the same `homeassistant` toolset and tool names, and the same cron `deliver: homeassistant:<notify target>` syntax. One difference: like every plugin tool, the `ha_*` tools sit behind [Tool Search](/docs/user-guide/features/tools) (`tool_search` / `tool_call`) when it is on, instead of being listed directly.
-
-## Setup
-
-### 1. Create a Long-Lived Access Token
-
-1. Open your Home Assistant instance
-2. Go to your **Profile** (click your name in the sidebar)
-3. Scroll to **Long-Lived Access Tokens**
-4. Click **Create Token**, give it a name like "Hermes Agent"
-5. Copy the token
-
-### 2. Configure Environment Variables
-
-```
-# Add to ~/.hermes/.env
-
-# Required: your Long-Lived Access Token
-HASS_TOKEN=your-long-lived-access-token
-
-# Optional: HA URL (default: http://homeassistant.local:8123)
-HASS_URL=http://192.168.1.100:8123
-
-# Optional: default notify target for a bare `deliver: homeassistant`
-HASS_HOME_CHANNEL=mobile_app_my_phone
-```
-
-> [!NOTE]
+>
+> 
+>
+> Upgrading from a release that bundled Home Assistant
+>
+> Nothing to do. Every agent that was already using Home Assistant — `HASS_TOKEN` in its `.env`, `platforms.homeassistant` enabled (or given a `token`) in `config.yaml`, or the `homeassistant` toolset listed in `platform_toolsets` — gets the plugin installed automatically from the catalog by `hermes update` (for all agents sharing the install). If that step could not run, Hermes installs it the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). After a failed attempt (offline, catalog unreachable) starts retry at most once an hour; `hermes update` always retries. The outcome is reported in the terminal, the Desktop app and chat. This happens once per agent: if you later remove the plugin (`hermes plugins remove homeassistant`), it stays removed.
+>
+> Your configuration carries over unchanged: the same `HASS_TOKEN` / `HASS_URL` variables, the same `homeassistant` platform name and `platforms.homeassistant` keys, the same `homeassistant` toolset and tool names, and the same cron `deliver: homeassistant:<notify target>` syntax. One difference: like every plugin tool, the `ha_*` tools sit behind [Tool Search](/docs/user-guide/features/tools) (`tool_search` / `tool_call`) when it is on, instead of being listed directly.
+>
+> ## Setup
+>
+> ### 1. Create a Long-Lived Access Token
+>
+> 1. Open your Home Assistant instance
+> 2. Go to your **Profile** (click your name in the sidebar)
+> 3. Scroll to **Long-Lived Access Tokens**
+> 4. Click **Create Token**, give it a name like "Hermes Agent"
+> 5. Copy the token
+>
+> ### 2. Configure Environment Variables
+>
+> ```
+> # Add to ~/.hermes/.env
+>
+> # Required: your Long-Lived Access Token
+> HASS_TOKEN=your-long-lived-access-token
+>
+> # Optional: HA URL (default: http://homeassistant.local:8123)
+> HASS_URL=http://192.168.1.100:8123
+>
+> # Optional: default notify target for a bare `deliver: homeassistant`
+> HASS_HOME_CHANNEL=mobile_app_my_phone
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 info
 
@@ -158,43 +160,45 @@ The Home Assistant gateway adapter connects via WebSocket and subscribes to `sta
 ### Event Filtering
 
 > [!NOTE]
-
-Required Configuration
-
-By default, **no events are forwarded**. You must configure at least one of `watch_domains`, `watch_entities`, or `watch_all` to receive events. Without filters, a warning is logged at startup and all state changes are silently dropped.
-
-Configure which events the agent sees in `~/.hermes/config.yaml` under the Home Assistant platform's `extra` section:
-
-```
-platforms:
-  homeassistant:
-    enabled: true
-    extra:
-      url: http://192.168.1.100:8123   # optional; same as HASS_URL
-      watch_domains:
-        - climate
-        - binary_sensor
-        - alarm_control_panel
-        - light
-      watch_entities:
-        - sensor.front_door_battery
-      ignore_entities:
-        - sensor.uptime
-        - sensor.cpu_usage
-        - sensor.memory_usage
-      cooldown_seconds: 30
-```
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `url` | `HASS_URL`, else `http://homeassistant.local:8123` | Home Assistant base URL |
-| `watch_domains` | *(none)* | Only watch these entity domains (e.g., `climate`, `light`, `binary_sensor`) |
-| `watch_entities` | *(none)* | Only watch these specific entity IDs |
-| `watch_all` | `false` | Set to `true` to receive **all** state changes (not recommended for most setups) |
-| `ignore_entities` | *(none)* | Always ignore these entities (applied before domain/entity filters) |
-| `cooldown_seconds` | `30` | Minimum seconds between events for the same entity |
-
-> [!NOTE]
+>
+> 
+>
+> Required Configuration
+>
+> By default, **no events are forwarded**. You must configure at least one of `watch_domains`, `watch_entities`, or `watch_all` to receive events. Without filters, a warning is logged at startup and all state changes are silently dropped.
+>
+> Configure which events the agent sees in `~/.hermes/config.yaml` under the Home Assistant platform's `extra` section:
+>
+> ```
+> platforms:
+>   homeassistant:
+>     enabled: true
+>     extra:
+>       url: http://192.168.1.100:8123   # optional; same as HASS_URL
+>       watch_domains:
+>         - climate
+>         - binary_sensor
+>         - alarm_control_panel
+>         - light
+>       watch_entities:
+>         - sensor.front_door_battery
+>       ignore_entities:
+>         - sensor.uptime
+>         - sensor.cpu_usage
+>         - sensor.memory_usage
+>       cooldown_seconds: 30
+> ```
+>
+> | Setting | Default | Description |
+> | --- | --- | --- |
+> | `url` | `HASS_URL`, else `http://homeassistant.local:8123` | Home Assistant base URL |
+> | `watch_domains` | *(none)* | Only watch these entity domains (e.g., `climate`, `light`, `binary_sensor`) |
+> | `watch_entities` | *(none)* | Only watch these specific entity IDs |
+> | `watch_all` | `false` | Set to `true` to receive **all** state changes (not recommended for most setups) |
+> | `ignore_entities` | *(none)* | Always ignore these entities (applied before domain/entity filters) |
+> | `cooldown_seconds` | `30` | Minimum seconds between events for the same entity |
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -242,6 +246,8 @@ The bare `homeassistant` form needs `HASS_HOME_CHANNEL` set to a default notify 
 The Home Assistant tools enforce security restrictions:
 
 > [!NOTE]
+>
+>
 
 Blocked Domains
 

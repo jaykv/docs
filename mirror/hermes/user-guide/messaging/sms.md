@@ -11,69 +11,73 @@ After a dependency change, reactivate the checkout and restart Hermes.
 Hermes connects to SMS through the [Twilio](https://www.twilio.com/) API. People text your Twilio phone number and get AI responses back — same conversational experience as Telegram or Discord, but over standard text messages.
 
 > [!NOTE]
-
-Shared Credentials
-
-The SMS gateway shares credentials with the optional [telephony skill](/docs/reference/skills-catalog). If you've already set up Twilio for voice calls or one-off SMS, the gateway works with the same `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_PHONE_NUMBER`.
-
----
-
-## Prerequisites
-
-- **Twilio account** — [Sign up at twilio.com](https://www.twilio.com/try-twilio) (free trial available)
-- **A Twilio phone number** with SMS capability
-- **A publicly accessible server** — Twilio sends webhooks to your server when SMS arrives
-- **aiohttp** — `cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['sms'], explicit=True)"`
-
----
-
-## Step 1: Get Your Twilio Credentials
-
-1. Go to the [Twilio Console](https://console.twilio.com/)
-2. Copy your **Account SID** and **Auth Token** from the dashboard
-3. Go to **Phone Numbers → Manage → Active Numbers** — note your phone number in E.164 format (e.g., `+15551234567`)
-
----
-
-## Step 2: Configure Hermes
-
-### Interactive setup (recommended)
-
-```
-hermes gateway setup
-```
-
-Select **SMS (Twilio)** from the platform list. The wizard will prompt for your credentials.
-
-### Manual setup
-
-Add to `~/.hermes/.env`:
-
-```
-TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-TWILIO_AUTH_TOKEN=your_auth_token_here
-TWILIO_PHONE_NUMBER=+15551234567
-
-# Security: restrict to specific phone numbers (recommended)
-SMS_ALLOWED_USERS=+15559876543,+15551112222
-
-# Optional: set a home channel for cron job delivery
-SMS_HOME_CHANNEL=+15559876543
-```
-
----
-
-## Step 3: Configure Twilio Webhook
-
-Twilio needs to know where to send incoming messages. In the [Twilio Console](https://console.twilio.com/):
-
-1. Go to **Phone Numbers → Manage → Active Numbers**
-2. Click your phone number
-3. Under **Messaging → A MESSAGE COMES IN**, set:
-   - **Webhook**: `https://your-server:8080/webhooks/twilio`
-   - **HTTP Method**: `POST`
-
-> [!NOTE]
+>
+> 
+>
+> Shared Credentials
+>
+> The SMS gateway shares credentials with the optional [telephony skill](/docs/reference/skills-catalog). If you've already set up Twilio for voice calls or one-off SMS, the gateway works with the same `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_PHONE_NUMBER`.
+>
+> ---
+>
+> ## Prerequisites
+>
+> - **Twilio account** — [Sign up at twilio.com](https://www.twilio.com/try-twilio) (free trial available)
+> - **A Twilio phone number** with SMS capability
+> - **A publicly accessible server** — Twilio sends webhooks to your server when SMS arrives
+> - **aiohttp** — `cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['sms'], explicit=True)"`
+>
+> ---
+>
+> ## Step 1: Get Your Twilio Credentials
+>
+> 1. Go to the [Twilio Console](https://console.twilio.com/)
+> 2. Copy your **Account SID** and **Auth Token** from the dashboard
+> 3. Go to **Phone Numbers → Manage → Active Numbers** — note your phone number in E.164 format (e.g., `+15551234567`)
+>
+> ---
+>
+> ## Step 2: Configure Hermes
+>
+> ### Interactive setup (recommended)
+>
+> ```
+> hermes gateway setup
+> ```
+>
+> Select **SMS (Twilio)** from the platform list. The wizard will prompt for your credentials.
+>
+> ### Manual setup
+>
+> Add to `~/.hermes/.env`:
+>
+> ```
+> TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+> TWILIO_AUTH_TOKEN=your_auth_token_here
+> TWILIO_PHONE_NUMBER=+15551234567
+>
+> # Security: restrict to specific phone numbers (recommended)
+> SMS_ALLOWED_USERS=+15559876543,+15551112222
+>
+> # Optional: set a home channel for cron job delivery
+> SMS_HOME_CHANNEL=+15559876543
+> ```
+>
+>
+>
+> ---
+>
+> ## Step 3: Configure Twilio Webhook
+>
+> Twilio needs to know where to send incoming messages. In the [Twilio Console](https://console.twilio.com/):
+>
+> 1. Go to **Phone Numbers → Manage → Active Numbers**
+> 2. Click your phone number
+> 3. Under **Messaging → A MESSAGE COMES IN**, set:
+>    - **Webhook**: `https://your-server:8080/webhooks/twilio`
+>    - **HTTP Method**: `POST`
+>
+> HDCALLOUTSTARTNOTE
 
 Exposing Your Webhook
 
@@ -177,6 +181,8 @@ SMS_ALLOW_ALL_USERS=true
 ```
 
 > [!NOTE]
+>
+>
 
 warning
 

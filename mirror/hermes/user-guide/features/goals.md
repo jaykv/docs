@@ -34,6 +34,8 @@ Tasks where the agent does one turn and stops don't need `/goal`. Tasks where *y
 | One card on the board that should keep iterating until its acceptance criteria are met | A kanban card with `--goal` |
 
 > [!NOTE]
+>
+>
 
 note
 

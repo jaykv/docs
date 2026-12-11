@@ -22,6 +22,8 @@ Humanize text: strip AI-isms and add real voice.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

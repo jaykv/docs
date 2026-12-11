@@ -22,6 +22,8 @@ Build auditable financial workbooks headless via openpyxl.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

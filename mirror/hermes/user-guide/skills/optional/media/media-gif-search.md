@@ -21,6 +21,8 @@ Search/download GIFs from Tenor via curl + jq.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

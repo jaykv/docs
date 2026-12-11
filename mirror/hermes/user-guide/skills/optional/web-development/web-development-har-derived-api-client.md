@@ -21,6 +21,8 @@ Record a site's XHR into a HAR, derive an HTTP client.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

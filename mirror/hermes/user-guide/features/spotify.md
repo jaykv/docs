@@ -17,6 +17,8 @@ hermes plugins install spotify
 Plugins are installed per agent. To use Spotify in another agent, install it there too (`hermes -p <profile> plugins install spotify`).
 
 > [!NOTE]
+>
+>
 
 Upgrading from a release that bundled Spotify
 

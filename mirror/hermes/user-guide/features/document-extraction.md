@@ -61,6 +61,8 @@ The warning lists the exact page ranges and the recovery paths:
 Detection uses poppler's `pdftotext` for per-page text counts. If poppler is not installed, extraction still works — the coverage check is silently skipped.
 
 > [!NOTE]
+>
+>
 
 tip
 

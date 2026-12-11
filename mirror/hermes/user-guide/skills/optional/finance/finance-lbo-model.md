@@ -22,6 +22,8 @@ Build leveraged buyout workbooks with IRR/MOIC in Excel.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

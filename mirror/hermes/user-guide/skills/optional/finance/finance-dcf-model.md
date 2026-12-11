@@ -22,6 +22,8 @@ Build discounted cash flow valuation workbooks in Excel.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

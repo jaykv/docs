@@ -21,6 +21,8 @@ Control Philips Hue lights, scenes, rooms via OpenHue CLI.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

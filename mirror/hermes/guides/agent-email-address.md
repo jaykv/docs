@@ -7,6 +7,8 @@ Guides & Tutorials
 A dedicated email address turns your agent into something you (and services) can email: newsletters it summarises, receipts it files, booking confirmations it tracks, and outbound mail it sends on your behalf. This guide sets that up with the bundled [Himalaya email skill](/docs/user-guide/skills/bundled/email/email-himalaya), which drives the `himalaya` CLI over IMAP/SMTP from the agent's terminal tools.
 
 > [!NOTE]
+>
+>
 
 Two different email features
 

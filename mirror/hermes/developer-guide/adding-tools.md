@@ -7,108 +7,114 @@ Developer GuideExtending
 Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-guide/creating-skills) instead?**
 
 > [!NOTE]
-
-Built-in Core Tools Only
-
-This page is for adding a **built-in Hermes tool** to the repository itself.
-If you want a personal, project-local, or otherwise custom tool without
-modifying Hermes core, use the plugin route instead:
-
-- [Plugins](/docs/user-guide/features/plugins)
-- [Build a Hermes Plugin](/docs/developer-guide/plugins)
-
-Default to plugins for most custom tool creation. Only follow this page when
-you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
-
-Make it a **Skill** when the capability can be expressed as instructions + shell commands + existing tools (arXiv search, git workflows, Docker management, PDF processing).
-
-Make it a **Tool** when it requires end-to-end integration with API keys, custom processing logic, binary data handling, or streaming (browser automation, TTS, vision analysis).
-
-## Overview
-
-Adding a tool touches **3 files**:
-
-1. **`tools/your_tool.py`** — handler, schema, check function, `registry.register()` call
-2. **`tools/registry.py`** — add the module name to `_TOOL_MODULES`, the list of tool modules imported at startup
-3. **`tools/toolsets.py`** — add tool name to `_HERMES_CORE_TOOLS` (or a specific toolset)
-
-`just check` fails when a file under `tools/` calls `registry.register()` at its top level and is not in `_TOOL_MODULES`.
-
-## Step 1: Create the Built-in Tool File
-
-Every tool file follows the same structure:
-
-```
-# tools/weather_tool.py
-"""Weather Tool -- look up current weather for a location."""
-
-import json
-import os
-import logging
-
-logger = logging.getLogger(__name__)
-
-# --- Availability check ---
-
-def check_weather_requirements() -> bool:
-    """Return True if the tool's dependencies are available."""
-    return bool(os.getenv("WEATHER_API_KEY"))
-
-# --- Handler ---
-
-def weather_tool(location: str, units: str = "metric") -> str:
-    """Fetch weather for a location. Returns JSON string."""
-    api_key = os.getenv("WEATHER_API_KEY")
-    if not api_key:
-        return json.dumps({"error": "WEATHER_API_KEY not configured"})
-    try:
-        # ... call weather API ...
-        return json.dumps({"location": location, "temp": 22, "units": units})
-    except Exception as e:
-        return json.dumps({"error": str(e)})
-
-# --- Schema ---
-
-WEATHER_SCHEMA = {
-    "name": "weather",
-    "description": "Get current weather for a location.",
-    "parameters": {
-        "type": "object",
-        "properties": {
-            "location": {
-                "type": "string",
-                "description": "City name or coordinates (e.g. 'London' or '51.5,-0.1')"
-            },
-            "units": {
-                "type": "string",
-                "enum": ["metric", "imperial"],
-                "description": "Temperature units (default: metric)",
-                "default": "metric"
-            }
-        },
-        "required": ["location"]
-    }
-}
-
-# --- Registration ---
-
-from tools.registry import registry
-
-registry.register(
-    name="weather",
-    toolset="weather",
-    schema=WEATHER_SCHEMA,
-    handler=lambda args, **kw: weather_tool(
-        location=args.get("location", ""),
-        units=args.get("units", "metric")),
-    check_fn=check_weather_requirements,
-    requires_env=["WEATHER_API_KEY"],
-)
-```
-
-### Key Rules
-
-> [!NOTE]
+>
+> 
+>
+> Built-in Core Tools Only
+>
+> This page is for adding a **built-in Hermes tool** to the repository itself.
+> If you want a personal, project-local, or otherwise custom tool without
+> modifying Hermes core, use the plugin route instead:
+>
+> - [Plugins](/docs/user-guide/features/plugins)
+> - [Build a Hermes Plugin](/docs/developer-guide/plugins)
+>
+> Default to plugins for most custom tool creation. Only follow this page when
+> you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
+>
+> Make it a **Skill** when the capability can be expressed as instructions + shell commands + existing tools (arXiv search, git workflows, Docker management, PDF processing).
+>
+> Make it a **Tool** when it requires end-to-end integration with API keys, custom processing logic, binary data handling, or streaming (browser automation, TTS, vision analysis).
+>
+> ## Overview
+>
+> Adding a tool touches **3 files**:
+>
+> 1. **`tools/your_tool.py`** — handler, schema, check function, `registry.register()` call
+> 2. **`tools/registry.py`** — add the module name to `_TOOL_MODULES`, the list of tool modules imported at startup
+> 3. **`tools/toolsets.py`** — add tool name to `_HERMES_CORE_TOOLS` (or a specific toolset)
+>
+> `just check` fails when a file under `tools/` calls `registry.register()` at its top level and is not in `_TOOL_MODULES`.
+>
+> ## Step 1: Create the Built-in Tool File
+>
+> Every tool file follows the same structure:
+>
+> ```
+> # tools/weather_tool.py
+> """Weather Tool -- look up current weather for a location."""
+>
+> import json
+> import os
+> import logging
+>
+> logger = logging.getLogger(__name__)
+>
+>
+> # --- Availability check ---
+>
+> def check_weather_requirements() -> bool:
+>     """Return True if the tool's dependencies are available."""
+>     return bool(os.getenv("WEATHER_API_KEY"))
+>
+>
+> # --- Handler ---
+>
+> def weather_tool(location: str, units: str = "metric") -> str:
+>     """Fetch weather for a location. Returns JSON string."""
+>     api_key = os.getenv("WEATHER_API_KEY")
+>     if not api_key:
+>         return json.dumps({"error": "WEATHER_API_KEY not configured"})
+>     try:
+>         # ... call weather API ...
+>         return json.dumps({"location": location, "temp": 22, "units": units})
+>     except Exception as e:
+>         return json.dumps({"error": str(e)})
+>
+>
+> # --- Schema ---
+>
+> WEATHER_SCHEMA = {
+>     "name": "weather",
+>     "description": "Get current weather for a location.",
+>     "parameters": {
+>         "type": "object",
+>         "properties": {
+>             "location": {
+>                 "type": "string",
+>                 "description": "City name or coordinates (e.g. 'London' or '51.5,-0.1')"
+>             },
+>             "units": {
+>                 "type": "string",
+>                 "enum": ["metric", "imperial"],
+>                 "description": "Temperature units (default: metric)",
+>                 "default": "metric"
+>             }
+>         },
+>         "required": ["location"]
+>     }
+> }
+>
+>
+> # --- Registration ---
+>
+> from tools.registry import registry
+>
+> registry.register(
+>     name="weather",
+>     toolset="weather",
+>     schema=WEATHER_SCHEMA,
+>     handler=lambda args, **kw: weather_tool(
+>         location=args.get("location", ""),
+>         units=args.get("units", "metric")),
+>     check_fn=check_weather_requirements,
+>     requires_env=["WEATHER_API_KEY"],
+> )
+> ```
+>
+> ### Key Rules
+>
+> HDCALLOUTSTARTNOTE
 
 Important
 

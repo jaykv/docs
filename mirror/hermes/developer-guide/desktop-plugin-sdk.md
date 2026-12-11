@@ -19,176 +19,178 @@ repo clone, no `pnpm run build`, no patching app source. Drop the file in
 and hot-reloads every save.
 
 > [!NOTE]
-
-This is not the web-dashboard plugin SDK
-
-"Plugin" means several unrelated things across Hermes. This page is the **native
-desktop app** (`hermes desktop`) SDK — the `@hermes/plugin-sdk` module and
-`$HERMES_HOME/desktop-plugins/`. The **web dashboard** (`hermes dashboard`) has
-its own, unrelated plugin system on `window.__HERMES_PLUGIN_SDK__` with a
-`manifest.json` — documented at
-[Extending the Dashboard](/docs/user-guide/features/extending-the-dashboard). Python
-CLI/gateway plugins are documented at [Build a Hermes Plugin](/docs/developer-guide/plugins).
-The three do not share code, APIs, or delivery. Only the backend `plugin_api.py`
-namespace (`/api/plugins/<id>`) is shared between the desktop and dashboard SDKs.
-
-## Mental model
-
-The SDK follows the VS Code module model. A plugin author imports exactly one
-module and never touches app internals (they are lint-fenced out of a bundled
-plugin, and fail to resolve in a disk plugin). Capability comes in tiers:
-
-- **`host.state.*`** — readonly views over the app's live state (nanostore
-  atoms): active session, per-session turn-busy, cwd, gateway socket status,
-  model, agent, viewport. `gateway` is the WebSocket, not turn-busy.
-- **`host.*` actions** — curated safe verbs: toast, navigate, tail logs,
-  restart the gateway, subscribe to the gateway event stream.
-- **`ctx.preview`** — run JavaScript in the focused session's preview Browser
-  page. Closed by default: the plugin declares `capabilities: ['preview.executeJavaScript']` and the user allows it per page origin
-  ([Preview page scripts](#preview-page-scripts)).
-- **`host.request`** — the gateway JSON-RPC door: sessions, config, skills,
-  cron — everything the app itself calls.
-- **`captureGatewayFileDownload()`** — capture a gateway file-save action
-  immediately before starting a REST read, and retain it alongside the returned
-  data. The action `(storedPath, suggestedName) => Promise<void>` keeps that
-  read's connection/agent scope even if the user switches hosts before
-  clicking. Invoke only on an explicit user download gesture, using the
-  backend's persisted file path, never a guessed workspace path. Electron handles
-  authenticated streaming, the native save dialog, and older-gateway fallback;
-  plugins never receive credentials or open remote paths with `file://`. The
-  host shows the same "Saved" / "Download failed" toasts as the Files panel and
-  stays quiet on cancel; the promise settles when the save does and never
-  rejects.
-- **`ctx.rest` / `ctx.socket`** — your plugin's own backend namespace
-  (`/api/plugins/<id>`) if you ship a `plugin_api.py`.
-- **`ui.*`** — the design language: the app's real components, theme variables,
-  icons, and formatters, so your UI matches the app pixel-for-pixel.
-
-## Two delivery modes
-
-| Mode | Where | Who | Build step |
-| --- | --- | --- | --- |
-| **Disk** (recommended) | `$HERMES_HOME/desktop-plugins/<id>/plugin.js` | users, agents | none — plain ESM, loaded uncompiled |
-| **Unified package** | `$HERMES_HOME/plugins/<id>/desktop/plugin.js` | plugins that also ship agent-side code | none — same disk pipeline |
-| **Bundled** | `apps/desktop/src/plugins/<id>/plugin.tsx` | in-tree, shipped with the app | the app's own Vite build |
-
-All three take the same `HermesPlugin` contract, appear in **Capabilities → Plugins**,
-and enable/disable live. A unified package is just the disk door scanning inside
-your agent plugin's folder — see
-[One package, both SDKs](#one-package-both-sdks). Everything on this page is
-written against the disk door (what you and the agent write);
-[Bundled plugins](#bundled-plugins) notes the two
-differences. Radio ships as a bundled SDK-only plugin, off by default. Enable it
-in **Capabilities → Plugins** for free live streams, station search, and status-bar
-playback controls with an audio-reactive waveform. It uses the existing plugin
-toggle and contributes nothing while disabled. Reference demos live in the companion
-[`hermes-example-plugins`](https://github.com/NousResearch/hermes-example-plugins)
-repo.
-
-## Two shells — classic and the redesign
-
-The app renders one of two shells. The **redesign** is the default; **Settings →
-Appearance → Redesigned interface** switches a window back to **classic**, which
-reads exactly as it did before the redesign. Each also has a **Simple** and an
-**Advanced** interface mode. A plugin never branches on any of this: every
-contribution area below renders in both shells, and core decides where. What
-moves is the place it lands:
-
-| Area | Classic | Redesign |
-| --- | --- | --- |
-| `panes` | The pane tree: a pane stacks with its `placement` role's zone (left beside Sessions, right in the right column, bottom under the chat) or docks where `dock` says. | The same pane tree and placement rules. |
-| `panes` with `collapsible: true` | Leave the grid below 640px and reveal as an edge overlay. | Leave the grid below 1024px and open as a sheet past the rail; a plugin pane's sheet keeps the `width` it declared (up to the room a sheet may take). |
-| `routes` | A full page in the workspace pane. | A page painted over the kept chat (the chat stays mounted underneath). |
-| Page sizing | The page gets a block box with a definite height. | The same. Size your root with `h-full`; a `flex-1 min-h-0` root collapses to its content in both shells. |
-| `sidebar.nav` | A nav row in the sidebar. | A button on the 60px global rail: your `codicon`, your `label` as its tooltip, lit on your route and its sub-routes; right-click opens your Settings ▸ Plugins page. |
-| `sidebarNav.prefs` | Hide/order the nav rows. | The same ids on the rail (`capabilities`, `artifacts`, `cron`, plugin pages). Chats and Agents lead and Settings stays at the foot; `new-session` and `messaging` have no rail button. |
-| `sessionRow.leading` / `.trailing` | After the row's status dot / before its actions. | Inside the row's one button: before the title / before the age. [Keep them decorations](#session-rows--decorations--the-session-list-api). |
-| `sidebar.profileGroup.header` | Top of an expanded profile group (Sessions grouped by profile). | Under each expanded agent's heading in the Agents section; `route.connectionId` is that agent's machine. |
-| `titleBar.left` / `.center` / `.right`, `titleBar.tools.*` | The titlebar's clusters; unmounted while an overlay page (Settings, Agents, …) is open. | The band's clusters; kept mounted (hidden) while Agents, Routines or Settings is open, since those are everyday destinations. |
-| `workspace.pageHeader` | The workspace page header. | The same. |
-| `statusBar.left` / `.right` | The status bar (Advanced; Simple shows the bar only when it carries something that must stay reachable). | **Currently limited**: no status bar. Items are listed in the rail's **System** popover, under its collapsed System disclosure, in Advanced mode only. |
-| `themes` | Listed and painted. | Listed; the redesign paints its own layout tokens over a theme, and **theme CSS written against classic markup is currently limited** there. |
-| Composer areas, `modelMenu.row`, `palette`, `keybinds`, `chat.empty`, `transcript.*`, `kanban.card.badges`, `appearance.extra`, Settings ▸ Plugins pages, `layouts`, `host.openWorkspace` | Their surface. | The same surface in the redesign's frame. |
-
-Contracts that do not change with the shell:
-
-- `host.state.viewport.narrow` is true below 640px in both.
-- `ctx.runAction` runs the same handlers; an action with nothing to act on in this
-  shell (the status-bar toggle in the redesign) answers `{ ok: false, reason: 'unavailable' }`.
-- **Hermes Market → Plugins** (redesign; e.g., **Agents** for the Agents plugin) / **Capabilities → Plugins** (classic; **Bots** for the same plugin): one switch turns a package on or off whole — its
-  desktop half and its agent half for the selected agent (and Kanban's agent
-  tools with its panel). In the redesign an agent's own
-  settings page can switch the agent half for that agent alone.
-- Your plugin's own strings can carry a [redesign wording layer](#plugin-strings).
-
-To make a plugin page read as the redesign, open **Design system** from ⌘K (the
-`/design-system` route, redesign only): it lists every redesign token with its value
-in the current theme and renders the shared primitives in their variants, both from
-the app's own source. The page's path is a built-in route, so a `routes`
-contribution cannot claim it.
-
-## Quick start — your first plugin
-
-Create `$HERMES_HOME/desktop-plugins/hello/plugin.js` (that's `~/.hermes/...`
-by default). Desktop plugins are app-level — one root for every agent, local
-or remote machine the window connects to. The folder name must equal the plugin `id`.
-
-```
-// ~/.hermes/desktop-plugins/hello/plugin.js
-import { host, haptic, useValue } from '@hermes/plugin-sdk'
-import { jsx, jsxs } from 'react/jsx-runtime'
-
-function HelloPane() {
-  const gateway = useValue(host.state.gateway)
-
-  return jsxs('div', {
-    className: 'flex h-full flex-col gap-2 p-3 text-sm',
-    children: [
-      jsx('div', { className: 'font-medium', children: 'Hello, Hermes' }),
-      jsx('div', {
-        className: 'text-(--ui-text-tertiary)',
-        children: `gateway: ${gateway}`
-      })
-    ]
-  })
-}
-
-export default {
-  id: 'hello', // must match the folder name
-  name: 'Hello',
-  register(ctx) {
-    ctx.register({
-      id: 'pane',
-      area: 'panes',
-      title: 'hello',
-      data: { placement: 'right', width: '260px' },
-      render: () => jsx(HelloPane, {})
-    })
-    ctx.register({
-      id: 'chip',
-      area: 'statusBar.right',
-      order: 130,
-      render: () =>
-        jsx('button', {
-          type: 'button',
-          className: 'px-1.5 text-[0.6875rem] text-(--ui-text-tertiary)',
-          onClick: () => {
-            haptic('tap')
-            host.notify({ kind: 'info', message: 'Hello from my plugin!' })
-          },
-          children: 'hello'
-        })
-    })
-  }
-}
-```
-
-Save it. The app watches `desktop-plugins/`, loads the file within a few seconds,
-and hot-reloads every later save in place. If it doesn't appear, run ⌘K →
-**Reload desktop plugins**. If loading fails, a toast names the error — fix and
-save again.
-
-> [!NOTE]
+>
+> 
+>
+> This is not the web-dashboard plugin SDK
+>
+> "Plugin" means several unrelated things across Hermes. This page is the **native
+> desktop app** (`hermes desktop`) SDK — the `@hermes/plugin-sdk` module and
+> `$HERMES_HOME/desktop-plugins/`. The **web dashboard** (`hermes dashboard`) has
+> its own, unrelated plugin system on `window.__HERMES_PLUGIN_SDK__` with a
+> `manifest.json` — documented at
+> [Extending the Dashboard](/docs/user-guide/features/extending-the-dashboard). Python
+> CLI/gateway plugins are documented at [Build a Hermes Plugin](/docs/developer-guide/plugins).
+> The three do not share code, APIs, or delivery. Only the backend `plugin_api.py`
+> namespace (`/api/plugins/<id>`) is shared between the desktop and dashboard SDKs.
+>
+> ## Mental model
+>
+> The SDK follows the VS Code module model. A plugin author imports exactly one
+> module and never touches app internals (they are lint-fenced out of a bundled
+> plugin, and fail to resolve in a disk plugin). Capability comes in tiers:
+>
+> - **`host.state.*`** — readonly views over the app's live state (nanostore
+>   atoms): active session, per-session turn-busy, cwd, gateway socket status,
+>   model, agent, viewport. `gateway` is the WebSocket, not turn-busy.
+> - **`host.*` actions** — curated safe verbs: toast, navigate, tail logs,
+>   restart the gateway, subscribe to the gateway event stream.
+> - **`ctx.preview`** — run JavaScript in the focused session's preview Browser
+>   page. Closed by default: the plugin declares `capabilities: ['preview.executeJavaScript']` and the user allows it per page origin
+>   ([Preview page scripts](#preview-page-scripts)).
+> - **`host.request`** — the gateway JSON-RPC door: sessions, config, skills,
+>   cron — everything the app itself calls.
+> - **`captureGatewayFileDownload()`** — capture a gateway file-save action
+>   immediately before starting a REST read, and retain it alongside the returned
+>   data. The action `(storedPath, suggestedName) => Promise<void>` keeps that
+>   read's connection/agent scope even if the user switches hosts before
+>   clicking. Invoke only on an explicit user download gesture, using the
+>   backend's persisted file path, never a guessed workspace path. Electron handles
+>   authenticated streaming, the native save dialog, and older-gateway fallback;
+>   plugins never receive credentials or open remote paths with `file://`. The
+>   host shows the same "Saved" / "Download failed" toasts as the Files panel and
+>   stays quiet on cancel; the promise settles when the save does and never
+>   rejects.
+> - **`ctx.rest` / `ctx.socket`** — your plugin's own backend namespace
+>   (`/api/plugins/<id>`) if you ship a `plugin_api.py`.
+> - **`ui.*`** — the design language: the app's real components, theme variables,
+>   icons, and formatters, so your UI matches the app pixel-for-pixel.
+>
+> ## Two delivery modes
+>
+> | Mode | Where | Who | Build step |
+> | --- | --- | --- | --- |
+> | **Disk** (recommended) | `$HERMES_HOME/desktop-plugins/<id>/plugin.js` | users, agents | none — plain ESM, loaded uncompiled |
+> | **Unified package** | `$HERMES_HOME/plugins/<id>/desktop/plugin.js` | plugins that also ship agent-side code | none — same disk pipeline |
+> | **Bundled** | `apps/desktop/src/plugins/<id>/plugin.tsx` | in-tree, shipped with the app | the app's own Vite build |
+>
+> All three take the same `HermesPlugin` contract, appear in **Capabilities → Plugins**,
+> and enable/disable live. A unified package is just the disk door scanning inside
+> your agent plugin's folder — see
+> [One package, both SDKs](#one-package-both-sdks). Everything on this page is
+> written against the disk door (what you and the agent write);
+> [Bundled plugins](#bundled-plugins) notes the two
+> differences. Radio ships as a bundled SDK-only plugin, off by default. Enable it
+> in **Capabilities → Plugins** for free live streams, station search, and status-bar
+> playback controls with an audio-reactive waveform. It uses the existing plugin
+> toggle and contributes nothing while disabled. Reference demos live in the companion
+> [`hermes-example-plugins`](https://github.com/NousResearch/hermes-example-plugins)
+> repo.
+>
+> ## Two shells — classic and the redesign
+>
+> The app renders one of two shells. The **redesign** is the default; **Settings →
+> Appearance → Redesigned interface** switches a window back to **classic**, which
+> reads exactly as it did before the redesign. Each also has a **Simple** and an
+> **Advanced** interface mode. A plugin never branches on any of this: every
+> contribution area below renders in both shells, and core decides where. What
+> moves is the place it lands:
+>
+> | Area | Classic | Redesign |
+> | --- | --- | --- |
+> | `panes` | The pane tree: a pane stacks with its `placement` role's zone (left beside Sessions, right in the right column, bottom under the chat) or docks where `dock` says. | The same pane tree and placement rules. |
+> | `panes` with `collapsible: true` | Leave the grid below 640px and reveal as an edge overlay. | Leave the grid below 1024px and open as a sheet past the rail; a plugin pane's sheet keeps the `width` it declared (up to the room a sheet may take). |
+> | `routes` | A full page in the workspace pane. | A page painted over the kept chat (the chat stays mounted underneath). |
+> | Page sizing | The page gets a block box with a definite height. | The same. Size your root with `h-full`; a `flex-1 min-h-0` root collapses to its content in both shells. |
+> | `sidebar.nav` | A nav row in the sidebar. | A button on the 60px global rail: your `codicon`, your `label` as its tooltip, lit on your route and its sub-routes; right-click opens your Settings ▸ Plugins page. |
+> | `sidebarNav.prefs` | Hide/order the nav rows. | The same ids on the rail (`capabilities`, `artifacts`, `cron`, plugin pages). Chats and Agents lead and Settings stays at the foot; `new-session` and `messaging` have no rail button. |
+> | `sessionRow.leading` / `.trailing` | After the row's status dot / before its actions. | Inside the row's one button: before the title / before the age. [Keep them decorations](#session-rows--decorations--the-session-list-api). |
+> | `sidebar.profileGroup.header` | Top of an expanded profile group (Sessions grouped by profile). | Under each expanded agent's heading in the Agents section; `route.connectionId` is that agent's machine. |
+> | `titleBar.left` / `.center` / `.right`, `titleBar.tools.*` | The titlebar's clusters; unmounted while an overlay page (Settings, Agents, …) is open. | The band's clusters; kept mounted (hidden) while Agents, Routines or Settings is open, since those are everyday destinations. |
+> | `workspace.pageHeader` | The workspace page header. | The same. |
+> | `statusBar.left` / `.right` | The status bar (Advanced; Simple shows the bar only when it carries something that must stay reachable). | **Currently limited**: no status bar. Items are listed in the rail's **System** popover, under its collapsed System disclosure, in Advanced mode only. |
+> | `themes` | Listed and painted. | Listed; the redesign paints its own layout tokens over a theme, and **theme CSS written against classic markup is currently limited** there. |
+> | Composer areas, `modelMenu.row`, `palette`, `keybinds`, `chat.empty`, `transcript.*`, `kanban.card.badges`, `appearance.extra`, Settings ▸ Plugins pages, `layouts`, `host.openWorkspace` | Their surface. | The same surface in the redesign's frame. |
+>
+> Contracts that do not change with the shell:
+>
+> - `host.state.viewport.narrow` is true below 640px in both.
+> - `ctx.runAction` runs the same handlers; an action with nothing to act on in this
+>   shell (the status-bar toggle in the redesign) answers `{ ok: false, reason: 'unavailable' }`.
+> - **Hermes Market → Plugins** (redesign; e.g., **Agents** for the Agents plugin) / **Capabilities → Plugins** (classic; **Bots** for the same plugin): one switch turns a package on or off whole — its
+>   desktop half and its agent half for the selected agent (and Kanban's agent
+>   tools with its panel). In the redesign an agent's own
+>   settings page can switch the agent half for that agent alone.
+> - Your plugin's own strings can carry a [redesign wording layer](#plugin-strings).
+>
+> To make a plugin page read as the redesign, open **Design system** from ⌘K (the
+> `/design-system` route, redesign only): it lists every redesign token with its value
+> in the current theme and renders the shared primitives in their variants, both from
+> the app's own source. The page's path is a built-in route, so a `routes`
+> contribution cannot claim it.
+>
+> ## Quick start — your first plugin
+>
+> Create `$HERMES_HOME/desktop-plugins/hello/plugin.js` (that's `~/.hermes/...`
+> by default). Desktop plugins are app-level — one root for every agent, local
+> or remote machine the window connects to. The folder name must equal the plugin `id`.
+>
+> ```
+> // ~/.hermes/desktop-plugins/hello/plugin.js
+> import { host, haptic, useValue } from '@hermes/plugin-sdk'
+> import { jsx, jsxs } from 'react/jsx-runtime'
+>
+> function HelloPane() {
+>   const gateway = useValue(host.state.gateway)
+>
+>   return jsxs('div', {
+>     className: 'flex h-full flex-col gap-2 p-3 text-sm',
+>     children: [
+>       jsx('div', { className: 'font-medium', children: 'Hello, Hermes' }),
+>       jsx('div', {
+>         className: 'text-(--ui-text-tertiary)',
+>         children: `gateway: ${gateway}`
+>       })
+>     ]
+>   })
+> }
+>
+> export default {
+>   id: 'hello', // must match the folder name
+>   name: 'Hello',
+>   register(ctx) {
+>     ctx.register({
+>       id: 'pane',
+>       area: 'panes',
+>       title: 'hello',
+>       data: { placement: 'right', width: '260px' },
+>       render: () => jsx(HelloPane, {})
+>     })
+>     ctx.register({
+>       id: 'chip',
+>       area: 'statusBar.right',
+>       order: 130,
+>       render: () =>
+>         jsx('button', {
+>           type: 'button',
+>           className: 'px-1.5 text-[0.6875rem] text-(--ui-text-tertiary)',
+>           onClick: () => {
+>             haptic('tap')
+>             host.notify({ kind: 'info', message: 'Hello from my plugin!' })
+>           },
+>           children: 'hello'
+>         })
+>     })
+>   }
+> }
+> ```
+>
+> Save it. The app watches `desktop-plugins/`, loads the file within a few seconds,
+> and hot-reloads every later save in place. If it doesn't appear, run ⌘K →
+> **Reload desktop plugins**. If loading fails, a toast names the error — fix and
+> save again.
+>
+> HDCALLOUTSTARTNOTE
 
 No JSX, no build
 
@@ -1463,15 +1465,26 @@ host.state.awaitingResponse // ReadableAtom<boolean>  true until the first assis
 host.state.busy             // ReadableAtom<boolean>  focused chat is working after a send
 host.state.busyBySession    // ReadableAtom<Record<string, boolean>>  runtime id → mid-turn
 host.state.focusedSessionId // ReadableAtom<string | null>  (runtime id of the FOCUSED session — tile-aware; prefer for session.* RPC)
-host.state.focusedSessionProfile // ReadableAtom<string>  (owner profile of the focused chat — prefer over `profile` for per-bot/profile readouts)
+host.state.focusedSessionProfile // ReadableAtom<string>  (owner profile of the focused chat — same value as `profile`)
 host.state.focusedStoredSessionId // ReadableAtom<string | null>  (durable id — navigation / session-list matching)
 host.state.focusedUsage     // ReadableAtom<UsageStats | null>  (live streamed usage of the focused session, no RPC needed)
 host.state.cwd              // ReadableAtom<string>
 host.state.gateway          // ReadableAtom<string>  socket state ('idle' | 'connecting' | 'open' | …)
 host.state.model            // ReadableAtom<string>
-host.state.profile          // ReadableAtom<string>
+host.state.profile          // ReadableAtom<string>  the agent the plugin is used for (see below)
+host.state.gatewayProfile   // ReadableAtom<string>  the agent the window's gateway socket is homed on
 host.state.viewport         // ReadableAtom<{ width, height, narrow }>
 ```
+
+`profile` names the agent the plugin is being used for: the owner of the focused
+chat, or a draft's agent, else the window's own agent. It follows focus live, and
+`ctx.rest` / `ctx.socket` go to that same agent's backend. It is not the socket's
+home. One backend serves every agent, so opening another agent's chat leaves the
+socket where it was. A plugin that fences work to the socket reads
+`gatewayProfile` with `connectionId` and `gateway`. Your plugin's desktop half is
+app-level, so the app runs one copy of it whichever agent is on screen. When an
+agent has a different version installed, the Plugins page says so and offers
+"Use vX in the app".
 
 `viewport.narrow` is true below the 640px sidebar dock point, in both shells. The redesign
 turns its own sidebar and page panels into sheets below 1024px; that is shell chrome, not
@@ -2380,68 +2393,72 @@ says otherwise. The desktop half degrades gracefully when the backend half is
 off — `ctx.rest` returns errors, not crashes.
 
 > [!NOTE]
-
-note
-
-The copy is local to the machine the desktop app runs on. Against a remote
-backend, the remote box's `~/.hermes/plugins` is not reachable as a filesystem —
-only locally installed packages contribute a desktop half this way. For a
-remote backend the install dialog clones the desktop half separately into
-`desktop-plugins/`, the same as a desktop-only repo. A package whose agent half
-was installed on the remote host without that clone shows its Desktop half as
-**unavailable (remote backend)** on the Plugins page — not as a pending copy —
-and the tooltip points at **Install from Git** with the Desktop target checked.
-
-### Distributing with an install link
-
-Ship your plugin repo (agent half, desktop half, or both) and link to it with
-the `hermes://` scheme — a plain anchor on your website or README:
-
-```
-<a href="hermes://plugin/install?repo=owner/repo&enable=1">Install in Hermes</a>
-```
-
-The user gets a confirmation dialog (repo id, source links, a probe of what
-the repo ships) and picks components before anything is installed — deep links
-never auto-install. `force=1` replaces an existing install; dev builds use
-`hermes-dev://`. Full link reference:
-[One-click install links](/docs/user-guide/features/plugins#one-click-install-links-desktop).
-
-### The Python side
-
-Desktop plugins reuse the dashboard plugin backend mount. Put the backend in a
-`dashboard/` subfolder of a regular Hermes plugin and declare it in a
-`manifest.json`:
-
-```
-~/.hermes/plugins/<id>/
-└── dashboard/
-    ├── manifest.json      # { "name": "<id>", "api": "plugin_api.py" }
-    └── plugin_api.py      # exports `router = APIRouter()`
-```
-
-```
-# plugin_api.py
-from fastapi import APIRouter
-
-router = APIRouter()
-
-@router.get("/board")
-async def board():
-    return {"items": ["one", "two", "three"]}
-
-@router.post("/action")
-async def action(body: dict):
-    return {"ok": True, "received": body}
-```
-
-Routes mount under `/api/plugins/<id>/` (`GET /api/plugins/<id>/board`, …).
-Backend code runs inside the gateway process, so it can import from the
-hermes-agent codebase directly (`persistence_assembly`, `hermes_cli.config`, …). See
-[Extending the Dashboard → Backend API routes](/docs/user-guide/features/extending-the-dashboard#backend-api-routes)
-for the full backend reference — the mount is identical.
-
-> [!NOTE]
+>
+> 
+>
+> note
+>
+> The copy is local to the machine the desktop app runs on. Against a remote
+> backend, the remote box's `~/.hermes/plugins` is not reachable as a filesystem —
+> only locally installed packages contribute a desktop half this way. For a
+> remote backend the install dialog clones the desktop half separately into
+> `desktop-plugins/`, the same as a desktop-only repo. A package whose agent half
+> was installed on the remote host without that clone shows its Desktop half as
+> **unavailable (remote backend)** on the Plugins page — not as a pending copy —
+> and the tooltip points at **Install from Git** with the Desktop target checked.
+>
+> ### Distributing with an install link
+>
+> Ship your plugin repo (agent half, desktop half, or both) and link to it with
+> the `hermes://` scheme — a plain anchor on your website or README:
+>
+> ```
+> <a href="hermes://plugin/install?repo=owner/repo&enable=1">Install in Hermes</a>
+> ```
+>
+> The user gets a confirmation dialog (repo id, source links, a probe of what
+> the repo ships) and picks components before anything is installed — deep links
+> never auto-install. `force=1` replaces an existing install; dev builds use
+> `hermes-dev://`. Full link reference:
+> [One-click install links](/docs/user-guide/features/plugins#one-click-install-links-desktop).
+>
+> ### The Python side
+>
+> Desktop plugins reuse the dashboard plugin backend mount. Put the backend in a
+> `dashboard/` subfolder of a regular Hermes plugin and declare it in a
+> `manifest.json`:
+>
+> ```
+> ~/.hermes/plugins/<id>/
+> └── dashboard/
+>     ├── manifest.json      # { "name": "<id>", "api": "plugin_api.py" }
+>     └── plugin_api.py      # exports `router = APIRouter()`
+> ```
+>
+>
+>
+> ```
+> # plugin_api.py
+> from fastapi import APIRouter
+>
+> router = APIRouter()
+>
+> @router.get("/board")
+> async def board():
+>     return {"items": ["one", "two", "three"]}
+>
+> @router.post("/action")
+> async def action(body: dict):
+>     return {"ok": True, "received": body}
+> ```
+>
+> Routes mount under `/api/plugins/<id>/` (`GET /api/plugins/<id>/board`, …).
+> Backend code runs inside the gateway process, so it can import from the
+> hermes-agent codebase directly (`persistence_assembly`, `hermes_cli.config`, …). See
+> [Extending the Dashboard → Backend API routes](/docs/user-guide/features/extending-the-dashboard#backend-api-routes)
+> for the full backend reference — the mount is identical.
+>
+> HDCALLOUTSTARTNOTE
 
 The Python backend is gated separately
 

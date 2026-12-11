@@ -89,66 +89,68 @@ delegate_task(
 ```
 
 > [!NOTE]
-
-The Context Problem
-
-Subagents know **absolutely nothing** about your conversation. They start completely fresh. If you delegate "fix the bug we were discussing," the subagent has no idea what bug you mean. Always pass file paths, error messages, project structure, and constraints explicitly.
-
----
-
-## Pattern: Compare Alternatives
-
-Evaluate multiple approaches to the same problem in parallel, then pick the best:
-
-```
-I need to add full-text search to our Django app. Evaluate three approaches
-in parallel:
-1. PostgreSQL tsvector (built-in)
-2. Elasticsearch via django-elasticsearch-dsl
-3. Meilisearch via meilisearch-python
-
-For each: setup complexity, query capabilities, resource requirements,
-and maintenance overhead. Compare them and recommend one.
-```
-
-Each subagent researches one option independently. Because they're isolated, there's no cross-contamination — each evaluation stands on its own merits. The parent agent gets all three summaries and makes the comparison.
-
----
-
-## Pattern: Multi-File Refactoring
-
-Split a large refactoring task across parallel subagents, each handling a different part of the codebase:
-
-```
-delegate_task(tasks=[
-    {
-        "goal": "Refactor all API endpoint handlers to use the new response format",
-        "context": """Project at /home/user/api-server.
-        Files: src/handlers/users.py, src/handlers/auth.py, src/handlers/billing.py
-        Old format: return {"data": result, "status": "ok"}
-        New format: return APIResponse(data=result, status=200).to_dict()
-        Import: from src.responses import APIResponse
-        Run tests after: pytest tests/handlers/ -v"""
-    },
-    {
-        "goal": "Update all client SDK methods to handle the new response format",
-        "context": """Project at /home/user/api-server.
-        Files: sdk/python/client.py, sdk/python/models.py
-        Old parsing: result = response.json()["data"]
-        New parsing: result = response.json()["data"] (same key, but add status code checking)
-        Also update sdk/python/tests/test_client.py"""
-    },
-    {
-        "goal": "Update API documentation to reflect the new response format",
-        "context": """Project at /home/user/api-server.
-        Docs at: docs/api/. Format: Markdown with code examples.
-        Update all response examples from old format to new format.
-        Add a 'Response Format' section to docs/api/overview.md explaining the schema."""
-    }
-])
-```
-
-> [!NOTE]
+>
+> 
+>
+> The Context Problem
+>
+> Subagents know **absolutely nothing** about your conversation. They start completely fresh. If you delegate "fix the bug we were discussing," the subagent has no idea what bug you mean. Always pass file paths, error messages, project structure, and constraints explicitly.
+>
+> ---
+>
+> ## Pattern: Compare Alternatives
+>
+> Evaluate multiple approaches to the same problem in parallel, then pick the best:
+>
+> ```
+> I need to add full-text search to our Django app. Evaluate three approaches
+> in parallel:
+> 1. PostgreSQL tsvector (built-in)
+> 2. Elasticsearch via django-elasticsearch-dsl
+> 3. Meilisearch via meilisearch-python
+>
+> For each: setup complexity, query capabilities, resource requirements,
+> and maintenance overhead. Compare them and recommend one.
+> ```
+>
+> Each subagent researches one option independently. Because they're isolated, there's no cross-contamination — each evaluation stands on its own merits. The parent agent gets all three summaries and makes the comparison.
+>
+> ---
+>
+> ## Pattern: Multi-File Refactoring
+>
+> Split a large refactoring task across parallel subagents, each handling a different part of the codebase:
+>
+> ```
+> delegate_task(tasks=[
+>     {
+>         "goal": "Refactor all API endpoint handlers to use the new response format",
+>         "context": """Project at /home/user/api-server.
+>         Files: src/handlers/users.py, src/handlers/auth.py, src/handlers/billing.py
+>         Old format: return {"data": result, "status": "ok"}
+>         New format: return APIResponse(data=result, status=200).to_dict()
+>         Import: from src.responses import APIResponse
+>         Run tests after: pytest tests/handlers/ -v"""
+>     },
+>     {
+>         "goal": "Update all client SDK methods to handle the new response format",
+>         "context": """Project at /home/user/api-server.
+>         Files: sdk/python/client.py, sdk/python/models.py
+>         Old parsing: result = response.json()["data"]
+>         New parsing: result = response.json()["data"] (same key, but add status code checking)
+>         Also update sdk/python/tests/test_client.py"""
+>     },
+>     {
+>         "goal": "Update API documentation to reflect the new response format",
+>         "context": """Project at /home/user/api-server.
+>         Docs at: docs/api/. Format: Markdown with code examples.
+>         Update all response examples from old format to new format.
+>         Add a 'Response Format' section to docs/api/overview.md explaining the schema."""
+>     }
+> ])
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 

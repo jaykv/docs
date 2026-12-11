@@ -21,6 +21,8 @@ Article illustrations: type × style × palette consistency.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

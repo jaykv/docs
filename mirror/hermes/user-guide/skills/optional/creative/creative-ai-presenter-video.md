@@ -22,6 +22,8 @@ Make a verified AI presenter video from script + image.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

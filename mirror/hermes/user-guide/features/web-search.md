@@ -36,14 +36,16 @@ Brave Search, DDGS, xAI, and OpenAI Native are **search-only** — pair any of t
 **Per-capability split:** you can use different providers for search and extract independently — for example SearXNG (free) for search and Firecrawl for extract. See [Per-capability configuration](#per-capability-configuration) below.
 
 > [!NOTE]
-
-Works out of the box — keyless free-tier rotation
-
-A fresh install with **no web credentials at all** gets working `web_search` and `web_extract` out of the box: requests rotate round-robin across the ring vendors' public free tiers — **Exa, Parallel, Firecrawl, and Keenable** — spreading load evenly, and a rate-limited request automatically retries on the next vendor in the ring (multi-hop, until one serves or all fail). A search that a vendor refuses (a 401/402/403 access gate or a 5xx) retries the same way. No signup, no key. This tier is strictly last-resort — any configured backend or present API key always wins — and requests carry no user identifiers (only a random per-process session id, rotated on restart). For guaranteed, unthrottled service, set up a keyed provider. Disable the keyless tier entirely with `web.keyless_fallback: false`.
-
-**Choosing free vs paid explicitly:** in `hermes tools`, Exa, Parallel, and Keenable each appear as two rows — **Free (keyless)** and **Paid (API key)**. Picking Free pins that vendor's anonymous endpoint (even if you later add a key); picking Paid pins the keyed path (a missing key then errors instead of silently downgrading to the free tier). The selection is stored as `web.provider_tier.<name>: free|paid`; leave it unset for auto (key present → paid, otherwise the keyless ring).
-
-> [!NOTE]
+>
+> 
+>
+> Works out of the box — keyless free-tier rotation
+>
+> A fresh install with **no web credentials at all** gets working `web_search` and `web_extract` out of the box: requests rotate round-robin across the ring vendors' public free tiers — **Exa, Parallel, Firecrawl, and Keenable** — spreading load evenly, and a rate-limited request automatically retries on the next vendor in the ring (multi-hop, until one serves or all fail). A search that a vendor refuses (a 401/402/403 access gate or a 5xx) retries the same way. No signup, no key. This tier is strictly last-resort — any configured backend or present API key always wins — and requests carry no user identifiers (only a random per-process session id, rotated on restart). For guaranteed, unthrottled service, set up a keyed provider. Disable the keyless tier entirely with `web.keyless_fallback: false`.
+>
+> **Choosing free vs paid explicitly:** in `hermes tools`, Exa, Parallel, and Keenable each appear as two rows — **Free (keyless)** and **Paid (API key)**. Picking Free pins that vendor's anonymous endpoint (even if you later add a key); picking Paid pins the keyed path (a missing key then errors instead of silently downgrading to the free tier). The selection is stored as `web.provider_tier.<name>: free|paid`; leave it unset for auto (key present → paid, otherwise the keyless ring).
+>
+> HDCALLOUTSTARTNOTE
 
 Nous Subscribers
 
@@ -263,123 +265,125 @@ SEARXNG_URL=https://searx.example.com
 ```
 
 > [!NOTE]
-
-Public instances
-
-Public instances have rate limits, variable uptime, and may disable JSON format at any time. For production use, self-hosting is strongly recommended.
-
----
-
-#### Pair SearXNG with an extract provider
-
-SearXNG handles search; you need a separate provider for `web_extract`. Use the per-capability keys:
-
-```
-# ~/.hermes/config.yaml
-web:
-  search_backend: "searxng"
-  extract_backend: "firecrawl"   # or tavily, perplexity, keenable, exa, parallel
-```
-
-With this config, Hermes uses SearXNG for all search queries and Firecrawl for URL extraction — combining free search with high-quality extraction.
-
----
-
-### Tavily
-
-AI-optimised search and extract. Select Tavily in `hermes tools` (or set `web.backend: tavily`) to use it **keyless** with no account (rate-limited). Set an API key when you want higher limits.
-
-```
-# optional — skip this for keyless access after selecting Tavily
-# ~/.hermes/.env
-TAVILY_API_KEY=tvly-your-key-here
-```
-
-Get a key at [app.tavily.com](https://app.tavily.com/home). See [Tavily keyless](https://docs.tavily.com/documentation/keyless).
-
----
-
-### Perplexity
-
-[Perplexity's Search API](https://docs.perplexity.ai/docs/search/quickstart) returns ranked, date-stamped results from Perplexity's own index (`web_search`). For `web_extract` it uses the same query-relevant *snippets* route as the official `pplx` CLI: you get the passages of each page that matter, with elisions marked `…`, rather than a verbatim full-page dump — pick Firecrawl / Exa / Parallel as `web.extract_backend` when you need the whole page. Keyed only at Perplexity itself; the managed Nous route (any Nous identity, guests included) serves `web_search` without a key.
-
-```
-# ~/.hermes/.env
-PERPLEXITY_API_KEY=pplx-your-key-here
-```
-
-Get a key at [perplexity.ai/account/api](https://www.perplexity.ai/account/api). Set `PERPLEXITY_BASE_URL` to route through a proxy.
-
----
-
-### Exa
-
-Neural search with semantic understanding. Good for research and finding conceptually related content.
-
-```
-# ~/.hermes/.env
-EXA_API_KEY=your-exa-key-here
-```
-
-Get a key at [exa.ai](https://exa.ai). The free tier includes 1 000 searches/month.
-
----
-
-### Parallel
-
-AI-native search and extraction with deep research capabilities.
-
-```
-# ~/.hermes/.env
-PARALLEL_API_KEY=your-parallel-key-here
-```
-
-Get access at [parallel.ai](https://parallel.ai).
-
----
-
-### xAI (Grok)
-
-Routes `web_search` through Grok's server-side [web\_search tool](https://docs.x.ai/developers/tools/web-search) on the Responses API. Grok runs the actual searching and returns the top results as structured JSON.
-
-Works with either credential path — no new env vars, no new setup wizard:
-
-```
-# ~/.hermes/.env (env-var path)
-XAI_API_KEY=sk-xai-your-key-here
-```
-
-or for SuperGrok subscribers:
-
-```
-hermes auth add xai-oauth
-```
-
-Then select xAI as the search backend:
-
-```
-# ~/.hermes/config.yaml
-web:
-  backend: "xai"
-```
-
-**Optional knobs:**
-
-```
-web:
-  backend: "xai"
-  xai:
-    model: grok-build-0.1        # reasoning model required by web_search (default)
-    allowed_domains:             # optional, max 5 — mutex with excluded_domains
-      - arxiv.org
-    excluded_domains:            # optional, max 5
-      - example-spam.com
-    timeout: 90                  # seconds (default)
-```
-
-**Search-only** — pair with Firecrawl / Tavily / Keenable / Exa / Parallel if you also need `web_extract`. On 401 the provider performs a single forced OAuth-token refresh and retries (covers mid-window revocation and opaque tokens the proactive expiry check can't decode); env-var credentials skip the retry.
-
-> [!NOTE]
+>
+> 
+>
+> Public instances
+>
+> Public instances have rate limits, variable uptime, and may disable JSON format at any time. For production use, self-hosting is strongly recommended.
+>
+> ---
+>
+> #### Pair SearXNG with an extract provider
+>
+> SearXNG handles search; you need a separate provider for `web_extract`. Use the per-capability keys:
+>
+> ```
+> # ~/.hermes/config.yaml
+> web:
+>   search_backend: "searxng"
+>   extract_backend: "firecrawl"   # or tavily, perplexity, keenable, exa, parallel
+> ```
+>
+> With this config, Hermes uses SearXNG for all search queries and Firecrawl for URL extraction — combining free search with high-quality extraction.
+>
+> ---
+>
+> ### Tavily
+>
+> AI-optimised search and extract. Select Tavily in `hermes tools` (or set `web.backend: tavily`) to use it **keyless** with no account (rate-limited). Set an API key when you want higher limits.
+>
+> ```
+> # optional — skip this for keyless access after selecting Tavily
+> # ~/.hermes/.env
+> TAVILY_API_KEY=tvly-your-key-here
+> ```
+>
+> Get a key at [app.tavily.com](https://app.tavily.com/home). See [Tavily keyless](https://docs.tavily.com/documentation/keyless).
+>
+> ---
+>
+> ### Perplexity
+>
+> [Perplexity's Search API](https://docs.perplexity.ai/docs/search/quickstart) returns ranked, date-stamped results from Perplexity's own index (`web_search`). For `web_extract` it uses the same query-relevant *snippets* route as the official `pplx` CLI: you get the passages of each page that matter, with elisions marked `…`, rather than a verbatim full-page dump — pick Firecrawl / Exa / Parallel as `web.extract_backend` when you need the whole page. Keyed only at Perplexity itself; the managed Nous route (any Nous identity, guests included) serves `web_search` without a key.
+>
+> ```
+> # ~/.hermes/.env
+> PERPLEXITY_API_KEY=pplx-your-key-here
+> ```
+>
+> Get a key at [perplexity.ai/account/api](https://www.perplexity.ai/account/api). Set `PERPLEXITY_BASE_URL` to route through a proxy.
+>
+> ---
+>
+> ### Exa
+>
+> Neural search with semantic understanding. Good for research and finding conceptually related content.
+>
+> ```
+> # ~/.hermes/.env
+> EXA_API_KEY=your-exa-key-here
+> ```
+>
+> Get a key at [exa.ai](https://exa.ai). The free tier includes 1 000 searches/month.
+>
+> ---
+>
+> ### Parallel
+>
+> AI-native search and extraction with deep research capabilities.
+>
+> ```
+> # ~/.hermes/.env
+> PARALLEL_API_KEY=your-parallel-key-here
+> ```
+>
+> Get access at [parallel.ai](https://parallel.ai).
+>
+> ---
+>
+> ### xAI (Grok)
+>
+> Routes `web_search` through Grok's server-side [web\_search tool](https://docs.x.ai/developers/tools/web-search) on the Responses API. Grok runs the actual searching and returns the top results as structured JSON.
+>
+> Works with either credential path — no new env vars, no new setup wizard:
+>
+> ```
+> # ~/.hermes/.env (env-var path)
+> XAI_API_KEY=sk-xai-your-key-here
+> ```
+>
+> or for SuperGrok subscribers:
+>
+> ```
+> hermes auth add xai-oauth
+> ```
+>
+> Then select xAI as the search backend:
+>
+> ```
+> # ~/.hermes/config.yaml
+> web:
+>   backend: "xai"
+> ```
+>
+> **Optional knobs:**
+>
+> ```
+> web:
+>   backend: "xai"
+>   xai:
+>     model: grok-build-0.1        # reasoning model required by web_search (default)
+>     allowed_domains:             # optional, max 5 — mutex with excluded_domains
+>       - arxiv.org
+>     excluded_domains:            # optional, max 5
+>       - example-spam.com
+>     timeout: 90                  # seconds (default)
+> ```
+>
+> **Search-only** — pair with Firecrawl / Tavily / Keenable / Exa / Parallel if you also need `web_extract`. On 401 the provider performs a single forced OAuth-token refresh and retries (covers mid-window revocation and opaque tokens the proactive expiry check can't decode); env-var credentials skip the retry.
+>
+> HDCALLOUTSTARTNOTE
 
 Trust model
 

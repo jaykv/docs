@@ -21,6 +21,8 @@ Generate a bash wizard guiding a human through manual setup.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -233,44 +233,46 @@ The response always includes `status` (success/error/timeout/interrupted), `outp
 ## Security
 
 > [!NOTE]
-
-Security Model
-
-The child process runs with a **minimal environment**. API keys, tokens, and credentials are stripped by default. The script accesses tools exclusively via the RPC channel — it cannot read secrets from environment variables unless explicitly allowed.
-
-Environment variables containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, or `AUTH` in their names are excluded. Only safe system variables (`PATH`, `HOME`, `LANG`, `SHELL`, `PYTHONPATH`, `VIRTUAL_ENV`, etc.) are passed through.
-
-Approvals: gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt. See [`execute_code` scripts](/docs/user-guide/security#execute-code-scripts).
-
-### Skill Environment Variable Passthrough
-
-When a skill declares `required_environment_variables` in its frontmatter, those variables are **automatically passed through** to both `execute_code` and `terminal` child processes after the skill is loaded. This lets skills use their declared API keys without weakening the security posture for arbitrary code.
-
-For non-skill use cases, you can explicitly allowlist variables in `config.yaml`:
-
-```
-terminal:
-  env_passthrough:
-    - MY_CUSTOM_KEY
-    - ANOTHER_TOKEN
-```
-
-See the [Security guide](/docs/user-guide/security#environment-variable-passthrough) for full details.
-
-### `HERMES_*` variables in the child
-
-The child process receives only a small, fixed set of operational `HERMES_*`
-variables by exact name:
-
-- `HERMES_HOME`
-- `HERMES_PROFILE`
-- `HERMES_CONFIG`
-- `HERMES_ENV`
-
-(plus `HERMES_RPC_DIR` / `HERMES_RPC_SOCKET` / `TZ` / `HOME`, which Hermes
-injects explicitly so the RPC channel works).
-
-> [!NOTE]
+>
+> 
+>
+> Security Model
+>
+> The child process runs with a **minimal environment**. API keys, tokens, and credentials are stripped by default. The script accesses tools exclusively via the RPC channel — it cannot read secrets from environment variables unless explicitly allowed.
+>
+> Environment variables containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, or `AUTH` in their names are excluded. Only safe system variables (`PATH`, `HOME`, `LANG`, `SHELL`, `PYTHONPATH`, `VIRTUAL_ENV`, etc.) are passed through.
+>
+> Approvals: gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt. See [`execute_code` scripts](/docs/user-guide/security#execute-code-scripts).
+>
+> ### Skill Environment Variable Passthrough
+>
+> When a skill declares `required_environment_variables` in its frontmatter, those variables are **automatically passed through** to both `execute_code` and `terminal` child processes after the skill is loaded. This lets skills use their declared API keys without weakening the security posture for arbitrary code.
+>
+> For non-skill use cases, you can explicitly allowlist variables in `config.yaml`:
+>
+> ```
+> terminal:
+>   env_passthrough:
+>     - MY_CUSTOM_KEY
+>     - ANOTHER_TOKEN
+> ```
+>
+> See the [Security guide](/docs/user-guide/security#environment-variable-passthrough) for full details.
+>
+> ### `HERMES_*` variables in the child
+>
+> The child process receives only a small, fixed set of operational `HERMES_*`
+> variables by exact name:
+>
+> - `HERMES_HOME`
+> - `HERMES_PROFILE`
+> - `HERMES_CONFIG`
+> - `HERMES_ENV`
+>
+> (plus `HERMES_RPC_DIR` / `HERMES_RPC_SOCKET` / `TZ` / `HOME`, which Hermes
+> injects explicitly so the RPC channel works).
+>
+> HDCALLOUTSTARTNOTE
 
 Behavior change
 

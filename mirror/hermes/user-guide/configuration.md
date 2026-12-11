@@ -11,46 +11,48 @@ After a dependency change, reactivate the checkout and restart Hermes.
 All settings are stored in the `~/.hermes/` directory for easy access.
 
 > [!NOTE]
-
-Easiest path to a working `config.yaml`
-
-Run `hermes setup --portal` — one OAuth gets you a model provider and all four Tool Gateway tools without hand-editing YAML. Portal subscribers also get 10% off token-billed providers. See [Nous Portal](/docs/integrations/nous-portal).
-
-## Directory Structure
-
-```
-~/.hermes/
-├── config.yaml     # Settings (model, terminal, TTS, compression, etc.)
-├── .env            # API keys and secrets
-├── auth.json       # OAuth provider credentials (Nous Portal, etc.)
-├── SOUL.md         # Primary agent identity (slot #1 in system prompt)
-├── memories/       # Persistent memory (MEMORY.md, USER.md)
-├── skills/         # Agent-created skills (managed via skill_manage tool)
-├── cron/           # Scheduled jobs
-├── sessions/       # Gateway sessions
-└── logs/           # Logs (errors.log, gateway.log — secrets auto-redacted)
-```
-
-## Managing Configuration
-
-```
-hermes config              # View current configuration
-hermes config edit         # Open config.yaml in your editor
-hermes config get KEY      # Print a resolved value
-hermes config set KEY VAL  # Set a specific value
-hermes config unset KEY    # Remove a user-set value
-hermes config check        # Check for missing options and stale saved selections
-hermes config migrate      # Interactively add missing options
-
-# Examples:
-hermes config get model
-hermes config set model anthropic/claude-opus-4
-hermes config set terminal.backend docker
-hermes config unset terminal.backend
-hermes config set OPENROUTER_API_KEY sk-or-...  # Saves to .env
-```
-
-> [!NOTE]
+>
+> 
+>
+> Easiest path to a working `config.yaml`
+>
+> Run `hermes setup --portal` — one OAuth gets you a model provider and all four Tool Gateway tools without hand-editing YAML. Portal subscribers also get 10% off token-billed providers. See [Nous Portal](/docs/integrations/nous-portal).
+>
+> ## Directory Structure
+>
+> ```
+> ~/.hermes/
+> ├── config.yaml     # Settings (model, terminal, TTS, compression, etc.)
+> ├── .env            # API keys and secrets
+> ├── auth.json       # OAuth provider credentials (Nous Portal, etc.)
+> ├── SOUL.md         # Primary agent identity (slot #1 in system prompt)
+> ├── memories/       # Persistent memory (MEMORY.md, USER.md)
+> ├── skills/         # Agent-created skills (managed via skill_manage tool)
+> ├── cron/           # Scheduled jobs
+> ├── sessions/       # Gateway sessions
+> └── logs/           # Logs (errors.log, gateway.log — secrets auto-redacted)
+> ```
+>
+> ## Managing Configuration
+>
+> ```
+> hermes config              # View current configuration
+> hermes config edit         # Open config.yaml in your editor
+> hermes config get KEY      # Print a resolved value
+> hermes config set KEY VAL  # Set a specific value
+> hermes config unset KEY    # Remove a user-set value
+> hermes config check        # Check for missing options and stale saved selections
+> hermes config migrate      # Interactively add missing options
+>
+> # Examples:
+> hermes config get model
+> hermes config set model anthropic/claude-opus-4
+> hermes config set terminal.backend docker
+> hermes config unset terminal.backend
+> hermes config set OPENROUTER_API_KEY sk-or-...  # Saves to .env
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -66,32 +68,34 @@ Settings are resolved in this order (highest priority first):
 4. **Built-in defaults** — hardcoded safe defaults when nothing else is set
 
 > [!NOTE]
-
-Rule of Thumb
-
-Secrets (API keys, bot tokens, passwords) go in `.env`. Everything else (model, terminal backend, compression settings, memory limits, toolsets) goes in `config.yaml`. When both are set, `config.yaml` wins for non-secret settings.
-
-### Credentials written by Hermes
-
-When Hermes itself writes a credential for a config field, the value goes to the agent's `.env` and `config.yaml` gets only a reference to it. This covers `hermes config set` on these fields, the dashboard / desktop model and auxiliary pickers, and the `hermes model` custom-endpoint and auxiliary flows:
-
-| Field | Saved in `.env` as | `config.yaml` stores |
-| --- | --- | --- |
-| `model.api_key` (`hermes config set`) | `HERMES_MODEL_API_KEY` | `${HERMES_MODEL_API_KEY}` |
-| `model.api_key` for a custom endpoint picked in the dashboard | `HERMES_CUSTOM_<HOST>[_<PORT>][_<PATH>]_<HASH>_API_KEY` | `${...}` |
-| `auxiliary.<task>.api_key` | `AUXILIARY_<TASK>_API_KEY` | `${AUXILIARY_<TASK>_API_KEY}` |
-| `delegation.api_key` | `HERMES_DELEGATION_API_KEY` | `${HERMES_DELEGATION_API_KEY}` |
-| a new `custom_providers` entry | `HERMES_CUSTOM_<HOST>[_<PORT>][_<PATH>]_<HASH>_API_KEY` | `key_env: <that name>` |
-| `custom_providers.<N>.api_key` (`hermes config set`) | the entry's `HERMES_CUSTOM_..._API_KEY` (an entry without a `base_url` uses its name: `HERMES_PROVIDER_<NAME>_<HASH>_API_KEY`) | `${...}` |
-| `providers.<name>.api_key` (`hermes config set`), a dashboard Custom Endpoints entry | `HERMES_PROVIDER_<NAME>_<HASH>_API_KEY` | `${...}` |
-
-The path segment is only added when it is something other than `/v1`. A plugin task key that is not all lowercase (`My_Task`) also gets `_<HASH>`, so it never shares a variable with `my_task`. `<HASH>` is 8 hex characters derived from the exact endpoint URL (or provider name), so endpoints whose names look alike, such as `my-host.com` and `my.host.com`, never share a variable. Hermes refuses to overwrite a variable that another endpoint in `config.yaml` already reads with a different key. A value you type as a reference (`hermes config set model.api_key '${MY_KEY}'`) is stored as you typed it. These variables are always stripped from terminal and subprocess environments, even when `env_passthrough` lists them or `inherit_credentials` is on. With a remote config backend, which does not share `.env` between hosts, values are stored as given.
-
-A running gateway re-reads `.env` at the start of every turn, so its next message uses a newly saved key without a restart. A process that read `.env` only at startup and is not driven by gateway turns picks the key up after `/reload` or a restart; until then, an auxiliary task whose key was just saved sends the unexpanded `${VAR}` text as the key.
-
-Inline credentials already in `config.yaml` still work and are not migrated, but they are discouraged. Move one by hand with `hermes config set <field> <value>`, which rewrites it as a reference.
-
-> [!NOTE]
+>
+> 
+>
+> Rule of Thumb
+>
+> Secrets (API keys, bot tokens, passwords) go in `.env`. Everything else (model, terminal backend, compression settings, memory limits, toolsets) goes in `config.yaml`. When both are set, `config.yaml` wins for non-secret settings.
+>
+> ### Credentials written by Hermes
+>
+> When Hermes itself writes a credential for a config field, the value goes to the agent's `.env` and `config.yaml` gets only a reference to it. This covers `hermes config set` on these fields, the dashboard / desktop model and auxiliary pickers, and the `hermes model` custom-endpoint and auxiliary flows:
+>
+> | Field | Saved in `.env` as | `config.yaml` stores |
+> | --- | --- | --- |
+> | `model.api_key` (`hermes config set`) | `HERMES_MODEL_API_KEY` | `${HERMES_MODEL_API_KEY}` |
+> | `model.api_key` for a custom endpoint picked in the dashboard | `HERMES_CUSTOM_<HOST>[_<PORT>][_<PATH>]_<HASH>_API_KEY` | `${...}` |
+> | `auxiliary.<task>.api_key` | `AUXILIARY_<TASK>_API_KEY` | `${AUXILIARY_<TASK>_API_KEY}` |
+> | `delegation.api_key` | `HERMES_DELEGATION_API_KEY` | `${HERMES_DELEGATION_API_KEY}` |
+> | a new `custom_providers` entry | `HERMES_CUSTOM_<HOST>[_<PORT>][_<PATH>]_<HASH>_API_KEY` | `key_env: <that name>` |
+> | `custom_providers.<N>.api_key` (`hermes config set`) | the entry's `HERMES_CUSTOM_..._API_KEY` (an entry without a `base_url` uses its name: `HERMES_PROVIDER_<NAME>_<HASH>_API_KEY`) | `${...}` |
+> | `providers.<name>.api_key` (`hermes config set`), a dashboard Custom Endpoints entry | `HERMES_PROVIDER_<NAME>_<HASH>_API_KEY` | `${...}` |
+>
+> The path segment is only added when it is something other than `/v1`. A plugin task key that is not all lowercase (`My_Task`) also gets `_<HASH>`, so it never shares a variable with `my_task`. `<HASH>` is 8 hex characters derived from the exact endpoint URL (or provider name), so endpoints whose names look alike, such as `my-host.com` and `my.host.com`, never share a variable. Hermes refuses to overwrite a variable that another endpoint in `config.yaml` already reads with a different key. A value you type as a reference (`hermes config set model.api_key '${MY_KEY}'`) is stored as you typed it. These variables are always stripped from terminal and subprocess environments, even when `env_passthrough` lists them or `inherit_credentials` is on. With a remote config backend, which does not share `.env` between hosts, values are stored as given.
+>
+> A running gateway re-reads `.env` at the start of every turn, so its next message uses a newly saved key without a restart. A process that read `.env` only at startup and is not driven by gateway turns picks the key up after `/reload` or a restart; until then, an auxiliary task whose key was just saved sends the unexpanded `${VAR}` text as the key.
+>
+> Inline credentials already in `config.yaml` still work and are not migrated, but they are discouraged. Move one by hand with `hermes config set <field> <value>`, which rewrites it as a reference.
+>
+> HDCALLOUTSTARTNOTE
 
 Org deployments
 
@@ -441,366 +445,370 @@ real_home = Path(os.environ.get("HERMES_REAL_HOME", os.environ["HOME"]))
 ```
 
 > [!NOTE]
-
-warning
-
-The agent has the same filesystem access as your user account. Use `hermes tools` to disable tools you don't want, or switch to Docker for sandboxing.
-
-### Docker Backend
-
-Runs commands inside a Docker container with security hardening (all capabilities dropped, no privilege escalation, PID limits).
-
-**Persistent containers, shared across Hermes processes.** With `container_persistent: true` and `docker_mount_cwd_to_workspace: false` (the defaults), sessions in the same agent share its original sandbox. Selecting a working directory in Desktop does not create a separate workspace sandbox in this mode, so CLI and Desktop keep access to the same files. With host-workspace mounting enabled, persistent containers are instead keyed by agent and selected workspace: sessions in the same workspace share a container, while different workspaces stay separate. `delegate_task` subagents use their parent's container.
-
-Earlier builds gave each Desktop folder its own sandbox even with mounting off. Those directories (`*_ws_*` under `TERMINAL_SANDBOX_DIR/docker`, default `sandboxes/docker` in the agent's Hermes home) are kept but no longer used by the terminal or the file panel: copy anything you still need into the agent sandbox's `workspace` or `home`.
-
-In a named agent, its gateway chats, Desktop sessions, cron jobs and Kanban workers all use the agent's one sandbox (`profile_<name>-*` under `TERMINAL_SANDBOX_DIR/docker`). Earlier builds kept a gateway launched as that agent (`hermes -p <name> gateway`) and its cron and Kanban work in a separate `default` sandbox under the agent's home. That directory is kept but no longer used: copy anything you still need from it the same way.
-
-Terminal, file, and `execute_code` calls use `docker exec` in the selected container. Installed packages, files in `/workspace`, and **background processes** carry over between calls and Hermes processes using that container. Closing a TUI session, running `/quit`, or starting a new `hermes` invocation does not itself remove it; the next process can reuse it through its labels. See **Container lifecycle** below for the exact teardown rules.
-
-**Per-session isolation mode (`container_persistent: false`).** Setting `container_persistent: false` on the Docker backend switches to one container **per session**: every chat (desktop app session, gateway conversation, TUI session) gets its own fresh sandbox, created on its first terminal/file call and removed when the session closes or goes idle past `lifetime_seconds`. Nothing carries over between sessions — no filesystem state, no mounts, no background processes. With `docker_mount_cwd_to_workspace: true`, only the workspace **attached to that session** is mounted at `/workspace`; a fresh session with no attached directory gets an empty workspace instead of inheriting the previous session's mount. `delegate_task` subagents still share their parent session's container. Use this mode when the sandbox is a security boundary between conversations; keep the default `true` when you want the long-lived shared container described above.
-
-```
-terminal:
-  backend: docker
-  # Default: nikolaik/python-nodejs (Python 3.13 / Node 26) plus a display stack, so Bot Screen,
-  # computer_use and the browser run INSIDE this sandbox (Bot Screen → "Where the screen runs").
-  # Any other image works for shell work; the screen then needs bot_desktop.placement: gateway.
-  # Writing this key is a decision: a persisted container on another image is recreated on the next
-  # terminal call. Left unset, an existing container is kept and the CLI / Screen pane ask first.
-  docker_image: "nousresearch/hermes-sandbox:desktop"
-  docker_mount_cwd_to_workspace: false  # Mount launch dir into /workspace
-  docker_run_as_host_user: false   # See "Running container as host user" below
-  docker_snap_compat: false        # See "Snap-packaged Docker (AppArmor)" below
-  docker_forward_env:              # Host env vars to forward into container
-    - "GITHUB_TOKEN"
-  docker_env:                      # Literal env vars to inject (KEY=value)
-    DEBUG: "1"
-    PYTHONUNBUFFERED: "1"
-  docker_volumes:                  # Host directory mounts
-    - "/home/user/projects:/workspace/projects"
-    - "/home/user/data:/data:ro"   # :ro for read-only
-  docker_extra_args:               # Extra flags appended verbatim to `docker run`
-    - "--gpus=all"
-    - "--network=host"
-  docker_network: true             # false = air-gap the container (--network=none)
-
-  # Resource limits
-  container_cpu: 1                 # CPU cores (0 = unlimited)
-  container_memory: 5120           # MB (0 = unlimited)
-  container_disk: 51200            # MB (requires overlay2 on XFS+pquota)
-  container_persistent: true       # true = persist /workspace + /root, shared container; false = fresh container per session (see below)
-
-  # Cross-process container reuse (defaults match the "one long-lived
-  # container shared across sessions" contract — see Container lifecycle).
-  docker_persist_across_processes: true   # Reuse container across Hermes restarts
-  docker_shared_container_key: ""         # Opt in trusted profiles to one identity
-  docker_orphan_reaper: true              # Sweep abandoned Exited containers at startup
-
-  # Cross-backend lifecycle settings (apply to docker as well)
-  timeout: 180                     # Per-command timeout in seconds
-  lifetime_seconds: 300            # Idle-reaper window; also feeds 2× orphan-reaper threshold
-```
-
-**`docker_env`** vs **`docker_forward_env`**: the former injects literal `KEY=value` pairs you specify in the config (the values live in your `config.yaml` or are passed as a JSON dict via `TERMINAL_DOCKER_ENV='{"DEBUG":"1"}'`). The latter forwards values from your shell or `~/.hermes/.env`, so the actual secret never appears in the config file. Use `docker_forward_env` for tokens and `docker_env` for static knobs the container needs.
-
-**`terminal.docker_extra_args`** (also overridable via `TERMINAL_DOCKER_EXTRA_ARGS='["--gpus=all"]'`) lets you pass arbitrary `docker run` flags that Hermes doesn't surface as first-class keys — `--gpus`, `--network`, `--add-host`, alternative `--security-opt` overrides, etc. Each entry must be a string; the list is appended last to the assembled `docker run` invocation so it can override Hermes' defaults if needed. Use sparingly — flags that conflict with the sandbox hardening (capability drops, `--user`, the workspace bind mount) will silently weaken isolation.
-
-**`terminal.docker_network`** (default `true`; env: `TERMINAL_DOCKER_NETWORK`) — set to `false` to run the sandbox container with `--network=none`, cutting off all network egress from agent commands. This applies to the execution container used by `terminal`, `execute_code`, and the file tools. Because containers persist across Hermes processes, flipping this to `false` while an older networked container exists will remove that container and start a fresh air-gapped one (a warning is logged); background processes running inside it are lost. Prefer this key over passing `--network=none` through `docker_extra_args`.
-
-**Requirements:** Docker Desktop or Docker Engine installed and running. Hermes probes `$PATH` plus common macOS install locations (`/usr/local/bin/docker`, `/opt/homebrew/bin/docker`, Docker Desktop app bundle). Podman is supported out of the box: set `HERMES_DOCKER_BINARY=podman` (or the full path) to force it when both are installed.
-
-#### Container lifecycle
-
-Hermes-managed containers carry labels so subsequent processes (and the orphan reaper) can identify them:
-
-- `hermes-agent=1` — marks it as Hermes-managed
-- `hermes-task-id=<sanitized task_id>` — keys the per-task reuse probe
-- `hermes-profile=<sanitized profile name>` — scopes reuse and reaping to the active Hermes agent by default; when `docker_shared_container_key` is set, its sanitized value is used instead
-- `hermes-environment=<digest>` — for containers without an explicit shared key, scopes reuse to the requested image, mount arguments, and active `HERMES_HOME`; host paths and volume sources are hashed rather than exposed in this label. Per-process tempdir-sourced mounts (the symlink-safe skills copy) are hashed by their stable container path, not the random host tempdir, so they don't defeat reuse
-
-On startup, Hermes runs `docker ps --filter label=hermes-task-id=<id> --filter label=hermes-profile=<identity>` and **attaches to the existing container** when it finds one. The identity is the active agent unless `docker_shared_container_key` explicitly opts trusted agents into a common value. If the container is `exited` (e.g. after a Docker daemon restart), it's `docker start`'d and reused — filesystem state and any installed packages survive, but in-container background processes do not.
-
-Without an explicit shared key, the reuse probe also requires a matching `hermes-environment` label. Changing the image, mount arguments, or `HERMES_HOME` starts a fresh container instead of silently using another configuration. Containers created before this label was introduced do not match, so the first session after upgrading starts a fresh container; existing running containers are not removed.
-
-When a Hermes process exits — `/quit`, closing a TUI session, gateway shutdown, even SIGKILL — the cleanup path is a **no-op for the container in default mode**. The container keeps running. The next Hermes process attaches to it in milliseconds via the label probe. This is the behavior the "one long-lived container shared across sessions" contract requires: it's the only way background processes (npm watchers, dev servers, long-running pytest) survive across sessions.
-
-**The container is only torn down (stopped and `docker rm -f`'d) in these cases:**
-
-| Trigger | When it fires |
-| --- | --- |
-| `docker_persist_across_processes: false` | Explicit per-process isolation. Every `cleanup()` does `stop` + `rm -f`. Matches pre-issue-#20561 behavior. |
-| Idle reaper (`lifetime_seconds`, default 300s) | Only when the env is `persist_across_processes=false`. Persist-mode envs are no-op'd; container survives the idle sweep. |
-| Orphan reaper at next startup | Sweeps **Exited** hermes-labeled containers older than `2 × lifetime_seconds` (default 600s = 10 min), scoped to the current agent. **Running containers are never touched** — sibling-process safety. Set `docker_orphan_reaper: false` to disable. |
-| Direct user action | `docker rm -f`, `docker system prune`, Docker Desktop restart. We don't set `--restart=always`, so a host reboot leaves the container `Exited` (its CoW layer survives and gets reused on next startup, but bg processes are gone). |
-
-Edge cases worth knowing:
-
-- **OOM kill of in-container PID 1** transitions the container to `Exited`. Next reuse will `docker start` it; filesystem state survives, bg processes do not.
-- **Switching agents** isolates containers from each other — a container labeled `hermes-profile=work` is invisible to a Hermes process running under `hermes-profile=research`. The orphan reaper is agent-scoped too, so cross-agent containers don't get reaped accidentally, but they also won't get cleaned up automatically until you start Hermes again under their original agent.
-- **Explicit cross-agent sharing** — set the same non-empty `docker_shared_container_key` under `terminal:` for agents that intentionally collaborate in one trusted workspace. This replaces only their container identity label; task, egress, and network compatibility checks still apply. Agents without the key remain isolated. The identity label is derived from the key with a short digest suffix, so similar-looking keys (`team/workspace` vs `team_workspace`) never collide into one container. **Important: a shared container is created once, by whichever agent starts it first** — that agent's `docker_image`, volumes, shm size, and other immutable Docker settings win, and later agents attach to it as-is; differing settings in their configs are ignored until the container is removed and recreated. Agents sharing a key should agree on image and mounts.
-
-Parallel subagents spawned via `delegate_task(tasks=[...])` share this one container — concurrent `cd`, env mutations, and writes to the same path will collide. If a subagent needs an isolated sandbox, it must register a per-task image override via `register_task_env_overrides()`, which RL and benchmark environments (TerminalBench2, HermesSweEnv, etc.) do automatically for their per-task Docker images.
-
-**Security hardening:**
-
-- `--cap-drop ALL` with only `DAC_OVERRIDE`, `CHOWN`, `FOWNER` added back
-- `--security-opt no-new-privileges`
-- `--pids-limit 256`
-- Size-limited tmpfs for `/tmp` (512MB), `/var/tmp` (256MB), `/run` (64MB)
-
-**Credential forwarding:** Env vars listed in `docker_forward_env` are resolved from your shell environment first, then `~/.hermes/.env`. Skills can also declare `required_environment_variables` which are merged automatically.
-
-#### Environment variable overrides
-
-Every key under `terminal:` has an env-var override of the form `TERMINAL_<KEY_UPPERCASE>`. The most useful ones for the Docker backend:
-
-| Env var | Maps to | Notes |
-| --- | --- | --- |
-| `TERMINAL_DOCKER_IMAGE` | `docker_image` | Base image |
-| `TERMINAL_DOCKER_FORWARD_ENV` | `docker_forward_env` | JSON array: `'["GITHUB_TOKEN","OPENAI_API_KEY"]'` |
-| `TERMINAL_DOCKER_ENV` | `docker_env` | JSON dict: `'{"DEBUG":"1"}'` |
-| `TERMINAL_DOCKER_VOLUMES` | `docker_volumes` | JSON array of `"host:container[:ro]"` strings |
-| `TERMINAL_DOCKER_EXTRA_ARGS` | `docker_extra_args` | JSON array |
-| `TERMINAL_DOCKER_MOUNT_CWD_TO_WORKSPACE` | `docker_mount_cwd_to_workspace` | `true` / `false` |
-| `TERMINAL_DOCKER_RUN_AS_HOST_USER` | `docker_run_as_host_user` | `true` / `false` |
-| `TERMINAL_DOCKER_SNAP_COMPAT` | `docker_snap_compat` | `true` / `false` — default `false` |
-| `TERMINAL_DOCKER_NETWORK` | `docker_network` | `true` / `false` — default `true`; `false` = `--network=none` |
-| `TERMINAL_DOCKER_PERSIST_ACROSS_PROCESSES` | `docker_persist_across_processes` | `true` / `false` — default `true` |
-| `TERMINAL_DOCKER_SHARED_CONTAINER_KEY` | `docker_shared_container_key` | Explicit shared identity for trusted agents; empty by default |
-| `TERMINAL_DOCKER_ORPHAN_REAPER` | `docker_orphan_reaper` | `true` / `false` — default `true` |
-| `TERMINAL_CONTAINER_CPU` | `container_cpu` | CPU cores |
-| `TERMINAL_CONTAINER_MEMORY` | `container_memory` | MB |
-| `TERMINAL_CONTAINER_DISK` | `container_disk` | MB |
-| `TERMINAL_CONTAINER_PERSISTENT` | `container_persistent` | `true` / `false` — controls the bind-mount workspace dirs, distinct from `docker_persist_across_processes` |
-| `TERMINAL_LIFETIME_SECONDS` | `lifetime_seconds` | Idle reaper window |
-| `TERMINAL_TEMP_DIR` | `temp_dir` | Session temp root (local backend) |
-| `TERMINAL_TIMEOUT` | `timeout` | Per-command timeout. A foreground command (up to the 600 s foreground cap) and a `process_manage` wait run to this window even when it exceeds the generic per-tool deadline (`timeouts.tools.sequential_call`, 420 s), so the tool's own timeout fires and returns the partial output |
-| `HERMES_DOCKER_BINARY` | *none* | Force a specific docker/podman binary path |
-
-### SSH Backend
-
-Runs commands on a remote server over SSH. Uses ControlMaster for connection reuse (5-minute idle keepalive). Each command is a fresh `ssh … bash -c`; the working directory always carries over, and exported environment variables carry over while `persistent_shell` is on (the default). See [Persistent Shell](#persistent-shell).
-
-```
-terminal:
-  backend: ssh
-  persistent_shell: true           # Carry exported env vars between commands (default: true)
-```
-
-**Required environment variables:**
-
-```
-TERMINAL_SSH_HOST=my-server.example.com
-TERMINAL_SSH_USER=ubuntu
-```
-
-**Optional:**
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `TERMINAL_SSH_PORT` | `22` | SSH port |
-| `TERMINAL_SSH_KEY` | (system default) | Path to SSH private key |
-| `TERMINAL_SSH_PERSISTENT` | follows `terminal.persistent_shell` (`true`) | Carry exported env vars between commands |
-
-**How it works:** Connects at init time with `BatchMode=yes` and `StrictHostKeyChecking=accept-new`, then captures the remote login shell's environment once into a snapshot file. Every command runs as a fresh `bash -c` that sources that snapshot, `cd`s to the tracked working directory, and runs your command.
-
-**Skill / config env passthrough:** variables a skill declares in `required_environment_variables`, or that you list under `terminal.env_passthrough`, are forwarded with OpenSSH `SendEnv` — the names go on the `ssh` command line and the values travel in the client's environment, never in the remote command text. The remote `sshd` must accept them; add to `/etc/ssh/sshd_config` on the server and reload sshd:
-
-```
-AcceptEnv NEXTCLOUD_URL NEXTCLOUD_*      # or the names your skills need
-```
-
-Without a matching `AcceptEnv`, the server silently drops the variables and the remote shell sees them unset. Hermes provider credentials (`OPENAI_API_KEY`, …) are never forwarded even if listed. See [Env Var Passthrough](/docs/user-guide/security#environment-variable-passthrough).
-
-### Modal Backend
-
-Runs commands in a [Modal](https://modal.com) cloud sandbox. Each task gets an isolated VM with configurable CPU, memory, and disk. Filesystem can be snapshot/restored across sessions.
-
-```
-terminal:
-  backend: modal
-  container_cpu: 1                 # CPU cores
-  container_memory: 5120           # MB (5GB)
-  container_disk: 51200            # MB (50GB)
-  container_persistent: true       # Snapshot/restore filesystem
-```
-
-**Required:** Either `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET` environment variables, or a `~/.modal.toml` config file. These are for direct Modal; the managed Nous tool gateway needs neither. The `~/.modal.toml` login is used only by a single-agent Hermes: on a multiplexed gateway, direct Modal for a routed agent needs both `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` in that agent's own `.env` (or secret source), and is refused without them.
-
-**Persistence:** When enabled, the sandbox filesystem is snapshotted on cleanup and restored on next session. Snapshots are tracked in `~/.hermes/modal_snapshots.json` and are retained until you delete them (Hermes opts out of the Modal SDK's 30-day snapshot expiry). This preserves filesystem state, not live processes, PID space, or background jobs.
-
-**Credential files:** Automatically mounted from `~/.hermes/` (OAuth tokens, etc.) and synced before each command.
-
-### Daytona Backend
-
-Runs commands in a [Daytona](https://daytona.io) managed workspace. Supports stop/resume for persistence.
-
-```
-terminal:
-  backend: daytona
-  container_cpu: 1                 # CPU cores
-  container_memory: 5120           # MB → converted to GiB
-  container_disk: 10240            # MB → converted to GiB (max 10 GiB)
-  container_persistent: true       # Stop/resume instead of delete
-```
-
-**Required:** `DAYTONA_API_KEY` environment variable.
-
-**Persistence:** When enabled, sandboxes are stopped (not deleted) on cleanup and resumed on next session. Sandbox names follow the pattern `hermes-{task_id}`.
-
-**Disk limit:** Daytona enforces a 10 GiB maximum. Requests above this are capped with a warning.
-
-### Vercel Sandbox Backend
-
-Runs commands in a [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox) cloud microVM. Hermes uses the normal terminal and file tool surfaces; there are no Vercel-specific model-facing tools.
-
-```
-terminal:
-  backend: vercel_sandbox
-  vercel_image: vercel/sandbox/universal:latest   # Vercel managed image or a VCR repository[:tag]
-  cwd: /vercel/sandbox            # default workspace root
-  container_persistent: true      # Snapshot/restore filesystem
-  container_disk: 51200           # Shared default only; custom disk is unsupported
-```
-
-**Required install:** Install the optional SDK extra:
-
-```
-python -c "import pm; pm.sync_venv(['vercel'], explicit=True)"
-```
-
-**Required authentication:** Configure access-token auth with all three of `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, and `VERCEL_TEAM_ID`. This is the supported setup for deployments and normal long-running Hermes processes on Render, Railway, Docker, and similar hosts.
-
-For one-off local development, Hermes also accepts short-lived Vercel OIDC tokens:
-
-```
-VERCEL_OIDC_TOKEN="$(vc project token <project-name>)" hermes chat
-```
-
-From a linked Vercel project directory, you can omit the project name:
-
-```
-VERCEL_OIDC_TOKEN="$(vc project token)" hermes chat
-```
-
-OIDC tokens are short-lived and should not be used as the documented deployment path.
-
-**Multiple profiles:** when one Hermes process serves several profiles (a multi-profile gateway), each profile's sandboxes run on that profile's own `VERCEL_TOKEN`, `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`, so every such profile must set all three in its own secret scope: its `.env`, or the secret source it is configured with. A profile without them gets no Vercel sandbox; it never falls back to another profile's credentials, and `VERCEL_OIDC_TOKEN` works only for a single-profile Hermes. `hermes doctor` and `hermes status --full` report what that gateway's backend will do for the profile: they read its own secret scope as the gateway does (blank values count as unset; for the default profile, the environment you run them in stands in for the gateway's own, so credentials set only in the gateway's service environment show as missing), skip a profile the gateway does not serve (`gateway.standalone: true`, parked, or run elsewhere by a plugin), and warn instead of failing when the default profile's `config.yaml` cannot be read.
-
-**Image:** `terminal.vercel_image` picks the container image for fresh sandboxes: a [Vercel managed image](https://vercel.com/docs/sandbox/concepts/images) such as `vercel/sandbox/universal:latest` (the default: Ubuntu, Node.js 24, Python 3.14), `vercel/sandbox/node:26` or `vercel/sandbox/python:3.14`, or a repository from your project's Vercel Container Registry (a bare name resolves to `latest`; a tag or digest pins it). The older `terminal.vercel_runtime` presets (`node24`, `node22`, `python3.13`) are [deprecated by Vercel](https://vercel.com/docs/sandbox/concepts/runtimes); a pinned runtime still works and overrides the image, but the two cannot be combined. Snapshot restores carry their own filesystem and send neither.
-
-**Persistence:** When `container_persistent: true`, Hermes snapshots the sandbox filesystem during cleanup and restores a later sandbox for the same task from that snapshot. Snapshot contents can include Hermes-synced credentials, skills, and cache files that were copied into the sandbox. This preserves filesystem state only; it does not preserve live sandbox identity, PID space, shell state, or running background processes.
-
-**Background commands:** `terminal(background=true)` uses Hermes' generic non-local background process flow. You can spawn, poll, wait, view logs, and kill processes through the normal process tool while the sandbox is alive. Hermes does not provide native Vercel detached-process recovery after cleanup or restart.
-
-**Disk sizing:** Vercel Sandbox does not currently support Hermes' `container_disk` resource knob. Leave `container_disk` unset or at the shared default `51200`; non-default values fail diagnostics and backend creation instead of being silently ignored.
-
-**CPU and memory:** Vercel fixes memory at 2048 MB per vCPU, so `container_cpu` sizes the sandbox, rounded down to a count Vercel offers (1 or an even number, at most 32; at least 1), and `container_memory` applies only when `container_cpu` is `0`.
-
-### Singularity/Apptainer Backend
-
-Runs commands in a [Singularity/Apptainer](https://apptainer.org) container. Designed for HPC clusters and shared machines where Docker isn't available. It is the official [`singularity` plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity) (formerly built into core; `hermes update` installs it for agents that already use it):
-
-```
-hermes plugins install singularity
-```
-
-```
-terminal:
-  backend: singularity
-  singularity_image: "docker://nousresearch/hermes-sandbox:desktop"
-  container_cpu: 1                 # CPU cores
-  container_memory: 5120           # MB
-  container_persistent: true       # Writable overlay persists across sessions
-```
-
-**Requirements:** the `singularity` plugin and an `apptainer` or `singularity` binary in `$PATH`.
-
-**Image handling:** Docker URLs (`docker://...`) are automatically converted to SIF files and cached. Existing `.sif` files are used directly.
-
-**Scratch directory:** Resolved in order: `TERMINAL_SCRATCH_DIR` → `/scratch/$USER/hermes-agent` when `/scratch` is writable (HPC convention) → `TERMINAL_SANDBOX_DIR/singularity` (default `~/.hermes/sandboxes/singularity`).
-
-**Isolation:** Uses `--containall --no-home` for full namespace isolation without mounting the host home directory.
-
-### Sprites Backend
-
-Runs commands in a [Sprite](https://fly.io/sprites), a stateful cloud sandbox on Fly.io with checkpoint and restore. It is the [`sprites` plugin](https://github.com/NousResearch/hermes-plugin-sprites); install it, then select it:
-
-```
-hermes plugins install NousResearch/hermes-plugin-sprites --enable
-hermes config set terminal.backend sprites
-```
-
-The install asks before it adds the plugin's Python dependency (`sprites-py`); restart Hermes afterwards.
-
-```
-terminal:
-  backend: sprites
-  container_persistent: true       # Keep the Sprite between sessions (default)
-```
-
-**Required:** `SPRITES_TOKEN` in `~/.hermes/.env`. Create the token in your organization's Sprites settings in the Fly.io dashboard; `sprite login` on its own does not give Hermes a token.
-
-**Persistence:** A persistent Sprite stays alive after the session and is resumed by name the next time. Names are agent-scoped: `hermes-{task_id}` on the default agent, and `hermes-{profile}-{task_id}-{digest}` (shortened to fit) on named agents. The Sprite's own filesystem is the authoritative copy, so nothing is synced back to the host. With `container_persistent: false`, each run gets a uniquely named Sprite that is deleted on cleanup.
-
-**Sharing:** Gateway and WebUI sessions each get their own Sprite, `delegate_task` subagents share their parent's, and flows without a session (CLI, cron) share the agent's default Sprite.
-
-**Optional settings** live under `plugins.entries.sprites.settings` (also editable in the Plugins hub): `name_prefix` (replace `hermes-` in every Sprite name), `scope` (`session` or `instance`, one Sprite per agent), and `image`, `max_cpus`, `max_ram_gb`, `max_disk_gb` for newly created Sprites. An invalid value stops the backend from starting, and `hermes doctor` names it. See the [plugin README](https://github.com/NousResearch/hermes-plugin-sprites#settings).
-
-### Common Terminal Backend Issues
-
-If terminal commands fail immediately or the terminal tool is reported as disabled:
-
-- **Local** — No special requirements. The safest default when getting started.
-- **Docker** — Run `docker version` to verify Docker is working. If it fails, fix Docker or `hermes config set terminal.backend local`.
-- **SSH** — Both `TERMINAL_SSH_HOST` and `TERMINAL_SSH_USER` must be set. Hermes logs a clear error if either is missing.
-- **Modal** — Direct Modal needs `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET`, or `~/.modal.toml` for a single-agent Hermes; a routed agent on a multiplexed gateway needs both tokens in its own `.env` (or secret source). Managed Modal uses the Nous tool gateway instead. Run `hermes doctor` to check.
-- **Daytona** — Needs `DAYTONA_API_KEY`. The Daytona SDK handles server URL configuration.
-- **Singularity** — Needs the `singularity` plugin (`hermes plugins install singularity`) and `apptainer` or `singularity` in `$PATH`. Common on HPC clusters.
-- **Sprites** — Needs the `sprites` plugin and `SPRITES_TOKEN`. `hermes doctor` shows the token, SDK and naming checks.
-
-When in doubt, set `terminal.backend` back to `local` and verify that commands run there first.
-
-### Remote-to-Host State Sync on Teardown
-
-For the **SSH**, **Modal**, and **Daytona** backends, Hermes pushes your `~/.hermes/` state (credential files, skills, cache) into the remote sandbox during the session, and on teardown **syncs changed state files back** to their original host locations. Files that differ from what was originally pushed (compared by content hash) are applied back in place; new remote files under a synced directory (e.g. a skill the agent created remotely) are mapped back to the corresponding host path. Upload-only credential files are never overwritten on the host.
-
-- The sync-back retries up to 3 times with backoff and refuses to extract remote archives larger than 2 GiB; set `terminal.sync_back_max_bytes` (bytes) in `config.yaml` to raise the cap for a larger state tree. Live sockets under the remote `~/.hermes/` (e.g. `gateway.sock`) are skipped rather than failing the transfer.
-- The downloaded archive is staged under the system temp directory (`hermes-sync-back-<pid>-*`); leftovers from a hard-killed process are reclaimed on the next sync-back.
-- Docker and Singularity use bind mounts (live host filesystem view) and don't need this. Sprites keeps its own persistent filesystem and does not sync back either.
-- This covers Hermes state (`~/.hermes/`), **not** arbitrary working-tree files inside the sandbox — have the agent copy important artifacts out explicitly (e.g. `scp`, `modal volume put`) before the sandbox is destroyed.
-
-### Docker Volume Mounts
-
-When using the Docker backend, `docker_volumes` lets you share host directories with the container. Each entry uses standard Docker `-v` syntax: `host_path:container_path[:options]`.
-
-```
-terminal:
-  backend: docker
-  docker_volumes:
-    - "/home/user/projects:/workspace/projects"   # Read-write (default)
-    - "/home/user/datasets:/data:ro"              # Read-only
-    - "/home/user/.hermes/cache/documents:/output" # Gateway-visible exports
-```
-
-This is useful for:
-
-- **Providing files** to the agent (datasets, configs, reference code)
-- **Receiving files** from the agent (generated code, reports, exports)
-- **Shared workspaces** where both you and the agent access the same files
-
-If you use a messaging gateway and want the agent to send generated files via
-`MEDIA:/...`, prefer a dedicated host-visible export mount such as
-`/home/user/.hermes/cache/documents:/output`.
-
-- Write files inside Docker to `/output/...`
-- Emit the **host path** in `MEDIA:`, for example:
-  `MEDIA:/home/user/.hermes/cache/documents/report.txt`
-- Do **not** emit `/workspace/...` or `/output/...` unless that exact path also
-  exists for the gateway process on the host
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> The agent has the same filesystem access as your user account. Use `hermes tools` to disable tools you don't want, or switch to Docker for sandboxing.
+>
+> ### Docker Backend
+>
+> Runs commands inside a Docker container with security hardening (all capabilities dropped, no privilege escalation, PID limits).
+>
+> **Persistent containers, shared across Hermes processes.** With `container_persistent: true` and `docker_mount_cwd_to_workspace: false` (the defaults), sessions in the same agent share its original sandbox. Selecting a working directory in Desktop does not create a separate workspace sandbox in this mode, so CLI and Desktop keep access to the same files. With host-workspace mounting enabled, persistent containers are instead keyed by agent and selected workspace: sessions in the same workspace share a container, while different workspaces stay separate. `delegate_task` subagents use their parent's container.
+>
+> Earlier builds gave each Desktop folder its own sandbox even with mounting off. Those directories (`*_ws_*` under `TERMINAL_SANDBOX_DIR/docker`, default `sandboxes/docker` in the agent's Hermes home) are kept but no longer used by the terminal or the file panel: copy anything you still need into the agent sandbox's `workspace` or `home`.
+>
+> In a named agent, its gateway chats, Desktop sessions, cron jobs and Kanban workers all use the agent's one sandbox (`profile_<name>-*` under `TERMINAL_SANDBOX_DIR/docker`). Earlier builds kept a gateway launched as that agent (`hermes -p <name> gateway`) and its cron and Kanban work in a separate `default` sandbox under the agent's home. That directory is kept but no longer used: copy anything you still need from it the same way.
+>
+> Terminal, file, and `execute_code` calls use `docker exec` in the selected container. Installed packages, files in `/workspace`, and **background processes** carry over between calls and Hermes processes using that container. Closing a TUI session, running `/quit`, or starting a new `hermes` invocation does not itself remove it; the next process can reuse it through its labels. See **Container lifecycle** below for the exact teardown rules.
+>
+> **Per-session isolation mode (`container_persistent: false`).** Setting `container_persistent: false` on the Docker backend switches to one container **per session**: every chat (desktop app session, gateway conversation, TUI session) gets its own fresh sandbox, created on its first terminal/file call and removed when the session closes or goes idle past `lifetime_seconds`. Nothing carries over between sessions — no filesystem state, no mounts, no background processes. With `docker_mount_cwd_to_workspace: true`, only the workspace **attached to that session** is mounted at `/workspace`; a fresh session with no attached directory gets an empty workspace instead of inheriting the previous session's mount. `delegate_task` subagents still share their parent session's container. Use this mode when the sandbox is a security boundary between conversations; keep the default `true` when you want the long-lived shared container described above.
+>
+> ```
+> terminal:
+>   backend: docker
+>   # Default: nikolaik/python-nodejs (Python 3.13 / Node 26) plus a display stack, so Bot Screen,
+>   # computer_use and the browser run INSIDE this sandbox (Bot Screen → "Where the screen runs").
+>   # Any other image works for shell work; the screen then needs bot_desktop.placement: gateway.
+>   # Writing this key is a decision: a persisted container on another image is recreated on the next
+>   # terminal call. Left unset, an existing container is kept and the CLI / Screen pane ask first.
+>   docker_image: "nousresearch/hermes-sandbox:desktop"
+>   docker_mount_cwd_to_workspace: false  # Mount launch dir into /workspace
+>   docker_run_as_host_user: false   # See "Running container as host user" below
+>   docker_snap_compat: false        # See "Snap-packaged Docker (AppArmor)" below
+>   docker_forward_env:              # Host env vars to forward into container
+>     - "GITHUB_TOKEN"
+>   docker_env:                      # Literal env vars to inject (KEY=value)
+>     DEBUG: "1"
+>     PYTHONUNBUFFERED: "1"
+>   docker_volumes:                  # Host directory mounts
+>     - "/home/user/projects:/workspace/projects"
+>     - "/home/user/data:/data:ro"   # :ro for read-only
+>   docker_extra_args:               # Extra flags appended verbatim to `docker run`
+>     - "--gpus=all"
+>     - "--network=host"
+>   docker_network: true             # false = air-gap the container (--network=none)
+>
+>   # Resource limits
+>   container_cpu: 1                 # CPU cores (0 = unlimited)
+>   container_memory: 5120           # MB (0 = unlimited)
+>   container_disk: 51200            # MB (requires overlay2 on XFS+pquota)
+>   container_persistent: true       # true = persist /workspace + /root, shared container; false = fresh container per session (see below)
+>
+>   # Cross-process container reuse (defaults match the "one long-lived
+>   # container shared across sessions" contract — see Container lifecycle).
+>   docker_persist_across_processes: true   # Reuse container across Hermes restarts
+>   docker_shared_container_key: ""         # Opt in trusted profiles to one identity
+>   docker_orphan_reaper: true              # Sweep abandoned Exited containers at startup
+>
+>   # Cross-backend lifecycle settings (apply to docker as well)
+>   timeout: 180                     # Per-command timeout in seconds
+>   lifetime_seconds: 300            # Idle-reaper window; also feeds 2× orphan-reaper threshold
+> ```
+>
+> **`docker_env`** vs **`docker_forward_env`**: the former injects literal `KEY=value` pairs you specify in the config (the values live in your `config.yaml` or are passed as a JSON dict via `TERMINAL_DOCKER_ENV='{"DEBUG":"1"}'`). The latter forwards values from your shell or `~/.hermes/.env`, so the actual secret never appears in the config file. Use `docker_forward_env` for tokens and `docker_env` for static knobs the container needs.
+>
+> **`terminal.docker_extra_args`** (also overridable via `TERMINAL_DOCKER_EXTRA_ARGS='["--gpus=all"]'`) lets you pass arbitrary `docker run` flags that Hermes doesn't surface as first-class keys — `--gpus`, `--network`, `--add-host`, alternative `--security-opt` overrides, etc. Each entry must be a string; the list is appended last to the assembled `docker run` invocation so it can override Hermes' defaults if needed. Use sparingly — flags that conflict with the sandbox hardening (capability drops, `--user`, the workspace bind mount) will silently weaken isolation.
+>
+> **`terminal.docker_network`** (default `true`; env: `TERMINAL_DOCKER_NETWORK`) — set to `false` to run the sandbox container with `--network=none`, cutting off all network egress from agent commands. This applies to the execution container used by `terminal`, `execute_code`, and the file tools. Because containers persist across Hermes processes, flipping this to `false` while an older networked container exists will remove that container and start a fresh air-gapped one (a warning is logged); background processes running inside it are lost. Prefer this key over passing `--network=none` through `docker_extra_args`.
+>
+> **Requirements:** Docker Desktop or Docker Engine installed and running. Hermes probes `$PATH` plus common macOS install locations (`/usr/local/bin/docker`, `/opt/homebrew/bin/docker`, Docker Desktop app bundle). Podman is supported out of the box: set `HERMES_DOCKER_BINARY=podman` (or the full path) to force it when both are installed.
+>
+> #### Container lifecycle
+>
+> Hermes-managed containers carry labels so subsequent processes (and the orphan reaper) can identify them:
+>
+> - `hermes-agent=1` — marks it as Hermes-managed
+> - `hermes-task-id=<sanitized task_id>` — keys the per-task reuse probe
+> - `hermes-profile=<sanitized profile name>` — scopes reuse and reaping to the active Hermes agent by default; when `docker_shared_container_key` is set, its sanitized value is used instead
+> - `hermes-environment=<digest>` — for containers without an explicit shared key, scopes reuse to the requested image, mount arguments, and active `HERMES_HOME`; host paths and volume sources are hashed rather than exposed in this label. Per-process tempdir-sourced mounts (the symlink-safe skills copy) are hashed by their stable container path, not the random host tempdir, so they don't defeat reuse
+>
+> On startup, Hermes runs `docker ps --filter label=hermes-task-id=<id> --filter label=hermes-profile=<identity>` and **attaches to the existing container** when it finds one. The identity is the active agent unless `docker_shared_container_key` explicitly opts trusted agents into a common value. If the container is `exited` (e.g. after a Docker daemon restart), it's `docker start`'d and reused — filesystem state and any installed packages survive, but in-container background processes do not.
+>
+> Without an explicit shared key, the reuse probe also requires a matching `hermes-environment` label. Changing the image, mount arguments, or `HERMES_HOME` starts a fresh container instead of silently using another configuration. Containers created before this label was introduced do not match, so the first session after upgrading starts a fresh container; existing running containers are not removed.
+>
+> When a Hermes process exits — `/quit`, closing a TUI session, gateway shutdown, even SIGKILL — the cleanup path is a **no-op for the container in default mode**. The container keeps running. The next Hermes process attaches to it in milliseconds via the label probe. This is the behavior the "one long-lived container shared across sessions" contract requires: it's the only way background processes (npm watchers, dev servers, long-running pytest) survive across sessions.
+>
+> **The container is only torn down (stopped and `docker rm -f`'d) in these cases:**
+>
+> | Trigger | When it fires |
+> | --- | --- |
+> | `docker_persist_across_processes: false` | Explicit per-process isolation. Every `cleanup()` does `stop` + `rm -f`. Matches pre-issue-#20561 behavior. |
+> | Idle reaper (`lifetime_seconds`, default 300s) | Only when the env is `persist_across_processes=false`. Persist-mode envs are no-op'd; container survives the idle sweep. |
+> | Orphan reaper at next startup | Sweeps **Exited** hermes-labeled containers older than `2 × lifetime_seconds` (default 600s = 10 min), scoped to the current agent. **Running containers are never touched** — sibling-process safety. Set `docker_orphan_reaper: false` to disable. |
+> | Direct user action | `docker rm -f`, `docker system prune`, Docker Desktop restart. We don't set `--restart=always`, so a host reboot leaves the container `Exited` (its CoW layer survives and gets reused on next startup, but bg processes are gone). |
+>
+> Edge cases worth knowing:
+>
+> - **OOM kill of in-container PID 1** transitions the container to `Exited`. Next reuse will `docker start` it; filesystem state survives, bg processes do not.
+> - **Switching agents** isolates containers from each other — a container labeled `hermes-profile=work` is invisible to a Hermes process running under `hermes-profile=research`. The orphan reaper is agent-scoped too, so cross-agent containers don't get reaped accidentally, but they also won't get cleaned up automatically until you start Hermes again under their original agent.
+> - **Explicit cross-agent sharing** — set the same non-empty `docker_shared_container_key` under `terminal:` for agents that intentionally collaborate in one trusted workspace. This replaces only their container identity label; task, egress, and network compatibility checks still apply. Agents without the key remain isolated. The identity label is derived from the key with a short digest suffix, so similar-looking keys (`team/workspace` vs `team_workspace`) never collide into one container. **Important: a shared container is created once, by whichever agent starts it first** — that agent's `docker_image`, volumes, shm size, and other immutable Docker settings win, and later agents attach to it as-is; differing settings in their configs are ignored until the container is removed and recreated. Agents sharing a key should agree on image and mounts.
+>
+> Parallel subagents spawned via `delegate_task(tasks=[...])` share this one container — concurrent `cd`, env mutations, and writes to the same path will collide. If a subagent needs an isolated sandbox, it must register a per-task image override via `register_task_env_overrides()`, which RL and benchmark environments (TerminalBench2, HermesSweEnv, etc.) do automatically for their per-task Docker images.
+>
+> **Security hardening:**
+>
+> - `--cap-drop ALL` with only `DAC_OVERRIDE`, `CHOWN`, `FOWNER` added back
+> - `--security-opt no-new-privileges`
+> - `--pids-limit 256`
+> - Size-limited tmpfs for `/tmp` (512MB), `/var/tmp` (256MB), `/run` (64MB)
+>
+> **Credential forwarding:** Env vars listed in `docker_forward_env` are resolved from your shell environment first, then `~/.hermes/.env`. Skills can also declare `required_environment_variables` which are merged automatically.
+>
+> #### Environment variable overrides
+>
+> Every key under `terminal:` has an env-var override of the form `TERMINAL_<KEY_UPPERCASE>`. The most useful ones for the Docker backend:
+>
+> | Env var | Maps to | Notes |
+> | --- | --- | --- |
+> | `TERMINAL_DOCKER_IMAGE` | `docker_image` | Base image |
+> | `TERMINAL_DOCKER_FORWARD_ENV` | `docker_forward_env` | JSON array: `'["GITHUB_TOKEN","OPENAI_API_KEY"]'` |
+> | `TERMINAL_DOCKER_ENV` | `docker_env` | JSON dict: `'{"DEBUG":"1"}'` |
+> | `TERMINAL_DOCKER_VOLUMES` | `docker_volumes` | JSON array of `"host:container[:ro]"` strings |
+> | `TERMINAL_DOCKER_EXTRA_ARGS` | `docker_extra_args` | JSON array |
+> | `TERMINAL_DOCKER_MOUNT_CWD_TO_WORKSPACE` | `docker_mount_cwd_to_workspace` | `true` / `false` |
+> | `TERMINAL_DOCKER_RUN_AS_HOST_USER` | `docker_run_as_host_user` | `true` / `false` |
+> | `TERMINAL_DOCKER_SNAP_COMPAT` | `docker_snap_compat` | `true` / `false` — default `false` |
+> | `TERMINAL_DOCKER_NETWORK` | `docker_network` | `true` / `false` — default `true`; `false` = `--network=none` |
+> | `TERMINAL_DOCKER_PERSIST_ACROSS_PROCESSES` | `docker_persist_across_processes` | `true` / `false` — default `true` |
+> | `TERMINAL_DOCKER_SHARED_CONTAINER_KEY` | `docker_shared_container_key` | Explicit shared identity for trusted agents; empty by default |
+> | `TERMINAL_DOCKER_ORPHAN_REAPER` | `docker_orphan_reaper` | `true` / `false` — default `true` |
+> | `TERMINAL_CONTAINER_CPU` | `container_cpu` | CPU cores |
+> | `TERMINAL_CONTAINER_MEMORY` | `container_memory` | MB |
+> | `TERMINAL_CONTAINER_DISK` | `container_disk` | MB |
+> | `TERMINAL_CONTAINER_PERSISTENT` | `container_persistent` | `true` / `false` — controls the bind-mount workspace dirs, distinct from `docker_persist_across_processes` |
+> | `TERMINAL_LIFETIME_SECONDS` | `lifetime_seconds` | Idle reaper window |
+> | `TERMINAL_TEMP_DIR` | `temp_dir` | Session temp root (local backend) |
+> | `TERMINAL_TIMEOUT` | `timeout` | Per-command timeout. A foreground command (up to the 600 s foreground cap) and a `process_manage` wait run to this window even when it exceeds the generic per-tool deadline (`timeouts.tools.sequential_call`, 420 s), so the tool's own timeout fires and returns the partial output |
+> | `HERMES_DOCKER_BINARY` | *none* | Force a specific docker/podman binary path |
+>
+> ### SSH Backend
+>
+> Runs commands on a remote server over SSH. Uses ControlMaster for connection reuse (5-minute idle keepalive). Each command is a fresh `ssh … bash -c`; the working directory always carries over, and exported environment variables carry over while `persistent_shell` is on (the default). See [Persistent Shell](#persistent-shell).
+>
+> ```
+> terminal:
+>   backend: ssh
+>   persistent_shell: true           # Carry exported env vars between commands (default: true)
+> ```
+>
+> **Required environment variables:**
+>
+> ```
+> TERMINAL_SSH_HOST=my-server.example.com
+> TERMINAL_SSH_USER=ubuntu
+> ```
+>
+> **Optional:**
+>
+> | Variable | Default | Description |
+> | --- | --- | --- |
+> | `TERMINAL_SSH_PORT` | `22` | SSH port |
+> | `TERMINAL_SSH_KEY` | (system default) | Path to SSH private key |
+> | `TERMINAL_SSH_PERSISTENT` | follows `terminal.persistent_shell` (`true`) | Carry exported env vars between commands |
+>
+> **How it works:** Connects at init time with `BatchMode=yes` and `StrictHostKeyChecking=accept-new`, then captures the remote login shell's environment once into a snapshot file. Every command runs as a fresh `bash -c` that sources that snapshot, `cd`s to the tracked working directory, and runs your command.
+>
+> **Skill / config env passthrough:** variables a skill declares in `required_environment_variables`, or that you list under `terminal.env_passthrough`, are forwarded with OpenSSH `SendEnv` — the names go on the `ssh` command line and the values travel in the client's environment, never in the remote command text. The remote `sshd` must accept them; add to `/etc/ssh/sshd_config` on the server and reload sshd:
+>
+> ```
+> AcceptEnv NEXTCLOUD_URL NEXTCLOUD_*      # or the names your skills need
+> ```
+>
+> Without a matching `AcceptEnv`, the server silently drops the variables and the remote shell sees them unset. Hermes provider credentials (`OPENAI_API_KEY`, …) are never forwarded even if listed. See [Env Var Passthrough](/docs/user-guide/security#environment-variable-passthrough).
+>
+> ### Modal Backend
+>
+> Runs commands in a [Modal](https://modal.com) cloud sandbox. Each task gets an isolated VM with configurable CPU, memory, and disk. Filesystem can be snapshot/restored across sessions.
+>
+> ```
+> terminal:
+>   backend: modal
+>   container_cpu: 1                 # CPU cores
+>   container_memory: 5120           # MB (5GB)
+>   container_disk: 51200            # MB (50GB)
+>   container_persistent: true       # Snapshot/restore filesystem
+> ```
+>
+> **Required:** Either `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET` environment variables, or a `~/.modal.toml` config file. These are for direct Modal; the managed Nous tool gateway needs neither. The `~/.modal.toml` login is used only by a single-agent Hermes: on a multiplexed gateway, direct Modal for a routed agent needs both `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` in that agent's own `.env` (or secret source), and is refused without them.
+>
+> **Persistence:** When enabled, the sandbox filesystem is snapshotted on cleanup and restored on next session. Snapshots are tracked in `~/.hermes/modal_snapshots.json` and are retained until you delete them (Hermes opts out of the Modal SDK's 30-day snapshot expiry). This preserves filesystem state, not live processes, PID space, or background jobs.
+>
+> **Credential files:** Automatically mounted from `~/.hermes/` (OAuth tokens, etc.) and synced before each command.
+>
+> ### Daytona Backend
+>
+> Runs commands in a [Daytona](https://daytona.io) managed workspace. Supports stop/resume for persistence.
+>
+> ```
+> terminal:
+>   backend: daytona
+>   container_cpu: 1                 # CPU cores
+>   container_memory: 5120           # MB → converted to GiB
+>   container_disk: 10240            # MB → converted to GiB (max 10 GiB)
+>   container_persistent: true       # Stop/resume instead of delete
+> ```
+>
+> **Required:** `DAYTONA_API_KEY` environment variable.
+>
+> **Persistence:** When enabled, sandboxes are stopped (not deleted) on cleanup and resumed on next session. Sandbox names follow the pattern `hermes-{task_id}`.
+>
+> **Disk limit:** Daytona enforces a 10 GiB maximum. Requests above this are capped with a warning.
+>
+> ### Vercel Sandbox Backend
+>
+> Runs commands in a [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox) cloud microVM. Hermes uses the normal terminal and file tool surfaces; there are no Vercel-specific model-facing tools.
+>
+> ```
+> terminal:
+>   backend: vercel_sandbox
+>   vercel_image: vercel/sandbox/universal:latest   # Vercel managed image or a VCR repository[:tag]
+>   cwd: /vercel/sandbox            # default workspace root
+>   container_persistent: true      # Snapshot/restore filesystem
+>   container_disk: 51200           # Shared default only; custom disk is unsupported
+> ```
+>
+> **Required install:** Install the optional SDK extra:
+>
+> ```
+> python -c "import pm; pm.sync_venv(['vercel'], explicit=True)"
+> ```
+>
+> **Required authentication:** Configure access-token auth with all three of `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, and `VERCEL_TEAM_ID`. This is the supported setup for deployments and normal long-running Hermes processes on Render, Railway, Docker, and similar hosts.
+>
+> For one-off local development, Hermes also accepts short-lived Vercel OIDC tokens:
+>
+> ```
+> VERCEL_OIDC_TOKEN="$(vc project token <project-name>)" hermes chat
+> ```
+>
+> From a linked Vercel project directory, you can omit the project name:
+>
+> ```
+> VERCEL_OIDC_TOKEN="$(vc project token)" hermes chat
+> ```
+>
+> OIDC tokens are short-lived and should not be used as the documented deployment path.
+>
+> **Multiple profiles:** when one Hermes process serves several profiles (a multi-profile gateway), each profile's sandboxes run on that profile's own `VERCEL_TOKEN`, `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`, so every such profile must set all three in its own secret scope: its `.env`, or the secret source it is configured with. A profile without them gets no Vercel sandbox; it never falls back to another profile's credentials, and `VERCEL_OIDC_TOKEN` works only for a single-profile Hermes. `hermes doctor` and `hermes status --full` report what that gateway's backend will do for the profile: they read its own secret scope as the gateway does (blank values count as unset; for the default profile, the environment you run them in stands in for the gateway's own, so credentials set only in the gateway's service environment show as missing), skip a profile the gateway does not serve (`gateway.standalone: true`, parked, or run elsewhere by a plugin), and warn instead of failing when the default profile's `config.yaml` cannot be read.
+>
+> **Image:** `terminal.vercel_image` picks the container image for fresh sandboxes: a [Vercel managed image](https://vercel.com/docs/sandbox/concepts/images) such as `vercel/sandbox/universal:latest` (the default: Ubuntu, Node.js 24, Python 3.14), `vercel/sandbox/node:26` or `vercel/sandbox/python:3.14`, or a repository from your project's Vercel Container Registry (a bare name resolves to `latest`; a tag or digest pins it). The older `terminal.vercel_runtime` presets (`node24`, `node22`, `python3.13`) are [deprecated by Vercel](https://vercel.com/docs/sandbox/concepts/runtimes); a pinned runtime still works and overrides the image, but the two cannot be combined. Snapshot restores carry their own filesystem and send neither.
+>
+> **Persistence:** When `container_persistent: true`, Hermes snapshots the sandbox filesystem during cleanup and restores a later sandbox for the same task from that snapshot. Snapshot contents can include Hermes-synced credentials, skills, and cache files that were copied into the sandbox. This preserves filesystem state only; it does not preserve live sandbox identity, PID space, shell state, or running background processes.
+>
+> **Background commands:** `terminal(background=true)` uses Hermes' generic non-local background process flow. You can spawn, poll, wait, view logs, and kill processes through the normal process tool while the sandbox is alive. Hermes does not provide native Vercel detached-process recovery after cleanup or restart.
+>
+> **Disk sizing:** Vercel Sandbox does not currently support Hermes' `container_disk` resource knob. Leave `container_disk` unset or at the shared default `51200`; non-default values fail diagnostics and backend creation instead of being silently ignored.
+>
+> **CPU and memory:** Vercel fixes memory at 2048 MB per vCPU, so `container_cpu` sizes the sandbox, rounded down to a count Vercel offers (1 or an even number, at most 32; at least 1), and `container_memory` applies only when `container_cpu` is `0`.
+>
+> ### Singularity/Apptainer Backend
+>
+> Runs commands in a [Singularity/Apptainer](https://apptainer.org) container. Designed for HPC clusters and shared machines where Docker isn't available. It is the official [`singularity` plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity) (formerly built into core; `hermes update` installs it for agents that already use it):
+>
+> ```
+> hermes plugins install singularity
+> ```
+>
+>
+>
+> ```
+> terminal:
+>   backend: singularity
+>   singularity_image: "docker://nousresearch/hermes-sandbox:desktop"
+>   container_cpu: 1                 # CPU cores
+>   container_memory: 5120           # MB
+>   container_persistent: true       # Writable overlay persists across sessions
+> ```
+>
+> **Requirements:** the `singularity` plugin and an `apptainer` or `singularity` binary in `$PATH`.
+>
+> **Image handling:** Docker URLs (`docker://...`) are automatically converted to SIF files and cached. Existing `.sif` files are used directly.
+>
+> **Scratch directory:** Resolved in order: `TERMINAL_SCRATCH_DIR` → `/scratch/$USER/hermes-agent` when `/scratch` is writable (HPC convention) → `TERMINAL_SANDBOX_DIR/singularity` (default `~/.hermes/sandboxes/singularity`).
+>
+> **Isolation:** Uses `--containall --no-home` for full namespace isolation without mounting the host home directory.
+>
+> ### Sprites Backend
+>
+> Runs commands in a [Sprite](https://fly.io/sprites), a stateful cloud sandbox on Fly.io with checkpoint and restore. It is the [`sprites` plugin](https://github.com/NousResearch/hermes-plugin-sprites); install it, then select it:
+>
+> ```
+> hermes plugins install NousResearch/hermes-plugin-sprites --enable
+> hermes config set terminal.backend sprites
+> ```
+>
+> The install asks before it adds the plugin's Python dependency (`sprites-py`); restart Hermes afterwards.
+>
+> ```
+> terminal:
+>   backend: sprites
+>   container_persistent: true       # Keep the Sprite between sessions (default)
+> ```
+>
+> **Required:** `SPRITES_TOKEN` in `~/.hermes/.env`. Create the token in your organization's Sprites settings in the Fly.io dashboard; `sprite login` on its own does not give Hermes a token.
+>
+> **Persistence:** A persistent Sprite stays alive after the session and is resumed by name the next time. Names are agent-scoped: `hermes-{task_id}` on the default agent, and `hermes-{profile}-{task_id}-{digest}` (shortened to fit) on named agents. The Sprite's own filesystem is the authoritative copy, so nothing is synced back to the host. With `container_persistent: false`, each run gets a uniquely named Sprite that is deleted on cleanup.
+>
+> **Sharing:** Gateway and WebUI sessions each get their own Sprite, `delegate_task` subagents share their parent's, and flows without a session (CLI, cron) share the agent's default Sprite.
+>
+> **Optional settings** live under `plugins.entries.sprites.settings` (also editable in the Plugins hub): `name_prefix` (replace `hermes-` in every Sprite name), `scope` (`session` or `instance`, one Sprite per agent), and `image`, `max_cpus`, `max_ram_gb`, `max_disk_gb` for newly created Sprites. An invalid value stops the backend from starting, and `hermes doctor` names it. See the [plugin README](https://github.com/NousResearch/hermes-plugin-sprites#settings).
+>
+> ### Common Terminal Backend Issues
+>
+> If terminal commands fail immediately or the terminal tool is reported as disabled:
+>
+> - **Local** — No special requirements. The safest default when getting started.
+> - **Docker** — Run `docker version` to verify Docker is working. If it fails, fix Docker or `hermes config set terminal.backend local`.
+> - **SSH** — Both `TERMINAL_SSH_HOST` and `TERMINAL_SSH_USER` must be set. Hermes logs a clear error if either is missing.
+> - **Modal** — Direct Modal needs `MODAL_TOKEN_ID` + `MODAL_TOKEN_SECRET`, or `~/.modal.toml` for a single-agent Hermes; a routed agent on a multiplexed gateway needs both tokens in its own `.env` (or secret source). Managed Modal uses the Nous tool gateway instead. Run `hermes doctor` to check.
+> - **Daytona** — Needs `DAYTONA_API_KEY`. The Daytona SDK handles server URL configuration.
+> - **Singularity** — Needs the `singularity` plugin (`hermes plugins install singularity`) and `apptainer` or `singularity` in `$PATH`. Common on HPC clusters.
+> - **Sprites** — Needs the `sprites` plugin and `SPRITES_TOKEN`. `hermes doctor` shows the token, SDK and naming checks.
+>
+> When in doubt, set `terminal.backend` back to `local` and verify that commands run there first.
+>
+> ### Remote-to-Host State Sync on Teardown
+>
+> For the **SSH**, **Modal**, and **Daytona** backends, Hermes pushes your `~/.hermes/` state (credential files, skills, cache) into the remote sandbox during the session, and on teardown **syncs changed state files back** to their original host locations. Files that differ from what was originally pushed (compared by content hash) are applied back in place; new remote files under a synced directory (e.g. a skill the agent created remotely) are mapped back to the corresponding host path. Upload-only credential files are never overwritten on the host.
+>
+> - The sync-back retries up to 3 times with backoff and refuses to extract remote archives larger than 2 GiB; set `terminal.sync_back_max_bytes` (bytes) in `config.yaml` to raise the cap for a larger state tree. Live sockets under the remote `~/.hermes/` (e.g. `gateway.sock`) are skipped rather than failing the transfer.
+> - The downloaded archive is staged under the system temp directory (`hermes-sync-back-<pid>-*`); leftovers from a hard-killed process are reclaimed on the next sync-back.
+> - Docker and Singularity use bind mounts (live host filesystem view) and don't need this. Sprites keeps its own persistent filesystem and does not sync back either.
+> - This covers Hermes state (`~/.hermes/`), **not** arbitrary working-tree files inside the sandbox — have the agent copy important artifacts out explicitly (e.g. `scp`, `modal volume put`) before the sandbox is destroyed.
+>
+> ### Docker Volume Mounts
+>
+> When using the Docker backend, `docker_volumes` lets you share host directories with the container. Each entry uses standard Docker `-v` syntax: `host_path:container_path[:options]`.
+>
+> ```
+> terminal:
+>   backend: docker
+>   docker_volumes:
+>     - "/home/user/projects:/workspace/projects"   # Read-write (default)
+>     - "/home/user/datasets:/data:ro"              # Read-only
+>     - "/home/user/.hermes/cache/documents:/output" # Gateway-visible exports
+> ```
+>
+> This is useful for:
+>
+> - **Providing files** to the agent (datasets, configs, reference code)
+> - **Receiving files** from the agent (generated code, reports, exports)
+> - **Shared workspaces** where both you and the agent access the same files
+>
+> If you use a messaging gateway and want the agent to send generated files via
+> `MEDIA:/...`, prefer a dedicated host-visible export mount such as
+> `/home/user/.hermes/cache/documents:/output`.
+>
+> - Write files inside Docker to `/output/...`
+> - Emit the **host path** in `MEDIA:`, for example:
+>   `MEDIA:/home/user/.hermes/cache/documents/report.txt`
+> - Do **not** emit `/workspace/...` or `/output/...` unless that exact path also
+>   exists for the gateway process on the host
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 
@@ -825,372 +833,374 @@ terminal:
 Hermes resolves each listed variable from your current shell first, then falls back to `~/.hermes/.env` if it was saved with `hermes config set`.
 
 > [!NOTE]
-
-warning
-
-Anything listed in `docker_forward_env` becomes visible to commands run inside the container. Only forward credentials you are comfortable exposing to the terminal session.
-
-### Running the Container as Your Host User
-
-By default Docker containers run as `root` (UID 0). Files created inside `/workspace` or other bind-mounts end up owned by root on the host, so after a session you have to `sudo chown` them before you can edit them from your host editor. On Linux, when Hermes stops and removes a root container, it first hands the files in its own sandbox bind mounts (`/root` and `/workspace` under `TERMINAL_SANDBOX_DIR`) back to your user (not your `docker_volumes` or mounted host directory; skipped on rootless Docker and userns-remap). Those sandbox files also lose setuid/setgid bits and file capabilities, whatever their owner, so nothing the container left there runs with elevated rights when you execute it on the host; a long-lived container that is never removed gets that strip (without any owner change) whenever a session detaches from it or reattaches, and before the stale-container sweep removes it. A file the agent sends with `MEDIA:` that the gateway cannot read (a root-owned `chmod 600` deliverable in a live container) is handed back to your user on its own just before delivery, through that container, so it arrives without waiting for teardown; its mode stays as the agent set it. The `terminal.docker_run_as_host_user` flag fixes this for every mount and for long-lived containers that are never removed:
-
-```
-terminal:
-  backend: docker
-  docker_run_as_host_user: true   # default: false
-```
-
-When enabled, Hermes appends `--user $(id -u):$(id -g)` to the `docker run` command so files written into bind-mounted directories (`/workspace`, `/root`, anything in `docker_volumes`) are owned by your host user, not root. The trade-off: the container can no longer `apt install` or write to root-owned paths like `/root/.npm` — use a base image whose `HOME` is owned by a non-root user (or add your required tooling at image build time) if you need both.
-
-Leave this `false` (the default) for backwards-compatible behavior. Turn it on when your workflow is mostly "edit mounted host files" and you're tired of `sudo chown -R`.
-
-### Snap-packaged Docker (AppArmor)
-
-On hosts where Docker was installed as a snap (common on Ubuntu cloud images, e.g. Azure VMs), the snap's AppArmor confinement rejects two of the sandbox's hardening flags and the container dies at start:
-
-```
-exec /sbin/docker-init: operation not permitted     # --init
-exec /usr/bin/sleep: operation not permitted        # --security-opt no-new-privileges
-```
-
-This is a snapd limitation ([LP#1908448](https://bugs.launchpad.net/snapd/+bug/1908448)), not something Hermes can probe around. Either install Docker from Docker's apt repository instead of the snap (preferred — all hardening stays on), or opt in:
-
-```
-terminal:
-  docker_snap_compat: true   # drops --init and no-new-privileges; cap-drop, tmpfs, PID limits stay
-```
-
-With it on, zombie processes inside the sandbox are not reaped by an init and a setuid binary inside the container can regain privileges; a warning is logged at container start.
-
-### Optional: Mount the Launch Directory into `/workspace`
-
-Docker sandboxes stay isolated by default. Hermes does **not** pass your current host working directory into the container unless you explicitly opt in.
-
-Enable it in `config.yaml`:
-
-```
-terminal:
-  backend: docker
-  docker_mount_cwd_to_workspace: true
-```
-
-When enabled:
-
-- if you launch Hermes from `~/projects/my-app`, that host directory is bind-mounted to `/workspace`
-- the Docker backend starts in `/workspace`
-- file tools and terminal commands both see the same mounted project
-
-When disabled, `/workspace` stays sandbox-owned unless you explicitly mount something via `docker_volumes`.
-
-Security tradeoff:
-
-- `false` preserves the sandbox boundary
-- `true` gives the sandbox direct access to the directory you launched Hermes from
-
-Use the opt-in only when you intentionally want the container to work on live host files.
-
-The mount is writable, so Hermes refuses to bind your home directory, a Hermes home (the active profile's, the one Hermes was launched with, and the root holding all profiles), any directory that contains one of them, or profile state inside a Hermes home such as `sessions/`, the kanban board databases or another profile under `profiles/`. Symlinks are resolved first. A few work trees Hermes starts sessions in stay mountable: kanban task workspaces, a profile's `workspace/` and a Docker sandbox's `workspace`. These are trusted by location, so a file you put there is mounted with them. The `hermes-agent` install checkout inside a Hermes home (the default install location) is refused too: the container could otherwise rewrite code the host runs; mount it through `docker_volumes` if you work on Hermes itself in the sandbox. Launching from `~` with this flag on logs a warning and the container keeps its own `/workspace`; start the session in a project directory instead. Directories inside your home, such as `~/projects/my-app`, are mounted as before. Before an existing container is reused, its mounts are checked: one that binds a refused directory, or whose mounts cannot be read, is not reused and is left in place (it may belong to another session sharing the container key), and Hermes tries the next candidate (running ones first, at most five) or starts a fresh container. Only binds this profile requests as a separate `-v <source>:<destination>` pair (from `docker_volumes`, or `-v` in `docker_extra_args`) count as its own request; the same bind written another way in `docker_extra_args` (`--volume`, `--volume=…`, `--mount`) is judged like any other, so use `docker_volumes` for a bind you want reuse to accept. Before removing a skipped container by hand (`docker rm -f <container>`), check which profile or session created it and that nothing is running in it.
-
-A host path in `terminal.cwd` (for example `C:\Users\me\project` on Windows, or a desktop/TUI session's workspace) never becomes the container's working directory: when it is the directory mounted at `/workspace`, file tools and terminal commands use `/workspace`; otherwise the container keeps its own working directory. If a file tool still cannot enter its working directory, the error names the invalid `terminal.cwd` for the active backend rather than the shell's raw `cd:` line.
-
-### Persistent Shell
-
-Every terminal command on the **local** and **SSH** backends runs in a fresh `bash` process. Hermes captures your login shell's environment once (PATH, exports from your profile, functions, aliases) and starts the first command from that snapshot. With the setting off, every command starts from it. With the setting on, each command saves its exported variables for the next one, and that saved copy holds exported variables only, so profile functions and aliases are gone after the first command.
-
-| What | Setting on (default) | Setting off |
-| --- | --- | --- |
-| Working directory (`cd ~/project`) | carries over | carries over |
-| Exported env vars (`export FOO=bar`) | carry over | reset to the login environment |
-| Plain shell vars (`MY_VAR=hello`) | do **not** carry over | do not carry over |
-| Functions / aliases defined mid-session | do **not** carry over | do not carry over |
-| Login environment (PATH, profile exports) | always present | always present |
-| Profile functions / aliases | first command only | always present |
-
-The working directory always carries over because the file tools resolve relative paths against it. To make a variable stick in either mode, `export` it (setting on) or put it in your shell profile or `terminal.env_passthrough`.
-
-The SSH backend reads `terminal.persistent_shell`; the local backend has its own switch. Both default to on. To make each command start from the login environment:
-
-```
-hermes config set terminal.persistent_shell false   # SSH
-export TERMINAL_LOCAL_PERSISTENT=false              # local
-```
-
-**Precedence:**
-
-| Backend | Variable | Default |
-| --- | --- | --- |
-| SSH | `TERMINAL_SSH_PERSISTENT`, else `terminal.persistent_shell` (`TERMINAL_PERSISTENT_SHELL`) | `true` |
-| Local | `TERMINAL_LOCAL_PERSISTENT` | `true` |
-
-Docker, Modal, Daytona, Vercel Sandbox and plugin backends (Singularity included) ignore these settings.
-
-See [Code Execution](/docs/user-guide/features/code-execution) and the [Terminal section of the README](/docs/user-guide/features/tools) for details on each backend.
-
-## Skill Settings
-
-Skills can declare their own configuration settings via their SKILL.md frontmatter. These are non-secret values (paths, preferences, domain settings) stored under the `skills.config` namespace in `config.yaml`.
-
-```
-skills:
-  config:
-    myplugin:
-      path: ~/myplugin-data   # Example — each skill defines its own keys
-```
-
-**How skill settings work:**
-
-- `hermes config migrate` scans all enabled skills, finds unconfigured settings, and offers to prompt you
-- `hermes config show` displays all skill settings under "Skill Settings" with the skill they belong to
-- When a skill loads, its resolved config values are injected into the skill context automatically
-
-**Setting values manually:**
-
-```
-hermes config set skills.config.myplugin.path ~/myplugin-data
-```
-
-For details on declaring config settings in your own skills, see [Creating Skills — Config Settings](/docs/developer-guide/creating-skills#config-settings-configyaml).
-
-### Auto-loading skills every session
-
-Pin skills so they are fully loaded at the start of every new session, on every surface:
-
-```
-skills:
-  auto_load:
-    - my-workflow
-    - github-pr-workflow
-```
-
-Resolved once per session when the system prompt is first built (so the prompt stays cache-stable; edits apply to the next session). Missing or disabled skills warn and are skipped; `--ignore-rules` / `HERMES_IGNORE_RULES=1` suppresses the list. Agent-scoped. See [CLI — persistent auto-load](/docs/user-guide/cli#persistent-auto-load-via-config).
-
-### Skill index description width
-
-The system prompt lists every skill as `name: description`, and that description is the main signal the model uses to pick a skill. Each row shows the first 60 characters by default. Raise it when your skills put their trigger phrases past character 60:
-
-```
-skills:
-  index_desc_limit: 200   # default: 60; accepted range 60–1024
-```
-
-Longer rows cost prompt tokens on every session (about one token per four extra characters, per skill whose description is longer than 60). `skill_manage`, `/learn` and the curator use the same width, so the agent may write descriptions up to it. Bundled skills still follow the 60-character authoring standard. Applies to new sessions; agent-scoped.
-
-### Guard on agent-created skill writes
-
-When the agent uses `skill_manage` to create, edit, patch, or delete a skill, Hermes can optionally scan the new/updated content for dangerous keyword patterns (credential harvesting, obvious prompt injection, exfil instructions). The scanner is **off by default** — real agent workflows that legitimately touch `~/.ssh/` or mention `$OPENAI_API_KEY` were tripping the heuristic too often. Turn it back on if you want the scanner to prompt you before the agent's skill writes land:
-
-```
-skills:
-  guard_agent_created: true   # default: false
-```
-
-When on, any flagged `skill_manage` write surfaces as an approval prompt with the scanner's rationale. Accepted writes land; denied writes return an explanatory error to the agent.
-
-Writes from the background self-improvement review are always scanned, whatever this setting says: that fork has no `terminal()`, so `skill_manage` is its only way to write a skill. A scan that flags the content, or cannot finish, blocks the write. Approving a staged review write with `/skills approve` runs the same scan.
-
-### Write approval for skill writes
-
-Independent of the content scanner above, `skills.write_approval` gates every skill write made through the `skill_manage` tool (create / edit / patch / delete / supporting files) behind your explicit approval — the same approve/deny mechanism as dangerous commands:
-
-```
-skills:
-  write_approval: false   # false = write freely (default) | true = stage every write for review
-```
-
-When on, skill writes are staged under `~/.hermes/pending/skills/` and reviewed with `/skills pending`, `/skills diff <id>`, `/skills approve <id>`, `/skills reject <id>` — from the CLI or any messaging platform. Toggle at runtime with `/skills approval on|off`. Memory has the same gate (`memory.write_approval`, below). Neither gate covers direct edits by the generic file tools or the terminal. Full walkthrough: [Gating agent skill writes](/docs/user-guide/features/skills#gating-agent-skill-writes-skillswrite_approval).
-
-## Memory Configuration
-
-```
-memory:
-  memory_enabled: true
-  user_profile_enabled: true
-  memory_char_limit: 2200   # ~800 tokens
-  user_char_limit: 1375     # ~500 tokens
-  write_approval: false     # true = require approval for memory-tool writes
-```
-
-With `memory.write_approval: true`, writes made through the `memory` tool need your approval before they land: interactive CLI turns prompt inline; messaging sessions and the background self-improvement review stage the write for `/memory pending` → `/memory approve <id>` / `/memory reject <id>` review. Toggle at runtime with `/memory approval on|off`. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
-
-## Context File Truncation
-
-Controls how much content Hermes loads from each automatic context file before applying head/tail truncation. This applies to files injected into the system prompt such as `SOUL.md`, `.hermes.md`, `AGENTS.md`, `CLAUDE.md`, and `.cursorrules`. It does **not** affect the `read_file` tool.
-
-```
-context_file_max_chars: null  # default — dynamic cap scaled to the model's context window (floor 20K, ceiling 500K chars)
-```
-
-Set a positive integer to pin a fixed cap instead of the dynamic behavior:
-
-```
-context_file_max_chars: 25000
-```
-
-Each context file read is also bounded by `context_file_read_timeout` (seconds, default `5.0`). A file that takes longer to read — typically on a network-backed filesystem such as iCloud Drive, OneDrive or NFS — is skipped with a warning so the rest of the system prompt still loads:
-
-```
-context_file_read_timeout: 5.0
-```
-
-## File Read Safety
-
-Controls how much content a single `read_file` call can return. Reads that exceed the limit are rejected with an error telling the agent to use `offset` and `limit` for a smaller range. This prevents a single read of a minified JS bundle or large data file from flooding the context window.
-
-```
-file_read_max_chars: 100000  # default — ~25-35K tokens
-```
-
-Raise it if you're on a model with a large context window and frequently read big files. Lower it for small-context models to keep reads efficient:
-
-```
-# Large context model (200K+)
-file_read_max_chars: 200000
-
-# Small local model (16K context)
-file_read_max_chars: 30000
-```
-
-The agent also deduplicates file reads automatically — if the same file region is read twice and the file hasn't changed, a lightweight stub is returned instead of re-sending the content. This resets on context compression so the agent can re-read files after their content is summarized away.
-
-## Tool Output Truncation Limits
-
-Three related caps control how much raw output a tool can return before Hermes truncates it:
-
-```
-tool_output:
-  max_bytes: 50000        # terminal output cap (chars)
-  max_lines: 2000         # read_file pagination cap
-  max_line_length: 2000   # per-line cap in read_file's line-numbered view
-```
-
-- **`max_bytes`** — When a `terminal` command produces more than this many characters of combined stdout/stderr, Hermes keeps the first 40% and last 60% and inserts a `[OUTPUT TRUNCATED]` notice between them. Default `50000` (≈12-15K tokens across typical tokenisers).
-- **`max_lines`** — Upper bound on the `limit` parameter of a single `read_file` call. Requests above this are clamped so a single read can't flood the context window. Default `2000`.
-- **`max_line_length`** — Per-line cap applied when `read_file` emits the line-numbered view. Lines longer than this are truncated to this many chars followed by `... [truncated]`. Default `2000`.
-
-Raise the limits on models with large context windows that can afford more raw output per call. Lower them for small-context models to keep tool results compact:
-
-```
-# Large context model (200K+)
-tool_output:
-  max_bytes: 150000
-  max_lines: 5000
-
-# Small local model (16K context)
-tool_output:
-  max_bytes: 20000
-  max_lines: 500
-```
-
-### Tool-Result Spillover Budget
-
-Separately from truncation, oversized tool *results* are spilled to disk rather than cut: the full output is saved under `$HERMES_HOME/cache/spillover/` and the in-context content is replaced by a preview plus the saved file's path (readable with `read_file` using `offset`/`limit`, or processable with `execute_code`). The generic per-result spillover threshold is 100,000 chars, scaled down automatically for small-context models. A spill file is kept as long as any session's transcript still points at it, and leaves with its session when that session is deleted or pruned; the gateway's hourly housekeeping and the first spill of each process only sweep unreferenced files older than the session retention window (`sessions.retention_days`, default 90 days, never less than 24 hours), so a session resumed later still finds what its transcript points at. The originals of tool results the proactive prune shortened (`$HERMES_HOME/cache/pruned/`, see below) are kept and swept the same way.
-
-MCP tool results (tools named `mcp_*`) spill at a tighter **50,000-char** default: MCP servers routinely return large un-paginated payloads (tool-discovery catalogs, batched executions) that would otherwise sit under the generic threshold and bloat context on every subsequent turn. Nothing is lost — the full result is preserved on disk. Override the threshold via:
-
-```
-tool_budget:
-  mcp_result_size_chars: 50000   # per-result spillover threshold for mcp_* tools
-```
-
-The MCP threshold is always capped at the (possibly context-scaled) generic per-result threshold, so raising it cannot exceed what the active model's window allows.
-
-Hermes also flags **provider-side elision**: when an MCP or web tool result embeds its own truncation markers (`...N more items`, `"has_more": true`, "saved to sandbox" notes), a one-line notice is appended to the result warning that the visible data is incomplete and should be paged/fetched before treating any enumeration as complete.
-
-## Global Toolset Disable
-
-To suppress specific toolsets across the CLI and every gateway platform in one
-place, list their names under `agent.disabled_toolsets`:
-
-```
-agent:
-  disabled_toolsets:
-    - memory       # hide memory tools + MEMORY_GUIDANCE injection
-    - web          # no web_search / web_extract anywhere
-```
-
-This applies **after** per-platform tool config (`platform_toolsets` written by
-`hermes tools`), so a toolset listed here is always removed — even if a
-platform's saved config still lists it. Use this when you want a single
-switch for "turn X off everywhere" rather than editing 15+ platform rows in
-the `hermes tools` UI.
-
-Removal is per tool, so a listed toolset also takes its tools out of any
-enabled toolset that shares them: `search` (just `web_search`) strips
-`web_search` from an enabled `web`. `hermes tools list` and `hermes doctor`
-flag an enabled toolset that loses tools this way, and enabling a toolset in
-`hermes tools` (checklist, `hermes tools enable`, Desktop or dashboard) clears
-every entry here that the enabled toolsets fully cover.
-
-Leaving the list empty, or omitting the key, is a no-op.
-
-## Git Worktree Isolation
-
-Enable isolated git worktrees for running multiple agents in parallel on the same repo:
-
-```
-worktree: true    # Always create a worktree (same as hermes -w)
-# worktree: false # Default — only when -w flag is passed
-```
-
-When enabled, each CLI session creates a fresh worktree under `.worktrees/` with its own branch. Agents can edit files, commit, push, and create PRs without interfering with each other. Clean worktrees are removed on exit; dirty ones are kept for manual recovery.
-
-By default the new worktree branches from the **freshly-fetched remote tip** (the current branch's upstream, otherwise the remote's default branch) so it starts current with the project rather than from the local clone's possibly-stale `HEAD`. This keeps a PR's diff scoped to the actual change instead of inheriting whatever the local clone was behind by. Set `worktree_sync: false` to branch from local `HEAD` instead — useful offline, or when you deliberately want the clone's exact current state as the base. If the remote can't be reached, it falls back to local `HEAD` automatically.
-
-```
-worktree_sync: true    # Default — branch from the fetched remote tip
-# worktree_sync: false # Branch from local HEAD (offline / pinned base)
-```
-
-You can also list gitignored files to copy into worktrees via `.worktreeinclude` in your repo root:
-
-```
-# .worktreeinclude
-.env
-.venv/
-node_modules/
-```
-
-## Context Compression
-
-Hermes automatically compresses long conversations to stay within your model's context window. The compression summarizer is a separate LLM call — you can point it at any provider or endpoint.
-
-All compression settings live in `config.yaml` (no environment variables).
-
-### Full reference
-
-```
-compression:
-  enabled: true                                     # Toggle compression on/off
-  progress_notices: false                           # Opt-in: deliver routine compression progress notices to chat platforms — see below
-  threshold: 0.50                                   # Compress at this % of context limit
-  threshold_tokens: null                            # Absolute token cap (optional) — takes lower of ratio vs absolute
-  target_ratio: 0.20                                # Fraction of threshold to preserve as recent tail
-  tail_mode: lean                                   # Tail retention: "lean" (default — clamped 2.5% tail, 10K-25K, never above 20% of the window, with a detailed session log + anchor index + session_search recovery pointers in the summary, all from ONE auxiliary summarizer call; ~3x fewer retained tokens after compaction) or "legacy" (0.20×threshold verbatim tail)
-  protect_last_n: 20                                # Min recent messages to keep uncompressed
-  protect_first_n: 3                                # Non-system head messages pinned across compactions (0 = pin nothing)
-  in_place: true                                    # Compact on the same session id (no rotation) — see below
-  idle_compact_after_seconds: 0                     # Opt-in idle compaction (0 = disabled) — see below
-  prepare_ahead: false                              # Opt-in: prepare the next summary in the background — see below
-  hygiene_hard_message_limit: 5000                  # Gateway safety valve — see below
-  hygiene_timeout_seconds: 30                       # Max seconds of NO summary-model output before hygiene compression is cut off
-  hygiene_total_ceiling_seconds: 600                # Absolute cap on the hygiene wait even while tokens are still streaming
-  hygiene_max_turn_hold_seconds: 10                 # Max wall-clock the incoming turn waits on hygiene compression before proceeding uncompressed — see below
-  hygiene_failure_cooldown_seconds: 300             # First rung of the per-session hygiene-failure backoff (x1/x3/x9, capped at 1h)
-  context_timeout_seconds: 120                      # Inactivity budget for in-agent compress_context (loop /compress / preflight) — see below
-  context_total_ceiling_seconds: 600                # Absolute cap on the *pre-commit* in-agent compress_context wait even while tokens are still streaming (an already-started session-store commit is never abandoned; overruns are logged + surfaced)
-  proactive_prune_tokens: 0                         # Tokens trigger for the no-LLM tool-result prune (0 = off; see below)
-  proactive_prune_min_result_chars: 8000            # Prune's summarize pass only touches tool results larger than this (clamped >= 200)
-  proactive_prune_min_reclaim_tokens: 4096          # Prune only commits when it reclaims at least this many tokens (0 = commit any)
-
-# The summarization model/provider is configured under auxiliary:
-auxiliary:
-  compression:
-    model: ""                                       # Empty = use main chat model. Override with e.g. "google/gemini-3-flash-preview" for cheaper/faster compression.
-    provider: "auto"                                # Provider: "auto", "openrouter", "nous", "codex", "main", etc.
-    base_url: null                                  # Custom OpenAI-compatible endpoint (overrides provider)
-```
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> Anything listed in `docker_forward_env` becomes visible to commands run inside the container. Only forward credentials you are comfortable exposing to the terminal session.
+>
+> ### Running the Container as Your Host User
+>
+> By default Docker containers run as `root` (UID 0). Files created inside `/workspace` or other bind-mounts end up owned by root on the host, so after a session you have to `sudo chown` them before you can edit them from your host editor. On Linux, when Hermes stops and removes a root container, it first hands the files in its own sandbox bind mounts (`/root` and `/workspace` under `TERMINAL_SANDBOX_DIR`) back to your user (not your `docker_volumes` or mounted host directory; skipped on rootless Docker and userns-remap). Those sandbox files also lose setuid/setgid bits and file capabilities, whatever their owner, so nothing the container left there runs with elevated rights when you execute it on the host; a long-lived container that is never removed gets that strip (without any owner change) whenever a session detaches from it or reattaches, and before the stale-container sweep removes it. A file the agent sends with `MEDIA:` that the gateway cannot read (a root-owned `chmod 600` deliverable in a live container) is handed back to your user on its own just before delivery, through that container, so it arrives without waiting for teardown; its mode stays as the agent set it. The `terminal.docker_run_as_host_user` flag fixes this for every mount and for long-lived containers that are never removed:
+>
+> ```
+> terminal:
+>   backend: docker
+>   docker_run_as_host_user: true   # default: false
+> ```
+>
+> When enabled, Hermes appends `--user $(id -u):$(id -g)` to the `docker run` command so files written into bind-mounted directories (`/workspace`, `/root`, anything in `docker_volumes`) are owned by your host user, not root. The trade-off: the container can no longer `apt install` or write to root-owned paths like `/root/.npm` — use a base image whose `HOME` is owned by a non-root user (or add your required tooling at image build time) if you need both.
+>
+> Leave this `false` (the default) for backwards-compatible behavior. Turn it on when your workflow is mostly "edit mounted host files" and you're tired of `sudo chown -R`.
+>
+> ### Snap-packaged Docker (AppArmor)
+>
+> On hosts where Docker was installed as a snap (common on Ubuntu cloud images, e.g. Azure VMs), the snap's AppArmor confinement rejects two of the sandbox's hardening flags and the container dies at start:
+>
+> ```
+> exec /sbin/docker-init: operation not permitted     # --init
+> exec /usr/bin/sleep: operation not permitted        # --security-opt no-new-privileges
+> ```
+>
+> This is a snapd limitation ([LP#1908448](https://bugs.launchpad.net/snapd/+bug/1908448)), not something Hermes can probe around. Either install Docker from Docker's apt repository instead of the snap (preferred — all hardening stays on), or opt in:
+>
+> ```
+> terminal:
+>   docker_snap_compat: true   # drops --init and no-new-privileges; cap-drop, tmpfs, PID limits stay
+> ```
+>
+> With it on, zombie processes inside the sandbox are not reaped by an init and a setuid binary inside the container can regain privileges; a warning is logged at container start.
+>
+> ### Optional: Mount the Launch Directory into `/workspace`
+>
+> Docker sandboxes stay isolated by default. Hermes does **not** pass your current host working directory into the container unless you explicitly opt in.
+>
+> Enable it in `config.yaml`:
+>
+> ```
+> terminal:
+>   backend: docker
+>   docker_mount_cwd_to_workspace: true
+> ```
+>
+> When enabled:
+>
+> - if you launch Hermes from `~/projects/my-app`, that host directory is bind-mounted to `/workspace`
+> - the Docker backend starts in `/workspace`
+> - file tools and terminal commands both see the same mounted project
+>
+> When disabled, `/workspace` stays sandbox-owned unless you explicitly mount something via `docker_volumes`.
+>
+> Security tradeoff:
+>
+> - `false` preserves the sandbox boundary
+> - `true` gives the sandbox direct access to the directory you launched Hermes from
+>
+> Use the opt-in only when you intentionally want the container to work on live host files.
+>
+> The mount is writable, so Hermes refuses to bind your home directory, a Hermes home (the active profile's, the one Hermes was launched with, and the root holding all profiles), any directory that contains one of them, or profile state inside a Hermes home such as `sessions/`, the kanban board databases or another profile under `profiles/`. Symlinks are resolved first. A few work trees Hermes starts sessions in stay mountable: kanban task workspaces, a profile's `workspace/` and a Docker sandbox's `workspace`. These are trusted by location, so a file you put there is mounted with them. The `hermes-agent` install checkout inside a Hermes home (the default install location) is refused too: the container could otherwise rewrite code the host runs; mount it through `docker_volumes` if you work on Hermes itself in the sandbox. Launching from `~` with this flag on logs a warning and the container keeps its own `/workspace`; start the session in a project directory instead. Directories inside your home, such as `~/projects/my-app`, are mounted as before. Before an existing container is reused, its mounts are checked: one that binds a refused directory, or whose mounts cannot be read, is not reused and is left in place (it may belong to another session sharing the container key), and Hermes tries the next candidate (running ones first, at most five) or starts a fresh container. Only binds this profile requests as a separate `-v <source>:<destination>` pair (from `docker_volumes`, or `-v` in `docker_extra_args`) count as its own request; the same bind written another way in `docker_extra_args` (`--volume`, `--volume=…`, `--mount`) is judged like any other, so use `docker_volumes` for a bind you want reuse to accept. Before removing a skipped container by hand (`docker rm -f <container>`), check which profile or session created it and that nothing is running in it.
+>
+> A host path in `terminal.cwd` (for example `C:\Users\me\project` on Windows, or a desktop/TUI session's workspace) never becomes the container's working directory: when it is the directory mounted at `/workspace`, file tools and terminal commands use `/workspace`; otherwise the container keeps its own working directory. If a file tool still cannot enter its working directory, the error names the invalid `terminal.cwd` for the active backend rather than the shell's raw `cd:` line.
+>
+> ### Persistent Shell
+>
+> Every terminal command on the **local** and **SSH** backends runs in a fresh `bash` process. Hermes captures your login shell's environment once (PATH, exports from your profile, functions, aliases) and starts the first command from that snapshot. With the setting off, every command starts from it. With the setting on, each command saves its exported variables for the next one, and that saved copy holds exported variables only, so profile functions and aliases are gone after the first command.
+>
+> | What | Setting on (default) | Setting off |
+> | --- | --- | --- |
+> | Working directory (`cd ~/project`) | carries over | carries over |
+> | Exported env vars (`export FOO=bar`) | carry over | reset to the login environment |
+> | Plain shell vars (`MY_VAR=hello`) | do **not** carry over | do not carry over |
+> | Functions / aliases defined mid-session | do **not** carry over | do not carry over |
+> | Login environment (PATH, profile exports) | always present | always present |
+> | Profile functions / aliases | first command only | always present |
+>
+> The working directory always carries over because the file tools resolve relative paths against it. To make a variable stick in either mode, `export` it (setting on) or put it in your shell profile or `terminal.env_passthrough`.
+>
+> The SSH backend reads `terminal.persistent_shell`; the local backend has its own switch. Both default to on. To make each command start from the login environment:
+>
+> ```
+> hermes config set terminal.persistent_shell false   # SSH
+> export TERMINAL_LOCAL_PERSISTENT=false              # local
+> ```
+>
+> **Precedence:**
+>
+> | Backend | Variable | Default |
+> | --- | --- | --- |
+> | SSH | `TERMINAL_SSH_PERSISTENT`, else `terminal.persistent_shell` (`TERMINAL_PERSISTENT_SHELL`) | `true` |
+> | Local | `TERMINAL_LOCAL_PERSISTENT` | `true` |
+>
+> Docker, Modal, Daytona, Vercel Sandbox and plugin backends (Singularity included) ignore these settings.
+>
+> See [Code Execution](/docs/user-guide/features/code-execution) and the [Terminal section of the README](/docs/user-guide/features/tools) for details on each backend.
+>
+> ## Skill Settings
+>
+> Skills can declare their own configuration settings via their SKILL.md frontmatter. These are non-secret values (paths, preferences, domain settings) stored under the `skills.config` namespace in `config.yaml`.
+>
+> ```
+> skills:
+>   config:
+>     myplugin:
+>       path: ~/myplugin-data   # Example — each skill defines its own keys
+> ```
+>
+> **How skill settings work:**
+>
+> - `hermes config migrate` scans all enabled skills, finds unconfigured settings, and offers to prompt you
+> - `hermes config show` displays all skill settings under "Skill Settings" with the skill they belong to
+> - When a skill loads, its resolved config values are injected into the skill context automatically
+>
+> **Setting values manually:**
+>
+> ```
+> hermes config set skills.config.myplugin.path ~/myplugin-data
+> ```
+>
+> For details on declaring config settings in your own skills, see [Creating Skills — Config Settings](/docs/developer-guide/creating-skills#config-settings-configyaml).
+>
+> ### Auto-loading skills every session
+>
+> Pin skills so they are fully loaded at the start of every new session, on every surface:
+>
+> ```
+> skills:
+>   auto_load:
+>     - my-workflow
+>     - github-pr-workflow
+> ```
+>
+> Resolved once per session when the system prompt is first built (so the prompt stays cache-stable; edits apply to the next session). Missing or disabled skills warn and are skipped; `--ignore-rules` / `HERMES_IGNORE_RULES=1` suppresses the list. Agent-scoped. See [CLI — persistent auto-load](/docs/user-guide/cli#persistent-auto-load-via-config).
+>
+> ### Skill index description width
+>
+> The system prompt lists every skill as `name: description`, and that description is the main signal the model uses to pick a skill. Each row shows the first 60 characters by default. Raise it when your skills put their trigger phrases past character 60:
+>
+> ```
+> skills:
+>   index_desc_limit: 200   # default: 60; accepted range 60–1024
+> ```
+>
+> Longer rows cost prompt tokens on every session (about one token per four extra characters, per skill whose description is longer than 60). `skill_manage`, `/learn` and the curator use the same width, so the agent may write descriptions up to it. Bundled skills still follow the 60-character authoring standard. Applies to new sessions; agent-scoped.
+>
+> ### Guard on agent-created skill writes
+>
+> When the agent uses `skill_manage` to create, edit, patch, or delete a skill, Hermes can optionally scan the new/updated content for dangerous keyword patterns (credential harvesting, obvious prompt injection, exfil instructions). The scanner is **off by default** — real agent workflows that legitimately touch `~/.ssh/` or mention `$OPENAI_API_KEY` were tripping the heuristic too often. Turn it back on if you want the scanner to prompt you before the agent's skill writes land:
+>
+> ```
+> skills:
+>   guard_agent_created: true   # default: false
+> ```
+>
+> When on, any flagged `skill_manage` write surfaces as an approval prompt with the scanner's rationale. Accepted writes land; denied writes return an explanatory error to the agent.
+>
+> Writes from the background self-improvement review are always scanned, whatever this setting says: that fork has no `terminal()`, so `skill_manage` is its only way to write a skill. A scan that flags the content, or cannot finish, blocks the write. Approving a staged review write with `/skills approve` runs the same scan.
+>
+> ### Write approval for skill writes
+>
+> Independent of the content scanner above, `skills.write_approval` gates every skill write made through the `skill_manage` tool (create / edit / patch / delete / supporting files) behind your explicit approval — the same approve/deny mechanism as dangerous commands:
+>
+> ```
+> skills:
+>   write_approval: false   # false = write freely (default) | true = stage every write for review
+> ```
+>
+> When on, skill writes are staged under `~/.hermes/pending/skills/` and reviewed with `/skills pending`, `/skills diff <id>`, `/skills approve <id>`, `/skills reject <id>` — from the CLI or any messaging platform. Toggle at runtime with `/skills approval on|off`. Memory has the same gate (`memory.write_approval`, below). Neither gate covers direct edits by the generic file tools or the terminal. Full walkthrough: [Gating agent skill writes](/docs/user-guide/features/skills#gating-agent-skill-writes-skillswrite_approval).
+>
+> ## Memory Configuration
+>
+> ```
+> memory:
+>   memory_enabled: true
+>   user_profile_enabled: true
+>   memory_char_limit: 2200   # ~800 tokens
+>   user_char_limit: 1375     # ~500 tokens
+>   write_approval: false     # true = require approval for memory-tool writes
+> ```
+>
+> With `memory.write_approval: true`, writes made through the `memory` tool need your approval before they land: interactive CLI turns prompt inline; messaging sessions and the background self-improvement review stage the write for `/memory pending` → `/memory approve <id>` / `/memory reject <id>` review. Toggle at runtime with `/memory approval on|off`. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
+>
+> ## Context File Truncation
+>
+> Controls how much content Hermes loads from each automatic context file before applying head/tail truncation. This applies to files injected into the system prompt such as `SOUL.md`, `.hermes.md`, `AGENTS.md`, `CLAUDE.md`, and `.cursorrules`. It does **not** affect the `read_file` tool.
+>
+> ```
+> context_file_max_chars: null  # default — dynamic cap scaled to the model's context window (floor 20K, ceiling 500K chars)
+> ```
+>
+> Set a positive integer to pin a fixed cap instead of the dynamic behavior:
+>
+> ```
+> context_file_max_chars: 25000
+> ```
+>
+> Each context file read is also bounded by `context_file_read_timeout` (seconds, default `5.0`). A file that takes longer to read — typically on a network-backed filesystem such as iCloud Drive, OneDrive or NFS — is skipped with a warning so the rest of the system prompt still loads:
+>
+> ```
+> context_file_read_timeout: 5.0
+> ```
+>
+> ## File Read Safety
+>
+> Controls how much content a single `read_file` call can return. Reads that exceed the limit are rejected with an error telling the agent to use `offset` and `limit` for a smaller range. This prevents a single read of a minified JS bundle or large data file from flooding the context window.
+>
+> ```
+> file_read_max_chars: 100000  # default — ~25-35K tokens
+> ```
+>
+> Raise it if you're on a model with a large context window and frequently read big files. Lower it for small-context models to keep reads efficient:
+>
+> ```
+> # Large context model (200K+)
+> file_read_max_chars: 200000
+>
+> # Small local model (16K context)
+> file_read_max_chars: 30000
+> ```
+>
+> The agent also deduplicates file reads automatically — if the same file region is read twice and the file hasn't changed, a lightweight stub is returned instead of re-sending the content. This resets on context compression so the agent can re-read files after their content is summarized away.
+>
+> ## Tool Output Truncation Limits
+>
+> Three related caps control how much raw output a tool can return before Hermes truncates it:
+>
+> ```
+> tool_output:
+>   max_bytes: 50000        # terminal output cap (chars)
+>   max_lines: 2000         # read_file pagination cap
+>   max_line_length: 2000   # per-line cap in read_file's line-numbered view
+> ```
+>
+> - **`max_bytes`** — When a `terminal` command produces more than this many characters of combined stdout/stderr, Hermes keeps the first 40% and last 60% and inserts a `[OUTPUT TRUNCATED]` notice between them. Default `50000` (≈12-15K tokens across typical tokenisers).
+> - **`max_lines`** — Upper bound on the `limit` parameter of a single `read_file` call. Requests above this are clamped so a single read can't flood the context window. Default `2000`.
+> - **`max_line_length`** — Per-line cap applied when `read_file` emits the line-numbered view. Lines longer than this are truncated to this many chars followed by `... [truncated]`. Default `2000`.
+>
+> Raise the limits on models with large context windows that can afford more raw output per call. Lower them for small-context models to keep tool results compact:
+>
+> ```
+> # Large context model (200K+)
+> tool_output:
+>   max_bytes: 150000
+>   max_lines: 5000
+>
+> # Small local model (16K context)
+> tool_output:
+>   max_bytes: 20000
+>   max_lines: 500
+> ```
+>
+> ### Tool-Result Spillover Budget
+>
+> Separately from truncation, oversized tool *results* are spilled to disk rather than cut: the full output is saved under `$HERMES_HOME/cache/spillover/` and the in-context content is replaced by a preview plus the saved file's path (readable with `read_file` using `offset`/`limit`, or processable with `execute_code`). The generic per-result spillover threshold is 100,000 chars, scaled down automatically for small-context models. A spill file is kept as long as any session's transcript still points at it, and leaves with its session when that session is deleted or pruned; the gateway's hourly housekeeping and the first spill of each process only sweep unreferenced files older than the session retention window (`sessions.retention_days`, default 90 days, never less than 24 hours), so a session resumed later still finds what its transcript points at. The originals of tool results the proactive prune shortened (`$HERMES_HOME/cache/pruned/`, see below) are kept and swept the same way.
+>
+> MCP tool results (tools named `mcp_*`) spill at a tighter **50,000-char** default: MCP servers routinely return large un-paginated payloads (tool-discovery catalogs, batched executions) that would otherwise sit under the generic threshold and bloat context on every subsequent turn. Nothing is lost — the full result is preserved on disk. Override the threshold via:
+>
+> ```
+> tool_budget:
+>   mcp_result_size_chars: 50000   # per-result spillover threshold for mcp_* tools
+> ```
+>
+> The MCP threshold is always capped at the (possibly context-scaled) generic per-result threshold, so raising it cannot exceed what the active model's window allows.
+>
+> Hermes also flags **provider-side elision**: when an MCP or web tool result embeds its own truncation markers (`...N more items`, `"has_more": true`, "saved to sandbox" notes), a one-line notice is appended to the result warning that the visible data is incomplete and should be paged/fetched before treating any enumeration as complete.
+>
+> ## Global Toolset Disable
+>
+> To suppress specific toolsets across the CLI and every gateway platform in one
+> place, list their names under `agent.disabled_toolsets`:
+>
+> ```
+> agent:
+>   disabled_toolsets:
+>     - memory       # hide memory tools + MEMORY_GUIDANCE injection
+>     - web          # no web_search / web_extract anywhere
+> ```
+>
+> This applies **after** per-platform tool config (`platform_toolsets` written by
+> `hermes tools`), so a toolset listed here is always removed — even if a
+> platform's saved config still lists it. Use this when you want a single
+> switch for "turn X off everywhere" rather than editing 15+ platform rows in
+> the `hermes tools` UI.
+>
+> Removal is per tool, so a listed toolset also takes its tools out of any
+> enabled toolset that shares them: `search` (just `web_search`) strips
+> `web_search` from an enabled `web`. `hermes tools list` and `hermes doctor`
+> flag an enabled toolset that loses tools this way, and enabling a toolset in
+> `hermes tools` (checklist, `hermes tools enable`, Desktop or dashboard) clears
+> every entry here that the enabled toolsets fully cover.
+>
+> Leaving the list empty, or omitting the key, is a no-op.
+>
+> ## Git Worktree Isolation
+>
+> Enable isolated git worktrees for running multiple agents in parallel on the same repo:
+>
+> ```
+> worktree: true    # Always create a worktree (same as hermes -w)
+> # worktree: false # Default — only when -w flag is passed
+> ```
+>
+> When enabled, each CLI session creates a fresh worktree under `.worktrees/` with its own branch. Agents can edit files, commit, push, and create PRs without interfering with each other. Clean worktrees are removed on exit; dirty ones are kept for manual recovery.
+>
+> By default the new worktree branches from the **freshly-fetched remote tip** (the current branch's upstream, otherwise the remote's default branch) so it starts current with the project rather than from the local clone's possibly-stale `HEAD`. This keeps a PR's diff scoped to the actual change instead of inheriting whatever the local clone was behind by. Set `worktree_sync: false` to branch from local `HEAD` instead — useful offline, or when you deliberately want the clone's exact current state as the base. If the remote can't be reached, it falls back to local `HEAD` automatically.
+>
+> ```
+> worktree_sync: true    # Default — branch from the fetched remote tip
+> # worktree_sync: false # Branch from local HEAD (offline / pinned base)
+> ```
+>
+> You can also list gitignored files to copy into worktrees via `.worktreeinclude` in your repo root:
+>
+> ```
+> # .worktreeinclude
+> .env
+> .venv/
+> node_modules/
+> ```
+>
+> ## Context Compression
+>
+> Hermes automatically compresses long conversations to stay within your model's context window. The compression summarizer is a separate LLM call — you can point it at any provider or endpoint.
+>
+> All compression settings live in `config.yaml` (no environment variables).
+>
+> ### Full reference
+>
+> ```
+> compression:
+>   enabled: true                                     # Toggle compression on/off
+>   progress_notices: false                           # Opt-in: deliver routine compression progress notices to chat platforms — see below
+>   threshold: 0.50                                   # Compress at this % of context limit
+>   threshold_tokens: null                            # Absolute token cap (optional) — takes lower of ratio vs absolute
+>   target_ratio: 0.20                                # Fraction of threshold to preserve as recent tail
+>   tail_mode: lean                                   # Tail retention: "lean" (default — clamped 2.5% tail, 10K-25K, never above 20% of the window, with a detailed session log + anchor index + session_search recovery pointers in the summary, all from ONE auxiliary summarizer call; ~3x fewer retained tokens after compaction) or "legacy" (0.20×threshold verbatim tail)
+>   protect_last_n: 20                                # Min recent messages to keep uncompressed
+>   protect_first_n: 3                                # Non-system head messages pinned across compactions (0 = pin nothing)
+>   in_place: true                                    # Compact on the same session id (no rotation) — see below
+>   idle_compact_after_seconds: 0                     # Opt-in idle compaction (0 = disabled) — see below
+>   prepare_ahead: false                              # Opt-in: prepare the next summary in the background — see below
+>   hygiene_hard_message_limit: 5000                  # Gateway safety valve — see below
+>   hygiene_timeout_seconds: 30                       # Max seconds of NO summary-model output before hygiene compression is cut off
+>   hygiene_total_ceiling_seconds: 600                # Absolute cap on the hygiene wait even while tokens are still streaming
+>   hygiene_max_turn_hold_seconds: 10                 # Max wall-clock the incoming turn waits on hygiene compression before proceeding uncompressed — see below
+>   hygiene_failure_cooldown_seconds: 300             # First rung of the per-session hygiene-failure backoff (x1/x3/x9, capped at 1h)
+>   context_timeout_seconds: 120                      # Inactivity budget for in-agent compress_context (loop /compress / preflight) — see below
+>   context_total_ceiling_seconds: 600                # Absolute cap on the *pre-commit* in-agent compress_context wait even while tokens are still streaming (an already-started session-store commit is never abandoned; overruns are logged + surfaced)
+>   proactive_prune_tokens: 0                         # Tokens trigger for the no-LLM tool-result prune (0 = off; see below)
+>   proactive_prune_min_result_chars: 8000            # Prune's summarize pass only touches tool results larger than this (clamped >= 200)
+>   proactive_prune_min_reclaim_tokens: 4096          # Prune only commits when it reclaims at least this many tokens (0 = commit any)
+>
+> # The summarization model/provider is configured under auxiliary:
+> auxiliary:
+>   compression:
+>     model: ""                                       # Empty = use main chat model. Override with e.g. "google/gemini-3-flash-preview" for cheaper/faster compression.
+>     provider: "auto"                                # Provider: "auto", "openrouter", "nous", "codex", "main", etc.
+>     base_url: null                                  # Custom OpenAI-compatible endpoint (overrides provider)
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 Legacy config migration
 
@@ -1237,72 +1247,74 @@ In the messaging gateway the compaction does not wait for you to come back: the 
 Archive files follow the spillover rules: a file is kept while any `state.db` row still points at it and is otherwise swept after `sessions.retention_days`. Rows keep pointing at it after a compaction (as inactive rows), so a referenced archive stays on disk until its session is deleted, and `sessions.auto_prune` is off by default: without it, archives are never removed. The prune never runs when `compression.checkpoint_required` is on (also after a live config change) or when the session has no store row to archive the originals into. This runs only under the built-in `compressor` engine; other context engines inherit a no-op.
 
 > [!NOTE]
-
-Gateway hot-reload of compression and context length
-
-As of recent releases, editing `model.context_length` or any `compression.*` key in `config.yaml` on a running gateway takes effect on the next message — no gateway restart, no `/reset`, no session rotation required. The cached-agent signature includes these keys, so the gateway transparently rebuilds the agent when it sees a change. API keys and tool/skill config still require the usual reload paths.
-
-### Common setups
-
-**Default (auto-detect) — no configuration needed:**
-
-```
-compression:
-  enabled: true
-  threshold: 0.50
-```
-
-Uses your main provider and main model. Override per-task (e.g. `auxiliary.compression.provider: openrouter` + `model: google/gemini-3.5-flash-lite`) if you want compression on a cheaper model than your main chat model.
-
-**Force a specific provider** (OAuth or API-key based):
-
-```
-auxiliary:
-  compression:
-    provider: nous
-    model: gemini-3-flash
-```
-
-Works with any provider: `nous`, `openrouter`, `codex`, `anthropic`, `main`, etc.
-
-**Custom endpoint** (self-hosted, Ollama, zai, DeepSeek, etc.):
-
-```
-auxiliary:
-  compression:
-    model: glm-4.7
-    base_url: https://api.z.ai/api/coding/paas/v4
-    api_key: ${GLM_API_KEY}
-```
-
-Points at a custom OpenAI-compatible endpoint, authenticated with `api_key`. Without one, Hermes reuses the main model's key only on the main endpoint's exact origin, and `OPENAI_API_KEY` only on OpenAI hosts or the exact `OPENAI_BASE_URL` it is paired with.
-
-### How the three knobs interact
-
-| `auxiliary.compression.provider` | `auxiliary.compression.base_url` | Result |
-| --- | --- | --- |
-| `auto` (default) | not set | Auto-detect best available provider |
-| `nous` / `openrouter` / etc. | not set | Force that provider, use its auth |
-| any | set | Use the custom endpoint directly (provider ignored) |
-
-### Stream progress timeout
-
-When the summary streams (compression always streams over chat-completions and Responses routes, e.g. `openai-codex` or a custom OpenAI-compatible endpoint), two timeouts apply, and they are independent:
-
-- `auxiliary.compression.timeout` — the overall request budget (default 120s).
-- `auxiliary.compression.no_progress_timeout` — how long the stream may go without a **substantive** event (a text/reasoning delta or a completed output item) before the attempt aborts (`... stream stalled: no new output for Ns`) and the normal retry / fallback chain takes over. Default **60s** when unset. On a chat-completions stream the window starts at the first token. Before it, a remote endpoint gets the main loop's stale patience (the provider's `providers.<id>.stale_timeout_seconds` when set, else 180s raised for large prompts and to 600s for reasoning models such as o3 or DeepSeek R1; capped at `timeout`), so a model thinking silently is not cut. On a local endpoint (localhost, LAN, Tailscale) a silent prefill is bounded only by `timeout`. The same rule applies to every streamed auxiliary task, including MoA reference calls. Keepalive and lifecycle frames (`response.in_progress`, pings) do not count as progress; every substantive event re-arms the window, so a slow but progressing summary is never cut off by it.
-
-Raising `timeout` alone does **not** widen the progress window — a request configured for 600s still aborts after a 60s gap. Set `no_progress_timeout` to change that gap; the effective window is capped at `timeout`, and the host's hard deadline / cancellation still win. The host's own inactivity budget is the outer cap here: in-agent compaction gives up on a silent summariser after `compression.context_timeout_seconds` (default 120s, floored at the effective `auxiliary.compression.timeout`, itself at least 300s) and gateway hygiene after `compression.hygiene_timeout_seconds` (default 30s), so a `no_progress_timeout` larger than the applicable host budget is silently cut short by it. The key is per task (`auxiliary.<task>.no_progress_timeout`), so widening it for compression does not change other auxiliary tasks. A value that is not a positive number is ignored with a warning in the log and the 60s default applies.
-
-```
-auxiliary:
-  compression:
-    provider: openai-codex
-    timeout: 600
-    no_progress_timeout: 180   # tolerate a 3-minute silent gap on a long reasoning summary
-```
-
-> [!NOTE]
+>
+> 
+>
+> Gateway hot-reload of compression and context length
+>
+> As of recent releases, editing `model.context_length` or any `compression.*` key in `config.yaml` on a running gateway takes effect on the next message — no gateway restart, no `/reset`, no session rotation required. The cached-agent signature includes these keys, so the gateway transparently rebuilds the agent when it sees a change. API keys and tool/skill config still require the usual reload paths.
+>
+> ### Common setups
+>
+> **Default (auto-detect) — no configuration needed:**
+>
+> ```
+> compression:
+>   enabled: true
+>   threshold: 0.50
+> ```
+>
+> Uses your main provider and main model. Override per-task (e.g. `auxiliary.compression.provider: openrouter` + `model: google/gemini-3.5-flash-lite`) if you want compression on a cheaper model than your main chat model.
+>
+> **Force a specific provider** (OAuth or API-key based):
+>
+> ```
+> auxiliary:
+>   compression:
+>     provider: nous
+>     model: gemini-3-flash
+> ```
+>
+> Works with any provider: `nous`, `openrouter`, `codex`, `anthropic`, `main`, etc.
+>
+> **Custom endpoint** (self-hosted, Ollama, zai, DeepSeek, etc.):
+>
+> ```
+> auxiliary:
+>   compression:
+>     model: glm-4.7
+>     base_url: https://api.z.ai/api/coding/paas/v4
+>     api_key: ${GLM_API_KEY}
+> ```
+>
+> Points at a custom OpenAI-compatible endpoint, authenticated with `api_key`. Without one, Hermes reuses the main model's key only on the main endpoint's exact origin, and `OPENAI_API_KEY` only on OpenAI hosts or the exact `OPENAI_BASE_URL` it is paired with.
+>
+> ### How the three knobs interact
+>
+> | `auxiliary.compression.provider` | `auxiliary.compression.base_url` | Result |
+> | --- | --- | --- |
+> | `auto` (default) | not set | Auto-detect best available provider |
+> | `nous` / `openrouter` / etc. | not set | Force that provider, use its auth |
+> | any | set | Use the custom endpoint directly (provider ignored) |
+>
+> ### Stream progress timeout
+>
+> When the summary streams (compression always streams over chat-completions and Responses routes, e.g. `openai-codex` or a custom OpenAI-compatible endpoint), two timeouts apply, and they are independent:
+>
+> - `auxiliary.compression.timeout` — the overall request budget (default 120s).
+> - `auxiliary.compression.no_progress_timeout` — how long the stream may go without a **substantive** event (a text/reasoning delta or a completed output item) before the attempt aborts (`... stream stalled: no new output for Ns`) and the normal retry / fallback chain takes over. Default **60s** when unset. On a chat-completions stream the window starts at the first token. Before it, a remote endpoint gets the main loop's stale patience (the provider's `providers.<id>.stale_timeout_seconds` when set, else 180s raised for large prompts and to 600s for reasoning models such as o3 or DeepSeek R1; capped at `timeout`), so a model thinking silently is not cut. On a local endpoint (localhost, LAN, Tailscale) a silent prefill is bounded only by `timeout`. The same rule applies to every streamed auxiliary task, including MoA reference calls. Keepalive and lifecycle frames (`response.in_progress`, pings) do not count as progress; every substantive event re-arms the window, so a slow but progressing summary is never cut off by it.
+>
+> Raising `timeout` alone does **not** widen the progress window — a request configured for 600s still aborts after a 60s gap. Set `no_progress_timeout` to change that gap; the effective window is capped at `timeout`, and the host's hard deadline / cancellation still win. The host's own inactivity budget is the outer cap here: in-agent compaction gives up on a silent summariser after `compression.context_timeout_seconds` (default 120s, floored at the effective `auxiliary.compression.timeout`, itself at least 300s) and gateway hygiene after `compression.hygiene_timeout_seconds` (default 30s), so a `no_progress_timeout` larger than the applicable host budget is silently cut short by it. The key is per task (`auxiliary.<task>.no_progress_timeout`), so widening it for compression does not change other auxiliary tasks. A value that is not a positive number is ignored with a warning in the log and the 60s default applies.
+>
+> ```
+> auxiliary:
+>   compression:
+>     provider: openai-codex
+>     timeout: 600
+>     no_progress_timeout: 180   # tolerate a 3-minute silent gap on a long reasoning summary
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 Summary model context length requirement
 
@@ -1372,323 +1384,325 @@ A longer drain makes every restart and update wait up to that long. `HERMES_REST
 overrides the config value.
 
 > [!NOTE]
-
-systemd `TimeoutStopSec`
-
-The generated systemd unit sizes `TimeoutStopSec` from this value: the larger of
-`restart_drain_timeout` and `cron_drain_timeout` + 10 s, plus 30 s of headroom, and at least 60 s
-(`gateway/restart.py`, `resolve_systemd_timeout_stop_sec`). If you raise `restart_drain_timeout`,
-re-run `hermes gateway install` so the unit picks up the new budget. Otherwise systemd SIGKILLs the
-gateway in the middle of its drain. launchd caps its stop timeout at 60 s, so on macOS the drain
-is limited to what fits inside that.
-
-## Session Stall Watchdog
-
-The gateway runs a notify-only stall watchdog (`agent.session_stall_timeout`, default `300` seconds, `0` = disabled). When a busy session has a **pending inbound follow-up** and the agent's shared activity clock has been idle for at least this long, the gateway logs a WARNING and sends the user a one-shot notification:
-
-```
-⚠️ Agent session appears stalled (last activity N min ago). Try /new to reset.
-```
-
-Semantics:
-
-- **Notify-only.** The watchdog never kills the turn — contrast `agent.gateway_timeout`, which cancels a run after prolonged inactivity. The stall notice just tells you the agent looks wedged so you can decide (`/new`, `/stop`, or keep waiting).
-- **One notification per stall episode.** The latch clears when the pending inbound drains or activity resumes, so a session that recovers and stalls again notifies again.
-- Progress comes only from the shared activity snapshot (tool calls, API stream progress, compression heartbeats). Pending inbound is a notify gate, not a progress clock.
-- **Before the agent starts.** A turn still setting up (session load, transcript, `agent:start` hooks) answers a follow-up past this timeout with "Still starting this turn … Use /stop if it should be cancelled". Setup itself is bounded by `agent.gateway_timeout`: past it the turn ends with "Turn setup stalled … Please resend your message" and the next message runs. `/stop` and `/new` end a turn still in setup.
-
-```
-agent:
-  session_stall_timeout: 300   # seconds; 0 disables the watchdog
-```
-
-## Reconnect Attention Escalation
-
-When a platform adapter fails to connect (network outage, revoked bot token, broken sidecar), the gateway retries it indefinitely with capped exponential backoff — retries never stop, so a transient outage always self-heals without operator action. The downside is that a *permanent* failure (a revoked Telegram token, missing Discord privileged intents) looks identical to a blip: "retrying", forever.
-
-Two mechanisms make permanent failures visible:
-
-- **Terminal classification.** Failures whose exception *type* proves they can never self-heal — rejected/revoked tokens (`telegram_auth_error`, `discord_auth_error`, `email_auth_error`), missing privileged intents (`discord_intents_required`), a Photon sidecar whose dependencies cannot install (`SIDECAR_DEPS_MISSING`) or whose node binary is missing (`SIDECAR_NODE_MISSING`) — are marked fatal instead of entering the retry queue. Classification is strictly type-based; ambiguous errors always keep retrying.
-- **Needs-attention escalation.** A platform continuously in the retry queue past `agent.reconnect_attention_after` (default `7200` seconds = 2 hours, `0` disables) gets `needs_attention: true` and a `retrying_since` timestamp in gateway runtime status (`hermes status`), plus a WARNING log. Retries continue unchanged — this is a signal, not a circuit breaker. The flag clears on successful reconnect.
-
-```
-agent:
-  reconnect_attention_after: 7200   # seconds; 0 disables the escalation flag
-```
-
-## Gateway Agent Cache
-
-The gateway keeps one agent per session so a conversation reuses its cached prompt prefix instead of rebuilding the system prompt every turn. That cached agent also holds the session's full transcript — tool output included, which is tens of megabytes on a session with a hundred tool calls. On a busy multi-platform gateway the cache is therefore the largest single consumer of memory in the process.
-
-```
-agent:
-  agent_cache:
-    max_size: 128            # LRU entry cap
-    idle_ttl_secs: 3600      # evict an agent idle this long
-    memory_high_mb: auto     # anon-RSS budget; number, "auto", or 0/off
-    max_evictions_per_pass: 16
-    protect_recent: 8
-```
-
-`max_size` and `idle_ttl_secs` bound the cache by count and by time. Neither knows how many bytes it holds, so `memory_high_mb` adds a third bound: once anonymous memory crosses the budget, it sheds least-recently-used transcripts, which reload from the stored session on the next turn. Lower it if the gateway is competing for memory with other services; raise it (or set `0` to switch the pass off) if you would rather keep every prefix warm.
-
-`auto` derives the budget from the memory limit the gateway actually runs under — the cgroup limit for a container or systemd unit, total RAM otherwise — so a `MemoryMax`/`MemoryHigh` on the unit is respected without a second number to keep in sync. Under such a limit the measurement is scoped the same way: the cgroup's own anonymous charge (`memory.stat` `anon`), which includes child processes such as `execute_code` kernels. Terminal commands are included only when they run inside the unit — on a systemd gateway with a user session a foreground `terminal` command runs in its own transient scope and is charged there instead ([Foreground command isolation](#foreground-command-isolation-systemd-gateways)). Uncapped, the gateway's own anonymous RSS is measured.
-
-Sessions that are mid-turn, the `protect_recent` most recently used ones, and any session whose transcript has not finished being written to disk are never shed. Eviction is logged at WARNING with the measured RSS and the sessions dropped:
-
-```
-Agent cache pressure: anon RSS 6802MB over budget 6656MB — evicting 5 LRU session(s): ...
-```
-
-## Context Engine
-
-The context engine controls how conversations are managed when approaching the model's token limit. The built-in `compressor` engine uses lossy summarization (see [Context Compression](/docs/developer-guide/context-compression-and-caching)). Plugin engines can replace it with alternative strategies.
-
-```
-context:
-  engine: "compressor"    # default — built-in lossy summarization
-```
-
-To use a plugin engine (e.g., LCM for lossless context management):
-
-```
-context:
-  engine: "lcm"          # must match the plugin's name
-```
-
-Plugin engines are **never auto-activated** — you must explicitly set `context.engine` to the plugin name. Available engines can be browsed and selected via `hermes plugins` → Provider Plugins → Context Engine.
-
-See [Memory Providers](/docs/user-guide/features/memory-providers) for the analogous single-select system for memory plugins.
-
-## Iteration Budget
-
-When the agent is working on a complex task with many tool calls, it can burn through its iteration budget when you set one (`agent.max_turns`; unlimited by default). Hermes does **not** inject mid-task pressure warnings — earlier builds warned the model at 70%/90% budget, which caused models to abandon complex tasks prematurely and was removed in April 2026.
-
-Instead, when the budget is actually exhausted (500/500), Hermes injects one message asking the model to wrap up and allows a single **grace call** so it can deliver a final response. If that grace call still doesn't produce text, the agent is asked to summarise what it accomplished.
-
-```
-agent:
-  max_turns: none              # Iterations per conversation turn (default: none = unlimited)
-                               # Set a positive integer to cap; "none"/"null"/
-                               # "unlimited"/"inf"/"infinity"/"infinite"/0/-1 = no limit
-  budget_warning_ratio: null   # Optional one-time checkpoint warning, e.g. 0.75
-  api_max_retries: 3           # Retries per provider before fallback engages (default: 3)
-  auto_recovery_cycles: 5      # Wait-and-retry cycles after retries + fallback are spent on an outage (0 = off)
-```
-
-`agent.max_turns` is **unlimited by default** — the turn cap caused more problems than it solved (silent mid-task truncation), so out of the box Hermes runs a conversation turn to completion. To impose a cap, set a positive integer. To be explicit about "no limit", any of these case-insensitive spellings work: `"none"`, `"null"`, `"unlimited"`, `"infinite"`, `"infinity"`, `"inf"`, `0`, `-1` (they resolve to a `sys.maxsize` sentinel so the loop never exits on a turn count).
-
-Subagents follow the same rule: `delegation.max_iterations` is **unlimited by default** and accepts exactly the same values as `agent.max_turns` (a positive integer caps each child; the spellings above mean no limit). A stuck child is stopped by its inactivity guards instead (the heartbeat staleness monitor, plus `delegation.child_timeout_seconds` if you opt in). See [Subagent Delegation → Max Iterations](/docs/user-guide/features/delegation#max-iterations).
-
-`agent.budget_warning_ratio` is off by default for ordinary and delegated conversations. When set to a value strictly between `0` and `1` alongside a finite `max_turns`, Hermes appends one model-visible checkpoint notice to the latest tool result after the threshold is reached. The notice rearms each conversation turn and uses each agent's own iteration budget. It only appends to a current tool-result tail, never an older turn, and does not add a synthetic user/system message or change the existing exhaustion grace call. Dispatcher-owned Kanban workers receive a completion checkpoint at 90% by default (an explicit ratio changes that threshold), while their tools are still available. The checkpoint asks for verified completion or a durable progress comment, not premature success.
-
-`agent.api_max_retries` controls how many times Hermes retries a provider API call on transient errors (rate limits, connection drops, 5xx) **before** fallback-provider switching engages. The default is `3` — four attempts total. If you have [fallback providers](/docs/user-guide/features/fallback-providers) configured and want to fail over faster, drop this to `0` so the first transient error on your primary immediately hands off to the fallback instead of churning retries against the flaky endpoint.
-
-`agent.codex_request_compression` (default `true`) zstd-compresses request bodies sent to the official ChatGPT Codex `/responses` endpoint on Python 3.14 or later, as the official Codex client does. That endpoint rejects some valid zstd bodies with a bare HTTP 400 `{"detail":"Bad Request"}`; when it does, Hermes resends that request once as plain JSON, so the turn continues. Set it to `false` to always send plain JSON. Custom endpoint URLs and other providers always send plain JSON. Restart Hermes, including a running gateway, after changing this setting: existing clients keep the encoding they were built with.
-
-A rate limit that names its reset (`Retry-After` or a `retry_after` body field) is waited out, capped at 600 s per retry. The live status line shows the wait and, when the provider names it, when the limit resets. One exception: on the free Nous tier (no sign-in), a session someone is watching (the Desktop app, the TUI, the `hermes` terminal chat, an ACP editor) does not sit through a cooldown longer than 60 s, because the free tier's pause covers the whole service and a retry before the reset only meets the same refusal. The turn ends at once and says when the limit lifts; a configured fallback runs first. Unattended runs (`hermes chat -q`, cron, messaging platforms, delegated subagents) keep waiting.
-
-`agent.auto_recovery_cycles` is the safety net *after* both the retries and the fallback chain are spent. When the failure is a transient outage (HTTP 5xx, an `overloaded`/529 response, a connect or read timeout) and no answer text has reached you yet, Hermes does not end the turn with "API failed after N retries" — it waits and tries again, up to this many cycles (default `5`), with a jittered 15/30/60/60/60 s schedule. A provider `Retry-After` header wins over the schedule (honoured up to 120 s). Every surface shows the same line while it waits — `⏳ Provider temporarily unavailable — retrying automatically in 30s (cycle 2/5); press Esc to stop` on the CLI/TUI/Desktop, a status bubble on messaging platforms (`send /stop to cancel`), a `hermes.status` SSE event on the API server, and a log line for cron jobs. Pressing Esc (or `/stop`) cancels the wait immediately. Fallback still comes first: with a fallback chain configured, exhaustion moves to the next provider as before, and the ladder only engages once the chain has nothing left. Authentication, billing, request-format, entitlement, content-policy and account-policy errors never enter the ladder. Set `0` to disable it.
-
-## Wall-Clock Run Budget
-
-Separate from the iteration budget, you can give each conversation run an optional **wall-clock** budget. This is designed for one-shot and eval-harness invocations that run under a hard external ceiling (e.g. a 900-second per-task limit): without it, a run can time out with the work essentially done — one generation short of emitting the final answer, or stuck in a single hung provider call.
-
-```
-agent:
-  run_budget_seconds: null     # Optional; unset/null = feature fully off (default)
-```
-
-Or per-invocation via the CLI:
-
-```
-hermes chat --run-budget 850 -q "..."
-```
-
-When a budget is set, two things happen:
-
-1. **Wrap-up notice at 80%.** When 80% of the budget has elapsed, Hermes injects a **one-time** notice (delivered cache-safely, appended to the newest tool result like `/steer` messages) telling the model to stop new discovery/verification work and produce the final deliverable from the state it already has. It fires at most once per run and mirrors the existing iteration-budget wrap-up mechanism — there are no repeated pressure warnings.
-2. **Deadline-scaled stale timeouts.** Implicit non-streaming stale timeouts (the 90s default and the reasoning-model floors, e.g. 600s for DeepSeek reasoning models) are capped at `max(60, remaining_budget × 0.5)` so a single silently-hung provider call can never consume the rest of the run. The cap only ever *tightens* the timeout — it never raises it — and an explicitly configured `stale_timeout_seconds` (provider/model config or `HERMES_API_CALL_STALE_TIMEOUT`) always wins untouched.
-
-The budget is per `run_conversation` turn (it resets on each user message) and the feature is completely dormant when unset — no clock reads, no injection, no timeout changes.
-
-## Verify-on-Stop (coding verification)
-
-When enabled, Hermes refuses to accept a final answer on a turn where the agent edited code in a workspace but produced no fresh verification evidence (a passing test run, build, lint, etc.) — it injects a synthetic follow-up asking the agent to verify or explain why it can't. Doc/markdown/skill-only edits never trigger it, and the loop is bounded so it can never trap the agent.
-
-```
-agent:
-  verify_on_stop: false        # true | false | "auto" (surface-aware: on for CLI/TUI/desktop, off for messaging)
-  verify_guidance: true        # Append creative-UI / clean-diff guidance to the missing-evidence nudge
-  max_verify_nudges: 3         # Cap on consecutive continue nudges per turn (built-in + pre_verify hooks)
-  coding_instructions: ""      # Standing project-wide coding rules appended to the coding brief
-```
-
-`verify_on_stop` accepts `true` (on everywhere), `false` (off — the default), or `"auto"` (legacy surface-aware behavior: on for interactive coding surfaces — CLI, TUI, desktop — and programmatic callers; off for messaging surfaces like Telegram/Discord where the verification narrative reads as chat noise). Off is the default everywhere: fresh installs ship `false` and the config migration turned it off on existing installs, so enabling it is an explicit opt-in. The `HERMES_VERIFY_ON_STOP` env var overrides the config value when set.
-
-The evidence that feeds this guard (which test/lint/build commands ran, which files were edited since) lives in `~/.hermes/verification_evidence.db`. That ledger is only written or created while the guard is enabled; with `verify_on_stop: false` nothing is recorded and an existing file can be deleted freely.
-
-For a user/plugin policy gate at the same point — keep the agent going with your own checks — see the [`pre_verify` hook](/docs/user-guide/features/hooks#pre_verify).
-
-## Standing Goals (`/goal`)
-
-When a standing goal is active, Hermes judges whether each assistant response satisfies it. If not, it feeds a continuation prompt back into the same session and keeps working until the goal is done, the turn budget is exhausted, or the user pauses/clears it. The turn budget is the real backstop — judge failures fail **open** (continue) so a flaky judge never wedges progress.
-
-```
-goals:
-  max_turns: 20   # Max continuation turns before Hermes auto-pauses the goal (default: 20)
-```
-
-`max_turns` caps how many continuation turns a goal can drive before Hermes auto-pauses it and asks the user to `/goal resume`. It protects against judge false negatives (goal actually done but judge says continue) and unbounded model spend on fuzzy or unachievable goals. See [Goals](/docs/user-guide/features/goals) for the full feature.
-
-### API Timeouts
-
-Hermes has separate timeout layers for streaming, plus a stale detector for non-streaming calls. The stale detectors auto-adjust for local providers only when you leave them at their implicit defaults.
-
-External-process providers (a model reached through a CLI child process, such as the Claude subscription DirectSDK plugin or an ACP agent) get the same "Local providers" column below, for every model, because the child sends nothing until the model's first token. One exception: a non-streaming call to an external process is bounded by the request timeout (1800s by default) instead of being left unbounded, so a child that stops reading its input cannot hang Hermes. They are not treated as a local server anywhere else: a context rejection compresses and retries, and Hermes does not probe them for Ollama or llama.cpp.
-
-| Timeout | Default | Local providers | Config / env |
-| --- | --- | --- | --- |
-| Socket read timeout | 120s | Auto-raised to 1800s | `HERMES_STREAM_READ_TIMEOUT` |
-| Stale stream detection | 180s | Raised to a 900s ceiling (`agent.local_stream_stale_timeout`) | `HERMES_STREAM_STALE_TIMEOUT` |
-| Stream max lifetime (opt-in) | Off (`0`) | Same | `agent.stream_max_lifetime` |
-| Stale non-stream detection | 90s | Auto-disabled when left implicit | `providers.<id>.stale_timeout_seconds` or `HERMES_API_CALL_STALE_TIMEOUT` |
-| Responses first-event watchdog | 120s | Raised to the 900s ceiling (`agent.local_stream_stale_timeout`) | `HERMES_CODEX_TTFB_TIMEOUT_SECONDS` |
-| API call (non-streaming) | 1800s | Unchanged | `providers.<id>.request_timeout_seconds` / `timeout_seconds` or `HERMES_API_TIMEOUT` |
-| Post-terminal stream drain (Codex/Responses) | 2s | Unchanged | `agent.stream_drain_timeout` |
-
-The **socket read timeout** controls how long httpx waits for the next chunk of data from the provider. Local LLMs can take minutes for prefill on large contexts before producing the first token, so Hermes raises this to 30 minutes when it detects a local endpoint. If you explicitly set `HERMES_STREAM_READ_TIMEOUT`, that value is always used regardless of endpoint detection.
-
-The **stale stream detection** kills connections that receive SSE keep-alive pings but no actual content. For local providers (which don't send keep-alive pings during prefill) the default is raised to a finite 900-second ceiling instead of the 180s base — configurable via `agent.local_stream_stale_timeout` or the `HERMES_LOCAL_STREAM_STALE_TIMEOUT` env var.
-
-The **Responses first-event watchdog** (Codex / `codex_responses` transport, including custom providers declared with the Responses transport) aborts and reconnects a request that accepts the connection but emits no stream event within 120 seconds. A local server prefilling a large context legitimately stays silent longer than that, so on local endpoints the implicit default is raised to the same ceiling as the stale stream detector (`agent.local_stream_stale_timeout` / `HERMES_LOCAL_STREAM_STALE_TIMEOUT`, 900s). An explicit `HERMES_CODEX_TTFB_TIMEOUT_SECONDS` is always used as-is (`0` disables the watchdog).
-
-The **stream max lifetime** is an opt-in cap on the total wall-clock time of one streaming response. The stale detector resets on every chunk, so a stream that keeps sending data but never finishes (a gateway trickling chunks, a runaway generation) is never cut. Set `agent.stream_max_lifetime` (seconds) to cut such a stream; the connection is killed the same way a stale kill is, and the retry or partial-response continuation takes over. It never fires before the effective stale-stream timeout, and a cut attempt does not count toward the stale-stream circuit breaker (`HERMES_STREAM_STALE_GIVEUP`), since the provider was responding. The cap covers Chat Completions and Anthropic Messages streams only; Codex/Responses streams (`codex_responses`, including custom providers declared with the Responses transport) and Bedrock streams are not capped. Leave it at `0` (the default) if you run long reasoning turns that legitimately stream for a long time.
-
-The **stale non-stream detection** kills non-streaming calls that produce no response for too long. By default Hermes disables this on local endpoints to avoid false positives during long prefills. If you explicitly set `providers.<id>.stale_timeout_seconds`, `providers.<id>.models.<model>.stale_timeout_seconds`, or `HERMES_API_CALL_STALE_TIMEOUT`, that explicit value is used as-is, even on local endpoints and above 50k tokens: the context-size raise (150s above 50k tokens, 240s above 100k) applies only to the implicit default.
-
-The **post-terminal stream drain** bounds how long a Codex/Responses stream keeps reading after its terminal `response.completed` frame (a courtesy so the relay finalizer can run). Some relays never close the SSE socket after the terminal frame; without a bound the turn wedged until the stale-stream watchdog fired and discarded the already-billed response, then retried. After `agent.stream_drain_timeout` seconds the stream is closed and the completed response is returned. Endpoints that close the connection normally finish the drain immediately and never wait this long; set `0` to skip the drain entirely.
-
-This budget bounds every non-streaming call. A provider that accepts a request and then goes silent — connection held open, no bytes, no error — is aborted at the stale timeout and retried, rather than hanging until the much longer socket read timeout (or, for an unattended cron run, until something external kills the process).
-
-The periodic provider-wait notice appears only after at least **60 seconds of silence**. The Codex Responses **waiting status** describes silence, not total generation time: active stream events (including reasoning) keep it quiet. If events stop, it reports time without stream events instead of claiming no response has arrived; the notice clears when events resume. When a reconnect starts a fresh first-event watchdog phase, the waiting status follows that phase. This display behavior does not extend the separate wall-clock stale-call budget or change watchdog timeouts. The status is shown once per silence (after 60s), in neutral wording that names the wait phase (`waiting for the first provider event` vs `provider stream active; Ns without stream events`) and the watchdog that would reconnect (`TTFB`, `stream idle`, or `wall-clock stale`) with the seconds left before it fires; it is rewritten only when the phase changes or that deadline is near, not on every 30s liveness heartbeat. Chat-completion streams follow the same rule (`waiting for the first stream chunk` / `stream open; Ns without stream output`, `stream stale` watchdog) and likewise clear their silence notice promptly when chunks resume, without replacing a local model-loading status.
-
-Cron jobs and delegated subagents stream too. They run the request inline on their own thread (the interrupt worker other sessions use wedges inside the gateway's nested thread pools), but the wire request is still `stream: true`, so the **stale stream detection** budget above governs them — every token counts as liveness, so a reasoning model that thinks for minutes is not mistaken for a hung provider, and edge proxies that kill silent connections keep seeing bytes.
-
-### Disabling API streaming
-
-`model.streaming: false` forces non-streaming requests for the whole session — parent and subagents alike. It is an escape hatch for self-hosted OpenAI-compatible servers whose *streaming* tool-call path is broken (for example vLLM with `--tool-call-parser qwen3_xml` plus a reasoning parser can leak tool-call markup into plain text and return zero `tool_calls`, so delegated tasks silently no-op). Default is `true`; leave it unless you hit that class of bug, since non-streaming calls lose the liveness properties described above. This is separate from `display.streaming`, which only controls token rendering in the terminal.
-
-Hermes also switches a session to non-streaming on its own when streaming cannot make progress: the provider reports that streaming is not supported, or an OpenAI-compatible gateway answers a streaming request with a contentless SSE frame (a bare `data:` / `event: ping` keepalive with no payload, typical of a degraded relay). The turn is retried without streaming, a warning is shown, and streaming stays off for the rest of that session.
-
-```
-model:
-  streaming: false
-```
-
-## Context Pressure Warnings
-
-Separate from iteration budget pressure, context pressure tracks how close the conversation is to the **compaction threshold** — the point where context compression fires to summarize older messages. This helps both you and the agent understand when the conversation is getting long.
-
-| Progress | Level | What happens |
-| --- | --- | --- |
-| **≥ 60%** to threshold | Info | CLI shows a cyan progress bar; gateway sends an informational notice |
-| **≥ 85%** to threshold | Warning | CLI shows a bold yellow bar; gateway warns compaction is imminent |
-
-In the CLI, context pressure appears as a progress bar in the tool output feed:
-
-```
-  ◐ context ████████████░░░░░░░░ 62% to compaction  48k threshold (50%) · approaching compaction
-```
-
-On messaging platforms, a plain-text notification is sent:
-
-```
-◐ Context: ████████████░░░░░░░░ 62% to compaction (threshold: 50% of window).
-```
-
-If auto-compression is disabled, the warning tells you context may be truncated instead.
-
-Context pressure is automatic — no configuration needed. It fires purely as a user-facing notification and does not modify the message stream or inject anything into the model's context.
-
-## Credential Pool Strategies
-
-When you have multiple API keys or OAuth tokens for the same provider, configure the rotation strategy:
-
-```
-credential_pool_strategies:
-  openrouter: round_robin    # cycle through keys evenly
-  anthropic: least_used      # always pick the least-used key
-```
-
-Options: `fill_first` (default), `round_robin`, `least_used`, `random`. See [Credential Pools](/docs/user-guide/features/credential-pools) for full documentation.
-
-## Prompt caching
-
-Hermes turns on cross-session prompt caching automatically when the active provider supports it — no user config needed.
-
-For Claude on **native Anthropic**, **OpenRouter**, and **Nous Portal**, Hermes attaches `cache_control` breakpoints with the 1-hour TTL (`ttl: "1h"`) on the system prompt and skill blocks. The first send within a fresh hour pays full input rates; subsequent sends across any session within the same hour pull from the cache at the discounted cached-read rate. This means the system prompt, loaded skill content, and the early portion of any long-context include get reused across `hermes` sessions and across forked subagents for the first hour.
-
-The Qwen Cloud (Alibaba DashScope) upstream caps cache TTL at 5 minutes, so Hermes uses the 5-minute breakpoint TTL there instead. Other Claude-via-third-party paths (AWS Bedrock, Azure Foundry) fall back to the provider's own caching defaults. xAI Grok uses a separate session-pinned conversation-id mechanism — see [xAI prompt caching](/docs/integrations/providers#xai-grok--responses-api--prompt-caching).
-
-Leave it on: it saves money even on single-turn conversations because the system prompt alone is a meaningful fraction of the input token count. `cache_ttl: "off"` (or `false`, `none`, `disabled`, `no`) turns it off entirely, for OAuth plans that bill cache writes as extra usage or proxies that inject their own `cache_control`.
-
-The one explicit knob is the cache TTL tier Hermes requests on Anthropic-style breakpoints:
-
-```
-prompt_caching:
-  cache_ttl: "auto"   # default; or pin "5m" / "1h"; "off" disables caching; any other value means "5m"
-  route_ttl_ceilings: {}   # per-provider cap, e.g. {nous: "5m"}; {<provider>: "1h"} lifts a shipped cap
-```
-
-`cache_ttl` selects the breakpoint TTL Hermes attaches for Claude via the native Anthropic API, OpenRouter, and Nous Portal. The two Anthropic tiers (`"5m"`, `"1h"`) are sent as-is; an off value (`"off"`, `false`, `none`) disables prompt caching; any other value falls back to `"5m"`. Providers with their own caps (e.g. Qwen Cloud, which maxes at 5 minutes) still clamp to what the upstream allows.
-
-The 1h tier writes at 2x the base input price (5m writes at 1.25x) and only pays off when your turns are more than five minutes apart — otherwise every tool result is written at the dearer rate for retention nobody uses. `"auto"` picks the tier per session from who paces it. A session a person types into (CLI, TUI, Desktop, Telegram/Discord/Slack and the other messaging platforms) starts on `5m`, and its idle keep-alives (below) run on the 5-minute cache too, so a pause they cover (about 17 minutes with 3 keep-alives) keeps the cheap tier. The chat moves to `1h` the first time its 5-minute cache expires, on the first message you send after that (also after the chat was compacted at the cache edge: the compacted prompt is written fresh either way). It then stays on `1h` for the rest of the session (also after a compaction or a gateway reloading the chat; `/new` starts on `5m` again). The tier never changes while the 5-minute cache is still warm, because a request asking for a different tier re-writes the whole prompt, and a chat that never pauses never pays the 1-hour premium. `/context` adds `Tier: 5m until the 5-minute cache first expires, then 1h.` Machine-paced sessions stay on `5m` (subagents, cron, `hermes -q` one-shots, webhooks, Kanban workers, the API server, the skill curator, tool-invoked and batch runs). `"auto"` is the default; set `"5m"` or `"1h"` to pin one tier for every session. The v54 config migration removes `cache_ttl: "5m"` only when it is still the line the old config template wrote (with its `# use "1h" for long sessions with pauses between turns` comment), so that config follows `"auto"`; any other `"5m"` is kept as your pin, and the migration prints a notice saying so (a config without `_config_version` is not migrated). Under `"auto"`, side agents (`/background`, `/btw`) and background reviews routed to a different model stay on `5m`. On an install where interactive sessions are parked and resumed through the day, `auto` cut the interactive cache-write bill by roughly 40% while leaving fan-out subagent spend untouched. Delegated subagents are always clamped to `5m`, whatever the setting.
-
-`prompt_caching.route_ttl_ceilings` caps the tier per provider, so a route that silently keeps less than it is asked for is neither asked for (nor billed for) the dearer tier. A provider's profile can ship a ceiling too; the config entry overrides it. A ceiling clamps what the cache clock believes too: a route capped at `5m` is warmed and expired on the 5-minute schedule even when the request asked for `1h`. Nous Portal ships `1h` (it keeps, and bills, Claude's 1-hour tier). On Nous Portal the model catalog decides which models get cache markers: every model priced with a cache-write rate (`input_cache_write` in `/v1/models`: Claude, Qwen 3.7, Gemini, GPT-6 and others) gets them, at the tier asked for, and a 1-hour write is billed at the catalog's own rate (Claude 2x input, Qwen 1.25x); a model without one caches automatically. A `custom` endpoint pointed at a known provider's host gets that provider's ceiling.
-
-`/context` shows where the session stands against the window, from one shared prompt-cache clock that records, per request, the tier actually sent, the tier the response proved, and a deadline for every tier the cached prompt holds:
-
-- `Prompt cache: warm until 14:32 (58m 10s left; 1h, proven).` Before this time the whole cached prompt is guaranteed warm: the documented minimum or the proven tier, counted from the last request that read or wrote the cache. When one response wrote two tiers (part 5m, part 1h), the guarantee follows the shorter one.
-- `Prompt cache: may still be warm until 09:10 (…; 1h, assumed).` The clock has no guarantee, only an estimate (a resumed session with no stored clock).
-- `… Keep-alives: off (missed twice).` appended to any of these: keep-alives found the cache already gone twice in a row (not counting a different upstream), so this session is not warmed again (a `/model` or provider switch starts warming afresh).
-- `Prompt cache: expired 15m ago (5m, declared); the next message re-processes the full prompt.` Shown once the window has passed.
-- `Prompt cache: unknown (…)` when the cache moved since the last cached request (`/model` switch, fallback, another endpoint URL, or compaction) or the runtime sets its own cache options (Codex app-server).
-
-The cache rules follow the API spec of the request, not the vendor. A request with cache markers is Anthropic spec (Claude on any wire or gateway, and Anthropic-compatible endpoints such as MiniMax, Kimi or z.ai): the 5m or 1h it asks for is trusted, clamped by the route ceiling, and the tier restarts on every read. Every request without markers (OpenAI of any generation, DeepSeek, Qwen, GLM and other OpenAI-compatible routes, and Nous Portal models its catalog lists without a cache-write price) caches automatically and is treated as 30 minutes, refreshed to at least 30 minutes after each read; a proven 12-hour write keeps its deadline at write time + 12h. `proven` means the response named the tier (Anthropic's `ephemeral_5m/1h_input_tokens`, OpenAI Responses' `ttl_30m/12h_tokens`). `declared` is the tier the marked request sent (clamped by a route ceiling) or the 30-minute automatic cache. `assumed` has no guarantee (a resumed session with no stored clock).
-
-The clock is saved with the session (`sessions.prompt_cache_clock`), so a resumed session (and `/context` on a session with no running agent) shows the same window. A compaction committed since the clock was saved makes it unknown, even across a restart.
-
-The status bars answer the one question you usually have before sending: is the cache still warm, and for how long? The CLI and TUI show `● live 4m` (the time left, in whole minutes, `<1m` in the last one) until the window above ends and `○ cold` after it (the TUI from 76 columns; field `cache_state`), the Desktop status bar shows **Cache live · 4m** / **Cache cold** (hover for the time it goes cold), and `/usage` adds `Prompt cache: live, 3m 12s left (until 14:32)` or `Prompt cache: cold`. A keep-alive between messages moves the deadline on, so the indicator stays live across a pause the keep-alives cover. Reopening a chat (`--resume`, the session list, after a gateway restart) shows its state before you send anything, from the window saved with the chat. After a compaction, `/model` switch or `/new` it reads cold, since the next message writes the prompt afresh. It is hidden while the window is unknown (no cached request yet, a route with no known lifetime, a local server that never expires).
-
-### Keeping the prompt cache warm
-
-A cache entry expires a while after its last use; the next request after that re-sends the whole conversation at full price. One controller per chat watches the cache clock above and, shortly before the entry would expire, makes one decision. There is nothing to configure.
-
-The cache rules follow the API spec. **Anthropic spec** (the request carries cache markers: Claude anywhere, including Nous Portal, OpenRouter and other gateways, and Anthropic-compatible endpoints) keeps the 5-minute or 1-hour lifetime the request asks for, capped by the route ceiling. **OpenAI spec** (no markers: OpenAI, DeepSeek, Qwen, GLM and other OpenAI-compatible endpoints, and non-Claude models on Nous Portal) caches automatically; Hermes assumes 30 minutes, renewed by each cache hit, and stops warming a session once that assumption fails (two real misses in a row). Both get the same loop. Keep-alives go out only on the Anthropic Messages and Chat Completions wires; Responses API sessions (`openai-codex`, OpenAI Responses, xAI) are never warmed, so they are not compacted at the cache edge (a cold one is still offloaded).
-
-Two routes have no 30-minute expiry. A request that asks for 24-hour retention (`prompt_cache_retention: "24h"`, e.g. Meta's `api.meta.ai` and Bedrock Mantle GPT-5.x/4.1) is still warmed on the 30-minute schedule, but its cache is treated as alive for 24 hours, so it is not pruned as cold at minute 31 (ChatGPT Codex does not accept the field, Hermes strips it there, and 30 minutes stands). A local or self-hosted endpoint (loopback, private-network or `.local` host: llama.cpp, vLLM, Ollama) never expires on the clock; only a model or provider switch, or a compaction, offloads its history.
-
-1. **Warm.** At 5/6 of the lifetime (about 4 minutes 10 seconds on a 5-minute cache, 25 minutes on a 30-minute one, 50 minutes on a 1-hour one), Hermes re-sends the last request with the smallest output cap the model accepts (1 token; 16 for OpenAI's GPT-5 and o-series, which refuse less). One cache read keeps the entry alive for another lifetime. While the chat is idle it does this at most 3 times per message you send. While a tool call is running (the model is certain to send its next request when the tool returns), it keeps warming until the tool returns, with no count limit: only money bounds it, so the keep-alives of one tool wait together never cost more than the single full re-send they prevent (about 12 on a 5-minute Claude cache, about 20 on a 1-hour one, about 10 on a 30-minute automatic cache). Those do not use up the 3 idle keep-alives. The same holds while a reply is still being generated: a reply that takes longer than the cache lives (a subagent writing one long file, a slow upstream) gets keep-alives of its own request, so the next request reads the prompt instead of re-sending all of it; a request with cache markers (Claude) is covered from its first send, while an automatic cache (OpenAI-style) needs an earlier reply that proved it caches. A keep-alive that comes back without a cache hit is retried once: Nous Portal serves one Claude model from more than one upstream, each with its own cache, so a miss that came back from another upstream than the one that cached the prompt (the response id family changed, or a gateway names the upstream), or one that still read the system prompt, is routing, not an expired cache, and does not count. Two real misses in a row (or three misses of any kind) mean the entry does not live as long as assumed: warming stops for the rest of the conversation (your next messages, a gateway reloading the chat, and compactions do not restart it; a `/model` or provider switch does, since that is a different cache, and `/new` starts fresh), and the chat goes straight to step 2 or 3.
-2. **Compact.** A set of idle keep-alives ends at whichever comes first: all 3 are used, warming stops after its misses, the next one would cost more than the re-send it prevents, or Hermes releases the idle chat from memory (the messaging gateway evicts a chat idle for an hour, or past its cache-size cap; the TUI/Desktop backend closes a session idle past its time limit or over its session cap). At that point Hermes compacts the chat (the normal compaction, with the normal compression model, or a summary already prepared by `compression.prepare_ahead`) if all of these hold: the cache window is proven or declared (any tier: on a 5-minute cache that is about 17 minutes into the pause, after its 3 keep-alives), the context is at least half of the compaction threshold, and the chat grew since its last compaction. Hermes checks every 30 seconds, so the compaction normally starts before the last keep-alive's cache runs out (at most 3 summaries run at once, so when several chats come due together a later one can wait behind the others). Once a chat's compaction is running, a message you send waits for it and goes out on the compacted chat. The summary itself is a separate request that never re-reads the cached chat. After a compaction nothing more is sent: there is no warm cache to keep, so the next keep-alives start with your next message. This happens at most once per idle stretch.
-3. **Expire and offload.** Otherwise Hermes lets the entry expire, and once the window has passed it saves old tool results to disk and replaces them with a pointer (see the prune section above; checked every 30 seconds, so it normally starts within about 30 seconds of the window, sharing the same 3 slots as summaries), so the chat is already small when you come back. A chat released from memory after its window is offloaded before it is released.
-4. **Coming back cold.** If your next message goes out after the clock says the cache has expired and the chat was not offloaded yet, the same offload runs first.
-
-Who gets what: chats you type into (CLI, TUI, Desktop, messaging) get all four steps, warming during a long tool call and while the chat sits idle. Subagents, cron jobs, one-shots, `/background`, `/btw` and the API server warm only while a tool is running (their turn's end ends warming), never compact at the cache edge, and still offload tool results on a cold return.
-
-**Hermes learns how each model caches.** From the usage every response already reports (normal replies and keep-alives; Hermes never sends a probe), it records per provider, host, model and marker use whether the cache ever reads back, whether a hit re-writes the whole prompt, and how long entries really last. After two consistent samples from two different sessions (one stray miss, or one chat's routing streak, never counts; a miss from another upstream is never a sample, and a learned lifetime is never shorter than the longest cache hit seen): a model that never reads back gets no keep-alives and, if it was sent cache markers, stops getting them (they only cost the write premium); a model that re-writes its prompt on every hit gets no keep-alives; a cache that dies sooner than assumed is warmed on its learned lifetime (never longer than the tier), or not at all when that is under a minute; and a model whose automatic cache dies early while its marked cache holds is sent markers. Facts expire after 7 days and are learned again. Each agent keeps its own small file (`cache/prompt_cache_routes.json`), and `/context` adds one word when a learned rule is in effect (`Learned: no-cache.`, `write-on-hit`, `short-lived`). The per-session stop after missed keep-alives still applies on top.
-
-A keep-alive that goes out while a tool call is still running is a separate side request with the same prompt: nothing is added to the conversation, the model never sees it, and the tool result lands normally.
-
-If the clock cannot vouch for the window (`unknown` or `assumed` on `/context`), nothing is warmed and nothing is compacted at the cache edge. A keep-alive is sent only when its cache read, plus the output it may generate (1 token, or 16 on GPT-5/o-series) and any per-request fee, costs less than the full re-send it prevents and the keep-alives of one idle set, or of one tool wait, together cost no more than that re-send; there is no fixed dollar minimum, so cheap models are warmed too. It also needs known cache prices (an unpriced or subscription-included route is never warmed) and a cached prompt of at least 1,024 tokens (no smaller prompt is cached). Route ceilings apply: a route capped at `5m` is warmed on the 5-minute schedule. Requests with budget-based extended thinking are never warmed because a 1-token cap would change the budget Anthropic keys the cache on. A keep-alive only goes out through a client that really sends the small cap: native Gemini raises any cap to 65,535 tokens when thinking is on, so those chats are not warmed (with thinking off they are, at 1 token), and a long-decode budget is dropped from the replay. Every stop is logged at INFO (`prompt cache warming stopped: <reason>` in `agent.log`); keep-alives count toward the session totals (`session_cache_warm_calls`, `task=cache_warm` usage rows) but never enter the conversation, and a cache-edge compaction is recorded as a `cache_expiry` compression.
-
-Every compaction (automatic, prepared, `/compress`, gateway hygiene and the cache-edge one) summarizes the original tool results first, so the summary reads what the tools actually returned. Only after the summary is written does it save each tool result it removed or shortened to `$HERMES_HOME/cache/pruned/`, byte for byte, once, and leave a `— full result: <path>` pointer in its place, so the model can still reach the exact output; short and duplicate results the summary drops are saved too. Planning whether to compact writes nothing, and a summary that fails writes nothing. The committed summary ends with an `Archived tool output` list naming every saved file that would otherwise leave the live context (no kept message and no part of the generated summary still names it), so no file loses its last reference (the retention sweep keeps files a stored message names); an earlier summary's list is not repeated once that summary is stored in `state.db`, where it stays. A shortened result whose file cannot be written (disk full, read-only home) stays whole; one the summary replaces is then kept only by the summary and the original rows in `state.db`, and a warning is logged. The built-in sandboxed backends (docker, modal, ssh, daytona, vercel\_sandbox) get the same archive at the path the sandbox reads (see above). On a backend that does not publish `cache/pruned` (plugin backends, a hosted sandbox) tool output is summarized and shortened without an archive: the removed text is gone from the live context (the original rows stay in `state.db`).
-
-## Auxiliary Models
-
-Hermes uses "auxiliary" models for side tasks like image analysis, browser screenshot analysis, session-title generation, and context compression. By default (`auxiliary.*.provider: "auto"`), Hermes routes every auxiliary task to your **main chat model** — the same provider/model you picked in `hermes model`. You don't need to configure anything to get started, but be aware that on expensive reasoning models (Opus, MiniMax M2.7, etc.) auxiliary tasks add meaningful cost. If you want cheap-and-fast side tasks regardless of your main model, set `auxiliary.<task>.provider` and `auxiliary.<task>.model` explicitly (for example, Gemini Flash on OpenRouter for vision). (Web extraction is not an auxiliary task: `web_extract` and browser snapshots truncate long content deterministically and store the full text for `read_file` paging — no LLM involved.)
-
-> [!NOTE]
+>
+> 
+>
+> systemd `TimeoutStopSec`
+>
+> The generated systemd unit sizes `TimeoutStopSec` from this value: the larger of
+> `restart_drain_timeout` and `cron_drain_timeout` + 10 s, plus 30 s of headroom, and at least 60 s
+> (`gateway/restart.py`, `resolve_systemd_timeout_stop_sec`). If you raise `restart_drain_timeout`,
+> re-run `hermes gateway install` so the unit picks up the new budget. Otherwise systemd SIGKILLs the
+> gateway in the middle of its drain. launchd caps its stop timeout at 60 s, so on macOS the drain
+> is limited to what fits inside that.
+>
+> ## Session Stall Watchdog
+>
+> The gateway runs a notify-only stall watchdog (`agent.session_stall_timeout`, default `300` seconds, `0` = disabled). When a busy session has a **pending inbound follow-up** and the agent's shared activity clock has been idle for at least this long, the gateway logs a WARNING and sends the user a one-shot notification:
+>
+> ```
+> ⚠️ Agent session appears stalled (last activity N min ago). Try /new to reset.
+> ```
+>
+> Semantics:
+>
+> - **Notify-only.** The watchdog never kills the turn — contrast `agent.gateway_timeout`, which cancels a run after prolonged inactivity. The stall notice just tells you the agent looks wedged so you can decide (`/new`, `/stop`, or keep waiting).
+> - **One notification per stall episode.** The latch clears when the pending inbound drains or activity resumes, so a session that recovers and stalls again notifies again.
+> - Progress comes only from the shared activity snapshot (tool calls, API stream progress, compression heartbeats). Pending inbound is a notify gate, not a progress clock.
+> - **Before the agent starts.** A turn still setting up (session load, transcript, `agent:start` hooks) answers a follow-up past this timeout with "Still starting this turn … Use /stop if it should be cancelled". Setup itself is bounded by `agent.gateway_timeout`: past it the turn ends with "Turn setup stalled … Please resend your message" and the next message runs. `/stop` and `/new` end a turn still in setup.
+>
+> ```
+> agent:
+>   session_stall_timeout: 300   # seconds; 0 disables the watchdog
+> ```
+>
+> ## Reconnect Attention Escalation
+>
+> When a platform adapter fails to connect (network outage, revoked bot token, broken sidecar), the gateway retries it indefinitely with capped exponential backoff — retries never stop, so a transient outage always self-heals without operator action. The downside is that a *permanent* failure (a revoked Telegram token, missing Discord privileged intents) looks identical to a blip: "retrying", forever.
+>
+> Two mechanisms make permanent failures visible:
+>
+> - **Terminal classification.** Failures whose exception *type* proves they can never self-heal — rejected/revoked tokens (`telegram_auth_error`, `discord_auth_error`, `email_auth_error`), missing privileged intents (`discord_intents_required`), a Photon sidecar whose dependencies cannot install (`SIDECAR_DEPS_MISSING`) or whose node binary is missing (`SIDECAR_NODE_MISSING`) — are marked fatal instead of entering the retry queue. Classification is strictly type-based; ambiguous errors always keep retrying.
+> - **Needs-attention escalation.** A platform continuously in the retry queue past `agent.reconnect_attention_after` (default `7200` seconds = 2 hours, `0` disables) gets `needs_attention: true` and a `retrying_since` timestamp in gateway runtime status (`hermes status`), plus a WARNING log. Retries continue unchanged — this is a signal, not a circuit breaker. The flag clears on successful reconnect.
+>
+> ```
+> agent:
+>   reconnect_attention_after: 7200   # seconds; 0 disables the escalation flag
+> ```
+>
+> ## Gateway Agent Cache
+>
+> The gateway keeps one agent per session so a conversation reuses its cached prompt prefix instead of rebuilding the system prompt every turn. That cached agent also holds the session's full transcript — tool output included, which is tens of megabytes on a session with a hundred tool calls. On a busy multi-platform gateway the cache is therefore the largest single consumer of memory in the process.
+>
+> ```
+> agent:
+>   agent_cache:
+>     max_size: 128            # LRU entry cap
+>     idle_ttl_secs: 3600      # evict an agent idle this long
+>     memory_high_mb: auto     # anon-RSS budget; number, "auto", or 0/off
+>     max_evictions_per_pass: 16
+>     protect_recent: 8
+> ```
+>
+> `max_size` and `idle_ttl_secs` bound the cache by count and by time. Neither knows how many bytes it holds, so `memory_high_mb` adds a third bound: once anonymous memory crosses the budget, it sheds least-recently-used transcripts, which reload from the stored session on the next turn. Lower it if the gateway is competing for memory with other services; raise it (or set `0` to switch the pass off) if you would rather keep every prefix warm.
+>
+> `auto` derives the budget from the memory limit the gateway actually runs under — the cgroup limit for a container or systemd unit, total RAM otherwise — so a `MemoryMax`/`MemoryHigh` on the unit is respected without a second number to keep in sync. Under such a limit the measurement is scoped the same way: the cgroup's own anonymous charge (`memory.stat` `anon`), which includes child processes such as `execute_code` kernels. Terminal commands are included only when they run inside the unit — on a systemd gateway with a user session a foreground `terminal` command runs in its own transient scope and is charged there instead ([Foreground command isolation](#foreground-command-isolation-systemd-gateways)). Uncapped, the gateway's own anonymous RSS is measured.
+>
+> Sessions that are mid-turn, the `protect_recent` most recently used ones, and any session whose transcript has not finished being written to disk are never shed. Eviction is logged at WARNING with the measured RSS and the sessions dropped:
+>
+> ```
+> Agent cache pressure: anon RSS 6802MB over budget 6656MB — evicting 5 LRU session(s): ...
+> ```
+>
+> ## Context Engine
+>
+> The context engine controls how conversations are managed when approaching the model's token limit. The built-in `compressor` engine uses lossy summarization (see [Context Compression](/docs/developer-guide/context-compression-and-caching)). Plugin engines can replace it with alternative strategies.
+>
+> ```
+> context:
+>   engine: "compressor"    # default — built-in lossy summarization
+> ```
+>
+> To use a plugin engine (e.g., LCM for lossless context management):
+>
+> ```
+> context:
+>   engine: "lcm"          # must match the plugin's name
+> ```
+>
+> Plugin engines are **never auto-activated** — you must explicitly set `context.engine` to the plugin name. Available engines can be browsed and selected via `hermes plugins` → Provider Plugins → Context Engine.
+>
+> See [Memory Providers](/docs/user-guide/features/memory-providers) for the analogous single-select system for memory plugins.
+>
+> ## Iteration Budget
+>
+> When the agent is working on a complex task with many tool calls, it can burn through its iteration budget when you set one (`agent.max_turns`; unlimited by default). Hermes does **not** inject mid-task pressure warnings — earlier builds warned the model at 70%/90% budget, which caused models to abandon complex tasks prematurely and was removed in April 2026.
+>
+> Instead, when the budget is actually exhausted (500/500), Hermes injects one message asking the model to wrap up and allows a single **grace call** so it can deliver a final response. If that grace call still doesn't produce text, the agent is asked to summarise what it accomplished.
+>
+> ```
+> agent:
+>   max_turns: none              # Iterations per conversation turn (default: none = unlimited)
+>                                # Set a positive integer to cap; "none"/"null"/
+>                                # "unlimited"/"inf"/"infinity"/"infinite"/0/-1 = no limit
+>   budget_warning_ratio: null   # Optional one-time checkpoint warning, e.g. 0.75
+>   api_max_retries: 3           # Retries per provider before fallback engages (default: 3)
+>   auto_recovery_cycles: 5      # Wait-and-retry cycles after retries + fallback are spent on an outage (0 = off)
+> ```
+>
+> `agent.max_turns` is **unlimited by default** — the turn cap caused more problems than it solved (silent mid-task truncation), so out of the box Hermes runs a conversation turn to completion. To impose a cap, set a positive integer. To be explicit about "no limit", any of these case-insensitive spellings work: `"none"`, `"null"`, `"unlimited"`, `"infinite"`, `"infinity"`, `"inf"`, `0`, `-1` (they resolve to a `sys.maxsize` sentinel so the loop never exits on a turn count).
+>
+> Subagents follow the same rule: `delegation.max_iterations` is **unlimited by default** and accepts exactly the same values as `agent.max_turns` (a positive integer caps each child; the spellings above mean no limit). A stuck child is stopped by its inactivity guards instead (the heartbeat staleness monitor, plus `delegation.child_timeout_seconds` if you opt in). See [Subagent Delegation → Max Iterations](/docs/user-guide/features/delegation#max-iterations).
+>
+> `agent.budget_warning_ratio` is off by default for ordinary and delegated conversations. When set to a value strictly between `0` and `1` alongside a finite `max_turns`, Hermes appends one model-visible checkpoint notice to the latest tool result after the threshold is reached. The notice rearms each conversation turn and uses each agent's own iteration budget. It only appends to a current tool-result tail, never an older turn, and does not add a synthetic user/system message or change the existing exhaustion grace call. Dispatcher-owned Kanban workers receive a completion checkpoint at 90% by default (an explicit ratio changes that threshold), while their tools are still available. The checkpoint asks for verified completion or a durable progress comment, not premature success.
+>
+> `agent.api_max_retries` controls how many times Hermes retries a provider API call on transient errors (rate limits, connection drops, 5xx) **before** fallback-provider switching engages. The default is `3` — four attempts total. If you have [fallback providers](/docs/user-guide/features/fallback-providers) configured and want to fail over faster, drop this to `0` so the first transient error on your primary immediately hands off to the fallback instead of churning retries against the flaky endpoint.
+>
+> `agent.codex_request_compression` (default `true`) zstd-compresses request bodies sent to the official ChatGPT Codex `/responses` endpoint on Python 3.14 or later, as the official Codex client does. That endpoint rejects some valid zstd bodies with a bare HTTP 400 `{"detail":"Bad Request"}`; when it does, Hermes resends that request once as plain JSON, so the turn continues. Set it to `false` to always send plain JSON. Custom endpoint URLs and other providers always send plain JSON. Restart Hermes, including a running gateway, after changing this setting: existing clients keep the encoding they were built with.
+>
+> A rate limit that names its reset (`Retry-After` or a `retry_after` body field) is waited out, capped at 600 s per retry. The live status line shows the wait and, when the provider names it, when the limit resets. One exception: on the free Nous tier (no sign-in), a session someone is watching (the Desktop app, the TUI, the `hermes` terminal chat, an ACP editor) does not sit through a cooldown longer than 60 s, because the free tier's pause covers the whole service and a retry before the reset only meets the same refusal. The turn ends at once and says when the limit lifts; a configured fallback runs first. Unattended runs (`hermes chat -q`, cron, messaging platforms, delegated subagents) keep waiting.
+>
+> `agent.auto_recovery_cycles` is the safety net *after* both the retries and the fallback chain are spent. When the failure is a transient outage (HTTP 5xx, an `overloaded`/529 response, a connect or read timeout) and no answer text has reached you yet, Hermes does not end the turn with "API failed after N retries" — it waits and tries again, up to this many cycles (default `5`), with a jittered 15/30/60/60/60 s schedule. A provider `Retry-After` header wins over the schedule (honoured up to 120 s). Every surface shows the same line while it waits — `⏳ Provider temporarily unavailable — retrying automatically in 30s (cycle 2/5); press Esc to stop` on the CLI/TUI/Desktop, a status bubble on messaging platforms (`send /stop to cancel`), a `hermes.status` SSE event on the API server, and a log line for cron jobs. Pressing Esc (or `/stop`) cancels the wait immediately. Fallback still comes first: with a fallback chain configured, exhaustion moves to the next provider as before, and the ladder only engages once the chain has nothing left. Authentication, billing, request-format, entitlement, content-policy and account-policy errors never enter the ladder. Set `0` to disable it.
+>
+> ## Wall-Clock Run Budget
+>
+> Separate from the iteration budget, you can give each conversation run an optional **wall-clock** budget. This is designed for one-shot and eval-harness invocations that run under a hard external ceiling (e.g. a 900-second per-task limit): without it, a run can time out with the work essentially done — one generation short of emitting the final answer, or stuck in a single hung provider call.
+>
+> ```
+> agent:
+>   run_budget_seconds: null     # Optional; unset/null = feature fully off (default)
+> ```
+>
+> Or per-invocation via the CLI:
+>
+> ```
+> hermes chat --run-budget 850 -q "..."
+> ```
+>
+> When a budget is set, two things happen:
+>
+> 1. **Wrap-up notice at 80%.** When 80% of the budget has elapsed, Hermes injects a **one-time** notice (delivered cache-safely, appended to the newest tool result like `/steer` messages) telling the model to stop new discovery/verification work and produce the final deliverable from the state it already has. It fires at most once per run and mirrors the existing iteration-budget wrap-up mechanism — there are no repeated pressure warnings.
+> 2. **Deadline-scaled stale timeouts.** Implicit non-streaming stale timeouts (the 90s default and the reasoning-model floors, e.g. 600s for DeepSeek reasoning models) are capped at `max(60, remaining_budget × 0.5)` so a single silently-hung provider call can never consume the rest of the run. The cap only ever *tightens* the timeout — it never raises it — and an explicitly configured `stale_timeout_seconds` (provider/model config or `HERMES_API_CALL_STALE_TIMEOUT`) always wins untouched.
+>
+> The budget is per `run_conversation` turn (it resets on each user message) and the feature is completely dormant when unset — no clock reads, no injection, no timeout changes.
+>
+> ## Verify-on-Stop (coding verification)
+>
+> When enabled, Hermes refuses to accept a final answer on a turn where the agent edited code in a workspace but produced no fresh verification evidence (a passing test run, build, lint, etc.) — it injects a synthetic follow-up asking the agent to verify or explain why it can't. Doc/markdown/skill-only edits never trigger it, and the loop is bounded so it can never trap the agent.
+>
+> ```
+> agent:
+>   verify_on_stop: false        # true | false | "auto" (surface-aware: on for CLI/TUI/desktop, off for messaging)
+>   verify_guidance: true        # Append creative-UI / clean-diff guidance to the missing-evidence nudge
+>   max_verify_nudges: 3         # Cap on consecutive continue nudges per turn (built-in + pre_verify hooks)
+>   coding_instructions: ""      # Standing project-wide coding rules appended to the coding brief
+> ```
+>
+> `verify_on_stop` accepts `true` (on everywhere), `false` (off — the default), or `"auto"` (legacy surface-aware behavior: on for interactive coding surfaces — CLI, TUI, desktop — and programmatic callers; off for messaging surfaces like Telegram/Discord where the verification narrative reads as chat noise). Off is the default everywhere: fresh installs ship `false` and the config migration turned it off on existing installs, so enabling it is an explicit opt-in. The `HERMES_VERIFY_ON_STOP` env var overrides the config value when set.
+>
+> The evidence that feeds this guard (which test/lint/build commands ran, which files were edited since) lives in `~/.hermes/verification_evidence.db`. That ledger is only written or created while the guard is enabled; with `verify_on_stop: false` nothing is recorded and an existing file can be deleted freely.
+>
+> For a user/plugin policy gate at the same point — keep the agent going with your own checks — see the [`pre_verify` hook](/docs/user-guide/features/hooks#pre_verify).
+>
+> ## Standing Goals (`/goal`)
+>
+> When a standing goal is active, Hermes judges whether each assistant response satisfies it. If not, it feeds a continuation prompt back into the same session and keeps working until the goal is done, the turn budget is exhausted, or the user pauses/clears it. The turn budget is the real backstop — judge failures fail **open** (continue) so a flaky judge never wedges progress.
+>
+> ```
+> goals:
+>   max_turns: 20   # Max continuation turns before Hermes auto-pauses the goal (default: 20)
+> ```
+>
+> `max_turns` caps how many continuation turns a goal can drive before Hermes auto-pauses it and asks the user to `/goal resume`. It protects against judge false negatives (goal actually done but judge says continue) and unbounded model spend on fuzzy or unachievable goals. See [Goals](/docs/user-guide/features/goals) for the full feature.
+>
+> ### API Timeouts
+>
+> Hermes has separate timeout layers for streaming, plus a stale detector for non-streaming calls. The stale detectors auto-adjust for local providers only when you leave them at their implicit defaults.
+>
+> External-process providers (a model reached through a CLI child process, such as the Claude subscription DirectSDK plugin or an ACP agent) get the same "Local providers" column below, for every model, because the child sends nothing until the model's first token. One exception: a non-streaming call to an external process is bounded by the request timeout (1800s by default) instead of being left unbounded, so a child that stops reading its input cannot hang Hermes. They are not treated as a local server anywhere else: a context rejection compresses and retries, and Hermes does not probe them for Ollama or llama.cpp.
+>
+> | Timeout | Default | Local providers | Config / env |
+> | --- | --- | --- | --- |
+> | Socket read timeout | 120s | Auto-raised to 1800s | `HERMES_STREAM_READ_TIMEOUT` |
+> | Stale stream detection | 180s | Raised to a 900s ceiling (`agent.local_stream_stale_timeout`) | `HERMES_STREAM_STALE_TIMEOUT` |
+> | Stream max lifetime (opt-in) | Off (`0`) | Same | `agent.stream_max_lifetime` |
+> | Stale non-stream detection | 90s | Auto-disabled when left implicit | `providers.<id>.stale_timeout_seconds` or `HERMES_API_CALL_STALE_TIMEOUT` |
+> | Responses first-event watchdog | 120s | Raised to the 900s ceiling (`agent.local_stream_stale_timeout`) | `HERMES_CODEX_TTFB_TIMEOUT_SECONDS` |
+> | API call (non-streaming) | 1800s | Unchanged | `providers.<id>.request_timeout_seconds` / `timeout_seconds` or `HERMES_API_TIMEOUT` |
+> | Post-terminal stream drain (Codex/Responses) | 2s | Unchanged | `agent.stream_drain_timeout` |
+>
+> The **socket read timeout** controls how long httpx waits for the next chunk of data from the provider. Local LLMs can take minutes for prefill on large contexts before producing the first token, so Hermes raises this to 30 minutes when it detects a local endpoint. If you explicitly set `HERMES_STREAM_READ_TIMEOUT`, that value is always used regardless of endpoint detection.
+>
+> The **stale stream detection** kills connections that receive SSE keep-alive pings but no actual content. For local providers (which don't send keep-alive pings during prefill) the default is raised to a finite 900-second ceiling instead of the 180s base — configurable via `agent.local_stream_stale_timeout` or the `HERMES_LOCAL_STREAM_STALE_TIMEOUT` env var.
+>
+> The **Responses first-event watchdog** (Codex / `codex_responses` transport, including custom providers declared with the Responses transport) aborts and reconnects a request that accepts the connection but emits no stream event within 120 seconds. A local server prefilling a large context legitimately stays silent longer than that, so on local endpoints the implicit default is raised to the same ceiling as the stale stream detector (`agent.local_stream_stale_timeout` / `HERMES_LOCAL_STREAM_STALE_TIMEOUT`, 900s). An explicit `HERMES_CODEX_TTFB_TIMEOUT_SECONDS` is always used as-is (`0` disables the watchdog).
+>
+> The **stream max lifetime** is an opt-in cap on the total wall-clock time of one streaming response. The stale detector resets on every chunk, so a stream that keeps sending data but never finishes (a gateway trickling chunks, a runaway generation) is never cut. Set `agent.stream_max_lifetime` (seconds) to cut such a stream; the connection is killed the same way a stale kill is, and the retry or partial-response continuation takes over. It never fires before the effective stale-stream timeout, and a cut attempt does not count toward the stale-stream circuit breaker (`HERMES_STREAM_STALE_GIVEUP`), since the provider was responding. The cap covers Chat Completions and Anthropic Messages streams only; Codex/Responses streams (`codex_responses`, including custom providers declared with the Responses transport) and Bedrock streams are not capped. Leave it at `0` (the default) if you run long reasoning turns that legitimately stream for a long time.
+>
+> The **stale non-stream detection** kills non-streaming calls that produce no response for too long. By default Hermes disables this on local endpoints to avoid false positives during long prefills. If you explicitly set `providers.<id>.stale_timeout_seconds`, `providers.<id>.models.<model>.stale_timeout_seconds`, or `HERMES_API_CALL_STALE_TIMEOUT`, that explicit value is used as-is, even on local endpoints and above 50k tokens: the context-size raise (150s above 50k tokens, 240s above 100k) applies only to the implicit default.
+>
+> The **post-terminal stream drain** bounds how long a Codex/Responses stream keeps reading after its terminal `response.completed` frame (a courtesy so the relay finalizer can run). Some relays never close the SSE socket after the terminal frame; without a bound the turn wedged until the stale-stream watchdog fired and discarded the already-billed response, then retried. After `agent.stream_drain_timeout` seconds the stream is closed and the completed response is returned. Endpoints that close the connection normally finish the drain immediately and never wait this long; set `0` to skip the drain entirely.
+>
+> This budget bounds every non-streaming call. A provider that accepts a request and then goes silent — connection held open, no bytes, no error — is aborted at the stale timeout and retried, rather than hanging until the much longer socket read timeout (or, for an unattended cron run, until something external kills the process).
+>
+> The periodic provider-wait notice appears only after at least **60 seconds of silence**. The Codex Responses **waiting status** describes silence, not total generation time: active stream events (including reasoning) keep it quiet. If events stop, it reports time without stream events instead of claiming no response has arrived; the notice clears when events resume. When a reconnect starts a fresh first-event watchdog phase, the waiting status follows that phase. This display behavior does not extend the separate wall-clock stale-call budget or change watchdog timeouts. The status is shown once per silence (after 60s), in neutral wording that names the wait phase (`waiting for the first provider event` vs `provider stream active; Ns without stream events`) and the watchdog that would reconnect (`TTFB`, `stream idle`, or `wall-clock stale`) with the seconds left before it fires; it is rewritten only when the phase changes or that deadline is near, not on every 30s liveness heartbeat. Chat-completion streams follow the same rule (`waiting for the first stream chunk` / `stream open; Ns without stream output`, `stream stale` watchdog) and likewise clear their silence notice promptly when chunks resume, without replacing a local model-loading status.
+>
+> Cron jobs and delegated subagents stream too. They run the request inline on their own thread (the interrupt worker other sessions use wedges inside the gateway's nested thread pools), but the wire request is still `stream: true`, so the **stale stream detection** budget above governs them — every token counts as liveness, so a reasoning model that thinks for minutes is not mistaken for a hung provider, and edge proxies that kill silent connections keep seeing bytes.
+>
+> ### Disabling API streaming
+>
+> `model.streaming: false` forces non-streaming requests for the whole session — parent and subagents alike. It is an escape hatch for self-hosted OpenAI-compatible servers whose *streaming* tool-call path is broken (for example vLLM with `--tool-call-parser qwen3_xml` plus a reasoning parser can leak tool-call markup into plain text and return zero `tool_calls`, so delegated tasks silently no-op). Default is `true`; leave it unless you hit that class of bug, since non-streaming calls lose the liveness properties described above. This is separate from `display.streaming`, which only controls token rendering in the terminal.
+>
+> Hermes also switches a session to non-streaming on its own when streaming cannot make progress: the provider reports that streaming is not supported, or an OpenAI-compatible gateway answers a streaming request with a contentless SSE frame (a bare `data:` / `event: ping` keepalive with no payload, typical of a degraded relay). The turn is retried without streaming, a warning is shown, and streaming stays off for the rest of that session.
+>
+> ```
+> model:
+>   streaming: false
+> ```
+>
+> ## Context Pressure Warnings
+>
+> Separate from iteration budget pressure, context pressure tracks how close the conversation is to the **compaction threshold** — the point where context compression fires to summarize older messages. This helps both you and the agent understand when the conversation is getting long.
+>
+> | Progress | Level | What happens |
+> | --- | --- | --- |
+> | **≥ 60%** to threshold | Info | CLI shows a cyan progress bar; gateway sends an informational notice |
+> | **≥ 85%** to threshold | Warning | CLI shows a bold yellow bar; gateway warns compaction is imminent |
+>
+> In the CLI, context pressure appears as a progress bar in the tool output feed:
+>
+> ```
+>   ◐ context ████████████░░░░░░░░ 62% to compaction  48k threshold (50%) · approaching compaction
+> ```
+>
+> On messaging platforms, a plain-text notification is sent:
+>
+> ```
+> ◐ Context: ████████████░░░░░░░░ 62% to compaction (threshold: 50% of window).
+> ```
+>
+> If auto-compression is disabled, the warning tells you context may be truncated instead.
+>
+> Context pressure is automatic — no configuration needed. It fires purely as a user-facing notification and does not modify the message stream or inject anything into the model's context.
+>
+> ## Credential Pool Strategies
+>
+> When you have multiple API keys or OAuth tokens for the same provider, configure the rotation strategy:
+>
+> ```
+> credential_pool_strategies:
+>   openrouter: round_robin    # cycle through keys evenly
+>   anthropic: least_used      # always pick the least-used key
+> ```
+>
+> Options: `fill_first` (default), `round_robin`, `least_used`, `random`. See [Credential Pools](/docs/user-guide/features/credential-pools) for full documentation.
+>
+> ## Prompt caching
+>
+> Hermes turns on cross-session prompt caching automatically when the active provider supports it — no user config needed.
+>
+> For Claude on **native Anthropic**, **OpenRouter**, and **Nous Portal**, Hermes attaches `cache_control` breakpoints with the 1-hour TTL (`ttl: "1h"`) on the system prompt and skill blocks. The first send within a fresh hour pays full input rates; subsequent sends across any session within the same hour pull from the cache at the discounted cached-read rate. This means the system prompt, loaded skill content, and the early portion of any long-context include get reused across `hermes` sessions and across forked subagents for the first hour.
+>
+> The Qwen Cloud (Alibaba DashScope) upstream caps cache TTL at 5 minutes, so Hermes uses the 5-minute breakpoint TTL there instead. Other Claude-via-third-party paths (AWS Bedrock, Azure Foundry) fall back to the provider's own caching defaults. xAI Grok uses a separate session-pinned conversation-id mechanism — see [xAI prompt caching](/docs/integrations/providers#xai-grok--responses-api--prompt-caching).
+>
+> Leave it on: it saves money even on single-turn conversations because the system prompt alone is a meaningful fraction of the input token count. `cache_ttl: "off"` (or `false`, `none`, `disabled`, `no`) turns it off entirely, for OAuth plans that bill cache writes as extra usage or proxies that inject their own `cache_control`.
+>
+> The one explicit knob is the cache TTL tier Hermes requests on Anthropic-style breakpoints:
+>
+> ```
+> prompt_caching:
+>   cache_ttl: "auto"   # default; or pin "5m" / "1h"; "off" disables caching; any other value means "5m"
+>   route_ttl_ceilings: {}   # per-provider cap, e.g. {nous: "5m"}; {<provider>: "1h"} lifts a shipped cap
+> ```
+>
+> `cache_ttl` selects the breakpoint TTL Hermes attaches for Claude via the native Anthropic API, OpenRouter, and Nous Portal. The two Anthropic tiers (`"5m"`, `"1h"`) are sent as-is; an off value (`"off"`, `false`, `none`) disables prompt caching; any other value falls back to `"5m"`. Providers with their own caps (e.g. Qwen Cloud, which maxes at 5 minutes) still clamp to what the upstream allows.
+>
+> The 1h tier writes at 2x the base input price (5m writes at 1.25x) and only pays off when your turns are more than five minutes apart — otherwise every tool result is written at the dearer rate for retention nobody uses. `"auto"` picks the tier per session from who paces it. A session a person types into (CLI, TUI, Desktop, Telegram/Discord/Slack and the other messaging platforms) starts on `5m`, and its idle keep-alives (below) run on the 5-minute cache too, so a pause they cover (about 17 minutes with 3 keep-alives) keeps the cheap tier. The chat moves to `1h` the first time its 5-minute cache expires, on the first message you send after that (also after the chat was compacted at the cache edge: the compacted prompt is written fresh either way). It then stays on `1h` for the rest of the session (also after a compaction or a gateway reloading the chat; `/new` starts on `5m` again). The tier never changes while the 5-minute cache is still warm, because a request asking for a different tier re-writes the whole prompt, and a chat that never pauses never pays the 1-hour premium. `/context` adds `Tier: 5m until the 5-minute cache first expires, then 1h.` Machine-paced sessions stay on `5m` (subagents, cron, `hermes -q` one-shots, webhooks, Kanban workers, the API server, the skill curator, tool-invoked and batch runs). `"auto"` is the default; set `"5m"` or `"1h"` to pin one tier for every session. The v54 config migration removes `cache_ttl: "5m"` only when it is still the line the old config template wrote (with its `# use "1h" for long sessions with pauses between turns` comment), so that config follows `"auto"`; any other `"5m"` is kept as your pin, and the migration prints a notice saying so (a config without `_config_version` is not migrated). Under `"auto"`, side agents (`/background`, `/btw`) and background reviews routed to a different model stay on `5m`. On an install where interactive sessions are parked and resumed through the day, `auto` cut the interactive cache-write bill by roughly 40% while leaving fan-out subagent spend untouched. Delegated subagents are always clamped to `5m`, whatever the setting.
+>
+> `prompt_caching.route_ttl_ceilings` caps the tier per provider, so a route that silently keeps less than it is asked for is neither asked for (nor billed for) the dearer tier. A provider's profile can ship a ceiling too; the config entry overrides it. A ceiling clamps what the cache clock believes too: a route capped at `5m` is warmed and expired on the 5-minute schedule even when the request asked for `1h`. Nous Portal ships `1h` (it keeps, and bills, Claude's 1-hour tier). On Nous Portal the model catalog decides which models get cache markers: every model priced with a cache-write rate (`input_cache_write` in `/v1/models`: Claude, Qwen 3.7, Gemini, GPT-6 and others) gets them, at the tier asked for, and a 1-hour write is billed at the catalog's own rate (Claude 2x input, Qwen 1.25x); a model without one caches automatically. A `custom` endpoint pointed at a known provider's host gets that provider's ceiling.
+>
+> `/context` shows where the session stands against the window, from one shared prompt-cache clock that records, per request, the tier actually sent, the tier the response proved, and a deadline for every tier the cached prompt holds:
+>
+> - `Prompt cache: warm until 14:32 (58m 10s left; 1h, proven).` Before this time the whole cached prompt is guaranteed warm: the documented minimum or the proven tier, counted from the last request that read or wrote the cache. When one response wrote two tiers (part 5m, part 1h), the guarantee follows the shorter one.
+> - `Prompt cache: may still be warm until 09:10 (…; 1h, assumed).` The clock has no guarantee, only an estimate (a resumed session with no stored clock).
+> - `… Keep-alives: off (missed twice).` appended to any of these: keep-alives found the cache already gone twice in a row (not counting a different upstream), so this session is not warmed again (a `/model` or provider switch starts warming afresh).
+> - `Prompt cache: expired 15m ago (5m, declared); the next message re-processes the full prompt.` Shown once the window has passed.
+> - `Prompt cache: unknown (…)` when the cache moved since the last cached request (`/model` switch, fallback, another endpoint URL, or compaction) or the runtime sets its own cache options (Codex app-server).
+>
+> The cache rules follow the API spec of the request, not the vendor. A request with cache markers is Anthropic spec (Claude on any wire or gateway, and Anthropic-compatible endpoints such as MiniMax, Kimi or z.ai): the 5m or 1h it asks for is trusted, clamped by the route ceiling, and the tier restarts on every read. Every request without markers (OpenAI of any generation, DeepSeek, Qwen, GLM and other OpenAI-compatible routes, and Nous Portal models its catalog lists without a cache-write price) caches automatically and is treated as 30 minutes, refreshed to at least 30 minutes after each read; a proven 12-hour write keeps its deadline at write time + 12h. `proven` means the response named the tier (Anthropic's `ephemeral_5m/1h_input_tokens`, OpenAI Responses' `ttl_30m/12h_tokens`). `declared` is the tier the marked request sent (clamped by a route ceiling) or the 30-minute automatic cache. `assumed` has no guarantee (a resumed session with no stored clock).
+>
+> The clock is saved with the session (`sessions.prompt_cache_clock`), so a resumed session (and `/context` on a session with no running agent) shows the same window. A compaction committed since the clock was saved makes it unknown, even across a restart.
+>
+> The status bars answer the one question you usually have before sending: is the cache still warm, and for how long? The CLI and TUI show `● live 4m` (the time left, in whole minutes, `<1m` in the last one) until the window above ends and `○ cold` after it (the TUI from 76 columns; field `cache_state`), the Desktop status bar shows **Cache live · 4m** / **Cache cold** (hover for the time it goes cold), and `/usage` adds `Prompt cache: live, 3m 12s left (until 14:32)` or `Prompt cache: cold`. A keep-alive between messages moves the deadline on, so the indicator stays live across a pause the keep-alives cover. Reopening a chat (`--resume`, the session list, after a gateway restart) shows its state before you send anything, from the window saved with the chat. After a compaction, `/model` switch or `/new` it reads cold, since the next message writes the prompt afresh. It is hidden while the window is unknown (no cached request yet, a route with no known lifetime, a local server that never expires).
+>
+> ### Keeping the prompt cache warm
+>
+> A cache entry expires a while after its last use; the next request after that re-sends the whole conversation at full price. One controller per chat watches the cache clock above and, shortly before the entry would expire, makes one decision. There is nothing to configure.
+>
+> The cache rules follow the API spec. **Anthropic spec** (the request carries cache markers: Claude anywhere, including Nous Portal, OpenRouter and other gateways, and Anthropic-compatible endpoints) keeps the 5-minute or 1-hour lifetime the request asks for, capped by the route ceiling. **OpenAI spec** (no markers: OpenAI, DeepSeek, Qwen, GLM and other OpenAI-compatible endpoints, and non-Claude models on Nous Portal) caches automatically; Hermes assumes 30 minutes, renewed by each cache hit, and stops warming a session once that assumption fails (two real misses in a row). Both get the same loop. Keep-alives go out only on the Anthropic Messages and Chat Completions wires; Responses API sessions (`openai-codex`, OpenAI Responses, xAI) are never warmed, so they are not compacted at the cache edge (a cold one is still offloaded).
+>
+> Two routes have no 30-minute expiry. A request that asks for 24-hour retention (`prompt_cache_retention: "24h"`, e.g. Meta's `api.meta.ai` and Bedrock Mantle GPT-5.x/4.1) is still warmed on the 30-minute schedule, but its cache is treated as alive for 24 hours, so it is not pruned as cold at minute 31 (ChatGPT Codex does not accept the field, Hermes strips it there, and 30 minutes stands). A local or self-hosted endpoint (loopback, private-network or `.local` host: llama.cpp, vLLM, Ollama) never expires on the clock; only a model or provider switch, or a compaction, offloads its history.
+>
+> 1. **Warm.** At 5/6 of the lifetime (about 4 minutes 10 seconds on a 5-minute cache, 25 minutes on a 30-minute one, 50 minutes on a 1-hour one), Hermes re-sends the last request with the smallest output cap the model accepts (1 token; 16 for OpenAI's GPT-5 and o-series, which refuse less). One cache read keeps the entry alive for another lifetime. While the chat is idle it does this at most 3 times per message you send. While a tool call is running (the model is certain to send its next request when the tool returns), it keeps warming until the tool returns, with no count limit: only money bounds it, so the keep-alives of one tool wait together never cost more than the single full re-send they prevent (about 12 on a 5-minute Claude cache, about 20 on a 1-hour one, about 10 on a 30-minute automatic cache). Those do not use up the 3 idle keep-alives. The same holds while a reply is still being generated: a reply that takes longer than the cache lives (a subagent writing one long file, a slow upstream) gets keep-alives of its own request, so the next request reads the prompt instead of re-sending all of it; a request with cache markers (Claude) is covered from its first send, while an automatic cache (OpenAI-style) needs an earlier reply that proved it caches. A keep-alive that comes back without a cache hit is retried once: Nous Portal serves one Claude model from more than one upstream, each with its own cache, so a miss that came back from another upstream than the one that cached the prompt (the response id family changed, or a gateway names the upstream), or one that still read the system prompt, is routing, not an expired cache, and does not count. Two real misses in a row (or three misses of any kind) mean the entry does not live as long as assumed: warming stops for the rest of the conversation (your next messages, a gateway reloading the chat, and compactions do not restart it; a `/model` or provider switch does, since that is a different cache, and `/new` starts fresh), and the chat goes straight to step 2 or 3.
+> 2. **Compact.** A set of idle keep-alives ends at whichever comes first: all 3 are used, warming stops after its misses, the next one would cost more than the re-send it prevents, or Hermes releases the idle chat from memory (the messaging gateway evicts a chat idle for an hour, or past its cache-size cap; the TUI/Desktop backend closes a session idle past its time limit or over its session cap). At that point Hermes compacts the chat (the normal compaction, with the normal compression model, or a summary already prepared by `compression.prepare_ahead`) if all of these hold: the cache window is proven or declared (any tier: on a 5-minute cache that is about 17 minutes into the pause, after its 3 keep-alives), the context is at least half of the compaction threshold, and the chat grew since its last compaction. Hermes checks every 30 seconds, so the compaction normally starts before the last keep-alive's cache runs out (at most 3 summaries run at once, so when several chats come due together a later one can wait behind the others). Once a chat's compaction is running, a message you send waits for it and goes out on the compacted chat. The summary itself is a separate request that never re-reads the cached chat. After a compaction nothing more is sent: there is no warm cache to keep, so the next keep-alives start with your next message. This happens at most once per idle stretch.
+> 3. **Expire and offload.** Otherwise Hermes lets the entry expire, and once the window has passed it saves old tool results to disk and replaces them with a pointer (see the prune section above; checked every 30 seconds, so it normally starts within about 30 seconds of the window, sharing the same 3 slots as summaries), so the chat is already small when you come back. A chat released from memory after its window is offloaded before it is released.
+> 4. **Coming back cold.** If your next message goes out after the clock says the cache has expired and the chat was not offloaded yet, the same offload runs first.
+>
+> Who gets what: chats you type into (CLI, TUI, Desktop, messaging) get all four steps, warming during a long tool call and while the chat sits idle. Subagents, cron jobs, one-shots, `/background`, `/btw` and the API server warm only while a tool is running (their turn's end ends warming), never compact at the cache edge, and still offload tool results on a cold return.
+>
+> **Hermes learns how each model caches.** From the usage every response already reports (normal replies and keep-alives; Hermes never sends a probe), it records per provider, host, model and marker use whether the cache ever reads back, whether a hit re-writes the whole prompt, and how long entries really last. After two consistent samples from two different sessions (one stray miss, or one chat's routing streak, never counts; a miss from another upstream is never a sample, and a learned lifetime is never shorter than the longest cache hit seen): a model that never reads back gets no keep-alives and, if it was sent cache markers, stops getting them (they only cost the write premium); a model that re-writes its prompt on every hit gets no keep-alives; a cache that dies sooner than assumed is warmed on its learned lifetime (never longer than the tier), or not at all when that is under a minute; and a model whose automatic cache dies early while its marked cache holds is sent markers. Facts expire after 7 days and are learned again. Each agent keeps its own small file (`cache/prompt_cache_routes.json`), and `/context` adds one word when a learned rule is in effect (`Learned: no-cache.`, `write-on-hit`, `short-lived`). The per-session stop after missed keep-alives still applies on top.
+>
+> A keep-alive that goes out while a tool call is still running is a separate side request with the same prompt: nothing is added to the conversation, the model never sees it, and the tool result lands normally.
+>
+> If the clock cannot vouch for the window (`unknown` or `assumed` on `/context`), nothing is warmed and nothing is compacted at the cache edge. A keep-alive is sent only when its cache read, plus the output it may generate (1 token, or 16 on GPT-5/o-series) and any per-request fee, costs less than the full re-send it prevents and the keep-alives of one idle set, or of one tool wait, together cost no more than that re-send; there is no fixed dollar minimum, so cheap models are warmed too. It also needs known cache prices (an unpriced or subscription-included route is never warmed) and a cached prompt of at least 1,024 tokens (no smaller prompt is cached). Route ceilings apply: a route capped at `5m` is warmed on the 5-minute schedule. Requests with budget-based extended thinking are never warmed because a 1-token cap would change the budget Anthropic keys the cache on. A keep-alive only goes out through a client that really sends the small cap: native Gemini raises any cap to 65,535 tokens when thinking is on, so those chats are not warmed (with thinking off they are, at 1 token), and a long-decode budget is dropped from the replay. Every stop is logged at INFO (`prompt cache warming stopped: <reason>` in `agent.log`); keep-alives count toward the session totals (`session_cache_warm_calls`, `task=cache_warm` usage rows) but never enter the conversation, and a cache-edge compaction is recorded as a `cache_expiry` compression.
+>
+> Every compaction (automatic, prepared, `/compress`, gateway hygiene and the cache-edge one) summarizes the original tool results first, so the summary reads what the tools actually returned. Only after the summary is written does it save each tool result it removed or shortened to `$HERMES_HOME/cache/pruned/`, byte for byte, once, and leave a `— full result: <path>` pointer in its place, so the model can still reach the exact output; short and duplicate results the summary drops are saved too. Planning whether to compact writes nothing, and a summary that fails writes nothing. The committed summary ends with an `Archived tool output` list naming every saved file that would otherwise leave the live context (no kept message and no part of the generated summary still names it), so no file loses its last reference (the retention sweep keeps files a stored message names); an earlier summary's list is not repeated once that summary is stored in `state.db`, where it stays. A shortened result whose file cannot be written (disk full, read-only home) stays whole; one the summary replaces is then kept only by the summary and the original rows in `state.db`, and a warning is logged. The built-in sandboxed backends (docker, modal, ssh, daytona, vercel\_sandbox) get the same archive at the path the sandbox reads (see above). On a backend that does not publish `cache/pruned` (plugin backends, a hosted sandbox) tool output is summarized and shortened without an archive: the removed text is gone from the live context (the original rows stay in `state.db`).
+>
+> ## Auxiliary Models
+>
+> Hermes uses "auxiliary" models for side tasks like image analysis, browser screenshot analysis, session-title generation, and context compression. By default (`auxiliary.*.provider: "auto"`), Hermes routes every auxiliary task to your **main chat model** — the same provider/model you picked in `hermes model`. You don't need to configure anything to get started, but be aware that on expensive reasoning models (Opus, MiniMax M2.7, etc.) auxiliary tasks add meaningful cost. If you want cheap-and-fast side tasks regardless of your main model, set `auxiliary.<task>.provider` and `auxiliary.<task>.model` explicitly (for example, Gemini Flash on OpenRouter for vision). (Web extraction is not an auxiliary task: `web_extract` and browser snapshots truncate long content deterministically and store the full text for `read_file` paging — no LLM involved.)
+>
+> HDCALLOUTSTARTNOTE
 
 Why "auto" uses your main model
 
@@ -1812,333 +1826,341 @@ Local OpenAI-compatible servers work under their own names too: `provider: ollam
 When a routed `auxiliary.<task>` block cannot be resolved (unknown provider, missing endpoint or credentials), the task runs on the main model and Hermes says so: `background_review` emits a one-time user-visible warning naming the provider and reason (plus a `WARNING` line in `agent.log` per review), and `hermes doctor` resolves every routed `auxiliary.<task>` block through the same resolver and reports the ones that fail.
 
 > [!NOTE]
-
-MiniMax OAuth
-
-`minimax-oauth` logs in via browser OAuth (no API key needed). Run `hermes model` and select **MiniMax (OAuth)** to authenticate. Auxiliary tasks use `MiniMax-M2.7-highspeed` automatically. See the [MiniMax OAuth guide](/docs/guides/minimax-oauth).
-
-> [!NOTE]
+>
+> 
+>
+> MiniMax OAuth
+>
+> `minimax-oauth` logs in via browser OAuth (no API key needed). Run `hermes model` and select **MiniMax (OAuth)** to authenticate. Auxiliary tasks use `MiniMax-M2.7-highspeed` automatically. See the [MiniMax OAuth guide](/docs/guides/minimax-oauth).
+>
+> HDCALLOUTSTARTNOTE
 
 xAI Grok OAuth
 
 `xai-oauth` logs in via browser OAuth for SuperGrok and X Premium+ subscribers (no API key needed). Run `hermes model` and select **xAI Grok OAuth (SuperGrok / Premium+)** to authenticate. The same OAuth token is reused for every direct-to-xAI surface (chat, auxiliary tasks, TTS, image gen, video gen, transcription). See the [xAI Grok OAuth guide](/docs/guides/xai-grok-oauth), and if Hermes is on a remote host see [OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh).
 
 > [!NOTE]
-
-`"main"` is for auxiliary tasks only
-
-The `"main"` provider option means "use whatever provider my main agent uses" — it's only valid inside `auxiliary:`, `compression:`, and primary fallback entries (`fallback_providers:` or legacy `fallback_model:`). It is **not** a valid value for your top-level `model.provider` setting. If you use a custom OpenAI-compatible endpoint, set `provider: custom` in your `model:` section. See [AI Providers](/docs/integrations/providers) for all main model provider options.
-
-### Full auxiliary config reference
-
-```
-auxiliary:
-  # Image analysis (vision_analyze tool + browser screenshots)
-  vision:
-    provider: "auto"           # "auto", "openrouter", "nous", "codex", "main", etc.
-    model: ""                  # e.g. "openai/gpt-4o", "google/gemini-3.5-flash-lite"
-    base_url: ""               # Custom OpenAI-compatible endpoint (overrides provider)
-    api_key: ""                # API key for base_url (OPENAI_API_KEY fallback: OpenAI hosts only)
-    timeout: 120               # seconds — LLM API call timeout; vision payloads need generous timeout
-    download_timeout: 30       # seconds — image HTTP download; increase for slow connections
-    max_concurrency: 8         # max concurrent image encode/resize bursts across the process
-                               # (default: host CPU core count, no ceiling) — bounds only the
-                               # CPU-bound encode step so a video-frame fan-out can't saturate
-                               # every core and starve the event loop; LLM calls stay fully
-                               # concurrent. Minimum 1; values < 1 are ignored.
-
-  # Dangerous command approval classifier
-  approval:
-    provider: "auto"
-    model: ""
-    base_url: ""
-    api_key: ""
-    timeout: 30                # seconds
-
-  # Gemini 3.1 TTS hidden audio-tag insertion
-  tts_audio_tags:
-    provider: "auto"
-    model: ""                  # empty = main chat model
-    base_url: ""
-    api_key: ""
-    timeout: 30
-
-  # Context compression timeout (separate from compression.* config)
-  compression:
-    timeout: 120               # seconds — compression summarizes long conversations, needs more time
-    # no_progress_timeout: 60   # seconds a streamed summary may go without a substantive chunk
-    #                           # before the attempt fails fast into retry/fallback
-    # fallback_chain:           # Optional — providers to try on rate-limit / connectivity failure
-    #   - provider: nous
-    #     model: deepseek/deepseek-chat
-    #   - provider: openrouter
-    #     model: google/gemini-3.5-flash-lite
-    #     base_url: ""
-    #     api_key: ""
-    # max_concurrency: 2       # Optional: cap simultaneous compression LLM calls so
-                               # multiple sessions don't pile retries on a degraded provider
-
-  # Auto-generated session titles. Empty language follows the conversation;
-  # set e.g. "English" or "Japanese" to pin titles to one language.
-  title_generation:
-    enabled: true              # set false to disable auto-title generation
-    model_upgrade_enabled: true  # set false to keep the instant derived title, never call a model
-    provider: "auto"
-    model: ""
-    base_url: ""
-    api_key: ""
-    timeout: 30
-    language: ""
-
-  # MCP tool dispatch
-  mcp:
-    provider: "auto"
-    model: ""
-    base_url: ""
-    api_key: ""
-    timeout: 30
-
-  # Auto-generated short session titles after the first exchange
-  title_generation:
-    provider: "auto"
-    model: ""
-    base_url: ""
-    api_key: ""
-    timeout: 30
-    # max_concurrency: 2       # Optional: cap simultaneous title-generation calls
-
-  # Kanban triage specifier — `hermes kanban specify <id>` (or the
-  # dashboard's ✨ Specify button on Triage-column cards) uses this
-  # slot to expand a one-liner into a concrete spec and promote the
-  # task to `todo`. Cheap fast models work well here; spec expansion
-  # is short and doesn't need reasoning depth.
-  triage_specifier:
-    provider: "auto"
-    model: ""
-    base_url: ""
-    api_key: ""
-    timeout: 120
-```
-
-> [!NOTE]
+>
+> 
+>
+> `"main"` is for auxiliary tasks only
+>
+> The `"main"` provider option means "use whatever provider my main agent uses" — it's only valid inside `auxiliary:`, `compression:`, and primary fallback entries (`fallback_providers:` or legacy `fallback_model:`). It is **not** a valid value for your top-level `model.provider` setting. If you use a custom OpenAI-compatible endpoint, set `provider: custom` in your `model:` section. See [AI Providers](/docs/integrations/providers) for all main model provider options.
+>
+> ### Full auxiliary config reference
+>
+> ```
+> auxiliary:
+>   # Image analysis (vision_analyze tool + browser screenshots)
+>   vision:
+>     provider: "auto"           # "auto", "openrouter", "nous", "codex", "main", etc.
+>     model: ""                  # e.g. "openai/gpt-4o", "google/gemini-3.5-flash-lite"
+>     base_url: ""               # Custom OpenAI-compatible endpoint (overrides provider)
+>     api_key: ""                # API key for base_url (OPENAI_API_KEY fallback: OpenAI hosts only)
+>     timeout: 120               # seconds — LLM API call timeout; vision payloads need generous timeout
+>     download_timeout: 30       # seconds — image HTTP download; increase for slow connections
+>     max_concurrency: 8         # max concurrent image encode/resize bursts across the process
+>                                # (default: host CPU core count, no ceiling) — bounds only the
+>                                # CPU-bound encode step so a video-frame fan-out can't saturate
+>                                # every core and starve the event loop; LLM calls stay fully
+>                                # concurrent. Minimum 1; values < 1 are ignored.
+>
+>   # Dangerous command approval classifier
+>   approval:
+>     provider: "auto"
+>     model: ""
+>     base_url: ""
+>     api_key: ""
+>     timeout: 30                # seconds
+>
+>   # Gemini 3.1 TTS hidden audio-tag insertion
+>   tts_audio_tags:
+>     provider: "auto"
+>     model: ""                  # empty = main chat model
+>     base_url: ""
+>     api_key: ""
+>     timeout: 30
+>
+>   # Context compression timeout (separate from compression.* config)
+>   compression:
+>     timeout: 120               # seconds — compression summarizes long conversations, needs more time
+>     # no_progress_timeout: 60   # seconds a streamed summary may go without a substantive chunk
+>     #                           # before the attempt fails fast into retry/fallback
+>     # fallback_chain:           # Optional — providers to try on rate-limit / connectivity failure
+>     #   - provider: nous
+>     #     model: deepseek/deepseek-chat
+>     #   - provider: openrouter
+>     #     model: google/gemini-3.5-flash-lite
+>     #     base_url: ""
+>     #     api_key: ""
+>     # max_concurrency: 2       # Optional: cap simultaneous compression LLM calls so
+>                                # multiple sessions don't pile retries on a degraded provider
+>
+>   # Auto-generated session titles. Empty language follows the conversation;
+>   # set e.g. "English" or "Japanese" to pin titles to one language.
+>   title_generation:
+>     enabled: true              # set false to disable auto-title generation
+>     model_upgrade_enabled: true  # set false to keep the instant derived title, never call a model
+>     provider: "auto"
+>     model: ""
+>     base_url: ""
+>     api_key: ""
+>     timeout: 30
+>     language: ""
+>
+>   # MCP tool dispatch
+>   mcp:
+>     provider: "auto"
+>     model: ""
+>     base_url: ""
+>     api_key: ""
+>     timeout: 30
+>
+>   # Auto-generated short session titles after the first exchange
+>   title_generation:
+>     provider: "auto"
+>     model: ""
+>     base_url: ""
+>     api_key: ""
+>     timeout: 30
+>     # max_concurrency: 2       # Optional: cap simultaneous title-generation calls
+>
+>   # Kanban triage specifier — `hermes kanban specify <id>` (or the
+>   # dashboard's ✨ Specify button on Triage-column cards) uses this
+>   # slot to expand a one-liner into a concrete spec and promote the
+>   # task to `todo`. Cheap fast models work well here; spec expansion
+>   # is short and doesn't need reasoning depth.
+>   triage_specifier:
+>     provider: "auto"
+>     model: ""
+>     base_url: ""
+>     api_key: ""
+>     timeout: 120
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
 Each auxiliary task has a configurable `timeout` (in seconds). Defaults: vision 120s, approval 30s, compression 120s, title generation 30s, every other task 30s. Increase these if you use slow local models for auxiliary tasks — a reasoning model that emits a thinking block before its answer routinely needs more than 30s for a title, and a request that hits the deadline is logged as `Auxiliary <task>: request to <base_url> timed out after <N>s (raise auxiliary.<task>.timeout …)` before Hermes tries the fallback chain. Title generation, compression and vision give up on the primary route after one full timeout window (no same-provider retry) so a slow model cannot multiply the wait. Vision also has a separate `download_timeout` (default 30s) for the HTTP image download — increase this for slow connections or self-hosted image servers.
 
 > [!NOTE]
-
-info
-
-Context compression has its own `compression:` block for thresholds and an `auxiliary.compression:` block for model/provider settings — see [Context Compression](#context-compression) above. The primary fallback chain uses a top-level `fallback_providers:` list — see [Fallback Providers](/docs/integrations/providers#fallback-providers). All three follow the same provider/model/base\_url pattern.
-
-### Per-task fallback chain for auxiliary tasks
-
-Each auxiliary task can optionally define a `fallback_chain` — a list of provider/model entries that Hermes tries when the primary auxiliary provider fails due to rate limits, connectivity issues, or payment restrictions:
-
-```
-auxiliary:
-  compression:
-    provider: openrouter
-    model: openai/gpt-4o-mini
-    fallback_chain:
-      - provider: nous
-        model: deepseek/deepseek-chat
-      - provider: openrouter
-        model: google/gemini-3.5-flash-lite
-```
-
-When the primary auxiliary provider (`openrouter` / `openai/gpt-4o-mini`) returns a rate-limit, connection timeout, or payment-required error, Hermes walks the `fallback_chain` in order. It skips entries whose provider matches the already-failed provider, and tries each remaining entry until one succeeds or the chain is exhausted. If all fallbacks fail, Hermes falls back to the main agent model as a final safety net.
-
-Each entry supports the same three knobs as any auxiliary task config:
-
-| Key | Description |
-| --- | --- |
-| `provider` | Provider name (`nous`, `openrouter`, `anthropic`, `gemini`, `main`, etc.) |
-| `model` | Model name for that provider |
-| `base_url` | (Optional) Custom OpenAI-compatible endpoint |
-
-`fallback_chain` is available on any auxiliary task — `compression`, `vision`, `approval`, `mcp`, etc.
-
-### Native vision embed budgets (top-level `vision:`)
-
-Separate from `auxiliary.vision` (which picks the describer model): when the *main* model is vision-capable, `vision_analyze` and browser screenshots embed real pixels into tool results that are re-sent every later turn. `vision.embed_target_bytes` (default `262144`, clamped 64 KiB..4 MiB) sizes one embed; `vision.max_calls_per_image` caps how often the same image may be embedded per session (unset = 3 inside delegated subagents, unlimited for the main agent; `0` = unlimited); `vision.replay_recent_images` (default `3`, `0` = off) re-sends the newest user images on turns rebuilt from the session database (API server, `--resume`). See [Vision → Native embeds ride the session](/docs/user-guide/features/vision#native-embeds-ride-the-session-visionembed_target_bytes-and-visionmax_calls_per_image).
-
-### Limiting auxiliary concurrency
-
-`max_concurrency` caps in-flight LLM calls for auxiliary tasks such as `compression` and `title_generation` across the whole process. `auxiliary.vision.max_concurrency` is excluded: it already controls only vision's CPU-bound image encode/resize workers, not LLM requests. This is most useful when:
-
-- Many sessions can spawn background work simultaneously (Discord/Telegram channels, multiple terminals)
-- Your provider is rate-limited or going through an incident and retries would amplify the burst
-
-The default is unlimited. A typical safety cap is `2`:
-
-```
-auxiliary:
-  title_generation:
-    max_concurrency: 2
-  compression:
-    max_concurrency: 2
-```
-
-The semaphore wraps the entire call including retries and fallbacks, so a single slow call counts only once toward the limit.
-
-### OpenRouter routing & Pareto Code for auxiliary tasks
-
-When an auxiliary task resolves to OpenRouter (either explicitly or via `provider: "main"` while your main agent is on OpenRouter), the main agent's `provider_routing` and `openrouter.min_coding_score` settings **do not propagate** — by design, each auxiliary task is independent. To set OpenRouter provider preferences or use the [Pareto Code router](/docs/integrations/providers#openrouter-pareto-code-router) for a specific aux task, set them per-task via `extra_body`:
-
-```
-auxiliary:
-  compression:
-    provider: openrouter
-    model: openrouter/pareto-code         # use the Pareto Code router for this task
-    extra_body:
-      provider:                            # OpenRouter provider routing prefs
-        order: [anthropic, google]         # try these providers in order
-        sort: throughput                   # or "price" | "latency"
-        # only: [anthropic]                # restrict to a specific provider
-        # ignore: [deepinfra]              # exclude specific providers
-      plugins:                             # OpenRouter Pareto Code router knob
-        - id: pareto-router
-          min_coding_score: 0.5            # 0.0–1.0; higher = stronger coders
-```
-
-The shape mirrors what OpenRouter accepts in the chat completions request body. Hermes forwards the entire `extra_body` verbatim, so any other OpenRouter request-body field documented at [openrouter.ai/docs](https://openrouter.ai/docs) works the same way.
-
-### Changing the Vision Model
-
-To use GPT-4o instead of Gemini Flash for image analysis:
-
-```
-auxiliary:
-  vision:
-    model: "openai/gpt-4o"
-```
-
-Or via environment variable (in `~/.hermes/.env`):
-
-```
-AUXILIARY_VISION_MODEL=openai/gpt-4o
-```
-
-### Provider Options
-
-These options apply to **auxiliary task configs** (`auxiliary:`, `compression:`) and primary fallback entries (`fallback_providers:` or legacy `fallback_model:`), not to your main `model.provider` setting.
-
-| Provider | Description | Requirements |
-| --- | --- | --- |
-| `"auto"` | Best available (default). Vision tries OpenRouter → Nous → Codex. | — |
-| `"openrouter"` | Force OpenRouter — routes to any model (Gemini, GPT-4o, Claude, etc.) | `OPENROUTER_API_KEY` |
-| `"nous"` | Force Nous Portal | `hermes auth` |
-| `"codex"` | Force Codex OAuth (ChatGPT account). Set `model` explicitly (e.g. `gpt-6-sol`). | `hermes model` → ChatGPT or Codex Subscription |
-| `"minimax-oauth"` | Force MiniMax OAuth (browser login, no API key). Uses MiniMax-M2.7-highspeed for auxiliary tasks. | `hermes model` → MiniMax (OAuth) |
-| `"xai-oauth"` | Force xAI Grok OAuth (browser login for SuperGrok or X Premium+ subscribers, no API key). Same OAuth token covers chat, TTS, image, video, and transcription. | `hermes model` → xAI Grok OAuth (SuperGrok / Premium+) |
-| `"main"` | Use your active custom/main endpoint. This can come from `OPENAI_BASE_URL` + `OPENAI_API_KEY` or from a custom endpoint saved via `hermes model` / `config.yaml`. Works with OpenAI, local models, or any OpenAI-compatible API. **Auxiliary tasks only — not valid for `model.provider`.** | Custom endpoint credentials + base URL |
-
-Direct API-key providers from the main provider catalog also work here when you want side tasks to bypass your default router. For example, `gmi` is valid once `GMI_API_KEY` is configured, and `fireworks` is valid once `FIREWORKS_API_KEY` is configured:
-
-```
-auxiliary:
-  compression:
-    provider: "gmi"
-    model: "anthropic/claude-opus-4.6"
-```
-
-For GMI auxiliary routing, use the exact model ID returned by GMI's `/v1/models` endpoint. Fireworks model IDs use the provider's native slash form, for example `accounts/fireworks/models/glm-5p2`.
-
-### Common Setups
-
-**Using a direct custom endpoint** (clearer than `provider: "main"` for local/self-hosted APIs):
-
-```
-auxiliary:
-  vision:
-    base_url: "http://localhost:1234/v1"
-    api_key: "local-key"
-    model: "qwen2.5-vl"
-```
-
-`base_url` takes precedence over `provider`, so this is the most explicit way to route an auxiliary task to a specific endpoint. For direct endpoint overrides, Hermes uses the configured `api_key`; it does not reuse `OPENROUTER_API_KEY` for that custom endpoint. Without one, the main model's key is reused only when `base_url` has the main endpoint's exact origin (scheme, host and port). The main endpoint is the one the session is running on (after a `/model` switch, that one), paired with its own key, never with a key from a different endpoint. `OPENAI_API_KEY` is the last fallback and is sent only to OpenAI hosts (`*.openai.com`, `*.openai.azure.com`) or to the exact `OPENAI_BASE_URL` it is paired with; any other endpoint needs its own `api_key`.
-
-**Using OpenAI API key for vision:**
-
-```
-# In ~/.hermes/.env:
-# OPENAI_BASE_URL=https://api.openai.com/v1
-# OPENAI_API_KEY=sk-...
-
-auxiliary:
-  vision:
-    provider: "main"
-    model: "gpt-4o"       # or "gpt-4o-mini" for cheaper
-```
-
-**Using OpenRouter for vision** (route to any model):
-
-```
-auxiliary:
-  vision:
-    provider: "openrouter"
-    model: "openai/gpt-4o"      # or "google/gemini-3.5-flash-lite", etc.
-```
-
-**Using Codex OAuth** (ChatGPT Pro/Plus account — no API key needed):
-
-```
-auxiliary:
-  vision:
-    provider: "codex"     # uses your ChatGPT OAuth token
-    model: "gpt-6-sol"    # no implicit default on the Codex route
-```
-
-**Using MiniMax OAuth** (browser login, no API key needed):
-
-```
-model:
-  default: MiniMax-M2.7
-  provider: minimax-oauth
-  base_url: https://api.minimax.io/anthropic
-```
-
-Run `hermes model` and select **MiniMax (OAuth)** to log in and set this automatically. For the China region, the base URL will be `https://api.minimaxi.com/anthropic`. See the [MiniMax OAuth guide](/docs/guides/minimax-oauth) for the full walkthrough.
-
-**Using a local/self-hosted model:**
-
-```
-auxiliary:
-  vision:
-    provider: "main"      # uses your active custom endpoint
-    model: "my-local-model"
-```
-
-`provider: "main"` uses whatever provider Hermes uses for normal chat — whether that's a named custom provider (e.g. `beans`), a built-in provider like `openrouter`, or a legacy `OPENAI_BASE_URL` endpoint.
-
-> [!NOTE]
+>
+> 
+>
+> info
+>
+> Context compression has its own `compression:` block for thresholds and an `auxiliary.compression:` block for model/provider settings — see [Context Compression](#context-compression) above. The primary fallback chain uses a top-level `fallback_providers:` list — see [Fallback Providers](/docs/integrations/providers#fallback-providers). All three follow the same provider/model/base\_url pattern.
+>
+> ### Per-task fallback chain for auxiliary tasks
+>
+> Each auxiliary task can optionally define a `fallback_chain` — a list of provider/model entries that Hermes tries when the primary auxiliary provider fails due to rate limits, connectivity issues, or payment restrictions:
+>
+> ```
+> auxiliary:
+>   compression:
+>     provider: openrouter
+>     model: openai/gpt-4o-mini
+>     fallback_chain:
+>       - provider: nous
+>         model: deepseek/deepseek-chat
+>       - provider: openrouter
+>         model: google/gemini-3.5-flash-lite
+> ```
+>
+> When the primary auxiliary provider (`openrouter` / `openai/gpt-4o-mini`) returns a rate-limit, connection timeout, or payment-required error, Hermes walks the `fallback_chain` in order. It skips entries whose provider matches the already-failed provider, and tries each remaining entry until one succeeds or the chain is exhausted. If all fallbacks fail, Hermes falls back to the main agent model as a final safety net.
+>
+> Each entry supports the same three knobs as any auxiliary task config:
+>
+> | Key | Description |
+> | --- | --- |
+> | `provider` | Provider name (`nous`, `openrouter`, `anthropic`, `gemini`, `main`, etc.) |
+> | `model` | Model name for that provider |
+> | `base_url` | (Optional) Custom OpenAI-compatible endpoint |
+>
+> `fallback_chain` is available on any auxiliary task — `compression`, `vision`, `approval`, `mcp`, etc.
+>
+> ### Native vision embed budgets (top-level `vision:`)
+>
+> Separate from `auxiliary.vision` (which picks the describer model): when the *main* model is vision-capable, `vision_analyze` and browser screenshots embed real pixels into tool results that are re-sent every later turn. `vision.embed_target_bytes` (default `262144`, clamped 64 KiB..4 MiB) sizes one embed; `vision.max_calls_per_image` caps how often the same image may be embedded per session (unset = 3 inside delegated subagents, unlimited for the main agent; `0` = unlimited); `vision.replay_recent_images` (default `3`, `0` = off) re-sends the newest user images on turns rebuilt from the session database (API server, `--resume`). See [Vision → Native embeds ride the session](/docs/user-guide/features/vision#native-embeds-ride-the-session-visionembed_target_bytes-and-visionmax_calls_per_image).
+>
+> ### Limiting auxiliary concurrency
+>
+> `max_concurrency` caps in-flight LLM calls for auxiliary tasks such as `compression` and `title_generation` across the whole process. `auxiliary.vision.max_concurrency` is excluded: it already controls only vision's CPU-bound image encode/resize workers, not LLM requests. This is most useful when:
+>
+> - Many sessions can spawn background work simultaneously (Discord/Telegram channels, multiple terminals)
+> - Your provider is rate-limited or going through an incident and retries would amplify the burst
+>
+> The default is unlimited. A typical safety cap is `2`:
+>
+> ```
+> auxiliary:
+>   title_generation:
+>     max_concurrency: 2
+>   compression:
+>     max_concurrency: 2
+> ```
+>
+> The semaphore wraps the entire call including retries and fallbacks, so a single slow call counts only once toward the limit.
+>
+> ### OpenRouter routing & Pareto Code for auxiliary tasks
+>
+> When an auxiliary task resolves to OpenRouter (either explicitly or via `provider: "main"` while your main agent is on OpenRouter), the main agent's `provider_routing` and `openrouter.min_coding_score` settings **do not propagate** — by design, each auxiliary task is independent. To set OpenRouter provider preferences or use the [Pareto Code router](/docs/integrations/providers#openrouter-pareto-code-router) for a specific aux task, set them per-task via `extra_body`:
+>
+> ```
+> auxiliary:
+>   compression:
+>     provider: openrouter
+>     model: openrouter/pareto-code         # use the Pareto Code router for this task
+>     extra_body:
+>       provider:                            # OpenRouter provider routing prefs
+>         order: [anthropic, google]         # try these providers in order
+>         sort: throughput                   # or "price" | "latency"
+>         # only: [anthropic]                # restrict to a specific provider
+>         # ignore: [deepinfra]              # exclude specific providers
+>       plugins:                             # OpenRouter Pareto Code router knob
+>         - id: pareto-router
+>           min_coding_score: 0.5            # 0.0–1.0; higher = stronger coders
+> ```
+>
+> The shape mirrors what OpenRouter accepts in the chat completions request body. Hermes forwards the entire `extra_body` verbatim, so any other OpenRouter request-body field documented at [openrouter.ai/docs](https://openrouter.ai/docs) works the same way.
+>
+> ### Changing the Vision Model
+>
+> To use GPT-4o instead of Gemini Flash for image analysis:
+>
+> ```
+> auxiliary:
+>   vision:
+>     model: "openai/gpt-4o"
+> ```
+>
+> Or via environment variable (in `~/.hermes/.env`):
+>
+> ```
+> AUXILIARY_VISION_MODEL=openai/gpt-4o
+> ```
+>
+> ### Provider Options
+>
+> These options apply to **auxiliary task configs** (`auxiliary:`, `compression:`) and primary fallback entries (`fallback_providers:` or legacy `fallback_model:`), not to your main `model.provider` setting.
+>
+> | Provider | Description | Requirements |
+> | --- | --- | --- |
+> | `"auto"` | Best available (default). Vision tries OpenRouter → Nous → Codex. | — |
+> | `"openrouter"` | Force OpenRouter — routes to any model (Gemini, GPT-4o, Claude, etc.) | `OPENROUTER_API_KEY` |
+> | `"nous"` | Force Nous Portal | `hermes auth` |
+> | `"codex"` | Force Codex OAuth (ChatGPT account). Set `model` explicitly (e.g. `gpt-6-sol`). | `hermes model` → ChatGPT or Codex Subscription |
+> | `"minimax-oauth"` | Force MiniMax OAuth (browser login, no API key). Uses MiniMax-M2.7-highspeed for auxiliary tasks. | `hermes model` → MiniMax (OAuth) |
+> | `"xai-oauth"` | Force xAI Grok OAuth (browser login for SuperGrok or X Premium+ subscribers, no API key). Same OAuth token covers chat, TTS, image, video, and transcription. | `hermes model` → xAI Grok OAuth (SuperGrok / Premium+) |
+> | `"main"` | Use your active custom/main endpoint. This can come from `OPENAI_BASE_URL` + `OPENAI_API_KEY` or from a custom endpoint saved via `hermes model` / `config.yaml`. Works with OpenAI, local models, or any OpenAI-compatible API. **Auxiliary tasks only — not valid for `model.provider`.** | Custom endpoint credentials + base URL |
+>
+> Direct API-key providers from the main provider catalog also work here when you want side tasks to bypass your default router. For example, `gmi` is valid once `GMI_API_KEY` is configured, and `fireworks` is valid once `FIREWORKS_API_KEY` is configured:
+>
+> ```
+> auxiliary:
+>   compression:
+>     provider: "gmi"
+>     model: "anthropic/claude-opus-4.6"
+> ```
+>
+> For GMI auxiliary routing, use the exact model ID returned by GMI's `/v1/models` endpoint. Fireworks model IDs use the provider's native slash form, for example `accounts/fireworks/models/glm-5p2`.
+>
+> ### Common Setups
+>
+> **Using a direct custom endpoint** (clearer than `provider: "main"` for local/self-hosted APIs):
+>
+> ```
+> auxiliary:
+>   vision:
+>     base_url: "http://localhost:1234/v1"
+>     api_key: "local-key"
+>     model: "qwen2.5-vl"
+> ```
+>
+> `base_url` takes precedence over `provider`, so this is the most explicit way to route an auxiliary task to a specific endpoint. For direct endpoint overrides, Hermes uses the configured `api_key`; it does not reuse `OPENROUTER_API_KEY` for that custom endpoint. Without one, the main model's key is reused only when `base_url` has the main endpoint's exact origin (scheme, host and port). The main endpoint is the one the session is running on (after a `/model` switch, that one), paired with its own key, never with a key from a different endpoint. `OPENAI_API_KEY` is the last fallback and is sent only to OpenAI hosts (`*.openai.com`, `*.openai.azure.com`) or to the exact `OPENAI_BASE_URL` it is paired with; any other endpoint needs its own `api_key`.
+>
+> **Using OpenAI API key for vision:**
+>
+> ```
+> # In ~/.hermes/.env:
+> # OPENAI_BASE_URL=https://api.openai.com/v1
+> # OPENAI_API_KEY=sk-...
+>
+> auxiliary:
+>   vision:
+>     provider: "main"
+>     model: "gpt-4o"       # or "gpt-4o-mini" for cheaper
+> ```
+>
+> **Using OpenRouter for vision** (route to any model):
+>
+> ```
+> auxiliary:
+>   vision:
+>     provider: "openrouter"
+>     model: "openai/gpt-4o"      # or "google/gemini-3.5-flash-lite", etc.
+> ```
+>
+> **Using Codex OAuth** (ChatGPT Pro/Plus account — no API key needed):
+>
+> ```
+> auxiliary:
+>   vision:
+>     provider: "codex"     # uses your ChatGPT OAuth token
+>     model: "gpt-6-sol"    # no implicit default on the Codex route
+> ```
+>
+> **Using MiniMax OAuth** (browser login, no API key needed):
+>
+> ```
+> model:
+>   default: MiniMax-M2.7
+>   provider: minimax-oauth
+>   base_url: https://api.minimax.io/anthropic
+> ```
+>
+> Run `hermes model` and select **MiniMax (OAuth)** to log in and set this automatically. For the China region, the base URL will be `https://api.minimaxi.com/anthropic`. See the [MiniMax OAuth guide](/docs/guides/minimax-oauth) for the full walkthrough.
+>
+> **Using a local/self-hosted model:**
+>
+> ```
+> auxiliary:
+>   vision:
+>     provider: "main"      # uses your active custom endpoint
+>     model: "my-local-model"
+> ```
+>
+> `provider: "main"` uses whatever provider Hermes uses for normal chat — whether that's a named custom provider (e.g. `beans`), a built-in provider like `openrouter`, or a legacy `OPENAI_BASE_URL` endpoint.
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
 If you use Codex OAuth as your main model provider, vision works automatically — no extra configuration needed. Codex is included in the auto-detection chain for vision.
 
 > [!NOTE]
-
-warning
-
-**Vision requires a multimodal model.** If you set `provider: "main"`, make sure your endpoint supports multimodal/vision — otherwise image analysis will fail.
-
-### Environment Variables (legacy)
-
-Auxiliary models can also be configured via environment variables. However, `config.yaml` is the preferred method — it's easier to manage and supports all options including `base_url` and `api_key`.
-
-| Setting | Environment Variable |
-| --- | --- |
-| Vision provider | `AUXILIARY_VISION_PROVIDER` |
-| Vision model | `AUXILIARY_VISION_MODEL` |
-| Vision endpoint | `AUXILIARY_VISION_BASE_URL` |
-| Vision API key | `AUXILIARY_VISION_API_KEY` |
-
-Compression and fallback model settings are config.yaml-only. (`AUXILIARY_WEB_EXTRACT_*` variables are obsolete — web extraction no longer uses an auxiliary LLM.)
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> **Vision requires a multimodal model.** If you set `provider: "main"`, make sure your endpoint supports multimodal/vision — otherwise image analysis will fail.
+>
+> ### Environment Variables (legacy)
+>
+> Auxiliary models can also be configured via environment variables. However, `config.yaml` is the preferred method — it's easier to manage and supports all options including `base_url` and `api_key`.
+>
+> | Setting | Environment Variable |
+> | --- | --- |
+> | Vision provider | `AUXILIARY_VISION_PROVIDER` |
+> | Vision model | `AUXILIARY_VISION_MODEL` |
+> | Vision endpoint | `AUXILIARY_VISION_BASE_URL` |
+> | Vision API key | `AUXILIARY_VISION_API_KEY` |
+>
+> Compression and fallback model settings are config.yaml-only. (`AUXILIARY_WEB_EXTRACT_*` variables are obsolete — web extraction no longer uses an auxiliary LLM.)
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -2180,18 +2202,20 @@ In Desktop, open a model's options in the model menu: the **Daybreak** switch ap
 Every request checks the catalog again, so `access_programs.cyber: daybreak_blue` is sent only when the switch is on **and** that request's account and model are listed. Switching to an unlisted model, rotating to an account without access, or an unreadable catalog sends standard requests. It is not sent on API-key routes or the opt-in `codex_app_server` runtime, and only your own chat turns use it (Desktop, the TUI and the CLI). Messaging-platform chats, hosted rooms, A2A peers, third-party `--source tool` integrations, editor (ACP) clients, cron jobs and subagents use standard safeguards: OpenAI allows Daybreak no third-party or downstream access, and those chats can be other people. The setting grants no access: approval comes from OpenAI.
 
 > [!NOTE]
-
-Adaptive-thinking models (Claude 4.6+, Fable/Mythos-class) over OpenRouter
-
-These models use *adaptive* thinking and don't accept the usual `reasoning.effort`
-field — OpenRouter ignores it for them. Hermes transparently routes your
-`reasoning_effort` to OpenRouter's `verbosity` parameter instead (which maps to
-Anthropic's `output_config.effort`), so the same effort knob keeps working with
-the levels supported by the selected model. `none` (or unset) leaves the model
-on its own adaptive default. The
-native Anthropic provider already controls effort directly and is unaffected.
-
-> [!NOTE]
+>
+> 
+>
+> Adaptive-thinking models (Claude 4.6+, Fable/Mythos-class) over OpenRouter
+>
+> These models use *adaptive* thinking and don't accept the usual `reasoning.effort`
+> field — OpenRouter ignores it for them. Hermes transparently routes your
+> `reasoning_effort` to OpenRouter's `verbosity` parameter instead (which maps to
+> Anthropic's `output_config.effort`), so the same effort knob keeps working with
+> the levels supported by the selected model. `none` (or unset) leaves the model
+> on its own adaptive default. The
+> native Anthropic provider already controls effort directly and is unaffected.
+>
+> HDCALLOUTSTARTNOTE
 
 OpenRouter models and supported effort levels
 
@@ -2206,80 +2230,84 @@ unreachable or a model isn't listed, Hermes falls back to its built-in
 model-family list and passes your effort through unchanged.
 
 > [!NOTE]
-
-`ultra` is clamped to the strongest level the route accepts
-
-`ultra` is a Hermes-internal ladder step: no provider wire accepts it, so every route clamps it
-to its strongest level (`max` on GPT-5.6 Codex and OpenAI-compatible routes, `xhigh` on older
-Codex models). The effort pickers and `/reasoning` status show this as
-`ultra (sends max on this route)` so the level you see is the level that is sent.
-
-You can also change the reasoning effort at runtime with the `/reasoning` command:
-
-```
-/reasoning                # Show current effort level and display state
-/reasoning high           # Set reasoning effort to high (this session only)
-/reasoning high --global  # Set effort and persist to config.yaml
-/reasoning none           # Disable reasoning (this session only)
-/reasoning show           # Show model thinking above each response
-/reasoning hide           # Hide model thinking
-```
-
-Effort changes are session-scoped by default; add `--global` to save the
-new level as your `agent.reasoning_effort` default.
-
-#### Per-Model Reasoning Overrides
-
-You can set different reasoning effort levels for different models. This is useful when you want high reasoning for complex models but medium for faster ones:
-
-```
-agent:
-  reasoning_effort: "medium"       # global default
-  reasoning_overrides:
-    "openrouter/anthropic/claude-opus-4.5": "xhigh"
-    "openai/gpt-5": "low"
-    "claude-sonnet-4.6": "high"    # bare model name also works
-```
-
-The key matching is **spelling-tolerant** — any reasonable spelling will match:
-
-- `claude-opus-4.5`, `claude-opus-4-5`, `claude-opus.4.5` (dots and dashes are interchangeable)
-- `anthropic/claude-opus-4.5`, `openrouter/anthropic/claude-opus-4.5` (provider prefix optional)
-- A key prefixed with a named custom provider (`ollama-local/qwen3.6:27b-q4_k_m`) also applies when the request carries only the bare model id (`qwen3.6:27b-q4_k_m`), which is what fallback entries and `providers:` routes send
-- Exact matches take precedence over variants
-
-#### Custom reasoning tier names
-
-Some OpenAI-compatible endpoints expose thinking tiers outside the standard ladder (a relay serving `fast`/`thinking` instead of `low`…`max`). A bare string outside the ladder is rejected with `Unknown reasoning_effort '<value>', using default (medium)` so a typo can never reach the wire. To request a provider's own tier name, use the explicit dict form — the `effort` value is sent verbatim as the top-level `reasoning_effort` field:
-
-```
-agent:
-  reasoning_effort:
-    enabled: true
-    effort: thinking            # sent as-is
-  reasoning_overrides:
-    "my-relay/lumo-max":        # dict form works per model too
-      enabled: true
-      effort: fast
-```
-
-`enabled: false` in the dict form turns thinking off, the same as `reasoning_effort: none`.
-
-The dict form is set by editing `config.yaml` directly: the `/reasoning` menus, `hermes model`, and the dashboard's auxiliary-model pickers only offer the standard ladder (the TUI status and setup wizard still show the custom tier name once it is configured).
-
-> [!NOTE]
+>
+> 
+>
+> `ultra` is clamped to the strongest level the route accepts
+>
+> `ultra` is a Hermes-internal ladder step: no provider wire accepts it, so every route clamps it
+> to its strongest level (`max` on GPT-5.6 Codex and OpenAI-compatible routes, `xhigh` on older
+> Codex models). The effort pickers and `/reasoning` status show this as
+> `ultra (sends max on this route)` so the level you see is the level that is sent.
+>
+> You can also change the reasoning effort at runtime with the `/reasoning` command:
+>
+> ```
+> /reasoning                # Show current effort level and display state
+> /reasoning high           # Set reasoning effort to high (this session only)
+> /reasoning high --global  # Set effort and persist to config.yaml
+> /reasoning none           # Disable reasoning (this session only)
+> /reasoning show           # Show model thinking above each response
+> /reasoning hide           # Hide model thinking
+> ```
+>
+> Effort changes are session-scoped by default; add `--global` to save the
+> new level as your `agent.reasoning_effort` default.
+>
+> #### Per-Model Reasoning Overrides
+>
+> You can set different reasoning effort levels for different models. This is useful when you want high reasoning for complex models but medium for faster ones:
+>
+> ```
+> agent:
+>   reasoning_effort: "medium"       # global default
+>   reasoning_overrides:
+>     "openrouter/anthropic/claude-opus-4.5": "xhigh"
+>     "openai/gpt-5": "low"
+>     "claude-sonnet-4.6": "high"    # bare model name also works
+> ```
+>
+> The key matching is **spelling-tolerant** — any reasonable spelling will match:
+>
+> - `claude-opus-4.5`, `claude-opus-4-5`, `claude-opus.4.5` (dots and dashes are interchangeable)
+> - `anthropic/claude-opus-4.5`, `openrouter/anthropic/claude-opus-4.5` (provider prefix optional)
+> - A key prefixed with a named custom provider (`ollama-local/qwen3.6:27b-q4_k_m`) also applies when the request carries only the bare model id (`qwen3.6:27b-q4_k_m`), which is what fallback entries and `providers:` routes send
+> - Exact matches take precedence over variants
+>
+> #### Custom reasoning tier names
+>
+> Some OpenAI-compatible endpoints expose thinking tiers outside the standard ladder (a relay serving `fast`/`thinking` instead of `low`…`max`). A bare string outside the ladder is rejected with `Unknown reasoning_effort '<value>', using default (medium)` so a typo can never reach the wire. To request a provider's own tier name, use the explicit dict form — the `effort` value is sent verbatim as the top-level `reasoning_effort` field:
+>
+> ```
+> agent:
+>   reasoning_effort:
+>     enabled: true
+>     effort: thinking            # sent as-is
+>   reasoning_overrides:
+>     "my-relay/lumo-max":        # dict form works per model too
+>       enabled: true
+>       effort: fast
+> ```
+>
+> `enabled: false` in the dict form turns thinking off, the same as `reasoning_effort: none`.
+>
+> The dict form is set by editing `config.yaml` directly: the `/reasoning` menus, `hermes model`, and the dashboard's auxiliary-model pickers only offer the standard ladder (the TUI status and setup wizard still show the custom tier name once it is configured).
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
 Model ids contain dots (`claude-opus-4.5`, `qwen3.6:27b`), which `hermes config set` treats as nesting separators. Escape them with a backslash to write the literal key — `hermes config set 'agent.reasoning_overrides.ollama-local/qwen3\.6:27b-q4_k_m' low` — or edit the YAML directly. See [Dots inside key names](/docs/reference/cli-commands#dots-inside-key-names).
 
 > [!NOTE]
-
-OpenAI Responses (`openai-api`, `openai-codex`)
-
-`reasoning_effort: none` is sent explicitly as `reasoning.effort: "none"` on models that accept it (GPT-5.x): omitting the field would leave the model's default effort on (GPT-5.6 defaults to `medium`). An unset effort is the only state that omits the field. Chat-era models on `api.openai.com` (`gpt-4o`, `gpt-4.1`, their `-mini` variants and fine-tunes) reject any `reasoning` parameter, so Hermes sends none for them regardless of the configured effort instead of failing with `400 Unsupported parameter: 'reasoning.effort'`. If a model rejects `none`, Hermes warns, drops the disable for the session and retries with the model's default.
-
-> [!NOTE]
+>
+> 
+>
+> OpenAI Responses (`openai-api`, `openai-codex`)
+>
+> `reasoning_effort: none` is sent explicitly as `reasoning.effort: "none"` on models that accept it (GPT-5.x): omitting the field would leave the model's default effort on (GPT-5.6 defaults to `medium`). An unset effort is the only state that omits the field. Chat-era models on `api.openai.com` (`gpt-4o`, `gpt-4.1`, their `-mini` variants and fine-tunes) reject any `reasoning` parameter, so Hermes sends none for them regardless of the configured effort instead of failing with `400 Unsupported parameter: 'reasoning.effort'`. If a model rejects `none`, Hermes warns, drops the disable for the session and retries with the model's default.
+>
+> HDCALLOUTSTARTNOTE
 
 Local OpenAI-compatible endpoints
 
@@ -2894,69 +2922,71 @@ stt:
 **Length.** Whisper-family models only condition on the final ~224 prompt tokens. For the whisper-family backends (`local`, `openai`, `groq`, `deepinfra`) Hermes enforces that cap client-side: an over-long final prompt is truncated to its tail with a logged warning — the request never errors because of prompt length. Other backends (`mistral`, plugin providers) receive the prompt unchanged and own their own validation. Keep hints short and specific either way.
 
 > [!NOTE]
-
-Prompts are uploaded with your audio
-
-The final prompt is sent to the configured STT provider alongside the audio file. Keep secrets and session-derived context out of `stt.prompt` and out of anything a `pre_transcription` hook returns, especially when the provider is a hosted API rather than local `faster-whisper`.
-
-## Voice Mode (CLI)
-
-```
-voice:
-  record_key: "ctrl+b"         # Push-to-talk key inside the CLI
-  max_recording_seconds: 120    # Hard stop for long recordings
-  auto_tts: false               # Enable automatic spoken replies in gateway chats
-  auto_tts_mode: "all"          # "all" (legacy default) | "voice_only"
-  beep_enabled: true            # Play record start/stop beeps in CLI voice mode
-  beep_volume: 0.3              # Beep amplitude (0.0-1.0); raise it on quiet systems / headphones
-  silence_threshold: 200        # RMS threshold for speech detection
-  silence_duration: 3.0         # Seconds of silence before auto-stop
-```
-
-Use `/voice on` in the CLI to enable microphone mode, `record_key` to start/stop recording, and `/voice tts` to toggle spoken replies. See [Voice Mode](/docs/user-guide/features/voice-mode) for end-to-end setup and platform-specific behavior.
-
-For gateway chats with no explicit per-chat `/voice` mode, `voice.auto_tts_mode`
-controls which replies receive audio when `voice.auto_tts` is enabled. The
-default, `all`, preserves the existing behavior: replies to both text and voice
-input include audio. Set it to `voice_only` to include audio only when the
-triggering message is voice input. Explicit `/voice off`, `/voice on`, and
-`/voice tts` choices still override the global default for that chat.
-
-## Streaming
-
-Stream tokens to the terminal or messaging platforms as they arrive, instead of waiting for the full response.
-
-### CLI Streaming
-
-```
-display:
-  streaming: true         # Stream tokens to terminal in real-time
-  show_reasoning: true    # Also stream reasoning/thinking tokens (optional)
-```
-
-When enabled, responses appear token-by-token inside a streaming box. Tool calls are still captured silently. If the provider doesn't support streaming, it falls back to the normal display automatically.
-
-### Gateway Streaming (Telegram, Discord, Slack)
-
-```
-streaming:
-  enabled: true           # Enable progressive message editing (default: false)
-  transport: auto         # "auto" (default) | "edit" (progressive message editing) | "off"
-  edit_interval: 0.8      # Seconds between message edits (default: 0.8)
-  buffer_threshold: 24    # Characters before forcing an edit flush (default: 24)
-  cursor: " ▉"            # Cursor shown during streaming
-  fresh_final_after_seconds: 0    # Opt in to fresh final (Telegram) when preview is this old
-```
-
-When enabled, the bot sends a message on the first token, then progressively edits it as more tokens arrive. Platforms that don't support message editing (Signal, Email, Home Assistant) are auto-detected on the first attempt — streaming is gracefully disabled for that session with no flood of messages.
-
-For separate natural mid-turn assistant updates without progressive token editing, set `display.interim_assistant_messages: true`.
-
-**Overflow handling:** If the streamed text exceeds the platform's message length limit (~4096 chars), the current message is finalized and a new one starts automatically.
-
-**Fresh final (Telegram):** Telegram's `editMessageText` preserves the original message timestamp, so a long-running streamed reply would keep the first-token timestamp even after completion. Set `fresh_final_after_seconds > 0` to opt in to delivering old previews as brand-new final messages with best-effort preview deletion. The default is `0`, which always finalizes streamed replies in place and avoids the brief duplicate-message/delete sequence on clients that show both operations.
-
-> [!NOTE]
+>
+> 
+>
+> Prompts are uploaded with your audio
+>
+> The final prompt is sent to the configured STT provider alongside the audio file. Keep secrets and session-derived context out of `stt.prompt` and out of anything a `pre_transcription` hook returns, especially when the provider is a hosted API rather than local `faster-whisper`.
+>
+> ## Voice Mode (CLI)
+>
+> ```
+> voice:
+>   record_key: "ctrl+b"         # Push-to-talk key inside the CLI
+>   max_recording_seconds: 120    # Hard stop for long recordings
+>   auto_tts: false               # Enable automatic spoken replies in gateway chats
+>   auto_tts_mode: "all"          # "all" (legacy default) | "voice_only"
+>   beep_enabled: true            # Play record start/stop beeps in CLI voice mode
+>   beep_volume: 0.3              # Beep amplitude (0.0-1.0); raise it on quiet systems / headphones
+>   silence_threshold: 200        # RMS threshold for speech detection
+>   silence_duration: 3.0         # Seconds of silence before auto-stop
+> ```
+>
+> Use `/voice on` in the CLI to enable microphone mode, `record_key` to start/stop recording, and `/voice tts` to toggle spoken replies. See [Voice Mode](/docs/user-guide/features/voice-mode) for end-to-end setup and platform-specific behavior.
+>
+> For gateway chats with no explicit per-chat `/voice` mode, `voice.auto_tts_mode`
+> controls which replies receive audio when `voice.auto_tts` is enabled. The
+> default, `all`, preserves the existing behavior: replies to both text and voice
+> input include audio. Set it to `voice_only` to include audio only when the
+> triggering message is voice input. Explicit `/voice off`, `/voice on`, and
+> `/voice tts` choices still override the global default for that chat.
+>
+> ## Streaming
+>
+> Stream tokens to the terminal or messaging platforms as they arrive, instead of waiting for the full response.
+>
+> ### CLI Streaming
+>
+> ```
+> display:
+>   streaming: true         # Stream tokens to terminal in real-time
+>   show_reasoning: true    # Also stream reasoning/thinking tokens (optional)
+> ```
+>
+> When enabled, responses appear token-by-token inside a streaming box. Tool calls are still captured silently. If the provider doesn't support streaming, it falls back to the normal display automatically.
+>
+> ### Gateway Streaming (Telegram, Discord, Slack)
+>
+> ```
+> streaming:
+>   enabled: true           # Enable progressive message editing (default: false)
+>   transport: auto         # "auto" (default) | "edit" (progressive message editing) | "off"
+>   edit_interval: 0.8      # Seconds between message edits (default: 0.8)
+>   buffer_threshold: 24    # Characters before forcing an edit flush (default: 24)
+>   cursor: " ▉"            # Cursor shown during streaming
+>   fresh_final_after_seconds: 0    # Opt in to fresh final (Telegram) when preview is this old
+> ```
+>
+> When enabled, the bot sends a message on the first token, then progressively edits it as more tokens arrive. Platforms that don't support message editing (Signal, Email, Home Assistant) are auto-detected on the first attempt — streaming is gracefully disabled for that session with no flood of messages.
+>
+> For separate natural mid-turn assistant updates without progressive token editing, set `display.interim_assistant_messages: true`.
+>
+> **Overflow handling:** If the streamed text exceeds the platform's message length limit (~4096 chars), the current message is finalized and a new one starts automatically.
+>
+> **Fresh final (Telegram):** Telegram's `editMessageText` preserves the original message timestamp, so a long-running streamed reply would keep the first-token timestamp even after completion. Set `fresh_final_after_seconds > 0` to opt in to delivering old previews as brand-new final messages with best-effort preview deletion. The default is `0`, which always finalizes streamed replies in place and avoids the brief duplicate-message/delete sequence on clients that show both operations.
+>
+> HDCALLOUTSTARTNOTE
 
 Per-platform streaming defaults
 
@@ -3346,6 +3376,8 @@ approvals:
 Smart mode is particularly useful for reducing approval fatigue — it lets the agent work more autonomously on safe operations while still catching genuinely destructive commands.
 
 > [!NOTE]
+>
+>
 
 warning
 

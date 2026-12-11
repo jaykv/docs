@@ -21,6 +21,8 @@ Use live BCI cognitive and mood state from NeuroSkill.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

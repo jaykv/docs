@@ -22,6 +22,8 @@ Shop catalog search, checkout, order tracking, returns.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

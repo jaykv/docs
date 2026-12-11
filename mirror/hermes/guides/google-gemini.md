@@ -29,39 +29,41 @@ For enterprise Google Cloud billing using service accounts or Application Defaul
 Use your personal Google Account to run Gemini models in Hermes Agent against your **Google AI Ultra plan**. All sign-in exchanges and model requests run directly between your machine and Google.
 
 > [!NOTE]
-
-Data Terms
-
-Requests made with your Google AI Ultra plan follow Google's [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), under which prompts, context, and outputs may be logged for model improvement and human review (no Zero Data Retention). For Paid Services data governance or confidential codebases, use a [Gemini API key](#option-2-gemini-api-key) on a billing-enabled Google Cloud project or [Google Vertex AI](/docs/guides/google-vertex).
-
-### Prerequisites
-
-- An active **Google AI Ultra** subscription on a personal Google Account ([view Google AI plans](https://ai.dev/ultra)). Non-Ultra subscriptions (such as Google AI Pro) are not eligible for plan sign-in.
-- Hermes Agent installed (CLI, TUI, or Hermes Desktop).
-
-### Sign In Locally (CLI and Desktop)
-
-**CLI / TUI:**
-
-```
-hermes model
-# 1. Choose "Google (Google AI Ultra plan or Gemini API key)"
-# 2. Select "Sign in with Google (AI Ultra)"
-# 3. Complete sign-in in your system browser and approve consent
-# 4. Hermes connects your Google AI Ultra plan and preselects Gemini 4 Hydrogen
-```
-
-Then start chatting:
-
-```
-hermes chat
-```
-
-**Hermes Desktop:**
-
-Open **Settings → Providers → Accounts** (or expand **Other providers** during onboarding) and select **Sign in with Google (AI Ultra)**. Your system browser opens Google's consent screen; after you approve access, Hermes displays your connected email under **Google AI Ultra plan** and shows **Using your Google AI Ultra plan** while active.
-
-> [!NOTE]
+>
+> 
+>
+> Data Terms
+>
+> Requests made with your Google AI Ultra plan follow Google's [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), under which prompts, context, and outputs may be logged for model improvement and human review (no Zero Data Retention). For Paid Services data governance or confidential codebases, use a [Gemini API key](#option-2-gemini-api-key) on a billing-enabled Google Cloud project or [Google Vertex AI](/docs/guides/google-vertex).
+>
+> ### Prerequisites
+>
+> - An active **Google AI Ultra** subscription on a personal Google Account ([view Google AI plans](https://ai.dev/ultra)). Non-Ultra subscriptions (such as Google AI Pro) are not eligible for plan sign-in.
+> - Hermes Agent installed (CLI, TUI, or Hermes Desktop).
+>
+> ### Sign In Locally (CLI and Desktop)
+>
+> **CLI / TUI:**
+>
+> ```
+> hermes model
+> # 1. Choose "Google (Google AI Ultra plan or Gemini API key)"
+> # 2. Select "Sign in with Google (AI Ultra)"
+> # 3. Complete sign-in in your system browser and approve consent
+> # 4. Hermes connects your Google AI Ultra plan and preselects Gemini 4 Hydrogen
+> ```
+>
+> Then start chatting:
+>
+> ```
+> hermes chat
+> ```
+>
+> **Hermes Desktop:**
+>
+> Open **Settings → Providers → Accounts** (or expand **Other providers** during onboarding) and select **Sign in with Google (AI Ultra)**. Your system browser opens Google's consent screen; after you approve access, Hermes displays your connected email under **Google AI Ultra plan** and shows **Using your Google AI Ultra plan** while active.
+>
+> HDCALLOUTSTARTNOTE
 
 Security and 7-Day Session Lifetime
 
@@ -73,75 +75,77 @@ Security and 7-Day Session Lifetime
 When Hermes runs on a remote Linux VM, cloud devbox, WSL environment, or container without a local browser, always initiate sign-in **from the remote machine itself**.
 
 > [!NOTE]
-
-Do not copy credentials from your laptop
-
-Never sign in on your laptop and `scp` or copy credential files to a remote VM. Sign-in credentials are cryptographically bound to the device where you enroll, so credentials copied from another machine are rejected by Google. Always start sign-in on the remote host.
-
-Choose either method below:
-
-#### Method A: SSH Port Forwarding (Recommended)
-
-1. On the remote host, start Google sign-in (`hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)**). Hermes binds a local loopback port (`127.0.0.1:<port>`) and prints the authorization URL and port number.
-2. In a separate terminal on your laptop, forward that exact port to the remote host:
-
-   ```
-   ssh -N -L <port>:127.0.0.1:<port> user@remote-vm
-   ```
-3. Open the printed authorization URL in your laptop's browser and approve consent. The `127.0.0.1:<port>` redirect tunnels over SSH to the remote VM, where Hermes completes the exchange locally.
-
-#### Method B: Manual Callback URL Paste
-
-If you cannot open an SSH tunnel (for example, in a web terminal or restricted network):
-
-1. Start Google sign-in on the remote host as above and copy the printed authorization URL.
-2. Open the URL in your local browser and approve consent.
-3. Your browser redirects to `http://127.0.0.1:<port>/...` and displays a connection-refused error page — this is expected because the listener is on the remote host.
-4. Copy the **full URL from your browser's address bar** (including the `?code=...&state=...` query parameters) and paste it into the remote terminal prompt. Hermes verifies `state` and completes sign-in on the remote host.
-
-### Release Models and Thinking Levels (Google AI Ultra plan)
-
-The **Google AI Ultra plan** path exposes four Gemini release model families (five model IDs). Each model family has its own supported `thinking_level` options and recommended default:
-
-| Model | Model ID | Supported `thinking_level` values | Default | Context Window & Allowance |
-| --- | --- | --- | --- | --- |
-| **Gemini 4 Hydrogen** *(default)* | `gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` | `high` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
-| **Gemini 4 Neon** | `gemini-4-neon` | `low`, `medium`, `high`, `xhigh` | `high` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
-| **Gemini 4 Carbon** | `gemini-4-carbon` | `low`, `medium`, `high` | `medium` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
-| **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | `minimal`, `low`, `medium`, `high` | `low` | 1,048,576 in / 65,536 out · Shared monthly allowance |
-| **Gemini Flash-Lite (Latest)** | `gemini-flash-lite-latest` | `minimal`, `low`, `medium`, `high` | `low` | 1,048,576 in / 65,536 out · Shared monthly allowance |
-
-Key details for these models:
-
-- **Default session model:** New sessions default to `Gemini 4 Hydrogen` (`gemini-4-hydrogen`) at `high`.
-- **Thinking-level scales:** `Gemini 4 Hydrogen` and `Gemini 4 Neon` use a four-level scale (`high` is balanced, `xhigh` is maximum reasoning; `minimal` is not supported). `Gemini 4 Carbon` uses a three-level scale (`medium` is balanced, `high` is maximum reasoning; `minimal` and `xhigh` are not supported). `Gemini 3.5 Flash-Lite` and `Gemini Flash-Lite (Latest)` support `minimal` (thinking off), `low` (default), `medium`, and `high` (`xhigh` is not supported).
-- **Background tasks:** Hermes routes lightweight background tasks (such as session titles and summaries) to Flash-Lite (`gemini-3.5-flash-lite` / `gemini-flash-lite-latest`), which uses less of your shared monthly allowance than larger Gemini 4 reasoning models.
-- **Capabilities:** Supports stateless streaming tool loops, signed reasoning step replay, inline multimodal inputs (images, PDFs, audio, and video), server-side `code_execution` and `url_context`, and automatic implicit prefix caching starting at 4,096 tokens. Features not supported on per-user quota (Google Search grounding, server-side Deep Research, File Search, image generation, and TTS) require a `Gemini API key`.
-
-### Monthly Allowance, Reset, and Fallbacks
-
-- **Pooled monthly allowance:** Your Google AI Ultra plan includes a separate monthly bonus allowance to try Gemini 4 models in Hermes Agent and other participating third-party apps. All supported Gemini release models draw from this single shared monthly pool, which is separate from the limits you receive in Google AI Studio or Antigravity.
-- **What counts toward your allowance:** Usage counts input tokens, cached input tokens (at a discounted rate), output tokens, and thought tokens. Larger reasoning models consume the allowance faster than smaller models. Remaining allowance cannot be queried ahead of time (there is no quota fuel gauge); limits surface when the shared monthly pool returns HTTP `429`.
-- **Rolling monthly reset:** Your monthly allowance refreshes automatically on a rolling monthly window per account rather than at midnight Pacific Time.
-- **When your monthly allowance is reached (`429`):**
-  - Hermes pauses all supported Gemini models on your Google Account cleanly without auto-retrying or silently switching providers.
-  - Hermes shows a reset countdown when Google provides reset timing and offers **`Use a Gemini API key`** ([Google AI Studio](https://aistudio.google.com/apikey); Google AI Ultra subscribers can also [claim monthly Gemini API credits in Google AI Studio](https://aistudio.google.com/learn/use-google-ai-plan-credits-in-ai-studio)) so you can continue without interruption.
-  - Because all supported Gemini models share one monthly pool, switching to another Gemini model will also return `429`. Monthly-allowance notices do not show an upgrade link; wait for reset or switch to a `Gemini API key`. See Google's [end-user guide](https://ai.dev/connect) for full plan-allowance details.
-- **Per-minute burst limits:** Short per-minute (RPM) burst limits apply per model family and are separate from your monthly allowance; Hermes backs off and retries them automatically without showing a monthly-allowance pause.
-- **Plan eligibility (`403` / `402`):** If your Google Account does not hold an active Google AI Ultra subscription (or your subscription lapses or downgrades during a 7-day grant), Hermes prompts you with **`Upgrade to Google AI Ultra`** (<https://ai.dev/ultra>) or **`Gemini API key`**.
-
-### Managing Your Account: Sign Out vs. Disconnect
-
-Hermes separates local sign-out from revoking Google Account access:
-
-| Action | CLI command | What it does |
-| --- | --- | --- |
-| **`Sign out on this device`** | `hermes auth logout google-ai-ultra` | Deletes the local tokens and device-bound signing key on this machine only. Other devices where you signed in stay connected. |
-| **`Disconnect Google Account`** | `hermes auth disconnect google-ai-ultra` | Revokes the grant with Google and deletes local credentials on this machine. |
-
-You can also inspect or revoke connected apps at any time in [Google Account Connections](https://myaccount.google.com/connections). Revocations made there take effect on the next token refresh.
-
-> [!NOTE]
+>
+> 
+>
+> Do not copy credentials from your laptop
+>
+> Never sign in on your laptop and `scp` or copy credential files to a remote VM. Sign-in credentials are cryptographically bound to the device where you enroll, so credentials copied from another machine are rejected by Google. Always start sign-in on the remote host.
+>
+> Choose either method below:
+>
+> #### Method A: SSH Port Forwarding (Recommended)
+>
+> 1. On the remote host, start Google sign-in (`hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)**). Hermes binds a local loopback port (`127.0.0.1:<port>`) and prints the authorization URL and port number.
+> 2. In a separate terminal on your laptop, forward that exact port to the remote host:
+>
+>    ```
+>    ssh -N -L <port>:127.0.0.1:<port> user@remote-vm
+>    ```
+> 3. Open the printed authorization URL in your laptop's browser and approve consent. The `127.0.0.1:<port>` redirect tunnels over SSH to the remote VM, where Hermes completes the exchange locally.
+>
+> #### Method B: Manual Callback URL Paste
+>
+> If you cannot open an SSH tunnel (for example, in a web terminal or restricted network):
+>
+> 1. Start Google sign-in on the remote host as above and copy the printed authorization URL.
+> 2. Open the URL in your local browser and approve consent.
+> 3. Your browser redirects to `http://127.0.0.1:<port>/...` and displays a connection-refused error page — this is expected because the listener is on the remote host.
+> 4. Copy the **full URL from your browser's address bar** (including the `?code=...&state=...` query parameters) and paste it into the remote terminal prompt. Hermes verifies `state` and completes sign-in on the remote host.
+>
+> ### Release Models and Thinking Levels (Google AI Ultra plan)
+>
+> The **Google AI Ultra plan** path exposes four Gemini release model families (five model IDs). Each model family has its own supported `thinking_level` options and recommended default:
+>
+> | Model | Model ID | Supported `thinking_level` values | Default | Context Window & Allowance |
+> | --- | --- | --- | --- | --- |
+> | **Gemini 4 Hydrogen** *(default)* | `gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` | `high` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
+> | **Gemini 4 Neon** | `gemini-4-neon` | `low`, `medium`, `high`, `xhigh` | `high` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
+> | **Gemini 4 Carbon** | `gemini-4-carbon` | `low`, `medium`, `high` | `medium` | 1,048,576 total (65,536 max out) · Shared monthly allowance |
+> | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | `minimal`, `low`, `medium`, `high` | `low` | 1,048,576 in / 65,536 out · Shared monthly allowance |
+> | **Gemini Flash-Lite (Latest)** | `gemini-flash-lite-latest` | `minimal`, `low`, `medium`, `high` | `low` | 1,048,576 in / 65,536 out · Shared monthly allowance |
+>
+> Key details for these models:
+>
+> - **Default session model:** New sessions default to `Gemini 4 Hydrogen` (`gemini-4-hydrogen`) at `high`.
+> - **Thinking-level scales:** `Gemini 4 Hydrogen` and `Gemini 4 Neon` use a four-level scale (`high` is balanced, `xhigh` is maximum reasoning; `minimal` is not supported). `Gemini 4 Carbon` uses a three-level scale (`medium` is balanced, `high` is maximum reasoning; `minimal` and `xhigh` are not supported). `Gemini 3.5 Flash-Lite` and `Gemini Flash-Lite (Latest)` support `minimal` (thinking off), `low` (default), `medium`, and `high` (`xhigh` is not supported).
+> - **Background tasks:** Hermes routes lightweight background tasks (such as session titles and summaries) to Flash-Lite (`gemini-3.5-flash-lite` / `gemini-flash-lite-latest`), which uses less of your shared monthly allowance than larger Gemini 4 reasoning models.
+> - **Capabilities:** Supports stateless streaming tool loops, signed reasoning step replay, inline multimodal inputs (images, PDFs, audio, and video), server-side `code_execution` and `url_context`, and automatic implicit prefix caching starting at 4,096 tokens. Features not supported on per-user quota (Google Search grounding, server-side Deep Research, File Search, image generation, and TTS) require a `Gemini API key`.
+>
+> ### Monthly Allowance, Reset, and Fallbacks
+>
+> - **Pooled monthly allowance:** Your Google AI Ultra plan includes a separate monthly bonus allowance to try Gemini 4 models in Hermes Agent and other participating third-party apps. All supported Gemini release models draw from this single shared monthly pool, which is separate from the limits you receive in Google AI Studio or Antigravity.
+> - **What counts toward your allowance:** Usage counts input tokens, cached input tokens (at a discounted rate), output tokens, and thought tokens. Larger reasoning models consume the allowance faster than smaller models. Remaining allowance cannot be queried ahead of time (there is no quota fuel gauge); limits surface when the shared monthly pool returns HTTP `429`.
+> - **Rolling monthly reset:** Your monthly allowance refreshes automatically on a rolling monthly window per account rather than at midnight Pacific Time.
+> - **When your monthly allowance is reached (`429`):**
+>   - Hermes pauses all supported Gemini models on your Google Account cleanly without auto-retrying or silently switching providers.
+>   - Hermes shows a reset countdown when Google provides reset timing and offers **`Use a Gemini API key`** ([Google AI Studio](https://aistudio.google.com/apikey); Google AI Ultra subscribers can also [claim monthly Gemini API credits in Google AI Studio](https://aistudio.google.com/learn/use-google-ai-plan-credits-in-ai-studio)) so you can continue without interruption.
+>   - Because all supported Gemini models share one monthly pool, switching to another Gemini model will also return `429`. Monthly-allowance notices do not show an upgrade link; wait for reset or switch to a `Gemini API key`. See Google's [end-user guide](https://ai.dev/connect) for full plan-allowance details.
+> - **Per-minute burst limits:** Short per-minute (RPM) burst limits apply per model family and are separate from your monthly allowance; Hermes backs off and retries them automatically without showing a monthly-allowance pause.
+> - **Plan eligibility (`403` / `402`):** If your Google Account does not hold an active Google AI Ultra subscription (or your subscription lapses or downgrades during a 7-day grant), Hermes prompts you with **`Upgrade to Google AI Ultra`** (<https://ai.dev/ultra>) or **`Gemini API key`**.
+>
+> ### Managing Your Account: Sign Out vs. Disconnect
+>
+> Hermes separates local sign-out from revoking Google Account access:
+>
+> | Action | CLI command | What it does |
+> | --- | --- | --- |
+> | **`Sign out on this device`** | `hermes auth logout google-ai-ultra` | Deletes the local tokens and device-bound signing key on this machine only. Other devices where you signed in stay connected. |
+> | **`Disconnect Google Account`** | `hermes auth disconnect google-ai-ultra` | Revokes the grant with Google and deletes local credentials on this machine. |
+>
+> You can also inspect or revoke connected apps at any time in [Google Account Connections](https://myaccount.google.com/connections). Revocations made there take effect on the next token refresh.
+>
+> HDCALLOUTSTARTNOTE
 
 Local data stays intact
 
@@ -164,61 +168,63 @@ Use a **Gemini API key** from Google AI Studio (or a Vertex AI express-mode key)
 - **Hermes installed** — no extra Python package is required for the native Gemini provider.
 
 > [!NOTE]
-
-Environment variable names
-
-Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` in `~/.hermes/.env`. Hermes checks both names for the `gemini` provider.
-
-### Quick Start (Gemini API key)
-
-```
-# Add your Gemini API key
-echo "GOOGLE_API_KEY=..." >> ~/.hermes/.env
-
-# Select Gemini as your provider
-hermes model
-# → Choose "Google (Google AI Ultra plan or Gemini API key)" → "Gemini API key"
-# → Hermes checks your key tier and shows Gemini models
-# → Select a model
-
-# Start chatting
-hermes chat
-```
-
-If you prefer editing `~/.hermes/config.yaml` directly, use the native Gemini API base URL:
-
-```
-model:
-  default: gemini-3.8-flash
-  provider: gemini
-  base_url: https://generativelanguage.googleapis.com/v1beta
-```
-
-And in `~/.hermes/.env`:
-
-```
-GOOGLE_API_KEY=...
-```
-
-### Native Gemini API
-
-The recommended endpoint is:
-
-```
-https://generativelanguage.googleapis.com/v1beta
-```
-
-Hermes detects this endpoint and uses its native Gemini adapter, translating its internal message and tool loop directly to Gemini's native schema (the [Interactions API](#interactions-api) for Gemini 3 and later, `generateContent` for older models):
-
-- `messages[]` → Gemini `contents[]`
-- system prompts → Gemini `systemInstruction`
-- tool schemas → Gemini `functionDeclarations`
-- tool results → Gemini `functionResponse` parts
-- streaming responses → stream chunks for the Hermes loop
-
-Tool parameter type arrays such as `"type": ["number", "null"]` are translated into Gemini's scalar type plus `nullable` form. Multi-type unions keep every alternative through `anyOf`, including nested properties and array items. This happens automatically with no MCP server or provider configuration change required.
-
-> [!NOTE]
+>
+> 
+>
+> Environment variable names
+>
+> Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` in `~/.hermes/.env`. Hermes checks both names for the `gemini` provider.
+>
+> ### Quick Start (Gemini API key)
+>
+> ```
+> # Add your Gemini API key
+> echo "GOOGLE_API_KEY=..." >> ~/.hermes/.env
+>
+> # Select Gemini as your provider
+> hermes model
+> # → Choose "Google (Google AI Ultra plan or Gemini API key)" → "Gemini API key"
+> # → Hermes checks your key tier and shows Gemini models
+> # → Select a model
+>
+> # Start chatting
+> hermes chat
+> ```
+>
+> If you prefer editing `~/.hermes/config.yaml` directly, use the native Gemini API base URL:
+>
+> ```
+> model:
+>   default: gemini-3.8-flash
+>   provider: gemini
+>   base_url: https://generativelanguage.googleapis.com/v1beta
+> ```
+>
+> And in `~/.hermes/.env`:
+>
+> ```
+> GOOGLE_API_KEY=...
+> ```
+>
+> ### Native Gemini API
+>
+> The recommended endpoint is:
+>
+> ```
+> https://generativelanguage.googleapis.com/v1beta
+> ```
+>
+> Hermes detects this endpoint and uses its native Gemini adapter, translating its internal message and tool loop directly to Gemini's native schema (the [Interactions API](#interactions-api) for Gemini 3 and later, `generateContent` for older models):
+>
+> - `messages[]` → Gemini `contents[]`
+> - system prompts → Gemini `systemInstruction`
+> - tool schemas → Gemini `functionDeclarations`
+> - tool results → Gemini `functionResponse` parts
+> - streaming responses → stream chunks for the Hermes loop
+>
+> Tool parameter type arrays such as `"type": ["number", "null"]` are translated into Gemini's scalar type plus `nullable` form. Multi-type unions keep every alternative through `anyOf`, including nested properties and array items. This happens automatically with no MCP server or provider configuration change required.
+>
+> HDCALLOUTSTARTNOTE
 
 Thought signatures on tool loops
 
@@ -268,27 +274,29 @@ Google issues `AQ.…`-prefixed keys for **both** Google AI Studio and Vertex AI
 Models served only in the `global` location (Gemini 4 Argon) are not reachable on the bare express host, which routes to `us-central1`. For those, set the base URL to the project-scoped form, `https://aiplatform.googleapis.com/v1beta1/projects/<project>/locations/global`, and Hermes completes it to `…/publishers/google` the same way.
 
 > [!NOTE]
-
-Upgrade note for existing express-key users
-
-Earlier Hermes releases detected the `AQ.` prefix and rerouted such keys to `aiplatform.googleapis.com` automatically, so the documented setup was "set `GEMINI_API_KEY` to the express key and leave `GEMINI_BASE_URL` unset". That automatic reroute is gone: with `GEMINI_BASE_URL` unset, every request — chat, `hermes doctor`, TTS — now goes to the AI Studio host and a Vertex express key gets `403 PERMISSION_DENIED` there. Add `GEMINI_BASE_URL=https://aiplatform.googleapis.com` to `~/.hermes/.env` (or set `base_url` on the provider) once and restart.
-
-### Available Models (Gemini API key)
-
-The `hermes model` picker shows Gemini models maintained in Hermes' provider registry. Common choices on a `Gemini API key` include:
-
-| Model | ID | Notes |
-| --- | --- | --- |
-| Gemini 4 Neon | `gemini-4-neon` | Gemini 4 model with 1M context window, 64K single-request output (long decode up to 1M), and an `xhigh` thinking level. Paid tier only |
-| Gemini 4 Hydrogen | `gemini-4-hydrogen` | Fast Gemini 4 model for everyday coding and agentic work; same window and long decode as Argon, plus an `xhigh` thinking level. Free and paid tiers |
-| Gemini 4 Carbon | `gemini-4-carbon` | Strongest reasoning model; spends more thinking per turn than Argon, with the same window, long decode and price. Paid tier only |
-| Gemini 4 Argon | `gemini-4-argon` | Flagship reasoning model; shared 1M input+output window, long decode up to 1M output tokens |
-| Gemini 3.8 Flash | `gemini-3.8-flash` | Recommended default Flash model for long-horizon agentic and coding work |
-| Gemini 3.7 Flash | `gemini-3.7-flash` | Balanced speed, capability, and multimodal understanding |
-| Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` | Reasoning, math, and coding model |
-| Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Fastest and lowest-cost option for lightweight tasks |
-
-> [!NOTE]
+>
+> 
+>
+> Upgrade note for existing express-key users
+>
+> Earlier Hermes releases detected the `AQ.` prefix and rerouted such keys to `aiplatform.googleapis.com` automatically, so the documented setup was "set `GEMINI_API_KEY` to the express key and leave `GEMINI_BASE_URL` unset". That automatic reroute is gone: with `GEMINI_BASE_URL` unset, every request — chat, `hermes doctor`, TTS — now goes to the AI Studio host and a Vertex express key gets `403 PERMISSION_DENIED` there. Add `GEMINI_BASE_URL=https://aiplatform.googleapis.com` to `~/.hermes/.env` (or set `base_url` on the provider) once and restart.
+>
+> ### Available Models (Gemini API key)
+>
+> The `hermes model` picker shows Gemini models maintained in Hermes' provider registry. Common choices on a `Gemini API key` include:
+>
+> | Model | ID | Notes |
+> | --- | --- | --- |
+> | Gemini 4 Neon | `gemini-4-neon` | Gemini 4 model with 1M context window, 64K single-request output (long decode up to 1M), and an `xhigh` thinking level. Paid tier only |
+> | Gemini 4 Hydrogen | `gemini-4-hydrogen` | Fast Gemini 4 model for everyday coding and agentic work; same window and long decode as Argon, plus an `xhigh` thinking level. Free and paid tiers |
+> | Gemini 4 Carbon | `gemini-4-carbon` | Strongest reasoning model; spends more thinking per turn than Argon, with the same window, long decode and price. Paid tier only |
+> | Gemini 4 Argon | `gemini-4-argon` | Flagship reasoning model; shared 1M input+output window, long decode up to 1M output tokens |
+> | Gemini 3.8 Flash | `gemini-3.8-flash` | Recommended default Flash model for long-horizon agentic and coding work |
+> | Gemini 3.7 Flash | `gemini-3.7-flash` | Balanced speed, capability, and multimodal understanding |
+> | Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` | Reasoning, math, and coding model |
+> | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Fastest and lowest-cost option for lightweight tasks |
+>
+> HDCALLOUTSTARTNOTE
 
 Gemini 2.5 Deprecation (December 1)
 
@@ -300,6 +308,8 @@ Google is deprecating the Gemini 2.5 chat models on **December 1**. If your `con
 Model availability changes over time. If a model disappears or is not enabled for your key, run `hermes model` again and pick one from the current list.
 
 > [!NOTE]
+>
+>
 
 Model IDs
 

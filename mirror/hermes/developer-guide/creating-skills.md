@@ -179,65 +179,67 @@ required_environment_variables:
 The user can skip setup and keep loading the skill. Hermes never exposes the raw secret value to the model. Gateway and messaging sessions show local setup guidance instead of collecting secrets in-band.
 
 > [!NOTE]
-
-Sandbox Passthrough
-
-When your skill is loaded, any declared `required_environment_variables` that are set are **automatically passed through** to `execute_code` and `terminal` sandboxes — including remote backends like Docker and Modal. Your skill's scripts can access `$TENOR_API_KEY` (or `os.environ["TENOR_API_KEY"]` in Python) without the user needing to configure anything extra. See [Environment Variable Passthrough](/docs/user-guide/security#environment-variable-passthrough) for details.
-
-Legacy `prerequisites.env_vars` remains supported as a backward-compatible alias.
-
-### Config Settings (config.yaml)
-
-Skills can declare non-secret settings that are stored in `config.yaml` under the `skills.config` namespace. Unlike environment variables (which are secrets stored in `.env`), config settings are for paths, preferences, and other non-sensitive values.
-
-```
-metadata:
-  hermes:
-    config:
-      - key: myplugin.path
-        description: Path to the plugin data directory
-        default: "~/myplugin-data"
-        prompt: Plugin data directory path
-      - key: myplugin.domain
-        description: Domain the plugin operates on
-        default: ""
-        prompt: Plugin domain (e.g., AI/ML research)
-```
-
-Each entry supports:
-
-- `key` (required) — dotpath for the setting (e.g., `myplugin.path`)
-- `description` (required) — explains what the setting controls
-- `default` (optional) — default value if the user doesn't configure it
-- `prompt` (optional) — prompt text shown during `hermes config migrate`; falls back to `description`
-
-**How it works:**
-
-1. **Storage:** Values are written to `config.yaml` under `skills.config.<key>`:
-
-   ```
-   skills:
-     config:
-       myplugin:
-         path: ~/my-data
-   ```
-2. **Discovery:** `hermes config migrate` scans all enabled skills, finds unconfigured settings, and prompts the user. Settings also appear in `hermes config show` under "Skill Settings."
-3. **Runtime injection:** When a skill loads, its config values are resolved and appended to the skill message:
-
-   ```
-   [Skill config (from ~/.hermes/config.yaml):
-     myplugin.path = /home/user/my-data
-   ]
-   ```
-
-   The agent sees the configured values without needing to read `config.yaml` itself.
-4. **Manual setup:** Users can also set values directly:
-
-   ```
-   hermes config set skills.config.myplugin.path ~/my-data
-   ```
-
-> [!NOTE]
+>
+> 
+>
+> Sandbox Passthrough
+>
+> When your skill is loaded, any declared `required_environment_variables` that are set are **automatically passed through** to `execute_code` and `terminal` sandboxes — including remote backends like Docker and Modal. Your skill's scripts can access `$TENOR_API_KEY` (or `os.environ["TENOR_API_KEY"]` in Python) without the user needing to configure anything extra. See [Environment Variable Passthrough](/docs/user-guide/security#environment-variable-passthrough) for details.
+>
+> Legacy `prerequisites.env_vars` remains supported as a backward-compatible alias.
+>
+> ### Config Settings (config.yaml)
+>
+> Skills can declare non-secret settings that are stored in `config.yaml` under the `skills.config` namespace. Unlike environment variables (which are secrets stored in `.env`), config settings are for paths, preferences, and other non-sensitive values.
+>
+> ```
+> metadata:
+>   hermes:
+>     config:
+>       - key: myplugin.path
+>         description: Path to the plugin data directory
+>         default: "~/myplugin-data"
+>         prompt: Plugin data directory path
+>       - key: myplugin.domain
+>         description: Domain the plugin operates on
+>         default: ""
+>         prompt: Plugin domain (e.g., AI/ML research)
+> ```
+>
+> Each entry supports:
+>
+> - `key` (required) — dotpath for the setting (e.g., `myplugin.path`)
+> - `description` (required) — explains what the setting controls
+> - `default` (optional) — default value if the user doesn't configure it
+> - `prompt` (optional) — prompt text shown during `hermes config migrate`; falls back to `description`
+>
+> **How it works:**
+>
+> 1. **Storage:** Values are written to `config.yaml` under `skills.config.<key>`:
+>
+>    ```
+>    skills:
+>      config:
+>        myplugin:
+>          path: ~/my-data
+>    ```
+> 2. **Discovery:** `hermes config migrate` scans all enabled skills, finds unconfigured settings, and prompts the user. Settings also appear in `hermes config show` under "Skill Settings."
+> 3. **Runtime injection:** When a skill loads, its config values are resolved and appended to the skill message:
+>
+>    ```
+>    [Skill config (from ~/.hermes/config.yaml):
+>      myplugin.path = /home/user/my-data
+>    ]
+>    ```
+>
+>    The agent sees the configured values without needing to read `config.yaml` itself.
+> 4. **Manual setup:** Users can also set values directly:
+>
+>    ```
+>    hermes config set skills.config.myplugin.path ~/my-data
+>    ```
+>
+> HDCALLOUTSTARTNOTE
 
 When to use which
 
@@ -267,6 +269,8 @@ When loaded, Hermes checks if these files exist. Missing files trigger `setup_ne
 - Available on **local** backend without any special handling
 
 > [!NOTE]
+>
+>
 
 When to use which
 

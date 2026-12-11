@@ -39,24 +39,26 @@ Every Telegram bot requires an API token issued by [@BotFather](https://t.me/Bot
 ```
 
 > [!NOTE]
-
-warning
-
-Keep your bot token secret. Anyone with this token can control your bot. If it leaks, revoke it immediately via `/revoke` in BotFather.
-
-## Step 2: Customize Your Bot (Optional)
-
-These BotFather commands improve the user experience. Message @BotFather and use:
-
-| Command | Purpose |
-| --- | --- |
-| `/setdescription` | The "What can this bot do?" text shown before a user starts chatting |
-| `/setabouttext` | Short text on the bot's profile page |
-| `/setuserpic` | Upload an avatar for your bot |
-| `/setcommands` | Define the command menu (the `/` button in chat) |
-| `/setprivacy` | Control whether the bot sees all group messages (see Step 3) |
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> Keep your bot token secret. Anyone with this token can control your bot. If it leaks, revoke it immediately via `/revoke` in BotFather.
+>
+> ## Step 2: Customize Your Bot (Optional)
+>
+> These BotFather commands improve the user experience. Message @BotFather and use:
+>
+> | Command | Purpose |
+> | --- | --- |
+> | `/setdescription` | The "What can this bot do?" text shown before a user starts chatting |
+> | `/setabouttext` | Short text on the bot's profile page |
+> | `/setuserpic` | Upload an avatar for your bot |
+> | `/setcommands` | Define the command menu (the `/` button in chat) |
+> | `/setprivacy` | Control whether the bot sees all group messages (see Step 3) |
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -273,12 +275,14 @@ Telegram bots have a **privacy mode** that is **enabled by default**. This is th
 4. Go to **Bot Settings → Group Privacy → Turn off**
 
 > [!NOTE]
-
-warning
-
-**You must remove and re-add the bot to any group** after changing the privacy setting. Telegram caches the privacy state when a bot joins a group, and it will not update until the bot is removed and re-added.
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> **You must remove and re-add the bot to any group** after changing the privacy setting. Telegram caches the privacy state when a bot joins a group, and it will not update until the bot is removed and re-added.
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -494,128 +498,130 @@ TELEGRAM_HOME_CHANNEL_NAME="My Notes"
 ```
 
 > [!NOTE]
-
-tip
-
-Group chat IDs are negative numbers (e.g., `-1001234567890`). Your personal DM chat ID is the same as your user ID.
-An `@username` works only for a public channel or supergroup: Telegram answers "Chat not found" for a person's handle, so use the numeric ID for a DM home.
-
-### Cron deliveries in topic mode
-
-If you have topic mode enabled in your bot DM, cron messages delivered to the root chat land in the system-only lobby — replying there opens no session and you see the "main chat is reserved for system commands" notice. Create a dedicated forum topic (e.g. `Cron`) and set:
-
-```
-TELEGRAM_CRON_THREAD_ID=<topic_thread_id>
-```
-
-`TELEGRAM_CRON_THREAD_ID` overrides `TELEGRAM_HOME_CHANNEL_THREAD_ID` for cron deliveries only. Replies in that topic continue the topic's existing session.
-
-## Shared Contacts and Locations
-
-A contact card or location pin you share with the bot reaches the agent as a short text block (name, phone number and vCard for a contact; coordinates and venue for a location), so the agent can act on it.
-
-A **live location** reaches the agent once, when you start sharing it. Telegram then refreshes the position every few seconds to a minute, for as long as the share runs. A refresh becomes a new message to the agent only after you have moved about 75 m from the last position it was told about, or after 15 minutes at the same spot. GPS jitter while you stand still never starts a turn. A static pin (or a venue) always reaches the agent, even when you send the same spot twice.
-
-## Stickers
-
-A static sticker reaches the agent as a short text note: its emoji, its pack name, and a one-to-two-sentence description written by your vision model (`auxiliary.vision`, which defaults to the main model). The description is cached per sticker (by Telegram's `file_unique_id`) in `sticker_cache.json` under the agent's Hermes home, so sending the same sticker again costs no vision call. If the vision call fails, the note falls back to the emoji alone. Animated and video stickers are not analyzed: the agent gets a note with their emoji only.
-
-## Voice Messages
-
-### Incoming Voice (Speech-to-Text)
-
-Voice messages you send on Telegram are automatically transcribed by Hermes's configured STT provider and injected as text into the conversation.
-
-- `local` uses `faster-whisper` on the machine running Hermes — no API key required
-- `groq` uses Groq Whisper and requires `GROQ_API_KEY`
-- `openai` uses OpenAI Whisper and requires `VOICE_TOOLS_OPENAI_KEY`
-
-#### Skipping STT: pass the raw audio file to the agent
-
-If you'd rather have the **agent itself** handle audio — for diarization, a custom transcription tool, or just archiving the recording — set `stt.enabled: false` in `~/.hermes/config.yaml`:
-
-```
-stt:
-  enabled: false
-```
-
-With STT disabled, the gateway still downloads the voice/audio attachment into Hermes's audio cache, but **does not transcribe it**. The agent receives the message with a marker like:
-
-```
-[The user sent a voice message: /home/<user>/.hermes/cache/audio/<hash>.ogg]
-```
-
-Your tools or skills can then read that path directly (e.g., hand it off to a local diarization pipeline, a richer transcription model, or upload it to long-term storage). The file extension reflects the original format Telegram delivered (`.ogg` for voice notes, `.mp3`/`.m4a`/etc. for audio attachments).
-
-This pairs naturally with the [local Bot API server](#large-files-20mb-via-local-bot-api-server) section below, which lifts Telegram's 20MB getFile ceiling to 2GB — useful when the recordings you want to process are longer than a couple of minutes.
-
-### Outgoing Voice (Text-to-Speech)
-
-When the agent generates audio via TTS, it's delivered as native Telegram **voice bubbles** — the round, inline-playable kind.
-
-- **OpenAI and ElevenLabs** produce Opus natively — no extra setup needed
-- **Edge TTS** (the default free provider) outputs MP3 and requires **ffmpeg** to convert to Opus:
-
-```
-# Ubuntu/Debian
-sudo apt install ffmpeg
-
-# macOS
-brew install ffmpeg
-```
-
-Without ffmpeg, Edge TTS audio is sent as a regular audio file (still playable, but uses the rectangular player instead of a voice bubble).
-
-MP3 and M4A files go out as Telegram audio tracks. Their captions get the same markdown formatting as voice notes. With ffmpeg installed, the file's own artist and title tags and its embedded cover art also fill in the performer, track name and album art in Telegram's music player.
-
-Configure the TTS provider in your `config.yaml` under the `tts.provider` key.
-
-## Large Files (>20MB) via Local Bot API Server
-
-Telegram's **public** Bot API caps `getFile` downloads at **20 MB**, so any voice note, audio file, video, or document larger than that is silently rejected by Hermes with a "too large" reply. The documented way around this is to run a **local** [telegram-bot-api](https://github.com/tdlib/telegram-bot-api) daemon — the same server software Telegram uses, but running on your network. A local server raises the file ceiling to **2 GB** and Hermes auto-lifts its own internal cap when it sees a custom `base_url` configured.
-
-This unlocks workflows like:
-
-- Sending long voice memos (45-minute meetings, podcasts) to the bot
-- Uploading large videos for vision-tool processing
-- Archiving raw audio for offline pipelines like diarization, alignment, or training data
-
-### Step 1: Obtain Telegram API credentials
-
-The local server talks directly to Telegram's MTProto layer (not the public Bot API), so it needs **MTProto credentials**:
-
-1. Visit [my.telegram.org/apps](https://my.telegram.org/apps) and sign in with your Telegram account.
-2. Create a new application (any name and short description will do).
-3. Copy the `api_id` and `api_hash` — both are required.
-
-### Step 2: Run the telegram-bot-api server
-
-The community-maintained [`aiogram/telegram-bot-api`](https://hub.docker.com/r/aiogram/telegram-bot-api) Docker image is the easiest path. A minimal `docker-compose.yaml` (use `--local` mode to enable the higher limits):
-
-```
-services:
-  tg-bot-api:
-    image: aiogram/telegram-bot-api:latest
-    container_name: tg-bot-api
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8081:8081"   # bind to loopback only; see security note
-    environment:
-      TELEGRAM_API_ID: "12345"           # your api_id from Step 1
-      TELEGRAM_API_HASH: "abcdef..."     # your api_hash from Step 1
-      TELEGRAM_LOCAL: "1"                # enable --local mode (raises 20MB → 2GB)
-    volumes:
-      - ./tg-bot-api-data:/var/lib/telegram-bot-api
-```
-
-Bring it up:
-
-```
-docker compose up -d tg-bot-api
-docker logs --tail 20 tg-bot-api
-```
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Group chat IDs are negative numbers (e.g., `-1001234567890`). Your personal DM chat ID is the same as your user ID.
+> An `@username` works only for a public channel or supergroup: Telegram answers "Chat not found" for a person's handle, so use the numeric ID for a DM home.
+>
+> ### Cron deliveries in topic mode
+>
+> If you have topic mode enabled in your bot DM, cron messages delivered to the root chat land in the system-only lobby — replying there opens no session and you see the "main chat is reserved for system commands" notice. Create a dedicated forum topic (e.g. `Cron`) and set:
+>
+> ```
+> TELEGRAM_CRON_THREAD_ID=<topic_thread_id>
+> ```
+>
+> `TELEGRAM_CRON_THREAD_ID` overrides `TELEGRAM_HOME_CHANNEL_THREAD_ID` for cron deliveries only. Replies in that topic continue the topic's existing session.
+>
+> ## Shared Contacts and Locations
+>
+> A contact card or location pin you share with the bot reaches the agent as a short text block (name, phone number and vCard for a contact; coordinates and venue for a location), so the agent can act on it.
+>
+> A **live location** reaches the agent once, when you start sharing it. Telegram then refreshes the position every few seconds to a minute, for as long as the share runs. A refresh becomes a new message to the agent only after you have moved about 75 m from the last position it was told about, or after 15 minutes at the same spot. GPS jitter while you stand still never starts a turn. A static pin (or a venue) always reaches the agent, even when you send the same spot twice.
+>
+> ## Stickers
+>
+> A static sticker reaches the agent as a short text note: its emoji, its pack name, and a one-to-two-sentence description written by your vision model (`auxiliary.vision`, which defaults to the main model). The description is cached per sticker (by Telegram's `file_unique_id`) in `sticker_cache.json` under the agent's Hermes home, so sending the same sticker again costs no vision call. If the vision call fails, the note falls back to the emoji alone. Animated and video stickers are not analyzed: the agent gets a note with their emoji only.
+>
+> ## Voice Messages
+>
+> ### Incoming Voice (Speech-to-Text)
+>
+> Voice messages you send on Telegram are automatically transcribed by Hermes's configured STT provider and injected as text into the conversation.
+>
+> - `local` uses `faster-whisper` on the machine running Hermes — no API key required
+> - `groq` uses Groq Whisper and requires `GROQ_API_KEY`
+> - `openai` uses OpenAI Whisper and requires `VOICE_TOOLS_OPENAI_KEY`
+>
+> #### Skipping STT: pass the raw audio file to the agent
+>
+> If you'd rather have the **agent itself** handle audio — for diarization, a custom transcription tool, or just archiving the recording — set `stt.enabled: false` in `~/.hermes/config.yaml`:
+>
+> ```
+> stt:
+>   enabled: false
+> ```
+>
+> With STT disabled, the gateway still downloads the voice/audio attachment into Hermes's audio cache, but **does not transcribe it**. The agent receives the message with a marker like:
+>
+> ```
+> [The user sent a voice message: /home/<user>/.hermes/cache/audio/<hash>.ogg]
+> ```
+>
+> Your tools or skills can then read that path directly (e.g., hand it off to a local diarization pipeline, a richer transcription model, or upload it to long-term storage). The file extension reflects the original format Telegram delivered (`.ogg` for voice notes, `.mp3`/`.m4a`/etc. for audio attachments).
+>
+> This pairs naturally with the [local Bot API server](#large-files-20mb-via-local-bot-api-server) section below, which lifts Telegram's 20MB getFile ceiling to 2GB — useful when the recordings you want to process are longer than a couple of minutes.
+>
+> ### Outgoing Voice (Text-to-Speech)
+>
+> When the agent generates audio via TTS, it's delivered as native Telegram **voice bubbles** — the round, inline-playable kind.
+>
+> - **OpenAI and ElevenLabs** produce Opus natively — no extra setup needed
+> - **Edge TTS** (the default free provider) outputs MP3 and requires **ffmpeg** to convert to Opus:
+>
+> ```
+> # Ubuntu/Debian
+> sudo apt install ffmpeg
+>
+> # macOS
+> brew install ffmpeg
+> ```
+>
+> Without ffmpeg, Edge TTS audio is sent as a regular audio file (still playable, but uses the rectangular player instead of a voice bubble).
+>
+> MP3 and M4A files go out as Telegram audio tracks. Their captions get the same markdown formatting as voice notes. With ffmpeg installed, the file's own artist and title tags and its embedded cover art also fill in the performer, track name and album art in Telegram's music player.
+>
+> Configure the TTS provider in your `config.yaml` under the `tts.provider` key.
+>
+> ## Large Files (>20MB) via Local Bot API Server
+>
+> Telegram's **public** Bot API caps `getFile` downloads at **20 MB**, so any voice note, audio file, video, or document larger than that is silently rejected by Hermes with a "too large" reply. The documented way around this is to run a **local** [telegram-bot-api](https://github.com/tdlib/telegram-bot-api) daemon — the same server software Telegram uses, but running on your network. A local server raises the file ceiling to **2 GB** and Hermes auto-lifts its own internal cap when it sees a custom `base_url` configured.
+>
+> This unlocks workflows like:
+>
+> - Sending long voice memos (45-minute meetings, podcasts) to the bot
+> - Uploading large videos for vision-tool processing
+> - Archiving raw audio for offline pipelines like diarization, alignment, or training data
+>
+> ### Step 1: Obtain Telegram API credentials
+>
+> The local server talks directly to Telegram's MTProto layer (not the public Bot API), so it needs **MTProto credentials**:
+>
+> 1. Visit [my.telegram.org/apps](https://my.telegram.org/apps) and sign in with your Telegram account.
+> 2. Create a new application (any name and short description will do).
+> 3. Copy the `api_id` and `api_hash` — both are required.
+>
+> ### Step 2: Run the telegram-bot-api server
+>
+> The community-maintained [`aiogram/telegram-bot-api`](https://hub.docker.com/r/aiogram/telegram-bot-api) Docker image is the easiest path. A minimal `docker-compose.yaml` (use `--local` mode to enable the higher limits):
+>
+> ```
+> services:
+>   tg-bot-api:
+>     image: aiogram/telegram-bot-api:latest
+>     container_name: tg-bot-api
+>     restart: unless-stopped
+>     ports:
+>       - "127.0.0.1:8081:8081"   # bind to loopback only; see security note
+>     environment:
+>       TELEGRAM_API_ID: "12345"           # your api_id from Step 1
+>       TELEGRAM_API_HASH: "abcdef..."     # your api_hash from Step 1
+>       TELEGRAM_LOCAL: "1"                # enable --local mode (raises 20MB → 2GB)
+>     volumes:
+>       - ./tg-bot-api-data:/var/lib/telegram-bot-api
+> ```
+>
+> Bring it up:
+>
+> ```
+> docker compose up -d tg-bot-api
+> docker logs --tail 20 tg-bot-api
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 Security
 
@@ -654,240 +660,242 @@ platforms:
 ```
 
 > [!NOTE]
-
-Use `platforms.telegram.extra`, not `telegram.extra`
-
-At the moment only the `platforms.<name>.extra` form is deep-merged into the platform config. Keys placed directly under a top-level `telegram.extra` block are silently dropped.
-
-When `base_url` is set, Hermes:
-
-- Builds the python-telegram-bot client against the local server. A bare server URL (`http://127.0.0.1:8081`) gets the Bot API's `/bot` path (and `/file/bot` for `base_file_url`) appended; a URL with any path of its own (`…/bot`, a reverse proxy's `/telegram/`) is used as written
-- Auto-lifts its internal document/audio size cap from 20 MB → 2 GB
-- Reports the active limit in the "too large" error message (`Maximum: 2048 MB.`) so it's obvious which mode you're in
-- Sends through the same server outside the gateway too: `hermes send`, the `send_message` tool and cron deliveries that fall back to the standalone sender
-
-Restart the gateway and look for a confirmation log line:
-
-```
-hermes gateway restart
-grep -E "Using custom Telegram base_url|Using Telegram local_mode" ~/.hermes/logs/gateway.log | tail
-```
-
-### Step 5: `local_mode` — file access on disk
-
-The local server has **two ways** to deliver files:
-
-1. **Without `--local`** (the default): files are served over HTTP at `/file/bot<TOKEN>/<path>`, same as the public Bot API. The 20MB ceiling stays in effect. Useful as a network-fix only (e.g. when `api.telegram.org` is unreachable but you can self-host); not what you want for the size lift.
-2. **With `--local`** (set via `TELEGRAM_LOCAL=1` above): files are written to the server's filesystem and the `getFile` response returns an **absolute path** instead of an HTTP URL. The 20MB ceiling is lifted. Hermes must then read the bytes **from disk**, not over HTTP.
-
-To make the disk-read path work, set `local_mode: true` in the config above **and** make sure the Hermes process can read the path the server returns. Two scenarios:
-
-- **Same machine** — telegram-bot-api and Hermes run on the same host. Bind-mount the data volume to a directory that Hermes can read (e.g., `/var/lib/telegram-bot-api`), and make sure the file ownership matches. The container drops privileges to its internal `telegram-bot-api` user (uid varies by image); the simplest fix is to add `user: "<UID>:<GID>"` to the compose service so files are owned by a uid Hermes already runs as.
-- **Different machines** — the bot server runs on one host (e.g., a NAS, a separate VM) and Hermes on another. The server's data directory must be shared with the Hermes machine at the **same absolute path** the server reports (typically `/var/lib/telegram-bot-api`). NFS works well for this; CIFS/SMB with `uid=` mount remapping is friendlier if you don't want to deal with uid mismatches at the filesystem level.
-
-If `local_mode: true` is set but Hermes can't `stat` the returned file path (permissions or wrong mount), python-telegram-bot silently falls back to an HTTP `getFile` against the local server — which in `--local` mode responds with `404 Not Found`. The symptom shows up in `gateway.log` as:
-
-```
-[Telegram] Failed to cache voice: Not Found
-telegram.error.InvalidToken: Not Found
-```
-
-If you see that, the cap-lift is working but the file-share isn't. Verify `ls -la /var/lib/telegram-bot-api/<TOKEN>/voice/` from the Hermes host as the user the gateway runs as, and confirm a single file is `cat`-able without a permission error.
-
-**Storage mounted at a different path.** When Hermes runs in another container or on another host and the server's data directory is mounted somewhere else (for example the compose file's `./tg-bot-api-data`), tell Hermes where it is:
-
-```
-platforms:
-  telegram:
-    extra:
-      local_mode: true
-      local_bot_api_root: "/home/me/tg-bot-api-data"   # the host path of the server's /var/lib/telegram-bot-api
-```
-
-The server reports its own path (`/var/lib/telegram-bot-api/<TOKEN>/videos/file_7.MOV`, sometimes behind `base_file_url`). Hermes takes the part after the token directory and reads `<local_bot_api_root>/<TOKEN>/videos/file_7.MOV`, or `<local_bot_api_root>/videos/file_7.MOV` when you mounted the token directory itself. That is two file checks with no directory scan, and a path containing `..` is never followed. If neither file exists, the normal download runs as before.
-
-### Step 6: Test it
-
-Send the bot a voice note or audio file that's bigger than 20 MB. Tail the gateway log:
-
-```
-tail -f ~/.hermes/logs/gateway.log | grep -iE "telegram|cache"
-```
-
-You should see a `[Telegram] Cached user voice at /home/<user>/.hermes/cache/audio/...` line and **no** "too large" rejection. Combined with `stt.enabled: false` (above), the path to the original audio file then lands in the agent's inbound message for downstream processing.
-
-## Group Chat Usage
-
-Hermes Agent works in Telegram group chats with a few considerations:
-
-- **Privacy mode** determines what messages the bot can see (see [Step 3](#step-3-privacy-mode-critical-for-groups))
-- `TELEGRAM_ALLOWED_USERS` still applies — only authorized users can trigger the bot, even in groups
-- You can keep the bot from responding to ordinary group chatter with `telegram.require_mention: true`
-- With `telegram.require_mention: true`, group messages are accepted when they are:
-  - replies to one of the bot's messages
-  - `@botusername` mentions
-  - `/command@botusername` (Telegram's bot-menu command form that includes the bot name)
-  - matches for one of your configured regex wake words in `telegram.mention_patterns`
-- In groups with multiple Hermes bots, `telegram.exclusive_bot_mentions` keeps routing deterministic. When a message is addressed to one or more Telegram bot usernames, only the mentioned bots' agents process it; other Hermes bots ignore it before reply and wake-word fallbacks run (and log one `Skipping message ... addressed to other bot(s)` line). A message is addressed to another bot only when it starts with that bot's handle (`@OtherBot do this`, `@BotA @BotB: compare`, `/status@OtherBot`). A handle later in the text, as in `the shop has its own bot now (@ShopBot)`, only talks about that bot and does not silence this one. This bot's own handle anywhere still wins unless an opening command, optionally after this bot's address, explicitly targets another bot. Enabled by default.
-- Renaming the bot's `@username` in BotFather is picked up automatically — Hermes follows the new handle for mention routing without a gateway restart. Collectible (Fragment) usernames that don't end in `bot` are supported too.
-- Use `telegram.ignored_threads` to keep Hermes silent in specific Telegram forum topics, even when the group would otherwise allow free responses or mention-triggered replies
-- Use `telegram.allowed_topics` as a forum-topic whitelist — when set, Hermes ignores messages from any other group/forum topic and logs the first drop per chat/topic at INFO (DMs are never filtered). Telegram's General topic, and any group message without a `message_thread_id`, is normalized to topic ID `1`. Whitelist evaluation runs before `ignored_threads`.
-- Use `telegram.free_response_chats` / `telegram.free_response_topics` to bypass `require_mention` for a whole chat or a single forum topic only.
-- If `telegram.require_mention` is left unset or false, Hermes keeps the previous open-group behavior and responds to normal group messages it can see
-
-### Letting the bot stay silent in a group
-
-A bot that reads every group message can answer exactly `[SILENT]` (or another [silence token](/docs/user-guide/messaging#intentional-silence-tokens)) when a message doesn't need it. Whether that silence stands depends on who the message addresses:
-
-| Group message | Bare silence token |
-| --- | --- |
-| Mentions the bot, replies to it, matches `mention_patterns`, or is a `/command` | Replaced by a short notice, so a question to the bot never vanishes |
-| Replies to another member, or opens by @mentioning someone else | Stays silent |
-| Any other message without a `?` | Stays silent |
-| Any other message with a `?` (it may be a question for the bot) | Replaced by the notice |
-
-A message still gets the notice while the bot's own identity is unknown, or when it replies to a message whose author is unknown or that was posted as a chat (a linked channel's post, an anonymous admin). A voice note, video note or audio file without a caption also gets the notice, because its words are not in the message text. A forum topic's root message is not a reply to another member.
-
-### Multiple Hermes bots in one group
-
-If you run several Hermes agents in the same Telegram group, create one Telegram bot token per agent and start one gateway per agent. Do not reuse the same bot token in multiple running gateways; Telegram will reject concurrent polling for the same token.
-
-Recommended group config:
-
-```
-telegram:
-  require_mention: true
-  exclusive_bot_mentions: true
-  mention_patterns: []
-```
-
-With this setup, a group message like `@research_bot @ops_bot summarize this` is processed by `research_bot` and `ops_bot` only. Other Hermes bots in the group stay silent, even if the message is a reply to one of their earlier messages or would otherwise match a shared wake word.
-
-Two Hermes bots that answer each other's quote-replies can still loop forever with `TELEGRAM_ALLOW_BOTS=all`, because a reply to the bot always passes the `require_mention` gate. Setting `telegram.bots_require_mention: true` (env `TELEGRAM_BOTS_REQUIRE_MENTION`) closes that path: a message from another bot only triggers a response when it explicitly `@mentions` this bot, while human replies keep working unchanged. This also holds in `free_response_chats` / `free_response_topics`: those let *humans* trigger Hermes without a mention, but another bot must still `@mention` it explicitly.
-
-A bot-to-bot loop guard also meters every chat where bot-authored messages are admitted (`TELEGRAM_ALLOW_BOTS` set to `mentions` or `all`). Once 20 bot messages land in one chat inside 5 minutes, further bot messages in that chat are dropped for 10 minutes and one warning is logged; human messages are never counted or dropped. Settings live in `config.yaml`:
-
-```
-gateway:
-  bot_loop_guard:
-    enabled: true        # false turns the guard off
-    max_events: 20       # bot messages per chat per window
-    window_seconds: 300
-    cooldown_seconds: 600
-```
-
-A legitimate high-volume bot posting more than 20 messages into one chat in 5 minutes trips the guard too; raise `max_events` for that gateway.
-
-The same block also ends a bot-to-bot exchange long before that budget. Your message starts an exchange. After it, each bot message is one hop, and past `max_hops` (default 4) further bot messages start no turn. A bot repeating the same text in one exchange counts once. With `bot_replies_expect_reply: false` (the default), Hermes does not answer a bot that is answering Hermes's own reply. Hermes also never sends its runtime notices to a bot: busy and interrupt acknowledgements, progress and status lines, the "not processed" and retry hints, and model-fallback notices. A bot gets only the model's reply.
-
-```
-gateway:
-  bot_loop_guard:
-    max_hops: 4
-    bot_replies_expect_reply: false
-```
-
-Group conversation text and media captions keep every mention when the message names other participants too (`@research_bot , @ops_bot are you both listening?` reaches `research_bot` verbatim); when this bot is the only one addressed, its own handle is still stripped so short answers such as `@hermes_bot 2` keep working. Group turns also carry the bot's own Telegram username in the per-channel context so the model can tell which retained mentions are for it. Slash commands still use the normal command-trigger cleanup.
-
-Set `exclusive_bot_mentions: false` only for legacy groups where explicit mentions should not override reply and wake-word triggers.
-
-To operate several agents, run the gateway command once per agent. For example:
-
-```
-# default profile
-hermes gateway start
-hermes gateway status
-hermes gateway stop
-
-# named profiles
-hermes -p research gateway start
-hermes -p research gateway status
-hermes -p research gateway stop
-```
-
-For a small fixed fleet, use a shell loop or script that calls `hermes gateway <action>` for the default agent and `hermes -p <profile> gateway <action>` for each named agent. This is more reliable than assuming a single process-level command controls every named agent on every service manager.
-
-### Troubleshooting: works in DMs but not groups
-
-If the bot responds in a private chat but stays silent in a group, check these
-gates in order:
-
-1. **Telegram delivery:** turn off BotFather privacy mode, promote the bot to
-   admin, or mention the bot directly. Hermes cannot respond to group messages
-   that Telegram never delivers to the bot.
-2. **Rejoin after changing privacy:** remove the bot from the group and add it
-   again after changing BotFather privacy settings. Telegram may keep the old
-   delivery behavior for existing memberships.
-3. **Hermes authorization:** make sure the sender is listed in
-   `TELEGRAM_ALLOWED_USERS` or `TELEGRAM_GROUP_ALLOWED_USERS`, or allow the
-   group chat with `TELEGRAM_GROUP_ALLOWED_CHATS`.
-4. **Mention filters:** if `telegram.require_mention: true` is set, normal
-   group chatter is ignored unless the message is a slash command, reply to the
-   bot, `@botusername` mention, or configured `mention_patterns` match.
-5. **Multi-bot routing:** if a group contains several bots, make sure each
-   Hermes agent uses a unique bot token and keep `exclusive_bot_mentions`
-   enabled unless you intentionally want legacy shared-trigger behavior.
-
-Negative chat IDs are normal for Telegram groups and supergroups. If you use
-chat-scoped authorization, put those IDs in `TELEGRAM_GROUP_ALLOWED_CHATS`, not
-the sender-user allowlist.
-
-### Example group trigger configuration
-
-Add this to `~/.hermes/config.yaml`:
-
-```
-telegram:
-  require_mention: true
-  exclusive_bot_mentions: true
-  mention_patterns:
-    - "^\\s*chompy\\b"
-  ignored_threads:
-    - 31
-    - "42"
-```
-
-This example allows all the usual direct triggers plus messages that begin with `chompy`, even if they do not use an `@mention`.
-Messages in Telegram topics `31` and `42` are always ignored before the mention and free-response checks run.
-
-### Notes on `mention_patterns`
-
-- Patterns use Python regular expressions
-- Matching is case-insensitive
-- Patterns are checked against both text messages and media captions
-- A captionless voice note has no text, so it can only wake the bot by reply or @mention. Set
-  `voice_mention_patterns: true` to transcribe such a group voice note first and match these patterns
-  against what was said. It is off by default because every unaddressed voice note in the group then
-  goes to your speech-to-text provider. The turn reuses that transcript (one STT call)
-- Invalid regex patterns are ignored with a warning in the gateway logs rather than crashing the bot
-- If you want a pattern to match only at the start of a message, anchor it with `^`
-
-## Private Chat Topics (Bot API 9.4)
-
-Telegram Bot API 9.4 (February 2026) introduced **Private Chat Topics** — bots can create forum-style topic threads directly in 1-on-1 DM chats, no supergroup needed. This lets you run multiple isolated workspaces within your existing DM with Hermes.
-
-### Use case
-
-If you work on several long-running projects, topics keep their context separate:
-
-- **Topic "Website"** — work on your production web service
-- **Topic "Research"** — literature review and paper exploration
-- **Topic "General"** — miscellaneous tasks and quick questions
-
-Each topic gets its own conversation session, history, and context — completely isolated from the others.
-
-With BotFather **Threaded Mode** on, Telegram also stamps a thread id on ordinary DM messages (a reply inside a thread, or a client that opens a new thread per question), and by default each of those threads is its own session too. If one DM keeps fanning out into parallel sessions you didn't ask for, set `platforms.telegram.extra.dm_threads: shared`: the whole DM becomes one session (one history, one turn at a time), and replies still go back to the thread each message came from. Topics declared in `extra.dm_topics` and `/topic` multi-session lanes stay isolated either way. The default, `per_thread`, keeps one session per thread; any other value logs a warning and is treated as `per_thread`.
-
-```
-platforms:
-  telegram:
-    extra:
-      dm_threads: shared   # per_thread (default) | shared
-```
-
-### Configuration
-
-> [!NOTE]
+>
+> 
+>
+> Use `platforms.telegram.extra`, not `telegram.extra`
+>
+> At the moment only the `platforms.<name>.extra` form is deep-merged into the platform config. Keys placed directly under a top-level `telegram.extra` block are silently dropped.
+>
+> When `base_url` is set, Hermes:
+>
+> - Builds the python-telegram-bot client against the local server. A bare server URL (`http://127.0.0.1:8081`) gets the Bot API's `/bot` path (and `/file/bot` for `base_file_url`) appended; a URL with any path of its own (`…/bot`, a reverse proxy's `/telegram/`) is used as written
+> - Auto-lifts its internal document/audio size cap from 20 MB → 2 GB
+> - Reports the active limit in the "too large" error message (`Maximum: 2048 MB.`) so it's obvious which mode you're in
+> - Sends through the same server outside the gateway too: `hermes send`, the `send_message` tool and cron deliveries that fall back to the standalone sender
+>
+> Restart the gateway and look for a confirmation log line:
+>
+> ```
+> hermes gateway restart
+> grep -E "Using custom Telegram base_url|Using Telegram local_mode" ~/.hermes/logs/gateway.log | tail
+> ```
+>
+> ### Step 5: `local_mode` — file access on disk
+>
+> The local server has **two ways** to deliver files:
+>
+> 1. **Without `--local`** (the default): files are served over HTTP at `/file/bot<TOKEN>/<path>`, same as the public Bot API. The 20MB ceiling stays in effect. Useful as a network-fix only (e.g. when `api.telegram.org` is unreachable but you can self-host); not what you want for the size lift.
+> 2. **With `--local`** (set via `TELEGRAM_LOCAL=1` above): files are written to the server's filesystem and the `getFile` response returns an **absolute path** instead of an HTTP URL. The 20MB ceiling is lifted. Hermes must then read the bytes **from disk**, not over HTTP.
+>
+> To make the disk-read path work, set `local_mode: true` in the config above **and** make sure the Hermes process can read the path the server returns. Two scenarios:
+>
+> - **Same machine** — telegram-bot-api and Hermes run on the same host. Bind-mount the data volume to a directory that Hermes can read (e.g., `/var/lib/telegram-bot-api`), and make sure the file ownership matches. The container drops privileges to its internal `telegram-bot-api` user (uid varies by image); the simplest fix is to add `user: "<UID>:<GID>"` to the compose service so files are owned by a uid Hermes already runs as.
+> - **Different machines** — the bot server runs on one host (e.g., a NAS, a separate VM) and Hermes on another. The server's data directory must be shared with the Hermes machine at the **same absolute path** the server reports (typically `/var/lib/telegram-bot-api`). NFS works well for this; CIFS/SMB with `uid=` mount remapping is friendlier if you don't want to deal with uid mismatches at the filesystem level.
+>
+> If `local_mode: true` is set but Hermes can't `stat` the returned file path (permissions or wrong mount), python-telegram-bot silently falls back to an HTTP `getFile` against the local server — which in `--local` mode responds with `404 Not Found`. The symptom shows up in `gateway.log` as:
+>
+> ```
+> [Telegram] Failed to cache voice: Not Found
+> telegram.error.InvalidToken: Not Found
+> ```
+>
+> If you see that, the cap-lift is working but the file-share isn't. Verify `ls -la /var/lib/telegram-bot-api/<TOKEN>/voice/` from the Hermes host as the user the gateway runs as, and confirm a single file is `cat`-able without a permission error.
+>
+> **Storage mounted at a different path.** When Hermes runs in another container or on another host and the server's data directory is mounted somewhere else (for example the compose file's `./tg-bot-api-data`), tell Hermes where it is:
+>
+> ```
+> platforms:
+>   telegram:
+>     extra:
+>       local_mode: true
+>       local_bot_api_root: "/home/me/tg-bot-api-data"   # the host path of the server's /var/lib/telegram-bot-api
+> ```
+>
+> The server reports its own path (`/var/lib/telegram-bot-api/<TOKEN>/videos/file_7.MOV`, sometimes behind `base_file_url`). Hermes takes the part after the token directory and reads `<local_bot_api_root>/<TOKEN>/videos/file_7.MOV`, or `<local_bot_api_root>/videos/file_7.MOV` when you mounted the token directory itself. That is two file checks with no directory scan, and a path containing `..` is never followed. If neither file exists, the normal download runs as before.
+>
+> ### Step 6: Test it
+>
+> Send the bot a voice note or audio file that's bigger than 20 MB. Tail the gateway log:
+>
+> ```
+> tail -f ~/.hermes/logs/gateway.log | grep -iE "telegram|cache"
+> ```
+>
+> You should see a `[Telegram] Cached user voice at /home/<user>/.hermes/cache/audio/...` line and **no** "too large" rejection. Combined with `stt.enabled: false` (above), the path to the original audio file then lands in the agent's inbound message for downstream processing.
+>
+> ## Group Chat Usage
+>
+> Hermes Agent works in Telegram group chats with a few considerations:
+>
+> - **Privacy mode** determines what messages the bot can see (see [Step 3](#step-3-privacy-mode-critical-for-groups))
+> - `TELEGRAM_ALLOWED_USERS` still applies — only authorized users can trigger the bot, even in groups
+> - You can keep the bot from responding to ordinary group chatter with `telegram.require_mention: true`
+> - With `telegram.require_mention: true`, group messages are accepted when they are:
+>   - replies to one of the bot's messages
+>   - `@botusername` mentions
+>   - `/command@botusername` (Telegram's bot-menu command form that includes the bot name)
+>   - matches for one of your configured regex wake words in `telegram.mention_patterns`
+> - In groups with multiple Hermes bots, `telegram.exclusive_bot_mentions` keeps routing deterministic. When a message is addressed to one or more Telegram bot usernames, only the mentioned bots' agents process it; other Hermes bots ignore it before reply and wake-word fallbacks run (and log one `Skipping message ... addressed to other bot(s)` line). A message is addressed to another bot only when it starts with that bot's handle (`@OtherBot do this`, `@BotA @BotB: compare`, `/status@OtherBot`). A handle later in the text, as in `the shop has its own bot now (@ShopBot)`, only talks about that bot and does not silence this one. This bot's own handle anywhere still wins unless an opening command, optionally after this bot's address, explicitly targets another bot. Enabled by default.
+> - Renaming the bot's `@username` in BotFather is picked up automatically — Hermes follows the new handle for mention routing without a gateway restart. Collectible (Fragment) usernames that don't end in `bot` are supported too.
+> - Use `telegram.ignored_threads` to keep Hermes silent in specific Telegram forum topics, even when the group would otherwise allow free responses or mention-triggered replies
+> - Use `telegram.allowed_topics` as a forum-topic whitelist — when set, Hermes ignores messages from any other group/forum topic and logs the first drop per chat/topic at INFO (DMs are never filtered). Telegram's General topic, and any group message without a `message_thread_id`, is normalized to topic ID `1`. Whitelist evaluation runs before `ignored_threads`.
+> - Use `telegram.free_response_chats` / `telegram.free_response_topics` to bypass `require_mention` for a whole chat or a single forum topic only.
+> - If `telegram.require_mention` is left unset or false, Hermes keeps the previous open-group behavior and responds to normal group messages it can see
+>
+> ### Letting the bot stay silent in a group
+>
+> A bot that reads every group message can answer exactly `[SILENT]` (or another [silence token](/docs/user-guide/messaging#intentional-silence-tokens)) when a message doesn't need it. Whether that silence stands depends on who the message addresses:
+>
+> | Group message | Bare silence token |
+> | --- | --- |
+> | Mentions the bot, replies to it, matches `mention_patterns`, or is a `/command` | Replaced by a short notice, so a question to the bot never vanishes |
+> | Replies to another member, or opens by @mentioning someone else | Stays silent |
+> | Any other message without a `?` | Stays silent |
+> | Any other message with a `?` (it may be a question for the bot) | Replaced by the notice |
+>
+> A message still gets the notice while the bot's own identity is unknown, or when it replies to a message whose author is unknown or that was posted as a chat (a linked channel's post, an anonymous admin). A voice note, video note or audio file without a caption also gets the notice, because its words are not in the message text. A forum topic's root message is not a reply to another member.
+>
+> ### Multiple Hermes bots in one group
+>
+> If you run several Hermes agents in the same Telegram group, create one Telegram bot token per agent and start one gateway per agent. Do not reuse the same bot token in multiple running gateways; Telegram will reject concurrent polling for the same token.
+>
+> Recommended group config:
+>
+> ```
+> telegram:
+>   require_mention: true
+>   exclusive_bot_mentions: true
+>   mention_patterns: []
+> ```
+>
+> With this setup, a group message like `@research_bot @ops_bot summarize this` is processed by `research_bot` and `ops_bot` only. Other Hermes bots in the group stay silent, even if the message is a reply to one of their earlier messages or would otherwise match a shared wake word.
+>
+> Two Hermes bots that answer each other's quote-replies can still loop forever with `TELEGRAM_ALLOW_BOTS=all`, because a reply to the bot always passes the `require_mention` gate. Setting `telegram.bots_require_mention: true` (env `TELEGRAM_BOTS_REQUIRE_MENTION`) closes that path: a message from another bot only triggers a response when it explicitly `@mentions` this bot, while human replies keep working unchanged. This also holds in `free_response_chats` / `free_response_topics`: those let *humans* trigger Hermes without a mention, but another bot must still `@mention` it explicitly.
+>
+> A bot-to-bot loop guard also meters every chat where bot-authored messages are admitted (`TELEGRAM_ALLOW_BOTS` set to `mentions` or `all`). Once 20 bot messages land in one chat inside 5 minutes, further bot messages in that chat are dropped for 10 minutes and one warning is logged; human messages are never counted or dropped. Settings live in `config.yaml`:
+>
+> ```
+> gateway:
+>   bot_loop_guard:
+>     enabled: true        # false turns the guard off
+>     max_events: 20       # bot messages per chat per window
+>     window_seconds: 300
+>     cooldown_seconds: 600
+> ```
+>
+> A legitimate high-volume bot posting more than 20 messages into one chat in 5 minutes trips the guard too; raise `max_events` for that gateway.
+>
+> The same block also ends a bot-to-bot exchange long before that budget. Your message starts an exchange. After it, each bot message is one hop, and past `max_hops` (default 4) further bot messages start no turn. A bot repeating the same text in one exchange counts once. With `bot_replies_expect_reply: false` (the default), Hermes does not answer a bot that is answering Hermes's own reply. Hermes also never sends its runtime notices to a bot: busy and interrupt acknowledgements, progress and status lines, the "not processed" and retry hints, and model-fallback notices. A bot gets only the model's reply.
+>
+> ```
+> gateway:
+>   bot_loop_guard:
+>     max_hops: 4
+>     bot_replies_expect_reply: false
+> ```
+>
+> Group conversation text and media captions keep every mention when the message names other participants too (`@research_bot , @ops_bot are you both listening?` reaches `research_bot` verbatim); when this bot is the only one addressed, its own handle is still stripped so short answers such as `@hermes_bot 2` keep working. Group turns also carry the bot's own Telegram username in the per-channel context so the model can tell which retained mentions are for it. Slash commands still use the normal command-trigger cleanup.
+>
+> Set `exclusive_bot_mentions: false` only for legacy groups where explicit mentions should not override reply and wake-word triggers.
+>
+> To operate several agents, run the gateway command once per agent. For example:
+>
+> ```
+> # default profile
+> hermes gateway start
+> hermes gateway status
+> hermes gateway stop
+>
+> # named profiles
+> hermes -p research gateway start
+> hermes -p research gateway status
+> hermes -p research gateway stop
+> ```
+>
+> For a small fixed fleet, use a shell loop or script that calls `hermes gateway <action>` for the default agent and `hermes -p <profile> gateway <action>` for each named agent. This is more reliable than assuming a single process-level command controls every named agent on every service manager.
+>
+> ### Troubleshooting: works in DMs but not groups
+>
+> If the bot responds in a private chat but stays silent in a group, check these
+> gates in order:
+>
+> 1. **Telegram delivery:** turn off BotFather privacy mode, promote the bot to
+>    admin, or mention the bot directly. Hermes cannot respond to group messages
+>    that Telegram never delivers to the bot.
+> 2. **Rejoin after changing privacy:** remove the bot from the group and add it
+>    again after changing BotFather privacy settings. Telegram may keep the old
+>    delivery behavior for existing memberships.
+> 3. **Hermes authorization:** make sure the sender is listed in
+>    `TELEGRAM_ALLOWED_USERS` or `TELEGRAM_GROUP_ALLOWED_USERS`, or allow the
+>    group chat with `TELEGRAM_GROUP_ALLOWED_CHATS`.
+> 4. **Mention filters:** if `telegram.require_mention: true` is set, normal
+>    group chatter is ignored unless the message is a slash command, reply to the
+>    bot, `@botusername` mention, or configured `mention_patterns` match.
+> 5. **Multi-bot routing:** if a group contains several bots, make sure each
+>    Hermes agent uses a unique bot token and keep `exclusive_bot_mentions`
+>    enabled unless you intentionally want legacy shared-trigger behavior.
+>
+> Negative chat IDs are normal for Telegram groups and supergroups. If you use
+> chat-scoped authorization, put those IDs in `TELEGRAM_GROUP_ALLOWED_CHATS`, not
+> the sender-user allowlist.
+>
+> ### Example group trigger configuration
+>
+> Add this to `~/.hermes/config.yaml`:
+>
+> ```
+> telegram:
+>   require_mention: true
+>   exclusive_bot_mentions: true
+>   mention_patterns:
+>     - "^\\s*chompy\\b"
+>   ignored_threads:
+>     - 31
+>     - "42"
+> ```
+>
+> This example allows all the usual direct triggers plus messages that begin with `chompy`, even if they do not use an `@mention`.
+> Messages in Telegram topics `31` and `42` are always ignored before the mention and free-response checks run.
+>
+> ### Notes on `mention_patterns`
+>
+> - Patterns use Python regular expressions
+> - Matching is case-insensitive
+> - Patterns are checked against both text messages and media captions
+> - A captionless voice note has no text, so it can only wake the bot by reply or @mention. Set
+>   `voice_mention_patterns: true` to transcribe such a group voice note first and match these patterns
+>   against what was said. It is off by default because every unaddressed voice note in the group then
+>   goes to your speech-to-text provider. The turn reuses that transcript (one STT call)
+> - Invalid regex patterns are ignored with a warning in the gateway logs rather than crashing the bot
+> - If you want a pattern to match only at the start of a message, anchor it with `^`
+>
+> ## Private Chat Topics (Bot API 9.4)
+>
+> Telegram Bot API 9.4 (February 2026) introduced **Private Chat Topics** — bots can create forum-style topic threads directly in 1-on-1 DM chats, no supergroup needed. This lets you run multiple isolated workspaces within your existing DM with Hermes.
+>
+> ### Use case
+>
+> If you work on several long-running projects, topics keep their context separate:
+>
+> - **Topic "Website"** — work on your production web service
+> - **Topic "Research"** — literature review and paper exploration
+> - **Topic "General"** — miscellaneous tasks and quick questions
+>
+> Each topic gets its own conversation session, history, and context — completely isolated from the others.
+>
+> With BotFather **Threaded Mode** on, Telegram also stamps a thread id on ordinary DM messages (a reply inside a thread, or a client that opens a new thread per question), and by default each of those threads is its own session too. If one DM keeps fanning out into parallel sessions you didn't ask for, set `platforms.telegram.extra.dm_threads: shared`: the whole DM becomes one session (one history, one turn at a time), and replies still go back to the thread each message came from. Topics declared in `extra.dm_topics` and `/topic` multi-session lanes stay isolated either way. The default, `per_thread`, keeps one session per thread; any other value logs a warning and is treated as `per_thread`.
+>
+> ```
+> platforms:
+>   telegram:
+>     extra:
+>       dm_threads: shared   # per_thread (default) | shared
+> ```
+>
+> ### Configuration
+>
+> HDCALLOUTSTARTNOTE
 
 Prerequisites
 
@@ -936,40 +944,42 @@ platforms:
 5. Every topic with a `thread_id` (in `dm_topics` and `group_topics`) is listed in `channel_directory.json`, so `send_message` can target it by name even when it has no recent session. A topic name used in more than one chat is listed as `<chat_id> / <name>`. A topic named like another directory entry (a DM or group of that name) is listed as `<chat_id>:<thread_id> / <name>`, and that entry as `<its id> / <name>`, so the bare name resolves to neither
 
 > [!NOTE]
-
-Read-state limitation
-
-Telegram private DM topics have a Bot API read-state limitation. Hermes can receive messages from a user-created topic and route replies back into that topic, but normal bot accounts don't expose a reliable API for marking the topic copy of an incoming user message as read. Telegram may show the root "All Messages" chat and the topic with different unread/read indicators. This is expected Telegram behaviour, not necessarily a Hermes processing failure.
-
-### Root DM handling
-
-By default, messages sent to the root DM (outside any topic) are processed
-normally. Set `ignore_root_dm: true` to turn the root DM into a lobby — normal
-messages are silently ignored for users who have DM topics configured, while
-system commands (`/start`, `/help`, `/status`, etc.) still work.
-
-```
-platforms:
-  telegram:
-    extra:
-      ignore_root_dm: true
-      dm_topics:
-        - chat_id: 123456789
-          topics:
-            - name: General
-```
-
-The check is **per-chat**: only users with at least one entry in `dm_topics`
-will have their root DM affected. Users without configured topics are
-unaffected.
-
-### Skill binding
-
-Topics with a `skill` field automatically load that skill when a new session starts in the topic. This works exactly like typing `/skill-name` at the start of a conversation — the skill content is injected into the first message, and subsequent messages see it in the conversation history.
-
-For example, a topic with `skill: arxiv` will have the arxiv skill pre-loaded whenever its session resets (after an explicit `/new` or `/reset`).
-
-> [!NOTE]
+>
+> 
+>
+> Read-state limitation
+>
+> Telegram private DM topics have a Bot API read-state limitation. Hermes can receive messages from a user-created topic and route replies back into that topic, but normal bot accounts don't expose a reliable API for marking the topic copy of an incoming user message as read. Telegram may show the root "All Messages" chat and the topic with different unread/read indicators. This is expected Telegram behaviour, not necessarily a Hermes processing failure.
+>
+> ### Root DM handling
+>
+> By default, messages sent to the root DM (outside any topic) are processed
+> normally. Set `ignore_root_dm: true` to turn the root DM into a lobby — normal
+> messages are silently ignored for users who have DM topics configured, while
+> system commands (`/start`, `/help`, `/status`, etc.) still work.
+>
+> ```
+> platforms:
+>   telegram:
+>     extra:
+>       ignore_root_dm: true
+>       dm_topics:
+>         - chat_id: 123456789
+>           topics:
+>             - name: General
+> ```
+>
+> The check is **per-chat**: only users with at least one entry in `dm_topics`
+> will have their root DM affected. Users without configured topics are
+> unaffected.
+>
+> ### Skill binding
+>
+> Topics with a `skill` field automatically load that skill when a new session starts in the topic. This works exactly like typing `/skill-name` at the start of a conversation — the skill content is injected into the first message, and subsequent messages see it in the conversation history.
+>
+> For example, a topic with `skill: arxiv` will have the arxiv skill pre-loaded whenever its session resets (after an explicit `/new` or `/reset`).
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -1193,253 +1203,255 @@ platforms:
 | Session isolation | ✓ | ✓ (already built-in for forum topics) |
 
 > [!NOTE]
-
-tip
-
-To find a topic's `thread_id`, open the topic in Telegram Web or Desktop and look at the URL: `https://t.me/c/1234567890/5` — the last number (`5`) is the `thread_id`. The `chat_id` for supergroups is the group ID prefixed with `-100` (e.g., group `1234567890` becomes `-1001234567890`).
-
-## Recent Bot API Features
-
-- **Bot API 9.4 (Feb 2026):** Private Chat Topics — bots can create forum topics in 1-on-1 DM chats via `createForumTopic`. Hermes uses this for two distinct features: operator-curated [Private Chat Topics](#private-chat-topics-bot-api-94) (config-driven, fixed topic list) and user-driven [Multi-session DM mode](#multi-session-dm-mode-topic) (activated by `/topic`, unlimited user-created topics).
-- **Privacy policy:** Telegram now requires bots to have a privacy policy. Set one via BotFather with `/setprivacy_policy`, or Telegram may auto-generate a placeholder. This is particularly important if your bot is public-facing.
-- **Bot API 9.5 (Mar 2026): Native streaming via `sendMessageDraft`.** Hermes uses Telegram's native streaming-draft API for private chats under the default `auto` transport (groups and group forum topics always use the `editMessageText` path; private-chat topics try drafts too and fall back to edits if Telegram rejects them). If the draft preview visibly collapses and re-renders on your Telegram client, set `transport: edit` (see below).
-
-### Streaming transport (`gateway.streaming.transport`)
-
-When streaming is enabled (`gateway.streaming.enabled: true`), Hermes picks one of four transports:
-
-| Value | Behaviour |
-| --- | --- |
-| `auto` (default) | Native draft streaming on supported chats (currently Telegram DMs); legacy edit-based path otherwise. Falls back gracefully if a draft frame fails. |
-| `draft` | Force native drafts. Logs a downgrade and falls back to edit if the chat doesn't support drafts (e.g. groups and group forum topics). |
-| `edit` | Legacy progressive `editMessageText` polling for every chat type. |
-| `off` | Disable streaming entirely (final reply only, no progressive updates). |
-
-In `~/.hermes/config.yaml`:
-
-```
-gateway:
-  streaming:
-    enabled: true
-    transport: auto    # auto | draft | edit | off
-```
-
-**What you'll see in DMs with `auto` (default) or `draft`** — Telegram shows an animated draft preview that updates token-by-token. When the reply finishes, it's delivered as a regular message and the draft preview clears naturally on the client. Drafts have no message id, so the final answer is what stays in your chat history.
-
-**What you'll see in DMs with `edit`** — the gateway sends a normal preview message and progressively updates it via `editMessageText`. Pick this if your client shows the draft preview collapsing or flickering while it grows.
-
-**What about groups, supergroups and group forum topics?** Telegram restricts `sendMessageDraft` to private chats (DMs). The gateway transparently falls back to the edit-based path for those — same UX as before. Topics inside a private chat count as DMs: they try drafts and fall back to edits if Telegram rejects them.
-
-**How often does the preview update?** At most once per `streaming.edit_interval`: deltas that arrive in between are combined, so the next frame carries the latest text instead of a burst of near-identical frames. Telegram meters draft frames and the typing indicator together per chat (20 calls per 5 seconds, 40 per 30 seconds; see [Telegram's streaming notes](https://core.telegram.org/api/bots/ai)), and Hermes keeps both inside that budget, so lowering `edit_interval` cannot push more updates than Telegram allows.
-
-**What if a draft frame fails?** A Telegram `RetryAfter` (flood control) pauses preview updates until the wait is over and then resumes with the latest text; the response stays on native drafts. Any other failure (transient network error, server-side rejection, older python-telegram-bot install) flips that response back to the edit-based path for the rest of the stream. The next response gets a fresh attempt. The complete answer is always delivered by the normal final send.
-
-**Preview text growing in place (`plain_drafts`).** By default the draft preview is rendered with the same MarkdownV2 formatting as the final reply, which means text already on screen can re-render as a code block or bold span closes. Set `telegram.extra.plain_drafts: true` (`gateway.platforms.telegram.extra.plain_drafts` in the nested form) to stream the preview as raw text instead: every frame then only adds characters to the previous one, so Telegram animates just the new text. The final reply keeps its normal formatting either way, and `plain_drafts` takes precedence over `rich_drafts` for the preview.
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        plain_drafts: true   # default false
-```
-
-## Rendering: Rich Messages, Tables and Link Previews
-
-**Rich Messages (Bot API 10.1).** Final replies that contain constructs the legacy MarkdownV2 path degrades — tables, task lists, collapsible `<details>`, and block math — are sent with Telegram's native [`sendRichMessage`](https://core.telegram.org/bots/api#sendrichmessage) using the agent's **raw markdown**, so they render natively with no client-side flattening. In DMs, the default `rich_drafts: false` keeps the streaming preview plain — it uses Telegram's ephemeral draft transport with legacy rendering (tables and other rich-only constructs stay as raw markdown in the preview) — then persists the completed response with `sendRichMessage`. Setting `rich_drafts: true` makes the live preview use `sendRichMessageDraft` too. Edit-based streams can finalize an existing preview in place through `editMessageText`'s `rich_message` parameter. Ordinary replies (plain prose, bold/italic, simple lists) stay on the MarkdownV2 path for consistent font weight and spacing across clients.
-
-A rich-eligible message longer than the 32,768-character rich text limit is sent as several rich messages, split between blocks (a `<details>` section, table or code block is never cut unless it alone is over the limit, in which case a table repeats its header and a code block reopens in the next part). Any rejection from Telegram (unsupported endpoint on an older `python-telegram-bot`, parser error, oversized blocks/columns) **transparently falls back** to the MarkdownV2 path — your message is never lost. Transient/network errors are *not* silently re-sent (no duplicate final message).
-
-**Long replies arrive as a file.** A reply that would need more than 8 Telegram messages (about 32,000 characters of prose) is sent as one `reply-<id>.md` document holding the complete text, with a short caption, instead of a burst of messages that can trip Telegram's flood limits. While a long reply streams, Hermes stops opening new messages once it reaches the limit, uploads the finished reply as the file, and then deletes the partial messages it had already posted for it. If the upload fails, nothing is deleted and the rest of the reply arrives as ordinary messages, so no text is lost; a message Telegram will not let the bot delete (older than 48 hours, or missing permission) simply stays. `hermes send` and the `send_message` tool do the same for an over-long message. A reply over Telegram's 50 MB document limit is split across numbered files.
-
-**MarkdownV2 fallback.** When the rich path is unavailable for a message, Hermes converts markdown to MarkdownV2. Since MarkdownV2 has no native table syntax, pipe tables are normalized:
-
-- **Small tables** are flattened into **row-group bullets** — each row becomes a readable bulleted list under the column headings. Good for 2–4 columns and short cells.
-- **Larger or wider tables** fall back to a **fenced code block** with aligned columns so nothing collapses.
-
-LaTeX symbol macros in prose (`\rightarrow`, `\leq`, `\alpha`, ...) are shown as the symbols they name (→, ≤, α), and an inline `$x \leq y$` drops its dollar signs once it is plain text, since MarkdownV2 cannot typeset math. Code spans, code blocks, file paths and unknown macros keep their backslashes. On the rich path the same mapping applies only outside math spans, which Telegram typesets itself.
-
-Rich messages are **opt-in**. The default stays on the legacy MarkdownV2 path because current Telegram clients can make Bot API rich messages difficult to copy as plain text, which is especially painful for command snippets and mobile handoffs. To enable native rendering for tables/task lists/details/math:
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        rich_messages: true
-        rich_drafts: false
-        allow_cjk_rich_messages: false
-```
-
-This setting is for client-rendering/copy compatibility; Hermes already falls back automatically when Telegram rejects the rich API call. `rich_drafts` controls whether the DM streaming preview *renders* rich (`sendRichMessageDraft`) and stays off by default because Telegram Desktop/macOS can visually overlay rich draft frames until the chat redraws; with it off, the preview streams plain and the final still arrives as a native Rich Message.
-
-The same setting applies to sends made outside the gateway process: `hermes send`, the `send_message` tool, and cron deliveries that fall back to the standalone sender take the rich path under the same rules. They also escape the `(1/2)` chunk marker on long messages, and treat only Telegram's own HTML tags (`<b>`, `<a>`, `<code>`, ...) as HTML. A `<details>` block or an angle-bracket placeholder therefore keeps its Markdown formatting. A message the Bot API still rejects as HTML is retried as MarkdownV2 before falling back to plain text. Two or more photos sent together arrive as a native album (`sendMediaGroup`, 10 per album).
-
-CJK text (Chinese, Japanese, Korean, and rare Han extensions) stays on the legacy MarkdownV2 path by default because affected Telegram Desktop/macOS clients have rendered Bot API rich messages with overlapping CJK glyph artifacts. If you use an unaffected client and prefer native rich tables/task lists/details/math for CJK payloads, set `allow_cjk_rich_messages: true` alongside `rich_messages: true` to opt in to that client-side risk.
-
-**Link previews.** Telegram auto-generates link previews for URLs in bot messages. If you'd rather suppress those (long `/tools` output, agent reply that mentions ten links, etc.):
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        disable_link_previews: true
-```
-
-When enabled, Hermes attaches Telegram's `LinkPreviewOptions(is_disabled=True)` to every outgoing message, including the streaming preview edits and the final edit of a streamed reply (edits that resolve a button prompt, such as an approval card, don't carry it yet), and falls back to the legacy `disable_web_page_preview` parameter on older `python-telegram-bot` versions.
-
-**Reply anchor on split replies.** With the default `reply_to_mode: first`, the first part of a reply quotes the message it answers. Some Telegram Desktop/TDLib clients render that first part as an unsupported message when the reply is split into several parts. To send split replies without the quote (single-message replies keep it, and DM topics always keep it because the topic is routed by it):
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        anchor_multipart_replies: false   # default: true
-```
-
-This covers split MarkdownV2 replies and split Rich Messages. A streamed reply (`transport: edit`) picks its anchor when the first preview is sent, before its final length is known, and Telegram cannot remove a reply anchor by editing, so a streamed reply that later overflows keeps the quote on its first part.
-
-**Long replies and flood control.** A reply longer than Telegram's 4,096-character limit is sent as numbered parts (`(1/3)`, `(2/3)`, …). A part boundary that falls inside bold, italic, underline, strikethrough or spoiler text closes the style at the end of one part and reopens it at the start of the next, so both parts keep the formatting. Sends to one chat are delivered one reply at a time, so a scheduled report and a DM answer landing together cannot interleave their parts, and a file upload cannot land between two parts of the text it accompanies. If Telegram's flood control refuses a part mid-way, Hermes resumes from the refused part once the penalty passes instead of re-sending the parts already on screen, and while a chat is inside a known penalty window further sends to it fail closed locally (no extra requests that would lengthen the penalty). That window survives a gateway restart: it is saved per bot in the agent home (`telegram_flood_cooldown_<bot id>.json`), so a restart during a ban does not fire straight back into it. A penalty longer than the gateway's inline wait cap is handed to the delivery ledger, which redelivers the reply with a "part of it may already have arrived above" note. File attachments (documents, photos, videos, voice) follow the same rule: a short penalty is waited out and the upload retried; a longer one schedules a single native re-upload once the window has passed, and you only see the "Couldn't deliver the file attachment" notice if that re-upload is refused too. An upload that never reached Telegram (a connect or pool failure) or that Telegram answered with its own 5xx error is retried up to three times with a short backoff. If all three fail, you get the "Couldn't deliver the file attachment" notice. An upload that may already be in the chat (the connection dropped or timed out after the file was sent) is never re-sent and posts no failure notice; it is reported as unconfirmed, so the `send_message` tool and cron delivery do not re-send it either.
-
-## Group Allowlisting
-
-Telegram groups and forum chats have two orthogonal gates you can configure:
-
-- **Sender user IDs** (`group_allow_from` / `TELEGRAM_GROUP_ALLOWED_USERS`) — sender-scoped allowlist that applies only to group/forum messages. Use this when you want specific users to be able to invoke the bot in groups without adding them to `TELEGRAM_ALLOWED_USERS` (which would also give them DM access).
-- **Chat IDs** (`group_allowed_chats` / `TELEGRAM_GROUP_ALLOWED_CHATS`) — chat-scoped allowlist. Any member of these groups/forums can interact with the bot. Useful for team/support bots where group membership itself is the access signal.
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        # Global access (DMs + groups). Users here can always invoke the bot.
-        allow_from:
-          - "123456789"
-        # Sender IDs allowed in groups/forums only. Does NOT grant DM access.
-        group_allow_from:
-          - "987654321"
-        # Entire groups/forums — any member is authorized.
-        group_allowed_chats:
-          - "-1001234567890"
-```
-
-Equivalent env vars:
-
-```
-TELEGRAM_ALLOWED_USERS="123456789"
-TELEGRAM_GROUP_ALLOWED_USERS="987654321"
-TELEGRAM_GROUP_ALLOWED_CHATS="-1001234567890"
-```
-
-Behavior:
-
-- `TELEGRAM_ALLOWED_USERS` covers all chat types (DMs, groups, forums).
-- `TELEGRAM_GROUP_ALLOWED_USERS` only authorizes the listed senders in groups/forums. They still can't DM the bot unless listed in `TELEGRAM_ALLOWED_USERS`.
-- A chat in `TELEGRAM_GROUP_ALLOWED_CHATS` authorizes every member of that chat, regardless of sender.
-- Use `*` in any of these to allow any sender/chat.
-- Edits to these lists in `config.yaml` apply to the next message with no gateway restart: a user you remove is refused from their next message or button tap. This holds for every agent a multiplexed gateway (`gateway.multiplex_profiles`) serves, including the host agent it was started with. A value set in `.env` or an external secret source still wins over `config.yaml`; one only inherited from the gateway's process environment does not.
-- This layers on top of existing mention/pattern triggers and on top of `group_topics` + `ignored_threads`.
-
-### Migration from before PR #17686
-
-Prior to this split, `TELEGRAM_GROUP_ALLOWED_USERS` was the only knob and users put **chat IDs** in it. For backward compatibility, chat-ID-shaped values (starting with `-`) in `TELEGRAM_GROUP_ALLOWED_USERS` are still honored as chat IDs and a deprecation warning is logged once. Migration:
-
-```
-# Old (still works, but deprecated)
-TELEGRAM_GROUP_ALLOWED_USERS="-1001234567890"
-
-# New
-TELEGRAM_GROUP_ALLOWED_CHATS="-1001234567890"
-```
-
-### Guest @mention bypass (`guest_mode`)
-
-In a typical setup, `group_allowed_chats` is a hard gate: messages from groups outside the list are silently dropped, even if a member explicitly @mentions the bot. That's the right default for support / team bots.
-
-For more casual setups — friend group chats where you want the bot **mostly silent** but **occasionally available on explicit ping** — enable `guest_mode`:
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        group_allowed_chats:
-          - "-1001234567890"   # your main allowlisted group
-        guest_mode: true       # non-allowlisted groups: allow on @mention only
-```
-
-Env equivalent:
-
-```
-TELEGRAM_GUEST_MODE=true
-```
-
-Default: `false`.
-
-With `guest_mode: true`, a message from a non-allowlisted group is processed **only** if it explicitly @mentions the bot. The mention is required every turn — there's no session stickiness for guest interactions, so the bot never auto-engages in a friend group thread it isn't pinged into.
-
-DMs and allowlisted groups behave exactly as before.
-
-Broadcast **channel** posts run the same `allowed_chats`, `require_mention` and topic gates as groups, but never get the guest bypass: anyone with posting rights in a channel could otherwise cross the allowlist. Add the channel's ID to `allowed_chats` and @mention the bot in a post to address it.
-
-## Slash Command Access Control
-
-By default, every allowed user can run every slash command. To split your allowlist into **admins** (full slash command access) and **regular users** (only commands you explicitly enable), add `allow_admin_from` and `user_allowed_commands` to the platform's `extra` block:
-
-```
-gateway:
-  platforms:
-    telegram:
-      extra:
-        # Existing allowlists (unchanged)
-        allow_from:
-          - "123456789"     # admin
-          - "555555555"     # regular user
-          - "777777777"     # regular user
-
-        # NEW — admins get all slash commands (built-in + plugin)
-        allow_admin_from:
-          - "123456789"
-
-        # NEW — non-admin allowed users can only run these slash commands.
-        # /help and /whoami are always allowed so users can see their access.
-        user_allowed_commands:
-          - status
-          - model
-          - history
-
-        # Optional: separate admin/command lists for groups
-        group_allow_admin_from:
-          - "123456789"
-        group_user_allowed_commands:
-          - status
-```
-
-**Behavior:**
-
-- A user listed in `allow_admin_from` for a scope (DM or group) can run **every** registered slash command — built-in commands AND plugin-registered ones — through the live registry.
-- A user in `allow_from` but **not** in `allow_admin_from` can only run commands listed in `user_allowed_commands`, plus the always-allowed floor: `/help` and `/whoami`.
-- Forms folded into another command keep their own key, so allowing the parent alone does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` (the egress block of `/status`) and `help-pages` (`/help <page>`). A list that still names the old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
-- Plain chat (non-slash messages) is unaffected. Non-admin users can still talk to the agent normally, they just can't trigger arbitrary commands.
-- **Backward compat:** if `allow_admin_from` is not set for a scope, slash command gating is disabled for that scope. Existing installs keep working with no changes.
-- DM admin status does not imply group admin status. Each scope has its own admin list.
-- If only `group_allow_admin_from` is set, DM scope stays in unrestricted (backward-compat) mode.
-
-Use `/whoami` to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run.
-
-## Interactive Model Picker
-
-When you send `/model` with no arguments in a Telegram chat, Hermes shows an interactive inline keyboard for switching models:
-
-1. **Provider selection** — buttons showing each available provider with model counts (e.g., "OpenAI (15)", "✓ Anthropic (12)" for the current provider).
-2. **Model selection** — paginated model list with **Prev**/**Next** navigation, a **Back** button to return to providers, and **Cancel**.
-
-The current model and provider are displayed at the top. All navigation happens by editing the same message in-place (no chat clutter).
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> To find a topic's `thread_id`, open the topic in Telegram Web or Desktop and look at the URL: `https://t.me/c/1234567890/5` — the last number (`5`) is the `thread_id`. The `chat_id` for supergroups is the group ID prefixed with `-100` (e.g., group `1234567890` becomes `-1001234567890`).
+>
+> ## Recent Bot API Features
+>
+> - **Bot API 9.4 (Feb 2026):** Private Chat Topics — bots can create forum topics in 1-on-1 DM chats via `createForumTopic`. Hermes uses this for two distinct features: operator-curated [Private Chat Topics](#private-chat-topics-bot-api-94) (config-driven, fixed topic list) and user-driven [Multi-session DM mode](#multi-session-dm-mode-topic) (activated by `/topic`, unlimited user-created topics).
+> - **Privacy policy:** Telegram now requires bots to have a privacy policy. Set one via BotFather with `/setprivacy_policy`, or Telegram may auto-generate a placeholder. This is particularly important if your bot is public-facing.
+> - **Bot API 9.5 (Mar 2026): Native streaming via `sendMessageDraft`.** Hermes uses Telegram's native streaming-draft API for private chats under the default `auto` transport (groups and group forum topics always use the `editMessageText` path; private-chat topics try drafts too and fall back to edits if Telegram rejects them). If the draft preview visibly collapses and re-renders on your Telegram client, set `transport: edit` (see below).
+>
+> ### Streaming transport (`gateway.streaming.transport`)
+>
+> When streaming is enabled (`gateway.streaming.enabled: true`), Hermes picks one of four transports:
+>
+> | Value | Behaviour |
+> | --- | --- |
+> | `auto` (default) | Native draft streaming on supported chats (currently Telegram DMs); legacy edit-based path otherwise. Falls back gracefully if a draft frame fails. |
+> | `draft` | Force native drafts. Logs a downgrade and falls back to edit if the chat doesn't support drafts (e.g. groups and group forum topics). |
+> | `edit` | Legacy progressive `editMessageText` polling for every chat type. |
+> | `off` | Disable streaming entirely (final reply only, no progressive updates). |
+>
+> In `~/.hermes/config.yaml`:
+>
+> ```
+> gateway:
+>   streaming:
+>     enabled: true
+>     transport: auto    # auto | draft | edit | off
+> ```
+>
+> **What you'll see in DMs with `auto` (default) or `draft`** — Telegram shows an animated draft preview that updates token-by-token. When the reply finishes, it's delivered as a regular message and the draft preview clears naturally on the client. Drafts have no message id, so the final answer is what stays in your chat history.
+>
+> **What you'll see in DMs with `edit`** — the gateway sends a normal preview message and progressively updates it via `editMessageText`. Pick this if your client shows the draft preview collapsing or flickering while it grows.
+>
+> **What about groups, supergroups and group forum topics?** Telegram restricts `sendMessageDraft` to private chats (DMs). The gateway transparently falls back to the edit-based path for those — same UX as before. Topics inside a private chat count as DMs: they try drafts and fall back to edits if Telegram rejects them.
+>
+> **How often does the preview update?** At most once per `streaming.edit_interval`: deltas that arrive in between are combined, so the next frame carries the latest text instead of a burst of near-identical frames. Telegram meters draft frames and the typing indicator together per chat (20 calls per 5 seconds, 40 per 30 seconds; see [Telegram's streaming notes](https://core.telegram.org/api/bots/ai)), and Hermes keeps both inside that budget, so lowering `edit_interval` cannot push more updates than Telegram allows.
+>
+> **What if a draft frame fails?** A Telegram `RetryAfter` (flood control) pauses preview updates until the wait is over and then resumes with the latest text; the response stays on native drafts. Any other failure (transient network error, server-side rejection, older python-telegram-bot install) flips that response back to the edit-based path for the rest of the stream. The next response gets a fresh attempt. The complete answer is always delivered by the normal final send.
+>
+> **Preview text growing in place (`plain_drafts`).** By default the draft preview is rendered with the same MarkdownV2 formatting as the final reply, which means text already on screen can re-render as a code block or bold span closes. Set `telegram.extra.plain_drafts: true` (`gateway.platforms.telegram.extra.plain_drafts` in the nested form) to stream the preview as raw text instead: every frame then only adds characters to the previous one, so Telegram animates just the new text. The final reply keeps its normal formatting either way, and `plain_drafts` takes precedence over `rich_drafts` for the preview.
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         plain_drafts: true   # default false
+> ```
+>
+> ## Rendering: Rich Messages, Tables and Link Previews
+>
+> **Rich Messages (Bot API 10.1).** Final replies that contain constructs the legacy MarkdownV2 path degrades — tables, task lists, collapsible `<details>`, and block math — are sent with Telegram's native [`sendRichMessage`](https://core.telegram.org/bots/api#sendrichmessage) using the agent's **raw markdown**, so they render natively with no client-side flattening. In DMs, the default `rich_drafts: false` keeps the streaming preview plain — it uses Telegram's ephemeral draft transport with legacy rendering (tables and other rich-only constructs stay as raw markdown in the preview) — then persists the completed response with `sendRichMessage`. Setting `rich_drafts: true` makes the live preview use `sendRichMessageDraft` too. Edit-based streams can finalize an existing preview in place through `editMessageText`'s `rich_message` parameter. Ordinary replies (plain prose, bold/italic, simple lists) stay on the MarkdownV2 path for consistent font weight and spacing across clients.
+>
+> A rich-eligible message longer than the 32,768-character rich text limit is sent as several rich messages, split between blocks (a `<details>` section, table or code block is never cut unless it alone is over the limit, in which case a table repeats its header and a code block reopens in the next part). Any rejection from Telegram (unsupported endpoint on an older `python-telegram-bot`, parser error, oversized blocks/columns) **transparently falls back** to the MarkdownV2 path — your message is never lost. Transient/network errors are *not* silently re-sent (no duplicate final message).
+>
+> **Long replies arrive as a file.** A reply that would need more than 8 Telegram messages (about 32,000 characters of prose) is sent as one `reply-<id>.md` document holding the complete text, with a short caption, instead of a burst of messages that can trip Telegram's flood limits. While a long reply streams, Hermes stops opening new messages once it reaches the limit, uploads the finished reply as the file, and then deletes the partial messages it had already posted for it. If the upload fails, nothing is deleted and the rest of the reply arrives as ordinary messages, so no text is lost; a message Telegram will not let the bot delete (older than 48 hours, or missing permission) simply stays. `hermes send` and the `send_message` tool do the same for an over-long message. A reply over Telegram's 50 MB document limit is split across numbered files.
+>
+> **MarkdownV2 fallback.** When the rich path is unavailable for a message, Hermes converts markdown to MarkdownV2. Since MarkdownV2 has no native table syntax, pipe tables are normalized:
+>
+> - **Small tables** are flattened into **row-group bullets** — each row becomes a readable bulleted list under the column headings. Good for 2–4 columns and short cells.
+> - **Larger or wider tables** fall back to a **fenced code block** with aligned columns so nothing collapses.
+>
+> LaTeX symbol macros in prose (`\rightarrow`, `\leq`, `\alpha`, ...) are shown as the symbols they name (→, ≤, α), and an inline `$x \leq y$` drops its dollar signs once it is plain text, since MarkdownV2 cannot typeset math. Code spans, code blocks, file paths and unknown macros keep their backslashes. On the rich path the same mapping applies only outside math spans, which Telegram typesets itself.
+>
+> Rich messages are **opt-in**. The default stays on the legacy MarkdownV2 path because current Telegram clients can make Bot API rich messages difficult to copy as plain text, which is especially painful for command snippets and mobile handoffs. To enable native rendering for tables/task lists/details/math:
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         rich_messages: true
+>         rich_drafts: false
+>         allow_cjk_rich_messages: false
+> ```
+>
+> This setting is for client-rendering/copy compatibility; Hermes already falls back automatically when Telegram rejects the rich API call. `rich_drafts` controls whether the DM streaming preview *renders* rich (`sendRichMessageDraft`) and stays off by default because Telegram Desktop/macOS can visually overlay rich draft frames until the chat redraws; with it off, the preview streams plain and the final still arrives as a native Rich Message.
+>
+> The same setting applies to sends made outside the gateway process: `hermes send`, the `send_message` tool, and cron deliveries that fall back to the standalone sender take the rich path under the same rules. They also escape the `(1/2)` chunk marker on long messages, and treat only Telegram's own HTML tags (`<b>`, `<a>`, `<code>`, ...) as HTML. A `<details>` block or an angle-bracket placeholder therefore keeps its Markdown formatting. A message the Bot API still rejects as HTML is retried as MarkdownV2 before falling back to plain text. Two or more photos sent together arrive as a native album (`sendMediaGroup`, 10 per album).
+>
+> CJK text (Chinese, Japanese, Korean, and rare Han extensions) stays on the legacy MarkdownV2 path by default because affected Telegram Desktop/macOS clients have rendered Bot API rich messages with overlapping CJK glyph artifacts. If you use an unaffected client and prefer native rich tables/task lists/details/math for CJK payloads, set `allow_cjk_rich_messages: true` alongside `rich_messages: true` to opt in to that client-side risk.
+>
+> **Link previews.** Telegram auto-generates link previews for URLs in bot messages. If you'd rather suppress those (long `/tools` output, agent reply that mentions ten links, etc.):
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         disable_link_previews: true
+> ```
+>
+> When enabled, Hermes attaches Telegram's `LinkPreviewOptions(is_disabled=True)` to every outgoing message, including the streaming preview edits and the final edit of a streamed reply (edits that resolve a button prompt, such as an approval card, don't carry it yet), and falls back to the legacy `disable_web_page_preview` parameter on older `python-telegram-bot` versions.
+>
+> **Reply anchor on split replies.** With the default `reply_to_mode: first`, the first part of a reply quotes the message it answers. Some Telegram Desktop/TDLib clients render that first part as an unsupported message when the reply is split into several parts. To send split replies without the quote (single-message replies keep it, and DM topics always keep it because the topic is routed by it):
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         anchor_multipart_replies: false   # default: true
+> ```
+>
+> This covers split MarkdownV2 replies and split Rich Messages. A streamed reply (`transport: edit`) picks its anchor when the first preview is sent, before its final length is known, and Telegram cannot remove a reply anchor by editing, so a streamed reply that later overflows keeps the quote on its first part.
+>
+> **Long replies and flood control.** A reply longer than Telegram's 4,096-character limit is sent as numbered parts (`(1/3)`, `(2/3)`, …). A part boundary that falls inside bold, italic, underline, strikethrough or spoiler text closes the style at the end of one part and reopens it at the start of the next, so both parts keep the formatting. Sends to one chat are delivered one reply at a time, so a scheduled report and a DM answer landing together cannot interleave their parts, and a file upload cannot land between two parts of the text it accompanies. If Telegram's flood control refuses a part mid-way, Hermes resumes from the refused part once the penalty passes instead of re-sending the parts already on screen, and while a chat is inside a known penalty window further sends to it fail closed locally (no extra requests that would lengthen the penalty). That window survives a gateway restart: it is saved per bot in the agent home (`telegram_flood_cooldown_<bot id>.json`), so a restart during a ban does not fire straight back into it. A penalty longer than the gateway's inline wait cap is handed to the delivery ledger, which redelivers the reply with a "part of it may already have arrived above" note. File attachments (documents, photos, videos, voice) follow the same rule: a short penalty is waited out and the upload retried; a longer one schedules a single native re-upload once the window has passed, and you only see the "Couldn't deliver the file attachment" notice if that re-upload is refused too. An upload that never reached Telegram (a connect or pool failure) or that Telegram answered with its own 5xx error is retried up to three times with a short backoff. If all three fail, you get the "Couldn't deliver the file attachment" notice. An upload that may already be in the chat (the connection dropped or timed out after the file was sent) is never re-sent and posts no failure notice; it is reported as unconfirmed, so the `send_message` tool and cron delivery do not re-send it either.
+>
+> ## Group Allowlisting
+>
+> Telegram groups and forum chats have two orthogonal gates you can configure:
+>
+> - **Sender user IDs** (`group_allow_from` / `TELEGRAM_GROUP_ALLOWED_USERS`) — sender-scoped allowlist that applies only to group/forum messages. Use this when you want specific users to be able to invoke the bot in groups without adding them to `TELEGRAM_ALLOWED_USERS` (which would also give them DM access).
+> - **Chat IDs** (`group_allowed_chats` / `TELEGRAM_GROUP_ALLOWED_CHATS`) — chat-scoped allowlist. Any member of these groups/forums can interact with the bot. Useful for team/support bots where group membership itself is the access signal.
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         # Global access (DMs + groups). Users here can always invoke the bot.
+>         allow_from:
+>           - "123456789"
+>         # Sender IDs allowed in groups/forums only. Does NOT grant DM access.
+>         group_allow_from:
+>           - "987654321"
+>         # Entire groups/forums — any member is authorized.
+>         group_allowed_chats:
+>           - "-1001234567890"
+> ```
+>
+> Equivalent env vars:
+>
+> ```
+> TELEGRAM_ALLOWED_USERS="123456789"
+> TELEGRAM_GROUP_ALLOWED_USERS="987654321"
+> TELEGRAM_GROUP_ALLOWED_CHATS="-1001234567890"
+> ```
+>
+> Behavior:
+>
+> - `TELEGRAM_ALLOWED_USERS` covers all chat types (DMs, groups, forums).
+> - `TELEGRAM_GROUP_ALLOWED_USERS` only authorizes the listed senders in groups/forums. They still can't DM the bot unless listed in `TELEGRAM_ALLOWED_USERS`.
+> - A chat in `TELEGRAM_GROUP_ALLOWED_CHATS` authorizes every member of that chat, regardless of sender.
+> - Use `*` in any of these to allow any sender/chat.
+> - Edits to these lists in `config.yaml` apply to the next message with no gateway restart: a user you remove is refused from their next message or button tap. This holds for every agent a multiplexed gateway (`gateway.multiplex_profiles`) serves, including the host agent it was started with. A value set in `.env` or an external secret source still wins over `config.yaml`; one only inherited from the gateway's process environment does not.
+> - This layers on top of existing mention/pattern triggers and on top of `group_topics` + `ignored_threads`.
+>
+> ### Migration from before PR #17686
+>
+> Prior to this split, `TELEGRAM_GROUP_ALLOWED_USERS` was the only knob and users put **chat IDs** in it. For backward compatibility, chat-ID-shaped values (starting with `-`) in `TELEGRAM_GROUP_ALLOWED_USERS` are still honored as chat IDs and a deprecation warning is logged once. Migration:
+>
+> ```
+> # Old (still works, but deprecated)
+> TELEGRAM_GROUP_ALLOWED_USERS="-1001234567890"
+>
+> # New
+> TELEGRAM_GROUP_ALLOWED_CHATS="-1001234567890"
+> ```
+>
+> ### Guest @mention bypass (`guest_mode`)
+>
+> In a typical setup, `group_allowed_chats` is a hard gate: messages from groups outside the list are silently dropped, even if a member explicitly @mentions the bot. That's the right default for support / team bots.
+>
+> For more casual setups — friend group chats where you want the bot **mostly silent** but **occasionally available on explicit ping** — enable `guest_mode`:
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         group_allowed_chats:
+>           - "-1001234567890"   # your main allowlisted group
+>         guest_mode: true       # non-allowlisted groups: allow on @mention only
+> ```
+>
+> Env equivalent:
+>
+> ```
+> TELEGRAM_GUEST_MODE=true
+> ```
+>
+> Default: `false`.
+>
+> With `guest_mode: true`, a message from a non-allowlisted group is processed **only** if it explicitly @mentions the bot. The mention is required every turn — there's no session stickiness for guest interactions, so the bot never auto-engages in a friend group thread it isn't pinged into.
+>
+> DMs and allowlisted groups behave exactly as before.
+>
+> Broadcast **channel** posts run the same `allowed_chats`, `require_mention` and topic gates as groups, but never get the guest bypass: anyone with posting rights in a channel could otherwise cross the allowlist. Add the channel's ID to `allowed_chats` and @mention the bot in a post to address it.
+>
+> ## Slash Command Access Control
+>
+> By default, every allowed user can run every slash command. To split your allowlist into **admins** (full slash command access) and **regular users** (only commands you explicitly enable), add `allow_admin_from` and `user_allowed_commands` to the platform's `extra` block:
+>
+> ```
+> gateway:
+>   platforms:
+>     telegram:
+>       extra:
+>         # Existing allowlists (unchanged)
+>         allow_from:
+>           - "123456789"     # admin
+>           - "555555555"     # regular user
+>           - "777777777"     # regular user
+>
+>         # NEW — admins get all slash commands (built-in + plugin)
+>         allow_admin_from:
+>           - "123456789"
+>
+>         # NEW — non-admin allowed users can only run these slash commands.
+>         # /help and /whoami are always allowed so users can see their access.
+>         user_allowed_commands:
+>           - status
+>           - model
+>           - history
+>
+>         # Optional: separate admin/command lists for groups
+>         group_allow_admin_from:
+>           - "123456789"
+>         group_user_allowed_commands:
+>           - status
+> ```
+>
+> **Behavior:**
+>
+> - A user listed in `allow_admin_from` for a scope (DM or group) can run **every** registered slash command — built-in commands AND plugin-registered ones — through the live registry.
+> - A user in `allow_from` but **not** in `allow_admin_from` can only run commands listed in `user_allowed_commands`, plus the always-allowed floor: `/help` and `/whoami`.
+> - Forms folded into another command keep their own key, so allowing the parent alone does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` (the egress block of `/status`) and `help-pages` (`/help <page>`). A list that still names the old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
+> - Plain chat (non-slash messages) is unaffected. Non-admin users can still talk to the agent normally, they just can't trigger arbitrary commands.
+> - **Backward compat:** if `allow_admin_from` is not set for a scope, slash command gating is disabled for that scope. Existing installs keep working with no changes.
+> - DM admin status does not imply group admin status. Each scope has its own admin list.
+> - If only `group_allow_admin_from` is set, DM scope stays in unrestricted (backward-compat) mode.
+>
+> Use `/whoami` to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run.
+>
+> ## Interactive Model Picker
+>
+> When you send `/model` with no arguments in a Telegram chat, Hermes shows an interactive inline keyboard for switching models:
+>
+> 1. **Provider selection** — buttons showing each available provider with model counts (e.g., "OpenAI (15)", "✓ Anthropic (12)" for the current provider).
+> 2. **Model selection** — paginated model list with **Prev**/**Next** navigation, a **Back** button to return to providers, and **Cancel**.
+>
+> The current model and provider are displayed at the top. All navigation happens by editing the same message in-place (no chat clutter).
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -1480,42 +1492,44 @@ platforms:
 ```
 
 > [!NOTE]
-
-tip
-
-You usually don't need to configure this manually. The auto-discovery via DoH handles most restricted-network scenarios. The `TELEGRAM_FALLBACK_IPS` env var is only needed if DoH is also blocked on your network. If IPv6 is broken on the host, you can also set `network.force_ipv4: true` in `config.yaml` to skip AAAA lookups process-wide.
-
-## Proxy Support
-
-If your network requires an HTTP proxy to reach the internet (common in corporate environments), the Telegram adapter automatically reads standard proxy environment variables and routes all connections through the proxy.
-
-### Supported variables
-
-The adapter checks these environment variables in order, using the first one that is set:
-
-1. `HTTPS_PROXY`
-2. `HTTP_PROXY`
-3. `ALL_PROXY`
-4. `https_proxy` / `http_proxy` / `all_proxy` (lowercase variants)
-
-### Configuration
-
-Set the proxy in your environment before starting the gateway:
-
-```
-export HTTPS_PROXY=http://proxy.example.com:8080
-hermes gateway
-```
-
-Or add it to `~/.hermes/.env`:
-
-```
-HTTPS_PROXY=http://proxy.example.com:8080
-```
-
-The proxy applies to both the primary transport and all fallback IP transports. No additional Hermes configuration is needed — if the environment variable is set, it's used automatically.
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> You usually don't need to configure this manually. The auto-discovery via DoH handles most restricted-network scenarios. The `TELEGRAM_FALLBACK_IPS` env var is only needed if DoH is also blocked on your network. If IPv6 is broken on the host, you can also set `network.force_ipv4: true` in `config.yaml` to skip AAAA lookups process-wide.
+>
+> ## Proxy Support
+>
+> If your network requires an HTTP proxy to reach the internet (common in corporate environments), the Telegram adapter automatically reads standard proxy environment variables and routes all connections through the proxy.
+>
+> ### Supported variables
+>
+> The adapter checks these environment variables in order, using the first one that is set:
+>
+> 1. `HTTPS_PROXY`
+> 2. `HTTP_PROXY`
+> 3. `ALL_PROXY`
+> 4. `https_proxy` / `http_proxy` / `all_proxy` (lowercase variants)
+>
+> ### Configuration
+>
+> Set the proxy in your environment before starting the gateway:
+>
+> ```
+> export HTTPS_PROXY=http://proxy.example.com:8080
+> hermes gateway
+> ```
+>
+> Or add it to `~/.hermes/.env`:
+>
+> ```
+> HTTPS_PROXY=http://proxy.example.com:8080
+> ```
+>
+> The proxy applies to both the primary transport and all fallback IP transports. No additional Hermes configuration is needed — if the environment variable is set, it's used automatically.
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
@@ -1572,12 +1586,14 @@ TELEGRAM_REACTIONS=true
 ```
 
 > [!NOTE]
-
-note
-
-Unlike Discord (where reactions are additive), Telegram's Bot API replaces all bot reactions in a single call. The transition from 👀 to 👍/👎 happens atomically — you won't see both at once.
-
-> [!NOTE]
+>
+> 
+>
+> note
+>
+> Unlike Discord (where reactions are additive), Telegram's Bot API replaces all bot reactions in a single call. The transition from 👀 to 👍/👎 happens atomically — you won't see both at once.
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -1701,6 +1717,8 @@ When a user sends a message that triggers an agent turn, the Telegram adapter pi
 ## Security
 
 > [!NOTE]
+>
+>
 
 warning
 

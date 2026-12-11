@@ -22,6 +22,8 @@ Manual OAuth for remote MCP servers on headless gateways.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

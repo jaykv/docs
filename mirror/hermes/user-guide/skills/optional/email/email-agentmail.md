@@ -21,6 +21,8 @@ Use when an agent needs AgentMail CLI email inboxes.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

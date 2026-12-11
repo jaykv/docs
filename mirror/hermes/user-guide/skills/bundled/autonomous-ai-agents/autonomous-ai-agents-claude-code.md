@@ -24,6 +24,8 @@ Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesage
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

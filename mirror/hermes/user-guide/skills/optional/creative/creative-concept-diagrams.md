@@ -22,6 +22,8 @@ Generate flat, minimal educational SVG visuals as HTML.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

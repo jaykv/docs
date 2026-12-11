@@ -37,6 +37,8 @@ simplex-chat -p 5225 \
 The daemon listens on WebSocket at `ws://127.0.0.1:5225` by default.
 
 > [!NOTE]
+>
+>
 
 warning
 

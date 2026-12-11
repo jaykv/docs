@@ -282,6 +282,8 @@ Training references:
 - [2026 training Colab](https://github.com/alfiedennen/openwakeword-colab-2026)
 
 > [!NOTE]
+>
+>
 
 Pick a distinctive phrase
 

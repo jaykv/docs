@@ -18,12 +18,14 @@ Two files make up the agent's memory:
 Both are stored in `~/.hermes/memories/` and are injected into the system prompt as a frozen snapshot at session start. The agent manages its own memory via the `memory` tool — it can add, patch, or remove entries.
 
 > [!NOTE]
-
-One agent per Hermes home
-
-Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [agent](/docs/user-guide/profiles) by design — give the second process its own agent, and if they need shared memory, use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
-
-> [!NOTE]
+>
+> 
+>
+> One agent per Hermes home
+>
+> Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [agent](/docs/user-guide/profiles) by design — give the second process its own agent, and if they need shared memory, use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
+>
+> HDCALLOUTSTARTNOTE
 
 info
 

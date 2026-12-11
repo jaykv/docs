@@ -114,6 +114,8 @@ The catalog is designed so you know exactly what you're installing:
   [Plugins → Enabling and disabling](/docs/user-guide/features/plugins).
 
 > [!NOTE]
+>
+>
 
 Catalog review is a point-in-time review
 

@@ -9,110 +9,112 @@ Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Dock
 If you just want to install, the one-liner on the [landing page](/docs) or [Installation page](/docs/getting-started/installation#windows-native) is all you need. Come back here when something surprises you.
 
 > [!NOTE]
-
-Want WSL instead?
-
-If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[Windows (WSL2) Guide](/docs/user-guide/windows-wsl-quickstart)**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
-
-## Quick install
-
-Open **PowerShell** (or Windows Terminal) and run:
-
-```
-iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1)
-```
-
-No admin rights required. The installer goes to `%LOCALAPPDATA%\hermes\` and adds `hermes` to your **User PATH** — open a new terminal after it finishes.
-
-**Installer options** use a scriptblock:
-
-```
-& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main
-```
-
-| Parameter | Purpose |
-| --- | --- |
-| `-Channel stable|main` | `stable` (default): the latest published release. `main`: every commit, saved like `hermes update --set-channel main`. `$env:HERMES_INSTALL_CHANNEL` sets it for a plain `irm | iex`. |
-| `-Branch NAME` | Select the source branch; default `main`. Another branch is installed at its tip. |
-| `-Commit SHA` | Select a commit after the branch checkout. |
-| `-HermesHome PATH` | Select the data directory. |
-| `-InstallDir PATH` | Select the source checkout directory. |
-| `-NonInteractive` | Skip setup and gateway stages that need input. |
-| `-IncludeDesktop` | Build the desktop app and create shortcuts. |
-| `-ShowResolvedPaths` | Print resolved paths as JSON without installing. |
-| `-Verbose` | Stream every child command's output instead of one status line per step. |
-| `-Manifest` / `-ProtocolVersion` | Inspect the stage protocol used by the bootstrap GUI. |
-| `-Stage NAME -Json` | Run one stage and emit its result frame. |
-
-The current script does not accept `-NoVenv` or `-Tag`. `-SkipSetup` is still accepted as a deprecated alias for `-NonInteractive` so older install wrappers keep binding.
-To diagnose an unexpected short Windows path, use `-ShowResolvedPaths` first.
-
-### MSIX / App Installer and Microsoft Store
-
-The bundled desktop is separate from the source script. Both the Microsoft Store
-package and the sideload `.appinstaller` MSIX bundle (x64 and ARM64) require
-**Windows 11 22H2 or later (`10.0.22621.0`)**. Windows 10 source-script support
-does not extend to MSIX packages: on Windows 10 or Windows 11 earlier than 22H2,
-use the [Windows source installer (`install.ps1`)](#quick-install) above or
-[WSL2](/docs/user-guide/windows-wsl-quickstart).
-
-Install from the Microsoft Store, or open the downloaded `.appinstaller` file
-with Windows App Installer. It installs a signed universal bundle and records
-the update source. The package includes Python, Node, supported dependencies,
-and prebuilt interfaces. It does not clone a checkout or build the base runtime
-on first launch.
-
-The MSIX execution aliases expose `hermes`, `hermes-agent`, and `hermes-acp`.
-If another installation shadows an alias, inspect `Get-Command hermes -All`.
-Windows Settings → Apps → Advanced app settings → App execution aliases
-controls the aliases.
-
-Sideload updates use the app's Update control and Windows App Installer.
-Hermes downloads a local descriptor before teardown and registers automatic
-relaunch. It does not require the `ms-appinstaller:` URL protocol. An unknown
-update-check result is not a claim that the package is current. See
-[Bundled desktop updates](/docs/getting-started/updating#bundled-desktop-updates)
-for package sizes and update timing.
-
-The Microsoft Store variant uses its Partner Center package identity and Store
-updates. It does not use the sideload feed. `hermes update` inside either
-bundled runtime does not run Git against package files.
-
-`Hermes-Setup.exe` is a different, bootstrap installer. It provisions a source
-checkout through the scripts. Do not confuse it with the self-contained MSIX
-package. See [Updating & Uninstalling](/docs/getting-started/updating).
-
-### Dependency bootstrap
-
-PM owns managed tools. Feature code asks PM for the package it needs
-(`pm.ensure("<package>")`, e.g. `cua-driver` for Computer Use) instead of
-re-running the installer. Already installed tools are reused from PM's
-recorded state; a missing optional tool is fetched on demand only when
-[`security.allow_lazy_installs`](/docs/reference/package-management#lazy-install-policy)
-permits it. `install.ps1` has no `-Ensure` mode.
-
-```
-hermes pm doctor
-hermes pm install
-```
-
-## What the source installer does
-
-1. Locate Git, or stage the verified Git for Windows pin when Git is absent.
-2. Clone the selected repository branch and apply an optional commit pin.
-3. Bootstrap uv and create the initial Python environment.
-4. Run PM to provision Python 3.14, required tools, and the `all` Python extra.
-5. Mint CLI launchers in the data home's `bin` directory and add it to User PATH.
-6. Prepare configuration and invoke the interactive setup/gateway stages unless skipped.
-7. If requested, build the desktop and create Start Menu/Desktop shortcuts.
-8. Write the bootstrap-completion marker.
-
-The runtime launcher executes PM's store Python and selects the dependency
-environment before imports. PM can publish a new writable environment without
-replacing libraries already loaded by a running process. There is no tiered
-pip fallback to silently reduce the installed feature set.
-
-> [!NOTE]
+>
+> 
+>
+> Want WSL instead?
+>
+> If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[Windows (WSL2) Guide](/docs/user-guide/windows-wsl-quickstart)**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
+>
+> ## Quick install
+>
+> Open **PowerShell** (or Windows Terminal) and run:
+>
+> ```
+> iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1)
+> ```
+>
+> No admin rights required. The installer goes to `%LOCALAPPDATA%\hermes\` and adds `hermes` to your **User PATH** — open a new terminal after it finishes.
+>
+> **Installer options** use a scriptblock:
+>
+> ```
+> & ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main
+> ```
+>
+> | Parameter | Purpose |
+> | --- | --- |
+> | `-Channel stable|main` | `stable` (default): the latest published release. `main`: every commit, saved like `hermes update --set-channel main`. `$env:HERMES_INSTALL_CHANNEL` sets it for a plain `irm | iex`. |
+> | `-Branch NAME` | Select the source branch; default `main`. Another branch is installed at its tip. |
+> | `-Commit SHA` | Select a commit after the branch checkout. |
+> | `-HermesHome PATH` | Select the data directory. |
+> | `-InstallDir PATH` | Select the source checkout directory. |
+> | `-NonInteractive` | Skip setup and gateway stages that need input. |
+> | `-IncludeDesktop` | Build the desktop app and create shortcuts. |
+> | `-ShowResolvedPaths` | Print resolved paths as JSON without installing. |
+> | `-Verbose` | Stream every child command's output instead of one status line per step. |
+> | `-Manifest` / `-ProtocolVersion` | Inspect the stage protocol used by the bootstrap GUI. |
+> | `-Stage NAME -Json` | Run one stage and emit its result frame. |
+>
+> The current script does not accept `-NoVenv` or `-Tag`. `-SkipSetup` is still accepted as a deprecated alias for `-NonInteractive` so older install wrappers keep binding.
+> To diagnose an unexpected short Windows path, use `-ShowResolvedPaths` first.
+>
+> ### MSIX / App Installer and Microsoft Store
+>
+> The bundled desktop is separate from the source script. Both the Microsoft Store
+> package and the sideload `.appinstaller` MSIX bundle (x64 and ARM64) require
+> **Windows 11 22H2 or later (`10.0.22621.0`)**. Windows 10 source-script support
+> does not extend to MSIX packages: on Windows 10 or Windows 11 earlier than 22H2,
+> use the [Windows source installer (`install.ps1`)](#quick-install) above or
+> [WSL2](/docs/user-guide/windows-wsl-quickstart).
+>
+> Install from the Microsoft Store, or open the downloaded `.appinstaller` file
+> with Windows App Installer. It installs a signed universal bundle and records
+> the update source. The package includes Python, Node, supported dependencies,
+> and prebuilt interfaces. It does not clone a checkout or build the base runtime
+> on first launch.
+>
+> The MSIX execution aliases expose `hermes`, `hermes-agent`, and `hermes-acp`.
+> If another installation shadows an alias, inspect `Get-Command hermes -All`.
+> Windows Settings → Apps → Advanced app settings → App execution aliases
+> controls the aliases.
+>
+> Sideload updates use the app's Update control and Windows App Installer.
+> Hermes downloads a local descriptor before teardown and registers automatic
+> relaunch. It does not require the `ms-appinstaller:` URL protocol. An unknown
+> update-check result is not a claim that the package is current. See
+> [Bundled desktop updates](/docs/getting-started/updating#bundled-desktop-updates)
+> for package sizes and update timing.
+>
+> The Microsoft Store variant uses its Partner Center package identity and Store
+> updates. It does not use the sideload feed. `hermes update` inside either
+> bundled runtime does not run Git against package files.
+>
+> `Hermes-Setup.exe` is a different, bootstrap installer. It provisions a source
+> checkout through the scripts. Do not confuse it with the self-contained MSIX
+> package. See [Updating & Uninstalling](/docs/getting-started/updating).
+>
+> ### Dependency bootstrap
+>
+> PM owns managed tools. Feature code asks PM for the package it needs
+> (`pm.ensure("<package>")`, e.g. `cua-driver` for Computer Use) instead of
+> re-running the installer. Already installed tools are reused from PM's
+> recorded state; a missing optional tool is fetched on demand only when
+> [`security.allow_lazy_installs`](/docs/reference/package-management#lazy-install-policy)
+> permits it. `install.ps1` has no `-Ensure` mode.
+>
+> ```
+> hermes pm doctor
+> hermes pm install
+> ```
+>
+> ## What the source installer does
+>
+> 1. Locate Git, or stage the verified Git for Windows pin when Git is absent.
+> 2. Clone the selected repository branch and apply an optional commit pin.
+> 3. Bootstrap uv and create the initial Python environment.
+> 4. Run PM to provision Python 3.14, required tools, and the `all` Python extra.
+> 5. Mint CLI launchers in the data home's `bin` directory and add it to User PATH.
+> 6. Prepare configuration and invoke the interactive setup/gateway stages unless skipped.
+> 7. If requested, build the desktop and create Start Menu/Desktop shortcuts.
+> 8. Write the bootstrap-completion marker.
+>
+> The runtime launcher executes PM's store Python and selects the dependency
+> environment before imports. PM can publish a new writable environment without
+> replacing libraries already loaded by a running process. There is no tiered
+> pip fallback to silently reduce the installed feature set.
+>
+> HDCALLOUTSTARTNOTE
 
 Skip provider hunting on Windows
 
@@ -383,6 +385,8 @@ For MSIX or Store installations, remove the app through Windows Settings →
 Apps → Installed apps. The CLI refuses to delete package-owned code.
 
 > [!NOTE]
+>
+>
 
 User-data deletion
 

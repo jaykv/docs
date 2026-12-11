@@ -22,6 +22,8 @@ Build M&A accretion/dilution workbooks in Excel.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

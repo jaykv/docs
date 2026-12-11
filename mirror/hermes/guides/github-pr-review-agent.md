@@ -25,36 +25,38 @@ Guides & Tutorials
 This guide uses **cron jobs** to poll for PRs on a schedule — no server or public endpoint needed. Works behind NAT and firewalls.
 
 > [!NOTE]
-
-Want real-time reviews instead?
-
-If you have a public endpoint available, check out [Automated GitHub PR Comments with Webhooks](/docs/guides/webhook-github-pr-review) — GitHub pushes events to Hermes instantly when PRs are opened or updated.
-
----
-
-## Prerequisites
-
-- **Hermes Agent installed** — see the [Installation guide](/docs/getting-started/installation)
-- **Gateway running** for cron jobs:
-
-  ```
-  hermes gateway install   # Install as a service
-  # or
-  hermes gateway           # Run in foreground
-  ```
-- **GitHub CLI (`gh`) installed and authenticated**:
-
-  ```
-  # Install
-  brew install gh        # macOS
-  sudo apt install gh    # Ubuntu/Debian
-
-  # Authenticate
-  gh auth login
-  ```
-- **Messaging configured** (optional) — [Telegram](/docs/user-guide/messaging/telegram) or [Discord](/docs/user-guide/messaging/discord)
-
-> [!NOTE]
+>
+> 
+>
+> Want real-time reviews instead?
+>
+> If you have a public endpoint available, check out [Automated GitHub PR Comments with Webhooks](/docs/guides/webhook-github-pr-review) — GitHub pushes events to Hermes instantly when PRs are opened or updated.
+>
+> ---
+>
+> ## Prerequisites
+>
+> - **Hermes Agent installed** — see the [Installation guide](/docs/getting-started/installation)
+> - **Gateway running** for cron jobs:
+>
+>   ```
+>   hermes gateway install   # Install as a service
+>   # or
+>   hermes gateway           # Run in foreground
+>   ```
+> - **GitHub CLI (`gh`) installed and authenticated**:
+>
+>   ```
+>   # Install
+>   brew install gh        # macOS
+>   sudo apt install gh    # Ubuntu/Debian
+>
+>   # Authenticate
+>   gh auth login
+>   ```
+> - **Messaging configured** (optional) — [Telegram](/docs/user-guide/messaging/telegram) or [Discord](/docs/user-guide/messaging/discord)
+>
+> HDCALLOUTSTARTNOTE
 
 No messaging? No problem
 
@@ -247,6 +249,8 @@ After reviewing, post your review:
 ```
 
 > [!NOTE]
+>
+>
 
 caution
 

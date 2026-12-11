@@ -41,6 +41,8 @@ iex (irm https://hermesagent.com/install.ps1)
 See the full **[Installation Guide](/docs/getting-started/installation)** for what the installer does, installation ownership and data locations, and Windows-specific notes. For the complete platform support matrix, see **[Platform Support](/docs/getting-started/platform-support)**.
 
 > [!NOTE]
+>
+>
 
 Fastest path to a working agent
 

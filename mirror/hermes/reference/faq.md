@@ -83,12 +83,14 @@ Hermes persists the endpoint, provider, and base URL in `config.yaml` so it surv
 This works with Ollama, vLLM, llama.cpp server, SGLang, LocalAI, and others. See the [Configuration guide](/docs/user-guide/configuration) for details.
 
 > [!NOTE]
-
-Ollama users
-
-If you set a custom `num_ctx` in Ollama (e.g., `ollama run --num_ctx 64000`), make sure to set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured.
-
-> [!NOTE]
+>
+> 
+>
+> Ollama users
+>
+> If you set a custom `num_ctx` in Ollama (e.g., `ollama run --num_ctx 64000`), make sure to set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured.
+>
+> HDCALLOUTSTARTNOTE
 
 Timeouts with local models
 
@@ -150,138 +152,142 @@ ls ~/.local/bin/hermes
 ```
 
 > [!NOTE]
-
-tip
-
-The installer adds `~/.local/bin` to your PATH. If you use a non-standard shell config, add `export PATH="$HOME/.local/bin:$PATH"` manually.
-
-#### Unsupported Python version
-
-Current first-party installations require **Python 3.14**, not an arbitrary
-newer version. The `>=3.11,<3.15` range in `pyproject.toml` allows older
-installations to run the updater before switching to 3.14; it does not mean
-the current runtime supports 3.11–3.13. The installer and packaged
-distributions provide their pinned interpreter.
-
-For a manual source environment, use the
-[development setup](/docs/developer-guide/contributing#development-setup).
-Do not replace the interpreter inside an installed app or container.
-For a managed-install error, run `hermes doctor` and use that installation's
-[update method](/docs/getting-started/updating).
-
-#### Terminal commands say `node: command not found` (or `nvm`, `pyenv`, `asdf`, …)
-
-**Cause:** Hermes builds a per-session environment snapshot by running `bash -l` once at startup. A bash login shell reads `/etc/profile`, `~/.bash_profile`, and `~/.profile`, but **does not source `~/.bashrc`** — so tools that install themselves there (`nvm`, `asdf`, `pyenv`, `cargo`, custom `PATH` exports) stay invisible to the snapshot. This most commonly happens when Hermes runs under systemd or in a minimal shell where nothing has pre-loaded the interactive shell profile.
-
-**Solution:** Hermes auto-sources `~/.bashrc` by default. If that's not enough — e.g. you're a zsh user whose PATH lives in `~/.zshrc`, or you init `nvm` from a standalone file — list the extra files to source in `~/.hermes/config.yaml`:
-
-```
-terminal:
-  shell_init_files:
-    - ~/.zshrc                     # zsh users: pulls zsh-managed PATH into the bash snapshot
-    - ~/.nvm/nvm.sh                # direct nvm init (works regardless of shell)
-    - /etc/profile.d/cargo.sh      # system-wide rc files
-  # When this list is set, the default ~/.bashrc auto-source is NOT added —
-  # include it explicitly if you want both:
-  #   - ~/.bashrc
-  #   - ~/.zshrc
-```
-
-Missing files are skipped silently. Sourcing happens in bash, so files that rely on zsh-only syntax may error — if that's a concern, source just the PATH-setting portion (e.g. nvm's `nvm.sh` directly) rather than the whole rc file.
-
-Independently of the init files, every terminal command's `PATH` is completed with the standard system directories (`/usr/local/bin`, `/opt/homebrew/bin`, …), the Hermes-managed runtime dirs, and `~/.local/bin` when it exists (the `pip --user` / `pipx` / `uv tool` install target) — appended after your own entries, so precedence is unchanged. This covers backends started with a thin non-interactive PATH (systemd, GUI launchers, the Desktop SSH remote backend) without any configuration.
-
-To disable the auto-source behaviour (strict login-shell semantics only):
-
-```
-terminal:
-  auto_source_bashrc: false
-```
-
-#### `uv: command not found`
-
-**Cause:** The `uv` package manager isn't installed or not in PATH.
-
-**Solution:**
-
-```
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source ~/.bashrc
-```
-
-#### Permission denied errors during install
-
-**Cause:** Insufficient permissions to write to the install directory.
-
-**Solution:**
-
-```
-# Don't use sudo with the installer — it installs to ~/.local/bin
-# If you previously installed with sudo, clean up:
-sudo rm /usr/local/bin/hermes
-# Then re-run the standard installer
-curl -fsSL https://hermesagent.com/install.sh | bash
-```
-
----
-
-### Provider & Model Issues
-
-#### The agent says "Hermes policy" or "Hermes guardrails" refused my request
-
-A model cannot reliably identify why it refused a request. If the refusal appears only in the assistant's prose, its claim that a hidden Hermes runtime policy caused it may be a hallucinated explanation or a restriction applied by the selected model or provider.
-
-Hermes enforcement is explicit: a blocked tool action returns a tool error naming the denied command or path, and an approval-required action shows an approval prompt. Hermes does not silently turn those execution controls into a general content-refusal layer. Provider-level controls can still apply when configured, such as Amazon Bedrock Guardrails.
-
-To isolate the source:
-
-1. Run `/status` to confirm the active model and provider.
-2. Check whether the refusal includes an actual Hermes tool error or approval prompt. If it is prose only, do not treat the model's attribution as runtime evidence.
-3. Retry in a fresh session with another configured model or provider. A refusal that changes with the model is model/provider behavior, not a Hermes execution control.
-4. If an explicit tool error appears, use its exact text when reporting the problem.
-
-See [Security](/docs/user-guide/security) for Hermes' documented execution controls and [Providers](/docs/integrations/providers) for provider configuration.
-
-#### "…refused this request because of a policy on your account"
-
-**Meaning:** the provider rejected the request for an account-level reason that retrying cannot change — an aggregator's data/privacy settings excluded every endpoint for the model, or the model's upstream provider has blocked the account (for example `this user has been blocked for a previous policy violation`, which OpenRouter can relay inside an otherwise successful HTTP 200 stream). Hermes sends the request once, does not retry it or rotate credentials, and moves to your fallback chain if one is configured.
-
-**Solution:** check the account's status and data/privacy settings with the provider named in the reply, or switch to another model or provider with `/model`. `hermes fallback add` routes future blocks to a backup automatically.
-
-#### "Could not open a stream to `<host>` after N attempts (request X KB)"
-
-**Meaning:** every connect attempt to that endpoint failed before a single stream event arrived, so nothing was billed; the normal retry/fallback chain still runs afterwards. The line names the host actually contacted, how many attempts were made, and the serialized request size — the three things that separate an outage from a request-size limit.
-
-**Solution:** if the request is large (hundreds of KB — long coding sessions reach this once the context grows) and short new chats work, the endpoint or a proxy in front of it is likely rejecting bodies that size: raise its body limit, or run `/compress` to shrink the context. If the request is small, the endpoint is unreachable — check the `base_url`, then retry with `/retry`. `logs/agent.log` records the exception chain for each attempt.
-
-#### Messaging replies: "interrupted mid-request" vs "not running or is unreachable" vs "could not reach"
-
-Chat surfaces (Telegram, Discord, Slack, …) never show the raw transport exception; the gateway maps it to one of three short replies, and the difference tells you where to look:
-
-| Reply | What happened | What to do |
-| --- | --- | --- |
-| "The connection to the AI model service was **interrupted mid-request** — usually transient." | An established connection was cut (`Connection reset by peer`, EOF, `RemoteProtocolError`). The endpoint answered the connect, so it is running. | `/retry`. If it recurs on large requests, see the "stream" entry above. |
-| "The AI model service isn't reachable right now — the configured model endpoint is **not running or is unreachable**." | Nothing accepted the connection (`Connection refused`, no route to host, DNS failure). | Start the model server / check `base_url`, then `/retry`; `hermes doctor` on the host. |
-| "Hermes **could not reach** the AI model service (no further detail from the SDK)." | The SDK reported a generic `APIConnectionError` and kept no cause; neither of the above is certain. | `/retry`; `hermes doctor` if it persists. The raw exception is in `hermes logs`. |
-
-#### `/model` only shows one provider / can't switch providers
-
-**Cause:** `/model` (inside a chat session) can only switch between providers you've **already configured**. If you've only set up OpenRouter, that's all `/model` will show.
-
-**Solution:** Exit your session and use `hermes model` from your terminal to add new providers:
-
-```
-# Exit the Hermes chat session first (Ctrl+C or /quit)
-
-# Run the full provider setup wizard
-hermes model
-
-# This lets you: add providers, run OAuth, enter API keys, configure endpoints
-```
-
-After adding a new provider via `hermes model`, start a new chat session — `/model` will now show all your configured providers.
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> The installer adds `~/.local/bin` to your PATH. If you use a non-standard shell config, add `export PATH="$HOME/.local/bin:$PATH"` manually.
+>
+> #### Unsupported Python version
+>
+> Current first-party installations require **Python 3.14**, not an arbitrary
+> newer version. The `>=3.11,<3.15` range in `pyproject.toml` allows older
+> installations to run the updater before switching to 3.14; it does not mean
+> the current runtime supports 3.11–3.13. The installer and packaged
+> distributions provide their pinned interpreter.
+>
+> For a manual source environment, use the
+> [development setup](/docs/developer-guide/contributing#development-setup).
+> Do not replace the interpreter inside an installed app or container.
+> For a managed-install error, run `hermes doctor` and use that installation's
+> [update method](/docs/getting-started/updating).
+>
+> #### Terminal commands say `node: command not found` (or `nvm`, `pyenv`, `asdf`, …)
+>
+> **Cause:** Hermes builds a per-session environment snapshot by running `bash -l` once at startup. A bash login shell reads `/etc/profile`, `~/.bash_profile`, and `~/.profile`, but **does not source `~/.bashrc`** — so tools that install themselves there (`nvm`, `asdf`, `pyenv`, `cargo`, custom `PATH` exports) stay invisible to the snapshot. This most commonly happens when Hermes runs under systemd or in a minimal shell where nothing has pre-loaded the interactive shell profile.
+>
+> **Solution:** Hermes auto-sources `~/.bashrc` by default. If that's not enough — e.g. you're a zsh user whose PATH lives in `~/.zshrc`, or you init `nvm` from a standalone file — list the extra files to source in `~/.hermes/config.yaml`:
+>
+> ```
+> terminal:
+>   shell_init_files:
+>     - ~/.zshrc                     # zsh users: pulls zsh-managed PATH into the bash snapshot
+>     - ~/.nvm/nvm.sh                # direct nvm init (works regardless of shell)
+>     - /etc/profile.d/cargo.sh      # system-wide rc files
+>   # When this list is set, the default ~/.bashrc auto-source is NOT added —
+>   # include it explicitly if you want both:
+>   #   - ~/.bashrc
+>   #   - ~/.zshrc
+> ```
+>
+> Missing files are skipped silently. Sourcing happens in bash, so files that rely on zsh-only syntax may error — if that's a concern, source just the PATH-setting portion (e.g. nvm's `nvm.sh` directly) rather than the whole rc file.
+>
+> Independently of the init files, every terminal command's `PATH` is completed with the standard system directories (`/usr/local/bin`, `/opt/homebrew/bin`, …), the Hermes-managed runtime dirs, and `~/.local/bin` when it exists (the `pip --user` / `pipx` / `uv tool` install target) — appended after your own entries, so precedence is unchanged. This covers backends started with a thin non-interactive PATH (systemd, GUI launchers, the Desktop SSH remote backend) without any configuration.
+>
+> To disable the auto-source behaviour (strict login-shell semantics only):
+>
+> ```
+> terminal:
+>   auto_source_bashrc: false
+> ```
+>
+> #### `uv: command not found`
+>
+> **Cause:** The `uv` package manager isn't installed or not in PATH.
+>
+> **Solution:**
+>
+> ```
+> curl -LsSf https://astral.sh/uv/install.sh | sh
+> source ~/.bashrc
+> ```
+>
+> #### Permission denied errors during install
+>
+> **Cause:** Insufficient permissions to write to the install directory.
+>
+> **Solution:**
+>
+> ```
+> # Don't use sudo with the installer — it installs to ~/.local/bin
+> # If you previously installed with sudo, clean up:
+> sudo rm /usr/local/bin/hermes
+> # Then re-run the standard installer
+> curl -fsSL https://hermesagent.com/install.sh | bash
+> ```
+>
+>
+>
+> ---
+>
+> ### Provider & Model Issues
+>
+> #### The agent says "Hermes policy" or "Hermes guardrails" refused my request
+>
+> A model cannot reliably identify why it refused a request. If the refusal appears only in the assistant's prose, its claim that a hidden Hermes runtime policy caused it may be a hallucinated explanation or a restriction applied by the selected model or provider.
+>
+> Hermes enforcement is explicit: a blocked tool action returns a tool error naming the denied command or path, and an approval-required action shows an approval prompt. Hermes does not silently turn those execution controls into a general content-refusal layer. Provider-level controls can still apply when configured, such as Amazon Bedrock Guardrails.
+>
+> To isolate the source:
+>
+> 1. Run `/status` to confirm the active model and provider.
+> 2. Check whether the refusal includes an actual Hermes tool error or approval prompt. If it is prose only, do not treat the model's attribution as runtime evidence.
+> 3. Retry in a fresh session with another configured model or provider. A refusal that changes with the model is model/provider behavior, not a Hermes execution control.
+> 4. If an explicit tool error appears, use its exact text when reporting the problem.
+>
+> See [Security](/docs/user-guide/security) for Hermes' documented execution controls and [Providers](/docs/integrations/providers) for provider configuration.
+>
+> #### "…refused this request because of a policy on your account"
+>
+> **Meaning:** the provider rejected the request for an account-level reason that retrying cannot change — an aggregator's data/privacy settings excluded every endpoint for the model, or the model's upstream provider has blocked the account (for example `this user has been blocked for a previous policy violation`, which OpenRouter can relay inside an otherwise successful HTTP 200 stream). Hermes sends the request once, does not retry it or rotate credentials, and moves to your fallback chain if one is configured.
+>
+> **Solution:** check the account's status and data/privacy settings with the provider named in the reply, or switch to another model or provider with `/model`. `hermes fallback add` routes future blocks to a backup automatically.
+>
+> #### "Could not open a stream to `<host>` after N attempts (request X KB)"
+>
+> **Meaning:** every connect attempt to that endpoint failed before a single stream event arrived, so nothing was billed; the normal retry/fallback chain still runs afterwards. The line names the host actually contacted, how many attempts were made, and the serialized request size — the three things that separate an outage from a request-size limit.
+>
+> **Solution:** if the request is large (hundreds of KB — long coding sessions reach this once the context grows) and short new chats work, the endpoint or a proxy in front of it is likely rejecting bodies that size: raise its body limit, or run `/compress` to shrink the context. If the request is small, the endpoint is unreachable — check the `base_url`, then retry with `/retry`. `logs/agent.log` records the exception chain for each attempt.
+>
+> #### Messaging replies: "interrupted mid-request" vs "not running or is unreachable" vs "could not reach"
+>
+> Chat surfaces (Telegram, Discord, Slack, …) never show the raw transport exception; the gateway maps it to one of three short replies, and the difference tells you where to look:
+>
+> | Reply | What happened | What to do |
+> | --- | --- | --- |
+> | "The connection to the AI model service was **interrupted mid-request** — usually transient." | An established connection was cut (`Connection reset by peer`, EOF, `RemoteProtocolError`). The endpoint answered the connect, so it is running. | `/retry`. If it recurs on large requests, see the "stream" entry above. |
+> | "The AI model service isn't reachable right now — the configured model endpoint is **not running or is unreachable**." | Nothing accepted the connection (`Connection refused`, no route to host, DNS failure). | Start the model server / check `base_url`, then `/retry`; `hermes doctor` on the host. |
+> | "Hermes **could not reach** the AI model service (no further detail from the SDK)." | The SDK reported a generic `APIConnectionError` and kept no cause; neither of the above is certain. | `/retry`; `hermes doctor` if it persists. The raw exception is in `hermes logs`. |
+>
+> #### `/model` only shows one provider / can't switch providers
+>
+> **Cause:** `/model` (inside a chat session) can only switch between providers you've **already configured**. If you've only set up OpenRouter, that's all `/model` will show.
+>
+> **Solution:** Exit your session and use `hermes model` from your terminal to add new providers:
+>
+> ```
+> # Exit the Hermes chat session first (Ctrl+C or /quit)
+>
+> # Run the full provider setup wizard
+> hermes model
+>
+> # This lets you: add providers, run OAuth, enter API keys, configure endpoints
+> ```
+>
+> After adding a new provider via `hermes model`, start a new chat session — `/model` will now show all your configured providers.
+>
+> HDCALLOUTSTARTNOTE
 
 Quick reference
 
@@ -310,101 +316,103 @@ hermes config set OPENROUTER_API_KEY sk-or-v1-xxxxxxxxxxxx
 ```
 
 > [!NOTE]
-
-warning
-
-Make sure the key matches the provider. An OpenAI key won't work with OpenRouter and vice versa. Check `~/.hermes/.env` for conflicting entries.
-
-#### Model not available / model not found
-
-**Cause:** The model identifier is incorrect or not available on your provider.
-
-**Solution:**
-
-```
-# List available models for your provider
-hermes model
-
-# Set a valid model
-hermes config set model.default anthropic/claude-opus-4.7
-
-# Or specify per-session
-hermes chat --model openrouter/meta-llama/llama-3.1-70b-instruct
-```
-
-#### Rate limiting (429 errors)
-
-**Cause:** You've exceeded your provider's rate limits.
-
-**Solution:** Wait a moment and retry. For sustained usage, consider:
-
-- Upgrading your provider plan
-- Switching to a different model or provider
-- Using `hermes chat --provider <alternative>` to route to a different backend
-
-#### Context length exceeded
-
-**Cause:** The conversation has grown too long for the model's context window, or Hermes detected the wrong context length for your model.
-
-**Solution:**
-
-```
-# Compress the current session
-/compress
-
-# Or start a fresh session
-hermes chat
-
-# Use a model with a larger context window
-hermes chat --model openrouter/google/gemini-3-flash-preview
-```
-
-If this happens on the first long conversation, Hermes may have the wrong context length for your model. Check what it detected:
-
-Look at the CLI startup line — it shows the detected context length (e.g., `📊 Context limit: 128000 tokens`). You can also check with `/usage` during a session.
-
-**Local servers (llama.cpp, Ollama) that go silent instead of erroring:** when a provider rejects a request as too large, Hermes compacts the conversation and rebuilds the request. Hermes re-measures the *complete* rebuilt request (system prompt + tool schemas + messages) before retrying, and runs further bounded compaction passes if it is still over the threshold. If the request still cannot fit, the turn ends with `Context length exceeded: compression could not reduce the rebuilt request below the safe threshold` rather than sending an oversized request that llama.cpp would silently truncate (`stop processing: n_tokens = 65535, truncated = 1` in the server log). If you hit that message, the fix is almost always the configured `context_length` above: make it match the server's actual `-c` / `--ctx-size`.
-
-**"The model server rejected this request as too large, but this conversation is only about N tokens…":** a local server (localhost, LAN, Tailscale) said "context exceeded" without quoting any measurement, while Hermes's own estimate of the request is far below the window it knows for the model — so it does **not** compress or blame the conversation, and the turn stays retryable. On single-slot local servers (LM Studio, Ollama) this is almost always another request holding the server's context at that moment — typically a background memory review from an earlier session (`thread=bg-review` in `logs/agent.log`). Wait a moment and `/retry`. If it recurs with no other Hermes process running, the server is loading the model with a smaller window than Hermes assumes: raise the server's context setting or lower `model.context_length` to match it. Hosted providers never get this message, including external-process providers such as the Claude subscription DirectSDK plugin: they have no shared slot to wait out, so the same rejection there means the route's real window is smaller than Hermes assumes, and Hermes compresses and retries instead.
-
-To fix context detection, set it explicitly:
-
-```
-# In ~/.hermes/config.yaml
-model:
-  default: your-model-name
-  context_length: 131072  # your model's actual context window
-```
-
-Or for custom endpoints, add it per-model on the provider entry:
-
-```
-providers:
-  my-server:
-    api: "http://localhost:11434/v1"
-    models:
-      qwen3.5:27b:
-        context_length: 64000
-```
-
-(Older configs use the legacy `custom_providers:` list — still supported and auto-migrated to `providers:`.)
-
-See [Context Length Detection](/docs/integrations/providers#context-length-detection) for how auto-detection works and all override options.
-
----
-
-### Terminal Issues
-
-#### Command blocked as dangerous
-
-**Cause:** Hermes detected a potentially destructive command (e.g., `rm -rf`, `DROP TABLE`). This is a safety feature.
-
-**Solution:** When prompted, review the command and type `y` to approve it. You can also:
-
-- Ask the agent to use a safer alternative
-- See the full list of dangerous patterns in the [Security docs](/docs/user-guide/security)
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> Make sure the key matches the provider. An OpenAI key won't work with OpenRouter and vice versa. Check `~/.hermes/.env` for conflicting entries.
+>
+> #### Model not available / model not found
+>
+> **Cause:** The model identifier is incorrect or not available on your provider.
+>
+> **Solution:**
+>
+> ```
+> # List available models for your provider
+> hermes model
+>
+> # Set a valid model
+> hermes config set model.default anthropic/claude-opus-4.7
+>
+> # Or specify per-session
+> hermes chat --model openrouter/meta-llama/llama-3.1-70b-instruct
+> ```
+>
+> #### Rate limiting (429 errors)
+>
+> **Cause:** You've exceeded your provider's rate limits.
+>
+> **Solution:** Wait a moment and retry. For sustained usage, consider:
+>
+> - Upgrading your provider plan
+> - Switching to a different model or provider
+> - Using `hermes chat --provider <alternative>` to route to a different backend
+>
+> #### Context length exceeded
+>
+> **Cause:** The conversation has grown too long for the model's context window, or Hermes detected the wrong context length for your model.
+>
+> **Solution:**
+>
+> ```
+> # Compress the current session
+> /compress
+>
+> # Or start a fresh session
+> hermes chat
+>
+> # Use a model with a larger context window
+> hermes chat --model openrouter/google/gemini-3-flash-preview
+> ```
+>
+> If this happens on the first long conversation, Hermes may have the wrong context length for your model. Check what it detected:
+>
+> Look at the CLI startup line — it shows the detected context length (e.g., `📊 Context limit: 128000 tokens`). You can also check with `/usage` during a session.
+>
+> **Local servers (llama.cpp, Ollama) that go silent instead of erroring:** when a provider rejects a request as too large, Hermes compacts the conversation and rebuilds the request. Hermes re-measures the *complete* rebuilt request (system prompt + tool schemas + messages) before retrying, and runs further bounded compaction passes if it is still over the threshold. If the request still cannot fit, the turn ends with `Context length exceeded: compression could not reduce the rebuilt request below the safe threshold` rather than sending an oversized request that llama.cpp would silently truncate (`stop processing: n_tokens = 65535, truncated = 1` in the server log). If you hit that message, the fix is almost always the configured `context_length` above: make it match the server's actual `-c` / `--ctx-size`.
+>
+> **"The model server rejected this request as too large, but this conversation is only about N tokens…":** a local server (localhost, LAN, Tailscale) said "context exceeded" without quoting any measurement, while Hermes's own estimate of the request is far below the window it knows for the model — so it does **not** compress or blame the conversation, and the turn stays retryable. On single-slot local servers (LM Studio, Ollama) this is almost always another request holding the server's context at that moment — typically a background memory review from an earlier session (`thread=bg-review` in `logs/agent.log`). Wait a moment and `/retry`. If it recurs with no other Hermes process running, the server is loading the model with a smaller window than Hermes assumes: raise the server's context setting or lower `model.context_length` to match it. Hosted providers never get this message, including external-process providers such as the Claude subscription DirectSDK plugin: they have no shared slot to wait out, so the same rejection there means the route's real window is smaller than Hermes assumes, and Hermes compresses and retries instead.
+>
+> To fix context detection, set it explicitly:
+>
+> ```
+> # In ~/.hermes/config.yaml
+> model:
+>   default: your-model-name
+>   context_length: 131072  # your model's actual context window
+> ```
+>
+> Or for custom endpoints, add it per-model on the provider entry:
+>
+> ```
+> providers:
+>   my-server:
+>     api: "http://localhost:11434/v1"
+>     models:
+>       qwen3.5:27b:
+>         context_length: 64000
+> ```
+>
+> (Older configs use the legacy `custom_providers:` list — still supported and auto-migrated to `providers:`.)
+>
+> See [Context Length Detection](/docs/integrations/providers#context-length-detection) for how auto-detection works and all override options.
+>
+> ---
+>
+> ### Terminal Issues
+>
+> #### Command blocked as dangerous
+>
+> **Cause:** Hermes detected a potentially destructive command (e.g., `rm -rf`, `DROP TABLE`). This is a safety feature.
+>
+> **Solution:** When prompted, review the command and type `y` to approve it. You can also:
+>
+> - Ask the agent to use a safer alternative
+> - See the full list of dangerous patterns in the [Security docs](/docs/user-guide/security)
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -532,68 +540,72 @@ If you want to try systemd anyway, make sure it's enabled:
 5. Verify: `systemctl is-system-running` should say "running" or "degraded"
 
 > [!NOTE]
-
-Auto-start on Windows boot
-
-For reliable auto-start, use Windows Task Scheduler to launch WSL + the gateway on login:
-
-1. Create a task that runs `wsl -d Ubuntu -- bash -lc 'hermes gateway run'`
-2. Set it to trigger on user logon
-
-#### macOS: Node.js / ffmpeg / other tools not found by gateway
-
-**Cause:** launchd services inherit a minimal PATH (`/usr/bin:/bin:/usr/sbin:/sbin`) that doesn't include Homebrew, nvm, cargo, or other user-installed tool directories. This commonly breaks the WhatsApp bridge (`node not found`) or voice transcription (`ffmpeg not found`).
-
-**Solution:** The gateway captures your shell PATH when you run `hermes gateway install`. If you installed tools after setting up the gateway, re-run the install to capture the updated PATH:
-
-```
-hermes gateway install    # Re-snapshots your current PATH
-hermes gateway start      # Detects the updated plist and reloads
-```
-
-You can verify the plist has the correct PATH:
-
-```
-/usr/libexec/PlistBuddy -c "Print :EnvironmentVariables:PATH" \
-  ~/Library/LaunchAgents/ai.hermes.gateway.plist
-```
-
----
-
-### Performance Issues
-
-#### Slow responses
-
-**Cause:** Large model, distant API server, or heavy system prompt with many tools.
-
-**Solution:**
-
-- Try a faster/smaller model: `hermes chat --model openrouter/meta-llama/llama-3.1-8b-instruct`
-- Reduce active toolsets: `hermes chat -t "terminal"`
-- Check your network latency to the provider
-- For local models, ensure you have enough GPU VRAM
-
-#### High token usage
-
-**Cause:** Long conversations, verbose system prompts, or many tool calls accumulating context.
-
-**Solution:**
-
-```
-# See exactly what the fixed prompt costs — breakdown by block
-# (system prompt, skills index, memory, tool schemas). Runs offline.
-hermes prompt-size
-
-# Compress the conversation to reduce tokens
-/compress
-
-# Check session token usage
-/usage
-```
-
-If the baseline looks high before you've typed anything, that's the fixed prompt budget — the system prompt plus tool schemas sent on every call. Run [`hermes prompt-size`](/docs/reference/cli-commands#hermes-prompt-size) to measure it, then trim: disable toolsets you don't use (`hermes tools`) and uninstall or disable skills you don't need (`hermes skills`).
-
-> [!NOTE]
+>
+> 
+>
+> Auto-start on Windows boot
+>
+> For reliable auto-start, use Windows Task Scheduler to launch WSL + the gateway on login:
+>
+> 1. Create a task that runs `wsl -d Ubuntu -- bash -lc 'hermes gateway run'`
+> 2. Set it to trigger on user logon
+>
+> #### macOS: Node.js / ffmpeg / other tools not found by gateway
+>
+> **Cause:** launchd services inherit a minimal PATH (`/usr/bin:/bin:/usr/sbin:/sbin`) that doesn't include Homebrew, nvm, cargo, or other user-installed tool directories. This commonly breaks the WhatsApp bridge (`node not found`) or voice transcription (`ffmpeg not found`).
+>
+> **Solution:** The gateway captures your shell PATH when you run `hermes gateway install`. If you installed tools after setting up the gateway, re-run the install to capture the updated PATH:
+>
+> ```
+> hermes gateway install    # Re-snapshots your current PATH
+> hermes gateway start      # Detects the updated plist and reloads
+> ```
+>
+> You can verify the plist has the correct PATH:
+>
+> ```
+> /usr/libexec/PlistBuddy -c "Print :EnvironmentVariables:PATH" \
+>   ~/Library/LaunchAgents/ai.hermes.gateway.plist
+> ```
+>
+>
+>
+> ---
+>
+> ### Performance Issues
+>
+> #### Slow responses
+>
+> **Cause:** Large model, distant API server, or heavy system prompt with many tools.
+>
+> **Solution:**
+>
+> - Try a faster/smaller model: `hermes chat --model openrouter/meta-llama/llama-3.1-8b-instruct`
+> - Reduce active toolsets: `hermes chat -t "terminal"`
+> - Check your network latency to the provider
+> - For local models, ensure you have enough GPU VRAM
+>
+> #### High token usage
+>
+> **Cause:** Long conversations, verbose system prompts, or many tool calls accumulating context.
+>
+> **Solution:**
+>
+> ```
+> # See exactly what the fixed prompt costs — breakdown by block
+> # (system prompt, skills index, memory, tool schemas). Runs offline.
+> hermes prompt-size
+>
+> # Compress the conversation to reduce tokens
+> /compress
+>
+> # Check session token usage
+> /usage
+> ```
+>
+> If the baseline looks high before you've typed anything, that's the fixed prompt budget — the system prompt plus tool schemas sent on every call. Run [`hermes prompt-size`](/docs/reference/cli-commands#hermes-prompt-size) to measure it, then trim: disable toolsets you don't use (`hermes tools`) and uninstall or disable skills you don't need (`hermes skills`).
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -684,66 +696,68 @@ See also:
 - For remote HTTP MCP servers, check network connectivity
 
 > [!NOTE]
-
-warning
-
-If an MCP server crashes mid-request, Hermes will report a timeout. Check the server's own logs (not just Hermes logs) to diagnose the root cause.
-
----
-
-## Agents
-
-### How do agents differ from just setting HERMES\_HOME?
-
-Agents are a managed layer on top of `HERMES_HOME`. You *could* manually set `HERMES_HOME=/some/path` before every command, but agents handle all the plumbing for you: creating the directory structure, generating shell aliases (`hermes-work`), tracking the active agent in `~/.hermes/active_profile`, and syncing skill updates across all agents automatically. They also integrate with tab completion so you don't have to remember paths.
-
-### Can two agents share the same bot token?
-
-No. Each messaging platform (Telegram, Discord, etc.) requires exclusive access to a bot token. If two agents try to use the same token simultaneously, the second gateway will fail to connect. Create a separate bot per agent — for Telegram, talk to [@BotFather](https://t.me/BotFather) to make additional bots.
-
-### Do agents share memory or sessions?
-
-No. Each agent has its own memory store, session database, and skills directory. They are completely isolated. If you want to start a new agent with existing memories and sessions, use `hermes profile create newname --clone-all` to copy everything from the current agent, or add `--clone-from <profile>` to copy from a specific source agent.
-
-This isolation is also the reason to never run two agent processes against the *same* agent or Hermes home: both write memory automatically and each loads the other's writes at session start, so their stored state degrades with every session. One running process per agent; for genuinely shared memory across agents, use an [external memory provider](/docs/user-guide/features/memory-providers).
-
-### What happens when I run `hermes update`?
-
-`hermes update` pulls the latest code and reinstalls dependencies **once** (not per-agent). It then syncs updated skills to all agents automatically. You only need to run `hermes update` once — it covers every agent on the machine.
-
-### How many agents can I run?
-
-There is no hard limit. Each agent is a directory under `~/.hermes/profiles/` that carries at least one identity file (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json` or `state.db`); a bare directory without one (a leftover from a log rotation or cron tick) is not an agent — it is not listed or served, `-p <name>` reports it as missing, and `hermes profile create <name>` refuses to overwrite it until you move or remove it. The practical limit depends on your disk space and how many concurrent gateways your system can handle (each gateway is a lightweight Python process). Running dozens of agents is fine; each idle agent uses no resources.
-
----
-
-## Workflows & Patterns
-
-### Using different models for different tasks (multi-model workflows)
-
-**Scenario:** You use GPT-5.4 as your daily driver, but Gemini or Grok writes better social media content. Manually switching models every time is tedious.
-
-**Solution: Delegation config.** Hermes can route subagents to a different model automatically. Set this in `~/.hermes/config.yaml`:
-
-```
-delegation:
-  model: "google/gemini-3-flash-preview"   # subagents use this model
-  provider: "openrouter"                    # provider for subagents
-```
-
-Now when you tell Hermes "write me a Twitter thread about X" and it spawns a `delegate_task` subagent, that subagent runs on Gemini instead of your main model. Your primary conversation stays on GPT-5.4.
-
-You can also be explicit in your prompt: *"Delegate a task to write social media posts about our product launch. Use your subagent for the actual writing."* The agent will use `delegate_task`, which automatically picks up the delegation config.
-
-For one-off model switches without delegation, use `/model` in the CLI:
-
-```
-/model google/gemini-3-flash-preview    # switch for this session
-# ... write your content ...
-/model openai/gpt-5.4                   # switch back
-```
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> If an MCP server crashes mid-request, Hermes will report a timeout. Check the server's own logs (not just Hermes logs) to diagnose the root cause.
+>
+> ---
+>
+> ## Agents
+>
+> ### How do agents differ from just setting HERMES\_HOME?
+>
+> Agents are a managed layer on top of `HERMES_HOME`. You *could* manually set `HERMES_HOME=/some/path` before every command, but agents handle all the plumbing for you: creating the directory structure, generating shell aliases (`hermes-work`), tracking the active agent in `~/.hermes/active_profile`, and syncing skill updates across all agents automatically. They also integrate with tab completion so you don't have to remember paths.
+>
+> ### Can two agents share the same bot token?
+>
+> No. Each messaging platform (Telegram, Discord, etc.) requires exclusive access to a bot token. If two agents try to use the same token simultaneously, the second gateway will fail to connect. Create a separate bot per agent — for Telegram, talk to [@BotFather](https://t.me/BotFather) to make additional bots.
+>
+> ### Do agents share memory or sessions?
+>
+> No. Each agent has its own memory store, session database, and skills directory. They are completely isolated. If you want to start a new agent with existing memories and sessions, use `hermes profile create newname --clone-all` to copy everything from the current agent, or add `--clone-from <profile>` to copy from a specific source agent.
+>
+> This isolation is also the reason to never run two agent processes against the *same* agent or Hermes home: both write memory automatically and each loads the other's writes at session start, so their stored state degrades with every session. One running process per agent; for genuinely shared memory across agents, use an [external memory provider](/docs/user-guide/features/memory-providers).
+>
+> ### What happens when I run `hermes update`?
+>
+> `hermes update` pulls the latest code and reinstalls dependencies **once** (not per-agent). It then syncs updated skills to all agents automatically. You only need to run `hermes update` once — it covers every agent on the machine.
+>
+> ### How many agents can I run?
+>
+> There is no hard limit. Each agent is a directory under `~/.hermes/profiles/` that carries at least one identity file (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json` or `state.db`); a bare directory without one (a leftover from a log rotation or cron tick) is not an agent — it is not listed or served, `-p <name>` reports it as missing, and `hermes profile create <name>` refuses to overwrite it until you move or remove it. The practical limit depends on your disk space and how many concurrent gateways your system can handle (each gateway is a lightweight Python process). Running dozens of agents is fine; each idle agent uses no resources.
+>
+> ---
+>
+> ## Workflows & Patterns
+>
+> ### Using different models for different tasks (multi-model workflows)
+>
+> **Scenario:** You use GPT-5.4 as your daily driver, but Gemini or Grok writes better social media content. Manually switching models every time is tedious.
+>
+> **Solution: Delegation config.** Hermes can route subagents to a different model automatically. Set this in `~/.hermes/config.yaml`:
+>
+> ```
+> delegation:
+>   model: "google/gemini-3-flash-preview"   # subagents use this model
+>   provider: "openrouter"                    # provider for subagents
+> ```
+>
+> Now when you tell Hermes "write me a Twitter thread about X" and it spawns a `delegate_task` subagent, that subagent runs on Gemini instead of your main model. Your primary conversation stays on GPT-5.4.
+>
+> You can also be explicit in your prompt: *"Delegate a task to write social media posts about our product launch. Use your subagent for the actual writing."* The agent will use `delegate_task`, which automatically picks up the delegation config.
+>
+> For one-off model switches without delegation, use `/model` in the CLI:
+>
+> ```
+> /model google/gemini-3-flash-preview    # switch for this session
+> # ... write your content ...
+> /model openai/gpt-5.4                   # switch back
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 
@@ -807,101 +821,103 @@ skills:
 After changing this, **restart the gateway** (`hermes gateway restart` or kill and relaunch). The Telegram bot command menu rebuilds on startup.
 
 > [!NOTE]
-
-tip
-
-Skills with very long descriptions are truncated to 40 characters in the Telegram menu to stay within payload size limits. If skills aren't appearing, it may be a total payload size issue rather than the 100 command count limit — disabling unused skills helps with both.
-
-### Shared thread sessions (multiple users, one conversation)
-
-**Scenario:** You have a Telegram or Discord thread where multiple people mention the bot. You want all mentions in that thread to be part of one shared conversation, not separate per-user sessions.
-
-**Current behavior:** Hermes creates sessions keyed by user ID on most platforms, so each person gets their own conversation context. This is by design for privacy and context isolation.
-
-**Workarounds:**
-
-1. **Use Slack.** Slack sessions are keyed by thread, not by user. Multiple users in the same thread share one conversation — exactly the behavior you're describing. This is the most natural fit.
-2. **Use a group chat with a single user.** If one person is the designated "operator" who relays questions, the session stays unified. Others can read along.
-3. **Use a Discord channel.** Discord sessions are keyed by channel, so all users in the same channel share context. Use a dedicated channel for the shared conversation.
-
-### Exporting Hermes to another machine
-
-**Scenario:** You've built up skills, cron jobs, and memories on one machine and want to move everything to a new dedicated Linux box.
-
-**Solution:**
-
-1. Install Hermes Agent on the new machine:
-
-   ```
-   curl -fsSL https://hermesagent.com/install.sh | bash
-   ```
-2. On the **source machine**, create a full backup:
-
-   ```
-   hermes backup
-   ```
-
-   This saves a zip archive at `~/hermes-backup-<timestamp>.zip`.
-   The full backup covers configuration, credentials, memories, skills, sessions,
-   and agents under the Hermes data root. It is not an application or runtime image.
-3. Copy the zip to the new machine and import it:
-
-   ```
-   # On the source machine
-   scp ~/hermes-backup-<timestamp>.zip newmachine:~/
-
-   # On the new machine
-   hermes import ~/hermes-backup-<timestamp>.zip
-   ```
-4. On the new machine, run `hermes setup` to verify API keys and provider config are working.
-
-### Moving a single agent to another machine
-
-**Scenario:** You want to move or share one specific agent — not your full installation.
-
-```
-# On the source machine
-hermes profile export work ./work-backup.tar.gz
-
-# Copy the file to the target machine, then:
-hermes profile import ./work-backup.tar.gz work
-```
-
-The imported agent will have all config, memories, sessions, and skills from the export. You may need to update paths or re-authenticate with providers if the new machine has a different setup.
-
-### `hermes backup` vs `hermes profile export`
-
-| Feature | `hermes backup` | `hermes profile export` |
-| --- | --- | --- |
-| **Use Case** | **Full machine migration** | **Porting/sharing a specific agent** |
-| **Scope** | Hermes data root, with the exclusions listed below | Single agent directory |
-| **Includes** | All agents, global config, API keys, sessions | Single agent: SOUL.md, memories, sessions, skills |
-| **Credentials** | **Included** (`.env` and `auth.json`) | **Excluded** (stripped for safe sharing) |
-| **Format** | `.zip` | `.tar.gz` |
-
-The full backup excludes:
-
-- The source checkout, dependency environments, and downloaded tools, models, and runtimes.
-- Build caches, checkpoints, previous backups, and quick snapshots.
-- Browser profiles, including copies of real-browser credentials.
-- Bytecode, SQLite sidecars, `gateway.pid`, `cron.pid`, and `.backup.lock`.
-
-`hermes backup --quick` saves selected state files instead of a full archive.
-It is not a replacement for the full backup before a machine migration.
-
-Full backups report files that fail to copy. An archive can therefore exist
-with missing data. Review the skipped-file report before you remove the source installation.
-Restored package declarations let PM download dependencies again. Bytecode and
-SQLite sidecars regenerate locally. The exclusions do not remove `.env` or
-`auth.json` from the full backup.
-
-**Manual fallback (rsync):** If you prefer to copy files directly, exclude the code repo:
-
-```
-rsync -av --exclude='hermes-agent' ~/.hermes/ newmachine:~/.hermes/
-```
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Skills with very long descriptions are truncated to 40 characters in the Telegram menu to stay within payload size limits. If skills aren't appearing, it may be a total payload size issue rather than the 100 command count limit — disabling unused skills helps with both.
+>
+> ### Shared thread sessions (multiple users, one conversation)
+>
+> **Scenario:** You have a Telegram or Discord thread where multiple people mention the bot. You want all mentions in that thread to be part of one shared conversation, not separate per-user sessions.
+>
+> **Current behavior:** Hermes creates sessions keyed by user ID on most platforms, so each person gets their own conversation context. This is by design for privacy and context isolation.
+>
+> **Workarounds:**
+>
+> 1. **Use Slack.** Slack sessions are keyed by thread, not by user. Multiple users in the same thread share one conversation — exactly the behavior you're describing. This is the most natural fit.
+> 2. **Use a group chat with a single user.** If one person is the designated "operator" who relays questions, the session stays unified. Others can read along.
+> 3. **Use a Discord channel.** Discord sessions are keyed by channel, so all users in the same channel share context. Use a dedicated channel for the shared conversation.
+>
+> ### Exporting Hermes to another machine
+>
+> **Scenario:** You've built up skills, cron jobs, and memories on one machine and want to move everything to a new dedicated Linux box.
+>
+> **Solution:**
+>
+> 1. Install Hermes Agent on the new machine:
+>
+>    ```
+>    curl -fsSL https://hermesagent.com/install.sh | bash
+>    ```
+> 2. On the **source machine**, create a full backup:
+>
+>    ```
+>    hermes backup
+>    ```
+>
+>    This saves a zip archive at `~/hermes-backup-<timestamp>.zip`.
+>    The full backup covers configuration, credentials, memories, skills, sessions,
+>    and agents under the Hermes data root. It is not an application or runtime image.
+> 3. Copy the zip to the new machine and import it:
+>
+>    ```
+>    # On the source machine
+>    scp ~/hermes-backup-<timestamp>.zip newmachine:~/
+>
+>    # On the new machine
+>    hermes import ~/hermes-backup-<timestamp>.zip
+>    ```
+> 4. On the new machine, run `hermes setup` to verify API keys and provider config are working.
+>
+> ### Moving a single agent to another machine
+>
+> **Scenario:** You want to move or share one specific agent — not your full installation.
+>
+> ```
+> # On the source machine
+> hermes profile export work ./work-backup.tar.gz
+>
+> # Copy the file to the target machine, then:
+> hermes profile import ./work-backup.tar.gz work
+> ```
+>
+> The imported agent will have all config, memories, sessions, and skills from the export. You may need to update paths or re-authenticate with providers if the new machine has a different setup.
+>
+> ### `hermes backup` vs `hermes profile export`
+>
+> | Feature | `hermes backup` | `hermes profile export` |
+> | --- | --- | --- |
+> | **Use Case** | **Full machine migration** | **Porting/sharing a specific agent** |
+> | **Scope** | Hermes data root, with the exclusions listed below | Single agent directory |
+> | **Includes** | All agents, global config, API keys, sessions | Single agent: SOUL.md, memories, sessions, skills |
+> | **Credentials** | **Included** (`.env` and `auth.json`) | **Excluded** (stripped for safe sharing) |
+> | **Format** | `.zip` | `.tar.gz` |
+>
+> The full backup excludes:
+>
+> - The source checkout, dependency environments, and downloaded tools, models, and runtimes.
+> - Build caches, checkpoints, previous backups, and quick snapshots.
+> - Browser profiles, including copies of real-browser credentials.
+> - Bytecode, SQLite sidecars, `gateway.pid`, `cron.pid`, and `.backup.lock`.
+>
+> `hermes backup --quick` saves selected state files instead of a full archive.
+> It is not a replacement for the full backup before a machine migration.
+>
+> Full backups report files that fail to copy. An archive can therefore exist
+> with missing data. Review the skipped-file report before you remove the source installation.
+> Restored package declarations let PM download dependencies again. Bytecode and
+> SQLite sidecars regenerate locally. The exclusions do not remove `.env` or
+> `auth.json` from the full backup.
+>
+> **Manual fallback (rsync):** If you prefer to copy files directly, exclude the code repo:
+>
+> ```
+> rsync -av --exclude='hermes-agent' ~/.hermes/ newmachine:~/.hermes/
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 

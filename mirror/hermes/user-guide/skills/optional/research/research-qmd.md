@@ -22,6 +22,8 @@ Hybrid local search over notes, docs, and transcripts.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

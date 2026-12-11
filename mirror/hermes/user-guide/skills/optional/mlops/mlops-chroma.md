@@ -22,6 +22,8 @@ Embedding database for RAG and semantic search.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

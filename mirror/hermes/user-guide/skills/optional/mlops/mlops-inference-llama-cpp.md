@@ -22,6 +22,8 @@ llama.cpp local GGUF inference + HF Hub model discovery.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

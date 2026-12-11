@@ -21,6 +21,8 @@ Manim CE animations: 3Blue1Brown math/algo videos.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

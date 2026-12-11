@@ -7,26 +7,28 @@ Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
 > [!NOTE]
-
-tip
-
-Memory providers are one of two **provider plugin** types. The other is [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), which replace the built-in context compressor. Both follow the same pattern: single-select, config-driven, managed via `hermes plugins`.
-
-## Installation Layouts
-
-Hermes discovers memory providers from four sources, in this precedence order:
-
-| Source | Location | Notes |
-| --- | --- | --- |
-| Bundled | `plugins/memory/<name>/` | Ships with Hermes. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md). |
-| User | `$HERMES_HOME/plugins/<name>/` | Dropped in by the user, per agent. |
-| Project | `./.hermes/plugins/<name>/` | Opt-in via `HERMES_ENABLE_PROJECT_PLUGINS=1`. |
-| Package | `hermes_agent.memory_providers` entry point | Distribution supplied by the installation owner; nothing to copy. |
-
-Earlier sources win on a name collision, so a directory dropped into a working
-tree can never shadow a shipped provider.
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Memory providers are one of two **provider plugin** types. The other is [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), which replace the built-in context compressor. Both follow the same pattern: single-select, config-driven, managed via `hermes plugins`.
+>
+> ## Installation Layouts
+>
+> Hermes discovers memory providers from four sources, in this precedence order:
+>
+> | Source | Location | Notes |
+> | --- | --- | --- |
+> | Bundled | `plugins/memory/<name>/` | Ships with Hermes. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md). |
+> | User | `$HERMES_HOME/plugins/<name>/` | Dropped in by the user, per agent. |
+> | Project | `./.hermes/plugins/<name>/` | Opt-in via `HERMES_ENABLE_PROJECT_PLUGINS=1`. |
+> | Package | `hermes_agent.memory_providers` entry point | Distribution supplied by the installation owner; nothing to copy. |
+>
+> Earlier sources win on a name collision, so a directory dropped into a working
+> tree can never shadow a shipped provider.
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
@@ -411,6 +413,8 @@ def get_config_schema(self):
 Fields with `secret: True` and `env_var` go to `.env`. Non-secret fields are passed to `save_config()`.
 
 > [!NOTE]
+>
+>
 
 Minimal vs Full Schema
 

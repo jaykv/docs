@@ -22,6 +22,8 @@ TDD: enforce RED-GREEN-REFACTOR, tests before code.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -22,6 +22,8 @@ Design and build cinematic, award-level web pages.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

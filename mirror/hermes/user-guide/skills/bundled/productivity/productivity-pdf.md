@@ -22,6 +22,8 @@ PDF files: create, read, merge, fill, OCR, edit text.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

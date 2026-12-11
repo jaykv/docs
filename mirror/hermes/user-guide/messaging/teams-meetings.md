@@ -225,6 +225,8 @@ hermes teams-pipeline subscribe \
 ```
 
 > [!NOTE]
+>
+>
 
 Graph subscriptions expire in 72 hours
 

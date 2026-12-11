@@ -11,48 +11,50 @@ Run multiple independent Hermes agents on the same machine — each with its own
 An agent is a separate Hermes home directory. Each agent gets its own directory containing its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Hermes recognises a directory under `~/.hermes/profiles/` as an agent only when it carries one of those identity files (`config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json`, `state.db`); a bare directory left behind by logging or cron is ignored by `profile list`, gateways and `-p`. Agents let you run separate assistants for different purposes — a coding assistant, a personal bot, a research agent — without mixing up Hermes state.
 
 > [!NOTE]
-
-Give every running agent its own home
-
-Never point two agent processes at the same Hermes home. Both write memory automatically, and each loads the other's writes into its system prompt at session start — so two writers on one home compound each other's state until it stops being anything you configured. Agents exist exactly to prevent this; agents that need shared memory should use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
-
-When you create an agent, it automatically becomes its own command. Create an agent called `coder` and you immediately have `coder chat`, `coder setup`, `coder gateway start`, etc.
-
-### Agents, running agents, and bots
-
-These terms describe different parts of Hermes:
-
-- **Agent** is the persistent home for an assistant's configuration and data.
-  It keeps the same state across conversations and restarts. Agents were called
-  profiles before, which is why the CLI manages them with `hermes profile`.
-- **Running agent** is the Hermes assistant process that uses that configuration
-  and state. "Hermes Agent" also names the product.
-- **Roster agent** is an agent presented as a named entry in the Desktop and
-  Webapp [Agents](/docs/user-guide/bot-mode) roster, with an avatar and a persistent agent chat.
-  The same agent remains accessible from the CLI. An agent joins the roster when
-  the Agents pane stores its roster presentation (title, avatar, section, hidden
-  state) in the agent's metadata and pins its canonical agent chat. An agent you
-  only ever drive from the CLI, Docker, or a gateway and never add to the roster
-  stays off it.
-- **Messaging bot** is an account on a platform such as Telegram, Discord, or
-  Slack, connected to Hermes through the gateway. Its
-  [bot token](#different-bot-tokens) identifies that platform account.
-- **Subagent** is a child assistant spawned by
-  [`delegate_task`](/docs/user-guide/features/delegation) for a task, with a fresh
-  conversation. A separate conversation is different from a separate agent.
-
-## Quick start
-
-```
-hermes profile create coder       # creates profile + "coder" command alias
-coder chat                        # start chatting (keys and model come from the current profile)
-```
-
-That's it. `coder` is now its own Hermes agent with its own config, memory, and state.
-
-## Creating an agent
-
-> [!NOTE]
+>
+> 
+>
+> Give every running agent its own home
+>
+> Never point two agent processes at the same Hermes home. Both write memory automatically, and each loads the other's writes into its system prompt at session start — so two writers on one home compound each other's state until it stops being anything you configured. Agents exist exactly to prevent this; agents that need shared memory should use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
+>
+> When you create an agent, it automatically becomes its own command. Create an agent called `coder` and you immediately have `coder chat`, `coder setup`, `coder gateway start`, etc.
+>
+> ### Agents, running agents, and bots
+>
+> These terms describe different parts of Hermes:
+>
+> - **Agent** is the persistent home for an assistant's configuration and data.
+>   It keeps the same state across conversations and restarts. Agents were called
+>   profiles before, which is why the CLI manages them with `hermes profile`.
+> - **Running agent** is the Hermes assistant process that uses that configuration
+>   and state. "Hermes Agent" also names the product.
+> - **Roster agent** is an agent presented as a named entry in the Desktop and
+>   Webapp [Agents](/docs/user-guide/bot-mode) roster, with an avatar and a persistent agent chat.
+>   The same agent remains accessible from the CLI. An agent joins the roster when
+>   the Agents pane stores its roster presentation (title, avatar, section, hidden
+>   state) in the agent's metadata and pins its canonical agent chat. An agent you
+>   only ever drive from the CLI, Docker, or a gateway and never add to the roster
+>   stays off it.
+> - **Messaging bot** is an account on a platform such as Telegram, Discord, or
+>   Slack, connected to Hermes through the gateway. Its
+>   [bot token](#different-bot-tokens) identifies that platform account.
+> - **Subagent** is a child assistant spawned by
+>   [`delegate_task`](/docs/user-guide/features/delegation) for a task, with a fresh
+>   conversation. A separate conversation is different from a separate agent.
+>
+> ## Quick start
+>
+> ```
+> hermes profile create coder       # creates profile + "coder" command alias
+> coder chat                        # start chatting (keys and model come from the current profile)
+> ```
+>
+> That's it. `coder` is now its own Hermes agent with its own config, memory, and state.
+>
+> ## Creating an agent
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -109,76 +111,78 @@ hermes profile create backup --clone-all
 Copies **everything** — config, API keys, personality, all memories, skills, plugins. A complete working snapshot. Per-agent history is excluded (session history, `state.db`, `backups/`, `state-snapshots/`, `checkpoints/`) — these belong to the source agent and can reach tens of GB. When cloning from the default agent, the local-model runtime trees (`models/`, `runtimes/`, `node/` — downloaded weights and managed binaries, re-fetched on demand) are skipped too, as `hermes backup` already does, along with the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Hermes Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent). Same-named folders inside a skill or a named agent are still copied. **Cron jobs are not cloned** either: they are scheduled work bound to the source agent and its delivery channel, and a clone that inherited them would run every job twice (two gateways, same job ids). The new agent starts with an empty `cron/`. For a full backup including history and cron jobs, use `hermes profile export` or `hermes backup` instead.
 
 > [!NOTE]
-
-OAuth logins are shared, not copied
-
-Anthropic (Claude Pro/Max), OpenAI Codex, xAI OAuth, and Nous Portal logins use **single-use refresh tokens** — a copy of one is not a second credential, it is the same credential with two owners, and the first agent to refresh it revokes it for every other copy. `--clone-all` (and a logins copy made by `--isolated-auth` or from a named agent) therefore drops those OAuth rows from the copy. The new agent keeps reading the login from the root `~/.hermes/auth.json` unless the copy's saved logins (`auth.json`) kept another credential for that provider (a stored API key, or for Nous an agent key), which it uses instead. A key in the agent's `.env` does not shadow the root login. A token refresh performed inside any agent is written back to root, so all agents stay signed in. Static API keys are copied as usual. To give an agent its own separate OAuth login, run `hermes -p <name> auth add <provider>` inside it. That login is saved in the agent's own `auth.json`, also when root has no login for the provider yet, and from then on the agent uses it instead of the root login; root's `auth.json` is not changed. If the login cannot be saved, the command fails with an error instead of printing `Added`.
-
-### Clone from a specific agent
-
-```
-hermes profile create work --clone-from coder
-```
-
-`--clone-from <source>` selects the source agent directly and implies a config/skills/SOUL clone. Combine it with `--clone-all` when you want a full copy of that source agent:
-
-```
-hermes profile create work-backup --clone-from coder --clone-all
-```
-
-### Messaging channels are never cloned (`--clone-channels` to opt in)
-
-Every clone — `--clone`, `--clone-from`, `--clone-all`, and the dashboard / Desktop / TUI
-"clone from agent" option — copies the source **without its messaging channels**: bot tokens
-and allowlists (`TELEGRAM_BOT_TOKEN`, `DISCORD_ALLOWED_USERS`, `WHATSAPP_ENABLED`,
-`API_SERVER_KEY`, `WEBHOOK_SECRET`, …), the `platforms:` / `telegram:` / `discord:` sections of
-`config.yaml`, `gateway.multiplex_profiles` / `profile_routes`, and (for `--clone-all`) the
-pairing store, WhatsApp session and other per-bot state. Provider and tool API keys, the model
-block, memory settings, skills and `SOUL.md` are copied as before. The command prints which
-platforms were left behind.
-
-The reason is that a bot can only belong to one agent: two standalone gateways holding the
-same token fight over its long-poll, and a [multiplexed gateway](/docs/user-guide/multi-profile-gateways)
-parks the duplicate adapter (and `hermes gateway migrate --multiplex` refuses with one
-duplicate-credential blocker per platform). Configure the new agent's own bots with
-`hermes -p <name> setup` or the dashboard Messaging page.
-
-```
-hermes profile create twin --clone --clone-channels   # keep the source's bots anyway
-```
-
-`--clone-channels` is refused when a running multiplexed gateway already serves the source
-(the copy would be parked immediately) — from the CLI, the dashboard and the TUI alike — and
-otherwise prints a warning naming the platforms now shared with the source. It is an error
-without a clone flag. `hermes profile list` prints the same warning for any existing
-agent whose bot credential is byte-identical to the default's, so older clones surface
-before they bite.
-
-**What counts as a channel setting** — the inventory is ownership-based and is judged in the
-*source* agent's plugin scope (its private `plugins/` adapters included):
-
-- every key an adapter declares (tokens, app/client ids, allowlists, allow-all switches, home
-  channels) and every key under its `<PLATFORM>_` prefix, including historical aliases
-  (`WECOM_*`, `SMS_*`/`TWILIO_*`, `QQ_*`, `HASS_*`, `EMAIL_*`);
-- gateway-wide channel policy `GATEWAY_ALLOW_ALL_USERS` / `GATEWAY_ALLOWED_USERS` and the
-  relay enrollment identity `GATEWAY_RELAY_ID` / `GATEWAY_RELAY_SECRET` / `GATEWAY_RELAY_DELIVERY_KEY`;
-- for `--clone-all`, per-bot state files **and directories** (`platforms/`, pairing ledgers,
-  `google_chat_user_tokens/`, `<platform>_*`).
-
-Credentials that a messaging adapter shares with a non-channel capability — `HASS_TOKEN`/`HASS_URL`
-(also the Home Assistant plugin's tools; plugin adapters declare these as `shared_env_prefixes`), `TWILIO_*` (also the telephony skill), `EMAIL_*` (also
-mail-sending scripts) — are stripped **only when the source's gateway would run that adapter**
-(the platform is enabled in its `config.yaml`, or its credential set is complete and not
-explicitly disabled). A source with `platforms.homeassistant.enabled: false` uses `HASS_TOKEN`
-as a tool key, so the clone keeps it. Allowlists and ports under those prefixes are always
-channel-only and always stripped.
-
-Clones are built in a hidden staging directory beside `profiles/` and published with one
-rename after the strip, so a running multiplexer (which rescans `profiles/` on create) can
-never start adapters on a half-copied tree. A symlinked source `.env`/`config.yaml` is
-materialized as a private copy first — the clone never writes through to the source.
-
-> [!NOTE]
+>
+> 
+>
+> OAuth logins are shared, not copied
+>
+> Anthropic (Claude Pro/Max), OpenAI Codex, xAI OAuth, and Nous Portal logins use **single-use refresh tokens** — a copy of one is not a second credential, it is the same credential with two owners, and the first agent to refresh it revokes it for every other copy. `--clone-all` (and a logins copy made by `--isolated-auth` or from a named agent) therefore drops those OAuth rows from the copy. The new agent keeps reading the login from the root `~/.hermes/auth.json` unless the copy's saved logins (`auth.json`) kept another credential for that provider (a stored API key, or for Nous an agent key), which it uses instead. A key in the agent's `.env` does not shadow the root login. A token refresh performed inside any agent is written back to root, so all agents stay signed in. Static API keys are copied as usual. To give an agent its own separate OAuth login, run `hermes -p <name> auth add <provider>` inside it. That login is saved in the agent's own `auth.json`, also when root has no login for the provider yet, and from then on the agent uses it instead of the root login; root's `auth.json` is not changed. If the login cannot be saved, the command fails with an error instead of printing `Added`.
+>
+> ### Clone from a specific agent
+>
+> ```
+> hermes profile create work --clone-from coder
+> ```
+>
+> `--clone-from <source>` selects the source agent directly and implies a config/skills/SOUL clone. Combine it with `--clone-all` when you want a full copy of that source agent:
+>
+> ```
+> hermes profile create work-backup --clone-from coder --clone-all
+> ```
+>
+> ### Messaging channels are never cloned (`--clone-channels` to opt in)
+>
+> Every clone — `--clone`, `--clone-from`, `--clone-all`, and the dashboard / Desktop / TUI
+> "clone from agent" option — copies the source **without its messaging channels**: bot tokens
+> and allowlists (`TELEGRAM_BOT_TOKEN`, `DISCORD_ALLOWED_USERS`, `WHATSAPP_ENABLED`,
+> `API_SERVER_KEY`, `WEBHOOK_SECRET`, …), the `platforms:` / `telegram:` / `discord:` sections of
+> `config.yaml`, `gateway.multiplex_profiles` / `profile_routes`, and (for `--clone-all`) the
+> pairing store, WhatsApp session and other per-bot state. Provider and tool API keys, the model
+> block, memory settings, skills and `SOUL.md` are copied as before. The command prints which
+> platforms were left behind.
+>
+> The reason is that a bot can only belong to one agent: two standalone gateways holding the
+> same token fight over its long-poll, and a [multiplexed gateway](/docs/user-guide/multi-profile-gateways)
+> parks the duplicate adapter (and `hermes gateway migrate --multiplex` refuses with one
+> duplicate-credential blocker per platform). Configure the new agent's own bots with
+> `hermes -p <name> setup` or the dashboard Messaging page.
+>
+> ```
+> hermes profile create twin --clone --clone-channels   # keep the source's bots anyway
+> ```
+>
+> `--clone-channels` is refused when a running multiplexed gateway already serves the source
+> (the copy would be parked immediately) — from the CLI, the dashboard and the TUI alike — and
+> otherwise prints a warning naming the platforms now shared with the source. It is an error
+> without a clone flag. `hermes profile list` prints the same warning for any existing
+> agent whose bot credential is byte-identical to the default's, so older clones surface
+> before they bite.
+>
+> **What counts as a channel setting** — the inventory is ownership-based and is judged in the
+> *source* agent's plugin scope (its private `plugins/` adapters included):
+>
+> - every key an adapter declares (tokens, app/client ids, allowlists, allow-all switches, home
+>   channels) and every key under its `<PLATFORM>_` prefix, including historical aliases
+>   (`WECOM_*`, `SMS_*`/`TWILIO_*`, `QQ_*`, `HASS_*`, `EMAIL_*`);
+> - gateway-wide channel policy `GATEWAY_ALLOW_ALL_USERS` / `GATEWAY_ALLOWED_USERS` and the
+>   relay enrollment identity `GATEWAY_RELAY_ID` / `GATEWAY_RELAY_SECRET` / `GATEWAY_RELAY_DELIVERY_KEY`;
+> - for `--clone-all`, per-bot state files **and directories** (`platforms/`, pairing ledgers,
+>   `google_chat_user_tokens/`, `<platform>_*`).
+>
+> Credentials that a messaging adapter shares with a non-channel capability — `HASS_TOKEN`/`HASS_URL`
+> (also the Home Assistant plugin's tools; plugin adapters declare these as `shared_env_prefixes`), `TWILIO_*` (also the telephony skill), `EMAIL_*` (also
+> mail-sending scripts) — are stripped **only when the source's gateway would run that adapter**
+> (the platform is enabled in its `config.yaml`, or its credential set is complete and not
+> explicitly disabled). A source with `platforms.homeassistant.enabled: false` uses `HASS_TOKEN`
+> as a tool key, so the clone keeps it. Allowlists and ports under those prefixes are always
+> channel-only and always stripped.
+>
+> Clones are built in a hidden staging directory beside `profiles/` and published with one
+> rename after the strip, so a running multiplexer (which rescans `profiles/` on create) can
+> never start adapters on a half-copied tree. A symlinked source `.env`/`config.yaml` is
+> materialized as a private copy first — the clone never writes through to the source.
+>
+> HDCALLOUTSTARTNOTE
 
 Honcho memory + agents
 
@@ -297,105 +301,107 @@ assistant gateway install     # creates hermes-gateway-assistant service
 Each agent gets its own service name. They run independently.
 
 > [!NOTE]
-
-Inside the official Docker image
-
-Per-agent gateways are supervised by [s6-overlay](https://github.com/just-containers/s6-overlay) (PID 1 in the container), so `hermes profile create <name>` automatically registers an s6 service slot at `/run/hermes-service/gateway-<name>/`. `hermes -p <name> gateway start/stop/restart` dispatches to `s6-svc` instead of spawning a bare process — crashes are auto-restarted and `docker restart` preserves the previously-running set of gateways. See [Per-agent gateway supervision](/docs/user-guide/docker#per-profile-gateway-supervision) for details.
-
-## Configuring agents
-
-Each agent has its own:
-
-- **`config.yaml`** — model, provider, toolsets, all settings
-- **`.env`** — API keys, bot tokens
-- **`SOUL.md`** — personality and instructions
-
-```
-coder config set model.default anthropic/claude-sonnet-4
-echo "You are a focused coding assistant." > ~/.hermes/profiles/coder/SOUL.md
-```
-
-If you want this agent to work in a specific project by default, also set its own `terminal.cwd`:
-
-```
-coder config set terminal.cwd /absolute/path/to/project
-```
-
-### From the dashboard
-
-The [web dashboard](/docs/user-guide/features/web-dashboard#managing-multiple-profiles)
-is a machine-level surface that can manage **any** agent's config, API
-keys, skills, MCPs, and model via the agent switcher in its sidebar — no
-per-agent dashboard needed. `coder dashboard` routes to the machine
-dashboard with the `coder` agent preselected. The dashboard's Chat tab
-also follows the switcher, spawning a conversation under the selected
-agent's home.
-
-Note: "Set as active" on the dashboard's Profiles page is the sticky
-default for **future CLI/gateway runs** (same as `hermes profile use`) —
-to edit an agent from the dashboard, use the switcher instead.
-
-## Updating
-
-`hermes update` pulls code once (shared) and syncs new bundled skills to **all** agents automatically:
-
-```
-hermes update
-# → Code updated (12 commits)
-# → Skills synced: default (up to date), coder (+2 new), assistant (+2 new)
-```
-
-User-modified skills are never overwritten.
-
-Dependency preparation reads every agent's `config.yaml` to compute the
-plugin set the shared environment must carry. An agent whose `config.yaml`
-does not parse (or whose `plugins` / `memory` sections have the wrong shape)
-fails that step for the whole install — see
-[Dependency preparation and preservation](/docs/user-guide/features/plugins#dependency-preparation-and-preservation).
-
-## Managing agents
-
-```
-hermes profile list           # show all profiles with status
-hermes profile show coder     # detailed info for one profile
-hermes profile rename coder dev-bot   # rename (updates alias; removes the old name's gateway service)
-hermes profile migrate-identity coder dev-bot   # retry a rename's identity migration
-hermes profile purge-identity dev-bot   # retry a delete's identity purge
-hermes profile export coder   # pack into coder.tar.gz (shareable; keys stripped)
-hermes profile import coder.tar.gz   # install an archive as a new profile
-```
-
-In chat, the same two live as `/export` and `/import` — and in the desktop app as **⌘K → Export agent…** / **Import agent…**. See [Sharing an agent](#sharing-a-profile).
-
-### Naming the default agent
-
-The default agent's internal ID is always `default` — it can't be truly
-renamed because `~/.hermes` is the installation root. Renaming it instead
-sets a **display name**, which UI surfaces show in place of the bare ID:
-
-```
-hermes profile rename default Harumesu   # Unicode fine: 小助手
-```
-
-The display name appears in `hermes profile list`/`show`, the `/profile`
-chat command, the dashboard, and the desktop app (including the Agents
-roster). It is presentation-only: `-p default`, service names, cron jobs,
-and every other reference keep using the canonical `default` ID. It is
-stored as `display_name` in `~/.hermes/profile.yaml`; remove that line to
-revert. Named agents can carry a `display_name` too (it survives a real
-rename), but `rename` for them still renames the agent itself.
-
-## Deleting an agent
-
-```
-hermes profile delete coder
-```
-
-This stops the gateway, removes the systemd/launchd service, removes the command alias, and deletes all agent data. You'll be asked to type the agent name to confirm.
-
-Use `--yes` to skip confirmation: `hermes profile delete coder --yes`
-
-> [!NOTE]
+>
+> 
+>
+> Inside the official Docker image
+>
+> Per-agent gateways are supervised by [s6-overlay](https://github.com/just-containers/s6-overlay) (PID 1 in the container), so `hermes profile create <name>` automatically registers an s6 service slot at `/run/hermes-service/gateway-<name>/`. `hermes -p <name> gateway start/stop/restart` dispatches to `s6-svc` instead of spawning a bare process — crashes are auto-restarted and `docker restart` preserves the previously-running set of gateways. See [Per-agent gateway supervision](/docs/user-guide/docker#per-profile-gateway-supervision) for details.
+>
+> ## Configuring agents
+>
+> Each agent has its own:
+>
+> - **`config.yaml`** — model, provider, toolsets, all settings
+> - **`.env`** — API keys, bot tokens
+> - **`SOUL.md`** — personality and instructions
+>
+> ```
+> coder config set model.default anthropic/claude-sonnet-4
+> echo "You are a focused coding assistant." > ~/.hermes/profiles/coder/SOUL.md
+> ```
+>
+> If you want this agent to work in a specific project by default, also set its own `terminal.cwd`:
+>
+> ```
+> coder config set terminal.cwd /absolute/path/to/project
+> ```
+>
+> ### From the dashboard
+>
+> The [web dashboard](/docs/user-guide/features/web-dashboard#managing-multiple-profiles)
+> is a machine-level surface that can manage **any** agent's config, API
+> keys, skills, MCPs, and model via the agent switcher in its sidebar — no
+> per-agent dashboard needed. `coder dashboard` routes to the machine
+> dashboard with the `coder` agent preselected. The dashboard's Chat tab
+> also follows the switcher, spawning a conversation under the selected
+> agent's home.
+>
+> Note: "Set as active" on the dashboard's Profiles page is the sticky
+> default for **future CLI/gateway runs** (same as `hermes profile use`) —
+> to edit an agent from the dashboard, use the switcher instead.
+>
+> ## Updating
+>
+> `hermes update` pulls code once (shared) and syncs new bundled skills to **all** agents automatically:
+>
+> ```
+> hermes update
+> # → Code updated (12 commits)
+> # → Skills synced: default (up to date), coder (+2 new), assistant (+2 new)
+> ```
+>
+> User-modified skills are never overwritten.
+>
+> Dependency preparation reads every agent's `config.yaml` to compute the
+> plugin set the shared environment must carry. An agent whose `config.yaml`
+> does not parse (or whose `plugins` / `memory` sections have the wrong shape)
+> fails that step for the whole install — see
+> [Dependency preparation and preservation](/docs/user-guide/features/plugins#dependency-preparation-and-preservation).
+>
+> ## Managing agents
+>
+> ```
+> hermes profile list           # show all profiles with status
+> hermes profile show coder     # detailed info for one profile
+> hermes profile rename coder dev-bot   # rename (updates alias; removes the old name's gateway service)
+> hermes profile migrate-identity coder dev-bot   # retry a rename's identity migration
+> hermes profile purge-identity dev-bot   # retry a delete's identity purge
+> hermes profile export coder   # pack into coder.tar.gz (shareable; keys stripped)
+> hermes profile import coder.tar.gz   # install an archive as a new profile
+> ```
+>
+> In chat, the same two live as `/export` and `/import` — and in the desktop app as **⌘K → Export agent…** / **Import agent…**. See [Sharing an agent](#sharing-a-profile).
+>
+> ### Naming the default agent
+>
+> The default agent's internal ID is always `default` — it can't be truly
+> renamed because `~/.hermes` is the installation root. Renaming it instead
+> sets a **display name**, which UI surfaces show in place of the bare ID:
+>
+> ```
+> hermes profile rename default Harumesu   # Unicode fine: 小助手
+> ```
+>
+> The display name appears in `hermes profile list`/`show`, the `/profile`
+> chat command, the dashboard, and the desktop app (including the Agents
+> roster). It is presentation-only: `-p default`, service names, cron jobs,
+> and every other reference keep using the canonical `default` ID. It is
+> stored as `display_name` in `~/.hermes/profile.yaml`; remove that line to
+> revert. Named agents can carry a `display_name` too (it survives a real
+> rename), but `rename` for them still renames the agent itself.
+>
+> ## Deleting an agent
+>
+> ```
+> hermes profile delete coder
+> ```
+>
+> This stops the gateway, removes the systemd/launchd service, removes the command alias, and deletes all agent data. You'll be asked to type the agent name to confirm.
+>
+> Use `--yes` to skip confirmation: `hermes profile delete coder --yes`
+>
+> HDCALLOUTSTARTNOTE
 
 note
 

@@ -20,6 +20,8 @@ Query Polymarket: markets, prices, orderbooks, history.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

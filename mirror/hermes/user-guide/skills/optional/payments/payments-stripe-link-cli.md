@@ -22,6 +22,8 @@ Agent payments via Stripe Link — cards, SPT, approvals.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

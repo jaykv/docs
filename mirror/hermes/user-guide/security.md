@@ -60,39 +60,41 @@ The full set of keys:
 | **off** | Disable all approval checks — equivalent to running with `--yolo`. All commands execute without prompts, and write calls on `trust: untrusted` MCP servers run without the trust prompt. An MCP server's declared spend limit still asks (see [YOLO mode](#yolo-mode)). |
 
 > [!NOTE]
-
-warning
-
-Setting `approvals.mode: off` disables all safety prompts. Use only in trusted environments (CI/CD, containers, etc.).
-
-### YOLO Mode
-
-YOLO mode bypasses **all** dangerous command approval prompts for the current session. It can be activated three ways:
-
-1. **CLI flag**: Start a session with `hermes --yolo` or `hermes chat --yolo`
-2. **Slash command**: Type `/yolo` during a session to toggle it on/off
-3. **Environment variable**: Set `HERMES_YOLO_MODE=1`
-
-The `/yolo` command is a **toggle** — each use flips the mode on or off:
-
-```
-> /yolo
-  ⚡ YOLO mode ON — all commands auto-approved. Use with caution.
-
-> /yolo
-  ⚠ YOLO mode OFF — dangerous commands will require approval.
-```
-
-YOLO mode is available in both CLI and gateway sessions. `/yolo` applies only to the session it was typed in. It is saved with the session, so it survives a restart: a messaging chat keeps it across gateway restarts, and the TUI and the Desktop app keep it when you reopen or resume the session. On a messaging platform, `/new` and `/resume` start the next conversation with approvals back on.
-
-On a messaging platform, turning YOLO **on** takes a gateway admin (`allow_admin_from` / `group_allow_admin_from`, the same check `/approvals` uses; with no admins configured, every allowed user counts as one) and a chat only you are in: a DM or a per-user group session. It is refused in a chat or thread several people share (a shared thread, a group with `group_sessions_per_user: false`, a Slack group DM, an ntfy topic, a webhook route), because every member would inherit the bypass. Turning it **off** has no admin or shared-chat check, but the sender still needs access to `/yolo` itself (an admin, or a user whose `user_allowed_commands` / `group_user_allowed_commands` lists it).
-
-When YOLO is active, Hermes shows two persistent visual reminders so it's hard to forget that approval prompts are bypassed:
-
-- A red banner line at session start when YOLO is already active: `⚠ YOLO mode — all approval prompts bypassed`. Hidden when YOLO is off so the default banner stays uncluttered.
-- A `⚠ YOLO` fragment in the status bar across all width tiers, updated live as you toggle YOLO on or off (rich-text renderer and plain-text fallback).
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> Setting `approvals.mode: off` disables all safety prompts. Use only in trusted environments (CI/CD, containers, etc.).
+>
+> ### YOLO Mode
+>
+> YOLO mode bypasses **all** dangerous command approval prompts for the current session. It can be activated three ways:
+>
+> 1. **CLI flag**: Start a session with `hermes --yolo` or `hermes chat --yolo`
+> 2. **Slash command**: Type `/yolo` during a session to toggle it on/off
+> 3. **Environment variable**: Set `HERMES_YOLO_MODE=1`
+>
+> The `/yolo` command is a **toggle** — each use flips the mode on or off:
+>
+> ```
+> > /yolo
+>   ⚡ YOLO mode ON — all commands auto-approved. Use with caution.
+>
+> > /yolo
+>   ⚠ YOLO mode OFF — dangerous commands will require approval.
+> ```
+>
+> YOLO mode is available in both CLI and gateway sessions. `/yolo` applies only to the session it was typed in. It is saved with the session, so it survives a restart: a messaging chat keeps it across gateway restarts, and the TUI and the Desktop app keep it when you reopen or resume the session. On a messaging platform, `/new` and `/resume` start the next conversation with approvals back on.
+>
+> On a messaging platform, turning YOLO **on** takes a gateway admin (`allow_admin_from` / `group_allow_admin_from`, the same check `/approvals` uses; with no admins configured, every allowed user counts as one) and a chat only you are in: a DM or a per-user group session. It is refused in a chat or thread several people share (a shared thread, a group with `group_sessions_per_user: false`, a Slack group DM, an ntfy topic, a webhook route), because every member would inherit the bypass. Turning it **off** has no admin or shared-chat check, but the sender still needs access to `/yolo` itself (an admin, or a user whose `user_allowed_commands` / `group_user_allowed_commands` lists it).
+>
+> When YOLO is active, Hermes shows two persistent visual reminders so it's hard to forget that approval prompts are bypassed:
+>
+> - A red banner line at session start when YOLO is already active: `⚠ YOLO mode — all approval prompts bypassed`. Hidden when YOLO is off so the default banner stays uncluttered.
+> - A `⚠ YOLO` fragment in the status bar across all width tiers, updated live as you toggle YOLO on or off (rich-text renderer and plain-text fallback).
+>
+> HDCALLOUTSTARTNOTE
 
 danger
 
@@ -200,66 +202,68 @@ Details:
 Like the rest of the approval config, changes take effect immediately (the config cache is mtime-keyed) — no session restart needed.
 
 > [!NOTE]
-
-Threat model
-
-Deny rules are a shell-command policy, not a complete shell interpreter or an OS capability sandbox. Normalization does not resolve arbitrary variables (including GNU `env -S` `${NAME}` expansion), aliases, functions, renamed binaries, scripts, interpreter programs, or every shell/launcher grammar (for example, case-pattern syntax, clustered launcher options, or options embedded inside an `env -S` string). Do not use a basename deny rule as a guarantee that a capability cannot be reached by other means. For containment, use OS permissions and an isolated backend with appropriately restricted mounts, credentials, and network access. This matching behavior does not change the configured approval mode or the empty-deny-list default.
-
-### Approval Timeout
-
-When a dangerous command prompt appears, the user has a configurable amount of time to respond. If no response is given within the timeout, the command is **denied** by default (fail-closed).
-
-An expired prompt cannot be reopened: the pending entry is discarded and the agent is told not to retry on its own within that turn. To run the operation after all, send a new message asking for it (for example "go ahead and run that now") — the agent issues a fresh tool call, which raises a fresh approval card, and a "once" approval applies only to that call. A timeout is not counted as a denial, so asking again is never penalized.
-
-Configure the timeout in `~/.hermes/config.yaml`:
-
-```
-approvals:
-  timeout: 300  # seconds (default: 300)
-```
-
-### What Triggers Approval
-
-The following patterns trigger approval prompts (defined in `approval/gate.py`):
-
-| Pattern | Description |
-| --- | --- |
-| `rm -r` / `rm --recursive` | Recursive delete |
-| `rm ... /` | Delete in root path |
-| `chmod 777/666` / `o+w` / `a+w` | World/other-writable permissions |
-| `chmod --recursive` with unsafe perms | Recursive world/other-writable (long flag) |
-| `chown -R root` / `chown --recursive root` | Recursive chown to root |
-| `mkfs` | Format filesystem |
-| `dd if=` | Disk copy |
-| `> /dev/sd` | Write to block device |
-| `DROP TABLE/DATABASE` | SQL DROP |
-| `DELETE FROM` (without WHERE) | SQL DELETE without WHERE |
-| `TRUNCATE TABLE` | SQL TRUNCATE |
-| `> /etc/` | Overwrite system config |
-| `systemctl stop/restart/disable/mask` | Stop/restart/disable system services |
-| `kill -9 -1` | Kill all processes |
-| `pkill -9` | Force kill processes |
-| Fork bomb patterns | Fork bombs |
-| `bash -c` / `sh -c` / `zsh -c` / `ksh -c` | Shell command execution via `-c` flag (including combined flags like `-lc`) |
-| `python -e` / `perl -e` / `ruby -e` / `node -c` | Script execution via `-e`/`-c` flag |
-| `curl ... | sh` / `wget ... | sh` | Pipe remote content to shell |
-| `bash <(curl ...)` / `sh <(wget ...)` | Execute remote script via process substitution |
-| `tee` to `/etc/`, `~/.ssh/`, `~/.hermes/.env` | Overwrite sensitive file via tee |
-| `>` / `>>` to `/etc/`, `~/.ssh/`, `~/.hermes/.env` | Overwrite sensitive file via redirection |
-| `xargs rm` | xargs with rm |
-| `find -exec rm` / `find -delete` | Find with destructive actions |
-| `cp`/`mv`/`install` to `/etc/` | Copy/move file into system config |
-| `sed -i` / `sed --in-place` on `/etc/` | In-place edit of system config |
-| `pkill`/`killall` hermes/gateway | Self-termination prevention |
-| `gateway run` with `&`/`disown`/`nohup`/`setsid` | Prevents starting gateway outside service manager |
-| `docker stop/kill/restart`, `docker compose down/stop/kill/restart` | Container lifecycle (also catches global flags and `docker-compose`) |
-| `docker`/`podman` `rm`, `container rm/remove`, `volume rm/remove/prune`, `container/system prune`; `podman system reset`; `docker compose rm` / `docker-compose rm` | Container and volume destruction (`image rm`/`rmi`/`network rm` stay ungated: a pull or recreate restores them) |
-| `docker -H`/`--host`/`--context`, `DOCKER_HOST=`/`DOCKER_CONTEXT=` | Docker daemon redirect — the command targets a different (often remote) daemon |
-| `docker context use` | Switches the default daemon for all future docker commands |
-| `podman --remote`/`-r`/`--url`/`--connection`/`--identity`, `CONTAINER_HOST=` | Podman remote daemon redirect |
-| `osascript` or `osacompile` whose script closes, quits, saves, deletes, moves, writes, sends keystrokes/clicks or runs `do shell script` / Terminal's `do script` (any JXA `-l JavaScript` program counts; `¬` continuations and comments are read through), or whose script comes from a file, pipe, `$VAR`/`$(...)` expansion or a carrier (`sh -c`, `eval`, `ssh`, `xargs`, ...) | AppleScript can discard the operator's unsaved work in any app. Always a manual, one-time prompt, even in `smart` mode. Detection is a command-line heuristic, not a boundary. Read-only literal scripts (`get name of first application process whose frontmost is true`, `activate`, `display notification`) are not flagged |
-
-> [!NOTE]
+>
+> 
+>
+> Threat model
+>
+> Deny rules are a shell-command policy, not a complete shell interpreter or an OS capability sandbox. Normalization does not resolve arbitrary variables (including GNU `env -S` `${NAME}` expansion), aliases, functions, renamed binaries, scripts, interpreter programs, or every shell/launcher grammar (for example, case-pattern syntax, clustered launcher options, or options embedded inside an `env -S` string). Do not use a basename deny rule as a guarantee that a capability cannot be reached by other means. For containment, use OS permissions and an isolated backend with appropriately restricted mounts, credentials, and network access. This matching behavior does not change the configured approval mode or the empty-deny-list default.
+>
+> ### Approval Timeout
+>
+> When a dangerous command prompt appears, the user has a configurable amount of time to respond. If no response is given within the timeout, the command is **denied** by default (fail-closed).
+>
+> An expired prompt cannot be reopened: the pending entry is discarded and the agent is told not to retry on its own within that turn. To run the operation after all, send a new message asking for it (for example "go ahead and run that now") — the agent issues a fresh tool call, which raises a fresh approval card, and a "once" approval applies only to that call. A timeout is not counted as a denial, so asking again is never penalized.
+>
+> Configure the timeout in `~/.hermes/config.yaml`:
+>
+> ```
+> approvals:
+>   timeout: 300  # seconds (default: 300)
+> ```
+>
+> ### What Triggers Approval
+>
+> The following patterns trigger approval prompts (defined in `approval/gate.py`):
+>
+> | Pattern | Description |
+> | --- | --- |
+> | `rm -r` / `rm --recursive` | Recursive delete |
+> | `rm ... /` | Delete in root path |
+> | `chmod 777/666` / `o+w` / `a+w` | World/other-writable permissions |
+> | `chmod --recursive` with unsafe perms | Recursive world/other-writable (long flag) |
+> | `chown -R root` / `chown --recursive root` | Recursive chown to root |
+> | `mkfs` | Format filesystem |
+> | `dd if=` | Disk copy |
+> | `> /dev/sd` | Write to block device |
+> | `DROP TABLE/DATABASE` | SQL DROP |
+> | `DELETE FROM` (without WHERE) | SQL DELETE without WHERE |
+> | `TRUNCATE TABLE` | SQL TRUNCATE |
+> | `> /etc/` | Overwrite system config |
+> | `systemctl stop/restart/disable/mask` | Stop/restart/disable system services |
+> | `kill -9 -1` | Kill all processes |
+> | `pkill -9` | Force kill processes |
+> | Fork bomb patterns | Fork bombs |
+> | `bash -c` / `sh -c` / `zsh -c` / `ksh -c` | Shell command execution via `-c` flag (including combined flags like `-lc`) |
+> | `python -e` / `perl -e` / `ruby -e` / `node -c` | Script execution via `-e`/`-c` flag |
+> | `curl ... | sh` / `wget ... | sh` | Pipe remote content to shell |
+> | `bash <(curl ...)` / `sh <(wget ...)` | Execute remote script via process substitution |
+> | `tee` to `/etc/`, `~/.ssh/`, `~/.hermes/.env` | Overwrite sensitive file via tee |
+> | `>` / `>>` to `/etc/`, `~/.ssh/`, `~/.hermes/.env` | Overwrite sensitive file via redirection |
+> | `xargs rm` | xargs with rm |
+> | `find -exec rm` / `find -delete` | Find with destructive actions |
+> | `cp`/`mv`/`install` to `/etc/` | Copy/move file into system config |
+> | `sed -i` / `sed --in-place` on `/etc/` | In-place edit of system config |
+> | `pkill`/`killall` hermes/gateway | Self-termination prevention |
+> | `gateway run` with `&`/`disown`/`nohup`/`setsid` | Prevents starting gateway outside service manager |
+> | `docker stop/kill/restart`, `docker compose down/stop/kill/restart` | Container lifecycle (also catches global flags and `docker-compose`) |
+> | `docker`/`podman` `rm`, `container rm/remove`, `volume rm/remove/prune`, `container/system prune`; `podman system reset`; `docker compose rm` / `docker-compose rm` | Container and volume destruction (`image rm`/`rmi`/`network rm` stay ungated: a pull or recreate restores them) |
+> | `docker -H`/`--host`/`--context`, `DOCKER_HOST=`/`DOCKER_CONTEXT=` | Docker daemon redirect — the command targets a different (often remote) daemon |
+> | `docker context use` | Switches the default daemon for all future docker commands |
+> | `podman --remote`/`-r`/`--url`/`--connection`/`--identity`, `CONTAINER_HOST=` | Podman remote daemon redirect |
+> | `osascript` or `osacompile` whose script closes, quits, saves, deletes, moves, writes, sends keystrokes/clicks or runs `do shell script` / Terminal's `do script` (any JXA `-l JavaScript` program counts; `¬` continuations and comments are read through), or whose script comes from a file, pipe, `$VAR`/`$(...)` expansion or a carrier (`sh -c`, `eval`, `ssh`, `xargs`, ...) | AppleScript can discard the operator's unsaved work in any app. Always a manual, one-time prompt, even in `smart` mode. Detection is a command-line heuristic, not a boundary. Read-only literal scripts (`get name of first application process whose frontmost is true`, `activate`, `display notification`) are not flagged |
+>
+> HDCALLOUTSTARTNOTE
 
 info
 
@@ -408,12 +412,14 @@ a warning; they never become per-character approvals. Loading does not rewrite
 your configuration file.
 
 > [!NOTE]
-
-tip
-
-Use `hermes config edit` to review or remove patterns from your permanent allowlist.
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Use `hermes config edit` to review or remove patterns from your permanent allowlist.
+>
+> HDCALLOUTSTARTNOTE
 
 caution
 
@@ -545,50 +551,52 @@ Unset the variable to restore unrestricted writes (subject to the protected-path
 Do not ask the agent to `patch` `~/.hermes/cron/jobs.json` directly. Use the `cronjob_manage` tool, [`hermes cron`](/docs/user-guide/features/cron), or `/cron` — they update the job store through the supported API. The same applies to other Hermes control files when write safety blocks direct edits.
 
 > [!NOTE]
-
-Defense-in-depth, not a hard boundary
-
-Write guards apply to `write_file` and `patch` only, with one exception: the Windows NT/device-namespace row is also enforced on reads — `read_file`, `search_files`, `@file:`/`@folder:` context references and the ACP file bridge all refuse those paths on the raw string, before anything resolves them. The `terminal` tool runs as the same OS user and can still `cat` or overwrite denied paths via shell commands. The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent.
-
-## User Authorization (Gateway)
-
-When running the messaging gateway, Hermes controls who can interact with the bot through a layered authorization system.
-
-### Authorization Check Order
-
-The `_is_user_authorized()` method checks in this order:
-
-1. **Per-platform allow-all flag** (e.g., `DISCORD_ALLOW_ALL_USERS=true`)
-2. **DM pairing approved list** (users approved via pairing codes)
-3. **Platform-specific allowlists** (e.g., `TELEGRAM_ALLOWED_USERS=12345,67890`)
-4. **Global allowlist** (`GATEWAY_ALLOWED_USERS=12345,67890`)
-5. **Global allow-all** (`GATEWAY_ALLOW_ALL_USERS=true`)
-6. **Default: deny**
-
-### Platform Allowlists
-
-Set allowed user IDs as comma-separated values in `~/.hermes/.env`:
-
-```
-# Platform-specific allowlists
-TELEGRAM_ALLOWED_USERS=123456789,987654321
-DISCORD_ALLOWED_USERS=111222333444555666
-WHATSAPP_ALLOWED_USERS=15551234567
-SLACK_ALLOWED_USERS=U01ABC123
-
-# Cross-platform allowlist (checked for all platforms)
-GATEWAY_ALLOWED_USERS=123456789
-
-# Per-platform allow-all (use with caution)
-DISCORD_ALLOW_ALL_USERS=true
-
-# Global allow-all (use with extreme caution)
-GATEWAY_ALLOW_ALL_USERS=true
-```
-
-The global allow-all can also live in `config.yaml` as `gateway.allow_all_users: true` (or top-level `allow_all_users: true`); a true value is bridged to `GATEWAY_ALLOW_ALL_USERS` at gateway startup (re-derived on every config load and restart, so flipping it back to `false` closes the gate), an explicit env var wins, and the gateway logs a warning naming `config.yaml` as the grant source. In a multi-agent gateway a secondary agent sets `GATEWAY_ALLOW_ALL_USERS` in its own `.env` (its `config.yaml` is never bridged into the process environment).
-
-> [!NOTE]
+>
+> 
+>
+> Defense-in-depth, not a hard boundary
+>
+> Write guards apply to `write_file` and `patch` only, with one exception: the Windows NT/device-namespace row is also enforced on reads — `read_file`, `search_files`, `@file:`/`@folder:` context references and the ACP file bridge all refuse those paths on the raw string, before anything resolves them. The `terminal` tool runs as the same OS user and can still `cat` or overwrite denied paths via shell commands. The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent.
+>
+> ## User Authorization (Gateway)
+>
+> When running the messaging gateway, Hermes controls who can interact with the bot through a layered authorization system.
+>
+> ### Authorization Check Order
+>
+> The `_is_user_authorized()` method checks in this order:
+>
+> 1. **Per-platform allow-all flag** (e.g., `DISCORD_ALLOW_ALL_USERS=true`)
+> 2. **DM pairing approved list** (users approved via pairing codes)
+> 3. **Platform-specific allowlists** (e.g., `TELEGRAM_ALLOWED_USERS=12345,67890`)
+> 4. **Global allowlist** (`GATEWAY_ALLOWED_USERS=12345,67890`)
+> 5. **Global allow-all** (`GATEWAY_ALLOW_ALL_USERS=true`)
+> 6. **Default: deny**
+>
+> ### Platform Allowlists
+>
+> Set allowed user IDs as comma-separated values in `~/.hermes/.env`:
+>
+> ```
+> # Platform-specific allowlists
+> TELEGRAM_ALLOWED_USERS=123456789,987654321
+> DISCORD_ALLOWED_USERS=111222333444555666
+> WHATSAPP_ALLOWED_USERS=15551234567
+> SLACK_ALLOWED_USERS=U01ABC123
+>
+> # Cross-platform allowlist (checked for all platforms)
+> GATEWAY_ALLOWED_USERS=123456789
+>
+> # Per-platform allow-all (use with caution)
+> DISCORD_ALLOW_ALL_USERS=true
+>
+> # Global allow-all (use with extreme caution)
+> GATEWAY_ALLOW_ALL_USERS=true
+> ```
+>
+> The global allow-all can also live in `config.yaml` as `gateway.allow_all_users: true` (or top-level `allow_all_users: true`); a true value is bridged to `GATEWAY_ALLOW_ALL_USERS` at gateway startup (re-derived on every config load and restart, so flipping it back to `false` closes the gate), an explicit env var wins, and the gateway logs a warning naming `config.yaml` as the grant source. In a multi-agent gateway a secondary agent sets `GATEWAY_ALLOW_ALL_USERS` in its own `.env` (its `config.yaml` is never bridged into the process environment).
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 
@@ -656,123 +664,127 @@ hermes pairing clear-pending
 ```
 
 > [!NOTE]
-
-Docker users: run pairing commands as the `hermes` user
-
-The official Docker image runs the gateway as the unprivileged `hermes` user
-(uid 10000) via `gosu`, but `docker exec` defaults to root. Approval files
-created by root are written with mode `0600 root:root` and the gateway
-cannot read them — the approval is silently ignored ([#10270](https://github.com/NousResearch/hermes-agent/issues/10270)).
-
-Always pass `-u hermes`:
-
-```
-docker exec -u hermes hermes-agent hermes pairing approve telegram ABC12DEF
-```
-
-If you already ran the command as root and the user is still unauthorized,
-restart the container — the entrypoint will fix ownership on the next start.
-
-**Storage:** Pairing data is stored in `~/.hermes/pairing/` with per-platform JSON files:
-
-- `{platform}-pending.json` — pending pairing requests
-- `{platform}-approved.json` — approved users
-- `_rate_limits.json` — rate limit and lockout tracking
-
-## Container Isolation
-
-When using the `docker` terminal backend, Hermes applies strict security hardening to every container.
-
-### Docker Security Flags
-
-Every container runs with these flags (defined in `terminal_backends/docker.py`):
-
-```
-_BASE_SECURITY_ARGS = [
-    "--cap-drop", "ALL",                          # Drop ALL Linux capabilities
-    "--cap-add", "DAC_OVERRIDE",                  # Root can write to bind-mounted dirs
-    "--cap-add", "CHOWN",                         # Package managers need file ownership
-    "--cap-add", "FOWNER",                        # Package managers need file ownership
-    "--security-opt", "no-new-privileges",         # Block privilege escalation
-    "--pids-limit", "256",                         # Limit process count
-    # no-tmp: ok — configures the sandbox's own tmpfs
-    "--tmpfs", "/tmp:rw,nosuid,size=512m",         # Size-limited /tmp
-    "--tmpfs", "/var/tmp:rw,noexec,nosuid,size=256m",  # No-exec /var/tmp
-]
-```
-
-`SETUID`/`SETGID` are **not** in the base list — they're added conditionally when the container starts as root and an init/entrypoint must drop privileges (the s6 privilege-drop path). They're skipped when the container already runs as a non-root `--user`. The `/run` tmpfs is also split out from the base list and mounted per-image (hardened `noexec` by default, `exec` only for s6-overlay images that exec from `/run`).
-
-### Resource Limits
-
-Container resources are configurable in `~/.hermes/config.yaml`:
-
-```
-terminal:
-  backend: docker
-  docker_image: "nousresearch/hermes-sandbox:desktop"
-  docker_forward_env: []  # Explicit allowlist only; empty keeps secrets out of the container
-  container_cpu: 1        # CPU cores
-  container_memory: 5120  # MB (default 5GB)
-  container_disk: 51200   # MB (default 50GB, requires overlay2 on XFS)
-  container_persistent: true  # Persist filesystem across sessions
-```
-
-### Filesystem Persistence
-
-- **Persistent mode** (`container_persistent: true`): Bind-mounts `/workspace` and `/root` from `~/.hermes/sandboxes/docker/<task_id>/`
-- **Ephemeral mode** (`container_persistent: false`): Uses tmpfs for workspace — everything is lost on cleanup
-
-> [!NOTE]
+>
+> 
+>
+> Docker users: run pairing commands as the `hermes` user
+>
+> The official Docker image runs the gateway as the unprivileged `hermes` user
+> (uid 10000) via `gosu`, but `docker exec` defaults to root. Approval files
+> created by root are written with mode `0600 root:root` and the gateway
+> cannot read them — the approval is silently ignored ([#10270](https://github.com/NousResearch/hermes-agent/issues/10270)).
+>
+> Always pass `-u hermes`:
+>
+> ```
+> docker exec -u hermes hermes-agent hermes pairing approve telegram ABC12DEF
+> ```
+>
+> If you already ran the command as root and the user is still unauthorized,
+> restart the container — the entrypoint will fix ownership on the next start.
+>
+> **Storage:** Pairing data is stored in `~/.hermes/pairing/` with per-platform JSON files:
+>
+> - `{platform}-pending.json` — pending pairing requests
+> - `{platform}-approved.json` — approved users
+> - `_rate_limits.json` — rate limit and lockout tracking
+>
+> ## Container Isolation
+>
+> When using the `docker` terminal backend, Hermes applies strict security hardening to every container.
+>
+> ### Docker Security Flags
+>
+> Every container runs with these flags (defined in `terminal_backends/docker.py`):
+>
+> ```
+> _BASE_SECURITY_ARGS = [
+>     "--cap-drop", "ALL",                          # Drop ALL Linux capabilities
+>     "--cap-add", "DAC_OVERRIDE",                  # Root can write to bind-mounted dirs
+>     "--cap-add", "CHOWN",                         # Package managers need file ownership
+>     "--cap-add", "FOWNER",                        # Package managers need file ownership
+>     "--security-opt", "no-new-privileges",         # Block privilege escalation
+>     "--pids-limit", "256",                         # Limit process count
+>     # no-tmp: ok — configures the sandbox's own tmpfs
+>     "--tmpfs", "/tmp:rw,nosuid,size=512m",         # Size-limited /tmp
+>     "--tmpfs", "/var/tmp:rw,noexec,nosuid,size=256m",  # No-exec /var/tmp
+> ]
+> ```
+>
+> `SETUID`/`SETGID` are **not** in the base list — they're added conditionally when the container starts as root and an init/entrypoint must drop privileges (the s6 privilege-drop path). They're skipped when the container already runs as a non-root `--user`. The `/run` tmpfs is also split out from the base list and mounted per-image (hardened `noexec` by default, `exec` only for s6-overlay images that exec from `/run`).
+>
+> ### Resource Limits
+>
+> Container resources are configurable in `~/.hermes/config.yaml`:
+>
+> ```
+> terminal:
+>   backend: docker
+>   docker_image: "nousresearch/hermes-sandbox:desktop"
+>   docker_forward_env: []  # Explicit allowlist only; empty keeps secrets out of the container
+>   container_cpu: 1        # CPU cores
+>   container_memory: 5120  # MB (default 5GB)
+>   container_disk: 51200   # MB (default 50GB, requires overlay2 on XFS)
+>   container_persistent: true  # Persist filesystem across sessions
+> ```
+>
+> ### Filesystem Persistence
+>
+> - **Persistent mode** (`container_persistent: true`): Bind-mounts `/workspace` and `/root` from `~/.hermes/sandboxes/docker/<task_id>/`
+> - **Ephemeral mode** (`container_persistent: false`): Uses tmpfs for workspace — everything is lost on cleanup
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
 For production gateway deployments, use `docker`, `modal`, `daytona`, or `vercel_sandbox` backend to isolate agent commands from your host system. This eliminates the need for dangerous command approval entirely.
 
 > [!NOTE]
-
-warning
-
-If you add names to `terminal.docker_forward_env`, those variables are intentionally injected into the container for terminal commands. This is useful for task-specific credentials like `GITHUB_TOKEN`, but it also means code running in the container can read and exfiltrate them.
-
-## Terminal Backend Security Comparison
-
-| Backend | Isolation | Dangerous Cmd Check | Best For |
-| --- | --- | --- | --- |
-| **local** | None — runs on host | ✅ Yes | Development, trusted users |
-| **ssh** | Remote machine | ✅ Yes | Running on a separate server |
-| **docker** | Container | ❌ Skipped (container is boundary) | Production gateway |
-| **singularity** (plugin) | Container | ❌ Skipped | HPC environments |
-| **sprites** (plugin) | Cloud microVM | ❌ Skipped | Stateful cloud sandboxes |
-| **modal** | Cloud sandbox | ❌ Skipped | Scalable cloud isolation |
-| **daytona** | Cloud sandbox | ❌ Skipped | Persistent cloud workspaces |
-| **vercel\_sandbox** | Cloud microVM | ❌ Skipped | Cloud execution with snapshot persistence |
-
-## Environment Variable Passthrough
-
-Both `execute_code` and `terminal` strip sensitive environment variables from child processes to prevent credential exfiltration by LLM-generated code. However, skills that declare `required_environment_variables` legitimately need access to those vars.
-
-First-party platform credentials — the `BUZZ_*` variables used by the Buzz messaging platform — are passed through to `terminal` children (foreground and background/PTY spawns) **only when the session is actually operating as a Buzz agent**: the process is a Buzz-ACP managed agent (`BUZZ_MANAGED_AGENT` set by the Buzz Desktop harness) or the live gateway session's platform is `buzz`. This lets a Buzz platform agent invoke its platform-mandated CLI (e.g. `buzz`) from the terminal tool, while Telegram/CLI/cron sessions on the same host keep the variables stripped. Because `_sanitize_subprocess_env` also feeds search workers (e.g. the ddgs web-search subprocess), the computer-use driver binary, and user-script runners (bang `!` commands, quick commands, cron scripts, webhook-filter scripts), those children receive the variables too when spawned from a Buzz session. The carve-out is **terminal-only**: it does not apply to `execute_code`, browser/TUI-host spawns (`hermes_subprocess_env`), Docker/Modal children, or `env_passthrough` registration, which remain sealed.
-
-### How It Works
-
-Two mechanisms allow specific variables through the sandbox filters:
-
-**1. Skill-scoped passthrough (automatic)**
-
-When a skill is loaded (via `skill_view` or the `/skill` command) and declares `required_environment_variables`, any of those vars that are actually set in the environment are automatically registered as passthrough. Missing vars (still in setup-needed state) are **not** registered.
-
-```
-# In a skill's SKILL.md frontmatter
-required_environment_variables:
-  - name: TENOR_API_KEY
-    prompt: Tenor API key
-    help: Get a key from https://developers.google.com/tenor
-```
-
-After loading this skill, `TENOR_API_KEY` passes through to `execute_code`, `terminal` (local), **and remote backends (Docker, Modal)** — no manual configuration needed.
-
-> [!NOTE]
+>
+> 
+>
+> warning
+>
+> If you add names to `terminal.docker_forward_env`, those variables are intentionally injected into the container for terminal commands. This is useful for task-specific credentials like `GITHUB_TOKEN`, but it also means code running in the container can read and exfiltrate them.
+>
+> ## Terminal Backend Security Comparison
+>
+> | Backend | Isolation | Dangerous Cmd Check | Best For |
+> | --- | --- | --- | --- |
+> | **local** | None — runs on host | ✅ Yes | Development, trusted users |
+> | **ssh** | Remote machine | ✅ Yes | Running on a separate server |
+> | **docker** | Container | ❌ Skipped (container is boundary) | Production gateway |
+> | **singularity** (plugin) | Container | ❌ Skipped | HPC environments |
+> | **sprites** (plugin) | Cloud microVM | ❌ Skipped | Stateful cloud sandboxes |
+> | **modal** | Cloud sandbox | ❌ Skipped | Scalable cloud isolation |
+> | **daytona** | Cloud sandbox | ❌ Skipped | Persistent cloud workspaces |
+> | **vercel\_sandbox** | Cloud microVM | ❌ Skipped | Cloud execution with snapshot persistence |
+>
+> ## Environment Variable Passthrough
+>
+> Both `execute_code` and `terminal` strip sensitive environment variables from child processes to prevent credential exfiltration by LLM-generated code. However, skills that declare `required_environment_variables` legitimately need access to those vars.
+>
+> First-party platform credentials — the `BUZZ_*` variables used by the Buzz messaging platform — are passed through to `terminal` children (foreground and background/PTY spawns) **only when the session is actually operating as a Buzz agent**: the process is a Buzz-ACP managed agent (`BUZZ_MANAGED_AGENT` set by the Buzz Desktop harness) or the live gateway session's platform is `buzz`. This lets a Buzz platform agent invoke its platform-mandated CLI (e.g. `buzz`) from the terminal tool, while Telegram/CLI/cron sessions on the same host keep the variables stripped. Because `_sanitize_subprocess_env` also feeds search workers (e.g. the ddgs web-search subprocess), the computer-use driver binary, and user-script runners (bang `!` commands, quick commands, cron scripts, webhook-filter scripts), those children receive the variables too when spawned from a Buzz session. The carve-out is **terminal-only**: it does not apply to `execute_code`, browser/TUI-host spawns (`hermes_subprocess_env`), Docker/Modal children, or `env_passthrough` registration, which remain sealed.
+>
+> ### How It Works
+>
+> Two mechanisms allow specific variables through the sandbox filters:
+>
+> **1. Skill-scoped passthrough (automatic)**
+>
+> When a skill is loaded (via `skill_view` or the `/skill` command) and declares `required_environment_variables`, any of those vars that are actually set in the environment are automatically registered as passthrough. Missing vars (still in setup-needed state) are **not** registered.
+>
+> ```
+> # In a skill's SKILL.md frontmatter
+> required_environment_variables:
+>   - name: TENOR_API_KEY
+>     prompt: Tenor API key
+>     help: Get a key from https://developers.google.com/tenor
+> ```
+>
+> After loading this skill, `TENOR_API_KEY` passes through to `execute_code`, `terminal` (local), **and remote backends (Docker, Modal)** — no manual configuration needed.
+>
+> HDCALLOUTSTARTNOTE
 
 Docker & Modal
 

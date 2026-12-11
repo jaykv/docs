@@ -7,6 +7,8 @@ Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 Video-gen provider plugins register a backend that services every `video_generate` tool call. Built-in providers (xAI, FAL, OpenRouter, DeepInfra) ship as plugins. Add a new one, or override a bundled one, by dropping a directory into `plugins/video_gen/<name>/`.
 
 > [!NOTE]
+>
+>
 
 tip
 

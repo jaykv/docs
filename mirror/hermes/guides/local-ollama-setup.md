@@ -3,40 +3,42 @@
 # Run Hermes Locally with Ollama — Zero API Cost
 
 > [!NOTE]
-
-Desktop users: there's a one-click path
-
-On the Hermes desktop app, **Settings → Providers → Local Models** installs
-and manages a local llama.cpp server for you — model downloads, memory
-fitting, and context sizing included. See [Local Models](/docs/user-guide/local-models).
-This guide is for manual setup: Ollama specifically, CLI-first workflows,
-or servers you want to run yourself.
-
-## The Problem
-
-Cloud LLM APIs charge per token. A heavy coding session can cost $5–20. For personal projects, learning, or privacy-sensitive work, that adds up — and you're sending every conversation to a third party.
-
-## What This Guide Solves
-
-You'll set up Hermes Agent running entirely on your own hardware, using [Ollama](https://ollama.com) as the model backend. No API keys, no subscriptions, no data leaving your machine. Once configured, Hermes works exactly like it does with OpenRouter or Anthropic — terminal commands, file editing, web browsing, delegation — but the model runs locally.
-
-By the end, you'll have:
-
-- Ollama serving one or more open-weight models
-- Hermes connected to Ollama as a custom endpoint
-- A working local agent that can edit files, run commands, and browse the web
-- Optional: a Telegram/Discord bot powered entirely by your own hardware
-
-## What You Need
-
-| Component | Minimum | Recommended |
-| --- | --- | --- |
-| **RAM** | 8 GB (for 3B models) | 32+ GB (for 27B+ models) |
-| **Storage** | 5 GB free | 30+ GB (for multiple models) |
-| **CPU** | 4 cores | 8+ cores (AMD EPYC, Ryzen, Intel Xeon) |
-| **GPU** | Not required | NVIDIA GPU with 8+ GB VRAM speeds things up significantly |
-
-> [!NOTE]
+>
+> 
+>
+> Desktop users: there's a one-click path
+>
+> On the Hermes desktop app, **Settings → Providers → Local Models** installs
+> and manages a local llama.cpp server for you — model downloads, memory
+> fitting, and context sizing included. See [Local Models](/docs/user-guide/local-models).
+> This guide is for manual setup: Ollama specifically, CLI-first workflows,
+> or servers you want to run yourself.
+>
+> ## The Problem
+>
+> Cloud LLM APIs charge per token. A heavy coding session can cost $5–20. For personal projects, learning, or privacy-sensitive work, that adds up — and you're sending every conversation to a third party.
+>
+> ## What This Guide Solves
+>
+> You'll set up Hermes Agent running entirely on your own hardware, using [Ollama](https://ollama.com) as the model backend. No API keys, no subscriptions, no data leaving your machine. Once configured, Hermes works exactly like it does with OpenRouter or Anthropic — terminal commands, file editing, web browsing, delegation — but the model runs locally.
+>
+> By the end, you'll have:
+>
+> - Ollama serving one or more open-weight models
+> - Hermes connected to Ollama as a custom endpoint
+> - A working local agent that can edit files, run commands, and browse the web
+> - Optional: a Telegram/Discord bot powered entirely by your own hardware
+>
+> ## What You Need
+>
+> | Component | Minimum | Recommended |
+> | --- | --- | --- |
+> | **RAM** | 8 GB (for 3B models) | 32+ GB (for 27B+ models) |
+> | **Storage** | 5 GB free | 30+ GB (for multiple models) |
+> | **CPU** | 4 cores | 8+ cores (AMD EPYC, Ryzen, Intel Xeon) |
+> | **GPU** | Not required | NVIDIA GPU with 8+ GB VRAM speeds things up significantly |
+>
+> HDCALLOUTSTARTNOTE
 
 CPU-only works, but expect slower responses
 
@@ -72,18 +74,20 @@ Choose based on your hardware:
 | `llama3.2:3b` | ~2 GB | 4+ GB | No | Lightweight quick answers only |
 
 > [!NOTE]
-
-Tool calling matters
-
-Hermes is an **agentic** assistant — it edits files, runs commands, and browses the web through tool calls. Models without tool-call support can only chat; they can't take actions. For the full Hermes experience, use a model that supports tools (like `gemma4:31b`).
-
-Pull your chosen model:
-
-```
-ollama pull gemma4:31b
-```
-
-> [!NOTE]
+>
+> 
+>
+> Tool calling matters
+>
+> Hermes is an **agentic** assistant — it edits files, runs commands, and browses the web through tool calls. Models without tool-call support can only chat; they can't take actions. For the full Hermes experience, use a model that supports tools (like `gemma4:31b`).
+>
+> Pull your chosen model:
+>
+> ```
+> ollama pull gemma4:31b
+> ```
+>
+> HDCALLOUTSTARTNOTE
 
 Multiple models
 
@@ -155,6 +159,8 @@ Not every task needs the biggest model. Here's a practical guide:
 | Lightweight chat | `llama3.2:3b` | Fastest, but very limited capabilities |
 
 > [!NOTE]
+>
+>
 
 note
 

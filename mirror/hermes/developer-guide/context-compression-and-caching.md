@@ -559,80 +559,82 @@ max_summary_tokens   = min(200,000 × 0.05, 12,000) = 10,000
 ```
 
 > [!NOTE]
-
-Threshold is derived from the MAIN model's context window
-
-`threshold_tokens` is `threshold × context_length` (then capped by `compression.threshold_tokens` when set), where `context_length`
-is the **main agent model's** context window — never the auxiliary/summary
-model's. On a 262,144-token model at the default `0.50`, the threshold is
-`262,144 × 0.50 = 131,072`. That number being close to a common "128K context"
-is a coincidence of the percentage, not a sign that the auxiliary model's window
-is the trigger. The auxiliary model's context window is a separate concern — see
-the "Summary model context length" warning below for how it affects whether a
-summary can be produced, not when compression fires.
-
-## Compression Algorithm
-
-The `ContextCompressor.compress()` method follows a 4-phase algorithm:
-
-### Phase 1: Prune Old Tool Results (cheap, no LLM call)
-
-Old tool results (>200 chars) outside the protected tail are replaced with:
-
-```
-[Old tool output cleared to save context space]
-```
-
-This is a cheap pre-pass that saves significant tokens from verbose tool
-outputs (file contents, terminal output, search results).
-
-A tool round the model has not answered yet (compaction fired right after it ran, with or
-without `/steer` messages delivered after it) keeps its text results verbatim and its image
-results intact in the tail, so the model can use the output it requested. A round that alone
-exceeds 20% of the input budget (the context window minus the output reservation) can be
-summarized, and its older images are retired so compaction can still make room.
-
-#### Loaded skills across a compaction
-
-A skill's instructions are not kept verbatim forever, but the model is always told when they are
-gone. Every `skill_view` result that a pass stubs or summarizes away (whatever its size) carries
-`[SKILL_PRUNED: content lost in compression; reload with skill_view(name='…')]`, and the summary
-lists each such skill under `## Pruned Skills`. Whenever a marker survives anywhere in the compacted
-transcript, the handoff summary ends with a `## Skill Safety Rule` telling the model to reload the
-skill before relying on it; fresh sessions never carry that rule in their system prompt, since no
-marker can exist before the first compaction. Skills loaded inline by `/skill-name`, bundles,
-stacked invocations and gateway channel auto-load get the same marker when their turn is
-summarized, and the summary quotes that turn as typed (`/skill-name do X`) rather than the skill
-body. A reload after the boundary returns the full skill again. Skills preloaded with `-s` or
-`skills.auto_load` live in the system prompt and are never compacted.
-
-### Phase 2: Determine Boundaries
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  Message list                                               │
-│                                                             │
-│  [0..2]  ← protect_first_n (system + first exchange)        │
-│  [3..N]  ← middle turns → SUMMARIZED                        │
-│  [N..end] ← tail (by token budget OR protect_last_n)        │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-```
-
-Tail protection is **token-budget based**: walks backward from the end,
-accumulating tokens until the budget is exhausted. The budget — and the 1.5× soft
-ceiling whole rows may overrun it by — is capped at 20% of the context window on every
-model, so `protect_last_n` is a *minimum* only up to a small count floor (8 rows) and never
-forces a tail that cannot leave room to compact; only the required last-user / last-assistant
-anchors and atomic tool groups may exceed the cap.
-
-Boundaries are aligned to avoid splitting tool\_call/tool\_result groups.
-The `_align_boundary_backward()` method walks past consecutive tool results
-to find the parent assistant message, keeping groups intact.
-
-### Phase 3: Generate Structured Summary
-
-> [!NOTE]
+>
+> 
+>
+> Threshold is derived from the MAIN model's context window
+>
+> `threshold_tokens` is `threshold × context_length` (then capped by `compression.threshold_tokens` when set), where `context_length`
+> is the **main agent model's** context window — never the auxiliary/summary
+> model's. On a 262,144-token model at the default `0.50`, the threshold is
+> `262,144 × 0.50 = 131,072`. That number being close to a common "128K context"
+> is a coincidence of the percentage, not a sign that the auxiliary model's window
+> is the trigger. The auxiliary model's context window is a separate concern — see
+> the "Summary model context length" warning below for how it affects whether a
+> summary can be produced, not when compression fires.
+>
+> ## Compression Algorithm
+>
+> The `ContextCompressor.compress()` method follows a 4-phase algorithm:
+>
+> ### Phase 1: Prune Old Tool Results (cheap, no LLM call)
+>
+> Old tool results (>200 chars) outside the protected tail are replaced with:
+>
+> ```
+> [Old tool output cleared to save context space]
+> ```
+>
+> This is a cheap pre-pass that saves significant tokens from verbose tool
+> outputs (file contents, terminal output, search results).
+>
+> A tool round the model has not answered yet (compaction fired right after it ran, with or
+> without `/steer` messages delivered after it) keeps its text results verbatim and its image
+> results intact in the tail, so the model can use the output it requested. A round that alone
+> exceeds 20% of the input budget (the context window minus the output reservation) can be
+> summarized, and its older images are retired so compaction can still make room.
+>
+> #### Loaded skills across a compaction
+>
+> A skill's instructions are not kept verbatim forever, but the model is always told when they are
+> gone. Every `skill_view` result that a pass stubs or summarizes away (whatever its size) carries
+> `[SKILL_PRUNED: content lost in compression; reload with skill_view(name='…')]`, and the summary
+> lists each such skill under `## Pruned Skills`. Whenever a marker survives anywhere in the compacted
+> transcript, the handoff summary ends with a `## Skill Safety Rule` telling the model to reload the
+> skill before relying on it; fresh sessions never carry that rule in their system prompt, since no
+> marker can exist before the first compaction. Skills loaded inline by `/skill-name`, bundles,
+> stacked invocations and gateway channel auto-load get the same marker when their turn is
+> summarized, and the summary quotes that turn as typed (`/skill-name do X`) rather than the skill
+> body. A reload after the boundary returns the full skill again. Skills preloaded with `-s` or
+> `skills.auto_load` live in the system prompt and are never compacted.
+>
+> ### Phase 2: Determine Boundaries
+>
+> ```
+> ┌─────────────────────────────────────────────────────────────┐
+> │  Message list                                               │
+> │                                                             │
+> │  [0..2]  ← protect_first_n (system + first exchange)        │
+> │  [3..N]  ← middle turns → SUMMARIZED                        │
+> │  [N..end] ← tail (by token budget OR protect_last_n)        │
+> │                                                             │
+> └─────────────────────────────────────────────────────────────┘
+> ```
+>
+> Tail protection is **token-budget based**: walks backward from the end,
+> accumulating tokens until the budget is exhausted. The budget — and the 1.5× soft
+> ceiling whole rows may overrun it by — is capped at 20% of the context window on every
+> model, so `protect_last_n` is a *minimum* only up to a small count floor (8 rows) and never
+> forces a tail that cannot leave room to compact; only the required last-user / last-assistant
+> anchors and atomic tool groups may exceed the cap.
+>
+> Boundaries are aligned to avoid splitting tool\_call/tool\_result groups.
+> The `_align_boundary_backward()` method walks past consecutive tool results
+> to find the parent assistant message, keeping groups intact.
+>
+> ### Phase 3: Generate Structured Summary
+>
+> HDCALLOUTSTARTNOTE
 
 Summary model context length
 

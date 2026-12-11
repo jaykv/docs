@@ -9,40 +9,42 @@ In this tutorial, you'll build a personal briefing bot that wakes up every morni
 By the end, you'll have a fully automated workflow combining **web search**, **cron scheduling**, **delegation**, and **messaging delivery** — no code required.
 
 > [!NOTE]
-
-tip
-
-This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `hermes setup --portal`. See [Nous Portal](/docs/integrations/nous-portal).
-
-## What We're Building
-
-Here's the flow:
-
-1. **8:00 AM** — The cron scheduler triggers your job
-2. **Hermes spins up** a fresh agent session with your prompt
-3. **Web search** pulls the latest news on your topics
-4. **Summarization** distills it into a clean briefing format
-5. **Delivery** sends the briefing to your Telegram or Discord
-
-The whole thing runs hands-free. You just read your briefing with your morning coffee.
-
-## Prerequisites
-
-Before starting, make sure you have:
-
-- **Hermes Agent installed** — see the [Installation guide](/docs/getting-started/installation)
-- **Gateway running** — the gateway daemon handles cron execution:
-
-  ```
-  hermes gateway install   # Install as a user service
-  sudo hermes gateway install --system   # Linux servers: boot-time system service
-  # or
-  hermes gateway           # Run in foreground
-  ```
-- **Firecrawl API key** — set `FIRECRAWL_API_KEY` in your environment for web search
-- **Messaging configured** (optional but recommended) — [Telegram](/docs/user-guide/messaging/telegram) or Discord set up with a home channel
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `hermes setup --portal`. See [Nous Portal](/docs/integrations/nous-portal).
+>
+> ## What We're Building
+>
+> Here's the flow:
+>
+> 1. **8:00 AM** — The cron scheduler triggers your job
+> 2. **Hermes spins up** a fresh agent session with your prompt
+> 3. **Web search** pulls the latest news on your topics
+> 4. **Summarization** distills it into a clean briefing format
+> 5. **Delivery** sends the briefing to your Telegram or Discord
+>
+> The whole thing runs hands-free. You just read your briefing with your morning coffee.
+>
+> ## Prerequisites
+>
+> Before starting, make sure you have:
+>
+> - **Hermes Agent installed** — see the [Installation guide](/docs/getting-started/installation)
+> - **Gateway running** — the gateway daemon handles cron execution:
+>
+>   ```
+>   hermes gateway install   # Install as a user service
+>   sudo hermes gateway install --system   # Linux servers: boot-time system service
+>   # or
+>   hermes gateway           # Run in foreground
+>   ```
+> - **Firecrawl API key** — set `FIRECRAWL_API_KEY` in your environment for web search
+> - **Messaging configured** (optional but recommended) — [Telegram](/docs/user-guide/messaging/telegram) or Discord set up with a home channel
+>
+> HDCALLOUTSTARTNOTE
 
 No messaging? No problem
 
@@ -90,40 +92,42 @@ Hermes will search the web, read through results, and produce something like:
 If this works, you're ready to automate it.
 
 > [!NOTE]
-
-Iterate on the format
-
-Try different prompts until you get output you love. Add instructions like "use emoji headers" or "keep each summary under 2 sentences." Whatever you settle on goes into the cron job.
-
-## Step 2: Create the Cron Job
-
-Now let's schedule this to run automatically every morning. You can do this in two ways.
-
-Before creating cron jobs, ensure Hermes has a default model and provider configured globally. If you want a specific job to use different values, set explicit per-job model/provider overrides when creating it.
-
-### Option A: Natural Language (in chat)
-
-Just tell Hermes what you want:
-
-```
-Every morning at 8am, search the web for the latest news about AI agents
-and open source LLMs. Summarize the top 3 stories in a concise briefing
-with links. Use a friendly, professional tone. Deliver to telegram.
-```
-
-Hermes will create the cron job for you using the unified `cronjob_manage` tool.
-
-### Option B: CLI Slash Command
-
-Use the `/cron` command for more control:
-
-```
-/cron add "0 8 * * *" "Search the web for the latest news about AI agents and open source LLMs. Find at least 5 recent articles from the past 24 hours. Summarize the top 3 most important stories in a concise daily briefing format. For each story include: a clear headline, a 2-sentence summary, and the source URL. Use a friendly, professional tone. Format with emoji bullet points and end with a total story count."
-```
-
-### The Golden Rule: Self-Contained Prompts
-
-> [!NOTE]
+>
+> 
+>
+> Iterate on the format
+>
+> Try different prompts until you get output you love. Add instructions like "use emoji headers" or "keep each summary under 2 sentences." Whatever you settle on goes into the cron job.
+>
+> ## Step 2: Create the Cron Job
+>
+> Now let's schedule this to run automatically every morning. You can do this in two ways.
+>
+> Before creating cron jobs, ensure Hermes has a default model and provider configured globally. If you want a specific job to use different values, set explicit per-job model/provider overrides when creating it.
+>
+> ### Option A: Natural Language (in chat)
+>
+> Just tell Hermes what you want:
+>
+> ```
+> Every morning at 8am, search the web for the latest news about AI agents
+> and open source LLMs. Summarize the top 3 stories in a concise briefing
+> with links. Use a friendly, professional tone. Deliver to telegram.
+> ```
+>
+> Hermes will create the cron job for you using the unified `cronjob_manage` tool.
+>
+> ### Option B: CLI Slash Command
+>
+> Use the `/cron` command for more control:
+>
+> ```
+> /cron add "0 8 * * *" "Search the web for the latest news about AI agents and open source LLMs. Find at least 5 recent articles from the past 24 hours. Summarize the top 3 most important stories in a concise daily briefing format. For each story include: a clear headline, a 2-sentence summary, and the source URL. Use a friendly, professional tone. Format with emoji bullet points and end with a total story count."
+> ```
+>
+> ### The Golden Rule: Self-Contained Prompts
+>
+> HDCALLOUTSTARTNOTE
 
 Critical concept
 
@@ -210,79 +214,81 @@ Search for the latest news on these topics. Summarize the top 3 stories with lin
 ```
 
 > [!NOTE]
-
-Tailor the persona
-
-Including details about who the briefing is *for* dramatically improves relevance. Tell the agent your role, interests, and what to skip.
-
-## Step 4: Manage Your Jobs
-
-### List All Scheduled Jobs
-
-In chat:
-
-```
-/cron list
-```
-
-Or from the terminal:
-
-```
-hermes cron list
-```
-
-You'll see output like:
-
-```
-ID          | Name              | Schedule    | Next Run           | Deliver
-------------|-------------------|-------------|--------------------|--------
-a1b2c3d4    | Morning Briefing  | 0 8 * * *   | 2026-03-09 08:00   | telegram
-e5f6g7h8    | Evening Recap     | 0 18 * * *  | 2026-03-08 18:00   | telegram
-```
-
-### Remove a Job
-
-In chat:
-
-```
-/cron remove a1b2c3d4
-```
-
-Or ask conversationally:
-
-```
-Remove my morning briefing cron job.
-```
-
-Hermes will use `cronjob(action="list")` to find it and `cronjob(action="remove")` to delete it.
-
-### Check Gateway Status
-
-Make sure the scheduler is actually running:
-
-```
-hermes cron status
-```
-
-If the gateway isn't running, your jobs won't execute. Install it as a background service for reliability:
-
-```
-hermes gateway install
-# or on Linux servers
-sudo hermes gateway install --system
-```
-
-## Going Further
-
-You've built a working daily briefing bot. Here are some directions to explore next:
-
-- **[Scheduled Tasks (Cron)](/docs/user-guide/features/cron)** — Full reference for schedule formats, repeat limits, and delivery options
-- **[Delegation](/docs/user-guide/features/delegation)** — Deep dive into parallel sub-agent workflows
-- **[Messaging Platforms](/docs/user-guide/messaging)** — Set up Telegram, Discord, or other delivery targets
-- **[Memory](/docs/user-guide/features/memory)** — Persistent context across sessions
-- **[Tips & Best Practices](/docs/guides/tips)** — More prompt engineering advice
-
-> [!NOTE]
+>
+> 
+>
+> Tailor the persona
+>
+> Including details about who the briefing is *for* dramatically improves relevance. Tell the agent your role, interests, and what to skip.
+>
+> ## Step 4: Manage Your Jobs
+>
+> ### List All Scheduled Jobs
+>
+> In chat:
+>
+> ```
+> /cron list
+> ```
+>
+> Or from the terminal:
+>
+> ```
+> hermes cron list
+> ```
+>
+> You'll see output like:
+>
+> ```
+> ID          | Name              | Schedule    | Next Run           | Deliver
+> ------------|-------------------|-------------|--------------------|--------
+> a1b2c3d4    | Morning Briefing  | 0 8 * * *   | 2026-03-09 08:00   | telegram
+> e5f6g7h8    | Evening Recap     | 0 18 * * *  | 2026-03-08 18:00   | telegram
+> ```
+>
+> ### Remove a Job
+>
+> In chat:
+>
+> ```
+> /cron remove a1b2c3d4
+> ```
+>
+> Or ask conversationally:
+>
+> ```
+> Remove my morning briefing cron job.
+> ```
+>
+> Hermes will use `cronjob(action="list")` to find it and `cronjob(action="remove")` to delete it.
+>
+> ### Check Gateway Status
+>
+> Make sure the scheduler is actually running:
+>
+> ```
+> hermes cron status
+> ```
+>
+> If the gateway isn't running, your jobs won't execute. Install it as a background service for reliability:
+>
+> ```
+> hermes gateway install
+> # or on Linux servers
+> sudo hermes gateway install --system
+> ```
+>
+> ## Going Further
+>
+> You've built a working daily briefing bot. Here are some directions to explore next:
+>
+> - **[Scheduled Tasks (Cron)](/docs/user-guide/features/cron)** — Full reference for schedule formats, repeat limits, and delivery options
+> - **[Delegation](/docs/user-guide/features/delegation)** — Deep dive into parallel sub-agent workflows
+> - **[Messaging Platforms](/docs/user-guide/messaging)** — Set up Telegram, Discord, or other delivery targets
+> - **[Memory](/docs/user-guide/features/memory)** — Persistent context across sessions
+> - **[Tips & Best Practices](/docs/guides/tips)** — More prompt engineering advice
+>
+> HDCALLOUTSTARTNOTE
 
 What else can you schedule?
 

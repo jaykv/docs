@@ -9,12 +9,14 @@ The [daily briefing bot tutorial](/docs/guides/daily-briefing-bot) covers the ba
 For the full feature reference, see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).
 
 > [!NOTE]
-
-Key Concept
-
-Cron jobs run in fresh agent sessions with no memory of your current chat. Prompts must be **completely self-contained** — include everything the agent needs to know.
-
-> [!NOTE]
+>
+> 
+>
+> Key Concept
+>
+> Cron jobs run in fresh agent sessions with no memory of your current chat. Prompts must be **completely self-contained** — include everything the agent needs to know.
+>
+> HDCALLOUTSTARTNOTE
 
 Don't need the LLM? You have two zero-token options.
 
@@ -75,12 +77,14 @@ Set up the cron job:
 ```
 
 > [!NOTE]
-
-The [SILENT] Trick
-
-For cron monitoring jobs, instruct the agent to respond with only `[SILENT]` when nothing changed. Cron delivery treats `[SILENT]` as the quiet marker, so you only get notified when something actually happens — no spam on quiet hours.
-
-> [!NOTE]
+>
+> 
+>
+> The [SILENT] Trick
+>
+> For cron monitoring jobs, instruct the agent to respond with only `[SILENT]` when nothing changed. Cron delivery treats `[SILENT]` as the quiet marker, so you only get notified when something actually happens — no spam on quiet hours.
+>
+> HDCALLOUTSTARTNOTE
 
 Keeping failure notices out of shared channels
 
@@ -135,6 +139,8 @@ Otherwise, provide a concise summary of the activity." --name "Repo watcher" --d
 ```
 
 > [!NOTE]
+>
+>
 
 Self-Contained Prompts
 

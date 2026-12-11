@@ -82,6 +82,8 @@ Click anywhere on a section header (or its chevron) to toggle it. The Tools list
 On first launch Hermes installs the TUI's Node dependencies into `ui-tui/node_modules` (one-time, a few seconds). Subsequent launches are fast. If you pull a new Hermes version, the TUI bundle is rebuilt automatically when sources are newer than the dist.
 
 > [!NOTE]
+>
+>
 
 Working across git worktrees?
 

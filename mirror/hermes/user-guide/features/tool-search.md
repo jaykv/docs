@@ -15,6 +15,8 @@ model-visible tools array by three bridge tools, and the model loads each
 specific tool's schema on demand.
 
 > [!NOTE]
+>
+>
 
 Built-in tools and explicit deferral
 

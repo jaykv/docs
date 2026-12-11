@@ -15,78 +15,80 @@ When a managed scope is present, the values it specifies win over the user's
 exactly the keys it pins. Everything else stays fully user-controlled.
 
 > [!NOTE]
-
-Different from a package-manager–locked install
-
-A package-manager–managed install (declarative-distro / formula) blocks *all*
-config mutation and tells you to use your package manager. Managed scope is a
-separate mechanism: it injects *specific immutable values* on a per-key basis
-rather than locking the whole config. The two are independent and can coexist.
-
-## Where it lives
-
-Managed scope is read from a system-level directory, default `/etc/hermes` on
-Linux and macOS (native Windows has no default; see below):
-
-```
-/etc/hermes/
-├── config.yaml     # managed config layer (wins over ~/.hermes/config.yaml)
-└── .env            # managed env layer (wins over ~/.hermes/.env + shell)
-```
-
-The directory and files are owned by `root` (directory mode `0755`, files
-`0644`): readable by everyone, writable only by an administrator. **That
-filesystem permission is the enforcement mechanism** — a standard user can read
-the managed files but cannot edit them.
-
-Either file is optional. A missing managed directory or missing file simply
-means "no managed scope," and configuration resolves exactly as it does without
-the feature.
-
-### Relocating the directory
-
-The location can be relocated with the `HERMES_MANAGED_DIR` environment variable
-(for containers or non-`/etc` deployments). This is a deployment/bootstrap path
-knob — like `HERMES_HOME` — set by the same administrator who owns the managed
-files. Hermes ignores the variable (in any letter case) in every `.env`, secret
-source and top-level `config.yaml` key, and logs a warning when it skips one: set
-it in the launch environment (service unit `Environment=`, container image), not
-in `~/.hermes/.env`. On NixOS, `services.hermes-agent.environment` is written to
-`$HERMES_HOME/.env`, so it can't carry this variable: use
-`systemd.services.hermes-agent.environment` (and
-`systemd.services.hermes-backend.environment` when the backend runs),
-`environment.variables` for interactive shells, or, in container mode, an `--env`
-entry in `services.hermes-agent.container.extraOptions` with the directory mounted
-through `container.extraVolumes`. The Home Manager module writes
-`services.hermes-agent.environment` to the same `.env`: set the variable on the
-user units instead, with `systemd.user.services.hermes-agent.Service.Environment`
-(and `hermes-backend`) on Linux, or
-`launchd.agents.hermes-agent.config.EnvironmentVariables` (and `hermes-backend`)
-on macOS.
-
-```
-# Point managed scope at a custom directory (set by IT / the deployment, not the user)
-export HERMES_MANAGED_DIR=/opt/org/hermes-policy
-```
-
-On native Windows, Hermes does not probe a default directory. There `/etc/hermes`
-is rooted but has no drive, so it would resolve to `\etc\hermes` on the current
-drive (for example `C:\etc\hermes`), a folder that a standard account can
-ordinarily create under the usual root-folder permissions. Set
-`HERMES_MANAGED_DIR` to an absolute path in the environment of the
-administrator-controlled launcher or service that starts Hermes, pointing at a
-folder where only administrators can create, change or replace the folder, its
-files and its parent folders. Check that folder's permissions instead of relying
-on inherited defaults: on a typical install, folders created under
-`C:\ProgramData` inherit an entry that lets standard users add files.
-A deployment that relied on `C:\etc\hermes` being read implicitly should move its
-files to such a folder, or restrict the existing folder's permissions first, and
-then set the variable; an explicit `HERMES_MANAGED_DIR` is read as before,
-whichever folder it names. A machine-wide environment variable alone does not
-pin the value for interactive sessions, because a per-user variable of the same
-name takes precedence when Windows builds that user's environment.
-
-> [!NOTE]
+>
+> 
+>
+> Different from a package-manager–locked install
+>
+> A package-manager–managed install (declarative-distro / formula) blocks *all*
+> config mutation and tells you to use your package manager. Managed scope is a
+> separate mechanism: it injects *specific immutable values* on a per-key basis
+> rather than locking the whole config. The two are independent and can coexist.
+>
+> ## Where it lives
+>
+> Managed scope is read from a system-level directory, default `/etc/hermes` on
+> Linux and macOS (native Windows has no default; see below):
+>
+> ```
+> /etc/hermes/
+> ├── config.yaml     # managed config layer (wins over ~/.hermes/config.yaml)
+> └── .env            # managed env layer (wins over ~/.hermes/.env + shell)
+> ```
+>
+> The directory and files are owned by `root` (directory mode `0755`, files
+> `0644`): readable by everyone, writable only by an administrator. **That
+> filesystem permission is the enforcement mechanism** — a standard user can read
+> the managed files but cannot edit them.
+>
+> Either file is optional. A missing managed directory or missing file simply
+> means "no managed scope," and configuration resolves exactly as it does without
+> the feature.
+>
+> ### Relocating the directory
+>
+> The location can be relocated with the `HERMES_MANAGED_DIR` environment variable
+> (for containers or non-`/etc` deployments). This is a deployment/bootstrap path
+> knob — like `HERMES_HOME` — set by the same administrator who owns the managed
+> files. Hermes ignores the variable (in any letter case) in every `.env`, secret
+> source and top-level `config.yaml` key, and logs a warning when it skips one: set
+> it in the launch environment (service unit `Environment=`, container image), not
+> in `~/.hermes/.env`. On NixOS, `services.hermes-agent.environment` is written to
+> `$HERMES_HOME/.env`, so it can't carry this variable: use
+> `systemd.services.hermes-agent.environment` (and
+> `systemd.services.hermes-backend.environment` when the backend runs),
+> `environment.variables` for interactive shells, or, in container mode, an `--env`
+> entry in `services.hermes-agent.container.extraOptions` with the directory mounted
+> through `container.extraVolumes`. The Home Manager module writes
+> `services.hermes-agent.environment` to the same `.env`: set the variable on the
+> user units instead, with `systemd.user.services.hermes-agent.Service.Environment`
+> (and `hermes-backend`) on Linux, or
+> `launchd.agents.hermes-agent.config.EnvironmentVariables` (and `hermes-backend`)
+> on macOS.
+>
+> ```
+> # Point managed scope at a custom directory (set by IT / the deployment, not the user)
+> export HERMES_MANAGED_DIR=/opt/org/hermes-policy
+> ```
+>
+> On native Windows, Hermes does not probe a default directory. There `/etc/hermes`
+> is rooted but has no drive, so it would resolve to `\etc\hermes` on the current
+> drive (for example `C:\etc\hermes`), a folder that a standard account can
+> ordinarily create under the usual root-folder permissions. Set
+> `HERMES_MANAGED_DIR` to an absolute path in the environment of the
+> administrator-controlled launcher or service that starts Hermes, pointing at a
+> folder where only administrators can create, change or replace the folder, its
+> files and its parent folders. Check that folder's permissions instead of relying
+> on inherited defaults: on a typical install, folders created under
+> `C:\ProgramData` inherit an entry that lets standard users add files.
+> A deployment that relied on `C:\etc\hermes` being read implicitly should move its
+> files to such a folder, or restrict the existing folder's permissions first, and
+> then set the variable; an explicit `HERMES_MANAGED_DIR` is read as before,
+> whichever folder it names. A machine-wide environment variable alone does not
+> pin the value for interactive sessions, because a per-user variable of the same
+> name takes precedence when Windows builds that user's environment.
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 
@@ -118,6 +120,8 @@ forces `model.default` for every user while leaving `model.fallback` (and every
 other key) under user control.
 
 > [!NOTE]
+>
+>
 
 Precedence note
 

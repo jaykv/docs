@@ -22,6 +22,8 @@ Create, read, and edit Word, PowerPoint, and Excel files.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

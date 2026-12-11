@@ -22,6 +22,8 @@ Build integrated IS/BS/CF financial workbooks in Excel.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

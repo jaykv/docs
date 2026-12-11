@@ -7,48 +7,50 @@ FeaturesMedia & Web
 Hermes Agent supports **multimodal vision** — you can paste images from your clipboard directly into the CLI and ask the agent to analyze, describe, or work with them. Images are sent to the model as base64-encoded content blocks, so any vision-capable model can process them.
 
 > [!NOTE]
-
-tip
-
-Portal subscribers get vision-capable models (Claude, GPT-5, Gemini) in the same catalog — no extra credentials needed. See [Nous Portal](/docs/integrations/nous-portal).
-
-## How It Works
-
-1. Copy an image to your clipboard (screenshot, browser image, etc.)
-2. Attach it using one of the methods below
-3. Type your question and press Enter
-4. The image appears as a `[📎 Image #1]` badge above the input
-5. On submit, the image is sent to the model as a vision content block
-
-You can attach multiple images before sending — each gets its own badge. Press `Ctrl+C` to clear all attached images.
-
-Images are saved to `~/.hermes/images/` as PNG files with timestamped filenames.
-
-## Paste Methods
-
-How you attach an image depends on your terminal environment. Not all methods work everywhere — here's the full breakdown:
-
-### `/paste` Command
-
-**The most reliable explicit image-attach fallback.**
-
-```
-/paste
-```
-
-Type `/paste` and press Enter. Hermes checks your clipboard for an image and attaches it. This is the safest option when your terminal rewrites `Cmd+V`/`Ctrl+V`, or when you copied only an image and there is no bracketed-paste text payload to inspect.
-
-### Ctrl+V / Cmd+V
-
-Hermes now treats paste as a layered flow:
-
-- normal text paste first
-- native clipboard / OSC52 text fallback if the terminal did not deliver text cleanly
-- image attach when the clipboard or pasted payload resolves to an image or image path
-
-This means pasted macOS screenshot temp paths and `file://...` image URIs can attach immediately instead of sitting in the composer as raw text.
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Portal subscribers get vision-capable models (Claude, GPT-5, Gemini) in the same catalog — no extra credentials needed. See [Nous Portal](/docs/integrations/nous-portal).
+>
+> ## How It Works
+>
+> 1. Copy an image to your clipboard (screenshot, browser image, etc.)
+> 2. Attach it using one of the methods below
+> 3. Type your question and press Enter
+> 4. The image appears as a `[📎 Image #1]` badge above the input
+> 5. On submit, the image is sent to the model as a vision content block
+>
+> You can attach multiple images before sending — each gets its own badge. Press `Ctrl+C` to clear all attached images.
+>
+> Images are saved to `~/.hermes/images/` as PNG files with timestamped filenames.
+>
+> ## Paste Methods
+>
+> How you attach an image depends on your terminal environment. Not all methods work everywhere — here's the full breakdown:
+>
+> ### `/paste` Command
+>
+> **The most reliable explicit image-attach fallback.**
+>
+> ```
+> /paste
+> ```
+>
+> Type `/paste` and press Enter. Hermes checks your clipboard for an image and attaches it. This is the safest option when your terminal rewrites `Cmd+V`/`Ctrl+V`, or when you copied only an image and there is no bracketed-paste text payload to inspect.
+>
+> ### Ctrl+V / Cmd+V
+>
+> Hermes now treats paste as a layered flow:
+>
+> - normal text paste first
+> - native clipboard / OSC52 text fallback if the terminal did not deliver text cleanly
+> - image attach when the clipboard or pasted payload resolves to an image or image path
+>
+> This means pasted macOS screenshot temp paths and `file://...` image URIs can attach immediately instead of sitting in the composer as raw text.
+>
+> HDCALLOUTSTARTNOTE
 
 warning
 
@@ -121,21 +123,23 @@ sudo pacman -S wl-clipboard
 ```
 
 > [!NOTE]
-
-How to check if you're on Wayland
-
-```
-echo $XDG_SESSION_TYPE
-# "wayland" = Wayland, "x11" = X11, "tty" = no display server
-```
-
-### WSL2
-
-**No extra setup required.** Hermes detects WSL2 automatically (via `/proc/version`) and uses `powershell.exe` to access the Windows clipboard through .NET's `System.Windows.Forms.Clipboard`. This is built into WSL2's Windows interop — `powershell.exe` is available by default.
-
-The clipboard data is transferred as base64-encoded PNG over stdout, so no file path conversion or temp files are needed.
-
-> [!NOTE]
+>
+> 
+>
+> How to check if you're on Wayland
+>
+> ```
+> echo $XDG_SESSION_TYPE
+> # "wayland" = Wayland, "x11" = X11, "tty" = no display server
+> ```
+>
+> ### WSL2
+>
+> **No extra setup required.** Hermes detects WSL2 automatically (via `/proc/version`) and uses `powershell.exe` to access the Windows clipboard through .NET's `System.Windows.Forms.Clipboard`. This is built into WSL2's Windows interop — `powershell.exe` is available by default.
+>
+> The clipboard data is transferred as base64-encoded PNG over stdout, so no file path conversion or temp files are needed.
+>
+> HDCALLOUTSTARTNOTE
 
 WSLg Note
 

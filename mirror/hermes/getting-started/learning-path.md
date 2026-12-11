@@ -7,12 +7,14 @@ Getting Started
 Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automation, RL training, and more. This page helps you figure out where to start and what to read based on your experience level and what you're trying to accomplish.
 
 > [!NOTE]
-
-Start Here
-
-If you haven't installed Hermes Agent yet, begin with the [Installation guide](/docs/getting-started/installation) and then run through the [Quickstart](/docs/getting-started/quickstart). Everything below assumes you have a working installation.
-
-> [!NOTE]
+>
+> 
+>
+> Start Here
+>
+> If you haven't installed Hermes Agent yet, begin with the [Installation guide](/docs/getting-started/installation) and then run through the [Quickstart](/docs/getting-started/quickstart). Everything below assumes you have a working installation.
+>
+> HDCALLOUTSTARTNOTE
 
 First-time provider setup
 
@@ -48,40 +50,42 @@ Use Hermes Agent as an interactive terminal assistant for writing, reviewing, an
 6. [Tips & Tricks](/docs/guides/tips)
 
 > [!NOTE]
-
-tip
-
-Pass files directly into your conversation with context files. Hermes Agent can read, edit, and run code in your projects.
-
-### "I want a Telegram/Discord bot"
-
-Deploy Hermes Agent as a bot on your favorite messaging platform.
-
-1. [Installation](/docs/getting-started/installation)
-2. [Configuration](/docs/user-guide/configuration)
-3. [Messaging Overview](/docs/user-guide/messaging)
-4. [Telegram Setup](/docs/user-guide/messaging/telegram)
-5. [Discord Setup](/docs/user-guide/messaging/discord)
-6. [Voice Mode](/docs/user-guide/features/voice-mode)
-7. [Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
-8. [Security](/docs/user-guide/security)
-
-For full project examples, see:
-
-- [Daily Briefing Bot](/docs/guides/daily-briefing-bot)
-- [Team Telegram Assistant](/docs/guides/team-telegram-assistant)
-
-### "I want to automate tasks"
-
-Schedule recurring tasks, run batch jobs, or chain agent actions together.
-
-1. [Quickstart](/docs/getting-started/quickstart)
-2. [Cron Scheduling](/docs/user-guide/features/cron)
-3. [Batch Processing](/docs/user-guide/features/batch-processing)
-4. [Delegation](/docs/user-guide/features/delegation)
-5. [Hooks](/docs/user-guide/features/hooks)
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> Pass files directly into your conversation with context files. Hermes Agent can read, edit, and run code in your projects.
+>
+> ### "I want a Telegram/Discord bot"
+>
+> Deploy Hermes Agent as a bot on your favorite messaging platform.
+>
+> 1. [Installation](/docs/getting-started/installation)
+> 2. [Configuration](/docs/user-guide/configuration)
+> 3. [Messaging Overview](/docs/user-guide/messaging)
+> 4. [Telegram Setup](/docs/user-guide/messaging/telegram)
+> 5. [Discord Setup](/docs/user-guide/messaging/discord)
+> 6. [Voice Mode](/docs/user-guide/features/voice-mode)
+> 7. [Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
+> 8. [Security](/docs/user-guide/security)
+>
+> For full project examples, see:
+>
+> - [Daily Briefing Bot](/docs/guides/daily-briefing-bot)
+> - [Team Telegram Assistant](/docs/guides/team-telegram-assistant)
+>
+> ### "I want to automate tasks"
+>
+> Schedule recurring tasks, run batch jobs, or chain agent actions together.
+>
+> 1. [Quickstart](/docs/getting-started/quickstart)
+> 2. [Cron Scheduling](/docs/user-guide/features/cron)
+> 3. [Batch Processing](/docs/user-guide/features/batch-processing)
+> 4. [Delegation](/docs/user-guide/features/delegation)
+> 5. [Hooks](/docs/user-guide/features/hooks)
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -111,23 +115,25 @@ Extend Hermes Agent with your own tools and reusable skill packages.
 8. [Creating Skills](/docs/developer-guide/creating-skills)
 
 > [!NOTE]
-
-tip
-
-For most custom tool creation, start with plugins. The [Adding Tools](/docs/developer-guide/adding-tools)
-page is for built-in Hermes core development, not the usual user/custom-tool path.
-
-### "I want to train models"
-
-Use reinforcement learning to fine-tune model behavior with Hermes Agent's RL training pipeline (powered by [Atropos](https://github.com/NousResearch/atropos)).
-
-1. [Quickstart](/docs/getting-started/quickstart)
-2. [Configuration](/docs/user-guide/configuration)
-3. [Atropos RL Environments](https://github.com/NousResearch/atropos) (external)
-4. [Provider Routing](/docs/user-guide/features/provider-routing)
-5. [Architecture](/docs/developer-guide/architecture)
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> For most custom tool creation, start with plugins. The [Adding Tools](/docs/developer-guide/adding-tools)
+> page is for built-in Hermes core development, not the usual user/custom-tool path.
+>
+> ### "I want to train models"
+>
+> Use reinforcement learning to fine-tune model behavior with Hermes Agent's RL training pipeline (powered by [Atropos](https://github.com/NousResearch/atropos)).
+>
+> 1. [Quickstart](/docs/getting-started/quickstart)
+> 2. [Configuration](/docs/user-guide/configuration)
+> 3. [Atropos RL Environments](https://github.com/NousResearch/atropos) (external)
+> 4. [Provider Routing](/docs/user-guide/features/provider-routing)
+> 5. [Architecture](/docs/developer-guide/architecture)
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
@@ -176,6 +182,8 @@ Based on where you are right now:
 - **Want practical examples?** → Check out the [Guides](/docs/guides/tips) section for real-world projects and tips.
 
 > [!NOTE]
+>
+>
 
 tip
 

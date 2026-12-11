@@ -14,61 +14,63 @@ on a token.
 > Run `hermes gateway setup` and pick **Google Chat** for a guided walk-through.
 
 > [!NOTE]
-
-Workspace edition
-
-Google Chat is part of Google Workspace. You can use this integration with a
-personal Workspace (`@yourdomain.com` registered through Google) or a work
-Workspace where you have the Admin rights to publish an app. Gmail-only accounts
-cannot host Chat apps.
-
-## Overview
-
-| Component | Value |
-| --- | --- |
-| **Libraries** | `google-cloud-pubsub`, `google-api-python-client`, `google-auth` |
-| **Inbound transport** | Cloud Pub/Sub pull subscription (no public endpoint) |
-| **Outbound transport** | Chat REST API (`chat.googleapis.com`) |
-| **Authentication** | Service Account JSON with `roles/pubsub.subscriber` on the subscription |
-| **User identification** | Chat resource names (`users/{id}`) + email |
-
----
-
-## Step 1: Create or pick a GCP project
-
-You need a Google Cloud project to host the Pub/Sub topic. If you don't have one,
-create it at [console.cloud.google.com](https://console.cloud.google.com) —
-personal accounts get a free tier that easily covers bot traffic.
-
-Note the project ID (e.g., `my-chat-bot-123`). You'll use it in every subsequent
-step.
-
----
-
-## Step 2: Enable two APIs
-
-In the console, go to **APIs & Services → Library** and enable:
-
-- **Google Chat API**
-- **Cloud Pub/Sub API**
-
-Both are free for the volumes a personal bot generates.
-
----
-
-## Step 3: Create a Service Account
-
-**IAM & Admin → Service Accounts → Create Service Account.**
-
-- Name: `hermes-chat-bot`
-- Skip the "Grant this service account access to project" step. IAM on the specific
-  subscription is all you need — do **NOT** grant project-level Pub/Sub roles.
-
-After creation, open the SA, go to **Keys → Add Key → Create new key → JSON** and
-download the file. Save it somewhere only Hermes can read (e.g.,
-`~/.hermes/google-chat-sa.json`, `chmod 600`).
-
-> [!NOTE]
+>
+> 
+>
+> Workspace edition
+>
+> Google Chat is part of Google Workspace. You can use this integration with a
+> personal Workspace (`@yourdomain.com` registered through Google) or a work
+> Workspace where you have the Admin rights to publish an app. Gmail-only accounts
+> cannot host Chat apps.
+>
+> ## Overview
+>
+> | Component | Value |
+> | --- | --- |
+> | **Libraries** | `google-cloud-pubsub`, `google-api-python-client`, `google-auth` |
+> | **Inbound transport** | Cloud Pub/Sub pull subscription (no public endpoint) |
+> | **Outbound transport** | Chat REST API (`chat.googleapis.com`) |
+> | **Authentication** | Service Account JSON with `roles/pubsub.subscriber` on the subscription |
+> | **User identification** | Chat resource names (`users/{id}`) + email |
+>
+> ---
+>
+> ## Step 1: Create or pick a GCP project
+>
+> You need a Google Cloud project to host the Pub/Sub topic. If you don't have one,
+> create it at [console.cloud.google.com](https://console.cloud.google.com) —
+> personal accounts get a free tier that easily covers bot traffic.
+>
+> Note the project ID (e.g., `my-chat-bot-123`). You'll use it in every subsequent
+> step.
+>
+> ---
+>
+> ## Step 2: Enable two APIs
+>
+> In the console, go to **APIs & Services → Library** and enable:
+>
+> - **Google Chat API**
+> - **Cloud Pub/Sub API**
+>
+> Both are free for the volumes a personal bot generates.
+>
+> ---
+>
+> ## Step 3: Create a Service Account
+>
+> **IAM & Admin → Service Accounts → Create Service Account.**
+>
+> - Name: `hermes-chat-bot`
+> - Skip the "Grant this service account access to project" step. IAM on the specific
+>   subscription is all you need — do **NOT** grant project-level Pub/Sub roles.
+>
+> After creation, open the SA, go to **Keys → Add Key → Create new key → JSON** and
+> download the file. Save it somewhere only Hermes can read (e.g.,
+> `~/.hermes/google-chat-sa.json`, `chmod 600`).
+>
+> HDCALLOUTSTARTNOTE
 
 There is NO "Chat Bot Caller" role
 

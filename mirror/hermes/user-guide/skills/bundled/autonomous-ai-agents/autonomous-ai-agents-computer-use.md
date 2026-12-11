@@ -21,6 +21,8 @@ Drive the desktop background-first; escalate on signal.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

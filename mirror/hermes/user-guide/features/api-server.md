@@ -9,137 +9,139 @@ The API server exposes hermes-agent as an OpenAI-compatible HTTP endpoint. Any f
 Your agent handles requests with its full toolset (terminal, file operations, web search, memory, skills) and returns the final response. When streaming, tool progress indicators appear inline so frontends can show what the agent is doing.
 
 > [!NOTE]
-
-One backend covers models + tools
-
-Hermes itself needs a configured provider and tool backends for the API server to be useful. A [Nous Portal](/docs/user-guide/features/tool-gateway) subscription handles both — 300+ models plus web/image/TTS/browser via the Tool Gateway. Run `hermes setup --portal` once before starting the API server and frontends like Open WebUI or LobeChat get a fully tool-equipped backend.
-
-## Quick Start
-
-### 1. Enable the API server
-
-Add to `~/.hermes/.env`:
-
-```
-API_SERVER_ENABLED=true
-API_SERVER_KEY=change-me-local-dev
-# Optional: only if a browser must call Hermes directly
-# API_SERVER_CORS_ORIGINS=http://localhost:3000
-```
-
-### 2. Start the gateway
-
-```
-hermes gateway
-```
-
-You'll see:
-
-```
-[API Server] API server listening on http://127.0.0.1:8642
-```
-
-### 3. Connect a frontend
-
-Point any OpenAI-compatible client at `http://localhost:8642/v1`:
-
-```
-# Test with curl
-curl http://localhost:8642/v1/chat/completions \
-  -H "Authorization: Bearer change-me-local-dev" \
-  -H "Content-Type: application/json" \
-  -d '{"model": "hermes-agent", "messages": [{"role": "user", "content": "Hello!"}]}'
-```
-
-Or connect Open WebUI, LobeChat, or any other frontend — see the [Open WebUI integration guide](/docs/user-guide/messaging/open-webui) for step-by-step instructions.
-
-## Conversation and terminal-result semantics
-
-API requests use the gateway's durable admission queue. Structured image content stays
-structured through execution; it is not interpreted as a gateway slash command.
-
-- `/v1/runs` and `/v1/responses` retain the conversation declared by
-  `X-Hermes-Session-Key`. An explicit session or response chain takes precedence and
-  does not transfer its conversation identity to a different header.
-- A nonempty `/v1/runs` `conversation_history` is authoritative, even with an explicit
-  `session_id`. Otherwise session continuation loads history when the turn executes,
-  after earlier queued work finishes.
-- Runs polling and SSE agree on `cancelled` or `failed`. Responses uses the same
-  terminal status and `response.cancelled` / `response.failed` events, including when
-  diagnostic text is present. Chat Completions reports `finish_reason: "cancelled"`
-  for interrupted turns and `"error"` for failures, not a successful `"stop"`.
-- A turn that runs out of its iteration budget (`agent.max_turns`) still answers with the
-  agent's wrap-up of what it found. Chat Completions delivers that text with
-  `finish_reason: "length"` and `hermes.error_code: "iteration_budget_exhausted"`;
-  Responses reports `status: "incomplete"`. Treat the content as a usable answer to a task
-  that stopped short, not as a cancellation.
-- Session-chat replies include `status`; their streams report matching terminal run
-  events. An assistant finalization frame is not itself proof of successful execution.
-
-## Idempotency keys
-
-`POST /v1/chat/completions` and `POST /v1/responses` accept an `Idempotency-Key` header.
-What a key guarantees depends on the execution mode:
-
-- **Canonical mode** (the gateway runs a session authority): a key is a durable admission
-  identity. The first request with it is admitted and runs once, and the key belongs to
-  that admission from then on. Keys are scoped to the authenticated agent and
-  credential, so another agent or a rotated `API_SERVER_KEY` reusing the same client
-  key is a new request. The rest of this section describes this mode.
-- **Legacy mode** (no session authority): non-streaming requests are deduplicated by a
-  5-minute in-memory cache. Streaming requests are not deduplicated.
-
-`/v1/runs` keys have their own ledger and 24-hour retention (see the Runs API below).
-
-**Exact retries and conflicts.** A retry is exact when it repeats the key with the same
-identity fields and the same declared target. Changing an identity field, or sending the
-key to another session, is a conflict: it is refused with `admission_conflict` and
-nothing runs. How the refusal arrives depends on the request:
-
-- **Responses** (JSON or streaming) and **non-streaming Chat Completions:** HTTP 409
-  with error code `admission_conflict`.
-- **Streaming Chat Completions:** the stream has already opened with HTTP 200, so the
-  refusal is its last chunk, with `finish_reason: "error"` and `error.message`
-  `"admission_conflict"`, followed by `data: [DONE]`. Check that chunk, not the status.
-
-The identity fields differ by endpoint:
-
-- **Responses:** `input`, `instructions`, `previous_response_id`, `conversation`,
-  `conversation_history`, `model`, `provider`, `model_options` and `tools`, plus
-  `truncation` when sent.
-- **Chat Completions:** the last user message, the earlier messages (unless
-  `X-Hermes-Session-Id` is sent, in which case history comes from the session), the
-  system prompt, and the turn settings such as the requested model, provider and
-  `model_options`. `tools` and `tool_choice` are not part of it: a retry that changes
-  only those replays the original answer instead of a conflict.
-
-Delivery mode is not part of the identity on either endpoint: a retry may switch
-between JSON and `stream: true` and gets the same answer in the requested form.
-
-**Replay and duplicate prevention are separate.** An exact retry replays the original
-answer only while the server still holds the key's request identity together with its
-replay record or a terminal admission the answer can be rebuilt from. Once replay is no
-longer possible, the key still does not run again while its admission evidence remains:
-the retry is refused as a conflict and nothing executes. A Responses retry can instead
-get HTTP 409 `unknown_execution`: the store holds the key's claim (for example one
-recorded by an older release) but no answer, so whether the first attempt ran is
-unknown. It is not permission to resend the work under a new key; the first attempt may
-already have run.
-
-After a session is deleted (`DELETE /api/sessions/{id}`), its admissions are kept as
-tombstones. Seven days after the delete they become eligible for pruning; they are
-removed only when a prune pass runs, and until then the key behaves as below.
-
-- **Chat Completions:** an exact retry replays the original answer without recreating
-  the session, and the key sent to any other session is refused as a conflict.
-  Once the tombstones are pruned, the key can name new work on a valid new target.
-- **Responses:** replay also needs the response store to keep the key's identity, so
-  it can end before the seven days: settled identities are retained in a bounded
-  number, and `DELETE /v1/responses/{id}` removes one at once. A key whose identity is
-  gone answers 409 `admission_conflict`, even on a live session. Once its identity is
-  gone and its tombstones are pruned, the key can name new work.
-
-> [!NOTE]
+>
+> 
+>
+> One backend covers models + tools
+>
+> Hermes itself needs a configured provider and tool backends for the API server to be useful. A [Nous Portal](/docs/user-guide/features/tool-gateway) subscription handles both — 300+ models plus web/image/TTS/browser via the Tool Gateway. Run `hermes setup --portal` once before starting the API server and frontends like Open WebUI or LobeChat get a fully tool-equipped backend.
+>
+> ## Quick Start
+>
+> ### 1. Enable the API server
+>
+> Add to `~/.hermes/.env`:
+>
+> ```
+> API_SERVER_ENABLED=true
+> API_SERVER_KEY=change-me-local-dev
+> # Optional: only if a browser must call Hermes directly
+> # API_SERVER_CORS_ORIGINS=http://localhost:3000
+> ```
+>
+> ### 2. Start the gateway
+>
+> ```
+> hermes gateway
+> ```
+>
+> You'll see:
+>
+> ```
+> [API Server] API server listening on http://127.0.0.1:8642
+> ```
+>
+> ### 3. Connect a frontend
+>
+> Point any OpenAI-compatible client at `http://localhost:8642/v1`:
+>
+> ```
+> # Test with curl
+> curl http://localhost:8642/v1/chat/completions \
+>   -H "Authorization: Bearer change-me-local-dev" \
+>   -H "Content-Type: application/json" \
+>   -d '{"model": "hermes-agent", "messages": [{"role": "user", "content": "Hello!"}]}'
+> ```
+>
+> Or connect Open WebUI, LobeChat, or any other frontend — see the [Open WebUI integration guide](/docs/user-guide/messaging/open-webui) for step-by-step instructions.
+>
+> ## Conversation and terminal-result semantics
+>
+> API requests use the gateway's durable admission queue. Structured image content stays
+> structured through execution; it is not interpreted as a gateway slash command.
+>
+> - `/v1/runs` and `/v1/responses` retain the conversation declared by
+>   `X-Hermes-Session-Key`. An explicit session or response chain takes precedence and
+>   does not transfer its conversation identity to a different header.
+> - A nonempty `/v1/runs` `conversation_history` is authoritative, even with an explicit
+>   `session_id`. Otherwise session continuation loads history when the turn executes,
+>   after earlier queued work finishes.
+> - Runs polling and SSE agree on `cancelled` or `failed`. Responses uses the same
+>   terminal status and `response.cancelled` / `response.failed` events, including when
+>   diagnostic text is present. Chat Completions reports `finish_reason: "cancelled"`
+>   for interrupted turns and `"error"` for failures, not a successful `"stop"`.
+> - A turn that runs out of its iteration budget (`agent.max_turns`) still answers with the
+>   agent's wrap-up of what it found. Chat Completions delivers that text with
+>   `finish_reason: "length"` and `hermes.error_code: "iteration_budget_exhausted"`;
+>   Responses reports `status: "incomplete"`. Treat the content as a usable answer to a task
+>   that stopped short, not as a cancellation.
+> - Session-chat replies include `status`; their streams report matching terminal run
+>   events. An assistant finalization frame is not itself proof of successful execution.
+>
+> ## Idempotency keys
+>
+> `POST /v1/chat/completions` and `POST /v1/responses` accept an `Idempotency-Key` header.
+> What a key guarantees depends on the execution mode:
+>
+> - **Canonical mode** (the gateway runs a session authority): a key is a durable admission
+>   identity. The first request with it is admitted and runs once, and the key belongs to
+>   that admission from then on. Keys are scoped to the authenticated agent and
+>   credential, so another agent or a rotated `API_SERVER_KEY` reusing the same client
+>   key is a new request. The rest of this section describes this mode.
+> - **Legacy mode** (no session authority): non-streaming requests are deduplicated by a
+>   5-minute in-memory cache. Streaming requests are not deduplicated.
+>
+> `/v1/runs` keys have their own ledger and 24-hour retention (see the Runs API below).
+>
+> **Exact retries and conflicts.** A retry is exact when it repeats the key with the same
+> identity fields and the same declared target. Changing an identity field, or sending the
+> key to another session, is a conflict: it is refused with `admission_conflict` and
+> nothing runs. How the refusal arrives depends on the request:
+>
+> - **Responses** (JSON or streaming) and **non-streaming Chat Completions:** HTTP 409
+>   with error code `admission_conflict`.
+> - **Streaming Chat Completions:** the stream has already opened with HTTP 200, so the
+>   refusal is its last chunk, with `finish_reason: "error"` and `error.message`
+>   `"admission_conflict"`, followed by `data: [DONE]`. Check that chunk, not the status.
+>
+> The identity fields differ by endpoint:
+>
+> - **Responses:** `input`, `instructions`, `previous_response_id`, `conversation`,
+>   `conversation_history`, `model`, `provider`, `model_options` and `tools`, plus
+>   `truncation` when sent.
+> - **Chat Completions:** the last user message, the earlier messages (unless
+>   `X-Hermes-Session-Id` is sent, in which case history comes from the session), the
+>   system prompt, and the turn settings such as the requested model, provider and
+>   `model_options`. `tools` and `tool_choice` are not part of it: a retry that changes
+>   only those replays the original answer instead of a conflict.
+>
+> Delivery mode is not part of the identity on either endpoint: a retry may switch
+> between JSON and `stream: true` and gets the same answer in the requested form.
+>
+> **Replay and duplicate prevention are separate.** An exact retry replays the original
+> answer only while the server still holds the key's request identity together with its
+> replay record or a terminal admission the answer can be rebuilt from. Once replay is no
+> longer possible, the key still does not run again while its admission evidence remains:
+> the retry is refused as a conflict and nothing executes. A Responses retry can instead
+> get HTTP 409 `unknown_execution`: the store holds the key's claim (for example one
+> recorded by an older release) but no answer, so whether the first attempt ran is
+> unknown. It is not permission to resend the work under a new key; the first attempt may
+> already have run.
+>
+> After a session is deleted (`DELETE /api/sessions/{id}`), its admissions are kept as
+> tombstones. Seven days after the delete they become eligible for pruning; they are
+> removed only when a prune pass runs, and until then the key behaves as below.
+>
+> - **Chat Completions:** an exact retry replays the original answer without recreating
+>   the session, and the key sent to any other session is refused as a conflict.
+>   Once the tombstones are pruned, the key can name new work on a valid new target.
+> - **Responses:** replay also needs the response store to keep the key's identity, so
+>   it can end before the seven days: settled identities are retained in a bounded
+>   number, and `DELETE /v1/responses/{id}` removes one at once. A key whose identity is
+>   gone answers 409 `admission_conflict`, even on a live session. Once its identity is
+>   gone and its tombstones are pruned, the key can name new work.
+>
+> HDCALLOUTSTARTNOTE
 
 note
 
@@ -820,15 +822,17 @@ to the routed agent**:
   another agent's run id returns `404`, never `403`.
 
 > [!NOTE]
-
-Breaking change (July 2026)
-
-Before this fix, a valid default-agent key was accepted on any
-`/p/<profile>/` prefix. If you relied on one shared key across agent
-prefixes, set a distinct `API_SERVER_KEY` in each agent's `.env` — reused
-default keys on named prefixes now return `401`.
-
-> [!NOTE]
+>
+> 
+>
+> Breaking change (July 2026)
+>
+> Before this fix, a valid default-agent key was accepted on any
+> `/p/<profile>/` prefix. If you relied on one shared key across agent
+> prefixes, set a distinct `API_SERVER_KEY` in each agent's `.env` — reused
+> default keys on named prefixes now return `401`.
+>
+> HDCALLOUTSTARTNOTE
 
 Security
 

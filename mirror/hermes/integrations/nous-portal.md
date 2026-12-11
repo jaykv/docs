@@ -43,6 +43,8 @@ The Portal proxies a curated catalog of agentic models from across the ecosystem
 Under the hood, the Portal routes each model to the backend best suited for it — some models go through OpenRouter, others through proprietary or secondary providers, and the routing for a given model can change over time. Everything is billed against your Nous subscription either way. Switch between Claude Sonnet 4.6 for code and Gemini 3 Pro for long context with `/model` mid-session — no new credentials, no top-ups, no surprise zero-balance errors.
 
 > [!NOTE]
+>
+>
 
 note
 

@@ -22,6 +22,8 @@ Pre-commit review: security scan, quality gates, auto-fix.
 ## Reference: full SKILL.md
 
 > [!NOTE]
+>
+>
 
 info
 

@@ -87,166 +87,168 @@ This path includes everything from Path A plus:
 8. user-facing docs under `apps/docs/content/en/`
 
 > [!NOTE]
-
-tip
-
-`hermes_cli/setup.py` does **not** need changes. The setup wizard delegates provider/model selection to `select_provider_and_model()` in `main.py` — any provider added there is automatically available in `hermes setup`.
-
-### Additional for native / non-OpenAI providers
-
-10. `agent/<provider>_adapter.py`
-11. `run_agent.py`
-12. `pyproject.toml` if a provider SDK is required
-
-## Fast path: Simple API-key providers
-
-If your provider is just an OpenAI-compatible endpoint that authenticates with a single API key, you do not need to touch `auth.py`, `runtime_provider.py`, `main.py`, or any of the other files in the full checklist below.
-
-All you need is:
-
-1. A plugin directory under `plugins/model-providers/<your-provider>/` containing:
-   - `__init__.py` — calls `register_provider(profile)` at module-level
-   - `plugin.yaml` — manifest (name, kind: model-provider, version, description)
-2. That's it. Provider plugins auto-load the first time anything calls `get_provider_profile()` or `list_providers()` — bundled plugins (this repo) and user plugins at `$HERMES_HOME/plugins/model-providers/` both get picked up.
-
-When you add a plugin and it calls `register_provider()`, the following wire up automatically:
-
-1. `PROVIDER_REGISTRY` entry in `auth.py` (credential resolution, env-var lookup)
-2. `api_mode` set to `chat_completions`
-3. `base_url` sourced from the config or the declared env var
-4. `env_vars` checked in priority order for the API key
-5. `fallback_models` list registered for the provider
-6. `--provider` CLI flag accepts the provider id
-7. `hermes model` menu includes the provider
-8. `hermes setup` wizard delegates to `main.py` automatically
-9. `provider:model` alias syntax works
-10. Runtime resolver returns the correct `base_url` and `api_key`
-11. `--provider <name>` CLI flag accepts the provider id
-12. Fallback model activation can switch into the provider cleanly
-
-User plugins at `$HERMES_HOME/plugins/model-providers/<name>/` override bundled plugins of the same name (last-writer-wins in `register_provider()`) — so third parties can monkey-patch or replace any built-in profile without editing the repo.
-
-See `plugins/model-providers/nvidia/` or `plugins/model-providers/gmi/` as a template, and the full [Model Provider Plugin guide](/docs/developer-guide/model-provider-plugin) for field reference, hook idioms, and end-to-end examples.
-
-## Full path: OAuth and complex providers
-
-Use the full checklist below when your provider needs any of the following:
-
-- OAuth or token refresh (Nous Portal, Codex, Qwen Portal)
-- A non-OpenAI API shape that requires a new adapter (Anthropic Messages, Codex Responses)
-- Custom endpoint detection or multi-region probing (z.ai, Kimi)
-- A curated static model catalog or live `/models` fetch
-- Provider-specific `hermes model` menu entries with bespoke auth flows
-
-## Step 1: Pick one canonical provider id
-
-Choose a single provider id and use it everywhere.
-
-Examples from the repo:
-
-- `openai-codex`
-- `kimi-coding`
-- `minimax-cn`
-
-That same id should appear in:
-
-- `PROVIDER_REGISTRY` in `hermes_cli/auth.py`
-- `_PROVIDER_LABELS` in `hermes_cli/models_catalog_static.py` (re-exported by `hermes_cli/models.py`)
-- `_PROVIDER_ALIASES` in both `hermes_cli/auth.py` and `hermes_cli/models_catalog_static.py`
-- CLI `--provider` choices in `hermes_cli/main.py`
-- setup / model selection branches
-- auxiliary-model defaults
-- tests
-
-If the id differs between those files, the provider will feel half-wired: auth may work while `/model`, setup, or runtime resolution silently misses it.
-
-## Step 2: Add auth metadata in `hermes_cli/auth.py`
-
-For API-key providers, add a `ProviderConfig` entry to `PROVIDER_REGISTRY` with:
-
-- `id`
-- `name`
-- `auth_type="api_key"`
-- `inference_base_url`
-- `api_key_env_vars`
-- optional `base_url_env_var`
-
-Also add aliases to `_PROVIDER_ALIASES`.
-
-Use the existing providers as templates:
-
-- simple API-key path: Z.AI, MiniMax
-- API-key path with endpoint detection: Kimi, Z.AI
-- native token resolution: Anthropic
-- OAuth / auth-store path: Nous, OpenAI Codex
-
-Questions to answer here:
-
-- What env vars should Hermes check, and in what priority order?
-- Does the provider need base-URL overrides?
-- Does it need endpoint probing or token refresh?
-- What should the auth error say when credentials are missing?
-
-If the provider needs something more than "look up an API key", add a dedicated credential resolver instead of shoving logic into unrelated branches.
-
-## Step 3: Add model catalog and aliases in `hermes_cli/models.py`
-
-Update the provider catalog so the provider works in menus and in `provider:model` syntax.
-
-Typical edits:
-
-- `_PROVIDER_MODELS`
-- `_PROVIDER_LABELS`
-- `_PROVIDER_ALIASES`
-- provider display order inside `list_available_providers()`
-- `provider_model_ids()` if the provider supports a live `/models` fetch
-
-If the provider exposes a live model list, prefer that first and keep `_PROVIDER_MODELS` as the static fallback.
-
-This file is also what makes inputs like these work:
-
-```
-anthropic:claude-sonnet-4-6
-kimi:model-name
-```
-
-If aliases are missing here, the provider may authenticate correctly but still fail in `/model` parsing.
-
-## Step 4: Resolve runtime data in `hermes_cli/runtime_provider.py`
-
-`resolve_runtime_provider()` is the shared path used by CLI, gateway, cron, ACP, and helper clients.
-
-Add a branch that returns a dict with at least:
-
-```
-{
-    "provider": "your-provider",
-    "api_mode": "chat_completions",  # or your native mode
-    "base_url": "https://...",
-    "api_key": "...",
-    "source": "env|portal|auth-store|explicit",
-    "requested_provider": requested_provider,
-}
-```
-
-If the provider is OpenAI-compatible, `api_mode` should usually stay `chat_completions`.
-
-Be careful with API-key precedence. Hermes already contains logic to avoid leaking an OpenRouter key to unrelated endpoints. A new provider should be equally explicit about which key goes to which base URL.
-
-## Step 5: Wire the CLI in `hermes_cli/main.py`
-
-A provider is not discoverable until it shows up in the interactive `hermes model` flow.
-
-Update these in `hermes_cli/main.py`:
-
-- `provider_labels` dict
-- `providers` list in `select_provider_and_model()`
-- provider dispatch (`if selected_provider == ...`)
-- `--provider` argument choices
-- login/logout choices if the provider supports those flows
-- a `_model_flow_<provider>()` function, or reuse `_model_flow_api_key_provider()` if it fits
-
-> [!NOTE]
+>
+> 
+>
+> tip
+>
+> `hermes_cli/setup.py` does **not** need changes. The setup wizard delegates provider/model selection to `select_provider_and_model()` in `main.py` — any provider added there is automatically available in `hermes setup`.
+>
+> ### Additional for native / non-OpenAI providers
+>
+> 10. `agent/<provider>_adapter.py`
+> 11. `run_agent.py`
+> 12. `pyproject.toml` if a provider SDK is required
+>
+> ## Fast path: Simple API-key providers
+>
+> If your provider is just an OpenAI-compatible endpoint that authenticates with a single API key, you do not need to touch `auth.py`, `runtime_provider.py`, `main.py`, or any of the other files in the full checklist below.
+>
+> All you need is:
+>
+> 1. A plugin directory under `plugins/model-providers/<your-provider>/` containing:
+>    - `__init__.py` — calls `register_provider(profile)` at module-level
+>    - `plugin.yaml` — manifest (name, kind: model-provider, version, description)
+> 2. That's it. Provider plugins auto-load the first time anything calls `get_provider_profile()` or `list_providers()` — bundled plugins (this repo) and user plugins at `$HERMES_HOME/plugins/model-providers/` both get picked up.
+>
+> When you add a plugin and it calls `register_provider()`, the following wire up automatically:
+>
+> 1. `PROVIDER_REGISTRY` entry in `auth.py` (credential resolution, env-var lookup)
+> 2. `api_mode` set to `chat_completions`
+> 3. `base_url` sourced from the config or the declared env var
+> 4. `env_vars` checked in priority order for the API key
+> 5. `fallback_models` list registered for the provider
+> 6. `--provider` CLI flag accepts the provider id
+> 7. `hermes model` menu includes the provider
+> 8. `hermes setup` wizard delegates to `main.py` automatically
+> 9. `provider:model` alias syntax works
+> 10. Runtime resolver returns the correct `base_url` and `api_key`
+> 11. `--provider <name>` CLI flag accepts the provider id
+> 12. Fallback model activation can switch into the provider cleanly
+>
+> User plugins at `$HERMES_HOME/plugins/model-providers/<name>/` override bundled plugins of the same name (last-writer-wins in `register_provider()`) — so third parties can monkey-patch or replace any built-in profile without editing the repo.
+>
+> See `plugins/model-providers/nvidia/` or `plugins/model-providers/gmi/` as a template, and the full [Model Provider Plugin guide](/docs/developer-guide/model-provider-plugin) for field reference, hook idioms, and end-to-end examples.
+>
+> ## Full path: OAuth and complex providers
+>
+> Use the full checklist below when your provider needs any of the following:
+>
+> - OAuth or token refresh (Nous Portal, Codex, Qwen Portal)
+> - A non-OpenAI API shape that requires a new adapter (Anthropic Messages, Codex Responses)
+> - Custom endpoint detection or multi-region probing (z.ai, Kimi)
+> - A curated static model catalog or live `/models` fetch
+> - Provider-specific `hermes model` menu entries with bespoke auth flows
+>
+> ## Step 1: Pick one canonical provider id
+>
+> Choose a single provider id and use it everywhere.
+>
+> Examples from the repo:
+>
+> - `openai-codex`
+> - `kimi-coding`
+> - `minimax-cn`
+>
+> That same id should appear in:
+>
+> - `PROVIDER_REGISTRY` in `hermes_cli/auth.py`
+> - `_PROVIDER_LABELS` in `hermes_cli/models_catalog_static.py` (re-exported by `hermes_cli/models.py`)
+> - `_PROVIDER_ALIASES` in both `hermes_cli/auth.py` and `hermes_cli/models_catalog_static.py`
+> - CLI `--provider` choices in `hermes_cli/main.py`
+> - setup / model selection branches
+> - auxiliary-model defaults
+> - tests
+>
+> If the id differs between those files, the provider will feel half-wired: auth may work while `/model`, setup, or runtime resolution silently misses it.
+>
+> ## Step 2: Add auth metadata in `hermes_cli/auth.py`
+>
+> For API-key providers, add a `ProviderConfig` entry to `PROVIDER_REGISTRY` with:
+>
+> - `id`
+> - `name`
+> - `auth_type="api_key"`
+> - `inference_base_url`
+> - `api_key_env_vars`
+> - optional `base_url_env_var`
+>
+> Also add aliases to `_PROVIDER_ALIASES`.
+>
+> Use the existing providers as templates:
+>
+> - simple API-key path: Z.AI, MiniMax
+> - API-key path with endpoint detection: Kimi, Z.AI
+> - native token resolution: Anthropic
+> - OAuth / auth-store path: Nous, OpenAI Codex
+>
+> Questions to answer here:
+>
+> - What env vars should Hermes check, and in what priority order?
+> - Does the provider need base-URL overrides?
+> - Does it need endpoint probing or token refresh?
+> - What should the auth error say when credentials are missing?
+>
+> If the provider needs something more than "look up an API key", add a dedicated credential resolver instead of shoving logic into unrelated branches.
+>
+> ## Step 3: Add model catalog and aliases in `hermes_cli/models.py`
+>
+> Update the provider catalog so the provider works in menus and in `provider:model` syntax.
+>
+> Typical edits:
+>
+> - `_PROVIDER_MODELS`
+> - `_PROVIDER_LABELS`
+> - `_PROVIDER_ALIASES`
+> - provider display order inside `list_available_providers()`
+> - `provider_model_ids()` if the provider supports a live `/models` fetch
+>
+> If the provider exposes a live model list, prefer that first and keep `_PROVIDER_MODELS` as the static fallback.
+>
+> This file is also what makes inputs like these work:
+>
+> ```
+> anthropic:claude-sonnet-4-6
+> kimi:model-name
+> ```
+>
+> If aliases are missing here, the provider may authenticate correctly but still fail in `/model` parsing.
+>
+> ## Step 4: Resolve runtime data in `hermes_cli/runtime_provider.py`
+>
+> `resolve_runtime_provider()` is the shared path used by CLI, gateway, cron, ACP, and helper clients.
+>
+> Add a branch that returns a dict with at least:
+>
+> ```
+> {
+>     "provider": "your-provider",
+>     "api_mode": "chat_completions",  # or your native mode
+>     "base_url": "https://...",
+>     "api_key": "...",
+>     "source": "env|portal|auth-store|explicit",
+>     "requested_provider": requested_provider,
+> }
+> ```
+>
+> If the provider is OpenAI-compatible, `api_mode` should usually stay `chat_completions`.
+>
+> Be careful with API-key precedence. Hermes already contains logic to avoid leaking an OpenRouter key to unrelated endpoints. A new provider should be equally explicit about which key goes to which base URL.
+>
+> ## Step 5: Wire the CLI in `hermes_cli/main.py`
+>
+> A provider is not discoverable until it shows up in the interactive `hermes model` flow.
+>
+> Update these in `hermes_cli/main.py`:
+>
+> - `provider_labels` dict
+> - `providers` list in `select_provider_and_model()`
+> - provider dispatch (`if selected_provider == ...`)
+> - `--provider` argument choices
+> - login/logout choices if the provider supports those flows
+> - a `_model_flow_<provider>()` function, or reuse `_model_flow_api_key_provider()` if it fits
+>
+> HDCALLOUTSTARTNOTE
 
 tip
 
