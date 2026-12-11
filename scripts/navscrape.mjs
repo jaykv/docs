@@ -27,6 +27,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const cfg = YAML.parse(fs.readFileSync(path.join(ROOT, 'sources.yaml'), 'utf8')).harnesses;
 const only = process.argv.slice(2);
 
+// bump when readTree changes: every sidebar is read again once
+const READER = 'tree-v2';
 const MAX_AGE_MS = Number(process.env.NAV_MAX_AGE_DAYS || 7) * 86400e3;
 const FORCE = !['', '0', 'false'].includes(process.env.NAV_FORCE || '');
 
@@ -155,49 +157,83 @@ function readTree() {
   };
   const clean = (s) => s.replace(/^\[[ \-x]?\]\s*/, '').replace(/\s*(↗|↙|›|»|→|NEW|New|BETA|Beta|🔬)\s*$/, '').trim();
 
+  const isListish = (el) => /^(UL|OL)$/.test(el.tagName) || !!el.querySelector('ul, ol') ||
+    el.querySelectorAll('a[href]').length >= 2;
+  const visibleKids = (node) => [...node.children].filter((c) =>
+    !/^(SCRIPT|STYLE|SVG|TEMPLATE)$/.test(c.tagName) && !(c.tagName === 'BUTTON' && !text(c)) && !hidden(c));
+  const linkOf = (el) => el.tagName === 'A' && el.getAttribute('href') ? el
+    : (!isList(el) && el.querySelectorAll('a[href]').length === 1 ? el.querySelector('a[href]') : null);
+  const item = (a) => ({ title: clean(text(a)), href: a.href });
+
+  // Rules, in order, for each child of a sidebar element:
+  //  1. a toggle that names its panel (aria-controls) -> group of that panel
+  //  2. <summary>                                     -> group of the rest of <details>
+  //  3. short text with a list right after it          -> group of that list only
+  //  4. a lone link with a list right after it, in a small wrapper -> group with a page
+  //  5. a link -> page;  anything else with links -> read inside it
+  const walked = new WeakSet();
   function walk(node) {
+    if (walked.has(node)) return [];
+    walked.add(node);
     const out = [];
-    const kids = [...node.children].filter((c) => !/^(SCRIPT|STYLE|SVG|TEMPLATE|BUTTON)$/.test(c.tagName) || c.tagName === 'BUTTON' && text(c));
-    let label = null;
+    const kids = visibleKids(node);
+    const used = new Set();
     for (let i = 0; i < kids.length; i++) {
       const c = kids[i];
-      if (hidden(c)) continue;   // e.g. other tabs' groups kept in the DOM but hidden
-      const later = kids.slice(i + 1);
-      const laterHasList = later.some((s) => hasLinks(s) && isList(s));
-      const t = text(c);
-      // a plain heading-ish element followed by links
-      if (!hasLinks(c) && t && t.length < 70 && later.some(hasLinks) && c.tagName !== 'LI') {
-        label = { title: clean(t), children: [] };
-        out.push(label);
-        continue;
-      }
-      // a link (or wrapper around exactly one link) that heads a nested list
-      const onlyLink = c.tagName === 'A' ? c : (!isList(c) && c.querySelectorAll('a[href]').length === 1 ? c.querySelector('a[href]') : null);
-      if (onlyLink && laterHasList) {
-        label = { title: clean(text(onlyLink) || t), href: onlyLink.href, children: [] };
-        out.push(label);
-        continue;
-      }
-      if (c.tagName === 'A' && (c.getAttribute('href') || '').startsWith('#')) continue;
-      if (c.tagName === 'A' && c.getAttribute('href')) {
-        const item = { title: clean(t), href: c.href };
-        (label ? label.children : out).push(item);
-        continue;
+      if (used.has(c)) continue;
+      const nextIdx = kids.findIndex((k, n) => n > i && !used.has(k) && hasLinks(k));
+      const next = nextIdx >= 0 ? kids[nextIdx] : null;
+      let immediate = next && nextIdx === i + 1 ? next : null;
+      // a list that carries its own toggle/summary is its own group, not ours
+      if (immediate && immediate.querySelector(':scope > [aria-controls], :scope > summary, :scope > details > summary, :scope > * > [aria-controls]')) immediate = null;
+
+      const ctl = c.matches('[aria-controls]') ? c : c.querySelector(':scope > [aria-controls], :scope > * > [aria-controls]');
+      if (ctl) {
+        const tgt = document.getElementById(ctl.getAttribute('aria-controls'));
+        if (tgt && node.contains(tgt) && !c.contains(tgt) && !tgt.contains(c) && !walked.has(tgt) && hasLinks(tgt)) {
+          const a = linkOf(c);
+          const g = { title: clean(text(c) || text(ctl)), children: walk(tgt) };
+          if (a && (a.getAttribute('href') || '')[0] !== '#') g.href = a.href;
+          kids.forEach((k) => { if (k === tgt || k.contains(tgt)) used.add(k); });
+          if (g.children.length || g.href) out.push(g);
+          continue;
+        }
       }
       if (c.tagName === 'SUMMARY') {
         const a = c.querySelector('a[href]');
-        label = { title: clean(t), children: [] };
-        if (a) label.href = a.href;
-        out.push(label);
+        const g = { title: clean(text(c)), children: [] };
+        if (a) g.href = a.href;
+        kids.slice(i + 1).forEach((k) => { used.add(k); g.children.push(...walk(k)); });
+        out.push(g);
+        break;
+      }
+      const t = text(c);
+      if (!hasLinks(c) && t && t.length < 70 && c.tagName !== 'LI' && immediate && isListish(immediate)) {
+        out.push({ title: clean(t), children: walk(immediate) });
+        used.add(immediate);
         continue;
       }
-      if (hasLinks(c)) {
-        const sub = walk(c);
-        (label ? label.children : out).push(...sub);
+      const a = linkOf(c);
+      const linkKids = kids.filter(hasLinks).length;
+      if (a && clean(text(a)) && immediate && isList(immediate) && linkKids <= 3 && (a.getAttribute('href') || '')[0] !== '#') {
+        out.push({ title: clean(text(a) || t), href: a.href, children: walk(immediate) });
+        used.add(immediate);
+        continue;
       }
+      if (c.tagName === 'A') {
+        if ((c.getAttribute('href') || '').startsWith('#') || !c.getAttribute('href') || !clean(text(c))) continue;
+        out.push(item(c));
+        continue;
+      }
+      if (hasLinks(c)) out.push(...walk(c));
     }
-    // drop empty groups, unwrap groups that only hold one group
-    return out.filter((x) => x.href || (x.children && x.children.length));
+    // untitled groups and headings that only hold one group are not levels of their own
+    const flat = [];
+    for (const x of out) {
+      if (x.children && (!x.title || (!x.href && x.children.length === 1 && x.children[0].children))) flat.push(...x.children);
+      else flat.push(x);
+    }
+    return flat.filter((x) => x.href || (x.children && x.children.length));
   }
   return walk(root);
 }
@@ -341,7 +377,7 @@ for (const [slug, src] of Object.entries(cfg)) {
   let pages = [];
   try { pages = mirroredUrls(slug, src); } catch (e) { console.log(`!   ${slug}: unreadable manifest (${e})`); }
   const pagesKey = crypto.createHash('sha256')
-    .update(JSON.stringify([src.nav_start, src.nav_root || '', src.nav_mode || '', src.nav_tab_selector || '', ...pages.map(normUrl).sort()]))
+    .update(READER + ' ' + JSON.stringify([src.nav_start, src.nav_root || '', src.nav_mode || '', src.nav_tab_selector || '', ...pages.map(normUrl).sort()]))
     .digest('hex').slice(0, 16);
   const prev = readNav(slug);
   const age = prev && prev.scraped ? Date.now() - Date.parse(prev.scraped) : Infinity;
