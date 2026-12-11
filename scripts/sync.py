@@ -121,6 +121,23 @@ def parse_llms(text: str, base: str) -> list[dict]:
     return pages
 
 
+def listing_to_llms(page: str, base: str) -> str:
+    """An HTML index page as llms.txt text: its headings and links, in order."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(page, "html.parser")
+    root = soup.select_one("main") or soup.body or soup
+    lines = []
+    for el in root.find_all(["h1", "h2", "h3", "a"]):
+        if el.name == "a":
+            href = el.get("href")
+            title = (el.find(["h2", "h3", "h4", "strong"]) or el).get_text(" ", strip=True)
+            if href and title and not href.startswith("#"):
+                lines.append(f"- [{title[:120]}]({urljoin(base, href)})")
+        elif not el.find_parent("a"):
+            lines.append("#" * int(el.name[1]) + " " + el.get_text(" ", strip=True))
+    return "\n".join(lines)
+
+
 def url_to_path(url: str, strip: str) -> str:
     u = url.split("?", 1)[0]
     if strip and u.startswith(strip):
@@ -474,13 +491,20 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     have = {norm(p["url"]) for p in pages}
     for ex in src.get("extra_indexes") or []:
         er = get(ex["index"])
-        if er is None or er.status_code != 200:
+        text = er.text if er is not None and er.status_code == 200 else None
+        if text is None and ex.get("listing"):
+            # no llms.txt for the collection: read the links off its HTML listing page
+            lr = get(ex["listing"])
+            if lr is not None and lr.status_code == 200:
+                text = listing_to_llms(lr.text, ex["listing"])
+                log(f"   ~ extra index {ex['index']} unreadable; using the links on {ex['listing']}")
+        if text is None:
             log(f"   ! extra index {ex['index']} unreadable; skipped")
             continue
         ex_inc = ex.get("include") or []
         ex_exc = [re.compile(x) for x in ex.get("exclude") or []]
         n = 0
-        for ep in parse_llms(er.text, ex["index"]):
+        for ep in parse_llms(text, ex["index"]):
             u = ep["url"]
             if (ex_inc and not any(u.startswith(i) for i in ex_inc)) or any(e.search(u) for e in ex_exc) \
                     or norm(u) in have:

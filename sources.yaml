@@ -89,7 +89,7 @@ harnesses:
       max_pages: 25        # most Codex releases are alphas; this reaches back to 0.1
     # learning material next to the docs, as extra tabs (pages under learn/)
     extra_indexes:
-      - { tab: Use cases, index: https://learn.chatgpt.com/use-cases/llms.txt, prefix: learn, strip: "https://learn.chatgpt.com/", include: [https://learn.chatgpt.com/use-cases/] }
+      - { tab: Use cases, index: https://learn.chatgpt.com/use-cases/llms.txt, listing: https://learn.chatgpt.com/use-cases, prefix: learn, strip: "https://learn.chatgpt.com/", include: [https://learn.chatgpt.com/use-cases/] }
       - { tab: Guides, index: https://learn.chatgpt.com/llms.txt, prefix: learn, strip: "https://learn.chatgpt.com/", include: [https://learn.chatgpt.com/guides/, https://learn.chatgpt.com/videos, https://learn.chatgpt.com/resources] }
 
   antigravity:
