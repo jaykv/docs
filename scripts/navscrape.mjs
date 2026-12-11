@@ -34,31 +34,67 @@ async function open(page, url) {
 }
 
 // ---- in-page: locate the sidebar root -------------------------------------
+// Tries, in order: the configured selector, the block around the link to the
+// current page, then common sidebar containers. Each candidate is scored by
+// its real page links (not #anchors); the first with >= 3 wins, else the best.
 function findRoot(rootSel) {
   const norm = (u) => u.replace(/[?#].*$/, '').replace(/\/(index)?(\.html?)?$/, '').replace(/\.html?$/, '');
-  if (rootSel) {
-    const el = document.querySelector(rootSel);
-    if (el) { el.setAttribute('data-hd-root', '1'); return rootSel; }
+  const pageLinks = (el) => [...el.querySelectorAll('a[href]')].filter((a) => {
+    const h = a.getAttribute('href') || '';
+    return !h.startsWith('#') && !h.startsWith('javascript') && a.href.startsWith(location.origin);
+  }).length;
+  const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+    (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
+  const tried = [];
+  const accept = (el, how) => {
+    if (!el) return null;
+    const n = pageLinks(el);
+    tried.push(`${how}:${describe(el)}=${n}`);
+    return n >= 3 ? el : null;
+  };
+
+  let root = null;
+  if (rootSel) root = accept(document.querySelector(rootSel), 'config');
+
+  if (!root) {
+    const here = norm(location.href);
+    const body = document.querySelector('article h1') || document.querySelector('main h1') || document.querySelector('h1');
+    const inHeader = (el) => !!el.closest('header, [role="banner"]');
+    const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const cands = [...document.querySelectorAll('a[href]')].filter(
+      (a) => !inHeader(a) && (a.getAttribute('aria-current') === 'page' || norm(a.href) === here) &&
+        !(body && body.closest('article, main, [role="main"]') && body.closest('article, main, [role="main"]').contains(a)),
+    );
+    const cur = cands.find(visible) || cands[0];
+    if (cur) {
+      let el = cur;
+      while (el.parentElement && el.parentElement !== document.body) {
+        const p = el.parentElement;
+        if (body && p.contains(body)) break;
+        if (p.matches('header, footer, [role="banner"]')) break;
+        el = p;
+      }
+      root = accept(el, 'current');
+    } else tried.push('current:none');
   }
-  const here = norm(location.href);
-  const body = document.querySelector('main h1, article h1, h1');
-  const inHeader = (el) => !!el.closest('header, [role="banner"]');
-  const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  const links = [...document.querySelectorAll('a[href]')].filter(
-    (a) => !inHeader(a) && (a.getAttribute('aria-current') === 'page' || norm(a.href) === here),
-  );
-  // prefer a visible current-page link that is not inside the page body
-  const cur = links.find((a) => visible(a) && !(body && a.closest('main, article')?.contains(body))) || links[0];
-  if (!cur) return null;
-  let el = cur;
-  while (el.parentElement && el.parentElement !== document.body) {
-    const p = el.parentElement;
-    if (body && p.contains(body)) break;
-    if (p.matches('header, footer')) break;
-    el = p;
+
+  if (!root) {
+    const sels = ['#navigation-items', '#sidebar', 'nav#sidebar', '#site-nav', '#starlight__sidebar', 'nav.sidebar',
+      'nav.docs-sidebar', '.side-bar', 'aside nav', 'nav[aria-label="Docs"]', 'nav[aria-label="Documentation"]',
+      'nav[aria-label*="idebar"]', '[class*="sidebar"]', '[class*="Sidebar"]', 'aside', 'nav'];
+    let best = null, bestN = 0;
+    for (const sel of sels) {
+      for (const el of document.querySelectorAll(sel)) {
+        if (el.closest('header, footer')) continue;
+        const n = pageLinks(el);
+        if (n > bestN) { best = el; bestN = n; }
+      }
+    }
+    if (best) { tried.push(`best:${describe(best)}=${bestN}`); root = best; }
   }
-  el.setAttribute('data-hd-root', '1');
-  return '[data-hd-root]';
+  document.querySelectorAll('[data-hd-root]').forEach((e) => e.removeAttribute('data-hd-root'));
+  if (root) root.setAttribute('data-hd-root', '1');
+  return { ok: !!root, tried: tried.join(' | '), root: root ? describe(root) : null };
 }
 
 // ---- in-page: open collapsed groups ----------------------------------------
@@ -97,7 +133,7 @@ function readTree() {
     const cs = getComputedStyle(el);
     return cs.display === 'none' && !el.closest('details');
   };
-  const clean = (s) => s.replace(/\s*(↗|↙|›|»|→|NEW|New|BETA|Beta)\s*$/,'').trim();
+  const clean = (s) => s.replace(/^\[[ \-x]?\]\s*/, '').replace(/\s*(↗|↙|›|»|→|NEW|New|BETA|Beta|🔬)\s*$/, '').trim();
 
   function walk(node) {
     const out = [];
@@ -122,6 +158,7 @@ function readTree() {
         out.push(label);
         continue;
       }
+      if (c.tagName === 'A' && (c.getAttribute('href') || '').startsWith('#')) continue;
       if (c.tagName === 'A' && c.getAttribute('href')) {
         const item = { title: clean(t), href: c.href };
         (label ? label.children : out).push(item);
@@ -162,11 +199,15 @@ function headerTabs(include) {
 
 async function scrapeSidebar(page, url, rootSel) {
   await open(page, url);
-  const sel = await page.evaluate(findRoot, rootSel || null);
-  if (!sel) return { tree: [], root: null };
+  const found = await page.evaluate(findRoot, rootSel || null);
+  if (!found.ok) {
+    console.log(`    ${url}: no sidebar (${found.tried})`);
+    return { tree: [], root: null };
+  }
   await expandAll(page);
   const tree = await page.evaluate(readTree);
-  return { tree, root: sel };
+  console.log(`    ${url}: root ${found.root}, ${count(tree)} links  [${found.tried}]`);
+  return { tree, root: found.root };
 }
 
 function signature(tree) {

@@ -21,6 +21,7 @@
 #   theme       folder in themes/ that styles this harness's site
 #   site_base   URL prefix of pages on the official site (maps their links to our pages)
 #   nav_start   official page whose sidebar (and header tabs) we copy for our nav
+#   nav_root    CSS selector of that sidebar, when it can't be found on its own
 #
 # Order here = order of tabs on the site.
 
@@ -37,6 +38,7 @@ harnesses:
     theme: claude-code
     nav_start: https://code.claude.com/docs/en/overview
     site_base: https://code.claude.com/docs/en/
+    nav_root: '#navigation-items'
 
   codex:
     name: Codex
@@ -103,6 +105,7 @@ harnesses:
     theme: oh-my-pi
     nav_start: https://omp.sh/docs
     site_base: https://omp.sh/docs/
+    nav_root: 'nav.docs-sidebar'
 
   hermes:
     name: Hermes Agent
@@ -127,6 +130,7 @@ harnesses:
     repo: Aider-AI/aider
     ref: main
     path: aider/website/docs
+    nav_root: '#site-nav'
 
     theme: aider
     nav_start: https://aider.chat/docs/
