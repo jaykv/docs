@@ -3,12 +3,10 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T01:28:17+00:00",
-  "content_hash": "dc3c559f81cda8b12dfd7152021c5799405f6a98327673473cf2fa77c6f7ebee",
-  "pages": 253,
-  "failed": [
-    "https://hermesagent.com/docs/reference/slash-commands"
-  ],
+  "updated": "2026-12-11T01:36:41+00:00",
+  "content_hash": "62ba77a0cbb82378f922629f3b24d86f71dc9801d4d5fd4454ff9be7b5bfee6e",
+  "pages": 254,
+  "failed": [],
   "files": [
     {
       "path": "getting-started/installation.md",
@@ -2649,6 +2647,17 @@
       "source": "https://hermesagent.com/docs/reference/cli-commands",
       "converted_from_html": true,
       "sha256": "4264f0c917fb740496162204eb67f63c61fdf37966253385722685499c72f49b"
+    },
+    {
+      "path": "reference/slash-commands.md",
+      "title": "Slash Commands",
+      "url": "https://hermesagent.com/docs/reference/slash-commands",
+      "section": [
+        "Reference"
+      ],
+      "source": "https://hermesagent.com/docs/reference/slash-commands",
+      "converted_from_html": true,
+      "sha256": "008c5d0f4f735bfb8dc534f0e7cb716834fe339d1e3a9c9b6ac33e9936043534"
     },
     {
       "path": "reference/profile-commands.md",
