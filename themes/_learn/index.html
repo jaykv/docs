@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn: where to start in every harness</title>
+<link rel="icon" href="../_hb/fav/home.svg">
+<link rel="stylesheet" href="../_hb/hbar.css">
+<link rel="stylesheet" href="../_landing/landing.css">
+<link rel="stylesheet" href="../_learn/learn.css">
+</head>
+<body>
+{% include "hbar.html" %}
+<main class="wrap learn">
+  <header class="intro">
+    <h1>Learn</h1>
+    <p>Where to start in each harness, and the pages its makers wrote about doing it well. Your progress is kept in this browser: pages you finish get a ✓ here and in every sidebar.</p>
+    <div class="keys"><kbd>[</kbd> <kbd>]</kbd> previous / next page &nbsp;·&nbsp; <kbd>d</kbd> mark done &nbsp;·&nbsp; <kbd>/</kbd> search &nbsp;·&nbsp; <kbd>?</kbd> all shortcuts</div>
+  </header>
+  <nav class="jump" aria-label="Harnesses">{% for h in harnesses %}<a href="#{{ h.slug }}"><img src="../_hb/fav/{{ h.slug }}.svg" alt="" width="16" height="16">{{ h.name }}</a>{% endfor %}</nav>
+  {% for h in harnesses %}
+  <section class="lh" id="{{ h.slug }}" data-slug="{{ h.slug }}">
+    <div class="lh-head">
+      <img src="../_hb/fav/{{ h.slug }}.svg" alt="" width="28" height="28">
+      <div><h2>{{ h.name }}</h2><span class="vendor">{{ h.vendor }} · {{ h.pages }} pages</span></div>
+      <div class="lh-prog" aria-label="Progress"><span class="bar"><i></i></span><span class="num"></span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Start here</h3>
+        <ol class="path">
+          {% for x in h.start %}<li data-href="{{ x.href }}"><a href="../{{ x.href }}">{{ x.title }}</a></li>{% endfor %}
+        </ol>
+        <a class="cont" href="../{{ h.start[0].href if h.start else h.slug ~ '/' }}" data-continue>Start reading →</a>
+      </div>
+      <div>
+        <h3>Best practices &amp; guides</h3>
+        {% if h.guides %}
+        <ul class="guides">
+          {% for x in h.guides %}<li data-href="{{ x.href }}"><a href="../{{ x.href }}">{{ x.title }}</a></li>{% endfor %}
+        </ul>
+        {% else %}<p class="none">No dedicated guide pages; the start path covers the basics.</p>{% endif %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+  <footer class="foot">For agents: <a href="index.md">learn/index.md</a> lists the same paths as Markdown. <button type="button" class="reset" data-reset>Reset my progress</button></footer>
+</main>
+<script src="../_hb/hbar.js" defer></script>
+<script src="../_learn/learn.js" defer></script>
+</body>
+</html>

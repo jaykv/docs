@@ -236,3 +236,118 @@
     });
   });
 })();
+
+// ---------- learning: reading time, done marks, progress, shortcuts ----------
+(function () {
+  const HD = window.HD || {};
+  const doc = document.querySelector('article.doc');
+  if (!doc) return;
+  const topPath = new URL(HD.top || '../', location.href).pathname;
+  const keyOf = (href) => {
+    try {
+      let p = new URL(href, location.href).pathname;
+      if (!p.startsWith(topPath)) return null;
+      p = p.slice(topPath.length).replace(/index\.html$/, '');
+      return p.endsWith('/') ? p : p + '/';
+    } catch (e) { return null; }
+  };
+  const here = keyOf(location.href);
+  const load = () => { try { return JSON.parse(localStorage.getItem('hd-done') || '{}') || {}; } catch (e) { return {}; } };
+  const save = (d) => { try { localStorage.setItem('hd-done', JSON.stringify(d)); } catch (e) {} };
+  let done = load();
+
+  // reading time + done toggle under the title
+  const prose = doc.querySelector('.prose');
+  const words = prose ? (prose.innerText || '').split(/\s+/).filter(Boolean).length : 0;
+  const mins = Math.max(1, Math.round(words / 230));
+  const title = doc.querySelector('h1');
+  const meta = document.createElement('div');
+  meta.className = 'hd-meta';
+  meta.setAttribute('data-pagefind-ignore', '');
+  meta.innerHTML = '<span class="hd-time">' + mins + ' min read</span><button type="button" class="hd-done" aria-pressed="false" title="Mark this page as done (d)"></button>';
+  if (title) title.insertAdjacentElement('afterend', meta);
+  const btns = [meta.querySelector('.hd-done')];
+
+  // the same toggle at the end of the page
+  const end = document.createElement('div');
+  end.className = 'hd-end';
+  end.setAttribute('data-pagefind-ignore', '');
+  end.innerHTML = '<button type="button" class="hd-done big" aria-pressed="false"></button>';
+  doc.insertAdjacentElement('afterend', end);
+  btns.push(end.querySelector('.hd-done'));
+
+  const paint = () => {
+    const on = !!done[here];
+    btns.forEach((b, i) => {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '✓ Done' : (i ? 'Mark as done ✓' : 'Mark as done');
+    });
+    document.querySelectorAll('.sidebar a[href]').forEach((a) => {
+      const k = keyOf(a.href);
+      a.classList.toggle('is-done', !!(k && done[k]));
+    });
+    // progress per top-level sidebar group
+    document.querySelectorAll('.sidebar .nav-top').forEach((g) => {
+      const links = Array.from(g.querySelectorAll('a[href]')).filter((a) => keyOf(a.href));
+      const n = links.filter((a) => done[keyOf(a.href)]).length;
+      let badge = g.querySelector(':scope > .hd-prog, :scope > details > summary .hd-prog');
+      const label = g.querySelector(':scope > .nav-group-label, :scope > details > summary');
+      if (!label || links.length < 2) return;
+      if (!badge) { badge = document.createElement('span'); badge.className = 'hd-prog'; label.appendChild(badge); }
+      badge.textContent = n ? n + '/' + links.length : '';
+    });
+  };
+  const toggle = (val) => {
+    done = load();
+    if (val === undefined ? !done[here] : val) done[here] = Date.now(); else delete done[here];
+    save(done);
+    paint();
+  };
+  btns.forEach((b) => b.addEventListener('click', () => toggle()));
+  paint();
+
+  // reaching the end of the page after a real read marks it done
+  const start = Date.now();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting) && Date.now() - start > Math.min(60, mins * 12) * 1000 && !load()[here]) {
+        toggle(true);
+        io.disconnect();
+      }
+    });
+    io.observe(end);
+  }
+
+  // shortcuts
+  const help = document.createElement('div');
+  help.className = 'hd-help';
+  help.hidden = true;
+  help.innerHTML = '<div class="hd-help-in" role="dialog" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><dl>' +
+    [['/', 'or Ctrl/⌘ K: search'], ['[', 'previous page'], [']', 'next page'], ['d', 'mark page as done'],
+     ['t', 'light / dark'], ['c', 'copy page as Markdown'], ['h', 'this harness’s home'], ['l', 'Learn: where to start'], ['?', 'this help']]
+      .map(([k, v]) => '<dt><kbd>' + k + '</kbd></dt><dd>' + v + '</dd>').join('') +
+    '</dl><p>Press <kbd>Esc</kbd> to close.</p></div>';
+  document.body.appendChild(help);
+  help.addEventListener('click', (e) => { if (e.target === help) help.hidden = true; });
+  const click = (sel) => { const el = document.querySelector(sel); if (el) el.click(); return !!el; };
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target || {};
+    if (/input|textarea|select/i.test(t.tagName || '') || t.isContentEditable) return;
+    if (document.documentElement.classList.contains('search-open')) return;
+    const go = (sel) => { const a = document.querySelector(sel); if (a && a.href) location.href = a.href; };
+    switch (e.key) {
+      case '[': go('.pager-prev'); break;
+      case ']': go('.pager-next'); break;
+      case 'd': toggle(); break;
+      case 't': click('[data-mode]'); break;
+      case 'c': click('[data-copy-md]'); break;
+      case 'h': go('.brand, .side-brand, .aider-logo'); break;
+      case 'l': location.href = new URL('learn/#' + (HD.slug || ''), new URL(HD.top || '../', location.href)).href; break;
+      case '?': help.hidden = !help.hidden; break;
+      case 'Escape': help.hidden = true; return;
+      default: return;
+    }
+    e.preventDefault();
+  });
+})();

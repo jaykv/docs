@@ -1,0 +1,29 @@
+.learn .keys { margin-top: 18px; color: var(--muted); font-size: 13.5px; }
+.learn kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--card); color: var(--fg); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
+.jump a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; }
+.jump a:hover { border-color: var(--fg); }
+.lh { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; margin-top: 20px; scroll-margin-top: 70px; }
+.lh:target { box-shadow: 0 0 0 2px var(--fg); }
+.lh-head { display: flex; align-items: center; gap: 14px; }
+.lh-head h2 { margin: 0; font-size: 21px; line-height: 1.2; }
+.lh-head .vendor { color: var(--muted); font-size: 13.5px; }
+.lh-prog { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.lh-prog .bar { width: 120px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.lh-prog .bar i { display: block; height: 100%; width: 0; background: #22a06b; transition: width .3s; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; margin-top: 14px; }
+.lh h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 8px; font-weight: 600; }
+.path, .guides { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+.path li, .guides li { position: relative; padding: 5px 0 5px 34px; line-height: 1.4; }
+.path li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+.guides li::before { content: ""; position: absolute; left: 8px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.path a, .guides a { color: var(--fg); text-decoration: none; }
+.path a:hover, .guides a:hover { text-decoration: underline; }
+.path li.done::before { content: "✓"; background: #22a06b; border-color: #22a06b; color: #fff; }
+.guides li.done::before { content: "✓"; background: none; color: #22a06b; width: auto; height: auto; top: 5px; left: 5px; font-size: 13px; }
+li.done a { color: var(--muted); }
+.cont { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--fg); font-weight: 600; text-decoration: none; }
+.cont:hover { text-decoration: underline; }
+.none { color: var(--muted); font-size: 14px; }
+.reset { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; margin-left: 8px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .lh-prog .bar { width: 70px; } }

@@ -513,7 +513,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
 
     write_llms(site_out, slug, src, tabs, page_dirs, md_pages, synced, hb["has_changelog"])
     print(f"   ok {slug}: {len(pages)} pages, theme {theme_name}")
-    return {"slug": slug, "src": src, "manifest": manifest, "pages": len(pages)}
+    learn = learn_paths(slug, tabs, titles, page_dirs)
+    return {"slug": slug, "src": src, "manifest": manifest, "pages": len(pages), "learn": learn}
 
 
 
@@ -990,6 +991,79 @@ def hb_items(cfg: dict) -> list[dict]:
             if src.get("enabled", True) and (MIRROR / slug / "_manifest.json").exists()]
 
 
+# --------------------------------------------------------------------------
+# /learn/: a starting path and the best-practice pages of each harness
+# --------------------------------------------------------------------------
+
+GUIDE_RE = re.compile(
+    r"best practice|tips|tricks|recommended|common workflow|workflows?\b|tutorial|cookbook|"
+    r"use[ -]cases?|examples?\b|how .{0,20}works|learning path|course|patterns?\b|playbook|"
+    r"prompting|getting the most|effective", re.I)
+
+
+def learn_paths(slug: str, tabs: list[dict], titles: dict, page_dirs: dict) -> dict:
+    def leaves(nodes):
+        return [n for n in walk_nodes(nodes) if n.get("rel") and not n.get("children")]
+
+    def item(n):
+        return {"title": n.get("title") or titles.get(n["rel"], n["rel"]),
+                "href": f"{slug}/{page_dirs[n['rel']]}"}
+
+    start: list[dict] = []
+    if tabs:
+        intro = next((t for t in tabs if re.search(r"get(ting)? started|overview|^docs$|basics|introduction",
+                                                    t["title"], re.I)), tabs[0])
+        first = intro["items"]
+        grp = next((n for n in first if n.get("children") and len(leaves(n["children"])) >= 2), None)
+        pool = leaves(grp["children"]) if grp else leaves(first)
+        # pages before the first group (an "Overview" link) lead the path
+        lead = [n for n in first[: first.index(grp)] if n.get("rel") and not n.get("children")] if grp else []
+        seen = set()
+        for n in lead[:2] + pool:
+            if n["rel"] in seen or n["rel"] not in page_dirs or re.search(r"changelog|release notes", n.get("title", ""), re.I):
+                continue
+            seen.add(n["rel"])
+            start.append(item(n))
+            if len(start) >= 10:
+                break
+    have = {x["href"] for x in start}
+    guides = []
+    for t in tabs:
+        for n in leaves(t["items"]):
+            title = n.get("title") or ""
+            if n["rel"] in page_dirs and GUIDE_RE.search(title):
+                it = item(n)
+                if it["href"] not in have:
+                    have.add(it["href"])
+                    guides.append(it)
+    guides.sort(key=lambda x: 0 if re.search(r"best practice|tips|recommended", x["title"], re.I) else 1)
+    return {"start": start, "guides": guides[:14]}
+
+
+def learn_page(out: Path, built: list[dict], cfg: dict) -> None:
+    env = Environment(loader=FileSystemLoader([str(THEMES / "_learn"), str(THEMES / "_shared")]),
+                      autoescape=select_autoescape(["html"]))
+    harnesses = [{"slug": b["slug"], "name": b["src"]["name"], "vendor": b["src"]["vendor"],
+                  "pages": b["pages"], **b.get("learn", {"start": [], "guides": []})} for b in built]
+    d = out / "learn"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(env.get_template("index.html").render(
+        harnesses=harnesses,
+        hb={"base": "../", "mode": "learn", "current": None, "items": hb_items(cfg)}), encoding="utf-8")
+    shutil.copytree(THEMES / "_learn" / "assets", out / "_learn", dirs_exist_ok=True)
+    # for agents too
+    lines = ["# Learn: where to start in each harness's docs", "",
+             "A starting path and best-practice pages for every mirrored harness.", ""]
+    for h in harnesses:
+        lines += [f"## {h['name']}", "", "Start here:"]
+        lines += [f"{i + 1}. [{x['title']}](../{x['href']}index.md)" for i, x in enumerate(h["start"])]
+        if h["guides"]:
+            lines += ["", "Best practices and guides:"]
+            lines += [f"- [{x['title']}](../{x['href']}index.md)" for x in h["guides"]]
+        lines.append("")
+    (d / "index.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
     env = Environment(loader=FileSystemLoader([str(THEMES / "_landing"), str(THEMES / "_shared")]),
                       autoescape=select_autoescape(["html"]))
@@ -1034,6 +1108,7 @@ def main() -> int:
             built.append(b)
     if not args.slugs:
         landing(out, built, cfg, built_at)
+        learn_page(out, built, cfg)
     if not args.slugs or "changelog" in args.slugs:
         n = build_changelogs(out, cfg, built_at, md_renderer, pygments_css({}), bar)
         print(f"-> changelog: {n} pages")
