@@ -1,0 +1,34 @@
+# Pages compared by the screenshot workflow (.github/workflows/shots.yml).
+# `original` is the live official page; `ours` is the same page on this site.
+# Every pair gets a side-by-side PNG on the `shots` branch.
+
+viewport: { width: 1440, height: 900 }
+
+pairs:
+  claude-code:
+    - { original: https://code.claude.com/docs/en/overview,      ours: claude-code/overview/ }
+    - { original: https://code.claude.com/docs/en/hooks-guide,   ours: claude-code/hooks-guide/ }
+  codex:
+    - { original: https://developers.openai.com/codex,           ours: codex/ }
+    - { original: https://learn.chatgpt.com/docs/agent-approvals-security, ours: codex/agent-approvals-security/ }
+  gemini-cli:
+    - { original: https://geminicli.com/docs/,                   ours: gemini-cli/ }
+    - { original: https://geminicli.com/docs/cli/trusted-folders/, ours: gemini-cli/cli/trusted-folders/ }
+  antigravity:
+    - { original: https://antigravity.google/docs/getting-started, ours: antigravity/getting-started/ }
+    - { original: https://antigravity.google/docs/ide/extensions/, ours: antigravity/ide/extensions/ }
+  opencode:
+    - { original: https://opencode.ai/docs/,                     ours: opencode/ }
+    - { original: https://opencode.ai/docs/config/,              ours: opencode/config/ }
+  pi:
+    - { original: https://docs.pi.dev/latest,                    ours: pi/ }
+    - { original: https://docs.pi.dev/latest/cli,                ours: pi/cli/ }
+  oh-my-pi:
+    - { original: https://omp.sh,                                ours: oh-my-pi/ }
+    - { original: https://omp.sh/docs,                           ours: oh-my-pi/adding-a-provider/ }
+  hermes:
+    - { original: https://hermesagent.com/docs/getting-started/installation, ours: hermes/getting-started/installation/ }
+    - { original: https://hermesagent.com/docs/user-guide/features/hooks,    ours: hermes/user-guide/features/hooks/ }
+  aider:
+    - { original: https://aider.chat/docs/,                      ours: aider/ }
+    - { original: https://aider.chat/docs/config/options.html,   ours: aider/config/options/ }
