@@ -2286,7 +2286,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs",
       "converted_from_html": true,
-      "converter": 5,
+      "converter": 6,
       "sha256": "7495fb8430ffd06a9430ac50ce6cb620396980cbbcca77f089709234dd810607"
     },
     {
@@ -2299,7 +2299,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/changelog",
       "converted_from_html": true,
-      "converter": 5,
+      "converter": 6,
       "sha256": "43903ddbd30bbe552cb073810c6aa1d1254ccba024a9d75842bb35e4a10f0986"
     },
     {
@@ -2347,7 +2347,7 @@
       ],
       "source": "https://learn.chatgpt.com/use-cases/all",
       "converted_from_html": true,
-      "converter": 5,
+      "converter": 6,
       "tab": "Use cases",
       "sha256": "7122a6aa4042c2d269c1bb3271dd1a0102c88292715b62d7026855120c43569c"
     },
@@ -2533,7 +2533,7 @@
     },
     {
       "path": "learn/use-cases/collections/productivity-and-collaboration.md",
-      "title": "Productivity & Collaboration Coordinate work across plugins, data, and teams.",
+      "title": "Productivity & Collaboration",
       "url": "https://learn.chatgpt.com/use-cases/collections/productivity-and-collaboration",
       "section": [
         "Collections"
@@ -2545,7 +2545,7 @@
     },
     {
       "path": "learn/use-cases/collections/business-operations.md",
-      "title": "Business Operations Turn initiative context and metrics into decision-ready work.",
+      "title": "Business Operations",
       "url": "https://learn.chatgpt.com/use-cases/collections/business-operations",
       "section": [
         "Collections"
@@ -2557,7 +2557,7 @@
     },
     {
       "path": "learn/use-cases/collections/data-science.md",
-      "title": "Data Science Ask questions about your data, investigate what changed, and share the findings with your team.",
+      "title": "Data Science",
       "url": "https://learn.chatgpt.com/use-cases/collections/data-science",
       "section": [
         "Collections"
@@ -2569,7 +2569,7 @@
     },
     {
       "path": "learn/use-cases/collections/web-development.md",
-      "title": "Web development Build responsive UI from designs and prompts.",
+      "title": "Web development",
       "url": "https://learn.chatgpt.com/use-cases/collections/web-development",
       "section": [
         "Collections"
@@ -2581,7 +2581,7 @@
     },
     {
       "path": "learn/use-cases/collections/game-development.md",
-      "title": "Game development Prototype loops, UI, and gameplay faster.",
+      "title": "Game development",
       "url": "https://learn.chatgpt.com/use-cases/collections/game-development",
       "section": [
         "Collections"
@@ -2593,7 +2593,7 @@
     },
     {
       "path": "learn/use-cases/collections/native-development.md",
-      "title": "Native development Build and debug iOS and macOS apps.",
+      "title": "Native development",
       "url": "https://learn.chatgpt.com/use-cases/collections/native-development",
       "section": [
         "Collections"
@@ -2605,7 +2605,7 @@
     },
     {
       "path": "learn/use-cases/collections/production-systems.md",
-      "title": "Production systems Navigate, refactor, and review real codebases.",
+      "title": "Production systems",
       "url": "https://learn.chatgpt.com/use-cases/collections/production-systems",
       "section": [
         "Collections"
@@ -2617,7 +2617,7 @@
     },
     {
       "path": "learn/use-cases/collections/security.md",
-      "title": "Security Cybersecurity guides for finding and fixing vulnerabilities in your code.",
+      "title": "Security",
       "url": "https://learn.chatgpt.com/use-cases/collections/security",
       "section": [
         "Collections"
@@ -2629,7 +2629,7 @@
     },
     {
       "path": "learn/use-cases/collections/finance.md",
-      "title": "Finance Build, review, and report from financial models and operating data.",
+      "title": "Finance",
       "url": "https://learn.chatgpt.com/use-cases/collections/finance",
       "section": [
         "Collections"
@@ -2641,7 +2641,7 @@
     },
     {
       "path": "learn/use-cases/collections/sales.md",
-      "title": "Sales Turn account context and deal signals into pipeline actions.",
+      "title": "Sales",
       "url": "https://learn.chatgpt.com/use-cases/collections/sales",
       "section": [
         "Collections"
@@ -2653,7 +2653,7 @@
     },
     {
       "path": "learn/use-cases/collections/life-sciences.md",
-      "title": "Life Sciences Use GPT-Rosalind to accelerate scientific research and drug discovery.",
+      "title": "Life Sciences",
       "url": "https://learn.chatgpt.com/use-cases/collections/life-sciences",
       "section": [
         "Collections"
@@ -2665,7 +2665,7 @@
     },
     {
       "path": "learn/use-cases/collections/education.md",
-      "title": "Education Turn teaching, learning, and academic work into review-ready artifacts.",
+      "title": "Education",
       "url": "https://learn.chatgpt.com/use-cases/collections/education",
       "section": [
         "Collections"
