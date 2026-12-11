@@ -1,0 +1,33 @@
+name: probe
+on:
+  push:
+    branches: ["claude/probe"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: headers
+        run: |
+          for u in https://learn.chatgpt.com/docs/developer-commands.md https://learn.chatgpt.com/docs/llms.txt https://code.claude.com/docs/en/overview.md https://antigravity.google/docs/getting-started.md https://opencode.ai/docs/agents.md https://omp.sh/docs.md https://hermesagent.com/docs/getting-started/installation.md https://hermes-agent.nousresearch.com/docs/llms.txt; do
+            echo "== $u"; curl -sSIL -m 20 -A 'harness-docs-mirror/1.0' "$u" | grep -iE '^(HTTP|etag|last-modified|content-type|cache-control|age|x-vercel-cache|cf-cache-status)' || true
+            et=$(curl -sSIL -m 20 "$u" | grep -i '^etag' | tail -1 | cut -d' ' -f2- | tr -d '\r')
+            lm=$(curl -sSIL -m 20 "$u" | grep -i '^last-modified' | tail -1 | cut -d' ' -f2- | tr -d '\r')
+            [ -n "$et" ] && echo "  if-none-match -> $(curl -s -o /dev/null -w '%{http_code}' -m 20 -H "If-None-Match: $et" "$u")"
+            [ -n "$lm" ] && echo "  if-modified-since -> $(curl -s -o /dev/null -w '%{http_code}' -m 20 -H "If-Modified-Since: $lm" "$u")"
+          done
+      - name: codex html
+        run: |
+          for p in developer-commands changelog reference/slash-commands config-schema; do
+            curl -sSL -m 30 -A 'Mozilla/5.0 Chrome/140' "https://learn.chatgpt.com/docs/$p" -o "$(echo $p|tr / _).html"; echo "$p $(wc -c < $(echo $p|tr / _).html) bytes, tables: $(grep -o '<table' $(echo $p|tr / _).html | wc -l)"
+          done
+          for p in changelog reference/slash-commands config-schema enterprise/govcloud-configuration hipaa-configuration auth/ci-cd-auth security/schemas/scan; do echo "$p.md -> $(curl -s -o /dev/null -w '%{http_code} %{content_type}' -m 20 https://learn.chatgpt.com/docs/$p.md)"; done
+          python3 - <<'PY'
+          import re,html
+          s=open('developer-commands.html').read()
+          for i,m in enumerate(re.finditer(r'<table.*?</table>', s, re.S)):
+              t=re.sub(r'<[^>]+>',' ',m.group(0)); t=re.sub(r'\s+',' ',html.unescape(t))
+              print('TABLE',i,len(m.group(0)),t[:300])
+              if i>4: break
+          i=s.find('--add-dir'); print('add-dir at',i, re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s[max(0,i-1500):i+800])) if i>0 else '')
+          print('astro-island', s.count('astro-island'), 'ConfigTable', s.count('ConfigTable'))
+          PY
