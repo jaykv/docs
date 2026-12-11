@@ -112,13 +112,36 @@ jobs:
             npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet
           done
 
+      # One release per built commit, each with its own tag, e.g.
+      # site-20261211-0344-bd12ba2 (UTC build time + commit). A run that
+      # builds a commit that already has a release publishes nothing new.
+      - name: Pick this build's release tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.sync.outputs.sha }}
+        run: |
+          short=${SHA::7}
+          existing=$(gh release list --limit 1000 --json tagName --jq '.[].tagName' | grep -E "^site-[0-9]{8}-[0-9]{4}-${short}$" | head -n1 || true)
+          if [ -n "$existing" ]; then
+            echo "Commit $short already released as $existing; no new release."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "tag=$existing" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "tag=site-$(date -u +%Y%m%d-%H%M)-${short}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Package the whole site as a zip
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          SHA: ${{ needs.sync.outputs.sha }}
         run: |
           mkdir -p pkg/harness-docs
           cp -r out/. pkg/harness-docs/
           cat > pkg/harness-docs/README.txt <<EOF
           Harness Docs: static copy of https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/
-          Built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC').
+          Release ${TAG}, built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC').
 
           Every harness has its own folder with its own search.
           Serve the folder (pages use folder URLs, so opening files directly won't work):
@@ -135,17 +158,19 @@ jobs:
           # also serve it from the site itself
           cp harness-docs-site.zip out/harness-docs-site.zip
 
-      - name: Publish the zip to the "site" release
+      - name: Publish the zip as a new tagged release
+        if: steps.tag.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          SHA: ${{ needs.sync.outputs.sha }}
         run: |
-          notes="Static build of the whole site (all harnesses + front page), built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d harness-docs 8000"
-          if gh release view site >/dev/null 2>&1; then
-            gh release edit site --notes "$notes"
-          else
-            gh release create site --title "Static site (latest build)" --notes "$notes" --latest=false
-          fi
-          gh release upload site harness-docs-site.zip --clobber
+          notes="Static build of the whole site (all harnesses + front page), built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d harness-docs 8000"
+          gh release create "$TAG" harness-docs-site.zip \
+            --target "$SHA" \
+            --title "Static site ${TAG#site-}" \
+            --notes "$notes" \
+            --latest
 
       - uses: actions/configure-pages@v5
 

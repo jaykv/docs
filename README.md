@@ -21,7 +21,8 @@ Everything re-syncs every 6 hours.
 
 Every deploy also packages the complete static site (all harnesses + front page) as **`harness-docs-site.zip`**:
 
-- latest: [releases/tag/site](https://github.com/jaykv/docs/releases/tag/site) (asset is replaced on each deploy), or
+- latest release: [releases/latest](https://github.com/jaykv/docs/releases/latest), direct file: https://github.com/jaykv/docs/releases/latest/download/harness-docs-site.zip
+- any earlier build: [all releases](https://github.com/jaykv/docs/releases), one per built commit, tagged `site-<UTC date>-<time>-<commit>` (e.g. `site-20261211-0344-bd12ba2`), or
 - from the site itself: https://jaykv.github.io/docs/harness-docs-site.zip
 
 Unzip and serve it with any static server, e.g. `python3 -m http.server -d harness-docs 8000`.
