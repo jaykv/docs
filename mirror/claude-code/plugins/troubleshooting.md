@@ -441,7 +441,7 @@ Plugin archive integrity check failed for https://artifacts.example.com/claude-p
 
 The fix differs for the publisher and the installer:
 
-* **You publish the plugin**: recompute the digest of the exact file the URL serves and update the `sha256` in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
+* **You publish the plugin**: confirm the URL serves the file you intended, then recompute its digest and update the `sha256` value in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
 * **You install the plugin**: run `/plugin marketplace update <name>` in a session to refresh the catalog in case the entry was corrected, then retry the install. If the digests still disagree after the refresh, ask the marketplace owner which file they pinned before installing
 
 ### `An npm plugin source must name a registry package`

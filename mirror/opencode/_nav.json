@@ -1,0 +1,134 @@
+{
+ "slug": "opencode",
+ "start": "https://opencode.ai/docs/",
+ "scraped": "2026-12-11T02:50:55.772Z",
+ "tabs": [
+  {
+   "title": "OpenCode",
+   "href": "https://opencode.ai/docs/",
+   "items": [
+    {
+     "title": "DOCS",
+     "href": "https://opencode.ai/docs/",
+     "children": []
+    },
+    {
+     "title": "",
+     "href": "https://opencode.ai/",
+     "children": [
+      {
+       "title": "Intro",
+       "children": [
+        {
+         "title": "Intro",
+         "href": "https://opencode.ai/docs/"
+        },
+        {
+         "title": "Config",
+         "href": "https://opencode.ai/docs/config/"
+        },
+        {
+         "title": "Migrate from V1",
+         "href": "https://opencode.ai/docs/migrate-v1/"
+        },
+        {
+         "title": "Enterprise",
+         "href": "https://opencode.ai/docs/enterprise/"
+        },
+        {
+         "title": "Troubleshooting",
+         "href": "https://opencode.ai/docs/troubleshooting/"
+        },
+        {
+         "title": "CONFIGURE",
+         "children": [
+          {
+           "title": "Agents",
+           "href": "https://opencode.ai/docs/agents/"
+          },
+          {
+           "title": "Models",
+           "href": "https://opencode.ai/docs/models/"
+          },
+          {
+           "title": "Skills",
+           "href": "https://opencode.ai/docs/skills/"
+          },
+          {
+           "title": "Themes",
+           "href": "https://opencode.ai/docs/themes/"
+          },
+          {
+           "title": "Commands",
+           "href": "https://opencode.ai/docs/commands/"
+          },
+          {
+           "title": "Plugins",
+           "href": "https://opencode.ai/docs/plugins/"
+          },
+          {
+           "title": "Providers",
+           "href": "https://opencode.ai/docs/providers/"
+          },
+          {
+           "title": "Web search",
+           "href": "https://opencode.ai/docs/websearch/"
+          },
+          {
+           "title": "Network",
+           "href": "https://opencode.ai/docs/network/"
+          },
+          {
+           "title": "Snapshots",
+           "href": "https://opencode.ai/docs/snapshots/"
+          },
+          {
+           "title": "Compaction",
+           "href": "https://opencode.ai/docs/compaction/"
+          },
+          {
+           "title": "Formatters",
+           "href": "https://opencode.ai/docs/formatters/"
+          },
+          {
+           "title": "References",
+           "href": "https://opencode.ai/docs/references/"
+          },
+          {
+           "title": "Attachments",
+           "href": "https://opencode.ai/docs/attachments/"
+          },
+          {
+           "title": "Tools",
+           "href": "https://opencode.ai/docs/tools/"
+          },
+          {
+           "title": "MCP servers",
+           "href": "https://opencode.ai/docs/mcp-servers/"
+          },
+          {
+           "title": "Permissions",
+           "href": "https://opencode.ai/docs/permissions/"
+          },
+          {
+           "title": "Policies",
+           "href": "https://opencode.ai/docs/policies/"
+          },
+          {
+           "title": "Instructions",
+           "href": "https://opencode.ai/docs/instructions/"
+          },
+          {
+           "title": "Warming",
+           "href": "https://opencode.ai/docs/warming/"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

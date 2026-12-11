@@ -1,0 +1,370 @@
+{
+ "slug": "claude-code",
+ "start": "https://code.claude.com/docs/en/overview",
+ "scraped": "2026-12-11T02:49:59.859Z",
+ "tabs": [
+  {
+   "title": "Claude Code Docs home page",
+   "href": "https://code.claude.com/docs/en/overview",
+   "items": [
+    {
+     "title": "Getting started",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://code.claude.com/docs/en/overview"
+      },
+      {
+       "title": "Quickstart",
+       "href": "https://code.claude.com/docs/en/quickstart"
+      },
+      {
+       "title": "Changelog",
+       "href": "https://code.claude.com/docs/en/changelog"
+      }
+     ]
+    },
+    {
+     "title": "Core concepts",
+     "children": [
+      {
+       "title": "How Claude Code works",
+       "href": "https://code.claude.com/docs/en/how-claude-code-works"
+      },
+      {
+       "title": "Extend Claude Code",
+       "href": "https://code.claude.com/docs/en/features-overview"
+      },
+      {
+       "title": "Explore the .claude directory",
+       "href": "https://code.claude.com/docs/en/claude-directory"
+      },
+      {
+       "title": "Explore the context window",
+       "href": "https://code.claude.com/docs/en/context-window"
+      },
+      {
+       "title": "Prompt caching",
+       "href": "https://code.claude.com/docs/en/prompt-caching"
+      }
+     ]
+    },
+    {
+     "title": "Use Claude Code",
+     "children": [
+      {
+       "title": "Store instructions and memories",
+       "href": "https://code.claude.com/docs/en/memory"
+      },
+      {
+       "title": "Manage sessions",
+       "href": "https://code.claude.com/docs/en/sessions"
+      },
+      {
+       "title": "Common workflows",
+       "href": "https://code.claude.com/docs/en/common-workflows"
+      },
+      {
+       "title": "Prompt library",
+       "href": "https://code.claude.com/docs/en/prompt-library"
+      },
+      {
+       "title": "Best practices",
+       "href": "https://code.claude.com/docs/en/best-practices"
+      }
+     ]
+    },
+    {
+     "title": "Platforms and integrations",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://code.claude.com/docs/en/platforms",
+       "children": []
+      },
+      {
+       "title": "Remote Control",
+       "href": "https://code.claude.com/docs/en/remote-control",
+       "children": [
+        {
+         "title": "Claude Code in the cloud",
+         "children": [
+          {
+           "title": "Get started",
+           "href": "https://code.claude.com/docs/en/web-quickstart"
+          },
+          {
+           "title": "Cloud sessions",
+           "href": "https://code.claude.com/docs/en/claude-code-on-the-web"
+          },
+          {
+           "title": "Share sessions",
+           "href": "https://code.claude.com/docs/en/share-sessions"
+          },
+          {
+           "title": "Cloud scheduled tasks",
+           "href": "https://code.claude.com/docs/en/routines"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Projects",
+       "href": "https://code.claude.com/docs/en/claude-projects",
+       "children": [
+        {
+         "title": "Claude Code on desktop",
+         "children": [
+          {
+           "title": "Get started",
+           "href": "https://code.claude.com/docs/en/desktop-quickstart"
+          },
+          {
+           "title": "Reference",
+           "href": "https://code.claude.com/docs/en/desktop"
+          },
+          {
+           "title": "Linux (beta)",
+           "href": "https://code.claude.com/docs/en/desktop-linux"
+          },
+          {
+           "title": "Windows (WSL)",
+           "href": "https://code.claude.com/docs/en/desktop-wsl"
+          },
+          {
+           "title": "Scheduled tasks",
+           "href": "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+          },
+          {
+           "title": "iOS simulator (beta)",
+           "href": "https://code.claude.com/docs/en/desktop-ios-simulator"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Mobile",
+       "href": "https://code.claude.com/docs/en/mobile",
+       "children": []
+      },
+      {
+       "title": "Chrome extension",
+       "href": "https://code.claude.com/docs/en/chrome",
+       "children": []
+      },
+      {
+       "title": "Computer use",
+       "href": "https://code.claude.com/docs/en/computer-use",
+       "children": [
+        {
+         "title": "Visual Studio Code",
+         "children": [
+          {
+           "title": "Get started in VS Code",
+           "href": "https://code.claude.com/docs/en/vs-code"
+          },
+          {
+           "title": "Use the VS Code extension",
+           "href": "https://code.claude.com/docs/en/vs-code-guide"
+          },
+          {
+           "title": "Settings and shortcuts",
+           "href": "https://code.claude.com/docs/en/vs-code-settings"
+          },
+          {
+           "title": "Troubleshooting",
+           "href": "https://code.claude.com/docs/en/vs-code-troubleshooting"
+          }
+         ]
+        },
+        {
+         "title": "JetBrains IDEs",
+         "href": "https://code.claude.com/docs/en/jetbrains"
+        },
+        {
+         "title": "Claude Tag",
+         "href": "https://claude.com/docs/claude-tag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Code review and pull requests",
+     "children": [
+      {
+       "title": "Claude Ship",
+       "href": "https://code.claude.com/docs/en/claude-ship",
+       "children": [
+        {
+         "title": "Code Review",
+         "children": [
+          {
+           "title": "Overview",
+           "href": "https://code.claude.com/docs/en/code-review"
+          },
+          {
+           "title": "Set up Code Review",
+           "href": "https://code.claude.com/docs/en/code-review-setup"
+          },
+          {
+           "title": "Customize reviews",
+           "href": "https://code.claude.com/docs/en/code-review-customize"
+          },
+          {
+           "title": "Read and request reviews",
+           "href": "https://code.claude.com/docs/en/code-review-pull-requests"
+          },
+          {
+           "title": "Costs and usage",
+           "href": "https://code.claude.com/docs/en/code-review-costs"
+          },
+          {
+           "title": "Troubleshooting",
+           "href": "https://code.claude.com/docs/en/code-review-troubleshooting"
+          }
+         ]
+        },
+        {
+         "title": "PR Steward",
+         "children": [
+          {
+           "title": "Overview",
+           "href": "https://code.claude.com/docs/en/pr-steward"
+          },
+          {
+           "title": "Set up PR Steward",
+           "href": "https://code.claude.com/docs/en/pr-steward-setup"
+          },
+          {
+           "title": "Work with PR Steward",
+           "href": "https://code.claude.com/docs/en/pr-steward-pull-requests"
+          },
+          {
+           "title": "Access and security",
+           "href": "https://code.claude.com/docs/en/pr-steward-security"
+          },
+          {
+           "title": "Troubleshooting",
+           "href": "https://code.claude.com/docs/en/pr-steward-troubleshooting"
+          }
+         ]
+        },
+        {
+         "title": "Claude Approvals",
+         "children": [
+          {
+           "title": "Overview",
+           "href": "https://code.claude.com/docs/en/approvals"
+          },
+          {
+           "title": "Set up Claude Approvals",
+           "href": "https://code.claude.com/docs/en/approvals-setup"
+          },
+          {
+           "title": "Work with Claude Approvals",
+           "href": "https://code.claude.com/docs/en/approvals-pull-requests"
+          },
+          {
+           "title": "GitHub rules and safeguards",
+           "href": "https://code.claude.com/docs/en/approvals-github-rules"
+          },
+          {
+           "title": "Policy file reference",
+           "href": "https://code.claude.com/docs/en/approvals-policy"
+          },
+          {
+           "title": "Classifiers",
+           "href": "https://code.claude.com/docs/en/approvals-classifiers"
+          },
+          {
+           "title": "Troubleshooting",
+           "href": "https://code.claude.com/docs/en/approvals-troubleshooting"
+          }
+         ]
+        },
+        {
+         "title": "/ship and /steward",
+         "children": [
+          {
+           "title": "Use /ship and /steward",
+           "href": "https://code.claude.com/docs/en/ship-command"
+          },
+          {
+           "title": "Troubleshooting",
+           "href": "https://code.claude.com/docs/en/ship-command-troubleshooting"
+          }
+         ]
+        },
+        {
+         "title": "On-demand reviews",
+         "children": [
+          {
+           "title": "Review code locally",
+           "href": "https://code.claude.com/docs/en/code-review-local"
+          },
+          {
+           "title": "Ultrareview",
+           "href": "https://code.claude.com/docs/en/ultrareview"
+          }
+         ]
+        },
+        {
+         "title": "Security scans",
+         "children": [
+          {
+           "title": "Security guidance plugin",
+           "href": "https://code.claude.com/docs/en/security-guidance"
+          },
+          {
+           "title": "Claude Security plugin",
+           "href": "https://code.claude.com/docs/en/claude-security"
+          }
+         ]
+        },
+        {
+         "title": "Run Claude in your own CI",
+         "children": [
+          {
+           "title": "GitHub Actions",
+           "href": "https://code.claude.com/docs/en/github-actions"
+          },
+          {
+           "title": "GitHub Actions cloud providers",
+           "href": "https://code.claude.com/docs/en/github-actions-cloud-providers"
+          },
+          {
+           "title": "GitLab CI/CD",
+           "href": "https://code.claude.com/docs/en/gitlab-ci-cd"
+          }
+         ]
+        },
+        {
+         "title": "GitHub Enterprise Server",
+         "href": "https://code.claude.com/docs/en/github-enterprise-server"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "href": "https://code.claude.com/docs/en/legal-and-compliance",
+   "items": [
+    {
+     "title": "Resources",
+     "children": [
+      {
+       "title": "Legal and compliance",
+       "href": "https://code.claude.com/docs/en/legal-and-compliance"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
