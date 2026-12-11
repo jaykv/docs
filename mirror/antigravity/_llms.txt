@@ -32,7 +32,7 @@
 
 ## Use cases
 
-- [Enterprise](https://antigravity.google/use-cases/enterprise/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
+- [Enterprise](https://antigravity.google/business/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
 - [Frontend](https://antigravity.google/use-cases/frontend/): Browser-in-the-loop verification, UI screenshotting, and visual feedback loops.
 - [Fullstack](https://antigravity.google/use-cases/fullstack/): Grounding development in verifiable artifacts, tasks, and editor handoffs.
 - [Science](https://antigravity.google/use-cases/science/): Specialized workflows integrated with major scientific databases and frontier models like AlphaGenome.

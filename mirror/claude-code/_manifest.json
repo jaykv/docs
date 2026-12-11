@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://code.claude.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-10T21:38:41+00:00",
-  "content_hash": "c3f996775ac2cecc35570c2d1e3f8782d3ca8143bbbbaa4a7ea4900e2d4c6135",
+  "updated": "2026-12-11T00:18:16+00:00",
+  "content_hash": "2c944c53abb92e251c0cad818c28afba0fad203c83a757bdd843e31a6ffa5a58",
   "pages": 223,
   "failed": [],
   "files": [
@@ -45,7 +45,7 @@
       ],
       "source": "https://code.claude.com/docs/en/changelog.md",
       "converted_from_html": false,
-      "sha256": "83f18954908ec57860b2c29c48c15bf792604c14d8a363e91e406b226f717926"
+      "sha256": "f858137fcba1fa412e691a5f8ce09cf8608d8df954953d49120b34ef92eb8935"
     },
     {
       "path": "how-claude-code-works.md",
@@ -725,7 +725,7 @@
       ],
       "source": "https://code.claude.com/docs/en/approvals-policy.md",
       "converted_from_html": false,
-      "sha256": "44896ae5a776d9b15fc6b1ec2b4d6e6ac467ccd64c38b87541bd9fa31f266fd9"
+      "sha256": "d60a8626199ddf4e96e9f666d72bf1ce10315a3f200d0a03ab2e6e1a860afda4"
     },
     {
       "path": "approvals-classifiers.md",

@@ -2,690 +2,690 @@
   "slug": "oh-my-pi",
   "type": "git",
   "source": "https://github.com/can1357/oh-my-pi",
-  "commit": "6db4edd21a3df136a0609e4f59028674f1f761f3",
-  "updated": "2026-12-10T21:38:53+00:00",
-  "content_hash": "519a20a377fbf1178bb24b44422a3a120507a5318629a77a143e2ed735ac9658",
+  "commit": "5d6a9d5dc583ac50f641fae45284c0090a41ba92",
+  "updated": "2026-12-11T00:18:25+00:00",
+  "content_hash": "64ecabe83e8bc09eefe188090d1c08126b78d5be89bb40d26b603911f340df7e",
   "pages": 136,
   "failed": [],
   "files": [
     {
       "path": "ERRATA-GPT5-HARMONY.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/ERRATA-GPT5-HARMONY.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/ERRATA-GPT5-HARMONY.md",
       "sha256": "356f98b5fab925b93afe8dc4103f9c36fb086244334a63f997d10b20a351370d"
     },
     {
       "path": "adding-a-provider.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/adding-a-provider.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/adding-a-provider.md",
       "sha256": "9e037a0c32bbd9336375a0310c3114bbc01ceb9cedbd91c78d2fd2848f089507"
     },
     {
       "path": "advisor-watchdog.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/advisor-watchdog.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/advisor-watchdog.md",
       "sha256": "d47e6d16323f44ac749e0106040f1988debba6d28fc14d9414a412d60da2983f"
     },
     {
       "path": "agent-hub.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/agent-hub.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/agent-hub.md",
       "sha256": "6aefe468884de61e319720969ca1a11f0fe2757add01553eba3bfc6abbfe13b0"
     },
     {
       "path": "ai-schema-normalize.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/ai-schema-normalize.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/ai-schema-normalize.md",
       "sha256": "5fd76cc63348129c2785477db7bf6e34f9a58e4d49cbe85e61530fba5e677176"
     },
     {
       "path": "approval-mode.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/approval-mode.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/approval-mode.md",
       "sha256": "420f3d219981b46f26984e5684a3e87ee653a847b42decf125696bea2a9a8eaa"
     },
     {
       "path": "auth-broker-gateway.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/auth-broker-gateway.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/auth-broker-gateway.md",
       "sha256": "5875d974025b663694578fe6d4ed33a1f15adbef897ec08cd48ab69c6c6b997f"
     },
     {
       "path": "autoresearch.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/autoresearch.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/autoresearch.md",
       "sha256": "36c0e5683ba08d09d77d8be8ef31c646ab27ef45fbdad8374162b1e816dd1cf7"
     },
     {
       "path": "bash-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/bash-tool-runtime.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/bash-tool-runtime.md",
       "sha256": "b8be88bcc7376b80d5afaa72bf1b859b41a691cba8282fc35c94cb7323500f0a"
     },
     {
       "path": "blob-artifact-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/blob-artifact-architecture.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/blob-artifact-architecture.md",
       "sha256": "ef40e17d5842f6c0389c667339bd41a3722eb0e387a789f331d15e8a8187f2ad"
     },
     {
       "path": "cli-reference.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/cli-reference.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/cli-reference.md",
       "sha256": "f1c65175b51b76d15aa58a64e951e4de231b7d7ca187e1bae3209cb4adeac804"
     },
     {
       "path": "collab.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/collab.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/collab.md",
       "sha256": "4927f59fb76118e9a4805e35a67300d1d9e17ed79e51b2b53fb8e68eac5540f5"
     },
     {
       "path": "compaction.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/compaction.md",
-      "sha256": "071230ee23f02d482b521eccef013659f3dd445be7516e3fef21a726a2a4c17c"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/compaction.md",
+      "sha256": "6a0ea75805c0fe8f5d571e1e97a348b5fc4f806175552a8d20c0645336024bbf"
     },
     {
       "path": "computer-use.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/computer-use.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/computer-use.md",
       "sha256": "457674f3fa1bf1bc6a0c1c031a6d0f6b1d58145594067e5670a61fe4017b74d6"
     },
     {
       "path": "config-usage.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/config-usage.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/config-usage.md",
       "sha256": "802626d8adde5bc0c992bbcf5a7e1ebb60efea74ba4bfc00a9831ebb151a4c98"
     },
     {
       "path": "context-files.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/context-files.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/context-files.md",
       "sha256": "65f96fd7ebc8d40a950168545470df8bc141de4067c060269dd886aa5bacbdf3"
     },
     {
       "path": "custom-tools.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/custom-tools.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/custom-tools.md",
       "sha256": "ddd624fe291fadfc6cced867d51065661a1fcd828080e4a3cfef6c7c9269ebd4"
     },
     {
       "path": "environment-variables.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/environment-variables.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/environment-variables.md",
       "sha256": "e5fd8d07f4a32405d6a95b20633d360ded45286c75f10e1b0921cfec5885b7b2"
     },
     {
       "path": "extension-loading.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/extension-loading.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/extension-loading.md",
       "sha256": "3115f8c0e67d955f8193f528a8ccecf4683d5eeeae1eca740d745a83676b4738"
     },
     {
       "path": "extensions.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/extensions.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/extensions.md",
       "sha256": "7a6f60be561e3ee45388f1841c702d84ae951fc079055b6538feec5213b003d5"
     },
     {
       "path": "fs-scan-cache-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/fs-scan-cache-architecture.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/fs-scan-cache-architecture.md",
       "sha256": "17c73561680b038cc6e867ce7cb263fc5215563d8a1719634f2bfa62686a5b64"
     },
     {
       "path": "handoff-generation-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/handoff-generation-pipeline.md",
-      "sha256": "86210094d53084ead86d9d28420aa0b075468b1f14003b716e2d51f53c35c1da"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/handoff-generation-pipeline.md",
+      "sha256": "785a68b4266e11b67c3a0b2515876a9a0bf0f94ac75ee69f29565d777bf97c12"
     },
     {
       "path": "hooks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/hooks.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/hooks.md",
       "sha256": "000c20d5cb6079c235fe6a107b2634d80258c54a2cd6211044bf024159b31212"
     },
     {
       "path": "install-id.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/install-id.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/install-id.md",
       "sha256": "42c9794cabe38ac28571dfae7189787c2d3565c7fd3c4fa1a6178596cebd29d2"
     },
     {
       "path": "keybindings.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/keybindings.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/keybindings.md",
       "sha256": "16e6f0b24ac98e6d7bb1f24c8bf15a7184fb2472d40923d056e9b05d996a5003"
     },
     {
       "path": "kiro.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/kiro.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/kiro.md",
       "sha256": "f4326a4991821eba7c52b47dde58c12e55795daa52a5a7d3e8d93b75748fd109"
     },
     {
       "path": "local-models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/local-models.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/local-models.md",
       "sha256": "934bb1d45bf947ad603b548f733e1ff4e029c1318946e3fea84f044594c8dd84"
     },
     {
       "path": "lsp-config.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/lsp-config.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/lsp-config.md",
       "sha256": "e6758cdbd3591da0ba44edaf8e1ca2c7a6cb7f668f807f958ba76f53d9653835"
     },
     {
       "path": "macos-signing-notarization.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/macos-signing-notarization.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/macos-signing-notarization.md",
       "sha256": "2704ae7190edf939c5192e73db5350fe7412b1db5eb35783ffbbd93622458a33"
     },
     {
       "path": "magic-keywords.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/magic-keywords.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/magic-keywords.md",
       "sha256": "d283d7e66ef88402ea8a4975d6ebe89d2de204cf6d6894498ec9166faa1dc079"
     },
     {
       "path": "marketplace.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/marketplace.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/marketplace.md",
       "sha256": "83f8f62ae20c2e8b1e61598eb8edd972fb85de6b3512858fcc25e6a94457fd93"
     },
     {
       "path": "mcp-config.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/mcp-config.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/mcp-config.md",
       "sha256": "5389a60042a462a2f346431687916b81e7a10d0fcf110a46a5614f4343c99672"
     },
     {
       "path": "mcp-protocol-transports.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/mcp-protocol-transports.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/mcp-protocol-transports.md",
       "sha256": "897a61dd9bcce14035546bb37825f9006333980f2dad3ba59cde1420f43c12fe"
     },
     {
       "path": "mcp-runtime-lifecycle.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/mcp-runtime-lifecycle.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/mcp-runtime-lifecycle.md",
       "sha256": "0f64dc67b94c65dabd0282db59b44184de150bf887d84642018a7d3c8699d808"
     },
     {
       "path": "mcp-server-tool-authoring.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/mcp-server-tool-authoring.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/mcp-server-tool-authoring.md",
       "sha256": "0895e462b7624990fe7ad506216b96b46e04ddb54781ffb4da953a802d9cec30"
     },
     {
       "path": "memory.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/memory.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/memory.md",
       "sha256": "1cf2a879328512986587c0a69f154151b5b0099100400bdc0a41cf68431f1173"
     },
     {
       "path": "mnemosyne-memory-backend.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/mnemosyne-memory-backend.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/mnemosyne-memory-backend.md",
       "sha256": "bc429e427bc0da7c18e6307043f5b40af884533c3b0b84ec0a10e7e90fa4f5a2"
     },
     {
       "path": "models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/models.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/models.md",
       "sha256": "5f80e5835a6a1221d274d22e7306c6e50cbe9c5394e71bc0c2b87c6f41708dc2"
     },
     {
       "path": "native-crates.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/native-crates.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/native-crates.md",
       "sha256": "d8b0822a0461ce8379c694f69c13e69790c75f3bb8600452772224aa67677150"
     },
     {
       "path": "natives-addon-loader-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-addon-loader-runtime.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-addon-loader-runtime.md",
       "sha256": "335211d86c83ac344d0972a85d60f622ff341bcb09a4019bba5c0e3b1858fda3"
     },
     {
       "path": "natives-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-architecture.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-architecture.md",
       "sha256": "8ec396b5760c89ede5500e3ce43fa27f9dcf1fb0d5d6301c08b4633d0ac6ab43"
     },
     {
       "path": "natives-binding-contract.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-binding-contract.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-binding-contract.md",
       "sha256": "c27fbd5eca50d06c7da35bb1b7eeffc4f79e957bdd97a41b8984c29b1f966662"
     },
     {
       "path": "natives-build-release-debugging.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-build-release-debugging.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-build-release-debugging.md",
       "sha256": "bf0143e51ccd2d62bde979709de52b2116dd73e89caf677d1f216769abf75a5e"
     },
     {
       "path": "natives-media-system-utils.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-media-system-utils.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-media-system-utils.md",
       "sha256": "672bf18d05c51fcb1f389745b47d8e0b5cec7e6356a15e2f133a7d0c167737a0"
     },
     {
       "path": "natives-rust-task-cancellation.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-rust-task-cancellation.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-rust-task-cancellation.md",
       "sha256": "f39e9f146f8fb4758faee846b790358ef056bbbe767da7b1b2b57f695b84021e"
     },
     {
       "path": "natives-shell-pty-process.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-shell-pty-process.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-shell-pty-process.md",
       "sha256": "015015e6036e4df834dca4f7c1463ac842dc5d3cf63d89c061aa069181f27562"
     },
     {
       "path": "natives-text-search-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/natives-text-search-pipeline.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/natives-text-search-pipeline.md",
       "sha256": "55d474d0c83c6bf45a972570a5b7d830400769a24cadd6888cf8dc7e578cee4d"
     },
     {
       "path": "non-compaction-retry-policy.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/non-compaction-retry-policy.md",
-      "sha256": "3cfb44739f7bfbc5ddf2d9c0e871cde26a3711ecf8a22b07a201b6949ca7da66"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/non-compaction-retry-policy.md",
+      "sha256": "98f9fa815e18d515d0c93e07becd8f375267ef1c03529c8048746a54d94e6375"
     },
     {
       "path": "notebook-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/notebook-tool-runtime.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/notebook-tool-runtime.md",
       "sha256": "174eacb3d79c44a1af0fdcbd1b26090199095462df52e8eb30fbccdf8d2a5291"
     },
     {
       "path": "omptype-guide.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/omptype-guide.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/omptype-guide.md",
       "sha256": "258fb2d540fd5b8df695d6319b1c7d04a3044b8018e174becef03cc4295e257c"
     },
     {
       "path": "plugin-manager-installer-plumbing.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/plugin-manager-installer-plumbing.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/plugin-manager-installer-plumbing.md",
       "sha256": "ce26ca6adf9a7f3bd1a8a4a205dc289ba5767eca0eee35675b7fae94a1710068"
     },
     {
       "path": "porting-to-natives.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/porting-to-natives.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/porting-to-natives.md",
       "sha256": "575e17ab1fb146168850dc0fa6f0af5408da77bc5779308f80ea2263b0ac41e1"
     },
     {
       "path": "prewalk.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/prewalk.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/prewalk.md",
       "sha256": "4d5e773337b183b7edd0152dd567e1a1638aa27622561a2d9912d241816c1c4f"
     },
     {
       "path": "provider-compat-reference.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/provider-compat-reference.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/provider-compat-reference.md",
       "sha256": "a5007c664d5008f992f2a96f9de71ffacfc4d9f2e0a2582d0abd97c6804fa10e"
     },
     {
       "path": "provider-endpoint-constraints.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/provider-endpoint-constraints.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/provider-endpoint-constraints.md",
       "sha256": "24e13c51fe3c416ae2c9cc4f0f50dbce8d9a66e45587aadf183d8e11b90862c2"
     },
     {
       "path": "provider-quirks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/provider-quirks.md",
-      "sha256": "636a17e0c960b11daebec039638365950e8c7aaf39231105ad2522861814b99d"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/provider-quirks.md",
+      "sha256": "3f391ddc625ca5ba1c319bc72b6adebd9a9bb0c952fd100edeb3c0c2e062c9f1"
     },
     {
       "path": "provider-streaming-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/provider-streaming-internals.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/provider-streaming-internals.md",
       "sha256": "1da8922318df138007513d4743680b6b04b5763cbf59794e2069d58a5f3a16c5"
     },
     {
       "path": "providers.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/providers.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/providers.md",
       "sha256": "a83d296d5a7008dd068128d78acabebdbe8fc3816afdf2e9dbd16d8fd1ddef79"
     },
     {
       "path": "python-repl.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/python-repl.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/python-repl.md",
       "sha256": "f9d9fb52e234bae5bda974b64c9a333f849869006c3acbf013983eeda1c309f0"
     },
     {
       "path": "resolve-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/resolve-tool-runtime.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/resolve-tool-runtime.md",
       "sha256": "dbd04faa2b2d3f53fceeaddc87d44589055035c3f332fc2828198188213488ce"
     },
     {
       "path": "rpc.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/rpc.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/rpc.md",
       "sha256": "7425d31e1d7280cd8c35c3c853045482961d3b79e1887403be325d1e254ac103"
     },
     {
       "path": "rulebook-matching-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/rulebook-matching-pipeline.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/rulebook-matching-pipeline.md",
       "sha256": "8a1984ec8d2f3db55ebd72ec94c977531777568d725bee72fa02ae2826390f57"
     },
     {
       "path": "sdk.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/sdk.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/sdk.md",
       "sha256": "9c90236da0cbe1887f2e7190ea0d38789cdff4275bee59d0055472d6521253a4"
     },
     {
       "path": "secrets.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/secrets.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/secrets.md",
       "sha256": "ad87feb9d362292b3e5fe4aae4a77ae542444e9cb384d3e6c8557233e8b0701b"
     },
     {
       "path": "session-operations-export-share-fork-resume.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/session-operations-export-share-fork-resume.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/session-operations-export-share-fork-resume.md",
       "sha256": "ca10496c53bd36f80d530a8a58d9d22216e263dfa2a4bc0ca37fac6fe184e56e"
     },
     {
       "path": "session-switching-and-recent-listing.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/session-switching-and-recent-listing.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/session-switching-and-recent-listing.md",
       "sha256": "489b78fc3a36ae047531c5592e6d670240b3c7112dcf31f906a9a3b2da0ac7a2"
     },
     {
       "path": "session-tree-plan.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/session-tree-plan.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/session-tree-plan.md",
       "sha256": "954ab389c2c6c8e404006a39ed3911b01e372a7d9d2cf82c0b5ddd43ecc9f584"
     },
     {
       "path": "session.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/session.md",
-      "sha256": "fee4e29d2f954a75f080d6c9d8309a22ab54b594ef4a25a1649d9882d04d6876"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/session.md",
+      "sha256": "3939a9eba0a91c324750091a98a29053e2601c98c6a9f66497bafe757dba18ce"
     },
     {
       "path": "settings.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/settings.md",
-      "sha256": "d469a2ae6bf0e350bec64cfd8231f966f5a7416c4369d8d19e82a2c0bcc9a85b"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/settings.md",
+      "sha256": "a80f7a0c2c1155a1285640ecda02b907affa051af445175ac818a9893a923897"
     },
     {
       "path": "skills/authoring-extensions.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/authoring-extensions.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/authoring-extensions.md",
       "sha256": "f29c84d57a31e8af1bf2e2ea2d9565b5a70ac1628b3edb1aba91d0ce1e9ae8e0"
     },
     {
       "path": "skills/authoring-hooks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/authoring-hooks.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/authoring-hooks.md",
       "sha256": "7210ef85e1981154639315a1be3ea9535e2592f99b18dea44c51f386d80ce002"
     },
     {
       "path": "skills/authoring-marketplaces.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/authoring-marketplaces.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/authoring-marketplaces.md",
       "sha256": "8ada2974f7284079054e1c8776c14b4c289a882fa1e665fadb89a5d0a4fc31b8"
     },
     {
       "path": "skills/examples/hello-extension/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/examples/hello-extension/README.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/examples/hello-extension/README.md",
       "sha256": "f699a46ed36f3118a2c18cca08b891700fd2ecee32745a898a9a2f2eb32f2048"
     },
     {
       "path": "skills/examples/mini-marketplace/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/examples/mini-marketplace/README.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/examples/mini-marketplace/README.md",
       "sha256": "ab75678652feda7ef656e16bfee5e802c5fc42f536bf52478c81a461184ed64d"
     },
     {
       "path": "skills/examples/safety-hook/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills/examples/safety-hook/README.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills/examples/safety-hook/README.md",
       "sha256": "b1cb9fb45b2f7380dc6489371920d8adb07ec1473ce6769d74e40e9072326037"
     },
     {
       "path": "skills.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/skills.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/skills.md",
       "sha256": "a95017b4b9d12526687b42fedc2355eb5ffc99e4e8413b54e628909055ff2205"
     },
     {
       "path": "slash-command-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/slash-command-internals.md",
-      "sha256": "d8d81f7bec0bc1dd4ae7d447abdfb5f6098412938a5781fb60b80bd52f7fed79"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/slash-command-internals.md",
+      "sha256": "23b5068f9fba8632aee1dc2047199684b0517e5fd5dafc42187efeb822298247"
     },
     {
       "path": "stream.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/stream.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/stream.md",
       "sha256": "b8669943ab5aedef202635185e7d90494f688fd52d67f9cef6bc0b48bd5963d5"
     },
     {
       "path": "system-prompt-customization.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/system-prompt-customization.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/system-prompt-customization.md",
       "sha256": "775067e3034cecba8817b1120ab99065fdd71dff492da8eac1872884cf5d2538"
     },
     {
       "path": "task-agent-discovery.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/task-agent-discovery.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/task-agent-discovery.md",
       "sha256": "564d8b5b589357c181ed12c738fedc684724784bb89717c5e5e69ffd2be5aa2c"
     },
     {
       "path": "theme.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/theme.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/theme.md",
       "sha256": "34b86a0459c72a1d468f219d0d2c506003ae6b0260c0546a47dc3ee3adc5e89d"
     },
     {
       "path": "token-counting-for-foreign-models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/token-counting-for-foreign-models.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/token-counting-for-foreign-models.md",
       "sha256": "8c6992d9254fb7cf3d13a8b3d8e039fd82d8abe28d3a13e4f174e3c9d446add1"
     },
     {
       "path": "toolconv/anthropic.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/anthropic.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/anthropic.md",
       "sha256": "2ef18b943e7453fe711c4f3dad4f6acd3520babb577aeee6c3119f3cd808a26e"
     },
     {
       "path": "toolconv/deepseek.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/deepseek.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/deepseek.md",
       "sha256": "c834fddddc4d14d2c6426bffbd81f02e05cf7ad0c877caba2b0764235c1ab31d"
     },
     {
       "path": "toolconv/gemini.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/gemini.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/gemini.md",
       "sha256": "1c0b1944c314b68a5ca839b68a61f408fe5dea4e7dfe8d0ba5ca7f906945e471"
     },
     {
       "path": "toolconv/gemma.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/gemma.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/gemma.md",
       "sha256": "336aa30ba5f6c7330a62237e98c31fe48d38d7c7e8591501fd2bc7fc6b368fbb"
     },
     {
       "path": "toolconv/glm-4.5.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/glm-4.5.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/glm-4.5.md",
       "sha256": "fb0d928438ecc6507a5ef13f86c6eae44cef5a175a6e7be96ec6005ac9d1d460"
     },
     {
       "path": "toolconv/harmony.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/harmony.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/harmony.md",
       "sha256": "530c63d6f30ddc72009a5362cf4f48fbc102f0e6a0de3fb44ab713ea30ce950d"
     },
     {
       "path": "toolconv/hermes.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/hermes.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/hermes.md",
       "sha256": "a4c5b735df070d4cf06f0108c5cb17cf44f989844916db20ce86f6ba46e8fc3d"
     },
     {
       "path": "toolconv/kimi-k2.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/kimi-k2.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/kimi-k2.md",
       "sha256": "fedd4165b918984fac6efba6ef95ee11a8acf65b613898434cb4bfc9cc4bdf45"
     },
     {
       "path": "toolconv/minimax.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/minimax.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/minimax.md",
       "sha256": "6c1efa23028c175cb81964279701c02f3ad9e50199925f4092a555957f417895"
     },
     {
       "path": "toolconv/pi-native.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/pi-native.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/pi-native.md",
       "sha256": "d5301b7a97612e4c07d0cb204ebe748261055a7f22dc2686e1a5305a996ea8ba"
     },
     {
       "path": "toolconv/qwen3.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/qwen3.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/qwen3.md",
       "sha256": "f7662db15fef822a57e27e7e19bde90868f8de6d4eb2412659f314cd04b6673d"
     },
     {
       "path": "toolconv/xml.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/toolconv/xml.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/toolconv/xml.md",
       "sha256": "18d4c30470aba5962a1c81573984176297044698fbfb1bac8a12fa3d19ae6235"
     },
     {
       "path": "tools/ask.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/ask.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/ask.md",
       "sha256": "7364072791f6565596132faaabe9c0e069a1db681cd1727ffcd94620c3d69b3e"
     },
     {
       "path": "tools/ast-edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/ast-edit.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/ast-edit.md",
       "sha256": "4f84e9a584cd89f645e5cd6b6a7b221cf575021fa48717013d23a12db6462b1f"
     },
     {
       "path": "tools/ast-grep.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/ast-grep.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/ast-grep.md",
       "sha256": "06cc981881d4d035810f2de9f6ca7533cb4e2cdd85df3f62e3b85be8bda41404"
     },
     {
       "path": "tools/bash.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/bash.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/bash.md",
       "sha256": "6bda3dbbf19625d2412eeef4bb417bbb64b686535de5e31d4dd5668332e0e0e8"
     },
     {
       "path": "tools/browser.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/browser.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/browser.md",
       "sha256": "2821dc16c2a20e55b4587f540fba21e92a646613760a50c4f9c4a944bd21d964"
     },
     {
       "path": "tools/checkpoint.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/checkpoint.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/checkpoint.md",
       "sha256": "4fe517d9c9caf7d7b57bc7ec5682af7b7b835ee1f1197828f1869b45ce81ea5d"
     },
     {
       "path": "tools/computer.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/computer.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/computer.md",
       "sha256": "159754363e7d024f49803981ebf15e7425f68fac9ac532605e6361f5430e5e9f"
     },
     {
       "path": "tools/context-notes.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/context-notes.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/context-notes.md",
       "sha256": "680eceefe6d55d4059c4580bff227589b56083fe0707e21262e30b12af56b409"
     },
     {
       "path": "tools/debug.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/debug.md",
-      "sha256": "19838e3268ca3025888a0d893012adc94703beec53879cc27d174e2757b902d6"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/debug.md",
+      "sha256": "43b93168172cc5369b1effe3b97949f0c5397832441f9f65ab86da73af529934"
     },
     {
       "path": "tools/dsm.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/dsm.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/dsm.md",
       "sha256": "6c3eb558471d6d6f0355ab7acface727b072d7fe4099e0489309a4015339ddde"
     },
     {
       "path": "tools/edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/edit.md",
-      "sha256": "11089dff7b7b23306a10e6333b6e9eeaedbb60a43883c11341894a2bc54605bb"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/edit.md",
+      "sha256": "6bc22f0857e2d9e1a07681b49dc6753e868255788cf9d9b0f660cf8b57a984db"
     },
     {
       "path": "tools/eval.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/eval.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/eval.md",
       "sha256": "ce32e367c34563c21e105a90222df54d8d9b7e52e079f57b10eebda2c09b88f2"
     },
     {
       "path": "tools/find.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/find.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/find.md",
       "sha256": "944aeb76e6301b788c87c9984b971317f51157ecfd1503d0943b81f433233bb1"
     },
     {
       "path": "tools/generate_image.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/generate_image.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/generate_image.md",
       "sha256": "dec5cbeede3d28fd2b3ad6a686438b09b2dfdb0788c07da9f45c5a25808e8e10"
     },
     {
       "path": "tools/github.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/github.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/github.md",
       "sha256": "3e8c86e17a4fe6c1acd47fbcbe3038c222c14e6030c96c0ec5d9b3ad3a95fc66"
     },
     {
       "path": "tools/gitlab.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/gitlab.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/gitlab.md",
       "sha256": "72b906fca50a81b2f8a0978a2de47140489ed00d867914cbb9eda635630320c6"
     },
     {
       "path": "tools/glob.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/glob.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/glob.md",
       "sha256": "63a988faab366a250edb1978f7a70d9e91e0f82df1921dc872cc4cbd9a2d51b4"
     },
     {
       "path": "tools/grep.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/grep.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/grep.md",
       "sha256": "a64e98cd30cac9add8dd326a019f498bae87a989ec12f8e34d133db6f8c8f9fe"
     },
     {
       "path": "tools/learn.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/learn.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/learn.md",
       "sha256": "e53ae699fbd752dc084519d570c739319d513d5a8037bcc597bd58f8cfa7edf0"
     },
     {
       "path": "tools/lsp.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/lsp.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/lsp.md",
       "sha256": "139c026c768e8cd91eb01defaa725ad78cd1e3f030812616e4fa3cf268467f54"
     },
     {
       "path": "tools/manage_skill.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/manage_skill.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/manage_skill.md",
       "sha256": "b6504f07ce2afc4daf5f5a735ebcb4dbc2461a631da10eddfe42d07f34ad2952"
     },
     {
       "path": "tools/memory_edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/memory_edit.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/memory_edit.md",
       "sha256": "2ffff5e2f6458bda84ba327c515b3638e5effaaaee898fb0b424c0eab9a74bf3"
     },
     {
       "path": "tools/new-context.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/new-context.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/new-context.md",
       "sha256": "ef89e16178a4303bf008aea7fc22d4c487575215b752614a6dc00f45373baa6f"
     },
     {
       "path": "tools/read.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/read.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/read.md",
       "sha256": "b32a7a7286893856748b72a8c667e5b4748d131f8811741b0ab907464f9b5996"
     },
     {
       "path": "tools/recall.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/recall.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/recall.md",
       "sha256": "4fc6f9683cac89283698774acca586771f1a592ce32c0a2339bcb493a3ce9546"
     },
     {
       "path": "tools/reflect.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/reflect.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/reflect.md",
       "sha256": "7fdfa31812bfd80718f63b71e9f8c56f0df3511c00fa57f2993768e457df62b3"
     },
     {
       "path": "tools/retain.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/retain.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/retain.md",
       "sha256": "86b504dcf63182bbfe4348c6ada1f328ec54a925430b2e248a68ff4dbb68c6fc"
     },
     {
       "path": "tools/rewind.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/rewind.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/rewind.md",
       "sha256": "2241684a1820e7b7d73049215a9f678f57a87176d08edf32af637104c0800522"
     },
     {
       "path": "tools/security_scan.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/security_scan.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/security_scan.md",
       "sha256": "77166193235cf7c985a4c66bd74639f3118b790ea20c8e6bcb9c98f093628cbc"
     },
     {
       "path": "tools/task.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/task.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/task.md",
       "sha256": "d7bf793d19840ba8a8c54342208fda65269c4c44fb2ccb012d4d0877c0853934"
     },
     {
       "path": "tools/todo.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/todo.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/todo.md",
       "sha256": "fc06e4aaa564a56c12df6242b401b42878adc8c3487a66bc2752e4f75737e361"
     },
     {
       "path": "tools/tts.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/tts.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/tts.md",
       "sha256": "f815d865a00bd1b2d3a01bc3435b59211e15736f9d3ed028663b90d654a39497"
     },
     {
       "path": "tools/wait.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/wait.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/wait.md",
       "sha256": "65a8ec4d930a7c52f04e9ca6d9081f2693e43fdb236209eaab312482a191f452"
     },
     {
       "path": "tools/web_search.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/web_search.md",
-      "sha256": "0e967b3f8c0996dd0e862ab2a6e1a0001e03223db3ad0e37c70f670c18927780"
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/web_search.md",
+      "sha256": "cf5f9492d7827163952d7dc00bae94ed66e93fe7b31af940b141daa832eee2bd"
     },
     {
       "path": "tools/write.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tools/write.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tools/write.md",
       "sha256": "8eb4e0ffb316f27fdfe9d1b8fd4be9978e3e2faae6ff3cb07353b83dfd714678"
     },
     {
       "path": "tree.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tree.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tree.md",
       "sha256": "7d7c8eabd4b5bf012fed22b5d213eabc645690244d029188002372339b727611"
     },
     {
       "path": "ttsr-injection-lifecycle.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/ttsr-injection-lifecycle.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/ttsr-injection-lifecycle.md",
       "sha256": "b51e42f377ea7cb566ee9195b8e5f64775a0adbedf523e524d1b525aeab86fe7"
     },
     {
       "path": "tui-core-renderer.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tui-core-renderer.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tui-core-renderer.md",
       "sha256": "4e7f00fe8edf209a9e2f4af2a7923939aeef25e3a8ee600986652524fd160420"
     },
     {
       "path": "tui-runtime-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tui-runtime-internals.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tui-runtime-internals.md",
       "sha256": "3fe9a44c780a92d39d212591e195bfb9ea3bc78b891efc27f29c6bd9728281de"
     },
     {
       "path": "tui.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/tui.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/tui.md",
       "sha256": "ea848540c502c4375bb05460c46a3e0546beb136b6ccc4540883cef091520262"
     },
     {
       "path": "user-facing-packages.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/user-facing-packages.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/user-facing-packages.md",
       "sha256": "dc8a76614b0dd2b22038480a387decf6cff3f62e7493da515f387ad25c00e5e9"
     },
     {
       "path": "vibe-mode.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/6db4edd21a3df136a0609e4f59028674f1f761f3/docs/vibe-mode.md",
+      "url": "https://github.com/can1357/oh-my-pi/blob/5d6a9d5dc583ac50f641fae45284c0090a41ba92/docs/vibe-mode.md",
       "sha256": "b3f02a25bb09990f696f36b37be69a32b480c32ac8a530be395c4480c6f34ae1"
     }
   ]

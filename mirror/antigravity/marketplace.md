@@ -396,6 +396,16 @@ Core tools and knowledge required to develop for Android.
 
 [Guide](/docs/build-with-google/#android-cli "View in Build with Google")
 
+### CAD and Simulation
+
+Google
+
+Build with Google
+
+3D mechanical & electrical CAD, PCB layout, FEA, CFD, thermal, and circuit simulation with an interactive 3D STEP/STL/GLB viewer.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/cad "Open CAD and Simulation in the Antigravity App")
+
 ### Chemistry
 
 Google

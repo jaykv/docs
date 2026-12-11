@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-10T21:38:46+00:00",
-  "content_hash": "c2fb976c65a8d45af0950e64579b91967490c7c93f399f3e9d194dd0ab65df38",
+  "updated": "2026-12-11T00:18:20+00:00",
+  "content_hash": "c02af0c5806bfcf72cbf25efe2f3529b8728780cedf29ca6b5f99fb3020115ed",
   "pages": 145,
   "failed": [],
   "files": [
@@ -39,7 +39,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "e12a34d3f16815cd29f85a100133bd193b4a412e475fb2679a9188bf74a0a991"
+      "sha256": "89a8a6fc22d5bb19cb86dc553f168d347d1bbf08744385fde7ec34b48807e438"
     },
     {
       "path": "overview.md",
@@ -51,7 +51,7 @@
       ],
       "source": "https://antigravity.google/docs/overview.md",
       "converted_from_html": false,
-      "sha256": "59a7d55b32f38565f38ccc57f775459efbc49b85fc8e5f09af98101e5eba1b1a"
+      "sha256": "4f0fd2be79cf6cd4ec4933d328d8603f308369bf612fe8991291697db9ee1d8a"
     },
     {
       "path": "getting-started--050850.md",
@@ -63,7 +63,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "e12a34d3f16815cd29f85a100133bd193b4a412e475fb2679a9188bf74a0a991"
+      "sha256": "89a8a6fc22d5bb19cb86dc553f168d347d1bbf08744385fde7ec34b48807e438"
     },
     {
       "path": "install.md",
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "58934b70842292daba5b6a9e35b61dcf288e9f7df64b10478dc79af6a3db21a4"
+      "sha256": "9653926234b98336890d5f5a87490f81054acf3f14dca7532dd871d0d97d6c4a"
     },
     {
       "path": "plugins.md",
