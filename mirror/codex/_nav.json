@@ -1,7 +1,7 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-11T02:59:34.481Z",
+ "scraped": "2026-12-11T03:06:29.193Z",
  "tabs": [
   {
    "title": "Overview",
@@ -1045,7 +1045,7 @@
    ]
   },
   {
-   "title": "Docs",
+   "title": "Codex",
    "href": "https://learn.chatgpt.com/docs/administration",
    "items": [
     {

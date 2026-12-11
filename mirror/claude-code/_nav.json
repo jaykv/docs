@@ -1,7 +1,7 @@
 {
  "slug": "claude-code",
  "start": "https://code.claude.com/docs/en/overview",
- "scraped": "2026-12-11T02:58:47.381Z",
+ "scraped": "2026-12-11T03:05:39.342Z",
  "tabs": [
   {
    "title": "Claude Tag",
@@ -371,7 +371,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Getting started",
    "href": "https://code.claude.com/docs/en/overview",
    "items": [
     {
@@ -719,7 +719,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Agents and parallel work",
    "href": "https://code.claude.com/docs/en/agents",
    "items": [
     {
@@ -848,7 +848,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Plugins",
    "href": "https://code.claude.com/docs/en/plugins/overview",
    "items": [
     {
@@ -1031,7 +1031,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Setup and access",
    "href": "https://code.claude.com/docs/en/admin-setup",
    "items": [
     {
@@ -1219,7 +1219,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Settings",
    "href": "https://code.claude.com/docs/en/settings",
    "items": [
     {
@@ -1361,7 +1361,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Reference",
    "href": "https://code.claude.com/docs/en/cli-reference",
    "items": [
     {
@@ -1413,7 +1413,7 @@
    ]
   },
   {
-   "title": "Claude Code Docs home page",
+   "title": "Agent SDK",
    "href": "https://code.claude.com/docs/en/agent-sdk/overview",
    "items": [
     {
