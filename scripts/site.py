@@ -383,6 +383,12 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         texts[rel] = t
         titles[rel] = by_path.get(rel, {}).get("title") or guess_title(t, rel)
     tabs = build_tabs(slug, src, mdir, files, doc_paths, titles)
+    descs = {}
+    for rel, t in texts.items():
+        fm_, _, _ = split_front_matter(t)
+        d = fm_.get("description")
+        if isinstance(d, str) and d.strip():
+            descs[rel] = d.strip()
     page_tab = {}
     # a tab owns its own landing page, even if another tab also links to it
     for ti, tab in enumerate(tabs):
@@ -458,6 +464,14 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             if idx + 1 < len(flat):
                 nxt = {"title": flat[idx + 1]["title"], "href": rel_url(here, page_dirs[flat[idx + 1]["rel"]])}
         section = section_for(tab["items"], rel)
+        # a section page with little text lists its pages (as just-the-docs and
+        # Docusaurus category pages do); the site's home lists the whole sidebar
+        if len(re.sub(r"<[^>]+>", " ", content).split()) < 120:
+            kids = child_nodes(tab["items"], rel)
+            if kids is None and rel in ("index.md", "README.md") and src.get("nav_mode") == "single":
+                kids = tab["items"]
+            if kids:
+                content += child_list(kids, here, page_dirs, descs)
         ctx = {
             "site": {**src, "slug": slug, "theme": theme_name, "built": built_at,
                      "pages": len(doc_paths), "synced": synced, **tmeta},
@@ -640,7 +654,8 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
                 else next(iter(groups.values()))
             tabs.append({"title": name, "items": items})
     covered = {n["rel"] for t in tabs for n in walk_nodes(t["items"]) if n.get("rel")}
-    rest = [r for r in doc_paths if r not in covered]
+    # the site's home is reached from the logo, not from "More pages"
+    rest = [r for r in doc_paths if r not in covered and r not in ("index.md", "README.md")]
     if rest:
         tabs[-1]["items"].append({
             "title": "More pages", "collapsed": True,
@@ -852,6 +867,27 @@ def rebuild_tabs(soup) -> None:
                 for p, _ in run:
                     p.decompose()
             i = j if j > i else i + 1
+
+
+def child_nodes(nodes, rel):
+    for n in walk_nodes(nodes):
+        if n.get("rel") == rel and n.get("children"):
+            return n["children"]
+    return None
+
+
+def child_list(kids, here, page_dirs, descs, depth=0) -> str:
+    items = []
+    for k in kids:
+        href = rel_url(here, page_dirs[k["rel"]]) if k.get("rel") in page_dirs else (k.get("url") or "")
+        title = html.escape(k.get("title", ""))
+        head = f'<a href="{href}">{title}</a>' if href else f"<strong>{title}</strong>"
+        d = descs.get(k.get("rel", ""), "")
+        line = head + (f' <span class="child-desc">— {html.escape(d)}</span>' if d else "")
+        sub = child_list(k["children"], here, page_dirs, descs, depth + 1) if k.get("children") and depth < 1 else ""
+        items.append(f"<li>{line}{sub}</li>")
+    cls = "child-pages" if depth == 0 else "child-sub"
+    return f'<ul class="{cls}" data-pagefind-ignore>' + "".join(items) + "</ul>"
 
 
 def md_key_of(rel: str) -> str:

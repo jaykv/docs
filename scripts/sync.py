@@ -172,7 +172,7 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
 
 # bump when html_to_markdown changes: pages converted by an older version are
 # fetched again in full (no 304 shortcut) so they pick up the new conversion
-CONVERTER = 2
+CONVERTER = 3
 
 
 def html_to_markdown(html: str, url: str) -> str:
@@ -197,6 +197,18 @@ def html_to_markdown(html: str, url: str) -> str:
         bad.decompose()
     for h in node.select("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#'], h4 a[href^='#']"):
         h.unwrap()
+    # card links that wrap a heading and text ("[### GPT-6.2 ...](url)" in
+    # Markdown): link the heading, keep the rest as plain text after it
+    for a in node.select("a[href]"):
+        if not a.find(["h1", "h2", "h3", "h4", "h5", "h6", "p", "div", "ul"]):
+            continue
+        href = a["href"]
+        target = a.find(["h1", "h2", "h3", "h4", "h5", "h6"]) or a.find(["p", "div"])
+        inner = soup.new_tag("a", href=href)
+        for child in list(target.children):
+            inner.append(child.extract())
+        target.append(inner)
+        a.unwrap()
     # callouts -> GitHub alerts ("> [!NOTE]"), which the site renders as callouts
     for c in node.select("[role=note], [class*=callout], [class*=admonition], [class*=Callout]"):
         if c.find_parent(attrs={"data-hd-callout": True}):
