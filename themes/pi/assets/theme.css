@@ -57,3 +57,10 @@
 .toc li a.active { border-left-color: #141414; color: #141414; }
 [data-theme="dark"] .toc li a.active { border-left-color: #fff; color: #fff; }
 .pager a { border-radius: 3px; }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 30px; color: #141414; }
+.brand-logo .docs-logo-symbol--color { display: none; }
+.brand-logo .docs-logo-word { fill: #c9c9c9; }
+[data-theme="dark"] .brand-logo { color: #f2f2f2; color-scheme: dark; }
+[data-theme="dark"] .brand-logo .docs-logo-word { fill: #555; }

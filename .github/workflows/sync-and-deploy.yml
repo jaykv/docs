@@ -85,6 +85,15 @@ jobs:
           python scripts/media.py $(echo "$ONLY" | tr -cd 'a-z0-9- ') \
             || echo "::warning::Saving images failed; pages keep the last saved copies"
 
+      - name: Save each harness's favicon and logo
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          BRAND_FORCE: ${{ github.event.inputs.fresh == 'true' && '1' || '' }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/brand.py $(echo "$ONLY" | tr -cd 'a-z0-9- ') \
+            || echo "::warning::Saving favicons and logos failed; the last copies are kept"
+
       - name: Collect each harness's changelog
         env:
           ONLY: ${{ github.event.inputs.only }}
@@ -137,6 +146,7 @@ jobs:
       - name: Build one site per harness
         run: |
           python tests/test_mdx.py
+          python tests/test_convert.py
           python scripts/site.py --out out
 
       - name: Build each harness's own search index
@@ -146,6 +156,14 @@ jobs:
             case "$slug" in _*|changelog) continue;; esac
             npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet
           done
+
+      # Everything a reader would trip over (broken links, assets loaded from
+      # other sites, pages missing their Markdown twin, leftover MDX). Reported,
+      # not blocking: an upstream change shouldn't stop the docs updating.
+      - name: Check the built site
+        run: |
+          python scripts/check.py out --save out/check.json --show 5 | tee check.txt || true
+          { echo '## Site check (build)'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # One release per built commit, each with its own tag, e.g.
       # site-20261211-0344-bd12ba2 (UTC build time + commit). A run that
@@ -260,3 +278,33 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # After the deploy: wait for the live site to serve this build, then run the
+  # same check against it, so a change is confirmed where readers see it.
+  verify:
+    needs: [sync, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check the live site
+        env:
+          SHA: ${{ needs.sync.outputs.sha }}
+        run: |
+          site="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          for i in $(seq 1 30); do
+            live=$(curl -fsS "${site}build.json?t=$(date +%s)" | python -c 'import json,sys; print(json.load(sys.stdin)["commit"])' || true)
+            [ "$live" = "$SHA" ] && break
+            echo "live site still on ${live:-?}; waiting"; sleep 20
+          done
+          curl -fsS "${site}check.json" -o build-check.json || echo '{"problems": []}' > build-check.json
+          python scripts/check.py "$site" --expect-commit "$SHA" --save live-check.json --show 5 | tee live.txt || true
+          echo "--- live vs. build ---" | tee -a live.txt
+          python scripts/check.py "$site" --expect-commit "$SHA" --since build-check.json --show 20 | tee -a live.txt || true
+          { echo '## Site check (live)'; echo '```'; cat live.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

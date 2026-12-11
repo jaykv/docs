@@ -77,3 +77,8 @@ body { font-family: var(--font); }
 .toc li a.active { border-left-color: #161616; }
 [data-theme="dark"] .toc li a.active { border-left-color: #fff; }
 .pager a { border-radius: 0; }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 30px; color: var(--heading); }
+.brand-logo path[data-slot="code"] { fill: currentColor; }
+.brand-logo path[data-slot="inner"] { fill: currentColor; opacity: .35; }

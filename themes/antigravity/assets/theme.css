@@ -109,3 +109,6 @@
 .prose ol > li:last-child::after { display: none; }
 [data-theme="dark"] .prose ol > li::before { background: #1b1c20; border-color: #3c4043; color: #e3e3e3; }
 [data-theme="dark"] .prose ol > li::after { background: #3c4043; }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 26px; }

@@ -350,13 +350,20 @@ def convert(text: str, title: str | None = None) -> str:
             marker, info = fm_.group(2), fm_.group(3)
             info = re.sub(r"\s*theme=\{null\}", "", info)
             info = re.sub(
-                r"\{([\d,\s-]+)\}",
+                r"(?<!=)\{([\d,\s-]+)\}",
                 lambda m_: 'hl_lines="' + " ".join(x.strip() for x in m_.group(1).split(",") if x.strip()) + '"',
                 info)
             parts = info.strip().split(None, 1)
             lang = parts[0] if parts else ""
-            label = parts[1] if len(parts) > 1 else ""
-            if label and "=" not in label and not label.startswith("{"):
+            rest = parts[1] if len(parts) > 1 else ""
+            # options our fence renderer knows stay; the rest (Mintlify's `wrap`,
+            # `lines`, `expandable`, `icon="..."`, Codex's `snippet=setup reason="..."`)
+            # would show up as a file name, or stop the fence being seen at all
+            keep = re.findall(r'\b(?:title|hl_lines|linenums)=(?:"[^"]*"|\S+)', rest)
+            rest = re.sub(r'\b[\w-]+=(?:"[^"]*"|\{[^}]*\}|\S+)', " ", rest)
+            rest = re.sub(r"(?<!\S)(?:wrap|lines|expandable|focus)(?!\S)", " ", rest)
+            label = " ".join(rest.split())
+            if label and not label.startswith("{") and not any(k.startswith("title=") for k in keep):
                 lbl = label.strip()
                 cg = stack and stack[-1].codegroup
                 if cg:
@@ -364,13 +371,11 @@ def convert(text: str, title: str | None = None) -> str:
                     emit(f"=== {q(lbl)}")
                     out.append("")
                     fence_tab = True
-                    info = lang
+                    info = " ".join([lang, *keep])
                 else:
-                    info = f'{lang} title="{lbl}"'
-            elif label:
-                info = f"{lang} {label}"
+                    info = " ".join([lang, f'title="{lbl}"', *keep])
             else:
-                info = lang
+                info = " ".join([lang, *keep])
             fence = marker
             emit(f"{fm_.group(1)}{marker}{info}", 1 if fence_tab else 0)
             return

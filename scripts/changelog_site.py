@@ -273,7 +273,7 @@ def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_c
     for r in recent:
         r["href"] = f"{r['slug']}/{page_dir(pages_of[r['slug']][r['id']])}#{r['id']}"
     (dest / "index.html").write_text(env.get_template("index.html").render(
-        harnesses=harnesses, recent=recent[:40], built=built_at, root="../", here="",
+        harnesses=harnesses, recent=recent[:40], built=built_at, root="", here="",
         hb={"base": "../", "mode": "changelog", "current": None, "items": hb_items or []}), encoding="utf-8")
 
     total = 0

@@ -47,3 +47,12 @@
 {% macro copy_page(cls="hdr-link", label="Copy page") -%}
 <button class="{{ cls }} copy-md" type="button" data-copy-md="index.md" title="Copy this page as Markdown"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-copy-label>{{ label }}</span></button>
 {%- endmacro %}
+
+{# The harness's own logo, saved by scripts/brand.py; nothing when none was saved. #}
+{% macro logo(site, root, alt="") -%}
+{% if site.logo %}<span class="brand-logo{% if site.logo_dark %} has-dark{% endif %}" role="img" aria-label="{{ alt or site.name }}">
+{%- for key, cls in [("logo", "bl-light"), ("logo_dark", "bl-dark")] %}{% set l = site[key] %}{% if l %}
+{%- if l.svg %}<span class="bl {{ cls }}" aria-hidden="true">{{ l.svg|safe }}</span>
+{%- else %}<img class="bl {{ cls }}" src="{{ root }}{{ l.src }}" alt="">{% endif %}{% endif %}{% endfor -%}
+</span>{% endif %}
+{%- endmacro %}

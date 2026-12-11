@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "nav.html" as navm %}
-{% block brand %}<span class="brand-name">Codex</span><span class="brand-sub">Docs</span>{% endblock %}
+{% block brand %}{{ navm.logo(site, root, "OpenAI") }}<span class="brand-name">Codex</span><span class="brand-sub">Docs</span>{% endblock %}
 {% block header_mid %}<nav class="topnav"><a class="on" href="{{ home_href }}">Docs</a>{% if hb and hb.has_changelog %}<a href="{{ top }}changelog/{{ site.slug }}/">Changelog</a>{% endif %}</nav>{% endblock %}
 {% block header_end %}
 {{ navm.copy_page("hdr-cta") }}

@@ -56,3 +56,6 @@ body { background-image: radial-gradient(oklch(100% 0 0 / .045) 1px, transparent
 .prose ul { list-style: none; padding-left: 0; }
 .prose ul > li { position: relative; padding-left: 1.4em; }
 .prose ul > li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 22px; }

@@ -20,9 +20,11 @@ import os
 import posixpath
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from collections import defaultdict
+from urllib.parse import unquote, urljoin, urlsplit
 
 import markdown
 import yaml
@@ -156,10 +158,20 @@ def nav_tree(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list
 
 def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
              assets: set[str], upstream_base: str, media: dict[str, str] | None = None,
-             page_url: str = "", retabify: bool = False) -> str:
+             page_url: str = "", retabify: bool = False, repo_file_url: str = "") -> str:
     media = media or {}
     soup = BeautifulSoup(body, "lxml")
     src_dir = posixpath.dirname(src_rel)
+    # a Jekyll/Liquid template in raw HTML (aider's home page loops over
+    # site.html_pages) can't run here: drop the block; the page list that
+    # short section pages get stands in for it
+    root = soup.body or soup
+    for el in list(root.find_all(True, recursive=False)):
+        if el.name in ("pre", "code") or el.find_parent(["pre", "code"]):
+            continue
+        hrefs = " ".join(a.get("href", "") for a in el.find_all("a", href=True))
+        if "{{" in hrefs and re.search(r"\{\{\s*[\w.]+\s*(\||\}\})", hrefs):
+            el.decompose()
 
     def resolve(ref: str) -> str | None:
         """relative ref from the source file -> harness-relative path or None."""
@@ -177,6 +189,11 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
         path = path.split("?", 1)[0]
         target = resolve(path) if path else None
         if target is None:
+            if path and repo_file_url:
+                # outside the docs folder (`../examples/x.ts`): that file in the repo
+                a["href"] = urljoin(repo_file_url, path) + (f"#{frag}" if frag else "")
+                a["target"] = "_blank"
+                a["rel"] = "noopener"
             continue
         cands = [target]
         if not re.search(r"\.(md|mdx|markdown)$", target):
@@ -321,6 +338,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
     src = {**src, "type": manifest.get("type", src["type"])}
     theme_name = src.get("theme", "default")
     env, tmeta = load_theme(theme_name)
+    brand = brand_of(mdir)
     site_out = out / slug
     shutil.rmtree(site_out, ignore_errors=True)
     site_out.mkdir(parents=True)
@@ -426,6 +444,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             tables = iter(fills[rel]["tables"])
             if len(fill_re.findall(raw)) == len(fills[rel]["tables"]):
                 raw = fill_re.sub(lambda m: "\n\n" + next(tables) + "\n\n", raw)
+        if "{{ page." in raw or "{% if page." in raw:
+            raw = liquid_page(raw, fm)
         body = convert(raw, title=None)
         if src["type"] == "llms":
             body = make_rewriter(info.get("url", ""), rel, url_map)(body)
@@ -450,7 +470,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         toc = toc_from(md.toc_tokens, levels=tuple(range(int(lo), int(hi or lo) + 1)))
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
                            info.get("url", "") if src["type"] == "llms" else "",
-                           retabify=bool(tmeta.get("rebuild_tabs")))
+                           retabify=bool(tmeta.get("rebuild_tabs")),
+                           repo_file_url=info.get("url", "") if src["type"] == "git" else "")
         if 'class="hd-inline-toc"' in content:   # kramdown {:toc}: the page's own heading list
             def tree(tokens):
                 return "<ul>" + "".join(f'<li><a href="#{t["id"]}">{t.get("html") or t["name"]}</a>' + (tree(t["children"]) if t.get("children") else "") + "</li>" for t in tokens) + "</ul>"
@@ -482,7 +503,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             if kids:
                 content += child_list(kids, here, page_dirs, descs)
         ctx = {
-            "site": {**src, "slug": slug, "theme": theme_name, "built": built_at,
+            "site": {**src, "slug": slug, "theme": theme_name, "built": built_at, **brand,
                      "pages": len(doc_paths), "synced": synced, **tmeta},
             "hb": {**hb, "base": up(here) + "../"},
             "page": {"title": title, "description": desc, "content": content, "toc": toc,
@@ -537,15 +558,171 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
     # theme assets
     tdest = site_out / "_theme"
     shutil.copytree(THEMES / "_shared" / "assets", tdest, dirs_exist_ok=True)
+    if (mdir / "_brand").is_dir():
+        shutil.copytree(mdir / "_brand", tdest / "brand", dirs_exist_ok=True)
     if (THEMES / theme_name / "assets").is_dir():
         shutil.copytree(THEMES / theme_name / "assets", tdest, dirs_exist_ok=True)
     (tdest / "pyg.css").write_text(pygments_css(tmeta))
 
     write_llms(site_out, slug, src, tabs, page_dirs, md_pages, synced, hb["has_changelog"])
+    upstream_ids = {}
+    if (mdir / "_anchors.json").exists():
+        for path, v in json.loads((mdir / "_anchors.json").read_text()).items():
+            if path in page_dirs:
+                upstream_ids[(site_out / page_dirs[path] / "index.html").resolve()] = v.get("anchors", [])
+    n_alias = alias_anchors(site_out, upstream_ids)
+    if n_alias:
+        print(f"   {n_alias} heading links given the upstream spelling of their anchor")
     print(f"   ok {slug}: {len(pages)} pages, theme {theme_name}")
     learn = learn_paths(slug, tabs, titles, page_dirs)
     return {"slug": slug, "src": src, "manifest": manifest, "pages": len(pages), "learn": learn}
 
+
+
+def brand_of(mdir: Path) -> dict:
+    """The official logo saved by scripts/brand.py, for the theme's header:
+    {"logo": {"src", "svg"?}, "logo_dark": ...}; an inline SVG is kept as
+    markup so the theme's CSS (and currentColor) can colour it."""
+    meta_path = mdir / "_brand.json"
+    if not meta_path.exists():
+        return {}
+    try:
+        meta = json.loads(meta_path.read_text())
+    except ValueError:
+        return {}
+    out = {}
+    for key in ("logo", "logo_dark"):
+        v = meta.get(key) or {}
+        f = mdir / "_brand" / (v.get("file") or "")
+        if v.get("file") and f.is_file():
+            out[key] = {"src": f"_theme/brand/{v['file']}"}
+            if f.suffix == ".svg" and v.get("inline"):
+                svg = f.read_text()
+                if "<script" not in svg.lower():
+                    out[key]["svg"] = svg
+    return out
+
+
+def brand_favicons(out: Path, cfg: dict) -> int:
+    """_hb/fav/<slug>.svg = the harness's own favicon where brand.py saved one
+    (a PNG or ICO is wrapped in a small SVG), else the drawn icon stays."""
+    import base64
+    n = 0
+    for slug in cfg:
+        meta_path = MIRROR / slug / "_brand.json"
+        if not meta_path.exists():
+            continue
+        try:
+            fav = (json.loads(meta_path.read_text()).get("favicon") or {}).get("file")
+        except ValueError:
+            continue
+        f = MIRROR / slug / "_brand" / (fav or "")
+        if not fav or not f.is_file():
+            continue
+        if f.suffix == ".svg":
+            data = f.read_text()
+        else:
+            raw, mime, w, h = f.read_bytes(), "image/png", 64, 64
+            try:
+                from PIL import Image
+                import io
+                im = Image.open(io.BytesIO(raw))      # an ICO opens at its largest size
+                if im.format != "PNG":
+                    buf = io.BytesIO()
+                    im.convert("RGBA").save(buf, "PNG")
+                    raw = buf.getvalue()
+                w, h = im.size
+            except Exception:
+                if f.suffix == ".ico":
+                    mime = "image/x-icon"
+            b64 = base64.b64encode(raw).decode()
+            data = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                    f'viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+                    f'<image width="{w}" height="{h}" href="data:{mime};base64,{b64}" '
+                    f'xlink:href="data:{mime};base64,{b64}"/></svg>')
+        (out / "_hb" / "fav" / f"{slug}.svg").write_text(data)
+        n += 1
+    return n
+
+
+_HREF_FRAG = re.compile(r'href="([^"#:]*)#([^"]+)"')
+_ID = re.compile(r'\bid="([^"]+)"')
+
+
+def _anchor_key(frag: str) -> str:
+    # what every slugger agrees on: the letters and digits, in order
+    return "".join(ch for ch in unquote(html.unescape(frag)).lower() if ch.isalnum())
+
+
+def _heading_key(inner_html: str) -> str:
+    return _anchor_key(re.sub(r"<[^>]+>", " ", inner_html))
+
+
+def alias_anchors(site_out: Path, upstream: dict | None = None) -> int:
+    """Make links to a heading work whichever slugger spelled its anchor.
+
+    Upstream pages link to headings as their own site spells the id
+    (`#read-the-source-in-/status`, `#deploy-organization-wide-claude-md`),
+    which our Markdown slugger spells differently. For every #fragment a
+    page in this harness links to that isn't an id on the target page but
+    matches one of its ids letter for letter, an empty <span id=fragment>
+    is put inside that heading, so the link lands where it should.
+
+    `upstream` (from mirror/<slug>/_anchors.json) adds, per page, the ids the
+    official site gives each heading (custom ids, aliases kept for old links).
+    """
+    upstream = upstream or {}
+    pages = [p.resolve() for p in site_out.rglob("index.html")
+             if "/_theme/" not in str(p) and "/pagefind/" not in str(p)]
+    texts = {p: p.read_text() for p in pages}
+    ids = {p: set(_ID.findall(t)) for p, t in texts.items()}
+    added = 0
+    for p, anchors in upstream.items():
+        if p not in texts:
+            continue
+        t = texts[p]
+        have = set(_ID.findall(t))
+        by_title = {}
+        for title, idl in anchors:
+            by_title.setdefault(_anchor_key(title), []).extend(idl)
+
+        def add(m):
+            nonlocal added
+            new = [i for i in by_title.get(_heading_key(m.group(3)), [])
+                   if i not in have and '"' not in i and "<" not in i]
+            have.update(new)
+            added += len(new)
+            return m.group(1) + "".join(f'<span id="{html.escape(i, quote=True)}" class="anchor-alias"></span>' for i in new) + m.group(3) + m.group(4)
+        t = re.sub(r'(<(h[1-6])\b[^>]*\bid="[^"]+"[^>]*>)(.*?)(</\2>)', add, t, flags=re.S)
+        texts[p] = t
+        ids[p] = set(_ID.findall(t))
+        p.write_text(t)
+    want: dict[Path, set[str]] = defaultdict(set)
+    for p, t in texts.items():
+        for ref, frag in _HREF_FRAG.findall(t):
+            target = (p.parent / ref / "index.html").resolve() if ref and not ref.endswith(".html") \
+                else ((p.parent / ref).resolve() if ref else p)
+            if target in ids and frag not in ids[target] and html.unescape(frag) not in ids[target]:
+                want[target].add(frag)
+    for p, frags in want.items():
+        t = texts[p]
+        by_key: dict[str, str] = {}
+        for i in _ID.findall(t):
+            by_key.setdefault(_anchor_key(i), i)
+        for frag in sorted(frags):
+            real = by_key.get(_anchor_key(frag))
+            name = html.unescape(unquote(frag))
+            if not real or not _anchor_key(frag) or '"' in name or "<" in name:
+                continue
+            m = re.search(r'<(h[1-6])\b[^>]*\bid="%s"[^>]*>' % re.escape(real), t)
+            if not m:
+                continue
+            span = f'<span id="{html.escape(name, quote=True)}" class="anchor-alias"></span>'
+            t = t[:m.end()] + span + t[m.end():]
+            added += 1
+        if t != texts[p]:
+            p.write_text(t)
+    return added
 
 
 # --------------------------------------------------------------------------
@@ -611,8 +788,37 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
                     out.append(node)
             return out
 
-        for t in data.get("tabs", []):
-            items = conv(t.get("items", []))
+        # a group the sidebar shows without its page (just-the-docs' parent
+        # pages: "Installation" is install.md): give it the one unlisted page
+        # whose title is the group's
+        listed = set()
+
+        def mark(items):
+            for n in items:
+                if n.get("rel"):
+                    listed.add(n["rel"])
+                mark(n.get("children", []))
+
+        def adopt(items, by_title):
+            for n in items:
+                if n.get("children") and not n.get("rel") and not n.get("url"):
+                    cands = by_title.get(n["title"].strip().lower(), [])
+                    if len(cands) == 1 and cands[0] not in listed:
+                        n["rel"] = cands[0]
+                        listed.add(cands[0])
+                adopt(n.get("children", []), by_title)
+
+        conv_tabs = [(t, conv(t.get("items", []))) for t in data.get("tabs", [])]
+        for _, items in conv_tabs:
+            mark(items)
+        by_title: dict[str, list] = {}
+        for r in doc_paths:
+            if r not in listed and r not in ("index.md", "README.md", "index.mdx"):
+                by_title.setdefault(str(titles.get(r, "")).strip().lower(), []).append(r)
+        for _, items in conv_tabs:
+            adopt(items, by_title)
+
+        for t, items in conv_tabs:
             # a lone wrapper group ("Documentation") holding the real groups
             while len(items) == 1 and items[0].get("children") and not items[0].get("rel") \
                     and all(c.get("children") for c in items[0]["children"]):
@@ -929,6 +1135,34 @@ def rebuild_tabs(soup) -> None:
                 for p, _ in run:
                     p.decompose()
             i = j if j > i else i + 1
+
+
+def liquid_page(text: str, fm: dict) -> str:
+    """The bits of Jekyll's Liquid that only read the page's own front matter:
+    `{% if page.x %}...{% endif %}` (no else, no nesting) and `{{ page.x }}`,
+    `{{ page.x | date: "%B %d, %Y" }}`, outside any `{% for %}` loop."""
+    def val(key):
+        v = fm.get(key)
+        return v if v not in (None, "", False) else None
+
+    def show(m):
+        v = val(m.group(1))
+        if v is None:
+            return ""
+        fmt = m.group(2)
+        if fmt and hasattr(v, "strftime"):
+            return v.strftime(fmt.replace("%-d", str(v.day)))
+        return html.escape(str(v), quote=False)
+
+    def one(chunk):
+        chunk = re.sub(r"\{%-?\s*if page\.(\w+)\s*-?%\}(.*?)\{%-?\s*endif\s*-?%\}",
+                       lambda m: m.group(2) if val(m.group(1)) is not None and "{% else" not in m.group(2) else
+                       ("" if "{% else" not in m.group(2) else m.group(0)), chunk, flags=re.S)
+        return re.sub(r"\{\{\s*page\.(\w+)\s*(?:\|\s*date:\s*\"([^\"]*)\"\s*)?\}\}", show, chunk)
+
+    # leave loops (and what they read) alone; mdx drops their tag lines
+    parts = re.split(r"(\{%-?\s*for\b.*?\{%-?\s*endfor\s*-?%\})", text, flags=re.S)
+    return "".join(p if i % 2 else one(p) for i, p in enumerate(parts))
 
 
 def child_nodes(nodes, rel):
@@ -1277,6 +1511,7 @@ def main() -> int:
     bar = hb_items(cfg)
     # the harness bar's CSS/JS, shared by every page on the site
     shutil.copytree(THEMES / "_shared" / "hbar", out / "_hb", dirs_exist_ok=True)
+    print(f"   {brand_favicons(out, cfg)} harness favicon(s) from the official sites")
     for slug, src in cfg.items():
         if not src.get("enabled", True) or (args.slugs and slug not in args.slugs):
             continue
@@ -1294,6 +1529,10 @@ def main() -> int:
         for b in built:
             b["changelog"] = any(x["slug"] == b["slug"] and x["changelog"] for x in bar)
         write_root_llms(out, built, (out / "changelog" / "llms.txt").exists())
+        # which commit this site was built from (scripts/check.py compares it with main)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                text=True).stdout.strip() or os.environ.get("GITHUB_SHA", "")
+        (out / "build.json").write_text(json.dumps({"commit": commit, "built": built_at}) + "\n")
     print(f"built {len(built)} sites -> {out}")
     return 0
 

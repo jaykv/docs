@@ -234,3 +234,12 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .hd-usecase h4 { margin: 1em 0 .4em; font-size: .8em; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
 .hd-usecase .uc-summary { margin: .9em 0 .2em; }
 .hd-usecase pre code { white-space: pre-wrap; }
+
+/* the official logo (scripts/brand.py), light and dark versions */
+.brand-logo { display: inline-flex; align-items: center; flex: none; }
+.brand-logo .bl { display: block; height: var(--logo-h, 24px); width: auto; }
+.brand-logo .bl > svg { display: block; height: 100%; width: auto; }
+.brand-logo.has-dark .bl-dark { display: none; }
+[data-theme="dark"] .brand-logo.has-dark .bl-light { display: none; }
+[data-theme="dark"] .brand-logo.has-dark .bl-dark { display: block; }
+.anchor-alias { scroll-margin-top: inherit; }

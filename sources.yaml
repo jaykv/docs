@@ -28,6 +28,12 @@
 #   html_fill   (llms) components whose data the Markdown twin leaves out; their
 #               tables are read from the rendered page (see scripts/sync.py)
 #   html_fill_selector  CSS selector of those tables on the rendered page
+#   html_anchors  (llms) read each page's heading ids from the rendered page, so
+#               links to `#custom-id` land on the heading (mirror/<slug>/_anchors.json)
+#
+#   brand       CSS selectors of the header logo on `nav_start`: logo, logo_dark
+#               (an <img> or inline <svg>); the favicon is found on its own
+#               (see scripts/brand.py)
 #
 #   changelog   where the harness publishes its release notes, for /changelog/
 #               (see scripts/changelogs.py):
@@ -46,6 +52,7 @@
 harnesses:
   claude-code:
     name: Claude Code
+    brand: {logo: "img.nav-logo[alt='light logo']", logo_dark: "img.nav-logo[alt='dark logo']"}
     tabs_last: [Claude Tag]     # its own section, not in the docs tab row
     vendor: Anthropic
     homepage: https://code.claude.com/docs
@@ -58,6 +65,7 @@ harnesses:
     nav_start: https://code.claude.com/docs/en/overview
     site_base: https://code.claude.com/docs/en/
     nav_root: '#navigation-items'
+    html_anchors: true   # Mintlify's own heading ids (see scripts/sync.py)
     nav_mode: tabs
     nav_tab_selector: '.nav-tabs-item'
     changelog:
@@ -68,6 +76,7 @@ harnesses:
 
   codex:
     name: Codex
+    brand: {logo: "header svg[viewbox='100 100 411 411']"}
     vendor: OpenAI
     homepage: https://developers.openai.com/codex
     license: "© OpenAI. All rights reserved (not openly licensed)"
@@ -75,6 +84,7 @@ harnesses:
     index: https://learn.chatgpt.com/docs/llms.txt
     include: [https://learn.chatgpt.com/docs/]
     exclude: ['llms(-full)?\.txt$', 'codex-manual\.md$']
+    html_anchors: true   # the rendered pages' heading ids (links use them)
     html_fill: [ConfigTable]
     html_fill_selector: 'div.not-prose table.border-collapse'
     strip: https://learn.chatgpt.com/docs/
@@ -94,6 +104,7 @@ harnesses:
 
   antigravity:
     name: Antigravity
+    brand: {logo: "img[src*='lockup_full_color']", logo_dark: "img[src*='lockup_dark']"}
     vendor: Google
     homepage: https://antigravity.google/docs
     license: "© Google. All rights reserved (not openly licensed)"
@@ -117,6 +128,7 @@ harnesses:
 
   opencode:
     name: OpenCode
+    brand: {logo: "svg[data-slot='icon']"}
     vendor: Anomaly
     homepage: https://opencode.ai/docs
     license: MIT
@@ -135,6 +147,7 @@ harnesses:
 
   pi:
     name: Pi
+    brand: {logo: "svg.docs-header-logo"}
     vendor: Earendil
     homepage: https://docs.pi.dev/latest
     license: MIT
@@ -155,6 +168,7 @@ harnesses:
 
   oh-my-pi:
     name: Oh My Pi
+    brand: {logo: "header svg:has(linearGradient)"}
     vendor: can1357
     homepage: https://omp.sh/docs
     license: MIT
@@ -174,6 +188,7 @@ harnesses:
 
   hermes:
     name: Hermes Agent
+    brand: {logo: "img[src$='/logo.png']", logo_dark: "img[src$='/logo-dark.png']"}
     vendor: Nous Research
     homepage: https://hermesagent.com/docs
     license: MIT
@@ -181,6 +196,7 @@ harnesses:
     index: https://hermes-agent.nousresearch.com/docs/llms.txt
     include: [https://hermesagent.com/docs/, https://hermes-agent.nousresearch.com/docs/]
     exclude: ['/assets/']
+    html_anchors: true   # the rendered pages' heading ids (links use them)
     strip: https://hermesagent.com/docs/
     theme: hermes
     nav_start: https://hermesagent.com/docs/getting-started/installation
@@ -194,6 +210,7 @@ harnesses:
 
   aider:
     name: Aider
+    brand: {logo: "img[alt='Aider Logo']"}
     vendor: Aider-AI
     homepage: https://aider.chat/docs
     license: Apache-2.0

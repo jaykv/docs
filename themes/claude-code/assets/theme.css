@@ -83,3 +83,6 @@ body { font-size: 16px; }
 .toc li a.active { font-weight: 600; color: #0e0e0e; }
 [data-theme="dark"] .toc li a.active { color: #fff; }
 .pager a { border-radius: 14px; border-color: #e5e5e5; }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 28px; }

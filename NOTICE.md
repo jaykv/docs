@@ -16,3 +16,5 @@ This repository is an unofficial, automated mirror. It is not affiliated with or
 For the openly licensed docs, the upstream license applies to the mirrored files.
 
 For docs that are not openly licensed (Claude Code, Codex, Antigravity), the content remains the property of its owner and is mirrored for reference with attribution. If you are a rights holder and want a source removed, open an issue and it will be disabled in `sources.yaml` and deleted from `mirror/`.
+
+Each harness's name, logo and favicon belong to its owner. They are shown only to identify whose docs a page mirrors, and are saved from the official site (`mirror/<slug>/_brand/`) so the mirror works offline.

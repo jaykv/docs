@@ -7,7 +7,7 @@
   --code-bg: #f5f6fa; --code-fg: #5c5962; --code-border: #eeebee; --code-radius: 4px;
   --pre-bg: #f5f6fa; --pre-border: #eeebee; --pre-radius: 4px; --pre-size: 12px;
   --side-w: 264px; --side-border: #eeebee;
-  --nav-fg: #5c5962; --nav-size: 15px; --nav-active-fg: #27262b; --nav-active-bg: #ebedf5;
+  --nav-fg: #5c5962; --nav-size: 14px; --nav-active-fg: #27262b; --nav-active-bg: #ebedf5;
   --nav-group-fg: #7253ed; --nav-item-py: 6px; --nav-item-px: 32px; --nav-radius: 0; --nav-active-weight: 600;
   --toc-w: 0px; --content-w: 736px; --gap: 32px; --hdr-h: 0px; --page-max: 1066px;
   --size: 16px; --lh: 1.6; --h1: 36px; --h1-weight: 300; --h2: 24px; --h2-weight: 500; --h3: 18px; --h3-weight: 500;
@@ -25,7 +25,7 @@
 [data-theme="dark"] .sidebar { background: #212024; }
 .aider-logo { display: flex; align-items: center; height: 60px; padding: 0 44px; font: 34px/1 "VT323", "Glass TTY VT220", monospace; color: #14b014; text-decoration: none; letter-spacing: 1px; border-bottom: 1px solid var(--border); margin-bottom: 30px; text-shadow: 0 0 1px #14b014; }
 .nav-top + .nav-top { margin-top: 0; }
-.nav-group-label { color: var(--nav-group-fg); font-weight: 400; font-size: 15px; padding: 6px 32px; }
+.nav-group-label { color: var(--nav-group-fg); font-weight: 400; font-size: 14px; padding: 6px 32px; }
 .nav-sub > a, .nav-sub > span { color: var(--nav-group-fg); }
 .nav-sub .caret { color: var(--nav-group-fg); transform: rotate(90deg); }
 details[open] > .nav-sub .caret { transform: rotate(-90deg); }
@@ -63,3 +63,9 @@ details .nav-link, .nav-group .nav-group .nav-link, .nav-l1 .nav-link { color: v
 .pager a { border-radius: 4px; }
 @media (max-width: 860px) { .aider-bar .menu-btn { display: block; } }
 .lead { display: none; }
+
+/* the official logo (scripts/brand.py) */
+.aider-logo .brand-logo { --logo-h: 30px; }
+
+/* the home page list: descriptions in the body colour, as the original */
+.prose .child-desc { color: inherit; font-size: .9em; }

@@ -67,3 +67,6 @@
 [data-theme="dark"] .toc li a.active { border-left-color: #fff; color: #fff; }
 .copy-page { display: inline-block; margin-top: 16px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 4px 10px; font-size: 12px; color: #181818; text-decoration: none; }
 [data-theme="dark"] .copy-page { color: #fff; border-color: #333; }
+
+/* the official logo (scripts/brand.py) */
+.brand-logo { --logo-h: 24px; margin-right: 10px; }

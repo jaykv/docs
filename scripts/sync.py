@@ -191,7 +191,7 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
 
 # bump when html_to_markdown changes: pages converted by an older version are
 # fetched again in full (no 304 shortcut) so they pick up the new conversion
-CONVERTER = 6
+CONVERTER = 7
 
 
 def html_to_markdown(html: str, url: str) -> str:
@@ -230,10 +230,22 @@ def html_to_markdown(html: str, url: str) -> str:
         a.unwrap()
     # callouts -> GitHub alerts ("> [!NOTE]"): mark start and end, quote every
     # line of what markdownify makes of the content afterwards
-    for c in node.select("[role=note], [class*=callout], [class*=admonition], [class*=Callout]"):
+    # Fumadocs' box carries no role or callout class, only a style that sets
+    # --callout-color; its colour bar and icon do carry that variable in their
+    # classes ("bg-(--callout-color)/50"), so those never count as the box
+    def own_callout_class(el):
+        return any(("callout" in k or "admonition" in k) and "--callout" not in k
+                   for k in (x.lower() for x in el.get("class") or []))
+    boxes = node.select("[role=note], [style*='--callout-color'], [class*=callout], "
+                        "[class*=admonition], [class*=Callout]")
+    for c in boxes:
         if c.find_parent(attrs={"data-hd-callout": True}):
             continue
-        cls = " ".join(c.get("class") or []).lower() + " " + (c.get("data-type") or "").lower()
+        if c.get("role") != "note" and "--callout-color" not in (c.get("style") or "") \
+                and not own_callout_class(c):
+            continue
+        cls = " ".join(c.get("class") or []).lower() + " " + (c.get("data-type") or "").lower() \
+            + " " + re.sub(r"--callout-color", "", (c.get("style") or "").lower())
         kind = next((k for k in ("warning", "danger", "error", "tip", "success", "info", "note")
                      if k in cls), "note")
         if kind == "note" and c.select_one("svg.lucide-circle-check, svg.lucide-check, [class*=success]"):
@@ -436,6 +448,65 @@ def html_fills(src: dict, files: list[dict], out: Path, old_fills: dict) -> dict
     return fills
 
 
+# --------------------------------------------------------------------------
+# html_anchors: Markdown twins keep a heading's text but not the id the site
+# gives it (Mintlify's custom heading ids and the `<span id>` aliases it puts
+# before a heading), so links like `permission-modes#eliminate-prompts-with-auto-mode`
+# would land at the top of the page. For each page we read the rendered HTML
+# once per change of its Markdown and store, per heading, the ids that point
+# at it in mirror/<slug>/_anchors.json; the site build adds them to our headings.
+# --------------------------------------------------------------------------
+
+def heading_anchors(text: str) -> list[list]:
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(text, "lxml")
+    root = soup.find("main") or soup.find("article") or soup
+    out = []
+    for h in root.find_all(re.compile(r"^h[1-6]$")):
+        ids = [h["id"]] if h.get("id") else []
+        sib = h.previous_sibling
+        while sib is not None and (getattr(sib, "name", None) in ("span", "a", "div") or not str(sib).strip()):
+            if getattr(sib, "name", None):
+                if sib.get_text(strip=True) or not sib.get("id"):
+                    break
+                ids.append(sib["id"])
+            sib = sib.previous_sibling
+        for a in h.find_all(id=True):          # an anchor inside the heading
+            ids.append(a["id"])
+        title = h.get_text(" ", strip=True)
+        ids = [i for i in ids if not re.match(r"^(_?R_|:r|page-title$)", i)]   # React/layout ids
+        if ids and title:
+            out.append([title, sorted(set(ids))])
+    return out
+
+
+def html_anchors(src: dict, files: list[dict], old: dict) -> dict:
+    if not src.get("html_anchors"):
+        return {}
+    todo, result = [], {}
+    for f in files:
+        prev = old.get(f["path"])
+        if prev and prev.get("sha256") == f["sha256"]:
+            result[f["path"]] = prev
+        else:
+            todo.append(f)
+
+    def work(f):
+        r = get(re.sub(r"\.md(?=$|\?)", "", f.get("source") or f["url"]))
+        return f, (heading_anchors(r.text) if r is not None and r.status_code == 200 else None)
+
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        for f, anchors in pool.map(work, todo):
+            if anchors is not None:
+                result[f["path"]] = {"sha256": f["sha256"], "anchors": anchors}
+            elif f["path"] in old:
+                result[f["path"]] = old[f["path"]]
+    if todo:
+        log(f"   html_anchors: {len(todo)} page(s) read, {len(result)} known")
+    return result
+
+
 def nav_extras(dest: Path, listed: set[str]) -> list[dict]:
     """Pages the official sidebar links to that llms.txt leaves out."""
     navp = dest / "_nav.json"
@@ -580,6 +651,15 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     fills = html_fills(src, files, out, old_fills)
     if fills:
         (out / "_fills.json").write_text(json.dumps(fills, indent=1, sort_keys=True) + "\n")
+    old_anchors = {}
+    if (dest / "_anchors.json").exists():
+        try:
+            old_anchors = json.loads((dest / "_anchors.json").read_text())
+        except ValueError:
+            pass
+    anchors = html_anchors(src, files, old_anchors)
+    if anchors:
+        (out / "_anchors.json").write_text(json.dumps(anchors, indent=0, sort_keys=True) + "\n")
     return result
 
 
@@ -708,12 +788,14 @@ def sync_one(slug: str, src: dict) -> bool:
         "files": result["files"],
     }
     (tmp / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    # the sidebar copy (navscrape.mjs) and saved images (media.py) aren't ours: keep them
-    for keep in ("_nav.json", "_media.json"):
+    # the sidebar copy (navscrape.mjs), saved images (media.py) and the favicon
+    # and logo (brand.py) aren't ours: keep them
+    for keep in ("_nav.json", "_media.json", "_brand.json"):
         if (dest / keep).exists():
             shutil.copy2(dest / keep, tmp / keep)
-    if (dest / "_media").is_dir() and not (tmp / "_media").exists():
-        shutil.copytree(dest / "_media", tmp / "_media")
+    for keep in ("_media", "_brand"):
+        if (dest / keep).is_dir() and not (tmp / keep).exists():
+            shutil.copytree(dest / keep, tmp / keep)
     shutil.rmtree(dest, ignore_errors=True)
     tmp.rename(dest)
     log(f"   ok {slug}: {manifest['pages']} pages"
