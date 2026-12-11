@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T06:30:46+00:00",
-  "content_hash": "68d5c8b317179173857e9c009b9d6cfcff5e86c475bd3a867a26bff8acacbfd5",
-  "pages": 215,
+  "updated": "2026-12-11T06:53:29+00:00",
+  "content_hash": "c232da35e421e4e7997805f8dac6df0cf8f35f38154e318ee57d1f61aefb2588",
+  "pages": 243,
   "failed": [
     "https://learn.chatgpt.com/resources.md",
     "https://learn.chatgpt.com/videos.md"
@@ -2337,6 +2337,343 @@
       "source": "https://learn.chatgpt.com/docs/hipaa-configuration.md",
       "converted_from_html": false,
       "sha256": "308f6e3b696f18652844284725cfe649f0ac63287e2d81ac728a02683a03466f"
+    },
+    {
+      "path": "learn/use-cases/all.md",
+      "title": "Browse all use cases",
+      "url": "https://learn.chatgpt.com/use-cases/all",
+      "section": [
+        "Start here"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/all",
+      "converted_from_html": true,
+      "converter": 4,
+      "tab": "Use cases",
+      "sha256": "7122a6aa4042c2d269c1bb3271dd1a0102c88292715b62d7026855120c43569c"
+    },
+    {
+      "path": "learn/use-cases/fill-out-an-expense-report.md",
+      "title": "Fill out an expense report",
+      "url": "https://learn.chatgpt.com/use-cases/fill-out-an-expense-report",
+      "section": [
+        "Start here"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/fill-out-an-expense-report.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "271a93ab462ca2c995ba0382bb2c595e52f623dcf91d6ea8136eb87aac7e9606"
+    },
+    {
+      "path": "learn/use-cases/make-a-custom-flyer.md",
+      "title": "Make a custom flyer",
+      "url": "https://learn.chatgpt.com/use-cases/make-a-custom-flyer",
+      "section": [
+        "Start here"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/make-a-custom-flyer.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "84aa160c59fb317c31469e6c684bb4d1634d8fdfb2d86c3421e1bf0cc462a8eb"
+    },
+    {
+      "path": "learn/use-cases/generate-slide-decks.md",
+      "title": "Create or revise a slide deck",
+      "url": "https://learn.chatgpt.com/use-cases/generate-slide-decks",
+      "section": [
+        "Start here"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/generate-slide-decks.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "5abd82a1e4fc59fcac7ac34d9aab97bb8a730ee1c4b3b9f6db353fb3b719d30a"
+    },
+    {
+      "path": "learn/use-cases/consolidate-spreadsheets.md",
+      "title": "Consolidate spreadsheets",
+      "url": "https://learn.chatgpt.com/use-cases/consolidate-spreadsheets",
+      "section": [
+        "Analyze data"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/consolidate-spreadsheets.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "978d6bcfba70e62abc09bcc7d69b11f8b77db0ce6e4b4b484eedb3221d63cc4d"
+    },
+    {
+      "path": "learn/use-cases/datasets-and-reports.md",
+      "title": "Analyze datasets and ship reports",
+      "url": "https://learn.chatgpt.com/use-cases/datasets-and-reports",
+      "section": [
+        "Analyze data"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/datasets-and-reports.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "40b34054dacb0ef6cc7924cb4b03be79102c4c6e499d9732f7cb16e6822a7c6f"
+    },
+    {
+      "path": "learn/use-cases/analyze-data-export.md",
+      "title": "Build a dashboard that stays up to date",
+      "url": "https://learn.chatgpt.com/use-cases/analyze-data-export",
+      "section": [
+        "Analyze data"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/analyze-data-export.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "c5166596291b9ecc5e6fdbf92e631b89639e1f9d00e91114229aa4e6270fa4cf"
+    },
+    {
+      "path": "learn/use-cases/weekly-work-summary.md",
+      "title": "Write a weekly work summary",
+      "url": "https://learn.chatgpt.com/use-cases/weekly-work-summary",
+      "section": [
+        "Write and present"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/weekly-work-summary.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "797bc2bce90c2fd26cd4c2678ce4a7f47152c3ce6cb732bd1bca8ea53999c28f"
+    },
+    {
+      "path": "learn/use-cases/research-to-decision-memo.md",
+      "title": "Turn research into a decision memo",
+      "url": "https://learn.chatgpt.com/use-cases/research-to-decision-memo",
+      "section": [
+        "Write and present"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/research-to-decision-memo.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "f253a4cec4ba872b158b3b6a6cef96eb3b82db326067e72a9af503f390271dcc"
+    },
+    {
+      "path": "learn/use-cases/cfo-board-reporting-pack.md",
+      "title": "Prepare a leadership reporting pack",
+      "url": "https://learn.chatgpt.com/use-cases/cfo-board-reporting-pack",
+      "section": [
+        "Write and present"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/cfo-board-reporting-pack.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "8058d145617c9cac1e9044a946d3e1e28fce05ab846b22090d61fe07e6180527"
+    },
+    {
+      "path": "learn/use-cases/meeting-prep-briefs.md",
+      "title": "Prepare meeting briefs",
+      "url": "https://learn.chatgpt.com/use-cases/meeting-prep-briefs",
+      "section": [
+        "Plan and coordinate"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/meeting-prep-briefs.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "9c8902346880bb80912c00697d2353be9ab003fca97fce0f32ed28975a415a70"
+    },
+    {
+      "path": "learn/use-cases/event-launch-playbooks.md",
+      "title": "Run event playbooks",
+      "url": "https://learn.chatgpt.com/use-cases/event-launch-playbooks",
+      "section": [
+        "Plan and coordinate"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/event-launch-playbooks.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "305f161f538d855b31eb6947a322eca561a54f76d96f00865d2f4d87c785edf3"
+    },
+    {
+      "path": "learn/use-cases/project-teammate.md",
+      "title": "Set up a project teammate",
+      "url": "https://learn.chatgpt.com/use-cases/project-teammate",
+      "section": [
+        "Plan and coordinate"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/project-teammate.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "189405936d051f8e576898e715130a971b6bbc47e8e59e4876a99d8c59ddc0cc"
+    },
+    {
+      "path": "learn/use-cases/manage-your-inbox.md",
+      "title": "Get your email to inbox zero",
+      "url": "https://learn.chatgpt.com/use-cases/manage-your-inbox",
+      "section": [
+        "Manage everyday tasks"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/manage-your-inbox.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "34d8352ddb7b5d55caf1609529a596ecfb07db44b1024f24ad962e345ff9d15d"
+    },
+    {
+      "path": "learn/use-cases/complete-tasks-from-messages.md",
+      "title": "Complete tasks from messages",
+      "url": "https://learn.chatgpt.com/use-cases/complete-tasks-from-messages",
+      "section": [
+        "Manage everyday tasks"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/complete-tasks-from-messages.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "40e33ef7f7d24b95a689756f4ad7233574ab7774b63282fa5587160d9755b0ea"
+    },
+    {
+      "path": "learn/use-cases/track-bills-subscriptions-and-spending.md",
+      "title": "Track bills, subscriptions, and spending",
+      "url": "https://learn.chatgpt.com/use-cases/track-bills-subscriptions-and-spending",
+      "section": [
+        "Manage everyday tasks"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/track-bills-subscriptions-and-spending.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "608f6363b4b16011de929c256bfcc34a00c8135fcfa04b5a8afe2dee3d5086aa"
+    },
+    {
+      "path": "learn/use-cases/collections/productivity-and-collaboration.md",
+      "title": "Productivity & Collaboration Coordinate work across plugins, data, and teams.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/productivity-and-collaboration",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/productivity-and-collaboration.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "5014e70bfcb3b0ac2d8267de0d62ddf0e2b30ec5ed24edb0a3ce839b753d2640"
+    },
+    {
+      "path": "learn/use-cases/collections/business-operations.md",
+      "title": "Business Operations Turn initiative context and metrics into decision-ready work.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/business-operations",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/business-operations.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "4bff6f5bf3e3c0261424de9fd6a89c1947c02bf345479c0544fd1e65a176554b"
+    },
+    {
+      "path": "learn/use-cases/collections/data-science.md",
+      "title": "Data Science Ask questions about your data, investigate what changed, and share the findings with your team.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/data-science",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/data-science.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "d170b84ff59f680d286261e222b56c209b27019524197d57e9e693c53930e7ed"
+    },
+    {
+      "path": "learn/use-cases/collections/web-development.md",
+      "title": "Web development Build responsive UI from designs and prompts.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/web-development",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/web-development.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "a00fef7efd973f0107cb7192f20eb2b6e78a27292be1ff9a12dd69d13dc7f512"
+    },
+    {
+      "path": "learn/use-cases/collections/game-development.md",
+      "title": "Game development Prototype loops, UI, and gameplay faster.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/game-development",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/game-development.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "f1a2490b570f6be6ee84f60d23220bd7014a9d33789d0f5cca7593380c5d6f41"
+    },
+    {
+      "path": "learn/use-cases/collections/native-development.md",
+      "title": "Native development Build and debug iOS and macOS apps.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/native-development",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/native-development.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "a0f30d17dff04b329af486a590c35e203ff1cd7e65269e1f8feace1e540a3b30"
+    },
+    {
+      "path": "learn/use-cases/collections/production-systems.md",
+      "title": "Production systems Navigate, refactor, and review real codebases.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/production-systems",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/production-systems.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "7b6b14d5c228b865904a30b4afe6d516d95666f721814902f269f690a4bcc917"
+    },
+    {
+      "path": "learn/use-cases/collections/security.md",
+      "title": "Security Cybersecurity guides for finding and fixing vulnerabilities in your code.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/security",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/security.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "28c8b40cbaacfec0df858441b7b4abcbaf364cce3564978dcb1f23298352f537"
+    },
+    {
+      "path": "learn/use-cases/collections/finance.md",
+      "title": "Finance Build, review, and report from financial models and operating data.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/finance",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/finance.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "3002507322a4566e37a59c9879cf8135665c960fb61a61f98aabfd589da13140"
+    },
+    {
+      "path": "learn/use-cases/collections/sales.md",
+      "title": "Sales Turn account context and deal signals into pipeline actions.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/sales",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/sales.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "7e352ae8c1ce0a313f31475efebf7463d3a097ba3413db0f56d6ca076293820e"
+    },
+    {
+      "path": "learn/use-cases/collections/life-sciences.md",
+      "title": "Life Sciences Use GPT-Rosalind to accelerate scientific research and drug discovery.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/life-sciences",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/life-sciences.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "204dad20272bcbf3d1571773913ffe832e7793c11ed087410873a179b6aa93c7"
+    },
+    {
+      "path": "learn/use-cases/collections/education.md",
+      "title": "Education Turn teaching, learning, and academic work into review-ready artifacts.",
+      "url": "https://learn.chatgpt.com/use-cases/collections/education",
+      "section": [
+        "Collections"
+      ],
+      "source": "https://learn.chatgpt.com/use-cases/collections/education.md",
+      "converted_from_html": false,
+      "tab": "Use cases",
+      "sha256": "75a83b23a4c3d3700a27239bf891a7f497d70d85eefe0b9bad1cf62153b92ab1"
     },
     {
       "path": "learn/guides/build-ai-native-engineering-team.md",

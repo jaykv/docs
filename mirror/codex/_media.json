@@ -1,5 +1,10 @@
 {
  "files": {
+  "https://developers.openai.com/codex/use-cases/book-swap-flyer-example.webp": {
+   "file": "_media/618f644b4a7c3e81137c.webp",
+   "bytes": 98516,
+   "type": "image/webp"
+  },
   "https://developers.openai.com/images/codex/amazon-bedrock/cli-credential-options.webp": {
    "file": "_media/3838496432460193ea8e.webp",
    "bytes": 14424,
@@ -228,6 +233,11 @@
   "https://developers.openai.com/images/codex/work-codex-analytics/use-cases-chart.webp": {
    "file": "_media/83400546c29540b45c29.webp",
    "bytes": 20864,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/training/data-agent/data-plugin.webp": {
+   "file": "_media/ce28296ae6217c4563a6.webp",
+   "bytes": 11810,
    "type": "image/webp"
   },
   "https://player.vimeo.com/api/player.js": {
