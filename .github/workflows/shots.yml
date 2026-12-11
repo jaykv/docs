@@ -59,8 +59,9 @@ jobs:
       - name: Install Playwright
         run: |
           npm init -y >/dev/null
-          npm i --no-save playwright@1.57.0 yaml@2
-          npx playwright install --with-deps chromium
+          npm i --no-save playwright@latest yaml@2
+          # the runner image ships Google Chrome; use it instead of a download
+          google-chrome --version
 
       - name: Screenshot
         env:

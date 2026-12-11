@@ -15,7 +15,7 @@ const cfg = YAML.parse(fs.readFileSync(cfgPath, 'utf8'));
 fs.mkdirSync(outDir, { recursive: true });
 const vp = cfg.viewport || { width: 1440, height: 900 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
 const ctx = await browser.newContext({
   viewport: vp,
   colorScheme: 'light',
