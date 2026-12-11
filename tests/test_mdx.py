@@ -28,6 +28,10 @@ CASES = [
     ("Intro.\n\nThis page covers safety,\n  approvals and\n  network access.\n\nNext.\n", "!!! info\n\n    This page covers safety,\n    approvals and\n    network access."),
     ('<ContentModeSwitch group="codex-surface" ids="app,cli">\n\nHi\n\n</ContentModeSwitch>\n',
      '=== "App / CLI"\n\n    Hi'),
+    ('Before.\n\n[Watch it](https://cdn.example.com/v.mp4)\n\nAfter.\n',
+     '<video class="hd-video" controls preload="metadata" playsinline src="https://cdn.example.com/v.mp4"></video>\n<p class="hd-video-link"><a href="https://cdn.example.com/v.mp4">Watch it</a></p>'),
+    ('<VideoPlayer\n  src="https://cdn.example.com/a.webm"\n  description="Meet it"\n  poster="/images/a.webp"\n  captionsSrc={caps}\n  autoplay={false}\n/>\n',
+     '<video class="hd-video" controls preload="metadata" playsinline src="https://cdn.example.com/a.webm" poster="/images/a.webp" title="Meet it"></video>'),
 ]
 
 

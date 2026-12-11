@@ -22,6 +22,11 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-total,
 body { margin: 0; background: var(--bg); color: var(--fg); font: var(--size)/var(--lh) var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--link); }
 img, video { max-width: 100%; height: auto; }
+/* pictures and videos read from the original rendered page (Codex screenshots, VideoPlayer) */
+.hd-pic { display: block; margin: 0 auto; border-radius: 8px; }
+.hd-pic-dark, [data-theme="dark"] .hd-pic-light { display: none; }
+[data-theme="dark"] .hd-pic-dark { display: block; }
+video.hd-video { display: block; width: 100%; margin: 1rem 0; border-radius: 8px; background: #000; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 100; background: var(--bg); padding: 8px; }
 kbd { font-family: var(--font); }

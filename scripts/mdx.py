@@ -5,7 +5,9 @@ Handles:
   * MDX: import/export lines, {/* comments */}
   * Mintlify: <Note> <Tip> <Warning> <Info> <Check> <Callout>, <Steps>/<Step>,
     <Tabs>/<Tab>, <CodeGroup>, Codex <ContentModeSwitch> (one tab per surface), <Accordion>, <Card>/<CardGroup>/<Columns>,
-    <Frame>, <ResponseField>/<ParamField>, fence `theme={null}` and titles
+    <Frame>, <ResponseField>/<ParamField>, fence `theme={null}` and titles,
+    Codex <VideoPlayer> and lines that are only a link to a video file (a
+    plain <video>, the link kept under it)
   * Starlight / Docusaurus: :::note[Title] ... :::, <Aside>, <TabItem>,
     <Admonition>
   * GitHub alerts: > [!NOTE]
@@ -47,6 +49,7 @@ IMPORT_RE = re.compile(r"^(import\s.+\sfrom\s.+|import\s+['\"].+['\"];?|export\s
 MDX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}", re.S)
 LIQUID_LINE_RE = re.compile(r"^\s*\{%-?.*-?%\}\s*$")
 VERSION_LINE_RE = re.compile(r"^\*\*(v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)\*\*$")
+VIDEO_LINK_LINE_RE = re.compile(r"^\[([^\]]*)\]\(\s*<?(https?://[^)\s>]+\.(?:mp4|webm|mov|m4v|ogv))>?\s*\)$", re.I)
 AGENT_INDEX_RE = re.compile(r"\A(?:>.*\n)*?>\s*#*\s*Documentation Index.*\n(?:>.*\n)*\s*", re.M)
 
 
@@ -276,6 +279,18 @@ def convert(text: str, title: str | None = None) -> str:
                 emit("</div>")
             else:
                 push(tag, False)
+        elif base == "VideoPlayer" and re.search(r"[/.]", a.get("src", "")):
+            # Codex: <VideoPlayer src="...mp4" poster="..." description="..." />
+            extra = ""
+            if re.search(r"[/.]", a.get("poster", "")):
+                extra += f' poster="{html_escape(a["poster"])}"'
+            if a.get("description"):
+                extra += f' title="{html_escape(a["description"]).replace(chr(34), "&quot;")}"'
+            out.append("")
+            emit(f'<video class="hd-video" controls preload="metadata" playsinline src="{html_escape(a["src"])}"{extra}></video>')
+            out.append("")
+            if not selfclose:
+                push(tag, False)
         elif base in ("Card", "LinkCard"):
             t = a.get("title", "")
             href = a.get("href", "")
@@ -461,6 +476,18 @@ def convert(text: str, title: str | None = None) -> str:
                     return
                 open_component(tag, attrs(a), rest, selfclose)
                 return
+
+        # a line that is only a link to a video file: the original page plays
+        # the video there (the Markdown twin keeps just the link), so we play
+        # it too and keep the link under it
+        vm_ = VIDEO_LINK_LINE_RE.match(s)
+        if vm_:
+            url = html_escape(vm_.group(2)).replace('"', "&quot;")
+            out.append("")
+            emit(f'<video class="hd-video" controls preload="metadata" playsinline src="{url}"></video>')
+            emit(f'<p class="hd-video-link"><a href="{url}">{html_escape(vm_.group(1))}</a></p>')
+            out.append("")
+            return
 
         # release notes that mark versions with a bold line ("**2.1.3**")
         # get real headings, so the TOC and search index stay per-version

@@ -152,6 +152,21 @@ def nav_tree(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list
     return tree
 
 
+def picture_html(pic: dict | None) -> str:
+    """<img> for a picture sync.py read from the rendered page: one per theme
+    when the page has a light and a dark version (fix_html swaps in the saved
+    copies)."""
+    if not pic or not pic.get("light"):
+        return ""
+    alt = html.escape(pic.get("alt") or "", quote=True)
+    light = html.escape(pic["light"], quote=True)
+    if not pic.get("dark") or pic["dark"] == pic["light"]:
+        return f'<img class="hd-pic" src="{light}" alt="{alt}">'
+    dark = html.escape(pic["dark"], quote=True)
+    return (f'<img class="hd-pic hd-pic-light" src="{light}" alt="{alt}">'
+            f'<img class="hd-pic hd-pic-dark" src="{dark}" alt="{alt}">')
+
+
 # --------------------------------------------------------------------------
 # html post-processing: links, images, code blocks
 # --------------------------------------------------------------------------
@@ -353,6 +368,11 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
     if src.get("html_fill"):
         alt = "|".join(re.escape(n) for n in src["html_fill"])
         fill_re = re.compile(rf"<(?:{alt})\b[^<]*?/>", re.S)
+    # components whose picture sync.py read from the rendered page (html_images)
+    pic_re = None
+    if src.get("html_images"):
+        alt = "|".join(re.escape(n) for n in src["html_images"])
+        pic_re = re.compile(rf"<(?:{alt})\b[^<]*?/>", re.S)
     doc_paths = sorted(
         p.relative_to(mdir).as_posix() for p in mdir.rglob("*")
         if p.is_file() and p.suffix.lower() in DOC_EXT and not p.name.startswith("_")
@@ -440,10 +460,15 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         raw = texts[rel]
         title = titles[rel]
         fm, _, _ = split_front_matter(raw)
-        if fill_re and rel in fills:
+        if fill_re and fills.get(rel, {}).get("tables"):
             tables = iter(fills[rel]["tables"])
             if len(fill_re.findall(raw)) == len(fills[rel]["tables"]):
                 raw = fill_re.sub(lambda m: "\n\n" + next(tables) + "\n\n", raw)
+        if pic_re and fills.get(rel, {}).get("images"):
+            pics = fills[rel]["images"]
+            if len(pic_re.findall(raw)) == len(pics):
+                it = iter(pics)
+                raw = pic_re.sub(lambda m: picture_html(next(it)) or m.group(0), raw)
         if "{{ page." in raw or "{% if page." in raw:
             raw = liquid_page(raw, fm)
         body = convert(raw, title=None)
@@ -1257,11 +1282,31 @@ def section_of(nav: list, key: str, slug: str) -> str:
 # site works wherever it is hosted, including with no internet)
 # --------------------------------------------------------------------------
 
+def plain_media(body: str) -> str:
+    """Our <video>/<img> lines (VideoPlayer, video links, html_images) back to
+    plain Markdown for the agent copies."""
+    un = html.unescape
+    # a video line followed by its kept link: the link says it all
+    body = re.sub(r'^[ \t]*<video class="hd-video"[^>]*></video>\n(?=[ \t]*<p class="hd-video-link">)', "", body, flags=re.M)
+    body = re.sub(r'<p class="hd-video-link"><a href="([^"]*)">(.*?)</a></p>',
+                  lambda m: f"[{un(m.group(2))}]({un(m.group(1))})", body)
+
+    def video(m):
+        src_ = re.search(r'\bsrc="([^"]*)"', m.group(0))
+        t = re.search(r'\btitle="([^"]*)"', m.group(0))
+        return f"[{un(t.group(1)) if t else 'Video'}]({un(src_.group(1))})" if src_ else ""
+    body = re.sub(r'<video class="hd-video"[^>]*></video>', video, body)
+    body = re.sub(r'<img class="hd-pic hd-pic-dark"[^>]*>', "", body)
+    body = re.sub(r'<img class="hd-pic(?: hd-pic-light)?" src="([^"]*)" alt="([^"]*)">',
+                  lambda m: f"![{un(m.group(2))}]({un(m.group(1))})", body)
+    return body
+
+
 def page_markdown(title: str, desc: str, body: str, upstream: str, harness: str) -> str:
     head = f"# {title}\n\n"
     if desc:
         head += f"> {desc}\n\n"
-    body = re.sub(r"\A\s+", "", body)
+    body = re.sub(r"\A\s+", "", plain_media(body))
     return head + body.rstrip() + f"\n\n---\nMirrored from the {harness} docs. Original: {upstream}\n"
 
 
