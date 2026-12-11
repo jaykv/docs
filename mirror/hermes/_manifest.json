@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T05:43:06+00:00",
-  "content_hash": "9f2f2e9a234cf2b75db7e42b10497a947c7a1067e61dc694d938f094bf53d470",
+  "updated": "2026-12-11T05:48:15+00:00",
+  "content_hash": "c9fc20da04ea9864ecc0cadbe31f52123ffbec312883601efa7456ba5758b737",
   "pages": 440,
   "failed": [],
   "files": [
@@ -114,7 +114,7 @@
       "source": "https://hermesagent.com/docs/user-guide/cli",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "895564de77d170a30301b5a559d18c9abef6729e30c9b94f835b25545e7be99f"
+      "sha256": "f210ab9fc32024581de1b82c3378943a5f93473be17af6215950e369c4b28e19"
     },
     {
       "path": "user-guide/tui.md",
@@ -258,7 +258,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "decab2e731aca9e0332e5d2147b33b4240379ec722dfa852c1ab31dde165b491"
+      "sha256": "0bc6618305ec42db2f73b3037d6234b2d1d37ce867e19bd4844245e918033ab0"
     },
     {
       "path": "user-guide/egress.md",
@@ -342,7 +342,7 @@
       "source": "https://hermesagent.com/docs/user-guide/multi-connection-desktop",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "a0b4f5d07667bf7bc864966ff9dbd8eb2048ac2cb3d957d91217f73c61b52c73"
+      "sha256": "03d085837be80e5654f302d7adb6599b7e2f07864e4bbd49caef07c831cf1cb9"
     },
     {
       "path": "user-guide/multi-profile-gateways.md",
@@ -990,7 +990,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/kanban",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "eb482bcc3237b6ab51e2ce97efd3f9b81b156dc47123a2259aafaecb718d825a"
+      "sha256": "075668fda85d9d195440e41fe6c8a39a8376a184194586fef27f6e68c3abe57e"
     },
     {
       "path": "user-guide/features/kanban-tutorial.md",
@@ -2418,7 +2418,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "b374817e89e629971eca3a1d852c7fb59ce4c860fd15fa78eca0e31f6a9909d8"
+      "sha256": "fe37f93e400b50f8b46c3864c659f8c3f69c30ce118c6b5b4a595bd3265cda60"
     },
     {
       "path": "developer-guide/egress-internals.md",
@@ -2718,7 +2718,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/relay-shared-metrics",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "facf91d4d2675c1a06e5a697841c0e424b1e0db8e458f1afee7a0974535aca30"
+      "sha256": "68c01020669a0bf2beef5c286000f0679c6aa76cde86c6f7d3adc19e54b32585"
     },
     {
       "path": "developer-guide/secret-source-plugin.md",
