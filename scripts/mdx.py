@@ -45,6 +45,10 @@ VERSION_LINE_RE = re.compile(r"^\*\*(v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)\*\*$")
 AGENT_INDEX_RE = re.compile(r"\A(?:>.*\n)*?>\s*#*\s*Documentation Index.*\n(?:>.*\n)*\s*", re.M)
 
 
+def html_escape(t: str) -> str:
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def attrs(s: str) -> dict[str, str]:
     out = {}
     for m in ATTR_RE.finditer(s or ""):
@@ -178,9 +182,11 @@ def convert(text: str, title: str | None = None) -> str:
                 n = parent.counter
             t = a.get("title", "")
             out.append("")
-            emit(f"**{n}. {t}**" if t else f"**Step {n}**")
+            emit(f'<div class="step" markdown="1"><div class="step-title"><span class="step-num">{n}</span>{html_escape(t)}</div>')
             out.append("")
-            if not selfclose:
+            if selfclose:
+                emit("</div>")
+            else:
                 push(tag, False)
         elif base in ("Card", "LinkCard"):
             t = a.get("title", "")
@@ -315,8 +321,12 @@ def convert(text: str, title: str | None = None) -> str:
                 return
             cm = CLOSE_RE.match(s)
             if cm:
+                was_step = any(f.tag == cm.group(1) for f in stack) and cm.group(1).split(".")[-1] == "Step"
                 pop(cm.group(1))
                 out.append("")
+                if was_step:
+                    emit("</div>")
+                    out.append("")
                 if cm.group(2):
                     handle(cm.group(2))
                 return

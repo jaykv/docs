@@ -160,6 +160,22 @@ def html_to_markdown(html: str, url: str) -> str:
         bad.decompose()
     for h in node.select("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#'], h4 a[href^='#']"):
         h.unwrap()
+    # callouts -> GitHub alerts ("> [!NOTE]"), which the site renders as callouts
+    for c in node.select("[role=note], [class*=callout], [class*=admonition], [class*=Callout]"):
+        if c.find_parent(attrs={"data-hd-callout": True}):
+            continue
+        cls = " ".join(c.get("class") or []).lower() + " " + (c.get("data-type") or "").lower()
+        kind = next((k for k in ("warning", "danger", "error", "tip", "success", "info", "note")
+                     if k in cls), "note")
+        kind = {"danger": "caution", "error": "caution", "success": "tip", "info": "note"}.get(kind, kind)
+        q = soup.new_tag("blockquote")
+        q["data-hd-callout"] = "1"
+        p0 = soup.new_tag("p")
+        p0.string = f"[!{kind.upper()}]"
+        q.append(p0)
+        for child in list(c.children):
+            q.append(child.extract())
+        c.replace_with(q)
     for pre in node.select("pre"):
         code = pre.find("code")
         lang = ""

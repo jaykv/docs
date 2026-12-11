@@ -12,7 +12,7 @@ CASES = [
     ("> [!NOTE]\n> Minimal.\n", "!!! note\n\n    Minimal."),
     ("<Tabs>\n<Tab title=\"A\">\nx\n</Tab>\n</Tabs>\n", '=== "A"\n\n    x'),
     ("<CodeGroup>\n```bash npm\nnpm i\n```\n</CodeGroup>\n", '=== "npm"\n\n    ```bash\n    npm i\n    ```'),
-    ("<Steps>\n<Step title=\"Go\">\nRun\n</Step>\n</Steps>\n", "**1. Go**\n\nRun"),
+    ("<Steps>\n<Step title=\"Go\">\nRun\n</Step>\n</Steps>\n", '<span class="step-num">1</span>Go</div>\n\nRun\n\n</div>'),
     ("```json {3}\nx\n```\n", '```json hl_lines="3"'),
     ("```python theme={null}\nx\n```\n", "```python\nx\n```"),
     ("import X from './x';\n\n# T\n", "# T"),

@@ -178,3 +178,12 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
   .search-btn { min-width: 0; }
   .search-btn .search-label, .search-btn .search-kbd, .hdr-link, .tabs { display: none; }
 }
+
+/* steps (Mintlify <Steps>) */
+.prose .step { position: relative; padding: 0 0 4px 40px; margin: 0 0 8px; }
+.prose .step::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: 0; width: 1px; background: var(--border); }
+.prose .step:last-of-type::before { display: none; }
+.prose .step-title { font-weight: 600; color: var(--heading); margin: 0 0 10px; line-height: 28px; }
+.prose .step-num { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--code-bg); border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--heading); }
+.prose .step-head { position: relative; display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--heading); margin: 28px 0 12px; line-height: 28px; }
+.prose .step-head .step-num { position: static; flex: none; }

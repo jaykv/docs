@@ -207,6 +207,19 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
         if img.name == "img":
             img["loading"] = "lazy"
 
+    # "**2. Do the thing**" on its own line = a step heading (Mintlify exports)
+    for p in soup.find_all("p"):
+        kids = [k for k in p.contents if not (isinstance(k, str) and not k.strip())]
+        if len(kids) == 1 and getattr(kids[0], "name", None) == "strong":
+            m = re.match(r"^(\d{1,2})\.\s+(.+)$", kids[0].get_text().strip())
+            if m:
+                div = soup.new_tag("div", attrs={"class": "step-head"})
+                num = soup.new_tag("span", attrs={"class": "step-num"})
+                num.string = m.group(1)
+                div.append(num)
+                div.append(m.group(2))
+                p.replace_with(div)
+
     # wrap tables for horizontal scroll
     for t in soup.find_all("table"):
         if t.parent and t.parent.name != "div" or "table-wrap" not in (t.parent.get("class") or []):
