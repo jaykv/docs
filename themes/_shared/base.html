@@ -9,15 +9,20 @@
 <link rel="canonical" href="{{ page.upstream | replace('.md', '') }}">
 <meta name="robots" content="noindex">
 <script>try{var m=localStorage.getItem('hd-mode-{{ site.slug }}');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
-{% for f in site.fonts or [] %}<link rel="stylesheet" href="{{ f }}">
-{% endfor %}
+{% if site.fonts_local %}<link rel="stylesheet" href="{{ theme_url }}fonts/fonts.css">
+{% endif %}
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">
+<link rel="help" type="text/plain" href="{{ root }}llms.txt" title="Index of these docs for AI agents">
 <link rel="stylesheet" href="{{ theme_url }}base.css">
 <link rel="stylesheet" href="{{ theme_url }}pyg.css">
 <link rel="stylesheet" href="{{ theme_url }}theme.css">
+<link rel="stylesheet" href="{{ top }}_hb/hbar.css">
+<link rel="icon" href="{{ top }}_hb/fav/{{ site.slug }}.svg" type="image/svg+xml">
 {% block head %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+{% include "hbar.html" %}
 {% block banner %}{% endblock %}
 {% block header %}
 <header class="hdr">
@@ -25,7 +30,7 @@
     <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
     <a class="brand" href="{{ home_href }}">{% block brand %}<span class="brand-name">{{ site.brand or site.name }}</span>{% endblock %}</a>
     {% block header_mid %}{{ navm.search_button(site) }}{% endblock %}
-    <div class="hdr-end">{% block header_end %}<a class="hdr-link" href="{{ site.homepage }}" target="_blank" rel="noopener">Official docs ↗</a>{{ navm.mode_toggle() }}{% endblock %}</div>
+    <div class="hdr-end">{% block header_end %}{{ navm.copy_page() }}{{ navm.mode_toggle() }}{% endblock %}</div>
   </div>
   {% block tabs %}
   {% if top_tabs %}
@@ -43,6 +48,7 @@
   <main class="main" id="content">
     {% block above_doc %}{% endblock %}
     <article class="doc" data-pagefind-body>
+      <span hidden data-pagefind-filter="Harness">{{ site.name }}</span><span hidden data-pagefind-meta="harness">{{ site.name }}</span>
       {% block page_head %}
       {% if page.section %}<div class="eyebrow">{{ page.section }}</div>{% endif %}
       <h1 class="title">{{ page.title }}</h1>
@@ -60,9 +66,9 @@
     {% endblock %}
     {% block footer %}
     <footer class="mirror-note" data-pagefind-ignore>
-      Unofficial mirror of the {{ site.name }} docs by {{ site.vendor }}.
-      <a href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">View this page on the official site ↗</a>
-      · <a href="{{ top }}">All harness docs</a>
+      Unofficial mirror of the {{ site.name }} docs by {{ site.vendor }}{% if site.synced %}, synced {{ site.synced }}{% endif %}.
+      <a href="index.md">This page as Markdown</a> · <a href="{{ root }}llms.txt">llms.txt</a>
+      <br>Original page: <a class="src-url" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">{{ page.upstream | replace('.md', '') }}</a> <button class="src-copy" type="button" data-copy-text="{{ page.upstream | replace('.md', '') }}">Copy</button>
     </footer>
     {% endblock %}
   </main>
@@ -78,12 +84,16 @@
 <div class="search-modal" data-search-modal hidden>
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel" role="dialog" aria-label="Search {{ site.name }} docs">
+    <div class="search-hint">
+      {% if hb and hb['items']|length > 1 %}<span class="scope" role="group" aria-label="Search in"><button type="button" data-scope="one">{{ site.name }}</button><button type="button" data-scope="all">All harnesses</button></span>{% endif %}
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
     <div id="pagefind-search"></div>
-    <div class="search-hint">Searching {{ site.name }} docs only · <kbd>Esc</kbd> to close</div>
   </div>
 </div>
-<script>window.HD={pagefind:"{{ root }}pagefind/",top:"{{ top }}",slug:"{{ site.slug }}"};</script>
+<script>window.HD={pagefind:"{{ root }}pagefind/",top:"{{ top }}",slug:"{{ site.slug }}",name:{{ site.name|tojson }},harnesses:{{ (hb['items']|map(attribute='slug')|list if hb else [])|tojson }}};</script>
 <script src="{{ theme_url }}site.js" defer></script>
+<script src="{{ top }}_hb/hbar.js" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

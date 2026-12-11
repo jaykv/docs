@@ -41,3 +41,9 @@
   <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
 </button>
 {%- endmacro %}
+
+{# Copies the page's Markdown source (written next to it as index.md) to the
+   clipboard, ready to paste into an agent; falls back to opening the file. #}
+{% macro copy_page(cls="hdr-link", label="Copy page") -%}
+<button class="{{ cls }} copy-md" type="button" data-copy-md="index.md" title="Copy this page as Markdown"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-copy-label>{{ label }}</span></button>
+{%- endmacro %}

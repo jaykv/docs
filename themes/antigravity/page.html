@@ -3,8 +3,7 @@
 {% block brand %}<span class="ag-mark" aria-hidden="true"></span><span class="brand-name">Antigravity</span><span class="brand-sub">Docs</span>{% endblock %}
 {% block header_mid %}{{ navm.search_button(site, "Search docs...", "⌘K") }}{% endblock %}
 {% block header_end %}
-<a class="pill" href="{{ top }}">All harness docs</a>
-<a class="pill dark" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">Open original ↗</a>
+{{ navm.copy_page("pill dark") }}
 {{ navm.mode_toggle() }}
 {% endblock %}
 {% block page_head %}

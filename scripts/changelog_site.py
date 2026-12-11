@@ -103,12 +103,140 @@ def nice_date(iso: str | None) -> str:
         return iso
 
 
-def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_css: str) -> int:
+def order_groups(versions: list[dict], first: list[str] | None) -> list[dict]:
+    """Products named in the changelog's group_order come first, in that order;
+    the rest keep the order they have on the source page."""
+    if not first or not any(v.get("group") for v in versions):
+        return versions
+    rank = {g: i for i, g in enumerate(first)}
+    seen: dict[str, int] = {}
+    for v in versions:
+        seen.setdefault(v.get("group") or "", len(seen))
+    return sorted(versions, key=lambda v: (rank.get(v.get("group") or "", len(rank)),
+                                           seen[v.get("group") or ""]))
+
+
+def gslug(g: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")
+
+
+def version_md(slug: str, name: str, v: dict, newer: dict | None, older: dict | None, source: dict) -> str:
+    """One release as a Markdown file with YAML front matter."""
+    def q(x):
+        return json.dumps(x, ensure_ascii=False)
+    fm = ["---", f"harness: {slug}", f"name: {q(name)}"]
+    if v.get("group"):
+        fm.append(f"product: {q(v['group'])}")
+    fm.append(f"version: {q(v['version'])}")
+    if v.get("date"):
+        fm.append(f"date: {v['date'][:10]}")
+    if v.get("title"):
+        fm.append(f"title: {q(v['title'])}")
+    fm.append(f"newer: {anchor(newer) + '.md' if newer else 'null'}")
+    fm.append(f"older: {anchor(older) + '.md' if older else 'null'}")
+    fm.append(f"html: ./#{anchor(v)}")
+    fm.append(f"source: {q(v.get('url') or source.get('url', ''))}")
+    fm.append("---")
+    head = f"# {v.get('group') or name} {v['version']}"
+    if v.get("title"):
+        head += f": {v['title']}"
+    body = (v.get("md") or "").strip() or "_No notes were published for this version._"
+    return "\n".join(fm) + "\n\n" + head + "\n\n" + body + "\n"
+
+
+def write_agent_files(dest: Path, slug: str, name: str, d: dict, versions: list[dict]) -> None:
+    """changelog/<slug>/: <anchor>.md per version, latest.md, versions.json,
+    llms.txt and llms-full.txt, so an agent can read any release as text."""
+    hd = dest / slug
+    groups: dict[str, list[dict]] = {}
+    for v in versions:
+        groups.setdefault(v.get("group") or "", []).append(v)
+    # newer/older run within one product, which is what an agent usually wants
+    nbr: dict[str, tuple] = {}
+    for g, vs in groups.items():
+        for i, v in enumerate(vs):
+            nbr[anchor(v)] = (vs[i - 1] if i else None, vs[i + 1] if i + 1 < len(vs) else None)
+    for v in versions:
+        newer, older = nbr[anchor(v)]
+        (hd / f"{anchor(v)}.md").write_text(version_md(slug, name, v, newer, older, d["source"]), encoding="utf-8")
+    latest = versions[0]
+    shutil.copyfile(hd / f"{anchor(latest)}.md", hd / "latest.md")
+    for g, vs in groups.items():
+        if g:
+            shutil.copyfile(hd / f"{anchor(vs[0])}.md", hd / f"{gslug(g)}-latest.md")
+    (hd / "versions.json").write_text(json.dumps({
+        "harness": slug, "name": name, "updated": d.get("updated"),
+        "versions": [{"version": v["version"], "product": v.get("group"), "date": v.get("date"),
+                      "title": v.get("title"), "md": f"{anchor(v)}.md", "html": f"./#{anchor(v)}"}
+                     for v in versions]}, indent=1, ensure_ascii=False), encoding="utf-8")
+    lines = [f"# {name} changelog", "",
+             f"> {len(versions)} releases of {name}" + (f" across {len(groups)} products" if len(groups) > 1 else "")
+             + ", newest first. Each release is a Markdown file with YAML front matter"
+             " (version, date, product, and the `newer`/`older` file names, so you can walk the history).", "",
+             "Quick links:",
+             f"- [Latest release]({'latest.md'})"]
+    for g, vs in groups.items():
+        if g:
+            lines.append(f"- [Latest {g}]({gslug(g)}-latest.md): {vs[0]['version']}")
+    lines += ["- [All versions as JSON](versions.json): version, product, date, title and file for each",
+              "- [Every release in one file](llms-full.txt)",
+              f"- [{name} docs](../../{slug}/llms.txt)",
+              "", "File names: `<product>-v<version>.md` for harnesses with several products,"
+              " otherwise `v<version>.md`, e.g. `" + anchor(latest) + ".md`.", ""]
+    for g, vs in groups.items():
+        if g:
+            lines += [f"## {g}", ""]
+        elif len(groups) > 1:
+            lines += ["## Other", ""]
+        else:
+            lines += ["## Releases", ""]
+        for v in vs:
+            bits = [x for x in (v.get("date", "") and v["date"][:10], v.get("title")) if x]
+            lines.append(f"- [{v['version']}]({anchor(v)}.md)" + (": " + " · ".join(bits) if bits else ""))
+        lines.append("")
+    (hd / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    (hd / "llms-full.txt").write_text("\n\n".join(
+        (hd / f"{anchor(v)}.md").read_text(encoding="utf-8") for v in versions), encoding="utf-8")
+
+
+def write_index_agent_files(dest: Path, harnesses: list[dict], recent: list[dict]) -> None:
+    lines = ["# Harness changelogs", "",
+             "> Release notes of every AI coding-agent harness in this mirror, as plain Markdown."
+             " All links are relative to this file.", "",
+             "How to navigate:",
+             "- `<harness>/llms.txt`: every release of one harness, newest first, grouped by product.",
+             "- `<harness>/latest.md`: its newest release. `<harness>/<product>-latest.md` for one product.",
+             "- `<harness>/<anchor>.md`: one release, e.g. `antigravity/antigravity-cli-v1.0.0.md`"
+             " or `claude-code/v2.1.0.md`. Its front matter names the `newer` and `older` files.",
+             "- `<harness>/versions.json`: the version list as JSON.",
+             "- `latest.md`: the newest release of every harness in one file.", "",
+             "## Harnesses", ""]
+    for h in harnesses:
+        lines.append(f"- [{h['name']}]({h['slug']}/llms.txt): {h['count']} releases, latest "
+                     f"[{h['latest']['version']}]({h['slug']}/{h['latest_id']}.md)"
+                     + (f" on {h['latest']['date'][:10]}" if h['latest'].get('date') else "")
+                     + (f"; products: {', '.join(h['groups'])}" if h["groups"] else ""))
+    lines += ["", "## Newest releases", ""]
+    for r in recent[:25]:
+        lines.append(f"- {r['date'][:10]} [{r['name']} {(r['group'] + ' ') if r.get('group') else ''}{r['version']}]"
+                     f"({r['slug']}/{r['id']}.md)" + (f": {r['title']}" if r.get("title") else ""))
+    (dest / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    parts = ["# Newest release of every harness", ""]
+    for h in harnesses:
+        parts.append(f"<!-- {h['slug']}/{h['latest_id']}.md -->")
+        parts.append((dest / h["slug"] / f"{h['latest_id']}.md").read_text(encoding="utf-8"))
+    (dest / "latest.md").write_text("\n".join(parts), encoding="utf-8")
+
+
+def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_css: str,
+                     hb_items: list | None = None) -> int:
     data = {}
     for slug, src in cfg.items():
         p = ROOT / "changelogs" / f"{slug}.json"
         if src.get("enabled", True) and src.get("changelog") and p.exists():
             data[slug] = json.loads(p.read_text(encoding="utf-8"))
+            data[slug]["versions"] = order_groups(data[slug]["versions"],
+                                                  (src.get("changelog") or {}).get("group_order"))
     if not data:
         return 0
     dest = out / "changelog"
@@ -116,7 +244,8 @@ def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_c
     dest.mkdir(parents=True)
     shutil.copytree(THEME / "assets", dest / "_assets")
     (dest / "_assets" / "pyg.css").write_text(pygments_css, encoding="utf-8")
-    env = Environment(loader=FileSystemLoader(str(THEME)), autoescape=select_autoescape(["html"]))
+    env = Environment(loader=FileSystemLoader([str(THEME), str(ROOT / "themes" / "_shared")]),
+                      autoescape=select_autoescape(["html"]))
     env.filters["nice"] = nice_date
     md = md_factory()
 
@@ -144,7 +273,8 @@ def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_c
     for r in recent:
         r["href"] = f"{r['slug']}/{page_dir(pages_of[r['slug']][r['id']])}#{r['id']}"
     (dest / "index.html").write_text(env.get_template("index.html").render(
-        harnesses=harnesses, recent=recent[:40], built=built_at, root="../", here=""), encoding="utf-8")
+        harnesses=harnesses, recent=recent[:40], built=built_at, root="../", here="",
+        hb={"base": "../", "mode": "changelog", "current": None, "items": hb_items or []}), encoding="utf-8")
 
     total = 0
     for slug, d in data.items():
@@ -180,8 +310,11 @@ def build_changelogs(out: Path, cfg: dict, built_at: str, md_factory, pygments_c
                 h=next(x for x in harnesses if x["slug"] == slug), harnesses=harnesses, src=src,
                 entries=entries, groups=groups, page=n, pages=len(pages), up=up,
                 root=up + "../",  # to out/changelog/
-                page_dir=page_dir, built=built_at, source=d["source"], updated=d.get("updated", "")),
+                page_dir=page_dir, built=built_at, source=d["source"], updated=d.get("updated", ""),
+                hb={"base": up + "../../", "mode": "changelog", "current": slug, "items": hb_items or []}),
                 encoding="utf-8")
             total += 1
+        write_agent_files(dest, slug, src["name"], d, versions)
+    write_index_agent_files(dest, harnesses, recent)
     return total
 

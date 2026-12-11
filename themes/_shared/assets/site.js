@@ -5,41 +5,72 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  // ---------- search (Pagefind, this harness only) ----------
+  // ---------- search (Pagefind: this harness, or every harness at once) ----------
   const modal = $('[data-search-modal]');
-  let loaded = false;
+  const others = (HD.harnesses || []).filter((h) => h !== HD.slug);
+  let scope = 'one';
+  try { if (localStorage.getItem('hd-search-scope') === 'all' && others.length) scope = 'all'; } catch (e) {}
+  let ui = null;
+  let script = null;
+  const abs = (u) => new URL(u, location.href).pathname;
+  function makeUI(keep) {
+    if (ui) { try { ui.destroy(); } catch (e) {} ui = null; }
+    $('#pagefind-search').innerHTML = '';
+    const all = scope === 'all';
+    if (modal) modal.dataset.scope = scope;
+    $$('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === scope)));
+    try {
+      ui = new window.PagefindUI({
+        element: '#pagefind-search',
+        bundlePath: abs(HD.pagefind),
+        baseUrl: abs(HD.top || '/'),
+        mergeIndex: all ? others.map((h) => ({ bundlePath: abs((HD.top || '/') + h + '/pagefind/') })) : [],
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        autofocus: true,
+        translations: { placeholder: all ? 'Search all harness docs' : 'Search ' + (HD.name || 'docs') },
+        // in "all harnesses" mode, say which harness each result is from
+        processResult: (r) => {
+          if (all && r.meta && r.meta.harness && r.meta.title) r.meta.title = r.meta.harness + ' · ' + r.meta.title;
+          return r;
+        },
+      });
+      if (keep) {
+        ui.triggerSearch(keep);
+        const i = $('#pagefind-search input');
+        if (i) { i.value = keep; i.focus(); }
+      }
+    } catch (e) { console.warn(e); }
+  }
   function loadPagefind() {
-    if (loaded) return Promise.resolve();
-    loaded = true;
-    return new Promise((resolve) => {
+    if (script) return script;
+    script = new Promise((resolve) => {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = HD.pagefind + 'pagefind-ui.css';
       document.head.appendChild(css);
       const s = document.createElement('script');
       s.src = HD.pagefind + 'pagefind-ui.js';
-      s.onload = () => {
-        try {
-          new window.PagefindUI({
-            element: '#pagefind-search',
-            bundlePath: new URL(HD.pagefind, location.href).pathname,
-            baseUrl: new URL(HD.top || '/', location.href).pathname,
-            showSubResults: true,
-            showImages: false,
-            resetStyles: false,
-            autofocus: true,
-            translations: { placeholder: 'Search ' + (document.title.split(/ [-|] /).pop() || 'docs') },
-          });
-        } catch (e) { console.warn(e); }
-        resolve();
-      };
+      s.onload = () => { makeUI(); resolve(); };
       s.onerror = () => {
         $('#pagefind-search').innerHTML = '<p class="search-off">Search index not built (run pagefind).</p>';
         resolve();
       };
       document.head.appendChild(s);
     });
+    return script;
   }
+  $$('[data-scope]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.scope === scope) return;
+    scope = b.dataset.scope;
+    try { localStorage.setItem('hd-search-scope', scope); } catch (e) {}
+    const i = $('#pagefind-search input');
+    if (window.PagefindUI) makeUI(i ? i.value : '');
+  }));
+  if (modal) modal.dataset.scope = scope;
+  $$('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === scope)));
+  // Alt+click a result in "all" search keeps working like any link; nothing else needed.
   function openSearch() {
     if (!modal) return;
     modal.hidden = false;
@@ -55,6 +86,13 @@
     document.documentElement.classList.remove('search-open');
   }
   $$('[data-search]').forEach((b) => b.addEventListener('click', openSearch));
+  if (/[?&]q=/.test(location.search)) {
+    // ?q=... opens search straight away (the landing page's search box sends you here)
+    const q = new URLSearchParams(location.search).get('q') || '';
+    if (new URLSearchParams(location.search).get('scope') === 'all' && others.length) scope = 'all';
+    openSearch();
+    loadPagefind().then(() => { if (q && ui) { ui.triggerSearch(q); const i = $('#pagefind-search input'); if (i) i.value = q; } });
+  }
   $$('[data-search-close]').forEach((b) => b.addEventListener('click', closeSearch));
   document.addEventListener('keydown', (e) => {
     const typing = /input|textarea|select/i.test((e.target || {}).tagName || '');
@@ -138,4 +176,27 @@
     map.forEach((_, el) => obs.observe(el));
     if (tocLinks[0]) setActive(tocLinks[0]);
   }
+
+  // ---------- "Copy page": the page's Markdown, for pasting into an agent ----------
+  $$('[data-copy-md]').forEach((b) => b.addEventListener('click', async () => {
+    const label = b.querySelector('[data-copy-label]');
+    const was = label ? label.textContent : '';
+    const say = (t) => { if (label) { label.textContent = t; setTimeout(() => { label.textContent = was; }, 1600); } };
+    try {
+      const r = await fetch(b.dataset.copyMd);
+      if (!r.ok) throw new Error(r.status);
+      await navigator.clipboard.writeText(await r.text());
+      say(was === was.toUpperCase() ? 'COPIED' : 'Copied');
+    } catch (e) {
+      location.href = b.dataset.copyMd;   // file:// or no clipboard: just show the Markdown
+    }
+  }));
+
+  // ---------- the original page's address (footer): copy it ----------
+  $$('[data-copy-text]').forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.copyText;
+    const done = () => { const w = b.textContent; b.textContent = 'Copied'; setTimeout(() => { b.textContent = w; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
+  }));
+
 })();

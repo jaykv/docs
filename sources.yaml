@@ -34,7 +34,8 @@
 #                 kind: github_file      repo, path, version_re, release_dates
 #                 kind: mirror           page (a file in mirror/<slug>/), version_re
 #               version_re matches the line that starts a version (named groups
-#               version, date, title, sub); group_re starts a product's section.
+#               version, date, title, sub); group_re starts a product's section;
+#               group_order lists products to show first.
 #
 # Pages the official sidebar links to (mirror/<slug>/_nav.json) are mirrored
 # too, when they match `include`, even if llms.txt doesn't list them.
@@ -106,6 +107,7 @@ harnesses:
       sub_format: '{sub} extension'
       date_next_line: true
       title_first_heading: true
+      group_order: [Antigravity CLI]     # products listed here come first on the page
 
   opencode:
     name: OpenCode
