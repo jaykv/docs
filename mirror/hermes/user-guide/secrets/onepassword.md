@@ -170,13 +170,3 @@ Successful, complete pulls are cached in-process and on disk at `<hermes_home>/o
 - **CI/CD** where an existing secrets-injection mechanism is already wired up — pick one path, not two.
 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or anywhere you want centralized rotation and revocation across multiple Hermes installations.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
-
-[Bitwarden Secrets Manager](/docs/user-guide/secrets/bitwarden)
-
-Previous Page
-
-[Egress proxy](/docs/user-guide/egress)
-
-Next Page

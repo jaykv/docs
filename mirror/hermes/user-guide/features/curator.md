@@ -27,7 +27,7 @@ If both are true, it spawns a background fork of `AIAgent` — the same pattern 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > First-run behavior
 >
@@ -94,7 +94,7 @@ Leaving `provider: auto` (the default) routes the review pass through whatever y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Legacy config
 >
@@ -201,8 +201,6 @@ Leaving `provider: auto` (the default) routes the review pass through whatever y
 >   archive_ttl_days: 180   # 0 (default) = never purge
 > ```
 >
->
->
 > ```
 > hermes curator purge --dry-run   # preview what would be deleted
 > hermes curator purge             # delete archives older than the TTL (with confirmation)
@@ -302,7 +300,7 @@ modified, so `hermes update` / `hermes skills update` stop overwriting it.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > `created_by` is a policy flag, not a provenance claim
 >
@@ -473,13 +471,3 @@ The curator also refuses to run if `min_idle_hours` hasn't elapsed, so on an act
 - [Memory](/docs/user-guide/features/memory) — a parallel background review that maintains long-term memory
 - [Bundled Skills Catalog](/docs/reference/skills-catalog)
 - [Issue #7816](https://github.com/NousResearch/hermes-agent/issues/7816) — original proposal and design discussion
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/curator.md)
-
-[LSP — Semantic Diagnostics](/docs/user-guide/features/lsp)
-
-Previous Page
-
-[Persistent Memory](/docs/user-guide/features/memory)
-
-Next Page

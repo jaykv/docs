@@ -292,13 +292,3 @@ Provider-aware resolution (the same model name picks the right format for whatev
 ## A note on `--mode rpc`
 
 Hermes does not have a `--mode rpc` flag. The three protocols above already cover the use cases — ACP for IDE-protocol clients, the TUI gateway for stdio JSON-RPC hosts, and the API server for HTTP. If you find a real gap that none of them fill, open an issue with the concrete consumer you're building.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/programmatic-integration.md)
-
-[Config Backend Seam](/docs/developer-guide/config-backend)
-
-Previous Page
-
-[Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients)
-
-Next Page

@@ -129,7 +129,7 @@ Every `ctx.*` API below is available inside a plugin's `register(ctx)` function.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Slash command handlers run in the gateway
 >
@@ -403,7 +403,7 @@ The table above shows the four plugin categories, but within "General plugins" t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -713,7 +713,7 @@ the plugin id, verb, platform, and outcome.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Security note
 >
@@ -1088,7 +1088,7 @@ because the message can only reach the conversation that already invoked the plu
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Experimental
 >
@@ -1261,7 +1261,7 @@ Only grant gateway injection to plugins you trust. Hermes checks this host API p
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -1302,12 +1302,10 @@ Only grant gateway injection to plugins you trust. Hermes checks this host API p
 > import subprocess
 > import tempfile
 >
->
 > def _arguments(parser):
 >     # The exit summary prints `hermes my-client --resume <id>` and `hermes my-client -c "<title>"`.
 >     parser.add_argument("--resume", "-r", metavar="ID")
 >     parser.add_argument("--continue", "-c", dest="title", metavar="TITLE")
->
 >
 > def _session_to_resume(args):
 >     wanted = args.resume or args.title
@@ -1325,7 +1323,6 @@ Only grant gateway injection to plugins you trust. Hermes checks this host API p
 >     if not found:
 >         raise SystemExit(f"hermes my-client: no session matches {wanted!r}")
 >     return found
->
 >
 > def _run_chat(args):
 >     from hermes_cli.chat_launch import hermes_command, print_exit_summary
@@ -1347,7 +1344,6 @@ Only grant gateway injection to plugins you trust. Hermes checks this host API p
 >         os.unlink(session_file)
 >     if shown:  # empty when the client left before it opened a session
 >         print_exit_summary(json.loads(shown)["session_id"], command="hermes my-client")
->
 >
 > def register(ctx):
 >     ctx.register_cli_command("my-client", "Chat in my client", _arguments, _run_chat)
@@ -1426,13 +1422,3 @@ warning
 Granting `mcp_allowlist` gives the plugin the same access to that MCP server as the model has — including any write-capable tools the server exposes (subject to the server's `trust` tier gates). Grant only servers the plugin genuinely needs.
 
 See the **[full guide](/docs/developer-guide/plugins)** for handler contracts, schema format, hook behavior, error handling, and common mistakes.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugins.md)
-
-[Language Packs](/docs/user-guide/features/language-packs)
-
-Previous Page
-
-[Built-in Plugins](/docs/user-guide/features/built-in-plugins)
-
-Next Page

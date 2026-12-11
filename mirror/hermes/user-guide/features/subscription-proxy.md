@@ -227,13 +227,3 @@ requires implementing `UpstreamAdapter` in
 `adapters/__init__.py`. Providers that aren't OpenAI-compatible at the
 protocol level (Anthropic Messages API, for example) would need a
 transformation layer, which is out of scope for the current shape.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
-
-[API Server](/docs/user-guide/features/api-server)
-
-Previous Page
-
-[Bundled Skills Catalog](/docs/reference/skills-catalog)
-
-Next Page

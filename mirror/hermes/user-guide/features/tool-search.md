@@ -339,13 +339,3 @@ to any progressive-disclosure design, not specific to this implementation:
 - `tests/tools/test_tool_search.py` — the regression suite
 - The `openclaw-tool-search-report` PDF in the original implementation
   PR for the research that shaped the design
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-search.md)
-
-[Document Extraction](/docs/user-guide/features/document-extraction)
-
-Previous Page
-
-[Skills System](/docs/user-guide/features/skills)
-
-Next Page

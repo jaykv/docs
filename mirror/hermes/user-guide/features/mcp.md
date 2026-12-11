@@ -14,7 +14,7 @@ If you have ever wanted Hermes to use a tool that already exists somewhere else,
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Coming from Claude Code?
 >
@@ -260,7 +260,7 @@ Hermes identifies itself with a [Client ID Metadata Document](/docs/reference/mc
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Figma remote MCP
 >
@@ -1052,13 +1052,3 @@ It used to be built in as `hermes mcp serve`. An MCP client configured with `"ar
 - [CLI Commands](/docs/reference/cli-commands)
 - [Slash Commands](/docs/reference/slash-commands)
 - [FAQ](/docs/reference/faq)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mcp.md)
-
-[NeMo Relay](/docs/integrations/nemo-relay)
-
-Previous Page
-
-[ACP Host Integration](/docs/user-guide/features/acp)
-
-Next Page

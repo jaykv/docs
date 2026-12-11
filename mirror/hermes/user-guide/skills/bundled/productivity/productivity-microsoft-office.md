@@ -177,13 +177,3 @@ so rather than approximating. For other sheets use
   `xlsx_recalc.py` when cached values matter.
 - The bundled tests are the full contract:
   `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
-
-[Meeting Action Items](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
-
-Previous Page
-
-[Pdf](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
-
-Next Page

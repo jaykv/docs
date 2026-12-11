@@ -191,13 +191,3 @@ For other methods, use the format the method specifies (TRIZ produces a contradi
 ## Attribution
 
 Constraint-dispatch core adapted from [wttdotm.com/prompts.html](https://wttdotm.com/prompts.html). Methods drawn from primary sources cited in each method file.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)
-
-[Concept Diagrams](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)
-
-Previous Page
-
-[Design Md](/docs/user-guide/skills/optional/creative/creative-design-md)
-
-Next Page

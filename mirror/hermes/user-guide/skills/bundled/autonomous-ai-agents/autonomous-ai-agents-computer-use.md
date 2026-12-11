@@ -370,13 +370,3 @@ agent; `cua-driver skills status` shows the link state). You'll then have:
 Those files describe the driver's OWN MCP tools (`get_window_state`,
 `element_token`, `snapshot_id`, …). Read them for platform context; keep
 calling the Hermes actions from this file — the wrapper does the translation.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
-
-[Codex](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)
-
-Previous Page
-
-[Hermes Agent](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
-
-Next Page

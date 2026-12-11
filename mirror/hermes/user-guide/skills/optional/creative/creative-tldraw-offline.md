@@ -292,13 +292,3 @@ below is required (run `scripts/validate_shapes.mjs`):
   `pendingApply === false`, `lastApplyError === null`). If it stays `"pending"`
   after a short retry, report that instead of claiming success; `"error"` means
   the apply failed — read `errorLogPath`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
-
-[System Atlas](/docs/user-guide/skills/optional/creative/creative-system-atlas)
-
-Previous Page
-
-[Unreal Mcp](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)
-
-Next Page

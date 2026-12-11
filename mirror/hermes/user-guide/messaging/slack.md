@@ -10,7 +10,7 @@ behind firewalls, on your laptop, or on a private server.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Classic Slack Apps Deprecated
 >
@@ -131,7 +131,7 @@ Socket Mode lets the bot connect via WebSocket instead of requiring a public URL
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -178,7 +178,7 @@ This step enables direct messages to the bot. Without it, users see **"Sending m
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Without this step, DMs are completely blocked
 >
@@ -249,7 +249,7 @@ sudo hermes gateway install --system   # Linux only: boot-time system service
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Codex reasoning-effort safety
 >
@@ -552,7 +552,7 @@ platforms:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Where the status renders
 >
@@ -730,7 +730,7 @@ Set this to `true` in busy workspaces where Slack's default "the bot remembers t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > When to use `ignore_other_user_mentions`
 >
@@ -744,7 +744,7 @@ When the bot answers a human message with only a [silence token](/docs/user-guid
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -1171,13 +1171,3 @@ treat them like passwords.
 - Rotate tokens periodically via the Slack app settings
 - Audit who has access to your Hermes config directory
 - Socket Mode means no public endpoint is exposed — one less attack surface
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/slack.md)
-
-[Discord](/docs/user-guide/messaging/discord)
-
-Previous Page
-
-[WhatsApp](/docs/user-guide/messaging/whatsapp)
-
-Next Page

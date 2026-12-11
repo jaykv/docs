@@ -236,13 +236,3 @@ summary — WCAG findings are the most load-bearing reason to use the CLI.
 - CLI: `@google/design.md` on npm
 - License of generated DESIGN.md files: whatever the user's project uses;
   the spec itself is Apache-2.0.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
-
-[Creative Ideation](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
-
-Previous Page
-
-[Draw Your Font](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
-
-Next Page

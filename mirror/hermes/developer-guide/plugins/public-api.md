@@ -231,13 +231,3 @@ with a name allows that one name only.
 | `tools.schema_sanitizer` | `normalize_type_array` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
 | `hermes_cli.config_effective` | `load_root_config` | plugins/index.md § Read the root Hermes home's config |
 | `hermes_cli.config_effective` | `RootConfigUnavailable` | plugins/index.md § Read the root Hermes home's config |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)
-
-[Catalog submission](/docs/developer-guide/plugins/catalog-submission)
-
-Previous Page
-
-[Creating Skills](/docs/developer-guide/creating-skills)
-
-Next Page

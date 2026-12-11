@@ -117,13 +117,3 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/whoami` | read | HermesCLI.\_handle\_whoami\_command | slash.exec | slash.exec | slash.exec |  |
 | `/worktree` | refused | HermesCLI.\_handle\_worktree\_command | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
 | `/yolo` | control | HermesCLI.\_toggle\_yolo | config.set | action: yolo | slash.exec | per-session setting (gateway handler) |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)
-
-[Classic gateway client](/docs/developer-guide/gateway-classic-cli)
-
-Previous Page
-
-[Multiplexing Gateway Internals](/docs/developer-guide/multiplexing-gateway)
-
-Next Page

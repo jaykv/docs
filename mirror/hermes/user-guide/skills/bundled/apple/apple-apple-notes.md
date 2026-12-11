@@ -108,13 +108,3 @@ memo notes -ex                    # Export to HTML/Markdown
 1. Prefer Apple Notes when user wants cross-device sync (iPhone/iPad/Mac)
 2. Use the `memory` tool for agent-internal notes that don't need to sync
 3. Use the `obsidian` skill for Markdown-native knowledge management
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-notes.md)
-
-[Optional Skills Catalog](/docs/reference/optional-skills-catalog)
-
-Previous Page
-
-[Apple Reminders](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
-
-Next Page

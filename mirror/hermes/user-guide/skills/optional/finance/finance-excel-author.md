@@ -301,13 +301,3 @@ Checkpoint pattern:
 ## Attribution
 
 Conventions (blue/black/green, formulas-over-hardcodes, named ranges, sensitivity rules) adapted from Anthropic's Claude for Financial Services plugin suite, Apache-2.0 licensed. Original: <https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/xlsx-author>
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-excel-author.md)
-
-[Dcf Model](/docs/user-guide/skills/optional/finance/finance-dcf-model)
-
-Previous Page
-
-[Lbo Model](/docs/user-guide/skills/optional/finance/finance-lbo-model)
-
-Next Page

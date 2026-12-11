@@ -109,13 +109,3 @@ command it prints, or restore the newest snapshot from `state-snapshots/`. The m
 behind all of this are in the developer guide:
 [State DB recovery](/docs/developer-guide/state-db-recovery) and
 [Session storage](/docs/developer-guide/session-storage).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
-
-[Sessions](/docs/user-guide/sessions)
-
-Previous Page
-
-[Agents: Running Multiple Agents](/docs/user-guide/profiles)
-
-Next Page

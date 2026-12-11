@@ -245,13 +245,3 @@ rm -rf .claude/
   natural language queries via the AI chat panel.
 - **Multiple repos.** `gitnexus serve` serves ALL indexed repos. Index several
   repos, start serve once, and the web UI lets you switch between them.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
-
-[Drug Discovery](/docs/user-guide/skills/optional/research/research-drug-discovery)
-
-Previous Page
-
-[Llm Wiki](/docs/user-guide/skills/optional/research/research-llm-wiki)
-
-Next Page

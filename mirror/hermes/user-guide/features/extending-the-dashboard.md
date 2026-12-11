@@ -6,7 +6,7 @@ FeaturesManagement
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Deprecated — slated for removal
 >
@@ -33,7 +33,7 @@ This page covers the **web dashboard** (`hermes dashboard`) plugin system — `w
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > How the pieces compose
 >
@@ -80,8 +80,6 @@ This page covers the **web dashboard** (`hermes dashboard`) plugin system — `w
 > ```
 > mkdir -p ~/.hermes/dashboard-themes
 > ```
->
->
 >
 > ```
 > # ~/.hermes/dashboard-themes/neon.yaml
@@ -970,13 +968,3 @@ The `customCSS` block is capped at 32 KiB per theme. Split large stylesheets acr
 
 **I want to ship a plugin on PyPI.**
 Dashboard plugins are installed by directory layout, not by pip entry point. The cleanest distribution path today is a git repo the user clones into `~/.hermes/plugins/`. A pip-based installer for dashboard plugins is not currently wired up.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/extending-the-dashboard.md)
-
-[Web Dashboard (Deprecated)](/docs/user-guide/features/web-dashboard)
-
-Previous Page
-
-[API Server](/docs/user-guide/features/api-server)
-
-Next Page

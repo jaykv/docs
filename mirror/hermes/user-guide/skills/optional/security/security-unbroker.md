@@ -357,13 +357,3 @@ is where lead buyers get it. The same engine, entered from the number:
 - `scripts/run_tests.sh tests/skills/test_unbroker_skill.py` (hermetic; no network), or the
   dependency-free runner `python tests/skills/test_unbroker_skill.py`.
 - Dry run: `$PDD setup --auto && $PDD doctor && SID=$($PDD intake --full-name "Test Person" --email t@example.com --consent | python -c 'import sys,json;print(json.load(sys.stdin)["subject_id"])') && $PDD next "$SID"` and confirm a readiness summary plus an ordered action queue.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-unbroker.md)
-
-[Sherlock](/docs/user-guide/skills/optional/security/security-sherlock)
-
-Previous Page
-
-[Web Pentest](/docs/user-guide/skills/optional/security/security-web-pentest)
-
-Next Page

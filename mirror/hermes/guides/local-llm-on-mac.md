@@ -6,7 +6,7 @@ Guides & Tutorials
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Desktop users: there's a one-click path
 >
@@ -78,7 +78,7 @@ huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Gated models
 >
@@ -150,8 +150,6 @@ huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-
 > curl -s http://localhost:8080/v1/models | jq '.data[].id'
 > ```
 >
->
->
 > ---
 >
 > ## Option B: MLX via omlx
@@ -189,8 +187,6 @@ huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-
 > ```
 > curl -s http://127.0.0.1:8000/v1/models | jq '.data[].id'
 > ```
->
->
 >
 > ---
 >
@@ -262,13 +258,3 @@ huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-
 A silent first turn is usually prefill, not a hang
 
 Hermes sends its system prompt and tool schemas on every call, so on slower hardware the first turn can involve minutes of silence while the model processes that prompt before generating anything. That's prefill at work, not a stalled session. See [Slow first response (prefill)](/docs/guides/local-ollama-setup#slow-first-response-prefill) in the Ollama guide for mitigations like keeping the model loaded and trimming the fixed prompt with `hermes prompt-size`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-llm-on-mac.md)
-
-[Running Hermes on a Personal or Work Machine](/docs/guides/secure-hermes-on-a-work-machine)
-
-Previous Page
-
-[Tutorial: Daily Briefing Bot](/docs/guides/daily-briefing-bot)
-
-Next Page

@@ -54,7 +54,7 @@ OpenAI-compatible base URL continues to use the compatible client instead.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > `fallback_model` vs `fallback_providers`
 >
@@ -165,7 +165,7 @@ Prompt caches are keyed to the model (and on most providers, the account) servin
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Per-Turn, Not Per-Session
 >
@@ -486,13 +486,3 @@ To keep fallback for a job, leave it unpinned and choose its model with `cron.mo
 | Triage specifier | Layered (see above) | `auxiliary.triage_specifier` |
 | Delegation | Uses `delegation.fallback_providers` when declared; otherwise only unpinned children inherit the parent chain | `delegation.provider` / `delegation.model` / `delegation.fallback_providers` |
 | Cron jobs | Unpinned jobs inherit the configured `fallback_providers` chain; a job with its own `provider` / `model` / `base_url` never falls back to it | Per-job `provider` / `model`, or `cron.model` / `cron.model_provider` |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
-
-[Provider Routing](/docs/user-guide/features/provider-routing)
-
-Previous Page
-
-[Credential Pools](/docs/user-guide/features/credential-pools)
-
-Next Page

@@ -85,7 +85,7 @@ Keep schemas forgiving: require only the fields you will actually read. Tasks wi
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Critical: Subagents Know Nothing
 >
@@ -454,7 +454,7 @@ Error text is reduced to the single most informative line (the exception message
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Diagnostic dump on zero-call timeout
 >
@@ -866,13 +866,3 @@ Subagents compact where their parent does: at `compression.threshold` × window 
 tip
 
 The agent handles delegation automatically based on the task complexity. You don't need to explicitly ask it to delegate — it will do so when it makes sense.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/delegation.md)
-
-[Automation Blueprints Catalog](/docs/reference/automation-blueprints-catalog)
-
-Previous Page
-
-[Kanban (Multi-Agent Board)](/docs/user-guide/features/kanban)
-
-Next Page

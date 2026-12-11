@@ -644,13 +644,3 @@ wherever `HERMES_HOME` points (see [Hermes home and agent isolation](#hermes-hom
 
 The database file, WAL file (`state.db-wal`), and shared-memory file
 (`state.db-shm`) are all created in the same directory.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)
-
-[Completion backlogs](/docs/developer-guide/completion-backlog-delivery)
-
-Previous Page
-
-[State DB Recovery](/docs/developer-guide/state-db-recovery)
-
-Next Page

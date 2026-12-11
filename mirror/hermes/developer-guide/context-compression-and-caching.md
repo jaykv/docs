@@ -560,7 +560,7 @@ max_summary_tokens   = min(200,000 × 0.05, 12,000) = 10,000
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Threshold is derived from the MAIN model's context window
 >
@@ -904,13 +904,3 @@ The CLI shows caching status at startup:
 ## Context Pressure Warnings
 
 Intermediate context-pressure warnings have been removed (see the iteration-budget block in `agent/turn_iteration_prep.py`, which notes: "No intermediate pressure warnings — they caused models to 'give up' prematurely on complex tasks"). Compression fires when prompt tokens reach the configured `compression.threshold` (default 50%) with no prior warning step; gateway session hygiene fires as the secondary safety net at 85% of the model's context window.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-compression-and-caching.md)
-
-[Prompt Assembly](/docs/developer-guide/prompt-assembly)
-
-Previous Page
-
-[Micro-compaction](/docs/developer-guide/micro-compaction)
-
-Next Page

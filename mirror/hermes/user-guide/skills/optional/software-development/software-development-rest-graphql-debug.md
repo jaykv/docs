@@ -534,13 +534,3 @@ Missing required field `email`. Server validation rejects before processing.
 
 - `systematic-debugging` — once the failing API layer is isolated, root-cause your code
 - `test-driven-development` — write the regression test before shipping the fix
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md)
-
-[Python Debugpy](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
-
-Previous Page
-
-[Subagent Driven Development](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
-
-Next Page

@@ -10,7 +10,7 @@ This is different from [fallback providers](/docs/user-guide/features/fallback-p
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Key rotation resets the prompt cache
 >
@@ -414,13 +414,3 @@ credential_pool_strategies:
   openrouter: round_robin
   anthropic: least_used
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
-
-[Fallback Providers](/docs/user-guide/features/fallback-providers)
-
-Previous Page
-
-[Run Nemotron 3 Ultra free in Hermes Agent](/docs/guides/run-nemotron-3-ultra-free)
-
-Next Page

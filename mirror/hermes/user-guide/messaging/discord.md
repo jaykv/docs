@@ -21,7 +21,7 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -132,7 +132,7 @@ You'll land on the **General Information** page. Note the **Application ID** —
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -163,7 +163,7 @@ On the **Bot** page, scroll down to **Privileged Gateway Intents**. You'll see t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > This is the #1 reason Discord bots don't work
 >
@@ -200,7 +200,7 @@ You need an OAuth2 URL to invite the bot to your server. There are two ways to d
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Requires Public Bot
 >
@@ -279,7 +279,7 @@ Your User ID is a long number like `284102345871466496`.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -806,7 +806,7 @@ The legacy `discord.allow_any_attachment` flag is now a no-op — any file type 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Memory cost of unlimited
 >
@@ -1071,13 +1071,3 @@ tip
 Leave `everyone` and `roles` at `false` unless you know exactly why you need them. It is very easy for an LLM to produce the string `@everyone` inside a normal-looking response; without this protection, that would notify every member of your server.
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
-
-[Telegram](/docs/user-guide/messaging/telegram)
-
-Previous Page
-
-[Slack](/docs/user-guide/messaging/slack)
-
-Next Page

@@ -148,13 +148,3 @@ on the next start or the next `display.language` change.
   `.desktop.yaml`; those surfaces render English plus whatever the pack provides. For the 16 bundled
   languages the TUI ships its own `locales/<lang>.tui.yaml` in the Hermes tree (the Desktop bundles
   its translations in-app), so a pack for one of those only needs the keys it wants to override.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
-
-[Skins & Themes](/docs/user-guide/features/skins)
-
-Previous Page
-
-[Plugins](/docs/user-guide/features/plugins)
-
-Next Page

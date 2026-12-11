@@ -242,13 +242,3 @@ Modal is available as an **optional add-on** through the Nous subscription, not 
 ### Do I need to delete my existing API keys when I enable the gateway?
 
 No — keep them in `.env`. While a tool's selection is **Nous Subscription**, direct keys for that tool are simply ignored. Pick the direct provider again in `hermes tools` and your keys become the source again. The gateway isn't a lock-in.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)
-
-[Overview](/docs/user-guide/features/overview)
-
-Previous Page
-
-[Tools & Toolsets](/docs/user-guide/features/tools)
-
-Next Page

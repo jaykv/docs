@@ -229,13 +229,3 @@ After running sherlock, verify:
 2. Username + NSFW flag both provided
 3. Run: `sherlock --print-found --no-color --nsfw "alice" --timeout 90`
 4. Present results
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)
-
-[Oss Forensics](/docs/user-guide/skills/optional/security/security-oss-forensics)
-
-Previous Page
-
-[Unbroker](/docs/user-guide/skills/optional/security/security-unbroker)
-
-Next Page

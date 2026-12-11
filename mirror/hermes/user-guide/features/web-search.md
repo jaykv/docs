@@ -37,7 +37,7 @@ Brave Search, DDGS, xAI, and OpenAI Native are **search-only** — pair any of t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Works out of the box — keyless free-tier rotation
 >
@@ -266,7 +266,7 @@ SEARXNG_URL=https://searx.example.com
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Public instances
 >
@@ -526,13 +526,3 @@ Switch to a self-hosted instance (see [Option A](#option-a--self-host-with-docke
 ### `web_extract` returns truncated content with a `[TRUNCATED]` footer
 
 That's expected for pages over the character budget. The footer names the on-disk file holding the full clean text and the exact `read_file` call to page through the omitted middle. To see more inline, raise `web.extract_char_limit` in `config.yaml` or pass a larger `char_limit` on the call.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-search.md)
-
-[Wake Word](/docs/user-guide/features/wake-word)
-
-Previous Page
-
-[X (Twitter) Search](/docs/user-guide/features/x-search)
-
-Next Page

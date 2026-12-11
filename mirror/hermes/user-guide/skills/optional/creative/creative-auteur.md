@@ -193,13 +193,3 @@ The page is not done when the code compiles. It is done when:
 4. for direct register: `CINEMA-QA.md` (from templates) is filled with PASS on every row.
 
 If any gate fails — fix and re-run. Report results honestly: "slopscan clean, 21 screenshots reviewed, LCP 1.9s" beats "looks great".
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-auteur.md)
-
-[Ascii Art](/docs/user-guide/skills/optional/creative/creative-ascii-art)
-
-Previous Page
-
-[Baoyu Article Illustrator](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)
-
-Next Page

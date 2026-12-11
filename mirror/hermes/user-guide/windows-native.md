@@ -10,7 +10,7 @@ If you just want to install, the one-liner on the [landing page](/docs) or [Inst
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Want WSL instead?
 >
@@ -446,13 +446,3 @@ If you edited Hermes config or a skill on Windows using a non-UTF-8 editor (Note
 - **[CLI Reference](/docs/reference/cli-commands)** — every `hermes` subcommand.
 - **[FAQ](/docs/reference/faq)** — common non-Windows-specific questions.
 - **[Messaging Gateway](/docs/user-guide/messaging)** — running Telegram/Discord/Slack on Windows.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-native.md)
-
-[Agents](/docs/user-guide/bot-mode)
-
-Previous Page
-
-[Windows (WSL2)](/docs/user-guide/windows-wsl-quickstart)
-
-Next Page

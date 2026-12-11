@@ -8,7 +8,7 @@ Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Vertex authenticates with OAuth2, not an API key
 >
@@ -108,7 +108,7 @@ Vertex requires the `google/` vendor prefix on model IDs. The `hermes model` pic
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Gemini 2.5 Deprecation (December 1)
 >
@@ -165,13 +165,3 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 - [AWS Bedrock](/docs/guides/aws-bedrock) — another native cloud-provider integration
 - [AI Providers](/docs/integrations/providers)
 - [Configuration](/docs/user-guide/configuration)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-vertex.md)
-
-[Hermes Agent with Gemini](/docs/guides/google-gemini)
-
-Previous Page
-
-[Microsoft Foundry](/docs/guides/azure-foundry)
-
-Next Page

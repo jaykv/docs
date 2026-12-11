@@ -200,13 +200,3 @@ link-cli --version && link-cli auth status
 ```
 
 Exit code 0 means installed and logged in.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-link-cli.md)
-
-[Unsloth](/docs/user-guide/skills/optional/mlops/mlops-training-unsloth)
-
-Previous Page
-
-[Stripe Projects](/docs/user-guide/skills/optional/payments/payments-stripe-projects)
-
-Next Page

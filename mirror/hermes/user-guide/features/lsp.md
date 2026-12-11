@@ -559,13 +559,3 @@ the next edit re-spawns.
 By design, LSP only runs inside a git repository. If the project isn't
 yet initialized, run `git init` to enable LSP diagnostics. Otherwise the
 in-process syntax-only fallback applies.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
-
-[Skills System](/docs/user-guide/features/skills)
-
-Previous Page
-
-[Curator](/docs/user-guide/features/curator)
-
-Next Page

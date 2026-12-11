@@ -296,13 +296,3 @@ When reviewing or creating a Dockerfile, suggest these improvements:
 5. **Pin base image versions** — `node:20-alpine` not `node:latest`
 6. **Run as non-root** — add `USER` instruction for security
 7. **Use slim/alpine bases** — `python:3.12-slim` not `python:3.12`
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-docker-management.md)
-
-[Actual Setup](/docs/user-guide/skills/optional/devops/devops-actual-setup)
-
-Previous Page
-
-[Hermes S6 Container Supervision](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)
-
-Next Page

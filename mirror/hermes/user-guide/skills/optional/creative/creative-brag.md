@@ -67,13 +67,3 @@ invocation asks for `--full` or `--voice`.
   first; the anonymous limit of 60 requests an hour is too low for this bundle.
 
 Full documentation: <https://github.com/latent-spaces/brag#readme>
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag.md)
-
-[Baoyu Comic](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
-
-Previous Page
-
-[Brag Slim](/docs/user-guide/skills/optional/creative/creative-brag-slim)
-
-Next Page

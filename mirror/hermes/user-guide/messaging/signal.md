@@ -10,7 +10,7 @@ Signal is the most privacy-focused mainstream messenger — end-to-end encrypted
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > No New Python Dependencies
 >
@@ -71,7 +71,7 @@ signal-cli --account +1234567890 daemon --http 127.0.0.1:8080
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -83,8 +83,6 @@ signal-cli --account +1234567890 daemon --http 127.0.0.1:8080
 > curl http://127.0.0.1:8080/api/v1/check
 > # Should return: {"versions":{"signal-cli":...}}
 > ```
->
->
 >
 > ---
 >
@@ -128,8 +126,6 @@ signal-cli --account +1234567890 daemon --http 127.0.0.1:8080
 > hermes gateway install      # Install as a user service
 > sudo hermes gateway install --system   # Linux only: boot-time system service
 > ```
->
->
 >
 > ---
 >
@@ -282,13 +278,3 @@ warning
 | `SIGNAL_GROUP_ALLOWED_USERS` | No | — | Group IDs to monitor, or `*` for all (omit to disable groups) |
 | `SIGNAL_ALLOW_ALL_USERS` | No | `false` | Allow any user to interact (skip allowlist) |
 | `SIGNAL_HOME_CHANNEL` | No | — | Default delivery target for cron jobs |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/signal.md)
-
-[WhatsApp Business (Cloud API)](/docs/user-guide/messaging/whatsapp-cloud)
-
-Previous Page
-
-[Email](/docs/user-guide/messaging/email)
-
-Next Page

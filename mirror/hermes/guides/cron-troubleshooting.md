@@ -233,13 +233,3 @@ If you've worked through this guide and the issue persists:
 ---
 
 *For the complete cron reference, see [Automate Anything with Cron](/docs/guides/automate-with-cron) and [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-troubleshooting.md)
-
-[Automation Blueprints](/docs/guides/automation-blueprints)
-
-Previous Page
-
-[Troubleshooting: "My Agent Feels Dumber"](/docs/guides/troubleshooting-agent-quality)
-
-Next Page

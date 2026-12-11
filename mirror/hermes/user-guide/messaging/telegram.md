@@ -40,7 +40,7 @@ Every Telegram bot requires an API token issued by [@BotFather](https://t.me/Bot
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -276,7 +276,7 @@ Telegram bots have a **privacy mode** that is **enabled by default**. This is th
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -499,7 +499,7 @@ TELEGRAM_HOME_CHANNEL_NAME="My Notes"
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -661,7 +661,7 @@ platforms:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Use `platforms.telegram.extra`, not `telegram.extra`
 >
@@ -945,7 +945,7 @@ platforms:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Read-state limitation
 >
@@ -1204,7 +1204,7 @@ platforms:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -1493,7 +1493,7 @@ platforms:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -1587,7 +1587,7 @@ TELEGRAM_REACTIONS=true
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -1727,13 +1727,3 @@ Always set `TELEGRAM_ALLOWED_USERS` to restrict who can interact with your bot. 
 Never share your bot token publicly. If compromised, revoke it immediately via BotFather's `/revoke` command.
 
 For more details, see the [Security documentation](/docs/user-guide/security). You can also use [DM pairing](/docs/user-guide/messaging#dm-pairing-alternative-to-allowlists) for a more dynamic approach to user authorization.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
-
-[Messaging Gateway](/docs/user-guide/messaging)
-
-Previous Page
-
-[Discord](/docs/user-guide/messaging/discord)
-
-Next Page

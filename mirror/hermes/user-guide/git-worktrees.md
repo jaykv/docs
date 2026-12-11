@@ -283,13 +283,3 @@ This combination gives you:
 ## Developing the UI surfaces across worktrees
 
 The TypeScript surfaces (`ui-tui/`, `apps/desktop/`) each need a `node_modules`, which a fresh `pnpm install` per worktree repeats for every branch. If you hack on the TUI or desktop app from multiple worktrees, see [TUI & Desktop from Worktrees](/docs/developer-guide/worktree-ui-dev) for the `htui` / `hgui` helpers that share one install by symlink.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/git-worktrees.md)
-
-[Connecting Desktop to Many Hermes Instances](/docs/user-guide/multi-connection-desktop)
-
-Previous Page
-
-[Hermes Docker Setup](/docs/user-guide/docker)
-
-Next Page

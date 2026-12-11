@@ -230,13 +230,3 @@ For benchmarks requiring specific environments, each prompt can specify its own 
 ```
 
 The batch runner verifies Docker images are accessible before running each prompt.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/batch-processing.md)
-
-[Event Hooks](/docs/user-guide/features/hooks)
-
-Previous Page
-
-[Voice Mode](/docs/user-guide/features/voice-mode)
-
-Next Page

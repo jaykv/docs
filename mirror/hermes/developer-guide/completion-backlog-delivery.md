@@ -49,13 +49,3 @@ use the real temporary SQLite ledger. The backlog case includes a nonzero exit.
 The probe checks a ready backlog, a single exact payload, explicitly consumed
 results, foreign ownership, and watches/delegations interleaved with completions.
 It measures turn admission at the notification boundary, not model token savings.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/completion-backlog-delivery.md)
-
-[Multiplexing Gateway Internals](/docs/developer-guide/multiplexing-gateway)
-
-Previous Page
-
-[Session Storage](/docs/developer-guide/session-storage)
-
-Next Page

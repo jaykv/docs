@@ -83,13 +83,3 @@ Use `patch` for focused note changes when the current content gives you stable c
 ## Wikilinks
 
 Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these to link related content.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/note-taking/note-taking-obsidian.md)
-
-[Youtube Content](/docs/user-guide/skills/bundled/media/media-youtube-content)
-
-Previous Page
-
-[Document To Action Items](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
-
-Next Page

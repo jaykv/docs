@@ -221,13 +221,3 @@ Images: X/N generated
 5. **`image_generate` aspect ratios** — the tool supports `landscape`, `portrait`, and `square`. Custom ratios map to the nearest option.
 6. **`image_generate` returns a URL, not a local file** — always download via `terminal` (`curl`) before inserting local image paths into the article.
 7. **No backend selection from the agent** — `image_generate` uses whatever model the user configured (default: FAL FLUX 2 Klein 9B). Don't write `"use <model> to generate this"` into prompts expecting it to route.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md)
-
-[Auteur](/docs/user-guide/skills/optional/creative/creative-auteur)
-
-Previous Page
-
-[Baoyu Comic](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
-
-Next Page

@@ -10,7 +10,7 @@ This page documents Hermes' built-in tools, grouped by toolset. Availability var
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > MCP Tools
 >
@@ -348,13 +348,3 @@ Registered on the `hermes-discord` platform toolset. Moderation actions require 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `discord_admin` | Manage a Discord server via the REST API: list guilds/channels/roles, create/edit/delete channels, manage role grants, timeouts, kicks, and bans. | `DISCORD_BOT_TOKEN` + bot permissions |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/tools-reference.md)
-
-[Model Catalog](/docs/reference/model-catalog)
-
-Previous Page
-
-[Toolsets Reference](/docs/reference/toolsets-reference)
-
-Next Page

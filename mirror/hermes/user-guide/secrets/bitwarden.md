@@ -161,13 +161,3 @@ Startup warnings now include a `→` remediation line telling you exactly which 
 - **CI/CD** where the existing secrets-injection mechanism (GitHub Actions secrets, Vault, etc.) is already set up — pick one path, not two.
 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or any setup where you want centralized rotation and revocation across multiple Hermes installations.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
-
-[Secrets](/docs/user-guide/secrets)
-
-Previous Page
-
-[1Password](/docs/user-guide/secrets/onepassword)
-
-Next Page

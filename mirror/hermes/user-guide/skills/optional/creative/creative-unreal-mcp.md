@@ -271,13 +271,3 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
   reported to the user with absolute paths
 - Editor left in a clean state: no pending modal, no unsaved surprise,
   user told exactly what was created/changed and where
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
-
-[Tldraw Offline](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)
-
-Previous Page
-
-[Jupyter Notebook](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)
-
-Next Page

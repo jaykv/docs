@@ -273,13 +273,3 @@ The inbound `/api/cron/fire` verifier is pluggable (`get_fire_verifier()`). If
 relay volume through NAS ever saturates, a direct scheduler→agent mode with a
 per-job NAS-minted cron-key can replace the NAS-JWT verifier with **no change to
 the webhook handler**. NAS-mediated (this contract) is the default.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
-
-[Cron Internals](/docs/developer-guide/cron-internals)
-
-Previous Page
-
-[Egress proxy internals](/docs/developer-guide/egress-internals)
-
-Next Page

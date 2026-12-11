@@ -114,13 +114,3 @@ All default to unsupported/no-op, so existing adapters are untouched. When a
 turn's streaming audio completes, the whole-file auto-TTS reply for that turn
 is suppressed (no double playback); when streaming fails before any audio was
 audible, the gateway falls back to the legacy whole-file voice reply.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/streaming-tts.md)
-
-[Relay Shared Metrics](/docs/developer-guide/relay-shared-metrics)
-
-Previous Page
-
-[Billing Lifecycle (TUI)](/docs/developer-guide/billing-lifecycle)
-
-Next Page

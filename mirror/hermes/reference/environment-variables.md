@@ -932,7 +932,7 @@ compression:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Legacy migration
 >
@@ -989,13 +989,3 @@ These go in `~/.hermes/config.yaml` under the `provider_routing` section:
 tip
 
 Use `hermes config set` to set environment variables — every `UPPER_SNAKE` name on this page (and any other environment-shaped name) is saved to `.env`, the same file the setup flows write and the one the runtime reads; it is never written into `config.yaml`. Names on the env writer's denylist (`HERMES_HOME`, `HERMES_YOLO_MODE`, `PATH`, …) are refused. Dotted `config.yaml` settings go to `config.yaml`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/environment-variables.md)
-
-[Agent Commands Reference](/docs/reference/profile-commands)
-
-Previous Page
-
-[MCP Config Reference](/docs/reference/mcp-config-reference)
-
-Next Page

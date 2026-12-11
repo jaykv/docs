@@ -164,7 +164,7 @@ hermes profile delete mybot --yes
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -598,13 +598,3 @@ After installation, tab completion works for:
 - [Agents User Guide](/docs/user-guide/profiles)
 - [CLI Commands Reference](/docs/reference/cli-commands)
 - [FAQ — Agents section](/docs/reference/faq#profiles)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
-
-[Slash Commands Reference](/docs/reference/slash-commands)
-
-Previous Page
-
-[Environment Variables](/docs/reference/environment-variables)
-
-Next Page

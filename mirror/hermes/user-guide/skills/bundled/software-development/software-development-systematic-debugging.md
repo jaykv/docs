@@ -436,13 +436,3 @@ From debugging sessions:
 - New bugs introduced: Near zero vs common
 
 **No shortcuts. No guessing. Systematic always wins.**
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
-
-[Spike](/docs/user-guide/skills/bundled/software-development/software-development-spike)
-
-Previous Page
-
-[Test Driven Development](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)
-
-Next Page

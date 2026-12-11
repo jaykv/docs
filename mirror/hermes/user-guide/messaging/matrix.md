@@ -30,7 +30,7 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -131,7 +131,7 @@ Disabling reactions
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Room-wide mentions
 >
@@ -232,7 +232,7 @@ The response includes an `access_token` field — copy it.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Keep your access token safe
 >
@@ -394,7 +394,7 @@ The bot should connect to your homeserver and start syncing within a few seconds
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -545,7 +545,7 @@ Other Matrix clients (Element, matrix-commander) may cache the old device keys. 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -695,7 +695,7 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['matrix'], expl
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -767,7 +767,7 @@ normally.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -910,7 +910,7 @@ Session continuity is maintained via the `X-Hermes-Session-Id` header. The host'
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -978,13 +978,3 @@ For more information on securing your Hermes Agent deployment, see the [Security
 - **Auto-join**: The bot automatically accepts room invites and joins. It starts responding immediately after joining.
 - **Media support**: Hermes can send and receive images, audio, video, and file attachments. Media is uploaded to your homeserver using the Matrix content repository API.
 - **Native voice messages (MSC3245)**: The Matrix adapter automatically tags outgoing voice messages with the `org.matrix.msc3245.voice` flag. This means TTS responses and voice audio are rendered as **native voice bubbles** in Element and other clients that support MSC3245, rather than as generic audio file attachments. Incoming voice messages with the MSC3245 flag are also correctly identified and routed to speech-to-text transcription. No configuration is needed — this works automatically. An audio file attached with a `MEDIA:` tag (an `.mp3`/`.wav` the agent produced, not marked `[[audio_as_voice]]`) is sent as a plain `m.audio` attachment in its original format instead of a voice bubble.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/matrix.md)
-
-[Mattermost](/docs/user-guide/messaging/mattermost)
-
-Previous Page
-
-[BlueBubbles (iMessage)](/docs/user-guide/messaging/bluebubbles)
-
-Next Page

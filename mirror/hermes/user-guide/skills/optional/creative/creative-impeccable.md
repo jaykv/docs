@@ -54,13 +54,3 @@ After install, start with:
 ```
 
 Full documentation: <https://impeccable.style>
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-impeccable.md)
-
-[Hyperframes](/docs/user-guide/skills/optional/creative/creative-hyperframes)
-
-Previous Page
-
-[Ip As Logo](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)
-
-Next Page

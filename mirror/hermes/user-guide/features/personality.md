@@ -305,13 +305,3 @@ Conversational personality and CLI appearance are separate:
 - `display.skin` and `/skin` affect how Hermes looks in the terminal
 
 For terminal appearance, see [Skins & Themes](/docs/user-guide/features/skins).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/personality.md)
-
-[Mixture of Agents](/docs/user-guide/features/mixture-of-agents)
-
-Previous Page
-
-[Skins & Themes](/docs/user-guide/features/skins)
-
-Next Page

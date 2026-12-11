@@ -57,13 +57,3 @@ hands off to it on Opus 5.5.
   to capture websites that render their page with JavaScript.
 
 Full documentation: <https://github.com/latent-spaces/brag#readme>
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)
-
-[Brag](/docs/user-guide/skills/optional/creative/creative-brag)
-
-Previous Page
-
-[Comfyui](/docs/user-guide/skills/optional/creative/creative-comfyui)
-
-Next Page

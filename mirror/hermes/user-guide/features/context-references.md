@@ -138,13 +138,3 @@ Invalid references produce inline warnings rather than failures:
 | URL returns no content | Warning: "no content extracted" |
 | Sensitive path | Warning: "path is a sensitive credential file" |
 | Path outside workspace | Warning: "path is outside the allowed workspace" |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-references.md)
-
-[Context Files](/docs/user-guide/features/context-files)
-
-Previous Page
-
-[Mixture of Agents](/docs/user-guide/features/mixture-of-agents)
-
-Next Page

@@ -167,13 +167,3 @@ diagnostics and garbage collection rather than deleting the shared data root.
   selected agent. Stop the identified owner; do not kill unrelated processes.
 - **Different skills after first run:** newer code can sync bundled skills into
   the data home. A source checkout is not a read-only view of that home.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
-
-[Windows (WSL2)](/docs/user-guide/windows-wsl-quickstart)
-
-Previous Page
-
-[Hermes Agent Configuration](/docs/user-guide/configuration)
-
-Next Page

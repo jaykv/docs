@@ -188,13 +188,3 @@ hermes send simplex:<contact-id> "Done!"
 **"websockets not installed"** — Run `hermes pm repair`.
 
 **Messages not received** — Check that the contact's ID is in `SIMPLEX_ALLOWED_USERS` or approve them via DM pairing.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/simplex.md)
-
-[LINE](/docs/user-guide/messaging/line)
-
-Previous Page
-
-[ntfy](/docs/user-guide/messaging/ntfy)
-
-Next Page

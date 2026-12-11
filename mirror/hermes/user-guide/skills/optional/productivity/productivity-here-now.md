@@ -229,13 +229,3 @@ For Drive operations, use `drive.sh` or the Drive API. For broader account and s
 → **<https://here.now/docs>**
 
 Full docs: <https://here.now/docs>
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
-
-[Decision Questionnaire](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
-
-Previous Page
-
-[Live Dashboard](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
-
-Next Page

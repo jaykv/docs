@@ -10,7 +10,7 @@ For the full voice feature set — including CLI microphone mode, spoken replies
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -73,7 +73,7 @@ connected. An enabled platform can correctly show **Messaging gateway stopped**.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Hermes Relay
 >
@@ -770,7 +770,7 @@ Use the user service on laptops and dev boxes. Use the system service on VPS or 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Don't add a custom `ExecStopPost` kill drop-in
 >
@@ -813,7 +813,7 @@ An installed unit (or launchd plist) belongs to the `HERMES_HOME` it pins. A gat
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Inside a container, only the system scope is offered
 >
@@ -843,7 +843,7 @@ The generated plist lives at `~/Library/LaunchAgents/ai.hermes.gateway.plist`. I
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > PATH changes after install
 >
@@ -857,7 +857,7 @@ The plist sets `RunAtLoad`, so loading it starts the gateway. `hermes gateway in
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Local Network access (LAN devices fail with "No route to host")
 >
@@ -876,7 +876,7 @@ Agents run as threads inside the one gateway process; the only child processes a
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Multiple installations
 >
@@ -1210,13 +1210,3 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 - [Buzz Setup](/docs/user-guide/messaging/buzz)
 - [A2A (Agent-to-Agent) Setup](/docs/user-guide/messaging/a2a)
 - [Webhooks](/docs/user-guide/messaging/webhooks)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/index.md)
-
-[Scrollcraft](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)
-
-Previous Page
-
-[Telegram](/docs/user-guide/messaging/telegram)
-
-Next Page

@@ -21,7 +21,7 @@ If those constraints don't work for your use case, the [Baileys bridge integrati
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Which one should I use?
 >
@@ -425,13 +425,3 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 - [Meta's official WhatsApp Business Cloud API docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/) — authoritative reference for the underlying platform, pricing, App Review, and Meta-side rate limits.
 - [WhatsApp (Baileys bridge) Setup](/docs/user-guide/messaging/whatsapp) — the alternative integration for personal projects.
 - [Messaging Platforms overview](/docs/user-guide/messaging) — all messaging integrations at a glance.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
-
-[WhatsApp](/docs/user-guide/messaging/whatsapp)
-
-Previous Page
-
-[Signal](/docs/user-guide/messaging/signal)
-
-Next Page

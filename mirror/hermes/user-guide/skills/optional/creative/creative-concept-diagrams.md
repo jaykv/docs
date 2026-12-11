@@ -388,13 +388,3 @@ skill_view(name="concept-diagrams", file_path="examples/<filename>")
 | "CPU / pipeline" | Hardware pipeline | vertical stages, fan-out to execution ports |
 | "floor plan / apartment" | Floor plan | walls, doors, proposed changes in dotted red |
 | "reaction mechanism" | Chemistry | atoms, bonds, curved arrows, transition state, energy profile |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
-
-[Comfyui](/docs/user-guide/skills/optional/creative/creative-comfyui)
-
-Previous Page
-
-[Creative Ideation](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
-
-Next Page

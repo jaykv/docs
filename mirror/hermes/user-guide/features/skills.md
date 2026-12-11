@@ -67,7 +67,7 @@ All of these paths write a `.no-bundled-skills` marker into the agent directory.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Safe by default
 >
@@ -963,7 +963,7 @@ Skills you have edited locally (the on-disk content no longer matches the hash r
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > GitHub rate limits
 >
@@ -1141,13 +1141,3 @@ All the same commands work with `/skills`:
 ```
 
 Official optional skills still use identifiers like `official/security/1password` and `official/mcp/fastmcp`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skills.md)
-
-[Tool Search](/docs/user-guide/features/tool-search)
-
-Previous Page
-
-[LSP — Semantic Diagnostics](/docs/user-guide/features/lsp)
-
-Next Page

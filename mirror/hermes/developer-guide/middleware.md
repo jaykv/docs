@@ -271,13 +271,3 @@ and system configuration, or through an explicit `plugins.toml` selected with
   approvals evaluate.
 - Observer hooks remain the right place for read-only telemetry. Use middleware
   only when a plugin needs to alter or wrap behavior.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/middleware.md)
-
-[Observer Hooks](/docs/developer-guide/observer-hooks)
-
-Previous Page
-
-[Subagent lifecycle API](/docs/developer-guide/subagent-lifecycle-api)
-
-Next Page

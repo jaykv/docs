@@ -81,7 +81,7 @@ hermes model
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Easiest path: Nous Portal
 >
@@ -158,7 +158,7 @@ For most first-time users: choose a provider, accept the defaults unless you kno
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Minimum context: 64K tokens
 >
@@ -407,13 +407,3 @@ That sequence gets you from "broken vibes" back to a known state fast.
 - **[Skills System](/docs/user-guide/features/skills)** — Reusable workflows and knowledge
 - **[Tips & Best Practices](/docs/guides/tips)** — Power user tips
 - **[Moving to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)** — `hermes backup` migrates your whole setup (or [a single agent](/docs/reference/faq#moving-a-single-profile-to-another-machine)); no need to rebuild from scratch
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/quickstart.mdx)
-
-[User Stories & Use Cases](/docs/user-stories)
-
-Previous Page
-
-[Installation](/docs/getting-started/installation)
-
-Next Page

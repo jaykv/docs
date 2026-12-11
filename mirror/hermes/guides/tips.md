@@ -8,7 +8,7 @@ A quick-wins collection of practical tips that make you immediately more effecti
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Confused which model to pick?
 >
@@ -109,7 +109,7 @@ Hermes loads the top-level `AGENTS.md` from the current working directory at ses
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -163,7 +163,7 @@ Use `/model` to switch models mid-session. Use a frontier model (Claude Sonnet/O
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -256,13 +256,3 @@ GATEWAY_ALLOWED_USERS=123456789,987654321
 ---
 
 *Have a tip that should be on this page? Open an issue or PR — community contributions are welcome.*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
-
-[Run Hermes Agent with Nous Portal](/docs/guides/run-hermes-with-nous-portal)
-
-Previous Page
-
-[Running Hermes on a Personal or Work Machine](/docs/guides/secure-hermes-on-a-work-machine)
-
-Next Page

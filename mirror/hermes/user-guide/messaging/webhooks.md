@@ -733,13 +733,3 @@ A rendered prompt is always conversation text: one that starts with `/` (an issu
 | `WEBHOOK_ENABLED` | Enable the webhook platform adapter | `false` |
 | `WEBHOOK_PORT` | HTTP server port for receiving webhooks | `8644` |
 | `WEBHOOK_SECRET` | Global HMAC secret (used as fallback when routes don't specify their own) | *(none)* |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
-
-[Hermes Relay](/docs/user-guide/messaging/relay)
-
-Previous Page
-
-[Overview](/docs/integrations)
-
-Next Page

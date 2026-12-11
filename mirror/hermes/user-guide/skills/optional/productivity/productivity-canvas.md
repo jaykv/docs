@@ -114,13 +114,3 @@ Canvas uses `Link` headers for pagination. The Python script handles pagination 
 | Empty course list | Try `--enrollment-state active` or omit the flag to see all states |
 | Wrong institution | Verify `CANVAS_BASE_URL` matches the URL in your browser |
 | Timeout errors | Check network connectivity to your Canvas instance |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-canvas.md)
-
-[Box](/docs/user-guide/skills/optional/productivity/productivity-box)
-
-Previous Page
-
-[Decision Questionnaire](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
-
-Next Page

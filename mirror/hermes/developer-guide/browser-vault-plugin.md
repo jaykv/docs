@@ -144,13 +144,3 @@ Send a secret script only over a transport that keeps it out of argv and off the
 The provenance rule above applies here too (bundled, or catalog `verified`/`official` at its pin),
 and the registration is refused under `plugins.isolation: host`, because the fill script carries the
 credential and must stay in the Hermes process.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-vault-plugin.md)
-
-[Secret Source Plugins](/docs/developer-guide/secret-source-plugin)
-
-Previous Page
-
-[Model Provider Plugins](/docs/developer-guide/model-provider-plugin)
-
-Next Page

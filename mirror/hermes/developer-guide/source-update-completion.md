@@ -253,13 +253,3 @@ otherwise. The update path is derived, not remembered:
 import (and every build script they run) and fails until each is routed or is a
 declared shared hub, and it replays the real classifier's output through the real
 workflow files so a set lane always reaches its job. Related: [macOS bundle updates](/docs/developer-guide/macos-bundle-updates).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/source-update-completion.md)
-
-[Trajectory Format](/docs/developer-guide/trajectory-format)
-
-Previous Page
-
-[Shared bundle builds](/docs/developer-guide/shared-bundle-builds)
-
-Next Page

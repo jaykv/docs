@@ -20,7 +20,7 @@ and hot-reloads every save.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > This is not the web-dashboard plugin SDK
 >
@@ -2394,7 +2394,7 @@ off — `ctx.rest` returns errors, not crashes.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -2434,8 +2434,6 @@ off — `ctx.rest` returns errors, not crashes.
 >     ├── manifest.json      # { "name": "<id>", "api": "plugin_api.py" }
 >     └── plugin_api.py      # exports `router = APIRouter()`
 > ```
->
->
 >
 > ```
 > # plugin_api.py
@@ -2767,13 +2765,3 @@ polling fallback. Otherwise verify the backend exposes the matching
 
 **Colors look wrong after a theme switch.** You hardcoded a color. Replace it with
 a `var(--ui-*)` theme variable.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-plugin-sdk.md)
-
-[Subagent lifecycle API](/docs/developer-guide/subagent-lifecycle-api)
-
-Previous Page
-
-[Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
-
-Next Page

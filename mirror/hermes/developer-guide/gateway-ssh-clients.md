@@ -191,13 +191,3 @@ a client must not log them either.
    open channel does not.
 6. **One path per connection.** Never mix the gateway path with your previous one in the same
    connection.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
-
-[Programmatic Integration](/docs/developer-guide/programmatic-integration)
-
-Previous Page
-
-[Adding Tools](/docs/developer-guide/adding-tools)
-
-Next Page

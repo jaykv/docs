@@ -88,7 +88,7 @@ This path includes everything from Path A plus:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -465,13 +465,3 @@ If you are hunting for all the places a provider touches, search these symbols:
 - [Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 - [Architecture](/docs/developer-guide/architecture)
 - [Contributing](/docs/developer-guide/contributing)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)
-
-[Adding Tools](/docs/developer-guide/adding-tools)
-
-Previous Page
-
-[Adding a Platform Adapter](/docs/developer-guide/adding-platform-adapters)
-
-Next Page

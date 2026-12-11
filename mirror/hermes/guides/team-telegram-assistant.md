@@ -28,7 +28,7 @@ Before starting, make sure you have:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -122,7 +122,7 @@ Your Telegram user ID is a numeric value (not your username). To find it:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -178,8 +178,6 @@ Your Telegram user ID is a numeric value (not your username). To find it:
 > sudo hermes gateway status --system
 > journalctl -u hermes-gateway -f
 > ```
->
->
 >
 > ```
 > # macOS — manage the service
@@ -256,7 +254,7 @@ hermes pairing clear-pending
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -465,13 +463,3 @@ You've got a working team Telegram assistant. Here are some next steps:
 ---
 
 *Questions or issues? Open an issue on GitHub — contributions are welcome.*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/team-telegram-assistant.md)
-
-[Tutorial: Daily Briefing Bot](/docs/guides/daily-briefing-bot)
-
-Previous Page
-
-[Using Hermes as a Python Library](/docs/guides/python-library)
-
-Next Page

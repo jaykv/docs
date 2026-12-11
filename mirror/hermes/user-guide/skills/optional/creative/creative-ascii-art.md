@@ -338,13 +338,3 @@ When tools above don't have what's needed, generate ASCII art directly using the
 7. **Weather/moon art** → wttr.in via curl
 8. **Something custom/creative** → LLM generation with Unicode palette
 9. **Any tool not installed** → install it, or fall back to next option
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ascii-art.md)
-
-[Archify](/docs/user-guide/skills/optional/creative/creative-archify)
-
-Previous Page
-
-[Auteur](/docs/user-guide/skills/optional/creative/creative-auteur)
-
-Next Page

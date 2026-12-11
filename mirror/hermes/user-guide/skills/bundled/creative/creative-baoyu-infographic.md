@@ -256,13 +256,3 @@ Report: topic, layout, style, aspect, language, output path, files created.
 3. **One message per section** — each infographic section should convey one clear concept. Overloading sections reduces readability.
 4. **Style consistency** — the style definition from the references file must be applied consistently across the entire infographic. Don't mix styles.
 5. **image\_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-baoyu-infographic.md)
-
-[Ascii Video](/docs/user-guide/skills/bundled/creative/creative-ascii-video)
-
-Previous Page
-
-[Claude Design](/docs/user-guide/skills/bundled/creative/creative-claude-design)
-
-Next Page

@@ -20,7 +20,7 @@ Open WebUI connects to Hermes Agent's API server just like it would connect to O
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Runtime location
 >
@@ -170,7 +170,7 @@ With the Responses API, Open WebUI sends requests in the Responses format (`inpu
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -239,7 +239,7 @@ Make sure your `OPENAI_API_KEY` in Open WebUI matches the `API_SERVER_KEY` in He
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -311,13 +311,3 @@ docker run --network=host -e OPENAI_API_BASE_URL=http://localhost:8642/v1 ...
 # Option 3: Use Docker bridge IP
 docker run -e OPENAI_API_BASE_URL=http://172.17.0.1:8642/v1 ...
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/open-webui.md)
-
-[IRC](/docs/user-guide/messaging/irc)
-
-Previous Page
-
-[Hermes Relay](/docs/user-guide/messaging/relay)
-
-Next Page

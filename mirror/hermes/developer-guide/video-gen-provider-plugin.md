@@ -233,13 +233,3 @@ If your backend returns base64, use `save_b64_video()` to write under `$HERMES_H
 ## Testing
 
 Drop a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py`. The xAI and FAL tests show the pattern — register, verify catalog, exercise routing both with and without `image_url`, assert clean error responses on missing auth.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/video-gen-provider-plugin.md)
-
-[Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
-
-Previous Page
-
-[Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin)
-
-Next Page

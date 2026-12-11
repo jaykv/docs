@@ -333,13 +333,3 @@ debug> pause
 debug> bt
 # Now you see the stuck frame
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
-
-[Inspecting Hermes Desktop Dom](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)
-
-Previous Page
-
-[Pr Lens](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)
-
-Next Page

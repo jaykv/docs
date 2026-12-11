@@ -162,13 +162,3 @@ Control token usage via `.blackboxcli/settings.json`:
 5. **Report results** — after completion, check what changed and summarize for the user
 6. **Credits cost money** — Blackbox uses a credit-based system; multi-model mode consumes credits faster
 7. **Check prerequisites** — verify `blackbox` CLI is installed before attempting delegation
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md)
-
-[Antigravity Cli](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
-
-Previous Page
-
-[Dynamic Workflow](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)
-
-Next Page

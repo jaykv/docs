@@ -10,7 +10,7 @@ The command comes from the official **`agent-importers` plugin** in the [plugin 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > The easy way
 >
@@ -256,13 +256,3 @@ OpenClaw stores TTS settings in two places: `messages.tts.providers.*` and the t
 ## Upgrading from a version with `hermes claw` built in
 
 OpenClaw migration used to ship inside Hermes core as `hermes claw migrate` and the optional `openclaw-migration` skill. Both moved into the `agent-importers` plugin, with the same flags and the same secrets rule (keys come over only with `--migrate-secrets`). Running `hermes claw` without the plugin prints the install command, and a fresh `hermes setup` that finds `~/.openclaw` offers to install it. The guided migration skill comes with the plugin as `agent-importers:openclaw-migration`. The old `official/migration/openclaw-migration` optional skill is gone. Nothing changes for an OpenClaw setup you have already migrated.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/migrate-from-openclaw.md)
-
-[GitHub PR Reviews via Webhook](/docs/guides/webhook-github-pr-review)
-
-Previous Page
-
-[AWS Bedrock](/docs/guides/aws-bedrock)
-
-Next Page

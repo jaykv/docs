@@ -29,7 +29,7 @@ Running `hermes webapp register` without a target flag also auto-detects the cal
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > What plain HTTP on another host loses
 >
@@ -246,7 +246,7 @@ dashboard:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Set an explicit `secret` for stable sessions
 >
@@ -568,13 +568,3 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 - `hermes webapp --status` reports the Webapp is off → read the printed reason (missing auth provider, invalid `webapp.public_url`, or port conflict), fix it, and run `hermes gateway restart`.
 
 After signing in through the browser (or with a token), `GET /api/auth/me` returns the verified session identity and provider name.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/webapp-auth.md)
-
-[Desktop & Webapp](/docs/user-guide/desktop)
-
-Previous Page
-
-[Agents](/docs/user-guide/bot-mode)
-
-Next Page

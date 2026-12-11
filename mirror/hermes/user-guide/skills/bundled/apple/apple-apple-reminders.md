@@ -145,13 +145,3 @@ Accepted by `--due` and date filters:
 1. When user says "remind me", clarify: Apple Reminders (syncs to phone) vs agent cronjob alert
 2. Always confirm reminder content and due date before creating
 3. Use `--json` for programmatic parsing
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-reminders.md)
-
-[Apple Notes](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
-
-Previous Page
-
-[Findmy](/docs/user-guide/skills/bundled/apple/apple-findmy)
-
-Next Page

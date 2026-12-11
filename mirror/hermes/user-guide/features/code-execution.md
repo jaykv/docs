@@ -234,7 +234,7 @@ The response always includes `status` (success/error/timeout/interrupted), `outp
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Security Model
 >
@@ -334,13 +334,3 @@ Hermes always writes the script and the auto-generated `hermes_tools.py` RPC stu
 ## Platform Support
 
 Code execution is available on **Linux, macOS, and Windows**. On Linux and macOS the RPC channel uses a Unix domain socket; on Windows, where `AF_UNIX` is unreliable, Hermes automatically falls back to a loopback TCP socket for the sandbox RPC transport. Remote terminal backends (Docker/SSH/Modal/etc.) use a file-based RPC transport instead and additionally require Python 3 inside the backend.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/code-execution.md)
-
-[Recurring Loops](/docs/user-guide/features/loops)
-
-Previous Page
-
-[Event Hooks](/docs/user-guide/features/hooks)
-
-Next Page

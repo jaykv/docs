@@ -103,13 +103,3 @@ To refresh this skill with updated documentation:
 
 1. Re-run the scraper with the same configuration
 2. The skill will be rebuilt with the latest information
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-unsloth.md)
-
-[Torchtitan](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)
-
-Previous Page
-
-[Stripe Link Cli](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)
-
-Next Page

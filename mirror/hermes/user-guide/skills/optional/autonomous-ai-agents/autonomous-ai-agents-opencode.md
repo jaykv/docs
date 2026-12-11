@@ -238,13 +238,3 @@ Success criteria:
 4. For long tasks, provide progress updates from `process` logs.
 5. Report concrete outcomes (files changed, tests, remaining risks).
 6. Exit interactive sessions with Ctrl+C or kill, never `/exit`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
-
-[Grok](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)
-
-Previous Page
-
-[Openhands](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
-
-Next Page

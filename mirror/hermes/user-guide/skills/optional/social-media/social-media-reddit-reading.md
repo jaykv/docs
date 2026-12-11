@@ -144,13 +144,3 @@ account. Never ask for a Reddit password or browser cookies.
 `x-ratelimit-reset` value; `sub announcements --limit 1` returns one entry with a
 `reddit.com/r/announcements/comments/` URL. With credentials set, `doctor` prints
 `active_backend: oauth` and `thread …` output shows numeric scores.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
-
-[Openhue](/docs/user-guide/skills/optional/smart-home/smart-home-openhue)
-
-Previous Page
-
-[Ast Grep](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
-
-Next Page

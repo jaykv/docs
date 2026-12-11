@@ -10,7 +10,7 @@ Your agent handles requests with its full toolset (terminal, file operations, we
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > One backend covers models + tools
 >
@@ -823,7 +823,7 @@ to the routed agent**:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Breaking change (July 2026)
 >
@@ -970,13 +970,3 @@ In Open WebUI, add each as a separate connection. The model dropdown shows `alic
 The API server also serves as the backend for **gateway proxy mode**. When another Hermes gateway instance is configured with `GATEWAY_PROXY_URL` pointing at this API server, it forwards all messages here instead of running its own agent. This enables split deployments — for example, a Docker container handling Matrix E2EE that relays to a host-side agent.
 
 See [Matrix Proxy Mode](/docs/user-guide/messaging/matrix#proxy-mode-e2ee-on-macos) for the full setup guide.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/api-server.md)
-
-[Extending the Dashboard (Deprecated)](/docs/user-guide/features/extending-the-dashboard)
-
-Previous Page
-
-[Subscription Proxy](/docs/user-guide/features/subscription-proxy)
-
-Next Page

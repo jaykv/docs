@@ -209,13 +209,3 @@ The external audit directory contains original findings, exact test selections,
 per-run logs, source snapshots, and review adjudication. Host application,
 certificate trust, and production services remained unchanged during that audit.
 That audit did not publish a release; this is not a statement about later runs.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
-
-[macOS bundle updates](/docs/developer-guide/macos-bundle-updates)
-
-Previous Page
-
-[CLI Commands Reference](/docs/reference/cli-commands)
-
-Next Page

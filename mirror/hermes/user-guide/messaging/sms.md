@@ -12,7 +12,7 @@ Hermes connects to SMS through the [Twilio](https://www.twilio.com/) API. People
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Shared Credentials
 >
@@ -62,8 +62,6 @@ Hermes connects to SMS through the [Twilio](https://www.twilio.com/) API. People
 > # Optional: set a home channel for cron job delivery
 > SMS_HOME_CHANNEL=+15559876543
 > ```
->
->
 >
 > ---
 >
@@ -214,13 +212,3 @@ SMS_WEBHOOK_PORT=3001
 ```
 
 Update the webhook URL in Twilio Console to match.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/sms.md)
-
-[Email](/docs/user-guide/messaging/email)
-
-Previous Page
-
-[Microsoft Teams](/docs/user-guide/messaging/teams)
-
-Next Page

@@ -359,13 +359,3 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 | `/density` (TUI) | `/verbose density` |
 | `/heartbeat`, `/hb` | `/loop … --later --forever` (`/heartbeat every 10m <prompt>` → `/loop 10m <prompt> --later --forever`; `/heartbeat clear` → `/loop stop`) |
 | `/proactive` | `/loop` |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
-
-[Package Management](/docs/reference/package-management)
-
-Previous Page
-
-[Agent Commands Reference](/docs/reference/profile-commands)
-
-Next Page

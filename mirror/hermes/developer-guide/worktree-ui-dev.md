@@ -49,7 +49,7 @@ htui() {
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > `--dev` and `HERMES_TUI_DIR` are mutually exclusive
 >
@@ -174,13 +174,3 @@ A symlink to a divergent `node_modules` is worse than no install — the worktre
 - [Desktop App](/docs/user-guide/desktop) — building from source and the backend resolution ladder
 - [`apps/desktop/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging
 - [Environment Variables](/docs/reference/environment-variables) — every `HERMES_*` variable Hermes reads
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/worktree-ui-dev.md)
-
-[Contributing](/docs/developer-guide/contributing)
-
-Previous Page
-
-[Architecture](/docs/developer-guide/architecture)
-
-Next Page

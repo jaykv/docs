@@ -10,7 +10,7 @@ When a PR is opened or updated, GitHub sends a webhook POST to your Hermes insta
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Want a simpler setup without a public endpoint?
 >
@@ -24,7 +24,7 @@ For the full webhook platform reference (all config options, delivery types, dyn
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Prompt injection risk
 >
@@ -164,7 +164,7 @@ You can smoke-test a static route directly with `curl` — no GitHub account or 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Use `deliver: log` when testing locally
 >
@@ -357,13 +357,3 @@ platforms:
 - **[Webhook Reference](/docs/user-guide/messaging/webhooks)** — full config reference for the webhook platform
 - **[Build a Plugin](/docs/developer-guide/plugins)** — package review logic into a shareable plugin
 - **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/webhook-github-pr-review.md)
-
-[Tutorial: GitHub PR Review Agent](/docs/guides/github-pr-review-agent)
-
-Previous Page
-
-[Migrate from OpenClaw](/docs/guides/migrate-from-openclaw)
-
-Next Page

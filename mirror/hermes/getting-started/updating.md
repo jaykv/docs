@@ -171,7 +171,7 @@ shared; the application that most recently registered it handles links.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -322,8 +322,6 @@ shared; the application that most recently registered it handles links.
 > for p in "$repo"/.git/objects/pack/pack-*.pack; do [ -e "${p%.pack}.promisor" ] || : > "${p%.pack}.promisor"; done
 > ```
 >
->
->
 > ```
 > # Windows
 > $repo = Join-Path ($(if ($env:HERMES_HOME) { $env:HERMES_HOME } else { "$env:LOCALAPPDATA\hermes" })) 'hermes-agent'
@@ -342,8 +340,6 @@ shared; the application that most recently registered it handles links.
 > git -C "$repo" rev-list --objects --missing=print --all | grep '^?' | cut -c2- | git -C "$repo" fetch -q --no-tags --stdin origin
 > git -C "$repo" rev-list --objects --missing=error --all >/dev/null && echo complete
 > ```
->
->
 >
 > ```
 > git -C $repo rev-list --objects --missing=print --all | Where-Object { $_.StartsWith('?') } | ForEach-Object { $_.Substring(1) } | git -C $repo fetch -q --no-tags --stdin origin
@@ -583,7 +579,7 @@ its About page and backend health instead of Git commands inside the package.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Dirty working tree after update
 >
@@ -764,13 +760,3 @@ hermes gateway stop
 # Linux: systemctl --user disable hermes-gateway
 # macOS: launchctl remove ai.hermes.gateway
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
-
-[Nix & NixOS Setup](/docs/getting-started/nix-setup)
-
-Previous Page
-
-[Learning Path](/docs/getting-started/learning-path)
-
-Next Page

@@ -458,13 +458,3 @@ Use the existing acceptance checks in `tests/install/BUNDLED_UPDATES.md`,
 `tests/docker/`, Nix checks, and `scripts/termux/check_deb.sh` plus
 `validate_installed.py`. Container acceptance does not substitute for Android
 device acceptance. No build-pass claim follows from this document.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
-
-[Source update completion ownership](/docs/developer-guide/source-update-completion)
-
-Previous Page
-
-[Stable release admission and promotion](/docs/developer-guide/stable-releases)
-
-Next Page

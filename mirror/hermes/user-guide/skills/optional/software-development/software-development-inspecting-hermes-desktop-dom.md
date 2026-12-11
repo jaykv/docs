@@ -175,13 +175,3 @@ also want the perf harness.
   (`.result.result.value`). Use the wrapper.
 - **`import.meta.env.DEV` is `true` under `vite dev`** in this repo. The note in
   `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
-
-[Hermes Agent Skill Authoring](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)
-
-Previous Page
-
-[Node Inspect Debugger](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)
-
-Next Page

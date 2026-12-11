@@ -106,7 +106,7 @@ What happens:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -121,8 +121,6 @@ What happens:
 > # Or in chat
 > /skills search arxiv
 > ```
->
->
 >
 > ---
 >
@@ -169,8 +167,6 @@ What happens:
 > # View all skill config
 > hermes config get skills.config --json
 > ```
->
->
 >
 > ---
 >
@@ -299,13 +295,3 @@ Both are persistent across sessions, but they serve different purposes:
 ---
 
 *For the complete skills reference — frontmatter fields, conditional activation, external directories, and more — see [Skills System](/docs/user-guide/features/skills).*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/work-with-skills.md)
-
-[Troubleshooting: "My Agent Feels Dumber"](/docs/guides/troubleshooting-agent-quality)
-
-Previous Page
-
-[Delegation & Parallel Work](/docs/guides/delegation-patterns)
-
-Next Page

@@ -110,13 +110,3 @@ python ~/.hermes/skills/finance/stocks/scripts/stocks_client.py quote AAPL
 ```
 
 Returns a JSON object with `symbol: "AAPL"` and a numeric `price` field.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-stocks.md)
-
-[Pptx Author](/docs/user-guide/skills/optional/finance/finance-pptx-author)
-
-Previous Page
-
-[Minecraft Modpack Server](/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server)
-
-Next Page

@@ -254,13 +254,3 @@ Common issues:
 | `PHOTON_MENTION_PATTERNS` | Hermes wake words | JSON list / comma / newline regex patterns for group mentions |
 | `PHOTON_DASHBOARD_HOST` | `app.photon.codes` | Override the dashboard / device-login host |
 | `PHOTON_SPECTRUM_HOST` | `spectrum.photon.codes` | Override the Spectrum API host |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
-
-[Buzz](/docs/user-guide/messaging/buzz)
-
-Previous Page
-
-[Google Chat](/docs/user-guide/messaging/google_chat)
-
-Next Page

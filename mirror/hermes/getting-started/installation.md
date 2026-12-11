@@ -8,7 +8,7 @@ Get Hermes Agent up and running in under two minutes!
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Platform Support
 >
@@ -185,7 +185,7 @@ hermes setup          # Or run the full setup wizard to configure everything at 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Fastest path: Nous Portal
 >
@@ -324,13 +324,3 @@ Source checkouts use the managed Git update path. Desktop bundles, Docker,
 Nix, and Termux packages retain their package owner's update mechanism.
 `hermes doctor` reports installation provenance. See
 [Updating & Uninstalling](/docs/getting-started/updating) before changing package-owned files.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
-
-[Hermes Agent Quickstart](/docs/getting-started/quickstart)
-
-Previous Page
-
-[Platform Support](/docs/getting-started/platform-support)
-
-Next Page

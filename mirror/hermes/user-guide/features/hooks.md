@@ -102,7 +102,7 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Threaded replies
 >
@@ -121,8 +121,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 > events:
 >   - agent:step
 > ```
->
->
 >
 > ```
 > # ~/.hermes/hooks/long-task-alert/handler.py
@@ -157,8 +155,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 >   - command:*
 > ```
 >
->
->
 > ```
 > # ~/.hermes/hooks/command-logger/handler.py
 > import json
@@ -192,8 +188,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 >   - session:start
 >   - session:reset
 > ```
->
->
 >
 > ```
 > # ~/.hermes/hooks/session-webhook/handler.py
@@ -266,7 +260,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 >
 > BOOT_FILE = Path.home() / ".hermes" / "BOOT.md"
 >
->
 > def _build_prompt(content: str) -> str:
 >     return (
 >         "You are running a startup boot checklist. Follow the instructions "
@@ -280,7 +273,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 >         "If nothing needs attention and there is nothing to report, reply "
 >         "with ONLY: [SILENT]"
 >     )
->
 >
 > def _run_boot_agent(content: str) -> None:
 >     """Spawn a one-shot agent and execute the checklist.
@@ -309,7 +301,6 @@ Handlers registered for `command:*` fire for any `command:` event (`command:mode
 >             logger.info("boot-md completed (nothing to report)")
 >     except Exception as e:
 >         logger.error("boot-md agent failed: %s", e)
->
 >
 > async def handle(event_type: str, context: dict) -> None:
 >     if not BOOT_FILE.exists():
@@ -1354,7 +1345,7 @@ def register(ctx):
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -2428,13 +2419,3 @@ Because `delivery_id` and `timestamp` live **inside the signed body**, a verifie
 - **No consent prompt.** Outbound targets execute no code on your machine — they receive data at a URL you configured. `HERMES_SAFE_MODE=1` still skips registration, same as plugins and shell hooks. Note that payloads include tool inputs and event metadata, so only point targets at endpoints you trust, and prefer `https://`.
 
 `hermes hooks list` shows configured outbound targets alongside shell hooks, including whether each target is signed.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/hooks.md)
-
-[Code Execution](/docs/user-guide/features/code-execution)
-
-Previous Page
-
-[Batch Processing](/docs/user-guide/features/batch-processing)
-
-Next Page

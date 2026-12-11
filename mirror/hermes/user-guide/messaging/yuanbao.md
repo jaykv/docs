@@ -6,7 +6,7 @@ Messaging PlatformsChinese platforms
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Hermes Labs plugin
 >
@@ -29,13 +29,3 @@ Messaging PlatformsChinese platforms
 Upgrading from a release that bundled Yuanbao
 
 Nothing to do. Every agent that was already using Yuanbao (`YUANBAO_APP_ID` or `YUANBAO_APP_KEY` plus `YUANBAO_APP_SECRET` in its `.env`, `platforms.yuanbao` enabled in `config.yaml`, or the `yuanbao` / `hermes-yuanbao` toolset listed for another platform) gets the plugin installed automatically from the catalog by `hermes update`, or the first time it starts (agent or gateway start; this honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. This happens once per agent: if you later remove the plugin (`hermes plugins remove yuanbao`), it stays removed.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/yuanbao.md)
-
-[QQ Bot](/docs/user-guide/messaging/qqbot)
-
-Previous Page
-
-[A2A (Agent-to-Agent)](/docs/user-guide/messaging/a2a)
-
-Next Page

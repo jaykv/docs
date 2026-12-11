@@ -177,13 +177,3 @@ NAS W3 introduces card-health codes (`card_paused`, `card_expired`,
 `card_mismatch`) that are not yet typed here — until a client update adds
 explicit branches, they will arrive as unknown codes and degrade to this
 default path.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/billing-lifecycle.md)
-
-[Streaming TTS Internals](/docs/developer-guide/streaming-tts)
-
-Previous Page
-
-[Trajectory Format](/docs/developer-guide/trajectory-format)
-
-Next Page

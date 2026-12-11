@@ -8,7 +8,7 @@ Memory provider plugins give Hermes Agent persistent, cross-session knowledge be
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -638,13 +638,3 @@ For wrapper-style providers that keep their runtime in a sidecar venv outside He
 - **Survival.** Ordinary Hermes updates — including managed-venv rebuild/replacement by pm — do not delete or rewrite `$HERMES_HOME/plugins/**`. An installed wrapper directory and its marker file (e.g. `mnemosyne-wrapper.json`) survive. Explicit plugin updates and deletion flows (`hermes uninstall`, `hermes plugins remove`, agent deletion, user deletion) are excluded from this guarantee.
 - **Sidecar isolation.** A plugin root with no dependency surface never joins the pm workspace dependency union; a resync or venv rebuild neither provisions deps for it nor touches its tree.
 - **Conflicts.** For native shared-venv plugins, an unsatisfiable dependency union fails loudly: the candidate plugin stays unenabled and unimported (the admission authority refuses before publishing config, reporting the plugin identity plus the resolver's reason, with a re-enable/retry path and a machine-readable pm receipt). Dependency resolution does not automatically disable other plugins or run a bisect. Explicit plugin updates, removal, and independent security gates are separate operations.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/memory-provider-plugin.md)
-
-[Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk)
-
-Previous Page
-
-[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
-
-Next Page

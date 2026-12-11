@@ -151,13 +151,3 @@ The `--until` judge routes through the `goal_judge` auxiliary task, so `auxiliar
 | **Lives in** | Your current session | Your current session | Its own session per run |
 | **Ends when** | Stop condition / caps / you | Goal achieved / budget / you | You remove the job |
 | **Best for** | Polling, monitoring, periodic re-runs | One objective, iterate until done | Unattended, long-horizon schedules |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
-
-[Session Heartbeats](/docs/user-guide/features/heartbeat)
-
-Previous Page
-
-[Code Execution](/docs/user-guide/features/code-execution)
-
-Next Page

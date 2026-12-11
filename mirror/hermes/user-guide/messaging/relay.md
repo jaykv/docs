@@ -6,7 +6,7 @@ Messaging PlatformsOther
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Experimental
 >
@@ -228,13 +228,3 @@ scheme, host and port.
 connector for your platform did not advertise that operation in its handshake
 `supported_ops`. The gateway intentionally falls back to the text behavior
 rather than sending an op the connector can't handle.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
-
-[Open WebUI](/docs/user-guide/messaging/open-webui)
-
-Previous Page
-
-[Webhooks](/docs/user-guide/messaging/webhooks)
-
-Next Page

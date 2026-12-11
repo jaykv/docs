@@ -132,13 +132,3 @@ Each platform's setup page walks through what to do once you're there.
 ## Training & Evaluation
 
 - **[Batch Processing](/docs/user-guide/features/batch-processing)** — Run the agent across hundreds of prompts in parallel, generating structured ShareGPT-format trajectory data for training data generation or evaluation.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/index.md)
-
-[Webhooks](/docs/user-guide/messaging/webhooks)
-
-Previous Page
-
-[Nous Portal](/docs/integrations/nous-portal)
-
-Next Page

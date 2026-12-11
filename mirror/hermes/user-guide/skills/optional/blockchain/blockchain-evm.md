@@ -249,13 +249,3 @@ python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py stats
 # Should resolve vitalik.eth to 0xd8dA...
 python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py ens vitalik.eth
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-evm.md)
-
-[Openhands](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
-
-Previous Page
-
-[Hyperliquid](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
-
-Next Page

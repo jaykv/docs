@@ -351,13 +351,3 @@ All commands return JSON. Parse with `jq` or read directly. Key fields:
 ```
 $GSETUP --revoke
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-google-workspace.md)
-
-[Document To Action Items](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
-
-Previous Page
-
-[Maps](/docs/user-guide/skills/bundled/productivity/productivity-maps)
-
-Next Page

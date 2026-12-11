@@ -212,13 +212,3 @@ python ~/.hermes/skills/maps/scripts/maps_client.py search "Statue of Liberty"
 python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square" --category restaurant --limit 3
 # Should return a list of restaurants within ~500m of Times Square
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
-
-[Google Workspace](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
-
-Previous Page
-
-[Meeting Action Items](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
-
-Next Page

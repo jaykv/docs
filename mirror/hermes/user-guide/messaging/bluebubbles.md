@@ -256,13 +256,3 @@ One caveat: "basic messaging works without Private API" assumes BlueBubbles can 
 
 - Install the Private API helper: [docs.bluebubbles.app](https://docs.bluebubbles.app/helper-bundle/installation)
 - Basic messaging works without it — only reactions, typing, and read receipts require it
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/bluebubbles.md)
-
-[Matrix](/docs/user-guide/messaging/matrix)
-
-Previous Page
-
-[Buzz](/docs/user-guide/messaging/buzz)
-
-Next Page

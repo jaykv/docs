@@ -389,13 +389,3 @@ out of scope for this document.
 - `agent/secret_scope.py`, `hermes_constants.py`, `gateway/profile_routing.py`,
   `gateway/run.py` (`_profile_runtime_scope`), `hermes_cli/profiles.py`
   (`profiles_to_serve`), `gateway/session.py`, `tui_gateway/methods_profiles.py`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/multiplexing-gateway.md)
-
-[Gateway command parity](/docs/developer-guide/gateway-command-parity)
-
-Previous Page
-
-[Completion backlogs](/docs/developer-guide/completion-backlog-delivery)
-
-Next Page

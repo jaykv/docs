@@ -25,7 +25,7 @@ The plugin declares its own Python dependency (`aiohttp`), so there is no pip ex
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Upgrading from a release that bundled Home Assistant
 >
@@ -161,7 +161,7 @@ The Home Assistant gateway adapter connects via WebSocket and subscribes to `sta
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Required Configuration
 >
@@ -331,13 +331,3 @@ session tokens won't work. Also verify the base URL includes the scheme and
 port (e.g. `http://homeassistant.local:8123`) and is reachable from the host
 running Hermes — `curl -H "Authorization: Bearer <token>" <url>/api/` should
 return `{"message": "API running."}`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
-
-[A2A (Agent-to-Agent)](/docs/user-guide/messaging/a2a)
-
-Previous Page
-
-[Mattermost](/docs/user-guide/messaging/mattermost)
-
-Next Page

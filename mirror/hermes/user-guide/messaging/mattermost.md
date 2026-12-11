@@ -21,7 +21,7 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -84,7 +84,7 @@ If you don't have System Admin access, ask your Mattermost administrator to enab
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Token shown only once
 >
@@ -130,7 +130,7 @@ Your User ID is a 26-character alphanumeric string like `3uo8dkh1p7g1mfk49ear5fz
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -205,7 +205,7 @@ The bot should connect to your Mattermost server within a few seconds. Send it a
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -372,13 +372,3 @@ For more information on securing your Hermes Agent deployment, see the [Security
 - **Self-hosted friendly**: Works with any self-hosted Mattermost instance. No Mattermost Cloud account or subscription required.
 - **No extra dependencies**: The adapter uses `aiohttp` for HTTP and WebSocket, which is already included with Hermes Agent.
 - **Team Edition compatible**: Works with both Mattermost Team Edition (free) and Enterprise Edition.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/mattermost.md)
-
-[Home Assistant](/docs/user-guide/messaging/homeassistant)
-
-Previous Page
-
-[Matrix](/docs/user-guide/messaging/matrix)
-
-Next Page

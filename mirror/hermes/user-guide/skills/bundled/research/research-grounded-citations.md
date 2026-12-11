@@ -272,13 +272,3 @@ lists exactly the cited ids with the ledger's URLs, and the cited share of
 source-bearing sentences meets the threshold. Read the warnings even when the
 exit code is 0 — uncited registered sources usually mean a claim lost its
 attribution during editing.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)
-
-[Competitor News Monitor](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)
-
-Previous Page
-
-[Xurl](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
-
-Next Page

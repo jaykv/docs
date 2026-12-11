@@ -45,7 +45,7 @@ Everything Hermes hands a provider (turns, the transcript including tool output,
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Plugin catalog
 >
@@ -113,9 +113,7 @@ Everything Hermes hands a provider (turns, the transcript including tool output,
 > | `userPeerAliases` | `{}` | Gateway only. Maps runtime IDs to peers (`{"7654321": "alice"}`). Many-to-one |
 > | `runtimePeerPrefix` | `""` | Gateway only. Namespaces unknown runtime IDs (`telegram_7654321`) when no alias matches |
 >
->
 > Minimal honcho.json (cloud)
->
 >
 > ```
 > {
@@ -131,9 +129,7 @@ Everything Hermes hands a provider (turns, the transcript including tool output,
 > }
 > ```
 >
->
 > Minimal honcho.json (self-hosted)
->
 >
 > ```
 > {
@@ -291,7 +287,7 @@ Earlier Hermes releases shipped Honcho in-tree. If an agent still has `memory.pr
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Plugin catalog
 >
@@ -492,7 +488,7 @@ Mem0 used to ship inside the Hermes tree (and as the `hermes-agent[mem0]` pip ex
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Plugin catalog
 >
@@ -566,7 +562,7 @@ Hindsight reads `$HERMES_HOME/hindsight/config.json` (per agent home), `~/.hinds
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Plugin catalog
 >
@@ -850,13 +846,3 @@ is now an unsupported Hermes Labs plugin. Your config, data directory and keys s
 ## Building a Memory Provider
 
 See the [Developer Guide: Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) for how to create your own.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory-providers.md)
-
-[Persistent Memory](/docs/user-guide/features/memory)
-
-Previous Page
-
-[Honcho Memory](/docs/user-guide/features/honcho)
-
-Next Page

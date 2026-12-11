@@ -17,7 +17,7 @@ The setup is fully agent-driven — ask Hermes to set up Google Workspace and it
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Email-only users
 >

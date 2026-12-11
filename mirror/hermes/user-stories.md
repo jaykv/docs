@@ -3527,9 +3527,3 @@ YouTubeCreative
 WorldofAI (YouTube) · 2026-05-20
 
 Built something with Hermes? [Add your story to this page](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/src/data/userStories.json) by editing `userStories.json`, or post it in the [Nous Research Discord](https://discord.gg/NousResearch) and we'll pick it up.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-stories.mdx)
-
-[Hermes Agent Quickstart](/docs/getting-started/quickstart)
-
-Next Page

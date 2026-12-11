@@ -454,13 +454,3 @@ After writing, verify:
    ```
 3. **Module count matches what you intended** — `ls "$OUTPUT_DIR/modules" | wc -l` should equal the number of modules you committed to in Step 3.
 4. **No fabricated paths** — sanity-check 2–3 source links resolve to real files.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md)
-
-[Ast Grep](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
-
-Previous Page
-
-[Grill Me](/docs/user-guide/skills/optional/software-development/software-development-grill-me)
-
-Next Page

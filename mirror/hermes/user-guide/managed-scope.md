@@ -16,7 +16,7 @@ exactly the keys it pins. Everything else stays fully user-controlled.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Different from a package-manager–locked install
 >
@@ -200,13 +200,3 @@ The following are intentionally **out of scope for v1** and may come later:
 - Signed / integrity-checked managed files.
 - Remote / device-management (MDM) delivery.
 - Tighter (group-scoped) permissions for managed secrets.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
-
-[Which File Does What?](/docs/user-guide/which-file-does-what)
-
-Previous Page
-
-[Remote Config](/docs/user-guide/remote-config)
-
-Next Page

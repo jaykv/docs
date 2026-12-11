@@ -7,13 +7,3 @@ Using HermesEgress proxy
 Optional outbound credential-injection firewall for remote terminal sandboxes. The sandbox only ever holds opaque proxy tokens; real API keys never leave the host.
 
 - [iron-proxy](/docs/user-guide/egress/iron-proxy) — single-binary TLS-intercepting proxy from [ironsh/iron-proxy](https://github.com/ironsh/iron-proxy), lazy-installed and managed by `hermes egress`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/index.md)
-
-[1Password](/docs/user-guide/secrets/onepassword)
-
-Previous Page
-
-[Egress credential-injection proxy (iron-proxy)](/docs/user-guide/egress/iron-proxy)
-
-Next Page

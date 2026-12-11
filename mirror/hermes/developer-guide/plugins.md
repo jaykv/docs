@@ -8,7 +8,7 @@ This guide walks through building a complete Hermes plugin from scratch. By the 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Not sure which guide you need?
 >
@@ -49,7 +49,7 @@ Plugins that integrate **someone else's product or project** — observability/m
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Already built in: check here before you hand-roll it
 >
@@ -1479,7 +1479,7 @@ skill_view("my-workflow")              # → built-in version (unchanged)
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Legacy pattern
 >
@@ -1653,8 +1653,6 @@ skill_view("my-workflow")              # → built-in version (unchanged)
 >     └── pl.desktop.yaml    # optional: Desktop strings (keys in locales/_keys.desktop.json)
 > ```
 >
->
->
 > ```
 > name: hermes-lang-pl
 > version: 1.0.0
@@ -1801,7 +1799,6 @@ skill_view("my-workflow")              # → built-in version (unchanged)
 >
 > client = get_client()    # safe across threads
 > get_client.reset()       # drop the instance (tests / teardown)
->
 >
 > # Accessor that takes a build argument → use a slot:
 > _slot: SingletonSlot = SingletonSlot()
@@ -3327,13 +3324,3 @@ def handler(args, **kwargs):
 # Good — model knows exactly when and how
 "description": "Evaluate a mathematical expression. Use for arithmetic, trig, logarithms. Supports: +, -, *, /, **, sqrt, sin, cos, log, pi, e."
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/index.md)
-
-[Adding a Platform Adapter](/docs/developer-guide/adding-platform-adapters)
-
-Previous Page
-
-[Plugin LLM Access](/docs/developer-guide/plugin-llm-access)
-
-Next Page

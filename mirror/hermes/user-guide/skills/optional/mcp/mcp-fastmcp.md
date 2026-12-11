@@ -313,13 +313,3 @@ The server-building part may be correct while the Hermes config is not. Load the
 ## References
 
 For CLI details, install targets, and deployment checks, read `references/fastmcp-cli.md`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
-
-[Neuroskill Bci](/docs/user-guide/skills/optional/health/health-neuroskill-bci)
-
-Previous Page
-
-[Mcp Oauth Remote Gateway](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)
-
-Next Page

@@ -33,7 +33,7 @@ If this is your first time running Hermes Agent, create a data directory on the 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Avoid browser-based VPS consoles for the install commands
 >
@@ -80,7 +80,7 @@ Port 8642 exposes the gateway's [OpenAI-compatible API server](/docs/user-guide/
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Gateway runs supervised
 >
@@ -100,7 +100,7 @@ The TUI uses this same supervised gateway as its local backend, including when n
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Tool-loop hard stops for unattended gateways
 >
@@ -240,7 +240,7 @@ The dashboard is supervised by s6 — if it crashes, `s6-supervise` restarts it.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Dashboard session relay and dormant gateway config
 >
@@ -417,7 +417,7 @@ Skill CLIs that store credentials under `~` must be initialized against the subp
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -607,7 +607,7 @@ Voice mode in Docker needs two separate things to work: Hermes must be allowed t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > caution
 >
@@ -791,7 +791,7 @@ The container ENTRYPOINT is now the `entrypoint-dispatch.sh` dispatcher (which d
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Privilege model
 >
@@ -1022,7 +1022,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Key points
 >
@@ -1045,8 +1045,6 @@ model:
 >   nousresearch/hermes-agent gateway run
 > ```
 >
->
->
 > ```
 > # config.yaml
 > model:
@@ -1065,8 +1063,6 @@ model:
 >   -v ~/.hermes:/opt/data \
 >   nousresearch/hermes-agent gateway run
 > ```
->
->
 >
 > ```
 > # config.yaml
@@ -1182,13 +1178,3 @@ docker logs --tail 50 hermes          # Recent logs
 docker run -it --rm nousresearch/hermes-agent:latest --version   # Verify version
 docker stats hermes                    # Resource usage
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
-
-[Git Worktrees](/docs/user-guide/git-worktrees)
-
-Previous Page
-
-[Security](/docs/user-guide/security)
-
-Next Page

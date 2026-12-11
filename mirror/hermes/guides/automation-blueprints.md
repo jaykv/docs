@@ -604,13 +604,3 @@ If nothing noteworthy happened, respond with [SILENT].
 ```
 
 This means you only get notified when the agent has something to report.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automation-blueprints.md)
-
-[Script-Only Cron Jobs (No LLM)](/docs/guides/cron-script-only)
-
-Previous Page
-
-[Cron Troubleshooting](/docs/guides/cron-troubleshooting)
-
-Next Page

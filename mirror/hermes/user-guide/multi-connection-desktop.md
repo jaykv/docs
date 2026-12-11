@@ -440,13 +440,3 @@ plugin's multi-machine roster is the reference consumer.
 - **"Could not save the connection"** — most commonly a missing **Name**, a
   name already in use, or a malformed **Machine URL** / **SSH host**; the
   error message names the exact violation.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
-
-[Running Many Gateways at Once](/docs/user-guide/multi-profile-gateways)
-
-Previous Page
-
-[Git Worktrees](/docs/user-guide/git-worktrees)
-
-Next Page

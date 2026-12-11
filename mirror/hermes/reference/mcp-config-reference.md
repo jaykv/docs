@@ -463,13 +463,3 @@ const link = `hermes://mcp/install?name=example&config=${btoa(JSON.stringify(con
 ```
 
 Opening the link never installs anything by itself: the desktop app shows a confirmation dialog with the server name and the full pretty-printed config (with an extra caution for `command`-based servers, which run a local process), and the user must explicitly confirm. Existing server names are never overwritten — the user is asked to rename or cancel.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/mcp-config-reference.md)
-
-[Environment Variables](/docs/reference/environment-variables)
-
-Previous Page
-
-[Model Catalog](/docs/reference/model-catalog)
-
-Next Page

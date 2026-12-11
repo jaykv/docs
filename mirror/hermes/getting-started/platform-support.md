@@ -83,13 +83,3 @@ PRs to fix them will *not* be accepted, and any code that keeps compatibility wi
 - installs via `brew` (`brew install hermes-agent`)
 
 If you are using an unsupported distribution method, please read the [the installation guide](/docs/getting-started/installation) to learn how to switch to a supported one.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
-
-[Installation](/docs/getting-started/installation)
-
-Previous Page
-
-[Android / Termux](/docs/getting-started/termux)
-
-Next Page

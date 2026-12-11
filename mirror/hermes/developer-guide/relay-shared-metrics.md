@@ -1299,13 +1299,3 @@ generator wrote it (rewritten from the row's frozen `sent_install_id`, which
 records the same value). No other payload field changes, nothing is added,
 and the service treats the whole body as opaque. Payload schema evolution
 therefore stays a sender-side concern, as before.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)
-
-[Relay ↔ Connector Contract](/docs/developer-guide/relay-connector-contract)
-
-Previous Page
-
-[Streaming TTS Internals](/docs/developer-guide/streaming-tts)
-
-Next Page

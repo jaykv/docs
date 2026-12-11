@@ -8,7 +8,7 @@ Hermes Agent's CLI is a full terminal user interface (TUI) — not a web UI. It 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > First-time setup
 >
@@ -183,7 +183,7 @@ for the exact supported subset and trust boundary.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > The classic CLI is a gateway client
 >
@@ -465,7 +465,7 @@ display:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -726,13 +726,3 @@ For debug output:
 ```
 hermes chat --verbose
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/cli.mdx)
-
-[Official Domains & Phishing Safety](/docs/getting-started/official-domains)
-
-Previous Page
-
-[TUI](/docs/user-guide/tui)
-
-Next Page

@@ -297,13 +297,3 @@ token cost.
 
 Adapted from [dream-loop](https://github.com/achimala/dream-loop) by Anshu
 Chimala (MIT). Upstream license vendored as `LICENSE.txt`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
-
-[Draw Your Font](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
-
-Previous Page
-
-[Excalidraw](/docs/user-guide/skills/optional/creative/creative-excalidraw)
-
-Next Page

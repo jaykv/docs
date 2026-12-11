@@ -90,7 +90,7 @@ delegate_task(
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > The Context Problem
 >
@@ -246,13 +246,3 @@ delegation:
 ---
 
 *For the complete delegation reference — all parameters, ACP integration, and advanced configuration — see [Subagent Delegation](/docs/user-guide/features/delegation).*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/delegation-patterns.md)
-
-[Working with Skills](/docs/guides/work-with-skills)
-
-Previous Page
-
-[Give Your Agent Its Own Email Address](/docs/guides/agent-email-address)
-
-Next Page

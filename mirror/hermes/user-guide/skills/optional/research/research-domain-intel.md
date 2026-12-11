@@ -119,13 +119,3 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 ---
 
 *Contributed by [@FurkanL0](https://github.com/FurkanL0)*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
-
-[Darwinian Evolver](/docs/user-guide/skills/optional/research/research-darwinian-evolver)
-
-Previous Page
-
-[Drug Discovery](/docs/user-guide/skills/optional/research/research-drug-discovery)
-
-Next Page

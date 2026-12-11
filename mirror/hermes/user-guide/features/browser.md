@@ -27,7 +27,7 @@ Where the browser comes from is a separate choice:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -188,7 +188,7 @@ unaffected.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Nous Subscribers
 >
@@ -366,7 +366,7 @@ credentials don't linger after you revoke consent.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > When your profile can't be copied, the browser still works
 >
@@ -698,13 +698,3 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 - **Cost** — cloud sessions consume provider credits; sessions are cleaned up when the conversation ends or after inactivity. Local Chromium and `/browser connect` are free.
 - **Lightpanda** — no screenshots and one page per session.
 - **No terminal, no browser** — `browser_exec` runs Python, so sessions without the `terminal` toolset don't get it.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
-
-[X (Twitter) Search](/docs/user-guide/features/x-search)
-
-Previous Page
-
-[Passwords & Logins](/docs/user-guide/features/credential-vault)
-
-Next Page

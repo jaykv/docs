@@ -119,13 +119,3 @@ These commands copy or edit `config.yaml` and are refused in remote mode:
 `hermes doctor` reports the backend instead of the file: the plane URL, the
 agent, the agent level's version, the number of locks, and when the config
 was last fetched.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
-
-[Managed Scope](/docs/user-guide/managed-scope)
-
-Previous Page
-
-[Configuring Models](/docs/user-guide/configuring-models)
-
-Next Page

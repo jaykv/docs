@@ -224,13 +224,3 @@ PYTH, HNT, RNDR, WEN, W, TNSR, DRIFT, bSOL, JLP, WIF, MEW, BOME, PENGU.
 # Should print current Solana slot, TPS, and SOL price
 python ~/.hermes/skills/blockchain/solana/scripts/solana_client.py stats
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-solana.md)
-
-[Hyperliquid](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
-
-Previous Page
-
-[One Three One Rule](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)
-
-Next Page

@@ -307,13 +307,3 @@ mcp_servers:
       SIYUAN_TOKEN: "your_token"
       SIYUAN_URL: "http://127.0.0.1:6806"
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)
-
-[Shop](/docs/user-guide/skills/optional/productivity/productivity-shop)
-
-Previous Page
-
-[Telephony](/docs/user-guide/skills/optional/productivity/productivity-telephony)
-
-Next Page

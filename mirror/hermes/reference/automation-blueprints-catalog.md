@@ -45,13 +45,3 @@ A blueprint is just a skill with a `metadata.hermes.blueprint` block in its
 slot schema and how to publish one. Plugin authors can register one directly
 with `ctx.register_automation_blueprint()`; see
 [Build a Plugin → Add Automation Blueprints](/docs/developer-guide/plugins#add-automation-blueprints).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/automation-blueprints-catalog.mdx)
-
-[Scheduled Tasks (Cron)](/docs/user-guide/features/cron)
-
-Previous Page
-
-[Subagent Delegation](/docs/user-guide/features/delegation)
-
-Next Page

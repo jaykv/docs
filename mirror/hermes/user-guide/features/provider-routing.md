@@ -10,7 +10,7 @@ OpenRouter routes requests to many providers (e.g., Anthropic, Google, AWS Bedro
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -213,7 +213,7 @@ provider_data_collection    ← from provider_routing.data_collection
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -236,13 +236,3 @@ provider_data_collection    ← from provider_routing.data_collection
 Provider Routing vs. Fallback Models
 
 Provider routing controls which **sub-providers behind OpenRouter** handle your requests. For automatic failover to an entirely different provider when your primary model fails, see [Fallback Providers](/docs/user-guide/features/fallback-providers).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/provider-routing.md)
-
-[ACP Host Integration](/docs/user-guide/features/acp)
-
-Previous Page
-
-[Fallback Providers](/docs/user-guide/features/fallback-providers)
-
-Next Page

@@ -292,13 +292,3 @@ publication, OFAC public data). However:
 - Some redact registrant info (GDPR on WHOIS, sealed filings).
 - Cross-referencing public records to identify private individuals can have
   ethical implications. The skill produces evidence chains, not accusations.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
-
-[Llm Wiki](/docs/user-guide/skills/optional/research/research-llm-wiki)
-
-Previous Page
-
-[Parallel Cli](/docs/user-guide/skills/optional/research/research-parallel-cli)
-
-Next Page

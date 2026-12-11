@@ -368,13 +368,3 @@ started by A, and its events, are invisible to B; an oversized result stays in
 the sandbox; running work keeps a sandbox alive and an idle one is suspended
 under its owner's scope; host-only tools are refused. Run the same checks
 against your provider.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
-
-[Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
-
-Previous Page
-
-[Delegation provider plugins](/docs/developer-guide/delegation-provider-plugin)
-
-Next Page

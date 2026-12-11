@@ -172,13 +172,3 @@ Do NOT report success from the deploy log alone. Before telling the user anythin
 4. `git tag --list 'deploy-*'` shows the tag for this deploy.
 
 Then report the live URL to the user, along with the deploy tag they can roll back to.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md)
-
-[Page Agent](/docs/user-guide/skills/optional/web-development/web-development-page-agent)
-
-Previous Page
-
-[Scrollcraft](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)
-
-Next Page

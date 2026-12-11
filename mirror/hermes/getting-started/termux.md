@@ -6,7 +6,7 @@ Getting Started
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Termux is currently broken
 >
@@ -174,13 +174,3 @@ APT removes the package and its command symlinks. It preserves your configuratio
 - **Gateway stops with the screen off:** review Android's battery and background-process limits.
 
 For general diagnostics, run `hermes doctor`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/termux.md)
-
-[Platform Support](/docs/getting-started/platform-support)
-
-Previous Page
-
-[Nix & NixOS Setup](/docs/getting-started/nix-setup)
-
-Next Page

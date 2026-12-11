@@ -8,7 +8,7 @@ FeaturesCore
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Honcho is a catalog Memory Provider Plugin
 >
@@ -46,8 +46,6 @@ FeaturesCore
 > memory:
 >   provider: honcho
 > ```
->
->
 >
 > ```
 > echo 'HONCHO_API_KEY=***' >> ~/.hermes/.env
@@ -291,13 +289,3 @@ No re-login or re-setup needed. Run `hermes memory setup` and select "honcho" â€
 ## Full Documentation
 
 See [Memory Providers â€” Honcho](/docs/user-guide/features/memory-providers#honcho) for the complete reference.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/honcho.md)
-
-[Memory Providers](/docs/user-guide/features/memory-providers)
-
-Previous Page
-
-[Context Files](/docs/user-guide/features/context-files)
-
-Next Page

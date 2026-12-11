@@ -8,7 +8,7 @@ Hermes can receive and reply to emails using standard IMAP and SMTP protocols. S
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Gateway adapter only: no external dependencies
 >
@@ -112,8 +112,6 @@ Hermes can receive and reply to emails using standard IMAP and SMTP protocols. S
 > EMAIL_POLL_INTERVAL=15                 # Seconds between inbox checks (default: 15)
 > EMAIL_HOME_ADDRESS=your@email.com      # Default delivery target for cron jobs
 > ```
->
->
 >
 > ---
 >
@@ -246,13 +244,3 @@ warning
 | `EMAIL_AUTHSERV_ID` | Yes, unless sender authentication is off | — | Exact authserv-id on your receiving server's topmost `Authentication-Results` header; without it every message needing an authenticated `From:` is dropped |
 | `EMAIL_HOME_ADDRESS` | No | — | Default delivery target for cron jobs |
 | `EMAIL_ALLOW_ALL_USERS` | No | `false` | Allow all senders (not recommended) |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
-
-[Signal](/docs/user-guide/messaging/signal)
-
-Previous Page
-
-[SMS (Twilio)](/docs/user-guide/messaging/sms)
-
-Next Page

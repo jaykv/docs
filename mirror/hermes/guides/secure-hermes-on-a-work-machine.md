@@ -26,7 +26,7 @@ Fresh install, no configuration — these protections are active:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -188,13 +188,3 @@ HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 - **[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)** — configuration, store maintenance, and restore workflows
 - **[Tools & Toolsets](/docs/user-guide/features/tools)** — all terminal backends and their configuration
 - **[Configuration](/docs/user-guide/configuration)** — the complete `config.yaml` reference
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/secure-hermes-on-a-work-machine.md)
-
-[Tips & Best Practices](/docs/guides/tips)
-
-Previous Page
-
-[Run Local LLMs on Mac](/docs/guides/local-llm-on-mac)
-
-Next Page

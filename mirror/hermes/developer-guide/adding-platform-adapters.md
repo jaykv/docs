@@ -8,7 +8,7 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -102,7 +102,6 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 > from gateway.platforms.event import MessageEvent, MessageType
 > from gateway.config import Platform, PlatformConfig
 >
->
 > class MyPlatformAdapter(BasePlatformAdapter):
 >     def __init__(self, config: PlatformConfig):
 >         super().__init__(config, Platform("my_platform"))
@@ -125,14 +124,11 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 >     async def get_chat_info(self, chat_id):
 >         return {"name": chat_id, "type": "dm"}
 >
->
 > def check_requirements() -> bool:
 >     return bool(get_scoped_secret("MY_PLATFORM_TOKEN"))
 >
->
 > def validate_config(config) -> bool:
 >     return bool(extra_or_secret(getattr(config, "extra", None), "token", "MY_PLATFORM_TOKEN"))
->
 >
 > def _env_enablement() -> dict | None:
 >     if not get_scoped_secret("MY_PLATFORM_TOKEN", "").strip():
@@ -141,7 +137,6 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 >         (("MY_PLATFORM_TOKEN", "token", None), ("MY_PLATFORM_CHANNEL", "channel", None)),
 >         home_env="MY_PLATFORM_HOME_CHANNEL",
 >     )
->
 >
 > def register(ctx):
 >     """Plugin entry point — called by the Hermes plugin system."""
@@ -480,18 +475,15 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 >     return {"success": True, "platform": platform_name,
 >             "chat_id": chat_id, "message_id": message_id}
 >
->
 > def _parse_address(raw):
 >     normalized = raw.strip().lower()
 >     if normalized.startswith("@") and "@" in normalized[1:]:
 >         return normalized, None  # (chat_id, optional thread_id)
 >     return None                 # continue to channel-directory resolution
 >
->
 > def _validate_address(address):
 >     # True accepts; False rejects; a string rejects with that diagnostic.
 >     return True if address.endswith("@example.com") else "unsupported domain"
->
 >
 > def register(ctx):
 >     ctx.register_platform(
@@ -527,7 +519,6 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 > ```
 > from gateway.platforms._shared import get_scoped_secret, seed_extra_from_env
 >
->
 > def _env_enablement() -> dict | None:
 >     """Seed PlatformConfig.extra from env vars.
 >
@@ -547,7 +538,6 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 >         (("MY_PLATFORM_PORT", "port", int), ("MY_PLATFORM_NICK", "nick", None)),
 >         home_env="MY_PLATFORM_HOME_CHANNEL",
 >     )}
->
 >
 > def register(ctx):
 >     ctx.register_platform(
@@ -575,7 +565,6 @@ This guide covers adding a new messaging platform to the Hermes gateway. A platf
 >     ("require_mention", "MY_PLATFORM_REQUIRE_MENTION", "lower"),
 >     ("allowed_channels", "MY_PLATFORM_ALLOWED_CHANNELS", "csv"),
 > )
->
 >
 > def _apply_yaml_config(yaml_cfg: dict, platform_cfg: dict) -> dict | None:
 >     """Translate config.yaml `my_platform:` keys into env vars / extras.
@@ -1028,13 +1017,3 @@ async def disconnect(self):
 | `weixin/adapter.py` in [hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin) | Long-poll + CDN | High | Media handling, encryption |
 | `wecom/callback_adapter.py` in [hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom) | Callback/webhook | Medium | HTTP server, AES crypto, multi-app |
 | `plugins/platforms/irc/adapter.py` | Long-poll + IRC protocol | High | Full-featured plugin adapter with scoped token lock |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-platform-adapters.md)
-
-[Adding Providers](/docs/developer-guide/adding-providers)
-
-Previous Page
-
-[Build a Plugin](/docs/developer-guide/plugins)
-
-Next Page

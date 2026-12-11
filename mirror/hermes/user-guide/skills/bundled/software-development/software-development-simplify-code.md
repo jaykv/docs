@@ -293,13 +293,3 @@ covers the complementary case: parallel review *during* implementation, per
 task. This skill is the standalone *after-the-fact* cleanup pass. Use
 `requesting-code-review` for the pre-commit security/quality gate — that's
 the bug hunt; this is the cleanup.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
-
-[Requesting Code Review](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
-
-Previous Page
-
-[Spike](/docs/user-guide/skills/bundled/software-development/software-development-spike)
-
-Next Page

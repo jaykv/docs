@@ -16,7 +16,7 @@ Hermes ships with a broad built-in tool registry covering web search, browser au
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -333,13 +333,3 @@ Delegated subagents cannot open a password prompt: their concurrent work does no
 warning
 
 On messaging platforms, if sudo fails, the output includes a tip to add `SUDO_PASSWORD` to `~/.hermes/.env`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tools.md)
-
-[Tool Gateway](/docs/user-guide/features/tool-gateway)
-
-Previous Page
-
-[Document Extraction](/docs/user-guide/features/document-extraction)
-
-Next Page

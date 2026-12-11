@@ -149,13 +149,3 @@ Analyze each screenshot with vision to extract coordinates, then compile a route
 2. Use `vision_analyze` to read screenshot content — don't try to parse pixels
 3. For ongoing tracking, use a cronjob to periodically capture and log locations
 4. Respect privacy — only track devices/items the user owns
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-findmy.md)
-
-[Apple Reminders](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
-
-Previous Page
-
-[Imessage](/docs/user-guide/skills/bundled/apple/apple-imessage)
-
-Next Page

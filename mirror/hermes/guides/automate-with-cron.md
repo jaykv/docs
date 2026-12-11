@@ -10,7 +10,7 @@ For the full feature reference, see [Scheduled Tasks (Cron)](/docs/user-guide/fe
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Key Concept
 >
@@ -78,7 +78,7 @@ Set up the cron job:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > The [SILENT] Trick
 >
@@ -308,13 +308,3 @@ Things to know:
 ---
 
 *For the complete cron reference — all parameters, edge cases, and internals — see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).*
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
-
-[Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
-
-Previous Page
-
-[Script-Only Cron Jobs (No LLM)](/docs/guides/cron-script-only)
-
-Next Page

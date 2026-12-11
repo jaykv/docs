@@ -28,7 +28,7 @@ Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Nous Subscribers
 >
@@ -269,13 +269,9 @@ Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for
 > Generate an image of a serene mountain landscape with cherry blossoms
 > ```
 >
->
->
 > ```
 > Create a square portrait of a wise old owl — use the typography model
 > ```
->
->
 >
 > ```
 > Make me a futuristic cityscape, landscape orientation
@@ -291,8 +287,6 @@ Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for
 > ```
 > Take this photo and make it a rainy Tokyo street at night → <image>
 > ```
->
->
 >
 > ```
 > Blend these two product shots into one hero image → <image1> <image2>
@@ -427,13 +421,3 @@ Debug logs go to `./logs/image_tools_debug_<session_id>.json` with per-call deta
 - **Editing is model-dependent** — image-to-image works only on edit-capable models (see the table above); text-to-image-only models reject image inputs with a clear error
 - **Temporary URLs** — backends return hosted URLs that expire after hours/days; Hermes materializes them to the local cache so delivery still works after expiry
 - **Per-model constraints** — some models don't support `seed`, `num_inference_steps`, etc. The `supports` / `edit_supports` filter silently drops unsupported params; this is expected behavior
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/image-generation.md)
-
-[Vision & Image Paste](/docs/user-guide/features/vision)
-
-Previous Page
-
-[Spotify](/docs/user-guide/features/spotify)
-
-Next Page

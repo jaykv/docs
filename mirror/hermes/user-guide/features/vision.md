@@ -8,7 +8,7 @@ Hermes Agent supports **multimodal vision** — you can paste images from your c
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -124,7 +124,7 @@ sudo pacman -S wl-clipboard
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > How to check if you're on Wayland
 >
@@ -265,13 +265,3 @@ vision:
 - Replay reaches only images whose kept copy still exists. On the gateway, the kept copy of an image attached in chat is removed once it is older than the media-cache age (24 hours), so a follow-up more than a day later sees `[screenshot]` again. The removal can also happen in the middle of a session, which changes the request once. Images sent to the API server stay with the API request record that carried them and are not removed by that 24-hour cleanup.
 - Images outside the window, images sent as remote URLs (they can expire, which would fail every later turn), and retained files that are missing or changed keep the `[screenshot]` text.
 - With `agent.image_input_mode: text`, or a model without native vision, nothing is re-sent. A value that is not a non-negative integer logs a warning and disables the replay.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/vision.md)
-
-[Agent Screen](/docs/user-guide/features/bot-screen)
-
-Previous Page
-
-[Image Generation](/docs/user-guide/features/image-generation)
-
-Next Page

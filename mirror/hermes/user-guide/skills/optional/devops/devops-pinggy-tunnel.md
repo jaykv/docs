@@ -323,13 +323,3 @@ kill "$SSH_PID" "$ORIGIN_PID"
 ```
 
 Expected: a `pinggy.link` URL and `HTTP/2 200` on the curl head.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-pinggy-tunnel.md)
-
-[Inference Sh Cli](/docs/user-guide/skills/optional/devops/devops-inference-sh-cli)
-
-Previous Page
-
-[Setup Wizard Generator](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator)
-
-Next Page

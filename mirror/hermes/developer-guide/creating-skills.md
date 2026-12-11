@@ -180,7 +180,7 @@ The user can skip setup and keep loading the skill. Hermes never exposes the raw
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Sandbox Passthrough
 >
@@ -453,13 +453,3 @@ Hermes can now consume third-party skills from multiple external discovery model
 - well-known endpoints served from `/.well-known/skills/index.json`
 
 If you want your skills to be discoverable without a GitHub-specific installer, consider serving them from a well-known endpoint in addition to publishing them in a repo or marketplace.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/creating-skills.md)
-
-[Public plugin API](/docs/developer-guide/plugins/public-api)
-
-Previous Page
-
-[Extending the CLI](/docs/developer-guide/extending-the-cli)
-
-Next Page

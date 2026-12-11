@@ -274,7 +274,7 @@ Use this when you want to:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > hermes model vs /model — know the difference
 >
@@ -362,7 +362,7 @@ stopped.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > WSL users
 >
@@ -1112,7 +1112,7 @@ config_overrides:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -1438,7 +1438,7 @@ hermes prompt-size --json
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -2361,13 +2361,3 @@ Additional behavior:
 - [Sessions](/docs/user-guide/sessions)
 - [Skills System](/docs/user-guide/features/skills)
 - [Skins & Themes](/docs/user-guide/features/skins)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
-
-[PM audit remediation status](/docs/developer-guide/pm-audit-status)
-
-Previous Page
-
-[Package Management](/docs/reference/package-management)
-
-Next Page

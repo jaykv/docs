@@ -71,13 +71,3 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`
 - The workflow's own reference file defines done for that task.
 - Cross-cutting: every claim about remote state (CI, merge, release,
   issue state) is backed by a fresh `gh` read, never memory.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-github.md)
-
-[Dogfood](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
-
-Previous Page
-
-[Requesting Code Review](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
-
-Next Page

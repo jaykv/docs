@@ -210,13 +210,3 @@ scripts/
   bootstrap_pipeline.py             ← generate setup.sh from brief + team JSON
   monitor.py                        ← polling + intervention helpers
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md)
-
-[Ip As Logo](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)
-
-Previous Page
-
-[Meme Generation](/docs/user-guide/skills/optional/creative/creative-meme-generation)
-
-Next Page

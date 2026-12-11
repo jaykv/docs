@@ -107,13 +107,3 @@ The marker query should return no row, the expected FTS triggers should be
 present, and canonical row counts must not decrease. If repair fails, preserve
 both the live database and the reported backup; never delete canonical rows to
 make a derived-index error disappear.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
-
-[Session Storage](/docs/developer-guide/session-storage)
-
-Previous Page
-
-[Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
-
-Next Page

@@ -263,13 +263,3 @@ hermes teams-pipeline subscriptions
 
 - [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
 - [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams-meetings.md)
-
-[Microsoft Teams](/docs/user-guide/messaging/teams)
-
-Previous Page
-
-[Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook)
-
-Next Page

@@ -449,13 +449,3 @@ cfg = LanguageModelSAERunnerConfig(
     sae=TopKTrainingSAEConfig(d_in=768, d_sae=768*8, k=50),
 )
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)
-
-[Pytorch Lightning](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)
-
-Previous Page
-
-[Segment Anything Model](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)
-
-Next Page

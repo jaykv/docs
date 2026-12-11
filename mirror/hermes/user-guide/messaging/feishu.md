@@ -27,13 +27,3 @@ Upgrading from a release that bundled Feishu / Lark
 Nothing to do. Every agent that was already using Feishu (`FEISHU_APP_ID` plus `FEISHU_APP_SECRET` in its `.env`, `platforms.feishu` enabled or carrying an `app_id` in `config.yaml`, or the `feishu_doc` / `feishu_drive` / `hermes-feishu` toolset listed for another platform) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. Either way it is installed once per agent: if you later remove the plugin (`hermes plugins remove feishu`), it stays removed.
 
 One exception: an agent that sets `plugins.isolation: host` loads catalog plugins in the plugin host, where platform adapters cannot run. The plugin installs, but Feishu stays off there until that agent loads plugins in-process; the upgrade notice says so.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/feishu.md)
-
-[DingTalk](/docs/user-guide/messaging/dingtalk)
-
-Previous Page
-
-[WeCom (Enterprise WeChat)](/docs/user-guide/messaging/wecom)
-
-Next Page

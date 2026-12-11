@@ -113,13 +113,3 @@ Agent:
 3. Wrap existing API calls in `api_client.py` with the retry utility.
 4. Add unit tests mocking HTTP responses for each retry scenario.
 5. Verify under load with a simple stress test against a flaky endpoint mock.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
-
-[Solana](/docs/user-guide/skills/optional/blockchain/blockchain-solana)
-
-Previous Page
-
-[Ai Presenter Video](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)
-
-Next Page

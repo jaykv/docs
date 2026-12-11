@@ -356,13 +356,3 @@ Agent-level verification:
 
 - Start a review and confirm feedback is plain text, brief, and always includes the correct answer before the next card
 - Run a YouTube quiz flow and confirm each answer receives visible feedback before the next question
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-memento-flashcards.md)
-
-[Live Dashboard](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
-
-Previous Page
-
-[Property Listings](/docs/user-guide/skills/optional/productivity/productivity-property-listings)
-
-Next Page

@@ -25,7 +25,7 @@ Hermes does not publish a supported wheel or source distribution for `requiremen
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -117,7 +117,7 @@ agent = AIAgent(
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -336,7 +336,7 @@ print(review)
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -351,13 +351,3 @@ warning
 - **Thread safety**: Create one `AIAgent` per thread or task. Never share an instance across concurrent calls.
 - **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
 - **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
-
-[Tutorial: Team Telegram Assistant](/docs/guides/team-telegram-assistant)
-
-Previous Page
-
-[Use MCP with Hermes](/docs/guides/use-mcp-with-hermes)
-
-Next Page

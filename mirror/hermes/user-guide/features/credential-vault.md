@@ -245,13 +245,3 @@ If you save logins and install plugins you have not reviewed, run them out of
 process with [`plugins.isolation: host`](/docs/user-guide/features/plugins#running-plugins-out-of-process-pluginsisolation).
 A plugin host still runs as your user and can read files you can read, so for
 a hard boundary give it a sandbox with `plugins.host.launcher`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-vault.md)
-
-[Browser](/docs/user-guide/features/browser)
-
-Previous Page
-
-[Computer Use](/docs/user-guide/features/computer-use)
-
-Next Page

@@ -426,13 +426,3 @@ the NeMo Relay integration with their own consent, policy, and export
 boundaries; this monitoring plane stays narrow so an operator can enable it
 without touching any content-bearing signal. The telemetry surface may be
 reorganized as that lands.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-monitoring.md)
-
-[Egress proxy internals](/docs/developer-guide/egress-internals)
-
-Previous Page
-
-[Relay ↔ Connector Contract](/docs/developer-guide/relay-connector-contract)
-
-Next Page

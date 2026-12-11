@@ -6,7 +6,7 @@ Getting Started
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Tier 2 platform
 >
@@ -86,7 +86,7 @@ After `nix profile install`, `hermes`, `hermes-agent`, and `hermes-acp` are on y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Messaging platforms (Discord, Telegram, Slack)
 >
@@ -96,15 +96,12 @@ After `nix profile install`, `hermes`, `hermes-agent`, and `hermes-acp` are on y
 >
 > **Running from a local clone**
 >
->
 > ```
 > git clone https://github.com/NousResearch/hermes-agent.git
 > cd hermes-agent
 > nix develop
 > hermes-checkout setup
 > ```
->
->
 >
 > ---
 >
@@ -158,7 +155,7 @@ That's it. `nixos-rebuild switch` creates the `hermes` user, generates `config.y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Secrets are required
 >
@@ -182,7 +179,7 @@ Setting `addToSystemPackages = true` does two things: puts the `hermes` CLI on y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -270,7 +267,7 @@ Container mode auto-enables `virtualisation.docker.enable` via `mkDefault`. If y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Cron on a native install needs a lingering service user
 >
@@ -309,14 +306,13 @@ Model naming
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Discovering available config keys
 >
 > Run `nix build .#configKeys && cat result` to see every leaf config key extracted from Python's `DEFAULT_CONFIG`. You can paste your existing `config.yaml` into the `settings` attrset — the structure maps 1:1.
 >
 > **Full example: all commonly customized settings**
->
 >
 > ```
 > { config, ... }: {
@@ -499,7 +495,7 @@ Hermes reads files from two directories. Thus there are two options. Use the opt
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > documents needs an explicit workingDirectory
 >
@@ -698,7 +694,7 @@ Then import the module into your Home Manager configuration. The configuration c
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Enable linger, or the service stops at logout
 >
@@ -824,7 +820,7 @@ hermes config     # shows the configuration that Nix wrote
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -1020,7 +1016,7 @@ services.hermes-agent.settings.plugins.enabled = [
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -1096,7 +1092,6 @@ services.hermes-agent.settings.plugins.enabled = [
 > nix build .#checks.x86_64-linux.config-roundtrip    # merge script preserves user keys
 > ```
 >
->
 > **What each check verifies**
 >
 > | Check | What it tests |
@@ -1107,8 +1102,6 @@ services.hermes-agent.settings.plugins.enabled = [
 > | `managed-guard` | `HERMES_MANAGED=true hermes config set ...` prints the NixOS error |
 > | `bundled-skills` | Skills directory exists, contains SKILL.md files, `HERMES_BUNDLED_SKILLS` is set in wrapper |
 > | `config-roundtrip` | 7 merge scenarios: fresh install, Nix override, user key preservation, mixed merge, MCP additive merge, nested deep merge, idempotency |
->
->
 >
 > ---
 >
@@ -1393,13 +1386,3 @@ nix-store --query --roots $(docker exec hermes-agent readlink /data/current-pack
 | `no container with name or ID "hermes-agent"` (Podman) | Podman rootful container not visible to regular user | Add passwordless sudo for podman (see [Container Mode](#container-mode) section) |
 | `unable to find user hermes` | Container still starting (entrypoint hasn't created user yet) | Wait a few seconds and retry — the CLI retries automatically |
 | Tool added via `extraPackages` not found in terminal | Requires `nixos-rebuild switch` to update the per-user profile | Rebuild and restart: `nixos-rebuild switch && systemctl restart hermes-agent` |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
-
-[Android / Termux](/docs/getting-started/termux)
-
-Previous Page
-
-[Updating & Uninstalling](/docs/getting-started/updating)
-
-Next Page

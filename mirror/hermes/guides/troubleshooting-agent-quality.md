@@ -40,7 +40,7 @@ If the model is wrong, `/model <name>` fixes it for this session; add `--global`
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -147,13 +147,3 @@ See [Context Compression](/docs/user-guide/configuration#context-compression) fo
 | Forgot last week's discussion | ask it to `session_search` | Memory is bounded, curated facts only |
 | Lost a specific ability | `/skills`, `/tools list` | Skill or toolset not loaded this session |
 | Lost old detail after long session | `/usage`, `/context` | Compression summarized older history |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/troubleshooting-agent-quality.md)
-
-[Cron Troubleshooting](/docs/guides/cron-troubleshooting)
-
-Previous Page
-
-[Working with Skills](/docs/guides/work-with-skills)
-
-Next Page

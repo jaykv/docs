@@ -6,7 +6,7 @@ Messaging PlatformsChinese platforms
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Hermes Labs plugin
 >
@@ -33,13 +33,3 @@ Nothing to do for an agent whose `config.yaml` is from before the move. Every su
 An agent that sets DingTalk up after upgrading gets nothing installed: Hermes Labs code is installed only when you ask, so the agent and gateway print one line naming `hermes plugins install dingtalk`. Run it, and answer yes when it asks to enable the plugin (the default is no; `hermes plugins enable dingtalk` turns it on later). The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their list of platforms to add, but once the plugin is enabled and loaded DingTalk appears there and is configured like any other channel.
 
 "From before the move" means the agent's `config.yaml` carries a schema stamp below 55 (`_config_version`), or recorded DingTalk use when it reached 55. An agent with DingTalk settings only in `.env` and no stamped `config.yaml` looks exactly like a new setup, so it is told the command instead: if you ran DingTalk that way before upgrading, run `hermes plugins install dingtalk` once.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/dingtalk.md)
-
-[Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook)
-
-Previous Page
-
-[Feishu / Lark](/docs/user-guide/messaging/feishu)
-
-Next Page

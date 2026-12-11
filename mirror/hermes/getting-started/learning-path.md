@@ -8,7 +8,7 @@ Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automati
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Start Here
 >
@@ -51,7 +51,7 @@ Use Hermes Agent as an interactive terminal assistant for writing, reviewing, an
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -116,7 +116,7 @@ Extend Hermes Agent with your own tools and reusable skill packages.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -188,13 +188,3 @@ Based on where you are right now:
 tip
 
 You don't need to read everything. Pick the path that matches your goal, follow the links in order, and you'll be productive quickly. You can always come back to this page to find your next step.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/learning-path.md)
-
-[Updating & Uninstalling](/docs/getting-started/updating)
-
-Previous Page
-
-[Official Domains & Phishing Safety](/docs/getting-started/official-domains)
-
-Next Page

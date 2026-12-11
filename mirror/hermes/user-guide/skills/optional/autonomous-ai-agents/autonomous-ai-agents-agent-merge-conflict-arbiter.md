@@ -173,13 +173,3 @@ explicitly in the hand-back summary.
 - Build/tests pass; both sides' intents are demonstrably present or the
   dropped one is explicitly named in the summary.
 - The hand-back summary enumerates every hunk with class and rationale.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md)
-
-[Blocked Page Recovery](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)
-
-Previous Page
-
-[Antigravity Cli](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
-
-Next Page

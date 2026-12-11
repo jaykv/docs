@@ -13,7 +13,7 @@ This page covers configuring both from the dashboard. If you prefer config files
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Fastest path: Nous Portal
 >
@@ -65,7 +65,7 @@ When you switch models **inside an active session** (Herm TUI model picker, `her
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Mid-session switches reset the prompt cache
 >
@@ -473,13 +473,3 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 ```
 
 The session token rotates on every server restart unless you provision it: start the dashboard with `HERMES_DASHBOARD_SESSION_TOKEN=<token>` (or `file:<path>`) to script against it with a known token. No dashboard page carries it.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuring-models.md)
-
-[Remote Config](/docs/user-guide/remote-config)
-
-Previous Page
-
-[Secrets](/docs/user-guide/secrets)
-
-Next Page

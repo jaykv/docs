@@ -396,13 +396,3 @@ Otherwise → not TDD
 ```
 
 No exceptions without the user's explicit permission.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
-
-[Systematic Debugging](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)
-
-Previous Page
-
-[Blocked Page Recovery](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)
-
-Next Page

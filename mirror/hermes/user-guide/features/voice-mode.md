@@ -20,7 +20,7 @@ Before using voice features, make sure you have:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -71,7 +71,7 @@ Do not install its dependencies into a signed app or system Python.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > info
 >
@@ -165,7 +165,7 @@ This loop continues until you press **Ctrl+B** during recording (exits continuou
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -403,7 +403,7 @@ Replace `YOUR_APP_ID` with your Application ID from the Developer Portal.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -685,13 +685,3 @@ The hallucination filter catches most cases automatically. If you're still getti
 - Use a quieter environment
 - Adjust `silence_threshold` in config (higher = less sensitive)
 - Try a different STT model
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/voice-mode.md)
-
-[Batch Processing](/docs/user-guide/features/batch-processing)
-
-Previous Page
-
-[Wake Word](/docs/user-guide/features/wake-word)
-
-Next Page

@@ -361,7 +361,7 @@ The dashboard's **Start** button for a named agent returns the same refusal.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Temporary backwards compatibility, not a topology we keep
 >
@@ -1180,7 +1180,7 @@ pkill caffeinate
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Lid-close still sleeps the Mac
 >
@@ -1466,13 +1466,3 @@ systemctl --user restart hermes-gateway-<profile>.service
 hermes doctor                  # default profile
 hermes -p <profile> doctor     # one profile
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-profile-gateways.md)
-
-[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)
-
-Previous Page
-
-[Connecting Desktop to Many Hermes Instances](/docs/user-guide/multi-connection-desktop)
-
-Next Page

@@ -334,13 +334,3 @@ cover this (heavy dependencies, so not installed by default):
 The lyric-writing and prompting craft in this skill applies to
 heartmula too — its input format is lyrics with bracketed structure
 tags plus comma-separated style tags.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
-
-[Popular Web Designs](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)
-
-Previous Page
-
-[Sdlc Review](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)
-
-Next Page

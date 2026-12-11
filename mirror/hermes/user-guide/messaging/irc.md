@@ -80,13 +80,3 @@ Check status with `hermes gateway status` — IRC connection state is reported t
 
 - Long agent replies are automatically split into multiple `PRIVMSG` lines to stay within the IRC line limit (`max_message_length`, default 450 bytes after protocol overhead).
 - The adapter acquires a scoped credential lock per server+nick, so two Hermes agents won't fight over the same IRC identity.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
-
-[ntfy](/docs/user-guide/messaging/ntfy)
-
-Previous Page
-
-[Open WebUI](/docs/user-guide/messaging/open-webui)
-
-Next Page

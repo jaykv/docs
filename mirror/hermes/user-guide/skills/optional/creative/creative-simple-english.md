@@ -360,13 +360,3 @@ This skill is an unofficial aid. It is not affiliated with or endorsed by ASD or
 
 - `references/checklist.md` — full verification pass with searchable patterns, for check mode and final audits
 - `references/use-cases.md` — long-form adaptations: error messages, runbooks, incident reports, commits, UI copy, i18n
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
-
-[Pretext](/docs/user-guide/skills/optional/creative/creative-pretext)
-
-Previous Page
-
-[Sketch](/docs/user-guide/skills/optional/creative/creative-sketch)
-
-Next Page

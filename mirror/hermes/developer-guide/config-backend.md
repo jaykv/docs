@@ -53,13 +53,3 @@ as one CAS write, so a lock on any of them refuses all of them.
   `exists` / YAML load of a config path. A true false positive (another product's config
   file, or file tooling already gated on `supports_file_tooling()`) carries
   `# config-reader: ok — <why>` on the line.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
-
-[Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
-
-Previous Page
-
-[Programmatic Integration](/docs/developer-guide/programmatic-integration)
-
-Next Page

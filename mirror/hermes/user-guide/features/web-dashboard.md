@@ -6,7 +6,7 @@ FeaturesManagement
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Deprecated — slated for removal
 >
@@ -94,7 +94,7 @@ SOUL editor) show only the launch agent.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > `--isolated` is not a security boundary
 >
@@ -241,7 +241,7 @@ Configure a sign-in provider (`hermes webapp password` or `HERMES_DASHBOARD_BASI
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Verify the gate is on before retrying Desktop
 >
@@ -482,7 +482,7 @@ Creating a shell hook (note the consent checkbox and the run-arbitrary-commands 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Security
 >
@@ -1170,13 +1170,3 @@ To build your own theme, add a plugin tab, inject into shell slots, or expose pl
 - Plugin manifest, SDK, shell slots, page-scoped slots (inject widgets into built-in pages without overriding them), backend FastAPI routes
 - A full combined theme-plus-plugin walkthrough (Strike Freedom cockpit demo)
 - Discovery, reload, and troubleshooting
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-dashboard.md)
-
-[Deliverable Mode](/docs/user-guide/features/deliverable-mode)
-
-Previous Page
-
-[Extending the Dashboard (Deprecated)](/docs/user-guide/features/extending-the-dashboard)
-
-Next Page

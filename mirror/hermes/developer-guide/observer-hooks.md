@@ -381,13 +381,3 @@ explicit file selected with `HERMES_NEMO_RELAY_PLUGINS_TOML`, can add
 [ATOF, ATIF, or OTEL](https://docs.nvidia.com/nemo/relay/configure-plugins/observability/about)
 exporters and execution middleware; see
 [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/observer-hooks.md)
-
-[Plugin LLM Access](/docs/developer-guide/plugin-llm-access)
-
-Previous Page
-
-[Middleware](/docs/developer-guide/middleware)
-
-Next Page

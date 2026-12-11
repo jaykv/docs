@@ -64,7 +64,7 @@ For setup with your **Google AI Ultra plan** or a **Gemini API key**, see the de
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Model key alias
 >
@@ -113,7 +113,7 @@ Groups = x25519:secp256r1:secp384r1:x448
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -160,7 +160,7 @@ Several providers let you sign in to Hermes with a **consumer subscription** (Cl
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > One subscription instead of five
 >
@@ -217,7 +217,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Aliases
 >
@@ -328,7 +328,7 @@ Meta contributor tier
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Z.AI Endpoint Auto-Detection
 >
@@ -509,7 +509,7 @@ vertex:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Discontinued
 >
@@ -578,7 +578,7 @@ Supported models: `MiniMax-M2.7` (main) and `MiniMax-M2.7-highspeed` (wired as t
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > MiniMax OAuth vs API key
 >
@@ -610,7 +610,7 @@ hermes chat --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > BILLING
 >
@@ -653,7 +653,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > CONTACT
 >
@@ -799,7 +799,7 @@ Both approaches persist to `config.yaml`, which is the source of truth for model
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > hermes model vs /model
 >
@@ -868,7 +868,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Ollama defaults to very low context lengths
 >
@@ -954,7 +954,7 @@ Supported parsers: `hermes` (Qwen 2.5, Hermes 2/3), `llama3_json` (Llama 3.x), `
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -1028,7 +1028,7 @@ This saves the endpoint to `config.yaml` so it persists across sessions.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > `--jinja` is required for tool calling
 >
@@ -1105,7 +1105,7 @@ Since Hermes Agent requires a Unix environment, Windows users run it inside WSL2
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Both in WSL2? No problem.
 >
@@ -1163,7 +1163,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Dynamic helper
 >
@@ -1321,8 +1321,6 @@ model:
 >   routing_strategy: "latency-based-routing"
 > ```
 >
->
->
 > ---
 >
 > ### ClawRouter — Cost-Optimized Routing
@@ -1389,7 +1387,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Context windows and output limits are different
 >
@@ -1490,7 +1488,7 @@ An entry keyed like a built-in provider (`openrouter:`, `Anthropic:`, `deepseek:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Migration: built-in keys and same-named entries
 >
@@ -1759,7 +1757,7 @@ model:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Troubleshooting
 >
@@ -1910,13 +1908,3 @@ Fallback is configured exclusively through `config.yaml` — or interactively vi
 
 - [Configuration](/docs/user-guide/configuration) — General configuration (directory structure, config precedence, terminal backends, memory, compression, and more)
 - [Environment Variables](/docs/reference/environment-variables) — Complete reference of all environment variables
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
-
-[Nous Portal](/docs/integrations/nous-portal)
-
-Previous Page
-
-[Buzz Integration](/docs/integrations/buzz)
-
-Next Page

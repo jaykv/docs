@@ -1074,13 +1074,3 @@ own model call — for any reason, structured or not — `ctx.llm`.
   - [`plugin-llm-async-example`](https://github.com/NousResearch/hermes-example-plugins/tree/main/plugin-llm-async-example) — async with `asyncio.gather()`
 - Auxiliary client (the engine under the hood): see
   [Provider Runtime](/docs/developer-guide/provider-runtime).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
-
-[Build a Plugin](/docs/developer-guide/plugins)
-
-Previous Page
-
-[Observer Hooks](/docs/developer-guide/observer-hooks)
-
-Next Page

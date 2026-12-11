@@ -35,7 +35,7 @@ The same OAuth bearer token is also reused by every direct-to-xAI surface in Her
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > xAI may restrict OAuth API access by tier
 >
@@ -249,13 +249,3 @@ This clears both the singleton OAuth entry in `auth.json` and any credential-poo
 - [Environment Variables](/docs/reference/environment-variables)
 - [Configuration](/docs/user-guide/configuration)
 - [Voice & TTS](/docs/user-guide/features/tts)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/xai-grok-oauth.md)
-
-[Microsoft Foundry](/docs/guides/azure-foundry)
-
-Previous Page
-
-[OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh)
-
-Next Page

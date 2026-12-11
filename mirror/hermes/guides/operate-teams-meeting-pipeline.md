@@ -302,13 +302,3 @@ Use this before changing the deployment:
 
 - [Teams Meetings setup](/docs/user-guide/messaging/teams-meetings)
 - [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
-
-[Register a Microsoft Graph Application](/docs/guides/microsoft-graph-app-registration)
-
-Previous Page
-
-[Contributing](/docs/developer-guide/contributing)
-
-Next Page

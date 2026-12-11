@@ -61,7 +61,7 @@ The full set of keys:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -203,7 +203,7 @@ Like the rest of the approval config, changes take effect immediately (the confi
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Threat model
 >
@@ -413,7 +413,7 @@ your configuration file.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -552,7 +552,7 @@ Do not ask the agent to `patch` `~/.hermes/cron/jobs.json` directly. Use the `cr
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Defense-in-depth, not a hard boundary
 >
@@ -665,7 +665,7 @@ hermes pairing clear-pending
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Docker users: run pairing commands as the `hermes` user
 >
@@ -741,7 +741,7 @@ For production gateway deployments, use `docker`, `modal`, `daytona`, or `vercel
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -1211,13 +1211,3 @@ For missing dependencies, use `hermes tools` and `hermes doctor` to identify
 the requirement. Do not run pip against a signed payload or the system Python.
 See [Package management](/docs/reference/package-management) for installation
 ownership, diagnostics, and command boundaries.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
-
-[Hermes Docker Setup](/docs/user-guide/docker)
-
-Previous Page
-
-[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)
-
-Next Page

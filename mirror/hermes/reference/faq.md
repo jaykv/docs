@@ -84,7 +84,7 @@ This works with Ollama, vLLM, llama.cpp server, SGLang, LocalAI, and others. See
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Ollama users
 >
@@ -153,7 +153,7 @@ ls ~/.local/bin/hermes
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -226,8 +226,6 @@ ls ~/.local/bin/hermes
 > # Then re-run the standard installer
 > curl -fsSL https://hermesagent.com/install.sh | bash
 > ```
->
->
 >
 > ---
 >
@@ -317,7 +315,7 @@ hermes config set OPENROUTER_API_KEY sk-or-v1-xxxxxxxxxxxx
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -541,7 +539,7 @@ If you want to try systemd anyway, make sure it's enabled:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Auto-start on Windows boot
 >
@@ -567,8 +565,6 @@ If you want to try systemd anyway, make sure it's enabled:
 > /usr/libexec/PlistBuddy -c "Print :EnvironmentVariables:PATH" \
 >   ~/Library/LaunchAgents/ai.hermes.gateway.plist
 > ```
->
->
 >
 > ---
 >
@@ -697,7 +693,7 @@ See also:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -822,7 +818,7 @@ After changing this, **restart the gateway** (`hermes gateway restart` or kill a
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -980,9 +976,3 @@ If your issue isn't covered here:
 1. **Search existing issues:** [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
 2. **Ask the community:** [Nous Research Discord](https://discord.gg/nousresearch)
 3. **File a bug report:** Include your OS, Python version (`python3 --version`), Hermes version (`hermes --version`), and the full error message
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
-
-[CLI Symbols Glossary](/docs/reference/cli-symbols)
-
-Previous Page

@@ -132,13 +132,3 @@ Special pseudo-languages:
 2. **Markdown shows 0 code lines** — pygount classifies all Markdown content as comments, not code. This is expected behavior.
 3. **JSON files show low code counts** — pygount may count JSON lines conservatively. For accurate JSON line counts, use `wc -l` directly.
 4. **Large monorepos** — for very large repos, consider using `--suffix` to target specific languages rather than scanning everything.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-codebase-inspection.md)
-
-[Xurl](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
-
-Previous Page
-
-[Dogfood](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
-
-Next Page

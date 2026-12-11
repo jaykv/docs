@@ -10,7 +10,7 @@ By the end, you'll have a fully automated workflow combining **web search**, **c
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -93,7 +93,7 @@ If this works, you're ready to automate it.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Iterate on the format
 >
@@ -215,7 +215,7 @@ Search for the latest news on these topics. Summarize the top 3 stories with lin
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Tailor the persona
 >
@@ -293,13 +293,3 @@ Search for the latest news on these topics. Summarize the top 3 stories with lin
 What else can you schedule?
 
 The briefing bot pattern works for anything: competitor monitoring, GitHub repo summaries, weather forecasts, portfolio tracking, server health checks, or even a daily joke. If you can describe it in a prompt, you can schedule it.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/daily-briefing-bot.md)
-
-[Run Local LLMs on Mac](/docs/guides/local-llm-on-mac)
-
-Previous Page
-
-[Tutorial: Team Telegram Assistant](/docs/guides/team-telegram-assistant)
-
-Next Page

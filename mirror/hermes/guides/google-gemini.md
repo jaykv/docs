@@ -30,7 +30,7 @@ Use your personal Google Account to run Gemini models in Hermes Agent against yo
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Data Terms
 >
@@ -76,7 +76,7 @@ When Hermes runs on a remote Linux VM, cloud devbox, WSL environment, or contain
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Do not copy credentials from your laptop
 >
@@ -169,7 +169,7 @@ Use a **Gemini API key** from Google AI Studio (or a Vertex AI express-mode key)
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Environment variable names
 >
@@ -275,7 +275,7 @@ Models served only in the `global` location (Gemini 4 Argon) are not reachable o
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Upgrade note for existing express-key users
 >
@@ -490,13 +490,3 @@ Upgrade Hermes and rerun `hermes model`. The native Gemini adapter sanitizes too
 - [Configuration](/docs/user-guide/configuration)
 - [Fallback Providers](/docs/user-guide/features/fallback-providers)
 - [AWS Bedrock](/docs/guides/aws-bedrock) — native cloud-provider integration using AWS credentials
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
-
-[AWS Bedrock](/docs/guides/aws-bedrock)
-
-Previous Page
-
-[Google Vertex AI](/docs/guides/google-vertex)
-
-Next Page

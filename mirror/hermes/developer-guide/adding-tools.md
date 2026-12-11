@@ -8,7 +8,7 @@ Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Built-in Core Tools Only
 >
@@ -50,13 +50,11 @@ Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-
 >
 > logger = logging.getLogger(__name__)
 >
->
 > # --- Availability check ---
 >
 > def check_weather_requirements() -> bool:
 >     """Return True if the tool's dependencies are available."""
 >     return bool(os.getenv("WEATHER_API_KEY"))
->
 >
 > # --- Handler ---
 >
@@ -70,7 +68,6 @@ Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-
 >         return json.dumps({"location": location, "temp": 22, "units": units})
 >     except Exception as e:
 >         return json.dumps({"error": str(e)})
->
 >
 > # --- Schema ---
 >
@@ -94,7 +91,6 @@ Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-
 >         "required": ["location"]
 >     }
 > }
->
 >
 > # --- Registration ---
 >
@@ -223,13 +219,3 @@ OPTIONAL_ENV_VARS = {
 - Optional: API key added to `OPTIONAL_ENV_VARS` in `hermes_cli/config.py`
 - Optional: Added to `toolset_distributions.py` for batch processing
 - Tested with `hermes chat -q "Use the weather tool for London"`
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
-
-[Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients)
-
-Previous Page
-
-[Adding Providers](/docs/developer-guide/adding-providers)
-
-Next Page

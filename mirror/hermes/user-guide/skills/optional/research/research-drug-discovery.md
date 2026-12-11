@@ -235,13 +235,3 @@ For ADMET questions, reason through Absorption, Distribution, Metabolism, Excret
 | Drug interactions | OpenFDA | `/drug/label.json?search=drug_interactions:` |
 | Adverse events | OpenFDA | `/drug/event.json?search=...&count=reaction` |
 | Gene-disease | OpenTargets | GraphQL POST `/api/v4/graphql` |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)
-
-[Domain Intel](/docs/user-guide/skills/optional/research/research-domain-intel)
-
-Previous Page
-
-[Gitnexus Explorer](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)
-
-Next Page

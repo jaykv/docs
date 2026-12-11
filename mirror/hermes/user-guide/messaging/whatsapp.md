@@ -10,7 +10,7 @@ Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Two WhatsApp integrations
 >
@@ -32,7 +32,7 @@ WhatsApp does **not** officially support third-party bots outside the Business A
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > WhatsApp Web Protocol Updates
 >
@@ -228,7 +228,7 @@ WHATSAPP_ALLOWED_USERS=15551234567         # Comma-separated phone numbers (with
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Allow-all shorthand
 >
@@ -372,8 +372,6 @@ WHATSAPP_ALLOWED_USERS=15551234567         # Comma-separated phone numbers (with
 > ```
 > [WhatsApp] WhatsApp delivery status: message=3EB0A1 chat=15551234567@s.whatsapp.net status=read at=1760000000
 > ```
->
->
 >
 > ---
 >
@@ -519,13 +517,3 @@ whatsapp:
 - Use a **dedicated phone number** for the bot to isolate risk from your personal account
 - If you suspect compromise, unlink the device from WhatsApp → Settings → Linked Devices
 - Phone numbers in logs are partially redacted, but review your log retention policy
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp.md)
-
-[Slack](/docs/user-guide/messaging/slack)
-
-Previous Page
-
-[WhatsApp Business (Cloud API)](/docs/user-guide/messaging/whatsapp-cloud)
-
-Next Page

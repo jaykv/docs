@@ -204,13 +204,3 @@ machine; `preflight.py` correctly blocked on unreviewed inputs, flipped to
 `input.remote_upload_approved`; `finalize_delivery.sh` on a synthetic 5s
 1080×1920 render produced decode-verified master (631kbit/s) + share encodes,
 delivery-report JSON, and a 9-frame contact sheet, exit 0.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
-
-[One Three One Rule](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)
-
-Previous Page
-
-[Anatomy](/docs/user-guide/skills/optional/creative/creative-anatomy)
-
-Next Page

@@ -15,7 +15,7 @@ In the Webapp, Agents, Bot Chats, group chats, `@mentions`, and Routines work th
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > An agent is a Hermes home
 >
@@ -242,7 +242,7 @@ From the next turn in that Bot Chat the teammate roster, the protocol section, a
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -572,13 +572,3 @@ Because every agent is a Hermes profile under the hood, everything has a termina
 | Create / inspect agents | `hermes profile create`, `hermes profile list` |
 
 See [Agents](/docs/user-guide/profiles) for the underlying primitive and [Agent Commands](/docs/reference/profile-commands) for the full CLI reference.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/bot-mode.md)
-
-[Webapp Authentication](/docs/user-guide/features/webapp-auth)
-
-Previous Page
-
-[Windows (Native)](/docs/user-guide/windows-native)
-
-Next Page

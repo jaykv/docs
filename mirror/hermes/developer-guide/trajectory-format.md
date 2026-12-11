@@ -226,13 +226,3 @@ The batch runner always saves trajectories (that's its primary purpose).
 
 Samples with zero reasoning across all turns are automatically discarded by the
 batch runner to avoid polluting training data with non-reasoning examples.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/trajectory-format.md)
-
-[Billing Lifecycle (TUI)](/docs/developer-guide/billing-lifecycle)
-
-Previous Page
-
-[Source update completion ownership](/docs/developer-guide/source-update-completion)
-
-Next Page

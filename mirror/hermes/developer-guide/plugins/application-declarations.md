@@ -138,13 +138,3 @@ Evaluation uses `locate`, optional version inspection and the cached GPU fact. I
 
 - **MCP `check_fn`** (`tools/mcp/handlers.py::_make_check_fn`): connection alive AND, when a declaration with `requires.app` is registered for the server, `availability(decl).offerable`. Returns a plain `bool` because the registry caches `bool(fn())`.
 - **Skill `requires_apps:` frontmatter** (`agent/skill_utils.py::skill_matches_apps`): each name resolves through `declaration.lookup`; an unknown name hides the skill (fail closed). Offer-time filter, like `environments:`.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/application-declarations.md)
-
-[Delegation provider plugins](/docs/developer-guide/delegation-provider-plugin)
-
-Previous Page
-
-[Catalog submission](/docs/developer-guide/plugins/catalog-submission)
-
-Next Page

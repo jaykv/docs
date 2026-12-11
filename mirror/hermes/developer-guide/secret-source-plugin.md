@@ -8,7 +8,7 @@ Secret sources resolve provider credentials from an external secret manager (a v
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > tip
 >
@@ -69,7 +69,6 @@ Secret sources resolve provider credentials from an external secret manager (a v
 >     SecretSource,
 >     run_secret_cli,
 > )
->
 >
 > class MyVaultSource(SecretSource):
 >     name = "myvault"          # config section key: secrets.myvault
@@ -194,13 +193,3 @@ It checks the rules that break other people when violated: never-raises on malfo
 | `EMPTY_VALUE` | Backend returned nothing for a ref — never apply `""` over a good credential |
 | `TIMEOUT` | Fetch exceeded its budget |
 | `INTERNAL` | Anything else (bug, unexpected shape) |
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
-
-[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
-
-Previous Page
-
-[Browser Vault Plugins](/docs/developer-guide/browser-vault-plugin)
-
-Next Page

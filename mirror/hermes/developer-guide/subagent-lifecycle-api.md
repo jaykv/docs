@@ -85,13 +85,3 @@ from operator config.
 The lifecycle API does not consult `delegation.backend`: the plugin that launches a child already chooses
 its route. To change how `delegate_task` routes the model's subagents, write a
 [delegation provider plugin](/docs/developer-guide/delegation-provider-plugin).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/subagent-lifecycle-api.md)
-
-[Middleware](/docs/developer-guide/middleware)
-
-Previous Page
-
-[Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk)
-
-Next Page

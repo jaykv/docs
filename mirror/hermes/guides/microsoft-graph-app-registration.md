@@ -171,13 +171,3 @@ Once credentials verify cleanly, continue with:
 - **Outbound delivery** — wire summaries back into a Teams channel or chat: [Microsoft Teams → Meeting Summary Delivery](/docs/user-guide/messaging/teams#meeting-summary-delivery-teams-meeting-pipeline).
 
 This credentials setup is a standalone prerequisite and is safe to complete in advance.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/microsoft-graph-app-registration.md)
-
-[OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh)
-
-Previous Page
-
-[Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
-
-Next Page

@@ -111,13 +111,3 @@ truncated or the first paragraph only.
 
 `python3 scripts/feed.py read https://github.com/NousResearch/hermes-agent/releases.atom --limit 1` prints one entry with a `releases/tag/` link and a `[atom]` format tag;
 `discover https://simonwillison.net/` prints an `/atom/` URL.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
-
-[Research Paper Writing](/docs/user-guide/skills/optional/research/research-research-paper-writing)
-
-Previous Page
-
-[Scrapling](/docs/user-guide/skills/optional/research/research-scrapling)
-
-Next Page

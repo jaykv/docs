@@ -357,13 +357,3 @@ peer verifies recovered cwd in the actual prompt and frozen model/toolsets; this
 not execute a post-restart cwd tool effect, generate a compression summary, or exercise a
 native launcher. It proves the production publication/recovery boundary, not those separate
 surfaces.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
-
-[Gateway Session Lifecycle](/docs/developer-guide/gateway-session-lifecycle)
-
-Previous Page
-
-[Classic gateway client](/docs/developer-guide/gateway-classic-cli)
-
-Next Page

@@ -12,7 +12,7 @@ An agent is a separate Hermes home directory. Each agent gets its own directory 
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Give every running agent its own home
 >
@@ -112,7 +112,7 @@ Copies **everything** — config, API keys, personality, all memories, skills, p
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > OAuth logins are shared, not copied
 >
@@ -302,7 +302,7 @@ Each agent gets its own service name. They run independently.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Inside the official Docker image
 >
@@ -483,13 +483,3 @@ hermes profile update research-bot
 ```
 
 Use an export file for a one-time handoff or a move; use a distribution for an agent you'll keep shipping. See **[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)** for both — the comparison table, authoring, publishing, update semantics, and the security model.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profiles.md)
-
-[Session Storage Recovery](/docs/user-guide/session-storage-recovery)
-
-Previous Page
-
-[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)
-
-Next Page

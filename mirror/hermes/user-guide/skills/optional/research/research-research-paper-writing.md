@@ -1688,13 +1688,3 @@ See [templates/README.md](https://github.com/NousResearch/hermes-agent/blob/main
 **APIs:** [Semantic Scholar](https://api.semanticscholar.org/api-docs/) | [CrossRef](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | [arXiv](https://info.arxiv.org/help/api/basics.html)
 
 **Venues:** [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | [ICML](https://icml.cc/Conferences/2025/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | [ACL](https://github.com/acl-org/acl-style-files)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md)
-
-[Qmd](/docs/user-guide/skills/optional/research/research-qmd)
-
-Previous Page
-
-[Rss Feeds](/docs/user-guide/skills/optional/research/research-rss-feeds)
-
-Next Page

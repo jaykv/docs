@@ -67,13 +67,3 @@ Detection uses poppler's `pdftotext` for per-page text counts. If poppler is not
 tip
 
 The agent handles the warning on its own — it will offer to render or OCR the missing pages. If you're reading extractions yourself, treat "header with an empty body" as a scanned section, not a missing one.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/document-extraction.md)
-
-[Tools & Toolsets](/docs/user-guide/features/tools)
-
-Previous Page
-
-[Tool Search](/docs/user-guide/features/tool-search)
-
-Next Page

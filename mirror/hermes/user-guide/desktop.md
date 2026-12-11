@@ -10,7 +10,7 @@ It runs on **macOS (Apple Silicon), Windows, and Linux**. Packaged bundles cover
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Which interface is which?
 >
@@ -670,7 +670,7 @@ Preview GUI cleanup with `hermes uninstall --gui --dry-run`. It lists the remova
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -769,7 +769,7 @@ The gateway serves both the Webapp and your messaging channels (Telegram, Discor
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -1206,13 +1206,3 @@ time. Grants are stable from then on. If a permission gets stuck, reset it with
 - [Web Dashboard](/docs/user-guide/features/web-dashboard) — browser admin panel with an embedded chat tab
 - [Configuration](/docs/user-guide/configuration) — config that the desktop app reads and writes
 - [Windows (Native)](/docs/user-guide/windows-native) — native Windows install path
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/desktop.md)
-
-[TUI](/docs/user-guide/tui)
-
-Previous Page
-
-[Webapp Authentication](/docs/user-guide/features/webapp-auth)
-
-Next Page

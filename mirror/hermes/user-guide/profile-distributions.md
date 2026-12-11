@@ -92,7 +92,7 @@ Not a fit:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > caution
 >
@@ -238,7 +238,7 @@ The repo is now a distribution. Anyone with access can install it.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -696,7 +696,7 @@ Importing in the desktop app also applies the `desktop.json` overlay and drops y
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > note
 >
@@ -786,13 +786,3 @@ The short version:
 - [Using SOUL with Hermes](/docs/guides/use-soul-with-hermes) — authoring personalities
 - [Personality & SOUL](/docs/user-guide/features/personality) — how SOUL fits into the agent
 - [Skills catalog](/docs/reference/skills-catalog) — skills you can bundle
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
-
-[Agents: Running Multiple Agents](/docs/user-guide/profiles)
-
-Previous Page
-
-[Running Many Gateways at Once](/docs/user-guide/multi-profile-gateways)
-
-Next Page

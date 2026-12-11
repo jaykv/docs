@@ -327,13 +327,3 @@ to reclaim the space. Legacy archives are also swept by `auto_prune` after `rete
 - **Combine with Git worktrees** for maximum safety — keep each Hermes session in its own worktree/branch, with checkpoints as an extra layer.
 
 For running multiple agents in parallel on the same repo, see the guide on [Git worktrees](/docs/user-guide/git-worktrees).
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
-
-[Security](/docs/user-guide/security)
-
-Previous Page
-
-[Overview](/docs/user-guide/features/overview)
-
-Next Page

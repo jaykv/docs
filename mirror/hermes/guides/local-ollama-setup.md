@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Desktop users: there's a one-click path
 >
@@ -75,7 +75,7 @@ Choose based on your hardware:
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Tool calling matters
 >

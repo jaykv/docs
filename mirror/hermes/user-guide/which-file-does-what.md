@@ -18,7 +18,7 @@ Using Hermes
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > One project context file per session
 >
@@ -59,13 +59,3 @@ Quick decision guide
 - [Persistent Memory](/docs/user-guide/features/memory) — MEMORY.md, USER.md, the `memory` tool, capacity limits, `write_approval`
 - [Personality & SOUL.md](/docs/user-guide/features/personality) — SOUL.md content guidance, `/personality` presets, the prompt stack
 - [Context Files](/docs/user-guide/features/context-files) — AGENTS.md, `.hermes.md`, progressive discovery, security scanning
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/which-file-does-what.md)
-
-[Hermes Agent Configuration](/docs/user-guide/configuration)
-
-Previous Page
-
-[Managed Scope](/docs/user-guide/managed-scope)
-
-Next Page

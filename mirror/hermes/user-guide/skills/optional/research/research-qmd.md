@@ -466,13 +466,3 @@ export QMD_EMBED_MODEL="your-multilingual-model"
 
 - [GitHub: tobi/qmd](https://github.com/tobi/qmd)
 - [QMD Changelog](https://github.com/tobi/qmd/blob/main/CHANGELOG.md)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
-
-[Parallel Cli](/docs/user-guide/skills/optional/research/research-parallel-cli)
-
-Previous Page
-
-[Research Paper Writing](/docs/user-guide/skills/optional/research/research-research-paper-writing)
-
-Next Page

@@ -241,13 +241,3 @@ child target attach, session teardown. Real-backend E2E (Browserbase + local
 Chromium-family browser) is manual — exercise via `/browser connect` to a
 live Chromium-family browser and run the dialog/frame test cases described
 above.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
-
-[Tools Runtime](/docs/developer-guide/tools-runtime)
-
-Previous Page
-
-[ACP Internals](/docs/developer-guide/acp-internals)
-
-Next Page

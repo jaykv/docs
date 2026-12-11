@@ -111,7 +111,7 @@ They look similar; they are not the same primitive.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Don't link a support card to the card it is meant to unblock
 >
@@ -418,7 +418,7 @@ hermes kanban block    t_abc "need input" --ids t_def t_hij
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Where an unblocked task lands
 >
@@ -1540,13 +1540,3 @@ Every transition appends a row to `task_events`. Each row carries an optional `r
 ## Out of scope
 
 Kanban is deliberately single-host. `~/.hermes/kanban.db` is a local SQLite file and the dispatcher spawns workers on the same machine. Running a shared board across two hosts is not supported — there's no coordination primitive for "worker X on host A, worker Y on host B," and the crash-detection path assumes PIDs are host-local. If you need multi-host, run an independent board per host and use `delegate_task` / a message queue to bridge them.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban.md)
-
-[Subagent Delegation](/docs/user-guide/features/delegation)
-
-Previous Page
-
-[Codex App-Server Runtime](/docs/user-guide/features/codex-app-server-runtime)
-
-Next Page

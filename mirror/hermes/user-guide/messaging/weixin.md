@@ -31,13 +31,3 @@ Every name stays the same: the `WEIXIN_*` environment variables (`WEIXIN_ACCOUNT
 Upgrading from a release that bundled Weixin
 
 Nothing to do. `hermes update`, or the first start of each agent, installs the plugin from the catalog. Existing credentials, access policies and home channels keep working.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/weixin.md)
-
-[WeCom Callback (Self-Built App)](/docs/user-guide/messaging/wecom-callback)
-
-Previous Page
-
-[QQ Bot](/docs/user-guide/messaging/qqbot)
-
-Next Page

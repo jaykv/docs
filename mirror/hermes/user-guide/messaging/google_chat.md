@@ -15,7 +15,7 @@ on a token.
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Workspace edition
 >
@@ -432,13 +432,3 @@ The auth code is single-use and short-lived (typically a few minutes). Send
   `~/.hermes/google_chat_user_tokens/<sanitized_email>.json` (filesystem
   permissions are the protection — same model as the SA key file). Each
   token is owned by exactly one user; revoke is scoped to that user.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
-
-[Photon iMessage](/docs/user-guide/messaging/photon)
-
-Previous Page
-
-[LINE](/docs/user-guide/messaging/line)
-
-Next Page

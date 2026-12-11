@@ -413,13 +413,3 @@ sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix  # no-tmp: ok —
 ```
 
 The mount comes back on the next WSL restart; repeat the two commands then.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
-
-[Execution on This Computer](/docs/user-guide/features/execution-on-this-computer)
-
-Previous Page
-
-[Vision & Image Paste](/docs/user-guide/features/vision)
-
-Next Page

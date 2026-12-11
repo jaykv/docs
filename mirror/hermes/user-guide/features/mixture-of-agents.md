@@ -10,7 +10,7 @@ When you select a MoA preset, the preset's aggregator is the acting model. It is
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Who pays for a MoA run
 >
@@ -265,13 +265,3 @@ So MoA does not sacrifice prompt caching on either call type. Its only real cost
 - Credential failures on one reference model do not abort the turn. Hermes includes the failure in the reference context and continues with whatever models returned.
 - MoA increases model-call count. A single model iteration can involve multiple reference calls plus the aggregator call.
 - A preset can be a fallback entry (`fallback_providers: [{provider: moa, model: <preset>}]`). When the primary fails, Hermes activates the preset itself — references and aggregator, with `moa://local` as the virtual endpoint — the same way `/model <preset> --provider moa` does. The entry is skipped when the preset does not resolve or its aggregator has no credentials.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mixture-of-agents.md)
-
-[Context References](/docs/user-guide/features/context-references)
-
-Previous Page
-
-[Personality & SOUL.md](/docs/user-guide/features/personality)
-
-Next Page

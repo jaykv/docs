@@ -303,13 +303,3 @@ on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues)
 describing what you need and why. We would much rather add a proper seam than
 list a patch, and a plugin that will use the hook is exactly the concrete
 consumer a new hook needs.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/catalog-submission.md)
-
-[Application declarations](/docs/developer-guide/plugins/application-declarations)
-
-Previous Page
-
-[Public plugin API](/docs/developer-guide/plugins/public-api)
-
-Next Page

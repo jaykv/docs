@@ -14,7 +14,7 @@ Beyond observability, Hermes also runs model and tool calls through Relay's [mid
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Different from Hermes Relay
 >
@@ -377,13 +377,3 @@ For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo
 - [Hermes environment variables](/docs/reference/environment-variables#nemo-relay)
 - [Hermes sessions](/docs/user-guide/sessions)
 - [Hermes delegation](/docs/user-guide/features/delegation)
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nemo-relay.md)
-
-[Buzz Integration](/docs/integrations/buzz)
-
-Previous Page
-
-[MCP (Model Context Protocol)](/docs/user-guide/features/mcp)
-
-Next Page

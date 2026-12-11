@@ -20,7 +20,7 @@ Hermes Agent automatically discovers and loads context files that shape how it b
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > Priority system
 >
@@ -44,8 +44,6 @@ Hermes Agent automatically discovers and loads context files that shape how it b
 >     └── webapp/
 >         └── AGENTS.md      ← Loaded last (most specific, takes precedence)
 > ```
->
->
 >
 > Outside a git repository, only the working directory itself is checked — parents are never consulted, so an `AGENTS.md` planted in `/tmp` or `$HOME` can't leak into unrelated sessions.
 >
@@ -200,7 +198,7 @@ a scan or an approval prompt, so when `distribution.yaml` owns the file a scanne
 
 > [!NOTE]
 >
-> 
+> ****
 >
 > warning
 >
@@ -258,13 +256,3 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 - All endpoints need OpenAPI docstrings
 - Database models are in `models/`, schemas in `schemas/`
 ```
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
-
-[Honcho Memory](/docs/user-guide/features/honcho)
-
-Previous Page
-
-[Context References](/docs/user-guide/features/context-references)
-
-Next Page

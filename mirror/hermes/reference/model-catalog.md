@@ -121,13 +121,3 @@ python scripts/build_model_catalog.py
 Then PR both generated copies, `apps/docs/public/api/model-catalog.json` and `website/static/api/model-catalog.json`, to `main`. The docs site auto-deploys on merge and the new manifest is live within a few minutes.
 
 You can also hand-edit the JSON directly for fine-grained metadata changes that don't belong in the in-repo snapshot — the generator script is a convenience, not the single source of truth.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/model-catalog.md)
-
-[MCP Config Reference](/docs/reference/mcp-config-reference)
-
-Previous Page
-
-[Built-in Tools Reference](/docs/reference/tools-reference)
-
-Next Page
