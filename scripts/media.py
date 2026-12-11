@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Save the images and videos the docs load from other sites, so the mirror
+"""Save the images, videos and scripts the docs load from other sites, so the mirror
 works with no internet (an air-gapped install, a laptop on a plane).
 
 For each harness this scans mirror/<slug>/**/*.md for <img>, <video>,
-<source> and ![](...) that point at another site (or at the docs site's own
+<source>, <script src> (charts on a page) and ![](...) that point at another site (or at the docs site's own
 root, like "/images/x.png"), downloads each once into mirror/<slug>/_media/,
 and records url -> file in mirror/<slug>/_media.json. site.py swaps the
 addresses for the saved copies when it builds the pages.
@@ -36,10 +36,11 @@ RETRY_AFTER = dt.timedelta(days=1)
 UA = "harness-docs-mirror/1.0 (+https://github.com/)"
 EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp",
        "image/svg+xml": ".svg", "image/avif": ".avif", "video/mp4": ".mp4", "video/webm": ".webm",
-       "image/x-icon": ".ico", "video/quicktime": ".mov"}
+       "image/x-icon": ".ico", "video/quicktime": ".mov", "application/javascript": ".js",
+       "text/javascript": ".js"}
 
 MD_IMG = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
-TAG = re.compile(r"<(?:img|video|source)\b[^>]*>", re.I)
+TAG = re.compile(r"<(?:img|video|source|script)\b[^>]*>", re.I)
 ATTR = re.compile(r"\b(src|poster|srcset)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*[\"']([^\"']*)[\"']\s*\})", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
@@ -98,8 +99,9 @@ def fetch(session: requests.Session, url: str, dest_dir: Path) -> dict:
             if r.status_code != 200:
                 return {"error": f"HTTP {r.status_code}"}
             ctype = r.headers.get("content-type", "")
-            if not ctype.startswith(("image/", "video/")) and "octet-stream" not in ctype:
-                return {"error": f"not an image or video ({ctype or 'no type'})"}
+            if not ctype.startswith(("image/", "video/")) and "octet-stream" not in ctype \
+                    and "javascript" not in ctype:
+                return {"error": f"not an image, video or script ({ctype or 'no type'})"}
             size = int(r.headers.get("content-length") or 0)
             if size > MAX_BYTES:
                 return {"error": f"too big ({size // 1048576} MB)"}

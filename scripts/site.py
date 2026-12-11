@@ -237,6 +237,13 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
         if img.name == "img":
             img["loading"] = "lazy"
 
+    # scripts a page loads from a CDN (e.g. a chart library): our saved copy
+    for sc in soup.find_all("script", src=True):
+        v = sc["src"]
+        v2 = ("https:" + v) if v.startswith("//") else v
+        if re.match(r"^https?://", v2) and local(v2):
+            sc["src"] = local(v2)
+
     # "**2. Do the thing**" on its own line = a step heading (Mintlify exports)
     for p in soup.find_all("p"):
         kids = [k for k in p.contents if not (isinstance(k, str) and not k.strip())]

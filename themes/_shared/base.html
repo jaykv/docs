@@ -84,11 +84,11 @@
 <div class="search-modal" data-search-modal hidden>
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel" role="dialog" aria-label="Search {{ site.name }} docs">
-    <div id="pagefind-search"></div>
     <div class="search-hint">
       {% if hb and hb['items']|length > 1 %}<span class="scope" role="group" aria-label="Search in"><button type="button" data-scope="one">{{ site.name }}</button><button type="button" data-scope="all">All harnesses</button></span>{% endif %}
       <span><kbd>Esc</kbd> to close</span>
     </div>
+    <div id="pagefind-search"></div>
   </div>
 </div>
 <script>window.HD={pagefind:"{{ root }}pagefind/",top:"{{ top }}",slug:"{{ site.slug }}",name:{{ site.name|tojson }},harnesses:{{ (hb['items']|map(attribute='slug')|list if hb else [])|tojson }}};</script>
