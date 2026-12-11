@@ -14,8 +14,7 @@
 {% endblock %}
 {% block sidebar_bottom %}
 <div class="side-foot">
-  <a href="{{ top }}">All harness docs</a>
-  <a href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">Original ↗</a>
+  {{ navm.copy_page("") }}
   {{ navm.mode_toggle() }}
 </div>
 {% endblock %}

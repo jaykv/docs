@@ -7,6 +7,9 @@
 <meta name="description" content="Release notes for every AI coding-agent harness mirrored by Harness Docs, with every version one click away.">
 <link rel="stylesheet" href="../_landing/landing.css">
 <link rel="stylesheet" href="_assets/changelog.css">
+<link rel="stylesheet" href="../_hb/hbar.css">
+<link rel="icon" href="../_hb/fav/home.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="The changelogs, for AI agents">
 </head>
 <body class="cl cl-index">
 {% set h = none %}
@@ -27,7 +30,7 @@
       </a>
       <div class="card-foot">
         <a href="{{ x.slug }}/">Read changelog →</a>
-        <a href="{{ x.source.url }}" target="_blank" rel="noopener" title="From {{ x.source.label }}">Source ↗</a>
+        <a href="{{ x.slug }}/llms.txt" title="Every release as Markdown, for AI agents">llms.txt</a>
       </div>
     </li>
   {% endfor %}
@@ -45,5 +48,6 @@
   </section>
   <footer class="foot">Unofficial mirror. Each changelog belongs to its harness's makers and links back to where it was published. Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a>.</footer>
 </main>
+<script src="../_hb/hbar.js" defer></script>
 </body>
 </html>

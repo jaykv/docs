@@ -22,7 +22,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import markdown
 import yaml
@@ -154,7 +154,9 @@ def nav_tree(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list
 # --------------------------------------------------------------------------
 
 def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
-             assets: set[str], upstream_base: str) -> str:
+             assets: set[str], upstream_base: str, media: dict[str, str] | None = None,
+             page_url: str = "") -> str:
+    media = media or {}
     soup = BeautifulSoup(body, "lxml")
     src_dir = posixpath.dirname(src_rel)
 
@@ -191,20 +193,47 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
                 a["href"] = upstream_base.rstrip("/") + "/" + path.lstrip("./")
                 a["target"] = "_blank"
 
+    def local(url: str) -> str | None:
+        # a copy saved by scripts/media.py, so the page works without internet
+        f = media.get(url)
+        return posixpath.relpath(f, here or ".") if f else None
+
     for img in soup.find_all(["img", "source", "video"]):
-        for attr in ("src", "srcset"):
+        for attr in ("src", "srcset", "poster"):
             v = img.get(attr)
-            if not v or re.match(r"^([a-z]+:|//|data:)", v):
+            if not v or v.startswith("data:"):
+                continue
+            if attr == "srcset":
+                # keep the first candidate that we have a copy of
+                cands = [c.strip().split(" ")[0] for c in v.split(",") if c.strip()]
+                for c in cands:
+                    absu = urljoin(page_url or upstream_base, c) if not re.match(r"^[a-z]+:", c) else c
+                    if local(absu):
+                        img[attr] = local(absu)
+                        break
+                else:
+                    if any(re.match(r"^(https?:)?//|^/", c) for c in cands):
+                        del img[attr]       # remote-only: fall back to src
+                continue
+            if re.match(r"^(https?:)?//", v):
+                v2 = ("https:" + v) if v.startswith("//") else v
+                if local(v2):
+                    img[attr] = local(v2)
                 continue
             if v.startswith("/"):
-                # site-absolute image: load it from the upstream site
-                if upstream_base:
+                # site-absolute: our saved copy, else the upstream site
+                absu = urljoin(page_url or upstream_base, v)
+                if local(absu):
+                    img[attr] = local(absu)
+                elif upstream_base:
                     parts = urlsplit(upstream_base)
                     img[attr] = f"{parts.scheme}://{parts.netloc}{v}"
                 continue
             t = resolve(v.split(" ")[0])
             if t and t in assets:
                 img[attr] = posixpath.relpath(t, here or ".")
+            elif page_url and local(urljoin(page_url, v)):
+                img[attr] = local(urljoin(page_url, v))
         if img.name == "img":
             img["loading"] = "lazy"
 
@@ -270,7 +299,7 @@ def load_theme(name: str) -> tuple[Environment, dict]:
     return env, meta
 
 
-def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None:
+def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list | None = None) -> dict | None:
     mdir = MIRROR / slug
     man_path = mdir / "_manifest.json"
     if not man_path.exists():
@@ -337,6 +366,15 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
                 page_tab[n["rel"]] = ti
 
     url_map = {norm_url(f["url"]): f["path"] for f in files} if src["type"] == "llms" else {}
+    media = {}
+    if (mdir / "_media.json").exists():
+        media = {u: m["file"] for u, m in json.loads((mdir / "_media.json").read_text()).get("files", {}).items()
+                 if m.get("file") and (mdir / m["file"]).exists()}
+    tmeta = {**tmeta, "fonts_local": (THEMES / theme_name / "assets" / "fonts" / "fonts.css").exists()}
+    hb = {"base": None, "mode": "docs", "current": slug, "items": hb_items or [],
+          "has_changelog": any(x["slug"] == slug and x["changelog"] for x in hb_items or [])}
+    synced = (manifest.get("updated") or "")[:10]
+    md_pages = []   # (rel, here, title, description) for llms.txt
     upstream_base = src.get("site_base") or (src.get("strip") or src["homepage"])
     md = md_renderer()
     pages = []
@@ -374,7 +412,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         md.reset()
         content = md.convert(body)
         toc = toc_from(md.toc_tokens)
-        content = fix_html(content, rel, here, page_dirs, assets, upstream_base)
+        content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
+                           info.get("url") or "")
         desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
         ti = page_tab.get(rel, 0)
         tab = tabs[ti] if tabs else {"items": []}
@@ -389,7 +428,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         section = section_for(tab["items"], rel)
         ctx = {
             "site": {**src, "slug": slug, "theme": theme_name, "built": built_at,
-                     "pages": len(doc_paths), **tmeta},
+                     "pages": len(doc_paths), "synced": synced, **tmeta},
+            "hb": {**hb, "base": up(here) + "../"},
             "page": {"title": title, "description": desc, "content": content, "toc": toc,
                      "upstream": info.get("url") or manifest["source"],
                      "converted": info.get("converted_from_html", False),
@@ -410,6 +450,12 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         dest = site_out / here / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html_out, encoding="utf-8")
+        # the page as Markdown, for agents: <page>/index.md and <page>.md
+        md_text = page_markdown(title, desc, body, info.get("url") or manifest["source"], src["name"])
+        (dest.parent / "index.md").write_text(md_text, encoding="utf-8")
+        if here:
+            (site_out / (here.rstrip("/") + ".md")).write_text(md_text, encoding="utf-8")
+        md_pages.append((rel, here, title, desc))
         pages.append(rel)
 
     # harness root without an index page: redirect to the first page
@@ -427,6 +473,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         shutil.copytree(THEMES / theme_name / "assets", tdest, dirs_exist_ok=True)
     (tdest / "pyg.css").write_text(pygments_css(tmeta))
 
+    write_llms(site_out, slug, src, tabs, page_dirs, md_pages, synced, hb["has_changelog"])
     print(f"   ok {slug}: {len(pages)} pages, theme {theme_name}")
     return {"slug": slug, "src": src, "manifest": manifest, "pages": len(pages)}
 
@@ -664,8 +711,104 @@ def section_of(nav: list, key: str, slug: str) -> str:
     return ""
 
 
+# --------------------------------------------------------------------------
+# for agents: Markdown copies and llms.txt indexes (all links relative, so the
+# site works wherever it is hosted, including with no internet)
+# --------------------------------------------------------------------------
+
+def page_markdown(title: str, desc: str, body: str, upstream: str, harness: str) -> str:
+    head = f"# {title}\n\n"
+    if desc:
+        head += f"> {desc}\n\n"
+    body = re.sub(r"\A\s+", "", body)
+    return head + body.rstrip() + f"\n\n---\nMirrored from the {harness} docs. Original: {upstream.replace('.md', '') if upstream.endswith('.md') and '/docs/' in upstream else upstream}\n"
+
+
+def md_href(here: str) -> str:
+    """link (relative to the harness root) to a page's Markdown copy."""
+    return here.rstrip("/") + ".md" if here else "index.md"
+
+
+def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict,
+               md_pages: list, synced: str, has_changelog: bool) -> None:
+    info = {rel: (here, title, desc) for rel, here, title, desc in md_pages}
+    seen: set[str] = set()
+    lines = [f"# {src['name']} docs", "",
+             f"> Offline mirror of the {src['name']} documentation by {src.get('vendor', '')}"
+             + (f", synced {synced}" if synced else "") + ". Every page is plain Markdown at the"
+             " links below (relative to this file). Swap `.md` for `/` to get the HTML page.", "",
+             "- [All pages in one file](llms-full.txt): every page below, concatenated",
+             "- [Every harness](../llms.txt): the other agent harnesses mirrored here"]
+    if has_changelog:
+        lines.append(f"- [Changelog](../changelog/{slug}/llms.txt): every release, one Markdown file per version")
+    lines.append("")
+
+    def entry(rel):
+        here, title, desc = info[rel]
+        seen.add(rel)
+        return f"- [{title}]({md_href(here)})" + (f": {desc}" if desc else "")
+
+    def walk(nodes, depth):
+        out = []
+        for n in nodes:
+            if n.get("rel") in info and n["rel"] not in seen:
+                out.append("  " * depth + entry(n["rel"]))
+            elif n.get("children") and not n.get("rel"):
+                out.append("  " * depth + f"- {n['title']}")
+            if n.get("children"):
+                out += walk(n["children"], depth + 1)
+        return out
+
+    for t in tabs:
+        body = walk(t["items"], 0)
+        if body:
+            if len(tabs) > 1:
+                lines += [f"## {t['title']}", ""]
+            lines += body + [""]
+    rest = [r for r, *_ in md_pages if r not in seen]
+    if rest:
+        lines += ["## Other pages", ""] + [entry(r) for r in sorted(rest)] + [""]
+    (site_out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    full = [f"# {src['name']} docs (all pages)", ""]
+    for rel, here, title, desc in md_pages:
+        full.append(f"<!-- page: {md_href(here)} -->")
+        full.append((site_out / here / "index.md").read_text(encoding="utf-8"))
+    (site_out / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
+
+
+def write_root_llms(out: Path, built: list[dict], changelog: bool) -> None:
+    lines = ["# Harness Docs", "",
+             "> Offline mirror of the documentation and changelogs of AI coding-agent harnesses."
+             " Everything is plain Markdown or text, and every link is relative to this file.", "",
+             "How to use it:",
+             "- Each harness has its own `llms.txt` listing every page with a one-line summary.",
+             "- A page is at `<harness>/<path>.md` (Markdown) or `<harness>/<path>/` (HTML).",
+             "- `<harness>/llms-full.txt` is the whole harness's docs in one file.",
+             ]
+    if changelog:
+        lines += ["- `changelog/llms.txt` explains the changelogs: one Markdown file per release,"
+                  " e.g. `changelog/<harness>/latest.md`."]
+    lines += ["", "## Harnesses", ""]
+    for b in built:
+        s = b["src"]
+        lines.append(f"- [{s['name']}]({b['slug']}/llms.txt): {s.get('vendor', '')}, {b['pages']} pages"
+                     + (f" ([changelog](changelog/{b['slug']}/llms.txt))" if b.get("changelog") else ""))
+    if changelog:
+        lines += ["", "## Changelogs", "", "- [How the changelogs work](changelog/llms.txt)",
+                  "- [Newest release of every harness](changelog/latest.md)"]
+    (out / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def hb_items(cfg: dict) -> list[dict]:
+    """The harness bar's tabs: every harness that has a mirror."""
+    return [{"slug": slug, "name": src.get("short_name") or src["name"],
+             "changelog": bool(src.get("changelog")) and (ROOT / "changelogs" / f"{slug}.json").exists()}
+            for slug, src in cfg.items()
+            if src.get("enabled", True) and (MIRROR / slug / "_manifest.json").exists()]
+
+
 def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
-    env = Environment(loader=FileSystemLoader(str(THEMES / "_landing")),
+    env = Environment(loader=FileSystemLoader([str(THEMES / "_landing"), str(THEMES / "_shared")]),
                       autoescape=select_autoescape(["html"]))
     cards = []
     for b in built:
@@ -676,7 +819,10 @@ def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
                       "accent": s.get("accent", "#555"),
                       "changelog": (ROOT / "changelogs" / f"{b['slug']}.json").exists()})
     (out / "index.html").write_text(
-        env.get_template("index.html").render(cards=cards, built=built_at), encoding="utf-8")
+        env.get_template("index.html").render(
+            cards=cards, built=built_at,
+            hb={"base": "", "mode": "home", "current": None, "items": hb_items(cfg)},
+            search_slug=cards[0]["slug"] if cards else None), encoding="utf-8")
     shutil.copytree(THEMES / "_landing" / "assets", out / "_landing", dirs_exist_ok=True)
     (out / ".nojekyll").write_text("")
 
@@ -693,18 +839,25 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     built = []
+    bar = hb_items(cfg)
+    # the harness bar's CSS/JS, shared by every page on the site
+    shutil.copytree(THEMES / "_shared" / "hbar", out / "_hb", dirs_exist_ok=True)
     for slug, src in cfg.items():
         if not src.get("enabled", True) or (args.slugs and slug not in args.slugs):
             continue
         print(f"-> {slug}")
-        b = build_harness(slug, src, out, built_at)
+        b = build_harness(slug, src, out, built_at, bar)
         if b:
             built.append(b)
     if not args.slugs:
         landing(out, built, cfg, built_at)
     if not args.slugs or "changelog" in args.slugs:
-        n = build_changelogs(out, cfg, built_at, md_renderer, pygments_css({}))
+        n = build_changelogs(out, cfg, built_at, md_renderer, pygments_css({}), bar)
         print(f"-> changelog: {n} pages")
+    if not args.slugs:
+        for b in built:
+            b["changelog"] = any(x["slug"] == b["slug"] and x["changelog"] for x in bar)
+        write_root_llms(out, built, (out / "changelog" / "llms.txt").exists())
     print(f"built {len(built)} sites -> {out}")
     return 0
 

@@ -6,14 +6,18 @@
 <title>Harness Docs: AI coding-agent documentation mirrors</title>
 <meta name="description" content="Unofficial mirrors of the official docs for popular AI coding-agent harnesses, each in its own site with its own search.">
 <link rel="stylesheet" href="_landing/landing.css">
+<link rel="stylesheet" href="_hb/hbar.css">
+<link rel="icon" href="_hb/fav/home.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Index of these docs for AI agents">
 </head>
 <body>
+{% include "hbar.html" %}
 <main class="wrap">
   <header class="intro">
     <h1>Harness Docs</h1>
-    <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, with search that covers only that harness.</p>
+    <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, and works with no internet at all. Agents can read all of it as Markdown, starting at <a class="mono" href="llms.txt">llms.txt</a>.</p>
     <div class="actions">
-    <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness…" autocomplete="off" aria-label="Find a harness"></label>
+    <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness, or search every doc…" autocomplete="off" aria-label="Find a harness or search every doc"><kbd class="enter" hidden>Enter to search all docs</kbd></label>
     <a class="dl" href="changelog/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h10M7 9h10M7 14h6M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Changelogs</a>
     <a class="dl" href="harness-docs-site.zip" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the whole site (.zip)</a>
     </div>
@@ -22,7 +26,7 @@
   {% for c in cards %}
     <li class="card h-{{ c.slug }}" data-name="{{ c.name|lower }} {{ c.vendor|lower }}">
       <a class="card-main" href="{{ c.slug }}/">
-        <span class="swatch" aria-hidden="true"></span>
+        <img class="swatch" src="_hb/fav/{{ c.slug }}.svg" alt="" width="36" height="36">
         <span class="name">{{ c.name }}</span>
         <span class="vendor">{{ c.vendor }}</span>
         <span class="meta">{{ c.pages }} pages{% if c.updated %} · changed {{ c.updated[:10] }}{% endif %}</span>
@@ -30,20 +34,22 @@
       <div class="card-foot">
         <a href="{{ c.slug }}/">Docs →</a>
         {% if c.changelog %}<a href="changelog/{{ c.slug }}/">Changelog</a>{% endif %}
-        <a href="{{ c.homepage }}" target="_blank" rel="noopener">Official site ↗</a>
+        <a class="mono" href="{{ c.slug }}/llms.txt" title="Every page as Markdown, for AI agents">llms.txt</a>
       </div>
     </li>
   {% endfor %}
   </ul>
   <footer class="foot">
-    Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page links back to its original.
-    Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a> · Offline copy: <a href="harness-docs-site.zip">harness-docs-site.zip</a> (also on the <a href="https://github.com/jaykv/docs/releases/latest">latest release</a>).
+    Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page names its original address.
+    Built {{ built }} from github.com/jaykv/docs · Offline copy: <a href="harness-docs-site.zip">harness-docs-site.zip</a> · For agents: <a href="llms.txt">llms.txt</a>
   </footer>
 </main>
 <script>
 (function(){var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card'));
-q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();cards.forEach(function(c){c.hidden=v&&c.dataset.name.indexOf(v)<0;});});
-q.addEventListener('keydown',function(e){if(e.key==='Enter'){var c=cards.filter(function(c){return!c.hidden})[0];if(c)location.href=c.querySelector('a').href;}});
+var hint=document.querySelector('.enter'),first={{ (search_slug or '')|tojson }};
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){c.hidden=v&&c.dataset.name.indexOf(v)<0;if(!c.hidden)n++;});hint.hidden=!v||n>0||!first;});
+q.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=cards.filter(function(c){return!c.hidden})[0],v=q.value.trim();
+if(c&&v)location.href=c.querySelector('a').href;else if(v&&first)location.href=first+'/?scope=all&q='+encodeURIComponent(v);});
 document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
 </script>
 </body>

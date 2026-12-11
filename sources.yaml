@@ -106,6 +106,7 @@ harnesses:
       sub_format: '{sub} extension'
       date_next_line: true
       title_first_heading: true
+      group_order: [Antigravity CLI]     # products listed here come first on the page
 
   opencode:
     name: OpenCode

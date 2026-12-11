@@ -1,11 +1,7 @@
+{% include "hbar.html" %}
 <header class="top">
   <a class="brand" href="{{ root }}../">Harness Docs</a>
   <span class="sep" aria-hidden="true">/</span>
   <a class="brand-sub" href="{{ root }}">Changelogs</a>
+  <a class="top-llms" href="{{ root }}{% if h %}{{ h.slug }}/{% endif %}llms.txt" title="A plain-text index for AI agents">llms.txt</a>
 </header>
-<nav class="htabs" aria-label="Harnesses">
-  <a href="{{ root }}" class="htab htab-all"{% if not h %} aria-current="page"{% endif %}>All</a>
-  {% for x in harnesses %}
-  <a href="{{ root }}{{ x.slug }}/" class="htab h-{{ x.slug }}"{% if h and h.slug == x.slug %} aria-current="page"{% endif %}><span class="sw" aria-hidden="true"></span>{{ x.name }}</a>
-  {% endfor %}
-</nav>

@@ -1,0 +1,50 @@
+/* The harness bar (themes/_shared/hbar.html): the same on every page, whatever
+   the theme. It hides while you scroll down and comes back when you scroll up;
+   hbar.js keeps --hb at its visible height so sticky headers sit under it. */
+:root { --hb-h: 52px; --hb: var(--hb-h); }
+.hb {
+  --hb-bg: #fbfbfa; --hb-fg: #2b2b2b; --hb-muted: #6b6b6b; --hb-line: #e7e6e3; --hb-pill: #fff;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: var(--hb-h);
+  background: var(--hb-bg); border-bottom: 1px solid var(--hb-line); color: var(--hb-fg);
+  font: 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; text-transform: none;
+  transform: translateY(0); transition: transform .22s ease;
+}
+[data-theme="dark"] .hb { --hb-bg: #0f0f10; --hb-fg: #e8e8e6; --hb-muted: #9a9a96; --hb-line: #26262a; --hb-pill: #161618; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .hb { --hb-bg: #0f0f10; --hb-fg: #e8e8e6; --hb-muted: #9a9a96; --hb-line: #26262a; --hb-pill: #161618; }
+}
+html.hb-hidden .hb { transform: translateY(-100%); }
+html.hb-hidden { --hb: 0px; }
+body { padding-top: var(--hb-h); }
+.hb-in { height: 100%; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 20px; }
+.hb-tabs { display: flex; gap: 6px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; padding: 2px; }
+.hb-tabs::-webkit-scrollbar { display: none; }
+.hb-tab, .hb-act {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none !important;
+  font-size: 14px; font-weight: 450; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--hb-line);
+  color: var(--hb-muted) !important; background: var(--hb-pill); transition: color .12s, border-color .12s;
+}
+.hb-tab:hover, .hb-act:hover { color: var(--hb-fg) !important; border-color: var(--hb-muted); }
+.hb-tab[aria-current="page"] { color: var(--hb-fg) !important; border-color: var(--hb-acc, var(--hb-fg)); box-shadow: inset 0 0 0 1px var(--hb-acc, var(--hb-fg)); }
+.hb-act { flex: none; color: var(--hb-fg) !important; }
+.hb-act svg { flex: none; }
+.hb-sw { width: 16px; height: 16px; border-radius: 4px; flex: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.hb-tab:hover .hb-sw { transform: rotate(-8deg) scale(1.15); }
+.hb-tab[aria-current="page"] .hb-sw { transform: scale(1.1); }
+.hb-h-claude-code { --hb-acc: #d97757; }
+.hb-h-codex { }
+.hb-h-antigravity { --hb-acc: #1a73e8; }
+.hb-h-opencode { }
+.hb-h-pi { --hb-acc: #1f6e8c; }
+.hb-h-oh-my-pi { --hb-acc: oklch(70% .24 340); }
+.hb-h-hermes { --hb-acc: #c9a400; }
+.hb-h-aider { --hb-acc: #7253ed; }
+
+@media (max-width: 640px) {
+  :root { --hb-h: 48px; }
+  .hb-in { padding: 0 10px; gap: 8px; }
+  .hb-tab, .hb-act { padding: 6px 11px; font-size: 13.5px; }
+  .hb-act { font-size: 0; gap: 0; padding: 7px 9px; }   /* icon only */
+  .hb-act svg { width: 17px; height: 17px; }
+}
+@media print { .hb { display: none; } body { padding-top: 0; } }

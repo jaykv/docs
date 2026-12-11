@@ -77,6 +77,14 @@ jobs:
           # shellcheck disable=SC2086
           node scripts/navscrape.mjs $(echo "$ONLY" | tr -cd 'a-z0-9- ')
 
+      - name: Save the images and videos the docs load from other sites
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/media.py $(echo "$ONLY" | tr -cd 'a-z0-9- ') \
+            || echo "::warning::Saving images failed; pages keep the last saved copies"
+
       - name: Collect each harness's changelog
         env:
           ONLY: ${{ github.event.inputs.only }}

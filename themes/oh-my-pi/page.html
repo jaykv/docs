@@ -2,7 +2,7 @@
 {% import "nav.html" as navm %}
 {% block brand %}<span class="omp-mark" aria-hidden="true">π</span><span class="brand-name">omp</span>{% endblock %}
 {% block header_mid %}{% endblock %}
-{% block header_end %}<button class="hdr-link as-btn" type="button" data-search>SEARCH</button><a class="hdr-link" href="{{ top }}">ALL DOCS</a><a class="hdr-link" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">ORIGINAL ↗</a>{% endblock %}
+{% block header_end %}<button class="hdr-link as-btn" type="button" data-search>SEARCH</button>{{ navm.copy_page("hdr-link as-btn", "COPY PAGE") }}{% endblock %}
 {% block sidebar_top %}<div class="side-kicker">Documentation</div>{% endblock %}
 {% block page_head %}
 <div class="omp-kicker"><span class="num">§ {{ '%02d' % (site.section_index or 1) }}</span><span class="sec">{{ page.section or site.name }}</span><span class="line"></span>{% if page.next %}<a href="{{ page.next.href }}">{{ page.next.title }} →</a>{% endif %}</div>

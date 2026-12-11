@@ -26,7 +26,7 @@
 }
 .mobile-only { display: none; }
 .page { grid-template-columns: var(--side-w) minmax(0, 1fr) var(--toc-w); gap: 0 34px; }
-.sidebar { top: 0; height: 100vh; padding: 14px 16px 0; display: flex; flex-direction: column; }
+.sidebar { top: var(--hb, 0px); height: calc(100vh - var(--hb, 0px)); padding: 14px 16px 0; display: flex; flex-direction: column; }
 .side-brand { display: flex; align-items: center; gap: 10px; color: var(--heading); text-decoration: none; font-weight: 600; font-size: 15px; padding: 2px 0 14px; }
 .h-mark { width: 28px; height: 28px; border-radius: 50%; background: var(--heading); color: var(--bg); display: grid; place-items: center; font-size: 16px; }
 .sidebar .search-btn { width: 100%; min-width: 0; height: 36px; border-radius: 8px; background: transparent; border-color: var(--border); color: var(--heading); margin-bottom: 18px; }
@@ -66,4 +66,4 @@ details > .nav-list, .nav-l1 .nav-list { padding-left: 12px; margin-left: 12px; 
 .toc li a { padding: 6px 0 6px 12px; margin-left: -1px; border-left: 2px solid transparent; }
 .toc li.toc-l3 a { padding-left: 24px; }
 .toc li a.active { border-left-color: var(--toc-active); color: var(--toc-active); }
-@media (max-width: 860px) { .mobile-only { display: block; } .sidebar { top: 57px; height: auto; } }
+@media (max-width: 860px) { .mobile-only { display: block; } .sidebar { top: calc(57px + var(--hb, 0px)); height: auto; } }

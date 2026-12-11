@@ -612,9 +612,12 @@ def sync_one(slug: str, src: dict) -> bool:
         "files": result["files"],
     }
     (tmp / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    # the sidebar copy is written by navscrape.mjs, not by us: keep it
-    if (dest / "_nav.json").exists():
-        shutil.copy2(dest / "_nav.json", tmp / "_nav.json")
+    # the sidebar copy (navscrape.mjs) and saved images (media.py) aren't ours: keep them
+    for keep in ("_nav.json", "_media.json"):
+        if (dest / keep).exists():
+            shutil.copy2(dest / keep, tmp / keep)
+    if (dest / "_media").is_dir() and not (tmp / "_media").exists():
+        shutil.copytree(dest / "_media", tmp / "_media")
     shutil.rmtree(dest, ignore_errors=True)
     tmp.rename(dest)
     log(f"   ok {slug}: {manifest['pages']} pages"
