@@ -1,0 +1,329 @@
+# Antigravity changelog
+
+> 278 releases of Antigravity across 10 products, newest first. Each release is a Markdown file with YAML front matter (version, date, product, and the `newer`/`older` file names, so you can walk the history).
+
+Quick links:
+- [Latest release](latest.md)
+- [Latest Antigravity CLI](antigravity-cli-latest.md): 1.5.16
+- [Latest Antigravity App](antigravity-app-latest.md): 2.39.0
+- [Latest Visual Studio Code extension](visual-studio-code-extension-latest.md): 1.14.0
+- [Latest Visual Studio extension](visual-studio-extension-latest.md): 1.0.261130.0
+- [Latest JetBrains extension](jetbrains-extension-latest.md): 1.5.0
+- [Latest Zed extension](zed-extension-latest.md): 1.5.0
+- [Latest Xcode extension](xcode-extension-latest.md): 1.5.0
+- [Latest Eclipse extension](eclipse-extension-latest.md): 1.2.0
+- [Latest Antigravity SDK](antigravity-sdk-latest.md): 0.1.24
+- [Latest Antigravity IDE](antigravity-ide-latest.md): 2.10.0
+- [All versions as JSON](versions.json): version, product, date, title and file for each
+- [Every release in one file](llms-full.txt)
+- [Antigravity docs](../../antigravity/llms.txt)
+
+File names: `<product>-v<version>.md` for harnesses with several products, otherwise `v<version>.md`, e.g. `antigravity-cli-v1.5.16.md`.
+
+## Antigravity CLI
+
+- [1.5.16](antigravity-cli-v1.5.16.md): 2026-11-24 · Live step checklist, `-r` resume alias, `~/.agents/skills` discovery, and Auto mode updates.
+- [1.5.15](antigravity-cli-v1.5.15.md): 2026-11-23 · Auto-compaction threshold controls, Remote Control UI refinements, and ACP session fixes.
+- [1.5.14](antigravity-cli-v1.5.14.md): 2026-11-21 · Live thinking stream, swarm board overview, remote plan mode, and Orchestrator model controls
+- [1.5.13](antigravity-cli-v1.5.13.md): 2026-11-19 · Gemini 4 Neon support, column-aware table selection, faster multi-step tasks, and ACP fixes.
+- [1.5.12](antigravity-cli-v1.5.12.md): 2026-11-19 · Remote Control split view, Gemini 4 Neon API key support, and faster conversation forking.
+- [1.5.11](antigravity-cli-v1.5.11.md): 2026-11-18 · Drag-to-mention subagents, native Vim undo behavior, and remote plugin validation
+- [1.5.10](antigravity-cli-v1.5.10.md): 2026-11-17 · Remote agent accept-edits mode, Orchestrator for Enterprise/ADC, and Remote Control updates
+- [1.5.9](antigravity-cli-v1.5.9.md): 2026-11-14 · Added run\_workflow tool, admin pluginControls, faster Auto mode reviews, and MCP security fixes
+- [1.5.8](antigravity-cli-v1.5.8.md): 2026-11-13 · Gemini 4 Hydrogen & Carbon models, click-to-expand in full screen mode, and security fixes.
+- [1.5.7](antigravity-cli-v1.5.7.md): 2026-11-12 · Default Agent Mode set to Auto, UI freeze fixes, and improved permission enforcement.
+- [1.5.6](antigravity-cli-v1.5.6.md): 2026-11-11 · Swarm board visuals, smarter Auto mode sandbox checks, Stop hook continuation, and gateway fixes
+- [1.5.5](antigravity-cli-v1.5.5.md): 2026-11-10 · Added agent swarms preview, `/swarm board`, Gemini 4 Carbon support, and plugin import fixes.
+- [1.5.4](antigravity-cli-v1.5.4.md): 2026-11-10 · Auto mode for ACP sessions, enriched hook JSON input, faster sandbox reviews, and stability fixes
+- [1.5.3](antigravity-cli-v1.5.3.md): 2026-11-07 · Subagent model display, plugin hook env vars, non-UTF-8 file handling, and terminal security
+- [1.5.2](antigravity-cli-v1.5.2.md): 2026-11-06 · Cloud plugin skills in remote sessions, native macOS Option shortcuts, and security hardening.
+- [1.5.1](antigravity-cli-v1.5.1.md): 2026-11-05 · Broader ACP model access, faster terminal exits, sandbox OAuth hardening, and Windows fixes.
+- [1.5.0](antigravity-cli-v1.5.0.md): 2026-11-04 · Added ACP server mode, remote agent sessions, local project management, and MCP plugin sign-in
+- [1.4.12](antigravity-cli-v1.4.12.md): 2026-10-30 · Optional plugin API key providers and streaming Markdown table scrollback alignment
+- [1.4.11](antigravity-cli-v1.4.11.md): 2026-10-30 · Google Cloud billing model selection, PreInvocation hook termination, JSON finished\_reason reporting, and Claude plugin MCP import fixes
+- [1.4.10](antigravity-cli-v1.4.10.md): 2026-10-29 · Low-bandwidth terminal scrollback streaming, post-startup memory reclamation, accurate compaction size metrics, and automatic image resizing
+- [1.4.9](antigravity-cli-v1.4.9.md): 2026-10-28 · Native terminal image paste and drag-and-drop, categorized marketplace shelves in /plugin, and per-origin Google app URL permissions
+- [1.4.8](antigravity-cli-v1.4.8.md): 2026-10-27 · Turn navigation shortcuts and progressive loading in /diff, longer Auto mode review timeouts, and detailed plugin install summaries
+- [1.4.7](antigravity-cli-v1.4.7.md): 2026-10-24 · Hook stdin lastUserInput field, seasonal Halloween theme, 10 KB on-demand MCP tool outputs, and ADC customization loading fix
+- [1.4.6](antigravity-cli-v1.4.6.md): 2026-10-23 · Plugin MCP server configuration UI, stronger sandbox credential protections, word-level /diff highlights, and subagent permission inheritance
+- [1.4.5](antigravity-cli-v1.4.5.md): 2026-10-22 · Streamlined collapsed thought blocks, folded-line match counts in /diff search, jittered cron schedules, and lower idle CPU usage
+- [1.4.4](antigravity-cli-v1.4.4.md): 2026-10-21 · Windows 11 Auto mode, /diff whole-file toggle and hunk folding, and streaming performance optimizations
+- [1.4.3](antigravity-cli-v1.4.3.md): 2026-10-20 · Interactive /diff search, hook and sidecar plugin validation, and CJK/emoji cursor handling fixes
+- [1.4.2](antigravity-cli-v1.4.2.md): 2026-10-18 · Remote Control daemon mode conversation history fix
+- [1.4.1](antigravity-cli-v1.4.1.md): 2026-10-17 · Plugin validation for skills, subagents, and rules, syntax-highlighted inline diff previews, and prompt rendering optimizations
+- [1.4.0](antigravity-cli-v1.4.0.md): 2026-10-16 · OSC 7501 terminal status reporting, alt+m message queue toggle, and enhanced agy plugin validate diagnostics
+- [1.3.6](antigravity-cli-v1.3.6.md): 2026-10-15 · Claude 5.5 models via ADC, enhanced Auto mode sandbox reviews, colorized Commit Tree in /diff, and model stall recovery
+- [1.3.5](antigravity-cli-v1.3.5.md): 2026-10-14 · Auto mode for autonomous command approvals, on-demand /compact conversation summarization, and syntax highlighting with folding in /diff
+- [1.3.4](antigravity-cli-v1.3.4.md): 2026-10-13 · JSON output for plugin listing, default thinking level selection, and browser settings synchronization for Remote Control
+- [1.3.3](antigravity-cli-v1.3.3.md): 2026-10-10 · Pinned prompt headers, MCP always-load tools, plugin agents.json, and sandbox protection for user application data
+- [1.3.2](antigravity-cli-v1.3.2.md): 2026-10-08 · Interactive plugin marketplace manager, authoring capabilities, and /diff Commit Tree navigation
+- [1.3.1](antigravity-cli-v1.3.1.md): 2026-10-07 · Enhanced /diff navigation and position indicators, Windows plugin lifecycle management, and subagent and task status fixes
+- [1.3.0](antigravity-cli-v1.3.0.md): 2026-10-06 · Medium default verbosity, Vim-style j/k line navigation in /diff, and smooth trackpad scrolling
+- [1.2.17](antigravity-cli-v1.2.17.md): 2026-10-05 · Dismissible announcement cards, non-admin Windows command sandboxing, and Markdown table alignment fixes
+- [1.2.16](antigravity-cli-v1.2.16.md): 2026-10-03 · Quick config value cycling, altscreen resize performance, built-in image-generator subagent, and selection improvements
+- [1.2.15](antigravity-cli-v1.2.15.md): 2026-10-02 · Native Android Termux binaries, lower-memory streaming redraws, and SSH and quota fixes
+- [1.2.14](antigravity-cli-v1.2.14.md): 2026-09-30 · Queued messages configuration, systemd-free remote-control, faster conversation loading, and cursor and file handling fixes
+- [1.2.13](antigravity-cli-v1.2.13.md): 2026-09-29 · Dynamic retry delays for rate limits, rendering performance optimizations, and narrow terminal text wrapping
+- [1.2.12](antigravity-cli-v1.2.12.md): 2026-09-27 · Smooth full-screen scrolling, fast quota exhaustion handling, and replay and terminal fixes
+- [1.2.11](antigravity-cli-v1.2.11.md): 2026-09-25 · Model reasoning effort level controls, unconfigured plugin handling, and terminal rendering and selection fixes
+- [1.2.10](antigravity-cli-v1.2.10.md): 2026-09-24 · Medium verbosity mode, artifact viewer background rendering, sandbox improvements, and error handling fixes
+- [1.2.9](antigravity-cli-v1.2.9.md): 2026-09-23 · Direct subagent messaging syntax, Vim numeric count multipliers, headless lifecycle handling, and concurrency fixes
+- [1.2.8](antigravity-cli-v1.2.8.md): 2026-09-22 · Proportional context compaction budgets, full-window sizing, custom model media support, and leak fixes
+- [1.2.7](antigravity-cli-v1.2.7.md): 2026-09-19 · Inline Kitty graphics for math and Mermaid diagrams, interactive ask\_question navigation, dedicated rule token budgets, and 30s retry backoff
+- [1.2.6](antigravity-cli-v1.2.6.md): 2026-09-18 · Session-scoped Remote Control, unlimited headless run timeouts, structured error reporting, and artifact text selection
+- [1.2.5](antigravity-cli-v1.2.5.md): 2026-09-17 · Subagent roster prompt injection, background task names, credential invalidation handling, and thinking frame freeze fixes
+- [1.2.4](antigravity-cli-v1.2.4.md): 2026-09-16 · Live skill reloading, interactive model search, mid-session thought signature fixes, and self-correcting tool validation
+- [1.2.3](antigravity-cli-v1.2.3.md): 2026-09-15 · Copy support for side questions, native backend tool-choice constraints, and subagent MCP inheritance
+- [1.2.2](antigravity-cli-v1.2.2.md): 2026-09-12 · Plugin MCP namespacing, conversation memory leak fixes, oversized file guardrails, and unsandboxed rule migration warnings
+- [1.2.1](antigravity-cli-v1.2.1.md): 2026-09-11 · Custom agent component exclusions, resilient model API retry handling, and conversation continuation fixes
+- [1.2.0](antigravity-cli-v1.2.0.md): 2026-09-10 · Background service registration with remote-control, expanded half-page scrolling, and content safety reporting
+- [1.1.28](antigravity-cli-v1.1.28.md): 2026-09-09 · Model API retry resilience, headless print optimizations, and detailed tool approval prompts
+- [1.1.27](antigravity-cli-v1.1.27.md): 2026-09-05 · Mid-conversation model execution, custom agent subagent dependencies, and MCP parameter validation fixes
+- [1.1.26](antigravity-cli-v1.1.26.md): 2026-09-04 · Artifact viewer half-page scrolling, workspace picker grouping setting, and SQLite WAL flushing
+- [1.1.25](antigravity-cli-v1.1.25.md): 2026-09-03 · Workspace-grouped resume view, Gemini 3.8 Flash support, and Markdown agent ambient customization inheritance
+- [1.1.24](antigravity-cli-v1.1.24.md): 2026-09-02 · MCP panel navigation improvements, multi-line comment support in mcp\_config.json, and headless stream cleanup
+- [1.1.23](antigravity-cli-v1.1.23.md): 2026-09-01 · Model autocompletion improvements, subagent streaming optimizations, and MCP tool resolution fixes
+- [1.1.22](antigravity-cli-v1.1.22.md): 2026-08-27 · Model selection command arguments, reasoning effort autocompletion, transient retry handling, and UI performance fixes
+- [1.1.21](antigravity-cli-v1.1.21.md): 2026-08-26 · Voice dictation, embedded ripgrep code search, status line cost metrics, and UTF-8 encoding fixes
+- [1.1.20](antigravity-cli-v1.1.20.md): 2026-08-25 · Skill icon branding, empty directory indexing in @-completion, and headless exit code fixes
+- [1.1.19](antigravity-cli-v1.1.19.md): 2026-08-22 · Dynamic remote control port allocation, banner logo toggles, and rendering flags
+- [1.1.18](antigravity-cli-v1.1.18.md): 2026-08-22 · Project name flags, customizable picker keybindings, typo-tolerant @-completion, and audio attachments
+- [1.1.17](antigravity-cli-v1.1.17.md): 2026-08-20 · Consolidated agent execution harness and media attachment fixes
+- [1.1.16](antigravity-cli-v1.1.16.md): 2026-08-20 · CLI mcp management commands, debounced @ path completion, and MCP resource handling fixes
+- [1.1.15](antigravity-cli-v1.1.15.md): 2026-08-19 · Stream-JSON input mode, markdown agent explicit rules, and startup credential fixes
+- [1.1.14](antigravity-cli-v1.1.14.md): 2026-08-18 · Enterprise sign-in fast path, MCP OAuth metadata documents, /context scrolling, and markdown agent customizations
+- [1.1.13](antigravity-cli-v1.1.13.md): 2026-08-14 · GEMINI\_API\_KEY authentication, custom agent task management, embedded ripgrep caching, and conversation database fixes
+- [1.1.12](antigravity-cli-v1.1.12.md): 2026-08-11 · Artifact heading outline, print-mode commands, artifact alerts/carousels, improved terminal hyperlinks, and extensive CLI fixes
+- [1.1.11](antigravity-cli-v1.1.11.md): 2026-08-07 · Vim modal editing mode, Vim-aware submission, print-mode slash-command enhancements, and various CLI and permission fixes
+- [1.1.10](antigravity-cli-v1.1.10.md): 2026-08-03 · Gemini Enterprise & WIF authentication, read-only .git sandbox rules, hook ordering improvements, and subagent and CLI fixes
+- [1.1.9](antigravity-cli-v1.1.9.md): 2026-07-31 · Slash-command expansion in print mode, non-blocking MCP startup, session-wide permission memory, system temp directory write grants, and hook and UI stability fixes
+- [1.1.8](antigravity-cli-v1.1.8.md): 2026-07-28 · Print mode structured output formats, custom JSON schema enforcement, copyOnSelect TUI setting, and compound-command permission improvements
+- [1.1.7](antigravity-cli-v1.1.7.md): 2026-07-24 · Permission prompts for compound commands, and fixes for disabled plugins, MCP OAuth, and clipboard corruption
+- [1.1.6](antigravity-cli-v1.1.6.md): 2026-07-24 · Markdown format custom agents, /copy index support, progressive /codesearch streaming, default temp directory access, and stability fixes
+- [1.1.5](antigravity-cli-v1.1.5.md): 2026-07-21 · Reasoning effort command, model slug pinning, subagent model configuration, and TUI stability improvements
+- [1.1.4](antigravity-cli-v1.1.4.md): 2026-07-18 · Slash command chaining, diff scrolling fixes, and headless policy enforcement
+- [1.1.3](antigravity-cli-v1.1.3.md): 2026-07-16 · Codesearch command, copy-on-select, and performance optimizations
+- [1.1.2](antigravity-cli-v1.1.2.md): 2026-07-13 · Full diff preview, OAuth print mode improvements, and lag fixes
+- [1.1.1](antigravity-cli-v1.1.1.md): 2026-07-10 · Custom agents flag, in-file keyword search, and Jujutsu diff fixes
+- [1.1.0](antigravity-cli-v1.1.0.md): 2026-07-08 · Request-review mode, execution mode cycling, and line-level diff previews
+- [1.0.16](antigravity-cli-v1.0.16.md): 2026-07-02 · Streaming task logs, model generation retries, and markdown subagents
+- [1.0.15](antigravity-cli-v1.0.15.md): 2026-07-01 · Subagent & task status bar, editor warnings, and Windows fixes
+- [1.0.14](antigravity-cli-v1.0.14.md): 2026-06-30 · Indefinite goals, subagent auto-approvals, and plugin fixes
+- [1.0.13](antigravity-cli-v1.0.13.md): 2026-06-27 · Optimistic slash commands, strict permission matching, and multiline undo
+- [1.0.12](antigravity-cli-v1.0.12.md): 2026-06-24 · Project launch flags, terminal hyperlinks, and shift+n diff cycling
+- [1.0.11](antigravity-cli-v1.0.11.md): 2026-06-24 · Ctrl+C interrupt flow, persistent resume cache, and AltScreen tool review
+- [1.0.10](antigravity-cli-v1.0.10.md): 2026-06-19 · ARM64 device support, builtin guide skill, and ASCII node graphs
+- [1.0.9](antigravity-cli-v1.0.9.md): 2026-06-17 · Git submodule plugins, read-only permissions, and sandbox hardening
+- [1.0.8](antigravity-cli-v1.0.8.md): 2026-06-12 · Slash command history, Models & Quota page, and TUI performance
+- [1.0.7](antigravity-cli-v1.0.7.md): 2026-06-09 · Configurable MCP timeouts, artifact gutter line mapping, and Wayland clipboard
+- [1.0.6](antigravity-cli-v1.0.6.md): 2026-06-06 · Path auto-completion, optimistic prompt rendering, and fuzzy matching
+- [1.0.5](antigravity-cli-v1.0.5.md): 2026-06-03 · Model selection flags, in-CLI permissions editor, and URL MCP servers
+- [1.0.4](antigravity-cli-v1.0.4.md): 2026-06-01 · SQLite conversation store, LaTeX math rendering, and centralized project cache
+- [1.0.3](antigravity-cli-v1.0.3.md): 2026-01-01 · G1 AI credits support, /credits panel, and input prompt fixes
+- [1.0.2](antigravity-cli-v1.0.2.md): 2026-01-01 · Account hiding flag, subagent timeouts, and TUI fixes
+- [1.0.1](antigravity-cli-v1.0.1.md): 2026-01-01 · Sandbox auto-approvals, plugin discovery, and clipboard fixes
+- [1.0.0](antigravity-cli-v1.0.0.md): 2026-01-01 · Initial release of Antigravity CLI
+
+## Antigravity App
+
+- [2.39.0](antigravity-app-v2.39.0.md): 2026-12-08 · Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions
+- [2.38.0](antigravity-app-v2.38.0.md): 2026-12-03 · Continuing automations, account privacy toggle, and context quota indicator
+- [2.37.0](antigravity-app-v2.37.0.md): 2026-11-30 · Model selector upgrade prompts and drag-in links and conversations
+- [2.36.0](antigravity-app-v2.36.0.md): 2026-11-27 · Floating composer in maximized panels, Auto mode edits, and voice context
+- [2.35.2](antigravity-app-v2.35.2.md): 2026-11-25 · Switch models while a turn is running
+- [2.35.1](antigravity-app-v2.35.1.md): 2026-11-24 · Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads
+- [2.35.0](antigravity-app-v2.35.0.md): 2026-11-23 · Unlimited conversation history, Conversation Management API, and HTML artifact search
+- [2.34.0](antigravity-app-v2.34.0.md): 2026-11-20 · Gemini 4 Neon, MCP Apps, and more
+- [2.33.0](antigravity-app-v2.33.0.md): 2026-11-17 · Connect over SSH and GitHub pull request integration
+- [2.32.2](antigravity-app-v2.32.2.md): 2026-11-16 · Multi-turn /btw side-question tabs and diagnostic logging fix
+- [2.32.1](antigravity-app-v2.32.1.md): 2026-11-13 · Gemini 4 Hydrogen when you sign in with Google Cloud credentials
+- [2.32.0](antigravity-app-v2.32.0.md): 2026-11-13 · Dynamic Workflows and new themes
+- [2.31.2](antigravity-app-v2.31.2.md): 2026-11-11 · Gemini 4 Carbon when you sign in with Google Cloud credentials
+- [2.31.1](antigravity-app-v2.31.1.md): 2026-11-11 · Gemini Enterprise sign-in fix on Windows
+- [2.31.0](antigravity-app-v2.31.0.md): 2026-11-09 · /swarm, Font size setting, split-view plugins, and browser download approvals
+- [2.30.0](antigravity-app-v2.30.0.md): 2026-11-09 · Knowledge Work interface and a setup tailored to your work
+- [2.29.1](antigravity-app-v2.29.1.md): 2026-11-07 · Voice mode fixes for sign-in, links, and transcripts
+- [2.29.0](antigravity-app-v2.29.0.md): 2026-11-03 · Voice mode, remote agents, redesigned Automations, and Jupyter notebook viewer
+- [2.28.2](antigravity-app-v2.28.2.md): 2026-10-29 · Partner plugins in the Marketplace and plugin sign-in
+- [2.28.1](antigravity-app-v2.28.1.md): 2026-10-28 · Conversation navigator and third party tools notice
+- [2.28.0](antigravity-app-v2.28.0.md): 2026-10-27 · Built-in browser and attachments of any file type
+- [2.27.0](antigravity-app-v2.27.0.md): 2026-10-26 · Markdown previews and overview sections in new side panel tabs
+- [2.26.0](antigravity-app-v2.26.0.md): 2026-10-22 · Notifications settings, docked question prompts, and conversation palette filters
+- [2.25.0](antigravity-app-v2.25.0.md): 2026-10-20 · Plugin sidebar badges, window shortcuts, and reliability fixes
+- [2.24.0](antigravity-app-v2.24.0.md): 2026-10-15 · Redesigned side panel, /compact, and model choice for automations
+- [2.23.1](antigravity-app-v2.23.1.md): 2026-10-13 · Fix for the license picker during sign-in
+- [2.23.0](antigravity-app-v2.23.0.md): 2026-10-12 · Permissions picker, full-screen media viewer, and .zip attachments
+- [2.22.0](antigravity-app-v2.22.0.md): 2026-10-08 · Sidebar drag-and-drop, UI Extensions, and localized conversation timestamps
+- [2.21.1](antigravity-app-v2.21.1.md): 2026-10-07 · Advanced Search, Automations, and grouped agent actions
+- [2.19.1](antigravity-app-v2.19.1.md): 2026-09-30 · Message subagents directly, export Markdown as PDF, and conversation-only undo
+- [2.18.1](antigravity-app-v2.18.1.md): 2026-09-28 · Manage & Install plugins in AGY
+- [2.17.0](antigravity-app-v2.17.0.md): 2026-09-22 · Plan before you build
+- [2.16.0](antigravity-app-v2.16.0.md): 2026-09-22 · Windows Subsystem for Linux, Office attachments, and live subagent cards
+- [2.15.1](antigravity-app-v2.15.1.md): 2026-09-19 · Windows sandbox support
+- [2.15.0](antigravity-app-v2.15.0.md): 2026-09-18 · Custom agent controls and keyboard navigation
+- [2.14.0](antigravity-app-v2.14.0.md): 2026-09-15 · New Permissions System & Terminal and Git version control for Enterprise
+- [2.13.0](antigravity-app-v2.13.0.md): 2026-09-09 · Introducing new Documents section and several UX enhancements for organization and control
+- [2.12.2](antigravity-app-v2.12.2.md): 2026-09-03 · Gemini 3.8 Flash using ADC in AGY Enterprise
+- [2.12.0](antigravity-app-v2.12.0.md): 2026-09-02 · Quoting, /boost, and improved Settings
+- [2.11.0](antigravity-app-v2.11.0.md): 2026-08-26 · Generative UI and UI improvements
+- [2.10.0](antigravity-app-v2.10.0.md): 2026-08-24 · Embedded Terminals, Git Version Control, and Audio Attachments
+- [2.9.1](antigravity-app-v2.9.1.md): 2026-08-20 · Remote Control, faster project switching, and more
+- [2.8.1](antigravity-app-v2.8.1.md): 2026-08-13 · Chat Responsiveness Improvements
+- [2.8.0](antigravity-app-v2.8.0.md): 2026-08-12 · Persistent Sidebar Folders, Crash Fixes, and UI Enhancements
+- [2.7.1](antigravity-app-v2.7.1.md): 2026-08-11 · Reliability, Performance Gains, and User Experience Polish
+- [2.6.0](antigravity-app-v2.6.0.md): 2026-08-07 · Faster long conversations, more reliable hooks and subagents
+- [2.5.0](antigravity-app-v2.5.0.md): 2026-07-31 · Enterprise sign-in: Gemini Enterprise accounts and Workforce Identity Federation
+- [2.4.3](antigravity-app-v2.4.3.md): 2026-07-28 · Preview tabs, MCP timeouts, file attachments, and performance fixes
+- [2.3.1](antigravity-app-v2.3.1.md): 2026-07-16 · Startup stability fix
+- [2.3.0](antigravity-app-v2.3.0.md): 2026-07-13 · Queued messages, plain text files support, and stability improvements
+- [2.2.1](antigravity-app-v2.2.1.md): 2026-06-25 · Antigravity Guide, audio support, search improvements, and performance fixes
+- [2.1.4](antigravity-app-v2.1.4.md): 2026-06-11 · Quota Screen Redesign and PDF Support
+- [2.0.11](antigravity-app-v2.0.11.md): 2026-06-03 · Antivirus and Open IDE fixes
+- [2.0.10](antigravity-app-v2.0.10.md): 2026-05-28 · AGY 2.0 Bug fixes
+- [2.0.6](antigravity-app-v2.0.6.md): 2026-05-22 · Antigravity IDE integration
+- [2.0.1](antigravity-app-v2.0.1.md): 2026-05-19 · AGY 2.0 Bug Fixes
+
+## Visual Studio Code extension
+
+- [1.14.0](visual-studio-code-extension-v1.14.0.md): 2026-11-30 · Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes
+- [1.13.0](visual-studio-code-extension-v1.13.0.md): 2026-11-16 · Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes
+- [1.12.0](visual-studio-code-extension-v1.12.0.md): 2026-11-09 · Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes
+- [1.11.0](visual-studio-code-extension-v1.11.0.md): 2026-11-02 · Clickable terminal context pills, status bar and editor menus, scoped diff review commands, and multi-window sign-in sync
+- [1.10.0](visual-studio-code-extension-v1.10.0.md): 2026-10-26 · Agent editor comments, status bar sign-in indicator and Sign Out command, automatic backend recovery, and sidecar startup caching
+- [1.9.0](visual-studio-code-extension-v1.9.0.md): 2026-10-19 · Inline diff hunk keyboard shortcuts, unified telemetry settings, Cloud Workstations ambient authentication, and server auto-recovery
+- [1.8.0](visual-studio-code-extension-v1.8.0.md): 2026-10-12 · Cumulative multi-turn inline diff reviews, automatic external disk-change detection, and reliability fixes for inline diff restoration and startup
+- [1.7.0](visual-studio-code-extension-v1.7.0.md): 2026-10-05 · Native Windows desktop notifications, undo/redo and side-by-side actions for diff reviews, Cloud Workstations authentication, and inline diff stability fixes
+- [1.6.0](visual-studio-code-extension-v1.6.0.md): 2026-09-29 · Terminal context integration (@terminal), native notifications, auto-accept inline diffs on chat send, and faster startup
+- [1.5.0](visual-studio-code-extension-v1.5.0.md): 2026-09-23 · Faster startup binary verification, refreshed activity bar and marketplace icons, and inline diff save and history review fixes
+- [1.4.0](visual-studio-code-extension-v1.4.0.md): 2026-09-17 · In-IDE feedback reporting with diagnostic logs, resilient auto-updates with offline fallback, and Windows file-lock recovery
+- [1.3.0](visual-studio-code-extension-v1.3.0.md): 2026-09-10 · OS root CA certificate and proxy inheritance, refreshed initialization UI, faster startup and Settings load, and Git index and focus fixes
+- [1.2.1](visual-studio-code-extension-v1.2.1.md): 2026-09-08 · Fixes a webview message serialization conflict affecting third-party extensions such as GitLens
+- [1.2.0](visual-studio-code-extension-v1.2.0.md): 2026-09-03 · Status bar settings shortcut, autoOpenFiles and serverPort settings, browser clipboard and CORS fixes, and inline diff lifecycle improvements
+- [1.1.0](visual-studio-code-extension-v1.1.0.md): 2026-08-27 · Google Antigravity Marketplace branding, resilient CLI download retries, auto-jump diff hunk navigation, and theme and diff persistence fixes
+- [1.0.0](visual-studio-code-extension-v1.0.0.md): 2026-08-18 · Initial 1.0.0 release of Antigravity for VS Code with agentic chat, in-editor inline diffs, interactive plan review, and Remote-SSH support
+
+## Visual Studio extension
+
+- [1.0.261130.0](visual-studio-extension-v1.0.261130.0.md): 2026-12-01 · Multiline chat pasting fixes, inline diff review updates, and keyboard navigation fixes.
+- [1.0.261116.0](visual-studio-extension-v1.0.261116.0.md): 2026-11-16 · Voice dictation support in the chat interface, and improved reliability when reviewing inline diffs.
+- [1.0.261109.0](visual-studio-extension-v1.0.261109.0.md): 2026-11-09 · Voice-to-text input support, smoother sign-in flow, and update and gateway reliability improvements.
+- [1.0.261102.0](visual-studio-extension-v1.0.261102.0.md): 2026-11-02 · Inline diffs enabled by default with syntax highlighting, Tools Options configuration, review card diffs, Help menu feedback
+- [1.0.261026.0](visual-studio-extension-v1.0.261026.0.md): 2026-10-26 · Terminal and Output window context (@terminal), Send to Terminal chat action, VSIX changelog, and unified telemetry settings
+- [1.0.261016.0](visual-studio-extension-v1.0.261016.0.md): 2026-10-16 · Fixes an issue where the Antigravity chat panel could hang in a Working... state when sending a prompt
+- [1.0.261012.0](visual-studio-extension-v1.0.261012.0.md): 2026-10-12 · Fixes for conversation history persistence across Visual Studio restarts, chat input focus after agent file edits, and multi-turn diff review handling
+- [1.0.261005.0](visual-studio-extension-v1.0.261005.0.md): 2026-10-05 · Automatic environment diagnostics in feedback submissions and chat feedback dialog fix
+- [1.0.260928.0](visual-studio-extension-v1.0.260928.0.md): 2026-09-29 · Improved inline diff accuracy and cross-platform line-ending normalization
+- [1.0.260921.0](visual-studio-extension-v1.0.260921.0.md): 2026-09-21 · Fixes for docked tool window tab visibility and chat keyboard focus
+- [1.0.260914.2](visual-studio-extension-v1.0.260914.2.md): 2026-09-17 · Unsaved @file context support, diff persistence and non-UTF-8 encoding fixes, and tool window stability
+- [1.0.260907.0](visual-studio-extension-v1.0.260907.0.md): 2026-09-10 · Background service reliability and diagnostic reporting stability improvements
+- [1.0.260901.0](visual-studio-extension-v1.0.260901.0.md): 2026-09-03 · Improved Visual Studio Marketplace extension categories and search discoverability
+- [1.0.260826.0](visual-studio-extension-v1.0.260826.0.md): 2026-08-27 · First-install tool window activation, active chat protection on solution switch, CLI download retries, and theme and docked window fixes
+- [1.0.260818.0](visual-studio-extension-v1.0.260818.0.md): 2026-08-18 · Initial release of Antigravity for Visual Studio with agentic chat, side-by-side diff previews, interactive planning artifacts, and chorded keyboard shortcuts
+
+## JetBrains extension
+
+- [1.5.0](jetbrains-extension-v1.5.0.md): 2026-11-10 · Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes
+- [1.4.1](jetbrains-extension-v1.4.1.md): 2026-10-16 · Grouped Claude thinking-level variants, Android Studio third-party model support, and model availability filtering fixes
+- [1.4.0](jetbrains-extension-v1.4.0.md): 2026-10-12 · Interactive /usage command, dedicated thinking-level picker, eager MCP tool loading, and custom system instructions
+- [1.3.0](jetbrains-extension-v1.3.0.md): 2026-09-29 · Enterprise LLM gateway routing, real-time token usage streaming, and third-party model support for Xcode, JetBrains, and Zed
+- [1.2.1](jetbrains-extension-v1.2.1.md): 2026-09-23 · Intel macOS binary support, Gemini 3.8 Flash models, client gateway authentication, and per-session tool filtering
+- [1.2.0](jetbrains-extension-v1.2.0.md): 2026-09-16 · Gemini Enterprise source citations, grounded web search summaries, and license sign-in reliability fixes
+- [1.1.2](jetbrains-extension-v1.1.2.md): 2026-09-03 · Automatic enterprise model fallback and compatibility fixes for Xcode MCP tool payloads and Gemini API key authentication
+- [1.1.1](jetbrains-extension-v1.1.1.md): 2026-09-02 · Enterprise terminal command sandboxing, Gemini Enterprise license picker refinements, and regional license routing fixes
+- [1.1.0](jetbrains-extension-v1.1.0.md): 2026-08-31 · Interactive Gemini Enterprise license picker and self-assignment during OAuth sign-in, plus Agent Client Protocol 0.12.1 support
+- [1.0.0](jetbrains-extension-v1.0.0.md): 2026-08-20 · Initial Agent Client Protocol (ACP) server release with multi-method authentication, model and mode selectors, MCP tool streaming, and Gemini Enterprise policy controls
+
+## Zed extension
+
+- [1.5.0](zed-extension-v1.5.0.md): 2026-11-10 · Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes
+- [1.4.1](zed-extension-v1.4.1.md): 2026-10-16 · Grouped Claude thinking-level variants, Android Studio third-party model support, and model availability filtering fixes
+- [1.4.0](zed-extension-v1.4.0.md): 2026-10-12 · Interactive /usage command, dedicated thinking-level picker, eager MCP tool loading, and custom system instructions
+- [1.3.0](zed-extension-v1.3.0.md): 2026-09-29 · Enterprise LLM gateway routing, real-time token usage streaming, and third-party model support for Xcode, JetBrains, and Zed
+- [1.2.1](zed-extension-v1.2.1.md): 2026-09-23 · Intel macOS binary support, Gemini 3.8 Flash models, client gateway authentication, and per-session tool filtering
+- [1.2.0](zed-extension-v1.2.0.md): 2026-09-16 · Gemini Enterprise source citations, grounded web search summaries, and license sign-in reliability fixes
+- [1.1.2](zed-extension-v1.1.2.md): 2026-09-03 · Automatic enterprise model fallback and compatibility fixes for Xcode MCP tool payloads and Gemini API key authentication
+- [1.1.1](zed-extension-v1.1.1.md): 2026-09-02 · Enterprise terminal command sandboxing, Gemini Enterprise license picker refinements, and regional license routing fixes
+- [1.1.0](zed-extension-v1.1.0.md): 2026-08-31 · Interactive Gemini Enterprise license picker and self-assignment during OAuth sign-in, plus Agent Client Protocol 0.12.1 support
+- [1.0.0](zed-extension-v1.0.0.md): 2026-08-20 · Initial Agent Client Protocol (ACP) server release with multi-method authentication, model and mode selectors, MCP tool streaming, and Gemini Enterprise policy controls
+
+## Xcode extension
+
+- [1.5.0](xcode-extension-v1.5.0.md): 2026-11-10 · Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes
+- [1.4.1](xcode-extension-v1.4.1.md): 2026-10-16 · Grouped Claude thinking-level variants, Android Studio third-party model support, and model availability filtering fixes
+- [1.4.0](xcode-extension-v1.4.0.md): 2026-10-12 · Interactive /usage command, dedicated thinking-level picker, eager MCP tool loading, and custom system instructions
+- [1.3.0](xcode-extension-v1.3.0.md): 2026-09-29 · Enterprise LLM gateway routing, real-time token usage streaming, and third-party model support for Xcode, JetBrains, and Zed
+- [1.2.1](xcode-extension-v1.2.1.md): 2026-09-23 · Intel macOS binary support, Gemini 3.8 Flash models, client gateway authentication, and per-session tool filtering
+- [1.2.0](xcode-extension-v1.2.0.md): 2026-09-16 · Gemini Enterprise source citations, grounded web search summaries, and license sign-in reliability fixes
+- [1.1.2](xcode-extension-v1.1.2.md): 2026-09-03 · Automatic enterprise model fallback and compatibility fixes for Xcode MCP tool payloads and Gemini API key authentication
+- [1.1.1](xcode-extension-v1.1.1.md): 2026-09-02 · Enterprise terminal command sandboxing, Gemini Enterprise license picker refinements, and regional license routing fixes
+- [1.1.0](xcode-extension-v1.1.0.md): 2026-08-31 · Interactive Gemini Enterprise license picker and self-assignment during OAuth sign-in, plus Agent Client Protocol 0.12.1 support
+- [1.0.0](xcode-extension-v1.0.0.md): 2026-08-20 · Initial Agent Client Protocol (ACP) server release with multi-method authentication, model and mode selectors, MCP tool streaming, and Gemini Enterprise policy controls
+
+## Eclipse extension
+
+- [1.2.0](eclipse-extension-v1.2.0.md): 2026-11-19 · In-IDE issue reporting and retry actions, improved mid-session crash recovery, and sign-in flow reliability improvements
+- [1.1.0](eclipse-extension-v1.1.0.md): 2026-11-10 · Terminal context in chat, changelog viewer menu, external link handling, and editor persistence fixes
+- [1.0.0](eclipse-extension-v1.0.0.md): 2026-10-27 · Initial release of Antigravity for Eclipse with agentic chat, side-by-side diff review, artifact previews, workspace trust, and theme synchronization.
+
+## Antigravity SDK
+
+- [0.1.24](antigravity-sdk-v0.1.24.md): 2026-11-16 · Default model gemini-4-hydrogen, LiteRT vision and prefix caching, and cancellation cleanup.
+- [0.1.23](antigravity-sdk-v0.1.23.md): 2026-10-26 · Programmatic workflow tool calls, multi-turn workflow agents, LiteRT conversation caching, and custom system instruction titles
+- [0.1.22](antigravity-sdk-v0.1.22.md): 2026-10-12 · Dynamic workflow orchestration, in-memory skill definitions, and configurable per-step output token limits
+- [0.1.21](antigravity-sdk-v0.1.21.md): 2026-10-05 · Experimental API isolation with @beta namespaces, declarative subagent skills configuration, and bulk hook registration
+- [0.1.18](antigravity-sdk-v0.1.18.md): 2026-09-21 · Local model support with LiteRT and LocalOpenAI, standardized evaluation presets, and custom subagent models
+- [0.1.17](antigravity-sdk-v0.1.17.md): 2026-09-14 · Conversation compaction controls, forward-looking budget scopes, and tool output token truncation
+- [0.1.16](antigravity-sdk-v0.1.16.md): 2026-08-31 · Default Gemini 3.8 Flash model upgrade, lightweight agent configuration, and Vertex AI Express mode
+- [0.1.15](antigravity-sdk-v0.1.15.md): 2026-08-25 · Subagent-scoped custom tools, context compaction lifecycle hooks, and universal JSON schema normalization
+- [0.1.14](antigravity-sdk-v0.1.14.md): 2026-08-21 · Workspace path resolution against current working directory, compaction event deduplication, and Vertex auth overrides
+- [0.1.13](antigravity-sdk-v0.1.13.md): 2026-08-18 · Pre-tool argument modification, synchronous lifecycle hooks, RunCommandConfig timeouts, and step correlation IDs
+- [0.1.12](antigravity-sdk-v0.1.12.md): 2026-08-13 · Fix proto deserialization regression for ActionGenerateImage output paths
+- [0.1.11](antigravity-sdk-v0.1.11.md): 2026-08-11 · Default Gemini 3.7 Flash upgrade, session budget limits, Vertex AI Express Mode, and autonomous behavior modes
+- [0.1.10](antigravity-sdk-v0.1.10.md): 2026-08-04 · Prioritized inference tiers, real-time token usage streaming, and context-aware hook decorators
+- [0.1.9](antigravity-sdk-v0.1.9.md): 2026-07-27 · Model-call retry/backoff configuration, LiteRT warm-up scaling, and tool execution error handling
+- [0.1.8](antigravity-sdk-v0.1.8.md): 2026-07-21 · Gemini 3.6 Flash default model, custom subagent instructions, and Pydantic argument coercion
+- [0.1.7](antigravity-sdk-v0.1.7.md): 2026-07-14 · Multi-threaded state handling, subprocess isolation, extra high thinking, and local model MCP
+- [0.1.6](antigravity-sdk-v0.1.6.md): 2026-07-09 · LiteRT model configurations, dynamic GCP environment hydration, and performance updates
+- [0.1.5](antigravity-sdk-v0.1.5.md): 2026-06-25 · Streaming tool calls, custom subagent delegates, and thread safety enhancements
+- [0.1.4](antigravity-sdk-v0.1.4.md): 2026-06-18 · Async tool execution buffers, memory state persistence, and error handling improvements
+- [0.1.3](antigravity-sdk-v0.1.3.md): 2026-06-11 · Initial subagent orchestration and standard Google AI model targets
+- [0.1.2](antigravity-sdk-v0.1.2.md): 2026-06-04 · Google Antigravity SDK release 0.1.2 updates
+- [0.1.1](antigravity-sdk-v0.1.1.md): 2026-05-29 · Google Antigravity SDK release 0.1.1 updates
+
+## Antigravity IDE
+
+- [2.10.0](antigravity-ide-v2.10.0.md): 2026-12-04 · Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes
+- [2.9.0](antigravity-ide-v2.9.0.md): 2026-11-25 · Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes
+- [2.8.0](antigravity-ide-v2.8.0.md): 2026-11-19 · Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes
+- [2.7.0](antigravity-ide-v2.7.0.md): 2026-11-12 · Clickable terminal context pills, quick-access menus, clearer diff review commands, and multi-window sign-in sync
+- [2.6.0](antigravity-ide-v2.6.0.md): 2026-10-26 · Gemini 4 Argon, Refreshed Agent Interface, and Inline Diff Shortcuts
+- [2.5.5](antigravity-ide-v2.5.5.md): 2026-08-13 · Windows Media Attachments and Chat Responsiveness Improvements
+- [2.5.2](antigravity-ide-v2.5.2.md): 2026-08-12 · Queued Messages, File Attachments, and Performance Improvements
+- [2.1.1](antigravity-ide-v2.1.1.md): 2026-06-22 · Model quota screen and agent security fixes
+- [2.0.4](antigravity-ide-v2.0.4.md): 2026-06-02 · Enterprise Authentication Fix
+- [2.0.3](antigravity-ide-v2.0.3.md): 2026-05-21 · Migration flow from Antigravity 1.0
+- [2.0.2](antigravity-ide-v2.0.2.md): 2026-05-21 · Fix installation location
+- [2.0.1](antigravity-ide-v2.0.1.md): 2026-05-19 · First Release
+- [1.23.2](antigravity-ide-v1.23.2.md): 2026-04-16 · Bug Fixes
+- [1.22.2](antigravity-ide-v1.22.2.md): 2026-04-07 · Agent Permissions
+- [1.21.9](antigravity-ide-v1.21.9.md): 2026-03-30 · Onboarding Fix
+- [1.21.6](antigravity-ide-v1.21.6.md): 2026-03-25 · Linux Sandboxing and MCP Improvements
+- [1.20.6](antigravity-ide-v1.20.6.md): 2026-03-17 · Fix for customizations creation
+- [1.20.5](antigravity-ide-v1.20.5.md): 2026-03-09 · Stability and UI improvements
+- [1.19.6](antigravity-ide-v1.19.6.md): 2026-02-26 · Account Remediation Pathway
+- [1.19.5](antigravity-ide-v1.19.5.md): 2026-02-26 · Browser Fix
+- [1.19.4](antigravity-ide-v1.19.4.md): 2026-02-25 · Stability and UI Improvements
+- [1.18.4](antigravity-ide-v1.18.4.md): 2026-02-21 · Fix for Windows Auto-updater
+- [1.18.3](antigravity-ide-v1.18.3.md): 2026-02-19 · Settings, Artifacts, and Stability
+- [1.16.5](antigravity-ide-v1.16.5.md): 2026-02-03 · Bug Fixes
+- [1.15.8](antigravity-ide-v1.15.8.md): 2026-01-24 · Performance Improvements
+- [1.15.6](antigravity-ide-v1.15.6.md): 2026-01-23 · Terminal Sandboxing
+- [1.14.2](antigravity-ide-v1.14.2.md): 2026-01-13 · Agent Skills
+- [1.13.3](antigravity-ide-v1.13.3.md): 2025-12-19 · Google Workspace Support
+- [1.12.4](antigravity-ide-v1.12.4.md): 2025-12-17 · Gemini 3 Flash
+- [1.11.17](antigravity-ide-v1.11.17.md): 2025-12-08 · Secure Mode and Security Fixes
+- [1.11.14](antigravity-ide-v1.11.14.md): 2025-12-04 · Google One Support
+- [1.11.9](antigravity-ide-v1.11.9.md): 2025-11-26 · Stability and Bug Fixes
+- [1.11.5](antigravity-ide-v1.11.5.md): 2025-11-20 · Nano Banana Pro
+- [1.11.3](antigravity-ide-v1.11.3.md): 2025-11-18 · Launch Day Feedback
+- [1.11.2](antigravity-ide-v1.11.2.md): 2025-11-18 · Google Antigravity

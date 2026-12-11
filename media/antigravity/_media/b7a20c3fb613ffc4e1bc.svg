@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 490" width="1200" height="490" role="img" aria-labelledby="rm-title rm-desc">
+  <title id="rm-title">Three ways to work remotely</title>
+  <desc id="rm-desc">Comparison of three Antigravity remote modes across where you type, where Antigravity works, and what happens if your computer sleeps. Connect over SSH connects the Antigravity App on your laptop to your remote Linux server and keeps running. Remote Control connects a web browser to your own computer, so the main computer stays awake. Remote Agents connects the App, CLI, or browser to a Google-managed cloud with GitHub, Drive, or uploads and keeps running.</desc>
+
+  <defs>
+    <clipPath id="rm-frame-clip">
+      <rect x="1" y="1" width="1198" height="488" rx="20" ry="20"/>
+    </clipPath>
+    <clipPath id="rm-row1-clip">
+      <rect x="48" y="142" width="1104" height="96" rx="16" ry="16"/>
+    </clipPath>
+    <clipPath id="rm-row2-clip">
+      <rect x="48" y="254" width="1104" height="96" rx="16" ry="16"/>
+    </clipPath>
+    <clipPath id="rm-row3-clip">
+      <rect x="48" y="366" width="1104" height="96" rx="16" ry="16"/>
+    </clipPath>
+
+    <radialGradient id="rm-glow-blue" cx="18%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rm-glow-purple" cx="84%" cy="86%" r="44%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+
+    <marker id="rm-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.2 L 8.4 5 L 1 8.8 Z" fill="#60A5FA"/>
+    </marker>
+    <marker id="rm-arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.2 L 8.4 5 L 1 8.8 Z" fill="#FBBF24"/>
+    </marker>
+    <marker id="rm-arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.2 L 8.4 5 L 1 8.8 Z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <style type="text/css"><![CDATA[
+    .sans { font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  ]]></style>
+
+  <!-- Outer frame -->
+  <g clip-path="url(#rm-frame-clip)">
+    <rect x="0" y="0" width="1200" height="490" fill="#0D1117"/>
+    <rect x="0" y="0" width="1200" height="490" fill="url(#rm-glow-blue)"/>
+    <rect x="0" y="0" width="1200" height="490" fill="url(#rm-glow-purple)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="488" rx="20" ry="20" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="52" class="sans" font-size="24" font-weight="700" fill="#F0F6FC" letter-spacing="-0.3">Three ways to work remotely</text>
+  <text x="48" y="80" class="sans" font-size="15" font-weight="400" fill="#9BA7B4">Pick based on where you are typing, where your files live, and whether your computer stays awake.</text>
+
+  <!-- Column headers -->
+  <text x="397" y="124" class="sans" font-size="14" font-weight="600" fill="#9BA7B4" text-anchor="middle">Where you type</text>
+  <text x="733" y="124" class="sans" font-size="14" font-weight="600" fill="#9BA7B4" text-anchor="middle">Where Antigravity works</text>
+  <text x="1018" y="124" class="sans" font-size="14" font-weight="600" fill="#9BA7B4" text-anchor="middle">If your computer sleeps</text>
+
+  <!-- Row 1: Connect over SSH -->
+  <g clip-path="url(#rm-row1-clip)">
+    <rect x="48" y="142" width="1104" height="96" fill="#161B22"/>
+    <rect x="48" y="142" width="4" height="96" fill="#60A5FA"/>
+  </g>
+  <rect x="48" y="142" width="1104" height="96" rx="16" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <text x="74" y="196" class="sans" font-size="17" font-weight="700" fill="#F0F6FC">Connect over SSH</text>
+
+  <!-- Row 1 Col 1 -->
+  <rect x="266" y="156" width="262" height="68" rx="12" fill="#1C2333" stroke="#30363D" stroke-width="1.2"/>
+  <g transform="translate(284, 180)" fill="none" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="18" height="12" rx="2"/>
+    <path d="M 0 17 L 22 17"/>
+  </g>
+  <text x="318" y="185" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">Antigravity App</text>
+  <text x="318" y="207" class="sans" font-size="14" fill="#9BA7B4">on your laptop</text>
+
+  <!-- Row 1 Arrow -->
+  <line x1="538" y1="190" x2="572" y2="190" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#rm-arrow-blue)"/>
+
+  <!-- Row 1 Col 2 -->
+  <rect x="584" y="156" width="298" height="68" rx="12" fill="#1C2333" stroke="#60A5FA" stroke-opacity="0.38" stroke-width="1.2"/>
+  <g transform="translate(602, 180)" fill="none" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="18" height="7" rx="1.5"/>
+    <rect x="2" y="11" width="18" height="7" rx="1.5"/>
+    <circle cx="6" cy="5.5" r="0.8" fill="#60A5FA"/>
+    <circle cx="6" cy="14.5" r="0.8" fill="#60A5FA"/>
+  </g>
+  <text x="636" y="185" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">Your remote Linux server</text>
+  <text x="636" y="207" class="sans" font-size="14" fill="#9BA7B4">files stay on that server</text>
+
+  <!-- Row 1 Col 3 -->
+  <rect x="904" y="171" width="228" height="38" rx="19" fill="#34D399" fill-opacity="0.13" stroke="#34D399" stroke-opacity="0.46" stroke-width="1.2"/>
+  <circle cx="968" cy="190" r="4" fill="#34D399"/>
+  <text x="980" y="195" class="sans" font-size="14" font-weight="600" fill="#6EE7B7">Keeps running</text>
+
+  <!-- Row 2: Remote Control -->
+  <g clip-path="url(#rm-row2-clip)">
+    <rect x="48" y="254" width="1104" height="96" fill="#161B22"/>
+    <rect x="48" y="254" width="4" height="96" fill="#FBBF24"/>
+  </g>
+  <rect x="48" y="254" width="1104" height="96" rx="16" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <text x="74" y="308" class="sans" font-size="17" font-weight="700" fill="#F0F6FC">Remote Control</text>
+
+  <!-- Row 2 Col 1 -->
+  <rect x="266" y="268" width="262" height="68" rx="12" fill="#1C2333" stroke="#30363D" stroke-width="1.2"/>
+  <g transform="translate(284, 292)" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="10" r="8.5"/>
+    <ellipse cx="11" cy="10" rx="4" ry="8.5"/>
+    <line x1="2.8" y1="10" x2="19.2" y2="10"/>
+  </g>
+  <text x="318" y="297" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">Web browser</text>
+  <text x="318" y="319" class="sans" font-size="14" fill="#9BA7B4">phone, tablet, or laptop</text>
+
+  <!-- Row 2 Arrow -->
+  <line x1="538" y1="302" x2="572" y2="302" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" marker-end="url(#rm-arrow-amber)"/>
+
+  <!-- Row 2 Col 2 -->
+  <rect x="584" y="268" width="298" height="68" rx="12" fill="#1C2333" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.2"/>
+  <g transform="translate(602, 292)" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.5" y="1.5" width="19" height="13.5" rx="2"/>
+    <line x1="7.5" y1="19" x2="14.5" y2="19"/>
+    <line x1="11" y1="15" x2="11" y2="19"/>
+  </g>
+  <text x="636" y="297" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">Your own computer</text>
+  <text x="636" y="319" class="sans" font-size="14" fill="#9BA7B4">files stay on your machine</text>
+
+  <!-- Row 2 Col 3 -->
+  <rect x="904" y="283" width="228" height="38" rx="19" fill="#FBBF24" fill-opacity="0.13" stroke="#FBBF24" stroke-opacity="0.48" stroke-width="1.2"/>
+  <circle cx="923" cy="302" r="4" fill="#FBBF24"/>
+  <text x="934" y="307" class="sans" font-size="13.5" font-weight="600" fill="#FCD34D">Main computer stays awake</text>
+
+  <!-- Row 3: Remote Agents -->
+  <g clip-path="url(#rm-row3-clip)">
+    <rect x="48" y="366" width="1104" height="96" fill="#161B22"/>
+    <rect x="48" y="366" width="4" height="96" fill="#A78BFA"/>
+  </g>
+  <rect x="48" y="366" width="1104" height="96" rx="16" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <text x="74" y="420" class="sans" font-size="17" font-weight="700" fill="#F0F6FC">Remote Agents</text>
+
+  <!-- Row 3 Col 1 -->
+  <rect x="266" y="380" width="262" height="68" rx="12" fill="#1C2333" stroke="#30363D" stroke-width="1.2"/>
+  <g transform="translate(284, 404)" fill="none" stroke="#A78BFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="2" width="14" height="11" rx="2"/>
+    <line x1="4" y1="16.5" x2="11" y2="16.5"/>
+    <rect x="13" y="7" width="8" height="11.5" rx="1.6" fill="#1C2333"/>
+  </g>
+  <text x="318" y="409" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">App, CLI, or browser</text>
+  <text x="318" y="431" class="sans" font-size="14" fill="#9BA7B4">switch devices anytime</text>
+
+  <!-- Row 3 Arrow -->
+  <line x1="538" y1="414" x2="572" y2="414" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#rm-arrow-purple)"/>
+
+  <!-- Row 3 Col 2 -->
+  <rect x="584" y="380" width="298" height="68" rx="12" fill="#1C2333" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1.2"/>
+  <g transform="translate(602, 404)" fill="none" stroke="#A78BFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 6.5 16.5 L 16.5 16.5 A 4 4 0 0 0 17.1 8.6 A 5.5 5.5 0 0 0 6.4 6.9 A 4.3 4.3 0 0 0 6.5 16.5 Z"/>
+  </g>
+  <text x="636" y="409" class="sans" font-size="16" font-weight="600" fill="#F0F6FC">Google-managed cloud</text>
+  <text x="636" y="431" class="sans" font-size="14" fill="#9BA7B4">GitHub, Drive, or uploads</text>
+
+  <!-- Row 3 Col 3 -->
+  <rect x="904" y="395" width="228" height="38" rx="19" fill="#34D399" fill-opacity="0.13" stroke="#34D399" stroke-opacity="0.46" stroke-width="1.2"/>
+  <circle cx="968" cy="414" r="4" fill="#34D399"/>
+  <text x="980" y="419" class="sans" font-size="14" font-weight="600" fill="#6EE7B7">Keeps running</text>
+</svg>

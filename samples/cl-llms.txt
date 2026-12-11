@@ -1,0 +1,49 @@
+# Harness changelogs
+
+> Release notes of every AI coding-agent harness in this mirror, as plain Markdown. All links are relative to this file.
+
+How to navigate:
+- `<harness>/llms.txt`: every release of one harness, newest first, grouped by product.
+- `<harness>/latest.md`: its newest release. `<harness>/<product>-latest.md` for one product.
+- `<harness>/<anchor>.md`: one release, e.g. `antigravity/antigravity-cli-v1.0.0.md` or `claude-code/v2.1.0.md`. Its front matter names the `newer` and `older` files.
+- `<harness>/versions.json`: the version list as JSON.
+- `latest.md`: the newest release of every harness in one file.
+
+## Harnesses
+
+- [Claude Code](claude-code/llms.txt): 457 releases, latest [2.1.345](claude-code/v2.1.345.md) on 2026-12-10
+- [Codex](codex/llms.txt): 192 releases, latest [0.177.0](codex/v0.177.0.md) on 2026-12-11
+- [Antigravity](antigravity/llms.txt): 278 releases, latest [1.5.16](antigravity/antigravity-cli-v1.5.16.md) on 2026-11-24; products: Antigravity App, Antigravity CLI, Antigravity IDE, Antigravity SDK, Eclipse extension, JetBrains extension, Visual Studio Code extension, Visual Studio extension, Xcode extension, Zed extension
+- [OpenCode](opencode/llms.txt): 285 releases, latest [2.5.1](opencode/v2.5.1.md) on 2026-12-09
+- [Pi](pi/llms.txt): 299 releases, latest [1.9.1](pi/v1.9.1.md) on 2026-12-10
+- [Oh My Pi](oh-my-pi/llms.txt): 299 releases, latest [19.4.11](oh-my-pi/v19.4.11.md) on 2026-12-10
+- [Hermes Agent](hermes/llms.txt): 52 releases, latest [1.0.1](hermes/v1.0.1.md) on 2026-12-11
+- [Aider](aider/llms.txt): 168 releases, latest [0.86.1](aider/v0.86.1.md)
+
+## Newest releases
+
+- 2026-12-11 [Codex 0.177.0](codex/v0.177.0.md)
+- 2026-12-11 [Hermes Agent 1.0.1](hermes/v1.0.1.md)
+- 2026-12-10 [Claude Code 2.1.345](claude-code/v2.1.345.md)
+- 2026-12-10 [Codex 0.176.0](codex/v0.176.0.md)
+- 2026-12-10 [Pi 1.9.1](pi/v1.9.1.md)
+- 2026-12-10 [Oh My Pi 19.4.11](oh-my-pi/v19.4.11.md)
+- 2026-12-09 [Claude Code 2.1.341](claude-code/v2.1.341.md)
+- 2026-12-09 [Codex 0.175.0](codex/v0.175.0.md)
+- 2026-12-09 [OpenCode 2.5.1](opencode/v2.5.1.md)
+- 2026-12-09 [OpenCode 2.5.0](opencode/v2.5.0.md)
+- 2026-12-09 [Pi 1.9.0](pi/v1.9.0.md)
+- 2026-12-09 [Oh My Pi 19.4.10](oh-my-pi/v19.4.10.md)
+- 2026-12-08 [Claude Code 2.1.340](claude-code/v2.1.340.md)
+- 2026-12-08 [Antigravity Antigravity App 2.39.0](antigravity/antigravity-app-v2.39.0.md): Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions
+- 2026-12-08 [OpenCode 2.4.6](opencode/v2.4.6.md)
+- 2026-12-08 [Oh My Pi 19.4.9](oh-my-pi/v19.4.9.md)
+- 2026-12-08 [Hermes Agent 1.0.0](hermes/v1.0.0.md): The Olympus Release
+- 2026-12-07 [Claude Code 2.1.339](claude-code/v2.1.339.md)
+- 2026-12-07 [Oh My Pi 19.4.8](oh-my-pi/v19.4.8.md)
+- 2026-12-06 [Oh My Pi 19.4.7](oh-my-pi/v19.4.7.md)
+- 2026-12-06 [Oh My Pi 19.4.6](oh-my-pi/v19.4.6.md)
+- 2026-12-05 [Oh My Pi 19.4.5](oh-my-pi/v19.4.5.md)
+- 2026-12-04 [Claude Code 2.1.337](claude-code/v2.1.337.md)
+- 2026-12-04 [Codex 0.174.0](codex/v0.174.0.md)
+- 2026-12-04 [Antigravity Antigravity IDE 2.10.0](antigravity/antigravity-ide-v2.10.0.md): Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes

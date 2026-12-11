@@ -1,0 +1,140 @@
+{
+ "files": {
+  "https://hermesagent.com/docs/img/dashboard/admin-channels.png": {
+   "file": "_media/2b9d0aec451c68643ab1.png",
+   "bytes": 521851,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-config.png": {
+   "file": "_media/c6600968407ee85b394d.png",
+   "bytes": 514222,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-hook-create.png": {
+   "file": "_media/f40885fa36ed40eb283a.png",
+   "bytes": 138392,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-pairing.png": {
+   "file": "_media/d98a3a91f24849316d07.png",
+   "bytes": 481850,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-sessions.png": {
+   "file": "_media/6cc3ea0acf188be5d531.png",
+   "bytes": 491795,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-skills-hub.png": {
+   "file": "_media/4fcc15a283f3469dacb2.png",
+   "bytes": 484669,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-system-curator.png": {
+   "file": "_media/b956cf1e7b6633ba4b2d.png",
+   "bytes": 494463,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-system-ops.png": {
+   "file": "_media/4c492b3b98d198b164ff.png",
+   "bytes": 484316,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-system-top.png": {
+   "file": "_media/74f73d9eab09df21ae14.png",
+   "bytes": 519615,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/dashboard/admin-webhooks.png": {
+   "file": "_media/ec3cf5117a164f19dd21.png",
+   "bytes": 499441,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/docs/cli-layout.svg": {
+   "file": "_media/78aec498c8ba761a6f52.svg",
+   "bytes": 3025,
+   "type": "image/svg+xml"
+  },
+  "https://hermesagent.com/docs/img/docs/dashboard-models/auxiliary-expanded.png": {
+   "file": "_media/59f3e4e676797455e0e9.png",
+   "bytes": 606838,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/docs/dashboard-models/overview.png": {
+   "file": "_media/a3220af82e2601165002.png",
+   "bytes": 681292,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/docs/dashboard-models/picker-dialog.png": {
+   "file": "_media/65a447751a5aaae13410.png",
+   "bytes": 220829,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/docs/dashboard-models/use-as-dropdown.png": {
+   "file": "_media/bc1e790e8cb6b46f2780.png",
+   "bytes": 664643,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/docs/session-recap.svg": {
+   "file": "_media/ad96b950e578ab891b26.svg",
+   "bytes": 1242,
+   "type": "image/svg+xml"
+  },
+  "https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator.png": {
+   "file": "_media/0a08096f4fa5d621a1f3.png",
+   "bytes": 30743,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/01-board-overview.png": {
+   "file": "_media/baea141aba65e4ae6c6d.png",
+   "bytes": 766059,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/02-board-flat.png": {
+   "file": "_media/3997ba4120e2ad02d617.png",
+   "bytes": 782295,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/03-drawer-schema-task.png": {
+   "file": "_media/f6e4faba4e47c6fadb8d.png",
+   "bytes": 487002,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/06-drawer-crash-recovery.png": {
+   "file": "_media/bd82aa7406d26e47e755.png",
+   "bytes": 508160,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/07-fleet-transcribes.png": {
+   "file": "_media/98f00e6b0d5c2c44dd13.png",
+   "bytes": 830148,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/08-pipeline-auth.png": {
+   "file": "_media/62d5f883859f7198088f.png",
+   "bytes": 823572,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/09-drawer-pipeline-review.png": {
+   "file": "_media/a8f52cf3dde9253d4571.png",
+   "bytes": 473844,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/10-drawer-in-flight.png": {
+   "file": "_media/bcdee869c93a947d0652.png",
+   "bytes": 483717,
+   "type": "image/png"
+  },
+  "https://hermesagent.com/docs/img/kanban-tutorial/11-drawer-gave-up.png": {
+   "file": "_media/c3ca8c3fc968c07f2afb.png",
+   "bytes": 482232,
+   "type": "image/png"
+  },
+  "https://raw.githubusercontent.com/cocktailpeanut/hermes-mod/master/nous.png": {
+   "file": "_media/aec16b825a074935f414.png",
+   "bytes": 537891,
+   "type": "image/png"
+  }
+ },
+ "failed": {}
+}

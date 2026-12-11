@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-labelledby="b-title b-desc">
+  <title id="b-title">03 Boost (/boost)</title>
+  <desc id="b-desc">Your prompt goes through specialist check-and-improve rounds that build a fix, challenge it, and re-test as needed, followed by a final spot-check before done.</desc>
+  <defs>
+    <clipPath id="b-clip">
+      <rect x="1.5" y="1.5" width="1197" height="307" rx="19"/>
+    </clipPath>
+    <radialGradient id="b-glow" cx="44%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b-shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feOffset in="blur" dx="0" dy="2" result="offset"/>
+      <feComponentTransfer in="offset" result="alpha">
+        <feFuncA type="linear" slope="0.24"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="alpha"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="b-arr-amber" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 1.2, 8 4.5, 0 7.8" fill="#FBBF24"/>
+    </marker>
+    <marker id="b-arr-amber-soft" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 1, 7 4, 0 7" fill="#FBBF24" fill-opacity="0.82"/>
+    </marker>
+    <marker id="b-arr-green" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 1.2, 8 4.5, 0 7.8" fill="#34D399"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      .b-font { font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    ]]></style>
+  </defs>
+
+  <!-- Outer studio frame -->
+  <rect x="1" y="1" width="1198" height="308" rx="20" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <g clip-path="url(#b-clip)">
+    <rect x="1.5" y="1.5" width="1197" height="307" fill="url(#b-glow)"/>
+  </g>
+
+  <!-- Top bar -->
+  <rect x="40" y="21" width="38" height="28" rx="8" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1"/>
+  <text x="59" y="40" text-anchor="middle" class="b-font" font-size="13" font-weight="700" fill="#FCD34D">03</text>
+  <text x="90" y="42" class="b-font" font-size="21" font-weight="700" fill="#F0F6FC">Boost (/boost)</text>
+
+  <rect x="896" y="20" width="264" height="30" rx="15" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="1028" y="40" text-anchor="middle" class="b-font" font-size="13" font-weight="500" fill="#9BA7B4">Extra depth · 1 hard problem</text>
+
+  <line x1="40" y1="67" x2="1160" y2="67" stroke="#30363D" stroke-opacity="0.65" stroke-width="1"/>
+
+  <!-- Your prompt -->
+  <g filter="url(#b-shadow)">
+    <rect x="40" y="126" width="150" height="80" rx="13" fill="#1C2333" stroke="#30363D" stroke-width="1.25"/>
+    <text x="115" y="161" text-anchor="middle" class="b-font" font-size="16" font-weight="600" fill="#F0F6FC">Your prompt</text>
+    <text x="115" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#9BA7B4">One tough task</text>
+  </g>
+
+  <line x1="196" y1="166" x2="220" y2="166" stroke="#FBBF24" stroke-width="2" marker-end="url(#b-arr-amber)"/>
+
+  <!-- Dashed specialist focus box -->
+  <rect x="226" y="84" width="554" height="172" rx="16" fill="#161B22" stroke="#FBBF24" stroke-opacity="0.46" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <circle cx="250" cy="107" r="4" fill="#FBBF24"/>
+  <text x="263" y="112" class="b-font" font-size="13.5" font-weight="600" fill="#FCD34D">Specialist check-and-improve rounds</text>
+
+  <!-- Loop step 1: Build a fix -->
+  <g filter="url(#b-shadow)">
+    <rect x="248" y="129" width="146" height="74" rx="12" fill="#1C2333" stroke="#FBBF24" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="285" y="129.5" width="72" height="3" rx="1.5" fill="#FBBF24" fill-opacity="0.85"/>
+    <text x="321" y="162" text-anchor="middle" class="b-font" font-size="15.5" font-weight="600" fill="#F0F6FC">Build a fix</text>
+    <text x="321" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#9BA7B4">Draft a solution</text>
+  </g>
+
+  <line x1="400" y1="166" x2="424" y2="166" stroke="#FBBF24" stroke-width="2" marker-end="url(#b-arr-amber)"/>
+
+  <!-- Loop step 2: Challenge it -->
+  <g filter="url(#b-shadow)">
+    <rect x="430" y="129" width="146" height="74" rx="12" fill="#1C2333" stroke="#FBBF24" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="467" y="129.5" width="72" height="3" rx="1.5" fill="#FBBF24" fill-opacity="0.85"/>
+    <text x="503" y="162" text-anchor="middle" class="b-font" font-size="15.5" font-weight="600" fill="#F0F6FC">Challenge it</text>
+    <text x="503" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#9BA7B4">Try to break it</text>
+  </g>
+
+  <line x1="582" y1="166" x2="606" y2="166" stroke="#FBBF24" stroke-width="2" marker-end="url(#b-arr-amber)"/>
+
+  <!-- Loop step 3: Re-test -->
+  <g filter="url(#b-shadow)">
+    <rect x="612" y="129" width="146" height="74" rx="12" fill="#1C2333" stroke="#FBBF24" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="649" y="129.5" width="72" height="3" rx="1.5" fill="#FBBF24" fill-opacity="0.85"/>
+    <text x="685" y="162" text-anchor="middle" class="b-font" font-size="15.5" font-weight="600" fill="#F0F6FC">Re-test</text>
+    <text x="685" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#9BA7B4">Confirm it holds</text>
+  </g>
+
+  <!-- Subtle return arc -->
+  <path d="M 685 205 L 685 223 Q 685 231 677 231 L 329 231 Q 321 231 321 223 L 321 209" fill="none" stroke="#FBBF24" stroke-opacity="0.68" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#b-arr-amber-soft)"/>
+  <rect x="433" y="219" width="140" height="24" rx="12" fill="#161B22" stroke="#FBBF24" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="503" y="235.5" text-anchor="middle" class="b-font" font-size="12.5" font-weight="500" fill="#FCD34D">repeat if needed</text>
+
+  <line x1="786" y1="166" x2="810" y2="166" stroke="#FBBF24" stroke-width="2" marker-end="url(#b-arr-amber)"/>
+
+  <!-- Final spot-check -->
+  <g filter="url(#b-shadow)">
+    <rect x="816" y="126" width="168" height="80" rx="13" fill="#1C2333" stroke="#30363D" stroke-width="1.25"/>
+    <text x="900" y="161" text-anchor="middle" class="b-font" font-size="15.5" font-weight="600" fill="#F0F6FC">Final spot-check</text>
+    <text x="900" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#9BA7B4">Quick final review</text>
+  </g>
+
+  <line x1="990" y1="166" x2="1014" y2="166" stroke="#34D399" stroke-width="2" marker-end="url(#b-arr-green)"/>
+
+  <!-- Done -->
+  <g filter="url(#b-shadow)">
+    <rect x="1020" y="126" width="140" height="80" rx="13" fill="#1C2333" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.4"/>
+    <rect x="1020" y="126" width="140" height="80" rx="13" fill="#34D399" fill-opacity="0.10"/>
+    <polyline points="1061 156, 1065.5 160.5, 1074 151" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1081" y="161" class="b-font" font-size="16" font-weight="700" fill="#F0F6FC">Done</text>
+    <text x="1090" y="184" text-anchor="middle" class="b-font" font-size="13" fill="#A7F3D0">Ready to review</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="600" y="285" text-anchor="middle" class="b-font" font-size="14" fill="#9BA7B4">Takes longer and uses more quota to solve one tough, tangled problem.</text>
+</svg>

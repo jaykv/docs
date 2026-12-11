@@ -1,0 +1,25 @@
+# Harness Docs
+
+> Offline mirror of the documentation and changelogs of AI coding-agent harnesses. Everything is plain Markdown or text, and every link is relative to this file.
+
+How to use it:
+- Each harness has its own `llms.txt` listing every page with a one-line summary.
+- A page is at `<harness>/<path>.md` (Markdown) or `<harness>/<path>/` (HTML).
+- `<harness>/llms-full.txt` is the whole harness's docs in one file.
+- `changelog/llms.txt` explains the changelogs: one Markdown file per release, e.g. `changelog/<harness>/latest.md`.
+
+## Harnesses
+
+- [Claude Code](claude-code/llms.txt): Anthropic, 223 pages ([changelog](changelog/claude-code/llms.txt))
+- [Codex](codex/llms.txt): OpenAI, 211 pages ([changelog](changelog/codex/llms.txt))
+- [Antigravity](antigravity/llms.txt): Google, 147 pages ([changelog](changelog/antigravity/llms.txt))
+- [OpenCode](opencode/llms.txt): Anomaly, 61 pages ([changelog](changelog/opencode/llms.txt))
+- [Pi](pi/llms.txt): Earendil, 43 pages ([changelog](changelog/pi/llms.txt))
+- [Oh My Pi](oh-my-pi/llms.txt): can1357, 60 pages ([changelog](changelog/oh-my-pi/llms.txt))
+- [Hermes Agent](hermes/llms.txt): Nous Research, 440 pages ([changelog](changelog/hermes/llms.txt))
+- [Aider](aider/llms.txt): Aider-AI, 84 pages ([changelog](changelog/aider/llms.txt))
+
+## Changelogs
+
+- [How the changelogs work](changelog/llms.txt)
+- [Newest release of every harness](changelog/latest.md)
