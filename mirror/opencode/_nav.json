@@ -1,14 +1,14 @@
 {
  "slug": "opencode",
  "start": "https://opencode.ai/docs/",
- "scraped": "2026-12-11T03:39:54.345Z",
+ "scraped": "2026-12-11T03:48:13.937Z",
  "tabs": [
   {
    "title": "Overview",
    "href": "https://opencode.ai/docs/",
    "items": [
     {
-     "title": "DOCS",
+     "title": "Docs",
      "href": "https://opencode.ai/docs/",
      "children": []
     },
@@ -37,7 +37,7 @@
        "href": "https://opencode.ai/docs/troubleshooting/"
       },
       {
-       "title": "CONFIGURE",
+       "title": "Configure",
        "children": [
         {
          "title": "Agents",
@@ -130,7 +130,7 @@
    "href": "https://opencode.ai/docs/cli/",
    "items": [
     {
-     "title": "DOCS",
+     "title": "Docs",
      "href": "https://opencode.ai/docs/",
      "children": []
     },
@@ -187,7 +187,7 @@
    "href": "https://opencode.ai/docs/build/",
    "items": [
     {
-     "title": "DOCS",
+     "title": "Docs",
      "href": "https://opencode.ai/docs/",
      "children": []
     },
@@ -200,7 +200,7 @@
        "href": "https://opencode.ai/docs/build/"
       },
       {
-       "title": "PLUGINS",
+       "title": "Plugins",
        "children": [
         {
          "title": "Overview",
@@ -229,7 +229,7 @@
        ]
       },
       {
-       "title": "CLIENT",
+       "title": "Client",
        "children": [
         {
          "title": "JavaScript",
@@ -251,7 +251,7 @@
        ]
       },
       {
-       "title": "EFFECT",
+       "title": "Effect",
        "children": [
         {
          "title": "Plugins",
@@ -272,7 +272,7 @@
        ]
       },
       {
-       "title": "SERVER",
+       "title": "Server",
        "children": [
         {
          "title": "API",
@@ -289,7 +289,7 @@
    "href": "https://opencode.ai/docs/console/",
    "items": [
     {
-     "title": "DOCS",
+     "title": "Docs",
      "href": "https://opencode.ai/docs/",
      "children": []
     },
@@ -318,7 +318,7 @@
        "href": "https://opencode.ai/docs/console/go/"
       },
       {
-       "title": "WORKSPACE",
+       "title": "Workspace",
        "children": [
         {
          "title": "Basics",
@@ -380,7 +380,7 @@
        ]
       },
       {
-       "title": "HARNESSES",
+       "title": "Harnesses",
        "children": [
         {
          "title": "Overview",

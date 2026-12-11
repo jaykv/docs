@@ -1,12 +1,49 @@
 {
  "slug": "aider",
  "start": "https://aider.chat/docs/",
- "scraped": "2026-12-11T03:42:51.371Z",
+ "scraped": "2026-12-11T03:51:10.303Z",
  "tabs": [
   {
    "title": "Aider",
    "href": "https://aider.chat/docs/",
    "items": [
+    {
+     "title": "Configuration",
+     "children": [
+      {
+       "title": "API Keys",
+       "href": "https://aider.chat/docs/config/api-keys.html"
+      },
+      {
+       "title": "Options reference",
+       "href": "https://aider.chat/docs/config/options.html"
+      },
+      {
+       "title": "YAML config file",
+       "href": "https://aider.chat/docs/config/aider_conf.html"
+      },
+      {
+       "title": "Config with .env",
+       "href": "https://aider.chat/docs/config/dotenv.html"
+      },
+      {
+       "title": "Editor configuration",
+       "href": "https://aider.chat/docs/config/editor.html"
+      },
+      {
+       "title": "Reasoning models",
+       "href": "https://aider.chat/docs/config/reasoning.html"
+      },
+      {
+       "title": "Model Aliases",
+       "href": "https://aider.chat/docs/config/model-aliases.html"
+      },
+      {
+       "title": "Advanced model settings",
+       "href": "https://aider.chat/docs/config/adv-model-settings.html"
+      }
+     ]
+    },
     {
      "title": "FAQ",
      "href": "https://aider.chat/docs/faq.html",
@@ -50,43 +87,6 @@
     {
      "title": "Discord",
      "href": "https://discord.gg/Y7X7bhMQFV"
-    },
-    {
-     "title": "Configuration",
-     "children": [
-      {
-       "title": "API Keys",
-       "href": "https://aider.chat/docs/config/api-keys.html"
-      },
-      {
-       "title": "Options reference",
-       "href": "https://aider.chat/docs/config/options.html"
-      },
-      {
-       "title": "YAML config file",
-       "href": "https://aider.chat/docs/config/aider_conf.html"
-      },
-      {
-       "title": "Config with .env",
-       "href": "https://aider.chat/docs/config/dotenv.html"
-      },
-      {
-       "title": "Editor configuration",
-       "href": "https://aider.chat/docs/config/editor.html"
-      },
-      {
-       "title": "Reasoning models",
-       "href": "https://aider.chat/docs/config/reasoning.html"
-      },
-      {
-       "title": "Model Aliases",
-       "href": "https://aider.chat/docs/config/model-aliases.html"
-      },
-      {
-       "title": "Advanced model settings",
-       "href": "https://aider.chat/docs/config/adv-model-settings.html"
-      }
-     ]
     },
     {
      "title": "More info",
