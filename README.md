@@ -1,6 +1,6 @@
 # Harness Docs
 
-The official docs of popular AI coding-agent harnesses — Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Oh My Pi, Hermes Agent, Aider, Qwen Code — mirrored into **one searchable GitHub Pages site**, re-synced every 6 hours.
+The official docs of popular AI coding-agent harnesses — Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Oh My Pi, Hermes Agent, Aider — mirrored into **one searchable GitHub Pages site**, re-synced every 6 hours.
 
 - `mirror/<harness>/` — exact upstream copy (the files exactly as each project publishes them), plus a `_manifest.json` with source URLs, SHA-256 hashes and the upstream commit. Commit history here *is* the docs changelog for every harness.
 - The site — built with [Zensical](https://zensical.org) (from the Material for MkDocs team): one tab per harness, shared search, light/dark mode, a source link on every page.
@@ -37,7 +37,7 @@ Two kinds of source (see `sources.yaml`):
 
 | Type | Used for | How |
 |---|---|---|
-| `git` | Gemini CLI, Pi, Oh My Pi, Aider, Qwen Code | Sparse-clones the docs folder from the upstream repo; copies `.md/.mdx` and images. |
+| `git` | Gemini CLI, Pi, Oh My Pi, Aider | Sparse-clones the docs folder from the upstream repo; copies `.md/.mdx` and images. |
 | `llms` | Claude Code, Codex, Antigravity, OpenCode, Hermes | Reads the site's `llms.txt`, downloads each page's Markdown twin (`<url>.md`). Falls back to converting the HTML only when no Markdown twin exists (marked on the page). |
 
 If a source fails (site down, repo moved), its previous mirror is kept and the rest of the site still deploys. The workflow log shows `x <slug> failed`.

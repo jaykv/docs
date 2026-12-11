@@ -113,16 +113,3 @@ harnesses:
     repo: Aider-AI/aider
     ref: main
     path: aider/website/docs
-
-  qwen-code:
-    name: Qwen Code
-    vendor: Alibaba Qwen
-    homepage: https://qwenlm.github.io/qwen-code-docs
-    license: Apache-2.0
-    type: git
-    repo: QwenLM/qwen-code
-    ref: main
-    path: docs
-    # docs/ also holds ~3,000 internal design notes and plans; keep the user docs
-    subdirs: [users, developers]
-    exclude: ['\.[a-z]{2}(-[A-Z]{2})?\.mdx?$']   # translated copies (*.zh-CN.md)

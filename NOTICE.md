@@ -13,7 +13,6 @@ This repository is an unofficial, automated mirror. It is not affiliated with or
 | Oh My Pi | can1357 | MIT |
 | Hermes Agent | Nous Research | MIT |
 | Aider | Aider-AI | Apache-2.0 |
-| Qwen Code | Alibaba Qwen | Apache-2.0 |
 
 For the openly licensed docs, the upstream license applies to the mirrored files.
 
