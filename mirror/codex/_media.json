@@ -170,6 +170,36 @@
    "bytes": 80874,
    "type": "image/webp"
   },
+  "https://developers.openai.com/images/codex/svg-3d-design/eruption-concept.webp": {
+   "file": "_media/24dec5289f2f8eb9d567.webp",
+   "bytes": 149038,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/svg-3d-design/moth-icon.svg": {
+   "file": "_media/ad53e867114e8b8b09da.svg",
+   "bytes": 41279,
+   "type": "image/svg+xml"
+  },
+  "https://developers.openai.com/images/codex/svg-3d-design/museum-gallery.webp": {
+   "file": "_media/ff844aac4ceef449004a.webp",
+   "bytes": 160490,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/svg-3d-design/pelican.webp": {
+   "file": "_media/f88b0758cd69641650b0.webp",
+   "bytes": 83300,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/svg-3d-design/tide-pool.webp": {
+   "file": "_media/4703ae45ff544b360f51.webp",
+   "bytes": 149768,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/svg-3d-design/woodland.webp": {
+   "file": "_media/104b0aba639d938f24a0.webp",
+   "bytes": 126744,
+   "type": "image/webp"
+  },
   "https://developers.openai.com/images/codex/work-cloud/cloud-computer-permissions.webp": {
    "file": "_media/5133b6705dabf57415f3.webp",
    "bytes": 120328,

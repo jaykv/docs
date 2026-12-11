@@ -3,10 +3,13 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T05:42:20+00:00",
-  "content_hash": "3777d0ddada23f37464fbf020be7f203dd844138e5af49853d531d859662844a",
-  "pages": 211,
-  "failed": [],
+  "updated": "2026-12-11T06:04:22+00:00",
+  "content_hash": "5442cd527b7455f68b08e59d095c955534e66e6fec39c7f3411f3f4d86bc9e0c",
+  "pages": 215,
+  "failed": [
+    "https://learn.chatgpt.com/resources.md",
+    "https://learn.chatgpt.com/videos.md"
+  ],
   "files": [
     {
       "path": "administration.md",
@@ -2297,7 +2300,7 @@
       "source": "https://learn.chatgpt.com/docs/changelog",
       "converted_from_html": true,
       "converter": 2,
-      "sha256": "4f423b1d8a5489982f32d5ba86989c639c9ff95f3c83286d3950cc790812e9f1"
+      "sha256": "43903ddbd30bbe552cb073810c6aa1d1254ccba024a9d75842bb35e4a10f0986"
     },
     {
       "path": "reference/slash-commands.md",
@@ -2334,6 +2337,54 @@
       "source": "https://learn.chatgpt.com/docs/hipaa-configuration.md",
       "converted_from_html": false,
       "sha256": "308f6e3b696f18652844284725cfe649f0ac63287e2d81ac728a02683a03466f"
+    },
+    {
+      "path": "learn/guides/build-ai-native-engineering-team.md",
+      "title": "Building an AI-Native Engineering Team",
+      "url": "https://learn.chatgpt.com/guides/build-ai-native-engineering-team.md",
+      "section": [
+        "Guides"
+      ],
+      "source": "https://learn.chatgpt.com/guides/build-ai-native-engineering-team.md",
+      "converted_from_html": false,
+      "tab": "Guides",
+      "sha256": "8acd8ee4252d9747deb1b49abfbe50ea423839f6e04abd0fd42ddc0b5cfa87cb"
+    },
+    {
+      "path": "learn/guides/best-practices.md",
+      "title": "Best practices",
+      "url": "https://learn.chatgpt.com/guides/best-practices.md",
+      "section": [
+        "Learn"
+      ],
+      "source": "https://learn.chatgpt.com/guides/best-practices.md",
+      "converted_from_html": false,
+      "tab": "Guides",
+      "sha256": "d5283c41183ddfb6a9a958883b09d06be5ece9c2952b5cee64b53773af1d6150"
+    },
+    {
+      "path": "learn/guides/svg-3d-design.md",
+      "title": "From concept art to editable SVGs and 3D scenes",
+      "url": "https://learn.chatgpt.com/guides/svg-3d-design.md",
+      "section": [
+        "Learn"
+      ],
+      "source": "https://learn.chatgpt.com/guides/svg-3d-design.md",
+      "converted_from_html": false,
+      "tab": "Guides",
+      "sha256": "c012764b88a2e6b15c987b2b6b29ea5f651d523d89fb7f6e38a0e4a54ce91622"
+    },
+    {
+      "path": "learn/guides/prompting-gpt-6-2-astra.md",
+      "title": "Prompting GPT-6.2 in Codex",
+      "url": "https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra.md",
+      "section": [
+        "Learn"
+      ],
+      "source": "https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra.md",
+      "converted_from_html": false,
+      "tab": "Guides",
+      "sha256": "aa56ad6955220a6e7aeccd980a18ccb94fd144e3f7e8bcdb91f33be9dc6041bf"
     }
   ]
 }

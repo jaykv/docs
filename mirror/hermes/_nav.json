@@ -1,8 +1,8 @@
 {
  "slug": "hermes",
  "start": "https://hermesagent.com/docs/getting-started/installation",
- "scraped": "2026-12-11T05:59:24.765Z",
- "pages_key": "0a8c05702f524d1f",
+ "scraped": "2026-12-11T06:07:45.008Z",
+ "pages_key": "57ef18a56937c017",
  "tabs": [
   {
    "title": "Hermes Agent",
@@ -1822,18 +1822,7 @@
         },
         {
          "title": "Plugins",
-         "href": "https://hermesagent.com/docs/developer-guide/plugins"
-        },
-        {
-         "title": "Creating Skills",
-         "href": "https://hermesagent.com/docs/developer-guide/creating-skills"
-        },
-        {
-         "title": "Extending the CLI",
-         "href": "https://hermesagent.com/docs/developer-guide/extending-the-cli"
-        },
-        {
-         "title": "Plugins",
+         "href": "https://hermesagent.com/docs/developer-guide/plugins",
          "children": [
           {
            "title": "Plugin LLM Access",
@@ -1912,6 +1901,14 @@
            "href": "https://hermesagent.com/docs/developer-guide/plugins/public-api"
           }
          ]
+        },
+        {
+         "title": "Creating Skills",
+         "href": "https://hermesagent.com/docs/developer-guide/creating-skills"
+        },
+        {
+         "title": "Extending the CLI",
+         "href": "https://hermesagent.com/docs/developer-guide/extending-the-cli"
         }
        ]
       },

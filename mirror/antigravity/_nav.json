@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-11T05:58:15.437Z",
- "pages_key": "11515f7608ac96da",
+ "scraped": "2026-12-11T06:06:34.632Z",
+ "pages_key": "cc1b70d00eef4815",
  "tabs": [
   {
    "title": "Get started",
@@ -454,31 +454,31 @@
      "title": "Featured",
      "children": [
       {
-       "title": "Planning/plan",
+       "title": "Planning /plan",
        "href": "https://antigravity.google/docs/plan/"
       },
       {
-       "title": "Design interview/grill-me",
+       "title": "Design interview /grill-me",
        "href": "https://antigravity.google/docs/commands/grill-me/"
       },
       {
-       "title": "Goals/goal",
+       "title": "Goals /goal",
        "href": "https://antigravity.google/docs/commands/goal/"
       },
       {
-       "title": "Deep reasoning/boost",
+       "title": "Deep reasoning /boost",
        "href": "https://antigravity.google/docs/boost/"
       },
       {
-       "title": "Swarms/swarm",
+       "title": "Swarms /swarm",
        "href": "https://antigravity.google/docs/swarm/"
       },
       {
-       "title": "Agent teams/teamwork",
+       "title": "Agent teams /teamwork",
        "href": "https://antigravity.google/docs/teamwork/"
       },
       {
-       "title": "Dynamic workflows/run-workflow",
+       "title": "Dynamic workflows /run-workflow",
        "href": "https://antigravity.google/docs/dynamic-workflows/"
       }
      ]
