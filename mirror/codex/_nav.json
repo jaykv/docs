@@ -1,38 +1,8 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-11T03:29:47.621Z",
+ "scraped": "2026-12-11T03:39:03.154Z",
  "tabs": [
-  {
-   "title": "ChatGPT",
-   "href": "https://learn.chatgpt.com/docs/administration",
-   "items": [
-    {
-     "title": "Overview",
-     "href": "https://learn.chatgpt.com/docs"
-    },
-    {
-     "title": "Features",
-     "href": "https://learn.chatgpt.com/docs/features"
-    },
-    {
-     "title": "Configuration",
-     "href": "https://learn.chatgpt.com/docs/configuration"
-    },
-    {
-     "title": "Developers",
-     "href": "https://learn.chatgpt.com/docs/developers"
-    },
-    {
-     "title": "Security",
-     "href": "https://learn.chatgpt.com/docs/security-administration"
-    },
-    {
-     "title": "Administration",
-     "href": "https://learn.chatgpt.com/docs/administration"
-    }
-   ]
-  },
   {
    "title": "Overview",
    "href": "https://learn.chatgpt.com/docs/app",

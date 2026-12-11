@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T03:28:21+00:00",
-  "content_hash": "585df6661a9748bc10d91cffd581a764c12e03e3591e1561173bdc57292b5acc",
+  "updated": "2026-12-11T03:37:34+00:00",
+  "content_hash": "18cd71804fb91ec6ac2822e86e2951f73e13461a7ecbe7d623dc1fe10d4fb874",
   "pages": 254,
   "failed": [],
   "files": [
@@ -1062,7 +1062,7 @@
       ],
       "source": "https://hermesagent.com/docs/user-guide/messaging/slack",
       "converted_from_html": true,
-      "sha256": "a98a480a2605ea7793cd6cd441dc703327eaf795afd4568ccc5a141becc2e7b9"
+      "sha256": "29bf5f8ce999008e3054323c7f09bcf43ce9df17856546f6aa84366752c1154c"
     },
     {
       "path": "user-guide/messaging/whatsapp.md",
@@ -2283,7 +2283,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle",
       "converted_from_html": true,
-      "sha256": "fc2cabb00dbe534d7146d2ed52d94cb3a1f75542b5f05a2cb8800f4a139cf92c"
+      "sha256": "7abbfedfffc688ff2d8f03039bd9eec1475a2c2c56ac282d62f35d751240a661"
     },
     {
       "path": "developer-guide/gateway-ssh-clients.md",
@@ -2415,7 +2415,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
-      "sha256": "b3a1bf963f74d62b86ad2594714c32bda3621d64e353d85e4827c06faa515b1a"
+      "sha256": "73d4690e90d383c04960e2f237ec42b03a64f35230acaa58f3467ee956976804"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",
@@ -2492,7 +2492,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/relay-shared-metrics",
       "converted_from_html": true,
-      "sha256": "68c01020669a0bf2beef5c286000f0679c6aa76cde86c6f7d3adc19e54b32585"
+      "sha256": "facf91d4d2675c1a06e5a697841c0e424b1e0db8e458f1afee7a0974535aca30"
     },
     {
       "path": "developer-guide/secret-source-plugin.md",
