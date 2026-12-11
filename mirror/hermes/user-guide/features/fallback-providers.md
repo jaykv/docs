@@ -2,7 +2,7 @@
 
 Integrations
 
-# [Fallback Providers](#fallback-providers)
+# Fallback Providers
 
 Hermes Agent has three layers of resilience that keep your sessions running when providers hit issues:
 
@@ -12,11 +12,11 @@ Hermes Agent has three layers of resilience that keep your sessions running when
 
 Credential pools handle same-provider rotation (e.g., multiple OpenRouter keys). This page covers cross-provider fallback. Both are optional and work independently.
 
-## [Primary Model Fallback](#primary-model-fallback)
+## Primary Model Fallback
 
 When your main LLM provider encounters errors — rate limits, server overload, auth failures, connection drops — Hermes can automatically switch to a backup provider:model pair mid-session without losing your conversation.
 
-### [Configuration](#configuration)
+### Configuration
 
 The easiest path is the interactive manager:
 
@@ -56,7 +56,7 @@ OpenAI-compatible base URL continues to use the compatible client instead.
 
 `fallback_providers` (plural, list) is the current config shape and supports multiple fallbacks tried in order. `fallback_model` (singular) is the legacy single-fallback key — Hermes still honors it for back-compat, but `hermes fallback` writes the current `fallback_providers` key and migrates legacy config on write. When both are set, `fallback_providers` takes priority.
 
-### [Checking the chain](#checking-the-chain)
+### Checking the chain
 
 `hermes fallback check` reports whether each entry would work if the fallback switch reached it, without starting an agent session:
 
@@ -70,7 +70,7 @@ Each entry resolves exactly as the fallback switch resolves it (its `provider`, 
 
 The command exits with status 1 when any entry is not ready, so cron jobs and CI can gate on it. `--json` prints `profile`, `live`, `ready`, `checked_at`, `dropped_entries` (the position and reason of each declared entry the chain ignores) and one result per entry (`provider`, `model`, `base_url`, `api_mode`, `auth_source`, `configured`, `auth_ready`, `inference_ready`, `latency_ms`, `model_returned`, `error_class`, `error`, `ready`, `status`). `status` is `ready`, `ready (static)`, `config`, `auth`, `model_mismatch`, `live_response` (an answer with no usable completion) or `live_<reason>` for a failed request (`live_auth`, `live_timeout`, `live_rate_limit`, `live_model_not_found`, ...). Credentials are never printed, and provider error text is redacted. Use `hermes -p <profile> fallback check` to check another profile's chain.
 
-### [Supported Providers](#supported-providers)
+### Supported Providers
 
 | Provider | Value | Requirements |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ The command exits with status 1 when any entry is not ready, so cron jobs and CI
 | Custom endpoint | `custom` | `base_url` + `key_env` (see below) |
 | Mixture of Agents preset | `moa` (`model` = preset name) | A configured MoA preset whose aggregator has credentials — the fallback runs the whole preset (references + aggregator), not the aggregator alone |
 
-### [Custom Endpoint Fallback](#custom-endpoint-fallback)
+### Custom Endpoint Fallback
 
 For a custom OpenAI-compatible endpoint, add `base_url` and optionally `key_env`:
 
@@ -129,7 +129,7 @@ fallback_providers:
     key_env: MY_LOCAL_KEY            # env var name containing the API key
 ```
 
-### [When Fallback Triggers](#when-fallback-triggers)
+### When Fallback Triggers
 
 The fallback activates automatically when the primary model fails with:
 
@@ -165,7 +165,7 @@ The per-turn retry is **reset-aware**: when the primary's credentials report a r
 
 When a switch arms that cooldown, the fallback notice includes its approximate remaining duration, for example: `Primary retry eligible in ~60 s; recovery is not guaranteed.` Non-rate-limit switches and switches from an already-active cross-provider fallback do not announce a new primary cooldown.
 
-### [Examples](#examples)
+### Examples
 
 **OpenRouter as fallback for Anthropic native:**
 
@@ -209,7 +209,7 @@ fallback_providers:
     model: gpt-6-sol
 ```
 
-### [Where Fallback Works](#where-fallback-works)
+### Where Fallback Works
 
 | Context | Fallback Supported |
 | --- | --- |
@@ -226,11 +226,11 @@ There are no environment variables for the primary fallback chain — configure 
 
 ---
 
-## [Auxiliary Task Fallback](#auxiliary-task-fallback)
+## Auxiliary Task Fallback
 
 Hermes uses separate lightweight models for side tasks. Each task has its own provider resolution chain that acts as a built-in fallback system.
 
-### [Tasks with Independent Provider Resolution](#tasks-with-independent-provider-resolution)
+### Tasks with Independent Provider Resolution
 
 | Task | What It Does | Config Key |
 | --- | --- | --- |
@@ -242,7 +242,7 @@ Hermes uses separate lightweight models for side tasks. Each task has its own pr
 | Review | `/review` reviewer subagent (full agent, not a single LLM call) | `auxiliary.review` |
 | Triage Specifier | `hermes kanban specify` / dashboard ✨ button — fleshes out a one-liner triage task into a real spec | `auxiliary.triage_specifier` |
 
-### [Auto-Detection Chain](#auto-detection-chain)
+### Auto-Detection Chain
 
 When a task's provider is set to `"auto"` (the default), Hermes first tries the main provider + main model for that auxiliary task. If that route is unavailable or later fails with a capacity-style error, Hermes follows your configured fallback policy and then stops:
 
@@ -271,7 +271,7 @@ Codex OAuth → Anthropic → Custom endpoint → give up
 
 Those built-in chains run **only when no main provider is selected** (`model.provider: auto` or unset). Once you have picked a main provider, an unavailable main route with no `fallback_chain` / `fallback_providers` skips the auxiliary task with a warning instead of guessing another provider you happen to be logged into — an expired xAI or Codex session must never bill your Nous Portal or OpenRouter balance behind your back. Declare a fallback if you want one.
 
-### [Configuring Auxiliary Providers](#configuring-auxiliary-providers)
+### Configuring Auxiliary Providers
 
 Each task can be configured independently in `config.yaml`:
 
@@ -318,7 +318,7 @@ fallback_providers:
 
 All three — auxiliary, compression, fallback — work the same way: set `provider` to pick who handles the request, `model` to pick which model, and `base_url` to point at a custom endpoint (overrides provider).
 
-### [Provider Options for Auxiliary Tasks](#provider-options-for-auxiliary-tasks)
+### Provider Options for Auxiliary Tasks
 
 These options apply to `auxiliary:`, `compression:`, and `fallback_providers:` entries only — `"main"` is **not** a valid value for your top-level `model.provider`. For custom endpoints, use `provider: custom` in your `model:` section (see [AI Providers](/docs/integrations/providers)).
 
@@ -332,7 +332,7 @@ These options apply to `auxiliary:`, `compression:`, and `fallback_providers:` e
 | `"anthropic"` | Force Anthropic native | `ANTHROPIC_API_KEY` or Claude Code credentials |
 | `"llamacpp"` | Force the managed local llama.cpp server | Local model server running; when it is off, the local model name is never sent to another provider |
 
-### [Direct Endpoint Override](#direct-endpoint-override)
+### Direct Endpoint Override
 
 For any auxiliary task, setting `base_url` bypasses provider resolution entirely and sends requests directly to that endpoint:
 
@@ -348,7 +348,7 @@ auxiliary:
 
 ---
 
-## [Auxiliary Capacity-Error Fallback](#auxiliary-capacity-error-fallback)
+## Auxiliary Capacity-Error Fallback
 
 When you set an explicit auxiliary provider (e.g. `auxiliary.vision.provider: glm`), Hermes treats that as your preferred choice — but if the provider literally cannot serve the request because of a **capacity error** (HTTP 402 payment required, HTTP 429 daily-quota exhaustion, connection failure), Hermes falls back through a layered chain instead of failing silently:
 
@@ -363,7 +363,7 @@ Transient HTTP 429 rate limits (`Retry-After: ...`) are treated as request const
 
 For users on `provider: auto` (no explicit aux provider), the existing auto-detection chain runs in place of steps 2–3. Its first step is already the main agent model, so `auto` users get the same outcome with zero config.
 
-### [Optional: per-task fallback chain](#optional-per-task-fallback-chain)
+### Optional: per-task fallback chain
 
 If you want a different fallback ordering than "main agent model first", configure `fallback_chain` explicitly. Each entry needs at least `provider`; `model`, `base_url`, and `api_key` are optional.
 
@@ -390,7 +390,7 @@ You do **not** need to configure `fallback_chain` to get fallback — the main-a
 
 Each `fallback_chain` entry may also declare its own `timeout` (seconds). Without it, a fallback candidate inherits the task-level timeout — which may be tuned for the primary provider. Declaring a per-entry `timeout` lets a slower-but-reliable fallback (e.g. a large-context summarizer) get the budget it actually needs instead of dying on the primary's clock.
 
-### [Provider quota errors that trigger fallback](#provider-quota-errors-that-trigger-fallback)
+### Provider quota errors that trigger fallback
 
 Hermes recognizes these as capacity-equivalent to 402 credit exhaustion (not transient rate limits):
 
@@ -402,7 +402,7 @@ If your provider returns a different phrase for daily-quota exhaustion and Herme
 
 ---
 
-## [Context Compression Fallback](#context-compression-fallback)
+## Context Compression Fallback
 
 Context compression uses the `auxiliary.compression` config block to control which model and provider handles summarization:
 
@@ -421,7 +421,7 @@ If no provider is available for compression, Hermes drops middle conversation tu
 
 ---
 
-## [Delegation Provider Override](#delegation-provider-override)
+## Delegation Provider Override
 
 Subagents spawned by `delegate_task` inherit the parent agent's primary fallback chain. You can still route subagents to a different primary provider:model pair for cost optimization:
 
@@ -437,7 +437,7 @@ See [Subagent Delegation](/docs/user-guide/features/delegation) for full configu
 
 ---
 
-## [Cron Job Providers](#cron-job-providers)
+## Cron Job Providers
 
 Unpinned cron jobs inherit your configured `fallback_providers` chain (or legacy `fallback_model`), both when the primary's credentials fail to resolve before the run and when the provider errors mid-run. A job pinned to its own provider, model or endpoint does **not**: if that route fails, the run fails (same-provider [credential pool](/docs/user-guide/configuration#credential-pool-strategies) rotation still applies). This matches how a pinned [delegation](/docs/user-guide/features/delegation) child behaves. Pin a cron job with `provider` and `model` overrides on the job itself:
 
@@ -455,7 +455,7 @@ To keep fallback for a job, leave it unpinned and choose its model with `cron.mo
 
 ---
 
-## [Summary](#summary)
+## Summary
 
 | Feature | Fallback Mechanism | Config Location |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Codebase Ownership Map](#codebase-ownership-map)
+# Codebase Ownership Map
 
 Hermes is a large repository, and most contributions touch exactly one subsystem. This page maps each subsystem to its source directories and the documentation entry point you should read before changing it. Use it to find the right starting doc, the right place for a change, and the right test directory (tests mirror source: code in `tools/` is tested in `tests/tools/`, plugins in `tests/plugins/<type>/`, and so on).
 

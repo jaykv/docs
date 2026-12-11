@@ -2,11 +2,11 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Building a Context Engine Plugin](#building-a-context-engine-plugin)
+# Building a Context Engine Plugin
 
 Context engine plugins replace the built-in `ContextCompressor` with an alternative strategy for managing conversation context. For example, a Lossless Context Management (LCM) engine that builds a knowledge DAG instead of lossy summarization.
 
-## [How it works](#how-it-works)
+## How it works
 
 The agent's context management is built on the `ContextEngine` ABC (`agent/context_engine.py`). The built-in `ContextCompressor` is the default implementation. Plugin engines must implement the same interface.
 
@@ -21,7 +21,7 @@ context:
 
 Plugin engines are **never auto-activated** — the user must explicitly set `context.engine` to the plugin's name.
 
-## [Directory structure](#directory-structure)
+## Directory structure
 
 Each context engine lives in `plugins/context_engine/<name>/`:
 
@@ -32,7 +32,7 @@ plugins/context_engine/lcm/
 └── ...              # any other modules your engine needs
 ```
 
-## [The ContextEngine ABC](#the-contextengine-abc)
+## The ContextEngine ABC
 
 Your engine must implement these **required** methods:
 
@@ -68,7 +68,7 @@ class LCMEngine(ContextEngine):
         """
 ```
 
-### [Class attributes your engine must maintain](#class-attributes-your-engine-must-maintain)
+### Class attributes your engine must maintain
 
 The agent reads these directly for display and logging:
 
@@ -81,7 +81,7 @@ context_length: int = 0          # model's full context window
 compression_count: int = 0       # how many times compress() has run
 ```
 
-### [Optional methods](#optional-methods)
+### Optional methods
 
 These have sensible defaults in the ABC. Override as needed:
 
@@ -99,7 +99,7 @@ These have sensible defaults in the ABC. Override as needed:
 | `on_turn_complete(messages, usage=None, **kwargs)` | No-op | You ingest/index/observe the finished turn — see below |
 | `clone_for_agent()` | `copy.deepcopy(self)` | Your engine holds uncopyable state (locks, SQLite/DB connections) — see [Via general plugin system](#via-general-plugin-system) |
 
-### [Session storage](#session-storage)
+### Session storage
 
 An engine that keeps per-session state reads the session store through two hooks:
 
@@ -108,7 +108,7 @@ An engine that keeps per-session state reads the session store through two hooks
 
 `persistence` is the agent's storage interface handle (`persistence_assembly.Persistence`): `persistence.sessions.get(session_id)`, `persistence.messages.read_transcript(session_id)` and the other repositories in the [plugin guide's replacement table](/docs/developer-guide/plugins#hermes_state-deprecated-use-the-storage-interface). Hermes passes it only to a hook whose signature names `persistence` or takes `**kwargs`, so an engine whose bind takes the two arguments alone keeps working. `session_db` is the deprecated `hermes_state.SessionDB` over the same store and is removed with `hermes_state` in v0.27.0; read through `persistence` instead. An engine with a session hook that cannot take `persistence` gets a `DeprecationWarning` naming its class, once per process.
 
-## [Per-turn context selection and observation](#per-turn-context-selection-and-observation)
+## Per-turn context selection and observation
 
 `compress()` answers "context is too long → make it shorter". Two optional,
 no-op-default hooks cover the orthogonal *selection / observation* axis, so an
@@ -142,7 +142,7 @@ Contract:
 - **Ordering / cache stability.** The hook runs **before** prompt cache-control and every request sanitizer, so (a) a replacement still passes the same validation as any request, and (b) the no-op default leaves the request byte-identical — prompt-cache behaviour is unchanged for non-implementing engines. An engine that replaces the list changes only its own cache prefix. Evaluated per provider request (re-runs on retries).
 - **`on_turn_complete()`** is post-turn observation only; treat `messages` as read-only. **Coverage is best-effort:** it fires from the standard turn-finalization seam. Some abnormal early-return paths in the loop (e.g. a content-policy block or a provider terminal failure) persist and return without routing through finalization, so they do not currently emit this hook — treat it as a best-effort observation for completed turns, not a guaranteed callback for every early exit. Unifying all terminal paths behind one finalization seam is a separate follow-up.
 
-### [Stable message identity: `message_uid`](#stable-message-identity-message_uid)
+### Stable message identity: `message_uid`
 
 Every message the host has persisted carries `message_uid`: a 32-hex id
 (`uuid4().hex`) minted once, at the row's first insert, and stored in
@@ -224,7 +224,7 @@ What the host guarantees:
   and an insert trigger mints one for any row an older build writes into a
   v31 store afterwards (that build's live dicts still lack it until restored).
 
-### [When to use these hooks — and when NOT to](#when-to-use-these-hooks--and-when-not-to)
+### When to use these hooks — and when NOT to
 
 - **Implement `select_context()` only when your engine must *replace* the
   per-request context** — retrieval-augmented selection, topic/branch routing,
@@ -249,7 +249,7 @@ What the host guarantees:
   differs; a selection that shuffles per turn silently forfeits cache reuse
   every turn.
 
-## [Engine tools](#engine-tools)
+## Engine tools
 
 Context engines can expose tools the agent calls directly. Return schemas from `get_tool_schemas()` and handle calls in `handle_tool_call()`:
 
@@ -276,13 +276,13 @@ def handle_tool_call(self, name, args, **kwargs):
 
 Engine tools are injected into the agent's tool list at startup and dispatched automatically — no registry registration needed.
 
-## [Registration](#registration)
+## Registration
 
-### [Via directory (recommended)](#via-directory-recommended)
+### Via directory (recommended)
 
 Place your engine in `plugins/context_engine/<name>/` (bundled) or `~/.hermes/plugins/<name>/` (user-installed; `$HERMES_HOME/plugins/<name>/`). The `__init__.py` must export a `ContextEngine` subclass or a `register(ctx)` that calls `ctx.register_context_engine(...)`. Setting `context.engine: <name>` is the activation — a user-installed engine does not need a `plugins.enabled` entry. Bundled names win on collision.
 
-### [Via general plugin system](#via-general-plugin-system)
+### Via general plugin system
 
 A general plugin can also register a context engine:
 
@@ -309,7 +309,7 @@ def clone_for_agent(self):
     return clone
 ```
 
-## [Lifecycle](#lifecycle)
+## Lifecycle
 
 ```
 1. Engine instantiated (plugin load or directory discovery)
@@ -329,7 +329,7 @@ compressor. Once the compacted history is committed, the engine receives
 twice for in-place compaction). A session with no live agent may get a fresh engine instance
 for that compression, which then also receives `on_session_end()`.
 
-## [Configuration](#configuration)
+## Configuration
 
 Users select your engine via `hermes plugins` → Provider Plugins → Context Engine, or by editing `config.yaml`:
 
@@ -340,7 +340,7 @@ context:
 
 The `compression` config block (`compression.threshold`, `compression.protect_last_n`, etc.) is specific to the built-in `ContextCompressor`, with one explicit exception: `compression.model_thresholds` (per-model threshold overrides) is part of the context-engine contract. The host assigns the resolved map to `engine.model_thresholds` *before* the initial `update_model()` call, and the base-class `update_model()` applies it (longest substring match, falling back to the engine's configured threshold). Engines that override `update_model()` own their own compaction policy and may honor or ignore the map — `from agent.context_compressor import resolve_model_threshold` to reuse the same resolution logic. For everything else, your engine should define its own config format if needed, reading from `config.yaml` during initialization.
 
-## [Testing](#testing)
+## Testing
 
 ```
 from agent.context_engine import ContextEngine
@@ -360,7 +360,7 @@ def test_compress_returns_valid_messages():
 
 See `tests/agent/test_context_engine.py` for the full ABC contract test suite.
 
-## [Thread safety](#thread-safety)
+## Thread safety
 
 When `compression.context_timeout_seconds > 0` (the default), Hermes runs the
 whole compression pass — including your engine's `compress()` and boundary
@@ -377,7 +377,7 @@ Your engine must therefore assume:
 - Passes for *different* sessions can run concurrently on pool siblings; a
   single engine/provider instance shared across sessions must be thread-safe.
 
-## [See also](#see-also)
+## See also
 
 - [Context Compression and Caching](/docs/developer-guide/context-compression-and-caching) — how the built-in compressor works
 - [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) — analogous single-select plugin system for memory

@@ -1,275 +1,199 @@
 # Skills
 
-Skills are file-backed capability packs discovered at startup and exposed to the model as:
+> Use, install, and write skills so omp follows the right playbook for each kind of task.
 
-- lightweight metadata in the system prompt (name + description)
-- on-demand content via the `read` tool against `skill://...`
-- optional interactive `/skill:<name>` commands
+A skill is a folder with a `SKILL.md` file: a playbook for one kind of work, such as reviewing a database migration or cutting a release. omp shows the model each skill's name and description. When your request matches one, the model reads the full playbook before it starts.
 
-This document covers current runtime behavior in `packages/coding-agent/src/extensibility/skills.ts`, `packages/coding-agent/src/discovery/builtin.ts`, `packages/coding-agent/src/internal-urls/skill-protocol.ts`, and `packages/coding-agent/src/discovery/agents-md.ts`.
+A skill differs from a [context file](https://omp.sh/docs/context-files), which is sent in full on every request. A skill's body costs nothing until it is used. It also differs from a [prompt template](https://omp.sh/docs/prompt-templates), which runs only when you type its command.
 
-## What a skill is in this codebase
+## Use a skill
 
-A discovered skill is represented as:
-
-- `name`
-- `description`
-- `filePath` (the `SKILL.md` path)
-- `baseDir` (skill directory)
-- source metadata (`provider`, `level`, path)
-
-The capability validator only requires `name` and `path`; individual providers impose additional frontmatter requirements. Matching quality depends on `description` being meaningful.
-
-## Required layout and SKILL.md expectations
-
-### Directory layout
-
-For conventional provider roots (native/Claude/Codex/Agents/plugins), skills are discovered as **one level under `skills/`**:
-
-- `<skills-root>/<skill-name>/SKILL.md`
-
-Nested patterns like `<skills-root>/group/<skill>/SKILL.md` are not discovered recursively. The Claude-plugin provider also accepts manifest-declared skill directories containing `SKILL.md` directly, in addition to their immediate children. Agent Plugins packages use only the fixed `skills/<name>/SKILL.md` layout; registry-installed Skillshare packages have a root `SKILL.md`.
-
-For `skills.customDirectories`, scanning uses the same non-recursive layout (`*/SKILL.md`).
+Ask for the task in plain words. If a skill's description matches, omp uses it:
 
 ```text
-Provider-discovered layout (non-recursive under skills/):
-
-<root>/skills/
-  ├─ postgres/
-  │   └─ SKILL.md      ✅ discovered
-  ├─ pdf/
-  │   └─ SKILL.md      ✅ discovered
-  └─ team/
-      └─ internal/
-          └─ SKILL.md  ❌ not discovered by provider loaders
-
-Custom-directory scanning is also non-recursive, so nested paths are ignored unless you point `customDirectories` at that nested parent.
+Review migrations/042_add_status.sql for locking and rollback risks.
 ```
 
-### `SKILL.md` frontmatter
+To make sure a particular skill is used, name it with `/skill:<name>`:
 
-Supported frontmatter fields on the skill type:
+```text
+/skill:postgres Review migrations/042_add_status.sql for lock risk.
+```
 
-- `name?: string`
-- `description?: string`
-- `globs?: string[]`
-- `alwaysApply?: boolean`
-- `hide?: boolean`
-- `disableModelInvocation?: boolean` (Agent Skills equivalent of `hide`; normalized from kebab-case `disable-model-invocation`)
-- additional keys are preserved as unknown metadata by conventional scanners
-- `enabled: false` skips a skill in conventional scanners and Skillshare discovery
+The token also works in the middle of a sentence: `Review this migration with /skill:postgres and propose a safer rollout.` Type `/skill:` to see the available names.
 
-`globs` and `alwaysApply` are metadata here, not automatic skill-invocation controls. Agent Plugins packages use stricter Agent Skills validation instead of the permissive scanner: required name/description, directory-name agreement, valid naming, and a closed frontmatter field set. OMP-specific fields such as `hide` and `enabled` are not accepted there.
+A prompt on the command line can start with a skill too:
 
-Current runtime behavior:
+```sh
+omp "/skill:postgres review migrations/042_add_status.sql"
+```
 
-- `name` defaults to the skill directory name
-- `description` is required for:
-   - native `.omp` provider skill discovery (`requireDescription: true`)
-   - `omp-plugins` extension-package skills, which also pass `requireDescription: true`
-   - `skills.customDirectories` scans via `scanSkillsFromDir` in `src/discovery/helpers.ts` (non-recursive)
-- the claude/codex/agents/opencode/claude-plugins providers can load skills without description
-- `agent-plugins` validates required `name` and `description` against the Agent Skills specification
+## Write a skill
 
-## Discovery pipeline
+Create `.omp/skills/release-check/SKILL.md` in your project:
 
-`loadSkills()` in `packages/coding-agent/src/extensibility/skills.ts` does three passes:
+```md
+---
+name: release-check
+description: Use when preparing or reviewing a release. Checks the version, changelog, and build artifacts.
+---
 
-1. **Capability providers** via `loadCapability("skills")` (the managed/auto-learn provider's skills are skipped here and handled in pass 3)
-2. **Custom directories** via `scanSkillsFromDir(..., { requireDescription: true })` (one-level directory enumeration). A custom-directory skill overrides a same-named default provider skill; the displaced provider skill stays reachable under its namespaced name unless its body is identical.
-3. **Managed (auto-learn) skills** (`omp-managed` provider) resolved dead-last, so any same-named enabled authored skill from a provider or custom directory takes precedence
+# Release check
 
-If `skills.enabled` is `false`, discovery returns no skills.
+1. Find the version and the release tag.
+2. Confirm the changelog describes what shipped.
+3. Check the build artifacts before publishing.
+4. Report blockers before you change a tag or publish.
+```
 
-### Built-in skill providers and precedence
+That is a complete skill. Call it with `/skill:release-check`, or ask omp to prepare a release and let the description match.
 
-Provider ordering is priority-first (higher wins), then registration order for ties.
+### Frontmatter
 
-Current registered skill providers:
+| Field | What it does |
+|---|---|
+| `description` | Tells the model when to use the skill. Required for skills in `.omp/skills/`. |
+| `name` | The name used in `/skill:<name>`. Defaults to the folder name. |
+| `hide: true` | Keeps the skill out of the list the model sees. You can still call it with `/skill:<name>`. |
+| `disable-model-invocation: true` | Same effect as `hide: true`, in the spelling other agents use. |
+| `enabled: false` | Turns the skill off without deleting it. |
 
-1. `native` (priority 100) — `.omp` user/project skills via `src/discovery/builtin.ts`
-2. `skillshare` (priority 95) — packages pinned in project `.omp/skills.lock.json` or the user agent directory's `skills.lock.json`, loaded from the Skillshare store; authored skills still outrank these on name collisions
-3. `omp-plugins` (priority 90) — `skills/` bundled next to extension packages loaded through `extensions:`, `--extension`/`-e`, or installed plugins under `~/.omp/plugins/node_modules`
-4. `claude` (priority 80)
-5. `agent-plugins` (priority 75) — portable packages with a standard root `plugin.json`; conventional plugin providers defer their skills/MCP discovery to this provider
-6. priority 70 group (in registration order):
-   - `claude-plugins`
-   - `agents`
-   - `codex`
-7. `opencode` (priority 55)
-8. `omp-managed` (priority 5) — auto-learn skills under `~/.omp/agent/managed-skills`, registered in `src/discovery/builtin.ts` and discovered unconditionally (only writing/nudging is gated by `autolearn.enabled`); always defers to a same-named authored skill. Each carries `x-omp-provenance` frontmatter (writing tool, created/updated, contributing sessions and projects); `/skills learned` lists them with that provenance, including shadowed ones, and `/skills forget <name>` deletes one
-
-Capability dedup key is skill name; the first item with a given name wins in the deduped `items` view. `loadSkills()` resolves same-name collisions itself (see "Collision and duplicate handling").
-
-### Source toggles and filtering
-
-`loadSkills()` applies these controls:
-
-- source toggles: `enableClaudeProject`, `enablePiUser`, `enablePiProject`, `enableAgentsUser`, `enableAgentsProject`
-- `disabledExtensions` entries with `skill:<name>`
-- `ignoredSkills` (exclude; glob patterns)
-- `includeSkills` (include allowlist; glob patterns; empty means include all)
-
-Filter order is:
-
-1. not disabled by `disabledExtensions`
-2. source enabled
-3. not ignored
-4. included (if include list present)
-
-The `agents` provider (`.agent[s]/skills`) has its own `enableAgentsUser`/`enableAgentsProject` toggles — disabling Claude/Codex/Pi does **not** turn it off. Claude, Codex, and OpenCode skills load only from project roots (`.claude/skills`, `.codex/skills`, `.opencode/skills`); their home-directory skills are never read. Native OMP sources and marketplace plugins registered under `~/.omp/plugins` load by default.
-
-### Manual-only skills
-
-`skills.manualSkills` (glob patterns, default `[]`) keeps matching skills loaded but removes them from the model's skill catalog, the same as frontmatter `hide: true`, without editing their `SKILL.md`. Use it for third-party skills whose files an update would overwrite:
+The description decides whether the skill is ever used, so make it concrete. Name the action, the thing acted on, and the boundary:
 
 ```yaml
-skills:
-  manualSkills: ["third-party-*", "pdf"]
+description: Use when adding or reviewing Vitest tests in src/importer. Covers fixtures, snapshots, and integration setup.
 ```
 
-- Matches stay reachable through `/skill:<name>` (when skill commands are enabled) and `skill://<name>`, and report `hide: true` in `omp skill list --json`.
-- Each pattern is tested against the raw frontmatter name and the final name. Matching the raw name covers every collision alias: `calendar` also hides `second/calendar` and `second/calendar~2`. A `<namespace>/*` pattern matches only collision aliases, because a skill gets a namespace only when its name collides; it does not select every skill of a plugin.
-- `*` does not cross `/`; use `**` to match namespaced names as well.
-- `manualSkills` only adds hiding: frontmatter-hidden skills stay hidden, and `ignoredSkills` still removes a skill entirely.
-- Like other array settings, a project `manualSkills` replaces the global list; project `manualSkills: []` clears it.
+### Supporting files
 
-### Collision and duplicate handling
-
-- Capability dedup keeps the first skill per name (highest-precedence provider) for the deduped `items` view; `loadSkills()` works from the pre-dedup superset so lower-precedence copies can still be examined.
-- `extensibility/skills.ts` then:
-   - de-duplicates identical files by `realpath` (symlink-safe)
-   - drops a later same-named skill silently when its body is identical and its parsed frontmatter is deeply equal to a loaded one (the same skill installed twice, e.g. a plugin copy mirrored into `~/.agents/skills`). When the incoming skill outranks the bare holder (below), the identical copies it supersedes (the bare holder and any namespaced aliases) are dropped instead, so an override never re-admits its own duplicate
-   - when same-named skills differ, the higher-precedence skill keeps the bare name and every other variant receives a `<namespace>/<name>` suffix, with collision warnings naming the paths. Precedence: an authored skill outranks a registry-installed package (the `skillshare` provider, `omp skill install`); a custom-directory skill outranks a provider skill (#7190); otherwise whichever was admitted first — provider-priority order for providers, array order within `skills.customDirectories` for custom directories — keeps the bare name. The namespace is the plugin identity from provider metadata when the provider tracks one (every registry-backed provider supplies one: `claude-plugins` and `agent-plugins` use the plugin name, `omp-plugins` the extension package name, `skillshare` the package name — so an installed plugin namespaces by its own name rather than its cache path's version segment, and the namespace survives plugin updates); otherwise the directory owning the skill's `skills/` tree, or the skill root's directory name, falling back to the provider id for dotted homes such as `~/.claude/skills`. A namespaced slot that is itself already taken by a differing skill gets a `~2`, `~3`, … suffix; no differing skill is dropped without a warning.
-   - rejects a raw frontmatter `name` containing `/` or `\` (with a warning) for every provider and custom directory: the separator is reserved for the namespaced form and for `skill://<name>/<path>` resolution, so a raw name cannot claim a namespaced address
-   - keeps the convenience `loadSkillsFromDir({ dir, source })` API as a thin adapter over `scanSkillsFromDir`
-- Namespaced skills resolve through `skill://<namespace>/<name>[/<path>]` and the `/skill:<namespace>/<name>` token, both leading and mid-prompt (a mid-prompt token accepts exactly one `/`; deeper paths are left as prose). Because skill names never contain `/`, an exact `<host>/<first segment>` match is unambiguous and takes precedence over reading that segment as a path relative to a bare skill of the same name as the namespace.
-- Custom-directory skills are merged after provider skills and outrank a same-named default-path provider skill regardless of admission order (#7190): the custom-directory skill keeps the bare name, and the provider skill is re-admitted under its namespaced name (suffixed if that slot is taken) when it differs or dropped when it is identical. Among two custom directories, the first one in `skills.customDirectories` keeps the bare name and the other is namespaced.
-- `disabledExtensions` (`skill:<name>`) and `skills.ignoredSkills` are applied to both the raw and the final name, so a namespaced alias cannot bypass an exclusion. `skills.includeSkills` is applied to the final listing only, after every name is resolved, so `second/*` selects a namespaced skill even though the bare skill it collided with is not itself included.
-
-## Runtime usage behavior
-
-### System prompt exposure
-
-System prompt construction (`src/system-prompt.ts`) uses discovered skills as follows:
-
-- if an active tool declares `readsSkillUris: true`:
-   - include the discovered skills list, excluding hidden skills
-   - mounted tool commands count when their capability metadata is projected
-- otherwise:
-   - omit the discovered list
-
-When no tool metadata is supplied, the prompt builder uses the presence of `read` as a compatibility fallback.
-
-`hide: true` does not disable the skill. Hidden skills are still loaded and remain reachable through `skill://<name>` and `/skill:<name>` when skill commands are enabled.
-
-Task tool subagents receive the session's discovered/provided skills list via normal session creation, filtered by the agent definition's `skills` allowlist if it declares one (see [Task agent discovery](./task-agent-discovery.md#agent-definition-shape)); there is no per-task skill pinning override.
-
-### Interactive `/skill:<name>` commands
-
-If `skills.enableSkillCommands` is true, interactive mode registers one slash command per discovered skill.
-
-A CLI prompt that starts with one (`omp "/skill:implement fix the bug"`, also with `-p`) runs the skill the same way. Only the positional prompt selects a skill: piped stdin and `@file` text are passed to the skill as context, and a `/skill:` token inside them is never invoked.
-
-`/skill:<name> [args]` behavior:
-
-- recognizes the traditional leading form and a whitespace-delimited `/skill:<name>` token embedded in ordinary prose
-- for an embedded token, removes the token and passes the surrounding prose as arguments
-- does not treat embedded tokens as invocations when the draft starts with another slash command or a local bash/Python execution sigil
-- reads the skill file directly from `filePath`
-- strips frontmatter
-- wraps the body with skill name, base directory, and optional user arguments, then injects it as a custom message
-- delivery mode follows the **submission keybinding**:
-   - **Enter** → invokes the skill on the `steer` queue while streaming (matches free-text Enter, which also steers), or as a normal idle prompt when the agent is not streaming
-   - **Ctrl+Q / Ctrl+Enter** (default `app.message.followUp` bindings) → invokes the skill on the `followUp` queue while streaming, or as a normal idle prompt when the agent is not streaming
-
-There is no flag, mode-selector, or frontmatter knob to override delivery mode — the keybinding _is_ the choice, identical to free-text routing during streaming. Both submission paths dispatch through `#invokeSkillCommand` in `input-controller.ts`, which delegates to `invokeSkillCommandFromText` in `src/modes/skill-command.ts`.
-
-Invoked skill content is identified by invocation kind, each with its own prompt template (in `src/prompts/skills/`, rendered by `buildSkillPromptMessage` in `src/extensibility/skills.ts`):
-
-- **User-invoked** (`user-invocation.md`, used by `/skill:<name>`): the message opens by announcing that the user invoked the skill, embeds the skill body, and appends the skill directory (`[Skill directory: <baseDir>]`) with instructions to resolve the skill's relative paths (scripts, templates) against it, plus optional `User: <args>`.
-- **Autoloaded** (`autoload.md`): a minimal provenance-only format — body followed by `Skill: <path>` and optional `User: <args>` — used when subagents auto-inject skills declared via the `autoloadSkills` agent frontmatter field; these hidden messages must not claim the user invoked them.
-
-## `skill://` URL behavior
-
-`src/internal-urls/skill-protocol.ts` supports:
-
-- `skill://<name>` → resolves to that skill's `SKILL.md` for `read`; in `bash` it is the skill directory (instructions at `skill://<name>/SKILL.md`), and `realpath`/`readlink` print the physical path
-- `skill://<name>/<relative-path>` → resolves inside that skill directory
+Keep scripts, templates, and long reference material next to `SKILL.md` and mention them in the playbook by relative path:
 
 ```text
-skill:// URL resolution
-
-skill://pdf
-  -> <pdf-base>/SKILL.md
-
-skill://pdf/references/tables.md
-  -> <pdf-base>/references/tables.md
-
-Guards:
-- reject absolute paths
-- reject `..` traversal
-- reject any resolved path escaping <pdf-base>
+release-check/
+├── SKILL.md
+├── references/
+│   └── registry-checks.md
+└── scripts/
+    └── verify-artifacts.sh
 ```
 
-Resolution details:
+When you call a skill with `/skill:<name>`, omp tells the model which folder the skill lives in, so relative paths resolve. The model can also read a file by its address, `skill://release-check/references/registry-checks.md`. Supporting files are not loaded or run automatically; the playbook must say when to use them.
 
-- skill name must match exactly
-- relative paths are URL-decoded
-- absolute paths are rejected
-- path traversal (`..`) is rejected
-- resolved path must remain lexically within `baseDir`
-- Agent Plugins and Skillshare skills also realpath-check containment within their package root, preventing symlink escapes; symlinks to another location inside that package are allowed
-- directories return directory listings
-- missing files return an explicit `File not found` error
-- a name no loaded skill owns rediscovers the main session's skills before failing, so a skill created or installed after the session started resolves (and joins the session's skill list and system prompt); such misses start at most one rediscovery every 2 seconds, and a subagent's inherited list gains no new skills
+## Where skills are found
 
-Content type:
+Each skill is one folder directly inside a skills directory. `skills/postgres/SKILL.md` is found; `skills/databases/postgres/SKILL.md` is not.
 
-- Markdown paths => `text/markdown`
-- `.json` => `application/json`
-- other files => `text/plain`
+| Location | Scope | Notes |
+|---|---|---|
+| `.omp/skills/` | Project | Checked in the directory you start omp from and each parent up to the repository root. |
+| `~/.omp/agent/skills/` | User | Available in every project. |
+| `.claude/skills/` | Project | Checked up to the repository root. |
+| `.agents/skills/` or `.agent/skills/` | Project | Checked up to the repository root. |
+| `~/.agents/skills/` or `~/.agent/skills/` | User | Available in every project. |
+| `.codex/skills/`, `.opencode/skills/` | Project | Checked only in the directory you start omp from. |
+| Installed plugins | Either | A plugin can bundle skills. See [Plugins & marketplaces](https://omp.sh/docs/plugins). |
+| Folders in `skills.customDirectories` | Either | Any other folder you list in settings. |
 
-No fallback search is performed for missing assets.
+omp does not read skills from another agent's home directory, such as `~/.claude/skills/` or `~/.codex/skills/`. Copy the ones you want into `~/.omp/agent/skills/`.
 
-MCP-advertised skills:
+When two different skills share a name, one keeps the plain name and the other stays reachable as `<namespace>/<name>`, for example `/skill:my-plugin/postgres`. A skill you wrote wins over one installed from the registry, and a skill in `skills.customDirectories` wins over the default locations. omp prints a warning that names both paths.
 
-- When no loaded skill owns the name in a `skill://` URL, `read` serves the resource an MCP server advertises under exactly that URI (for example Figma's `skill://figma/figma-use/SKILL.md`), like `mcp://skill://…` but with line selectors. Ownership is decided on the normalized URL as above, so a loaded bare or namespaced skill always wins; URI templates are matched only through an explicit `mcp://`.
-- The read waits for MCP servers that are still connecting or listing their resources, exactly as an `mcp://` read does, before reporting `Unknown skill`; the wait is bounded by the MCP connect/request timeouts and ends when the read is cancelled.
-- Actions that need a local file (`%load`, plan-mode write checks, the `:img` selector) report `Unknown skill` without contacting MCP.
-- MCP-served text keeps `read`'s normal result limits; only local skill files read whole.
-- `omp read` starts MCP servers only when a read reaches an MCP resource, so reading a local skill never spawns them.
+> **Warning:** A project skill is part of the repository, so a repository you clone can bring instructions with it. Read a skill and its scripts before you rely on it. Skills run with the permissions your session already has.
 
-## Skills vs AGENTS.md, commands, tools, hooks
+## Install skills from the registry
 
-### Skills vs AGENTS.md
+omp has a public skill registry at `https://skills.omp.sh`. Search and install from inside a session:
 
-- **Skills**: named, optional capability packs selected by task context or explicitly requested
-- **AGENTS.md/context files**: persistent instruction files loaded as context-file capability and merged by level/depth rules
+```text
+/skills search postgres
+/skills install @alice/pdf-tools
+/skills installed
+/skills update
+```
 
-`src/discovery/agents-md.ts` walks ancestor directories from `cwd` to discover standalone `AGENTS.md` files. For repositories nested under the user's home directory, it continues through enclosing workspace directories up to but not including the home directory. With no repository root under home, the home boundary remains included. Otherwise it stops at the repository root, or at the filesystem root when no repository root is known outside home. Files in hidden owner directories are skipped.
+| Command | What it does |
+|---|---|
+| `/skills search <query>` | Searches the registry. |
+| `/skills install <@scope/name>` | Installs into this project. Add `-g` to install for your user. Add `@<range>` to pin a version range. |
+| `/skills installed` | Lists installed registry skills. |
+| `/skills update` | Updates installed skills within their version ranges. Name packages to update only those. |
 
-### Skills vs slash commands
+A project install is recorded in `.omp/skills.json`. Commit that file, and a teammate gets the same skills by running `omp skill install` with no arguments.
 
-- **Skills**: model-readable knowledge/workflow content
-- **Slash commands**: user-invoked command entry points
-- `/skill:<name>` is a convenience wrapper that injects skill text; it does not change skill discovery semantics
+If a skill ships scripts, omp asks **Install skill with scripts?** before it installs.
 
-### Skills vs custom tools
+The same actions work from a shell:
 
-- **Skills**: documentation/workflow content loaded through prompt context and `read`
-- **Custom tools**: executable tool APIs callable by the model with schemas and runtime side effects
+```sh
+omp skill search "pdf" --sort downloads
+omp skill install @alice/pdf-tools
+omp skill install -g @alice/pdf-tools@^1.2
+omp skill update
+omp skill uninstall @alice/pdf-tools
+omp skill list
+```
 
-### Skills vs hooks
+`omp skill list` prints the skills a session in the current directory would load, with any warnings. Run `omp skill` with no arguments for the full list of actions, including `publish` for sharing your own.
 
-- **Skills**: passive content
-- **Hooks**: event-driven runtime interceptors that can block/modify behavior during execution
+## Learned skills
 
-## Practical authoring guidance tied to discovery logic
+With auto-learn on, omp can write skills for itself. After the agent finishes, omp prompts it to capture what it learned, and that can create a new skill or improve an existing one. Auto-learn is experimental and off by default. Turn it on with **Auto-Learn (experimental)** in `/settings`, or:
 
-- Put each skill in its own directory: `<skills-root>/<skill-name>/SKILL.md`
-- Always include explicit `name` and `description` frontmatter
-- Keep referenced assets under the same skill directory and access with `skill://<name>/...`
-- For nested taxonomy (`team/domain/skill`), point `skills.customDirectories` to the nested parent directory; scanning itself remains non-recursive
-- On a name collision, the higher-precedence skill keeps the bare name; identical copies collapse, and differing copies remain reachable under a namespace.
+```sh
+omp config set autolearn.enabled true
+```
+
+Learned skills are stored in `~/.omp/agent/managed-skills/`, apart from the skills you write. omp shows a notice when it creates one. A skill you wrote always wins over a learned skill with the same name.
+
+| Command | What it does |
+|---|---|
+| `/skills learned` | Lists learned skills, with when each was created and updated and which sessions and projects it came from. |
+| `/skills forget <name>` | Deletes a learned skill. |
+
+## Control which skills load
+
+| You want to | Do this |
+|---|---|
+| Stop listing skills to the model for this session | `/skillful off`. Turn it back on with `/skillful on`. |
+| Stop listing skills by default | Set `skillful` to `false`. |
+| Run once with no skills | `omp --no-skills` |
+| Run once with only some skills | `omp --skills 'git-*,postgres'` |
+| Turn one skill off | Switch it off in `/extensions`, or add `skill:<name>` to the `disabledExtensions` setting. |
+| Keep a third-party skill but call it only by hand | Add its name to `skills.manualSkills`. |
+
+With the listing off, the model does not know which skills exist, which saves context. `/skill:<name>` still works.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `skillful` | `true` | Lists available skills in the system prompt. |
+| `skills.enabled` | `true` | Turns skill loading on or off entirely. |
+| `skills.enableSkillCommands` | `true` | Registers each skill as a `/skill:<name>` command. |
+| `skills.includeSkills` | `[]` | Name patterns to load. Empty means all. |
+| `skills.ignoredSkills` | `[]` | Name patterns to leave out. |
+| `skills.manualSkills` | `[]` | Name patterns to load but hide from the model. |
+| `skills.customDirectories` | `[]` | Extra folders to scan for skills. |
+| `autolearn.enabled` | `false` | Lets omp create and improve learned skills. |
+
+## When changes take effect
+
+omp reads a skill's body from disk each time the skill is used, so edits to the playbook apply the next time it runs.
+
+A skill added during a session is found the first time you call it by name. To refresh the list the model sees and the `/skill:` completions, run `/reload-plugins` or start a new session.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| A skill never triggers on its own. | Rewrite its `description` to name the task in the words you use. Check that `/skillful` is on and the skill does not set `hide: true`. |
+| A skill in `.omp/skills/` is not found. | Add a `description` to its frontmatter. Check that `SKILL.md` is one folder deep. |
+| `/skill:<name>` is not offered. | Run `/reload-plugins`. Check that `skills.enableSkillCommands` is `true` and that the skill is on in `/extensions`. |
+| A skill from `~/.claude/skills/` is missing. | omp does not read that folder. Copy the skill to `~/.omp/agent/skills/`. |
+| Two skills have the same name. | The warning names both paths. Rename one, or call the second by its `<namespace>/<name>` form. |
+| `/skills install` fails with **This directory is not a project root; pass --global to install for your user.** | Run it inside a project, or add `-g`. |
+
+## Related
+
+- [Context files](https://omp.sh/docs/context-files): instructions that apply to every task
+- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): prompts you run by typing a command
+- [Plugins & marketplaces](https://omp.sh/docs/plugins): install bundles that include skills
+- [Memory](https://omp.sh/docs/memory): what else omp can remember across sessions

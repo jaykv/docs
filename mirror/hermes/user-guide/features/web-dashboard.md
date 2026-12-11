@@ -2,7 +2,7 @@
 
 FeaturesManagement
 
-# [Hermes Web Dashboard](#hermes-web-dashboard)
+# Hermes Web Dashboard
 
 Deprecated — slated for removal
 
@@ -22,7 +22,7 @@ tip
 
 For remote sign-in on new setups, use [Webapp Authentication](/docs/user-guide/features/webapp-auth) (`hermes webapp register`). If you also want Nous Portal to wire up the model and tool gateway, see [Nous Portal](/docs/integrations/nous-portal).
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 hermes dashboard
@@ -32,7 +32,7 @@ This starts a local web server and opens `http://127.0.0.1:9119` in your browser
 
 On a loopback address the dashboard's pages never carry its session token, so another account on the machine (or a sandbox that can reach this port) cannot read it from `http://127.0.0.1:9119`. `hermes dashboard` instead prints a one-use link (valid for 60 seconds) and opens it in your browser; on macOS, the BSDs and WSL it opens the link through a page only you can read, or you open the printed link yourself. The link is printed only to a terminal: when the output goes to a log or a pipe (a service manager), the dashboard prints only a reminder to run `hermes dashboard` in a terminal. The link signs that browser tab in, and reloading the tab keeps working. A tab opened by typing the address, or a tab left open across a dashboard restart, asks you to run `hermes dashboard` again: with a dashboard already running, that command prints a new link for it (valid for 30 seconds). Scripts that read the token from the page must provision it instead with `HERMES_DASHBOARD_SESSION_TOKEN`, and `hermes serve` no longer serves a token page at `/`.
 
-### [Options](#options)
+### Options
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ hermes dashboard --no-open
 
 For remote/non-loopback browser access, use the gateway Webapp (`hermes webapp register` or `hermes webapp password`, followed by `hermes webapp --host 0.0.0.0`) — see [Webapp Authentication](/docs/user-guide/features/webapp-auth).
 
-## [Managing multiple agents](#managing-multiple-profiles)
+## Managing multiple agents
 
 The dashboard is a **machine-level** management surface: one server manages
 every [agent](/docs/user-guide/profiles) on the machine. An agent switcher in the
@@ -112,7 +112,7 @@ processes (manage them via `hermes -p <name> gateway …`), each agent's
 session database, and cron schedulers (the Cron page already aggregates
 across agents with its own filter).
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 FastAPI, Uvicorn, and the platform PTY helper are core Hermes dependencies.
 The `web` extra adds exact constraints for the HTTP stack. The `pty` extra is
@@ -127,9 +127,9 @@ When you run `hermes dashboard` without the dependencies, it will tell you what 
 
 The Chat tab is part of every `hermes dashboard` launch — the embedded browser chat pane (running the TUI over PTY/WebSocket) is always available, with no extra flag required.
 
-## [Pages](#pages)
+## Pages
 
-### [Status](#status)
+### Status
 
 The landing page shows a live overview of your installation:
 
@@ -140,7 +140,7 @@ The landing page shows a live overview of your installation:
 
 The status page auto-refreshes every 5 seconds.
 
-#### [Resource pressure banner](#resource-pressure-banner)
+#### Resource pressure banner
 
 When the host is running low on memory or disk, a banner appears at the top of
 the dashboard (fed by the same status poll — no extra requests):
@@ -160,7 +160,7 @@ scoped to the current gateway boot: dismissing a warning surfaces the next
 active one, a gateway restart or an escalation (elevated → critical) re-opens
 it, and a stale heartbeat renders nothing rather than a spurious alert.
 
-### [Chat](#chat)
+### Chat
 
 The **Chat** tab embeds the full Hermes TUI (the same interface you get from `hermes --tui`) directly in the browser. Everything you can do in the terminal TUI — slash commands, model picker, tool-call cards, markdown streaming, clarify/sudo/approval prompts, skin theming — works identically here, because the dashboard is running the real TUI binary and rendering its ANSI output through [xterm.js](https://xtermjs.org/) with its WebGL renderer for pixel-perfect cell layout.
 
@@ -189,7 +189,7 @@ Close the browser tab and the PTY is reaped cleanly on the server. Re-opening sp
 
 To point [Hermes Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
 
-### [Connecting Hermes Desktop to a remote backend](#connecting-hermes-desktop-to-a-remote-backend)
+### Connecting Hermes Desktop to a remote backend
 
 Hermes Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
 
@@ -202,7 +202,7 @@ Desktop's "remote backend is ready" probe only hits `GET /api/status`, which is 
 1. **You must be authenticated.** When bound to a non-loopback address it engages the sign-in gate (see [Webapp Authentication](/docs/user-guide/features/webapp-auth)). Desktop signs in once and reuses the resulting session for the WebSocket via a single-use ticket. Without a configured provider, a non-loopback listener **fails closed at startup**.
 2. **The bind host must allow the client and match the Host header.** A loopback bind (`127.0.0.1`) only accepts loopback clients, so a remote machine is rejected at the socket layer regardless of credentials. Bind to a non-loopback address (`--host 0.0.0.0`) so the peer-IP guard lets the remote client through. The remote URL you enter in Desktop must reach the server by the same host it bound to — the DNS-rebinding guard requires the Host header to match.
 
-#### [Remote dashboard setup](#remote-dashboard-setup)
+#### Remote dashboard setup
 
 For new remote setups, prefer the gateway Webapp (`hermes webapp register` or `hermes webapp password`, followed by `hermes webapp --host 0.0.0.0`) — see [Webapp Authentication](/docs/user-guide/features/webapp-auth) and [Desktop → Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
 
@@ -243,7 +243,7 @@ curl -s http://VM_IP:9119/api/status | jq '.auth_required, .auth_providers'
 
 If `/api/status` shows the gate is on with the `"basic"` provider and Desktop *still* fails to connect after signing in, the issue is past basic setup — grab a fresh `desktop.log` (Settings → Machines → Open logs) plus the dashboard's logs from the same retry window and look for the `/api/ws` close code (4403 = chat WS rejected by the request guard, e.g. Host/peer mismatch; 4401 = the WS ticket didn't authenticate).
 
-#### [Dashboard chats run in the gateway (`dashboard.sessions`)](#dashboard-chats-run-in-the-gateway-dashboardsessions)
+#### Dashboard chats run in the gateway (`dashboard.sessions`)
 
 By default (`dashboard.sessions: gateway`, or unset) a standalone `hermes serve` / `hermes dashboard` hands each `/api/ws` chat to the gateway that owns the same agent instead of running it in its own process. To keep the old behavior, where serve runs each chat turn itself beside the gateway, set it in `config.yaml`:
 
@@ -267,7 +267,7 @@ With `gateway`, each `/api/ws` socket is piped to that agent's gateway, which ad
 - **Older clients:** the old request shapes (a prompt with no submission id, `session.activate`, lazy resumes, old `session.create` options) are rewritten for the gateway, and approval and clarify prompts reach a client that sent one of those old shapes as the request cards it expects. A Desktop app older than v0.23.0 that only watches a session someone else started may not see those prompts; update it.
 - The local backend an older Desktop shell starts for itself always keeps the in-process path.
 
-### [Config](#config)
+### Config
 
 A form-based editor for `config.yaml`. All 150+ configuration fields are auto-discovered from `DEFAULT_CONFIG` and organized into tabbed categories:
 
@@ -295,7 +295,7 @@ tip
 
 Config changes take effect on the next agent session or gateway restart. The web dashboard edits the same `config.yaml` file that `hermes config set` and the gateway read from.
 
-### [API Keys](#api-keys)
+### API Keys
 
 Manage the `.env` file where API keys and credentials are stored. Keys are grouped by category:
 
@@ -314,7 +314,7 @@ Each key shows:
 
 Advanced/rarely-used keys are hidden by default behind a toggle.
 
-### [Sessions](#sessions)
+### Sessions
 
 Browse and inspect all agent sessions. Each row shows the session title, source platform icon (CLI, Telegram, Discord, Slack, cron), model name, message count, tool call count, and how long ago it was active. Live sessions are marked with a pulsing badge.
 
@@ -330,7 +330,7 @@ Browse and inspect all agent sessions. Each row shows the session title, source 
 
 ![Sessions admin page — stats bar, prune, and per-row rename / export / delete](/docs/img/dashboard/admin-sessions.png)
 
-### [Logs](#logs)
+### Logs
 
 View agent, gateway, and error log files with filtering and live tailing.
 
@@ -341,7 +341,7 @@ View agent, gateway, and error log files with filtering and live tailing.
 - **Auto-refresh** — toggle live tailing that polls for new log lines every 5 seconds
 - **Color-coded** — log lines are colored by severity (red for errors, yellow for warnings, dim for debug)
 
-### [Analytics](#analytics)
+### Analytics
 
 Usage and cost analytics computed from session history. Select a time period (7, 30, or 90 days) to see:
 
@@ -350,7 +350,7 @@ Usage and cost analytics computed from session history. Select a time period (7,
 - **Daily breakdown table** — date, session count, input tokens, output tokens, cache hit rate, and cost for each day
 - **Per-model breakdown** — table showing each model used, its session count, token usage, and estimated cost
 
-### [Cron](#cron)
+### Cron
 
 Create and manage scheduled cron jobs that run agent prompts on a recurring schedule.
 
@@ -361,7 +361,7 @@ Create and manage scheduled cron jobs that run agent prompts on a recurring sche
 - **Trigger now** — immediately execute a job outside its normal schedule
 - **Delete** — permanently remove a cron job
 
-### [Profiles](#profiles)
+### Profiles
 
 Create and manage [agents](/docs/user-guide/profiles) — isolated Hermes instances with their own config, skills, and sessions.
 
@@ -372,7 +372,7 @@ Create and manage [agents](/docs/user-guide/profiles) — isolated Hermes instan
 - **Edit model / description / SOUL** — inline editors writing into that agent
 - **Rename / Delete** — named agents only
 
-### [Skills](#skills)
+### Skills
 
 Browse, search, and toggle installed skills and toolsets, and install new ones from the hub. Skills are loaded from `~/.hermes/skills/` and grouped by category.
 
@@ -384,7 +384,7 @@ Browse, search, and toggle installed skills and toolsets, and install new ones f
 
 ![Skills admin page — the Browse hub view: search, install, and update](/docs/img/dashboard/admin-skills-hub.png)
 
-### [MCP](#mcp)
+### MCP
 
 Manage [MCP](/docs/user-guide/features/mcp) servers without the CLI. The same `mcp_servers`
 block in `config.yaml` that `hermes mcp` reads from.
@@ -397,7 +397,7 @@ block in `config.yaml` that `hermes mcp` reads from.
 - **Remove** — delete a server from the config
 - Secret-shaped env values are redacted in the list view
 
-### [Webhooks](#webhooks)
+### Webhooks
 
 Manage dynamic [webhook subscriptions](/docs/user-guide/messaging/webhooks). The
 webhook platform must be enabled in messaging settings first; the page shows a
@@ -410,7 +410,7 @@ hint when it isn't.
 
 ![Webhooks admin page — subscriptions with enable/disable toggles](/docs/img/dashboard/admin-webhooks.png)
 
-### [Pairing](#pairing)
+### Pairing
 
 Approve and revoke messaging users without the CLI — how a remote admin
 onboards Telegram/Discord/etc. users to a paired gateway. Full parity with
@@ -422,7 +422,7 @@ onboards Telegram/Discord/etc. users to a paired gateway. Full parity with
 
 ![Pairing admin page](/docs/img/dashboard/admin-pairing.png)
 
-### [Channels](#channels)
+### Channels
 
 Connect Hermes to any messaging platform from the browser — full parity with
 `hermes setup gateway`. The page lists every supported channel (Telegram,
@@ -437,7 +437,7 @@ the API server and webhook endpoints) with its live connection status; platforms
 
 ![Channels admin page — every messaging platform with status, enable toggles, and per-platform setup forms](/docs/img/dashboard/admin-channels.png)
 
-### [System](#system)
+### System
 
 A consolidated administration panel for installation-wide operations:
 
@@ -466,7 +466,7 @@ Security
 
 The web dashboard reads and writes your `.env` file, which contains API keys and secrets. It binds to `127.0.0.1` by default — only accessible from your local machine, with no login required. Binding to any non-loopback address (including `0.0.0.0`) engages the [sign-in gate](/docs/user-guide/features/webapp-auth): the server refuses to start until an auth provider (Nous Portal OAuth, username/password, or OIDC) is configured.
 
-## [Reporting dashboard background services](#reporting-dashboard-background-services)
+## Reporting dashboard background services
 
 Hermes never installs a service for `hermes dashboard` or `hermes serve`, so any that run in the
 background were set up by hand: a systemd unit copied from this page, a launchd plist, the Nix
@@ -493,7 +493,7 @@ that are enabled but not running are listed only when they are named `hermes-ser
 launcher is found too, and its `runs:` line shows the launcher's inline source as
 `'<inline launcher source>'`.
 
-### [Planning a move to the gateway (dry run)](#planning-a-move-to-the-gateway-dry-run)
+### Planning a move to the gateway (dry run)
 
 ```
 hermes gateway migrate --backends --apply --dry-run          # the plan and every blocker
@@ -569,7 +569,7 @@ steps end and disable that task (`schtasks /End`, `schtasks /Change ... /DISABLE
 aside before the gateway is installed; they run as typed in PowerShell or Command Prompt. On macOS a
 LaunchAgent is planned like a systemd user unit.
 
-### [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)
+### Moving a dashboard backend to the gateway
 
 ```
 hermes gateway migrate --backends --apply --dry-run   # the plan and every blocker; changes nothing
@@ -578,7 +578,7 @@ hermes gateway migrate --backends --restore [--yes]   # undo a finished migratio
 hermes gateway migrate --backends --status [--json]   # state of the last or ongoing run
 ```
 
-#### [What changes in the browser](#what-changes-in-the-browser)
+#### What changes in the browser
 
 After a move, the old backend's address is served by the gateway's **Webapp**, the browser version of
 Hermes Desktop. The Web Dashboard is not served at that address any more, so its pages are not there:
@@ -599,7 +599,7 @@ The `hermes update` notice says that the address will serve the Webapp and point
 
 An agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) is never moved: the dry run, `--apply` (also with `--force-interrupt`) and the **Move** card answer "This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here." and change nothing (exit 6); `--restore` and `--status` work as usual.
 
-#### [Keeping or restoring the dashboard](#keeping-or-restoring-the-dashboard)
+#### Keeping or restoring the dashboard
 
 - **To keep the Web Dashboard at its address, do not move it.** Nothing moves by itself: the move runs
   only when you run `--apply` or confirm the **Move** card, and `hermes update` only prints a notice.
@@ -780,7 +780,7 @@ still serves this agent and points at the dry run; it changes nothing itself. A 
 older than v2026.7.30 has no `/api/health`, so the dry run stops and says to restart that backend with the updated
 hermes first, then run the dry run again.
 
-#### [What clients notice after the move](#after-the-move)
+#### What clients notice after the move
 
 The address stays the same, and so do the sign-in providers, but clients notice these changes, whether the move ran automatically or by hand:
 
@@ -799,7 +799,7 @@ The address stays the same, and so do the sign-in providers, but clients notice 
   next new chat shows an error. Reload the page: it opens the gateway's Webapp (then sign in, or on loopback open it
   with `hermes webapp` as above).
 
-## [`/reload` Slash Command](#reload-slash-command)
+## `/reload` Slash Command
 
 The dashboard PR also adds a `/reload` slash command to the interactive CLI. After changing API keys via the web dashboard (or by editing `.env` directly), use `/reload` in an active CLI session to pick up the changes without restarting:
 
@@ -810,7 +810,7 @@ You → /reload
 
 This re-reads `~/.hermes/.env` into the running process's environment. Useful when you've added a new provider key via the dashboard and want to use it immediately.
 
-## [REST API](#rest-api)
+## REST API
 
 The web dashboard exposes a REST API that the frontend consumes. You can also call these endpoints directly for automation:
 
@@ -827,7 +827,7 @@ JSON body for writes) that scopes the read/write to that agent's
 return `404`. The `/api/pty` WebSocket accepts the same parameter to spawn
 a chat under the selected agent.
 
-### [GET /api/status](#get-apistatus)
+### GET /api/status
 
 Returns agent version, gateway status, platform states, and active session count.
 
@@ -865,59 +865,59 @@ Both collectors are fail-safe: any sampling error degrades the block to
 `{"pressure": "unknown"}` instead of failing the status endpoint. The numbers
 are coarse (whole MB, whole-percent) since `/api/status` is public.
 
-### [GET /api/chat/workspaces](#get-apichatworkspaces)
+### GET /api/chat/workspaces
 
 Directories a fresh Chat-tab session may start in: the agent's projects (with folders) and discovered git repositories (`root`, `label`, `sessions`, `last_active`), plus `default_cwd` (where a chat lands when nothing is picked) and `home`. `?scan=1` rescans `desktop.repo_scan_roots` on the host first. Pair with `/api/pty?cwd=<path>`, which fails closed on a missing directory.
 
-### [GET /api/sessions](#get-apisessions)
+### GET /api/sessions
 
 Returns the 20 most recent sessions with metadata (model, token counts, timestamps, preview).
 
-### [GET /api/config](#get-apiconfig)
+### GET /api/config
 
 Returns the current `config.yaml` contents as JSON.
 
-### [GET /api/config/defaults](#get-apiconfigdefaults)
+### GET /api/config/defaults
 
 Returns the default configuration values.
 
-### [GET /api/config/schema](#get-apiconfigschema)
+### GET /api/config/schema
 
 Returns a schema describing every config field — type, description, category, and select options where applicable. The frontend uses this to render the correct input widget for each field.
 
-### [PUT /api/config](#put-apiconfig)
+### PUT /api/config
 
 Saves a new configuration. Body: `{"config": {...}}`. The body is deep-merged over the saved file, so a key it leaves out is kept; to remove one, add `"unset"` with its key path, e.g. `{"config": {}, "unset": [["personalities", "poet"]]}`. Only one entry of `personalities` or `agent.personalities` can be unset; any other path refuses the whole request (422). Unset paths are removed before the merge, so unsetting an entry and sending it in `config` replaces it. A key path segment matches a YAML key by its text (`"42"` matches an unquoted `42:`). `GET /api/status` lists those blocks as `config_unset` (empty on a package-managed install); a backend without that field cannot remove keys. On a package-managed install (NixOS) every save is refused with 409, as Hermes does not write that `config.yaml`.
 
-### [GET /api/env](#get-apienv)
+### GET /api/env
 
 Returns all known environment variables with their set/unset status, redacted values, descriptions, and categories.
 
-### [PUT /api/env](#put-apienv)
+### PUT /api/env
 
 Sets an environment variable. Body: `{"key": "VAR_NAME", "value": "secret"}`.
 
-### [DELETE /api/env](#delete-apienv)
+### DELETE /api/env
 
 Removes an environment variable. Body: `{"key": "VAR_NAME"}`.
 
-### [GET /api/sessions/{session\_id}](#get-apisessionssession_id)
+### GET /api/sessions/{session\_id}
 
 Returns metadata for a single session.
 
-### [GET /api/sessions/{session\_id}/messages](#get-apisessionssession_idmessages)
+### GET /api/sessions/{session\_id}/messages
 
 Returns a bounded page of message history, including tool calls and timestamps. By default it returns the latest 500 messages in chronological order. Use `limit` (maximum 500), `offset`, and `order=oldest|latest` for explicit pagination.
 
-### [GET /api/sessions/search](#get-apisessionssearch)
+### GET /api/sessions/search
 
 Full-text search across message content. Query parameter: `q`. Returns matching session IDs with highlighted snippets.
 
-### [GET /api/profiles/sessions](#get-apiprofilessessions)
+### GET /api/profiles/sessions
 
 The paged session list across agents (or one, with `profile=<name>`), with the same `limit`, `offset`, `archived`, `order`, `min_messages` and source filters as `/api/sessions`. Four filters narrow the rows on the server, so a client pages the matches instead of reading every page: `search` (case-insensitive text in the title, the first-message preview or the id), `active_before` (epoch seconds: rows last active before it), `max_messages` and `exclude_pinned` (drops a row whose delete would remove any pinned session: its own, an earlier or sibling segment of the conversation, or a delegate child). While one is set, `total` counts the matches, and the answer echoes the applied `search` back as `search`.
 
-### [DELETE /api/sessions/{session\_id}](#delete-apisessionssession_id)
+### DELETE /api/sessions/{session\_id}
 
 Deletes a session and its message history. The request must carry the mutation identity
 the client read from `GET /api/sessions/{id}/mutation-snapshot` (`request_id`,
@@ -933,7 +933,7 @@ or of an API run that targeted the deleted session — return the same answer in
 recreating the session, and stop the deleted ID from being re-imported. They are kept
 indefinitely (a few hundred bytes per executed turn).
 
-### [Bulk maintenance while a gateway owns the store](#bulk-maintenance-while-a-gateway-owns-the-store)
+### Bulk maintenance while a gateway owns the store
 
 A pinned session is kept by every sweep: **Delete empty** and prune skip it (and the
 continuations of a pinned chat), as the idle auto-archive does; bulk delete removes exactly the
@@ -949,51 +949,51 @@ and every read endpoint keep working against a live gateway. The Desktop's one-s
 owner backfill treats this `409` as the steady state of an attached gateway (like a backend
 without the route) and does not retry it on every sidebar refresh.
 
-### [GET /api/logs](#get-apilogs)
+### GET /api/logs
 
 Returns log lines. Query parameters: `file` (agent/errors/gateway), `lines` (count), `level`, `component`.
 
-### [GET /api/analytics/usage](#get-apianalyticsusage)
+### GET /api/analytics/usage
 
 Returns token usage, cost, and session analytics. Query parameter: `days` (default 30). Response includes daily breakdowns and per-model aggregates.
 
-### [GET /api/cron/jobs](#get-apicronjobs)
+### GET /api/cron/jobs
 
 Returns all configured cron jobs with their state, schedule, and run history.
 
-### [POST /api/cron/jobs](#post-apicronjobs)
+### POST /api/cron/jobs
 
 Creates a new cron job. Body: `{"prompt": "...", "schedule": "0 9 * * *", "name": "...", "deliver": "local"}`.
 
-### [POST /api/cron/jobs/{job\_id}/pause](#post-apicronjobsjob_idpause)
+### POST /api/cron/jobs/{job\_id}/pause
 
 Pauses a cron job.
 
-### [POST /api/cron/jobs/{job\_id}/resume](#post-apicronjobsjob_idresume)
+### POST /api/cron/jobs/{job\_id}/resume
 
 Resumes a paused cron job.
 
-### [POST /api/cron/jobs/{job\_id}/trigger](#post-apicronjobsjob_idtrigger)
+### POST /api/cron/jobs/{job\_id}/trigger
 
 Immediately triggers a cron job outside its schedule.
 
-### [DELETE /api/cron/jobs/{job\_id}](#delete-apicronjobsjob_id)
+### DELETE /api/cron/jobs/{job\_id}
 
 Deletes a cron job.
 
-### [GET /api/skills](#get-apiskills)
+### GET /api/skills
 
 Returns all skills with their name, description, category, and enabled status.
 
-### [PUT /api/skills/toggle](#put-apiskillstoggle)
+### PUT /api/skills/toggle
 
 Enables or disables a skill. Body: `{"name": "skill-name", "enabled": true}`.
 
-### [GET /api/tools/toolsets](#get-apitoolstoolsets)
+### GET /api/tools/toolsets
 
 Returns all toolsets with their label, description, tools list, and active/configured status.
 
-### [Admin endpoints](#admin-endpoints)
+### Admin endpoints
 
 These power the MCP, Channels, Webhooks, Pairing, and System pages. All sit behind the
 same auth gate as the rest of `/api/`.
@@ -1048,7 +1048,7 @@ same auth gate as the rest of `/api/`.
 | `POST /api/sessions/prune` | Delete ended sessions older than N days |
 | `PUT /api/cron/jobs/{id}` | Edit a cron job's prompt / schedule / name / deliver |
 
-## [Authentication (gated mode)](#authentication-gated-mode)
+## Authentication (gated mode)
 
 Authentication and remote sign-in setup now live on the dedicated **[Webapp Authentication](/docs/user-guide/features/webapp-auth)** page.
 
@@ -1062,7 +1062,7 @@ Use `hermes webapp` to configure and serve authenticated remote access — do no
 
 For connecting Hermes Desktop to a remote machine, see [Desktop → Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) and [Webapp Authentication](/docs/user-guide/features/webapp-auth).
 
-## [CORS](#cors)
+## CORS
 
 The web server grants CORS, and accepts browser WebSocket upgrades, only for its own origin: a
 loopback origin (`localhost`, `127.0.0.1`, `[::1]`) on the port the server is bound to. That is
@@ -1094,7 +1094,7 @@ renderer's Origin to a backend Desktop did not start (for example a remote backe
 yourself and reach directly) needs that backend started with `HERMES_DESKTOP_DEV_SERVER` set to the
 build's renderer URL.
 
-## [Development](#development)
+## Development
 
 If you're contributing to the web dashboard frontend:
 
@@ -1114,11 +1114,11 @@ The frontend is built with React 19, TypeScript, Tailwind CSS v4, and shadcn/ui-
 
 The build is CPU- and memory-intensive (Vite 8's Rust-native Rolldown bundler parallelizes across cores), so it is **resource-bounded by default**: the V8 heap is capped (`--max-old-space-size`, sized from the container's memory limit) and the native bundler's thread pool is limited to half the available cores (`RAYON_NUM_THREADS`), preventing the 200%+ CPU spikes and OOMs small VPS hosts otherwise hit during a build (#63338). Override with `HERMES_WEB_BUILD_MAX_OLD_SPACE_SIZE` / `HERMES_WEB_BUILD_THREADS`; set `HERMES_WEB_BUILD_LIGHT=1` to tighten the caps (1 thread, 1 GB heap) when the host cannot spare full CPU.
 
-## [Automatic Build on Update](#automatic-build-on-update)
+## Automatic Build on Update
 
 When you run `hermes update`, the web frontend is automatically rebuilt with the Node and pnpm Hermes provisions. This keeps the dashboard in sync with code updates. If the update cannot provision them (for example with lazy installs disabled), it skips the frontend build and `hermes dashboard` will build it on first launch.
 
-## [Themes & plugins](#themes--plugins)
+## Themes & plugins
 
 The dashboard ships with eight built-in themes and can be extended with user-defined themes, plugin tabs, and backend API routes — all drop-in, no repo clone needed.
 

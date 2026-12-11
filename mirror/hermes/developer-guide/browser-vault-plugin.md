@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Browser Vault Plugins](#browser-vault-plugins)
+# Browser Vault Plugins
 
 A plugin can add a password manager (KeePass, a team vault, a hardware-backed store) as a login
 source for the `browser_vault` tool, when it comes from a verified source: the manager's vendor
@@ -12,7 +12,7 @@ it does for the built-in Hermes vault, 1Password and Bitwarden: it sees handles 
 Browser login backends are separate from [secret sources](/docs/developer-guide/secret-source-plugin). A `SecretSource`
 registration does not make a password manager available to `browser_vault`.
 
-## [Registering a backend](#registering-a-backend)
+## Registering a backend
 
 An **in-process** plugin subclasses `agent.vault_backends.base.LoginBackend` and registers one instance:
 
@@ -49,7 +49,7 @@ vault:
 Construct the backend without fetching credentials or reading agent state, and read the active
 agent's configuration lazily. Registration is agent-scoped and removed when the plugin unloads.
 
-## [Who can register a backend](#who-can-register-a-backend)
+## Who can register a backend
 
 Password-manager integrations come only from verified sources. `ctx.register_login_backend` is
 accepted from:
@@ -70,7 +70,7 @@ If you build a password manager and want it in Hermes, submit the plugin to the 
 own repository and ask for `verified` tier (catalog admission rule 18). Integrations for managers
 whose vendor has not published one come from Nous as `official` entries.
 
-## [Isolation rules](#isolation-rules)
+## Isolation rules
 
 Hermes wraps every plugin backend in a core-owned adapter before the vault tool sees it. These rules
 hold however the plugin implements its class:
@@ -91,7 +91,7 @@ not a sandbox. They guarantee that Hermes never hands your backend another backe
 stop arbitrary code in the same process from reading files. The provenance rule above decides which
 plugins Hermes offers this seam to; it is not a sandbox either.
 
-## [Fill context](#fill-context)
+## Fill context
 
 `fill_context()` defaults to a no-op. A backend may return its own context manager to lock fills and
 freeze credential-reference/origin configuration for the whole operation, so a reload cannot pair old
@@ -104,13 +104,13 @@ resolved come from one snapshot. It calls `fill_context()` with no arguments and
 `(None, None, None)`, so you never see the core's exception. Release on exit even when the fill
 failed. A fill lock does not serialize unrelated browser navigation.
 
-## [Writing errors](#writing-errors)
+## Writing errors
 
 Raise exceptions with fixed diagnostics. Hermes discards your exception text, but your own logs may
 still record it, so never put credential values or secret-manager response bodies in it. Never expose
 a model-facing tool that returns a password: it would bypass every rule above.
 
-## [Browser page backends](#browser-page-backends)
+## Browser page backends
 
 A plugin browser that has no CDP endpoint (Camofox talks to its own REST server) cannot be reached by
 the vault's supervisor, so `browser_vault` would refuse every fill with "Could not determine the

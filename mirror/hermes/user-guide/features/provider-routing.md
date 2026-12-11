@@ -2,7 +2,7 @@
 
 Integrations
 
-# [Provider Routing](#provider-routing)
+# Provider Routing
 
 When using [OpenRouter](https://openrouter.ai) as your LLM provider, Hermes Agent supports **provider routing** — fine-grained control over which underlying AI providers handle your requests and how they're prioritized.
 
@@ -12,7 +12,7 @@ note
 
 [Nous Portal](/docs/integrations/nous-portal) decides routing centrally per model and does not accept caller-supplied provider preferences; Hermes never sends the `provider` object to Portal, so `provider_routing` is simply ignored there.
 
-## [Configuration](#configuration)
+## Configuration
 
 Add a `provider_routing` section to your `~/.hermes/config.yaml`:
 
@@ -30,9 +30,9 @@ info
 
 Provider routing only applies when using OpenRouter. It has no effect on Nous Portal or direct provider connections (e.g., connecting directly to the Anthropic API).
 
-## [Options](#options)
+## Options
 
-### [`sort`](#sort)
+### `sort`
 
 Controls how OpenRouter ranks available providers for your request.
 
@@ -47,7 +47,7 @@ provider_routing:
   sort: "price"
 ```
 
-### [`only`](#only)
+### `only`
 
 Whitelist of provider slugs. When set, **only** these providers will be used. All others are excluded. Use the lowercase slug shown by OpenRouter for each provider.
 
@@ -58,7 +58,7 @@ provider_routing:
     - "google"
 ```
 
-### [`ignore`](#ignore)
+### `ignore`
 
 Blacklist of provider names. These providers will **never** be used, even if they offer the cheapest or fastest option.
 
@@ -69,7 +69,7 @@ provider_routing:
     - "deepinfra"
 ```
 
-### [`order`](#order)
+### `order`
 
 Explicit priority order. Providers listed first are preferred. Unlisted providers are used as fallbacks.
 
@@ -81,7 +81,7 @@ provider_routing:
     - "amazon-bedrock"
 ```
 
-### [`require_parameters`](#require_parameters)
+### `require_parameters`
 
 When `true`, OpenRouter will only route to providers that support **all** parameters in your request (like `temperature`, `top_p`, `tools`, etc.). This avoids silent parameter drops.
 
@@ -90,7 +90,7 @@ provider_routing:
   require_parameters: true
 ```
 
-### [`data_collection`](#data_collection)
+### `data_collection`
 
 Controls whether providers can use your prompts for training. Options are `"allow"` or `"deny"`.
 
@@ -99,7 +99,7 @@ provider_routing:
   data_collection: "deny"
 ```
 
-### [Per-model overrides (`models`)](#per-model-overrides-models)
+### Per-model overrides (`models`)
 
 Pin a different provider set per model. Keys under `models` are model ids; each entry takes the same
 `sort` / `only` / `ignore` / `order` / `require_parameters` / `data_collection` keys and overrides the
@@ -124,9 +124,9 @@ with or without the `openrouter/` prefix). The override follows the model the ag
 own pins. Edit `config.yaml` directly for these keys: model ids contain dots, which `hermes config set`
 reads as path separators.
 
-## [Practical Examples](#practical-examples)
+## Practical Examples
 
-### [Optimize for Cost](#optimize-for-cost)
+### Optimize for Cost
 
 Route to the cheapest available provider. Good for high-volume usage and development:
 
@@ -135,7 +135,7 @@ provider_routing:
   sort: "price"
 ```
 
-### [Optimize for Speed](#optimize-for-speed)
+### Optimize for Speed
 
 Prioritize low-latency providers for interactive use:
 
@@ -144,7 +144,7 @@ provider_routing:
   sort: "latency"
 ```
 
-### [Optimize for Throughput](#optimize-for-throughput)
+### Optimize for Throughput
 
 Best for long-form generation where tokens-per-second matters:
 
@@ -153,7 +153,7 @@ provider_routing:
   sort: "throughput"
 ```
 
-### [Lock to Specific Providers](#lock-to-specific-providers)
+### Lock to Specific Providers
 
 Ensure all requests go through a specific provider for consistency:
 
@@ -163,7 +163,7 @@ provider_routing:
     - "anthropic"
 ```
 
-### [Avoid Specific Providers](#avoid-specific-providers)
+### Avoid Specific Providers
 
 Exclude providers you don't want to use (e.g., for data privacy):
 
@@ -175,7 +175,7 @@ provider_routing:
   data_collection: "deny"
 ```
 
-### [Preferred Order with Fallbacks](#preferred-order-with-fallbacks)
+### Preferred Order with Fallbacks
 
 Try your preferred providers first, fall back to others if unavailable:
 
@@ -187,7 +187,7 @@ provider_routing:
   require_parameters: true
 ```
 
-## [How It Works](#how-it-works)
+## How It Works
 
 Provider routing preferences are passed to OpenRouter on agent chat requests and iteration-limit summaries via the `extra_body.provider` field. (`extra_body` is the OpenAI Python SDK argument; it becomes the top-level `provider` object in the JSON request.) Auxiliary tasks such as compression and title generation are configured independently under `auxiliary.<task>.extra_body`.
 
@@ -217,7 +217,7 @@ provider_routing:
   data_collection: "deny"
 ```
 
-## [Default Behavior](#default-behavior)
+## Default Behavior
 
 When no `provider_routing` section is configured (the default), the aggregator uses its own default routing logic, which generally balances cost and availability automatically.
 

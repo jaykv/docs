@@ -2,7 +2,7 @@
 
 Developer GuidePackaging & Releases
 
-# [PM audit remediation status](#pm-audit-remediation-status)
+# PM audit remediation status
 
 This is a historical audit record, not a current-head release status page.
 Counts and native receipts below apply only to the revisions they name.
@@ -18,7 +18,7 @@ This change integrates repairs from the aggregate branch audit. It is not a
 release certificate. The audit compared `49945b14029e09fef608db9ede899377cdb54e11`
 with merge base `433f7196760e5d76f77ea6d5464ee7f1b602a4ee`.
 
-## [Runtime repairs after the documentation audit](#runtime-repairs-after-the-documentation-audit)
+## Runtime repairs after the documentation audit
 
 The audit found a Python-layout mismatch in Electron, a fixed Python family in
 Nix, contradictory cryptography requirements, and failures in clean Windows setup.
@@ -46,7 +46,7 @@ updates, or Nix builds. The broader PM plugin/config YAML coupling remains uncha
 The [developer workflow](/docs/reference/package-management#developer-workflow)
 distinguishes runtime activation from independent test and editor environments.
 
-## [Implemented repairs](#implemented-repairs)
+## Implemented repairs
 
 | Findings | Implementation |
 | --- | --- |
@@ -70,7 +70,7 @@ The updater, backup, setup, voice-text helpers, and several plugins now use
 one implementation per reconciled concern. Runtime paths have a shared owner
 in `pm/environments.py`.
 
-## [Closure implementation](#closure-implementation)
+## Closure implementation
 
 | Contract | Owner and proof |
 | --- | --- |
@@ -82,7 +82,7 @@ in `pm/environments.py`.
 | Windows relaunch | A detached PowerShell waiter snapshots package identity before quit, waits for the original process to exit, then waits for the installed version to change. A failed registration produces a manual-reopen warning. |
 | Test integrity | TCC behavior uses actual host markers. Installer source-grep assertions were removed. Runtime and installer behavior tests remain. |
 
-## [Verified execution](#verified-execution)
+## Verified execution
 
 - The latest complete native-Windows Python run reported 44,557 passed, one
   failed, and 1,404 skipped tests across 3,746 files. Python source hashes stayed
@@ -119,7 +119,7 @@ These receipts cover different layers. Thin-package deployment and unpacked
 runtime startup do not prove bundled installation or App Installer-triggered
 relaunch. No tests sent an LLM request as evidence of this acceptance pass.
 
-## [Merge-ready closeout](#merge-ready-closeout)
+## Merge-ready closeout
 
 The branch includes upstream `5bd439d3ed4ae5f099857813383389dcd0ab4369`.
 The following limits from the earlier audit are resolved:
@@ -143,7 +143,7 @@ The following limits from the earlier audit are resolved:
   teardown and opens the local file. It does not require the disabled
   `ms-appinstaller:` protocol.
 
-## [Non-E2E closeout](#non-e2e-closeout)
+## Non-E2E closeout
 
 The full CI workflow on `a27cd5902a446eb4f1e457e09904d75edc616c2e`
 completed successfully:
@@ -173,7 +173,7 @@ The browser BOM regression failed before the read fix and passed after it.
 Its file passed 79 tests with two host skips. The full Windows-footgun and
 plugin-compat checks passed.
 
-## [Bundle acceptance (separate workstream)](#bundle-acceptance-separate-workstream)
+## Bundle acceptance (separate workstream)
 
 The actual bundled Windows ARM64 MSIX built from
 `07ee9299790e5635fd917da1769f969f14fc8030` installed in a disposable
@@ -189,7 +189,7 @@ subsequent upstream integration and the compute-host fix. Bundle E2E work
 belongs to the existing install/update test family, not a second local
 Sandbox pipeline.
 
-## [Remaining gates](#remaining-gates)
+## Remaining gates
 
 - Final-head native CI must confirm the latest fixes without retry-only failures.
 - Maintainers must decide the `needs-decision` disposition and apply

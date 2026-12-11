@@ -2,11 +2,11 @@
 
 Developer GuideExtending
 
-# [Creating Skills](#creating-skills)
+# Creating Skills
 
 Skills are the preferred way to add new capabilities to Hermes Agent. They're easier to create than tools, require no code changes to the agent, and can be shared with the community.
 
-## [Should it be a Skill or a Tool?](#should-it-be-a-skill-or-a-tool)
+## Should it be a Skill or a Tool?
 
 Make it a **Skill** when:
 
@@ -22,7 +22,7 @@ Make it a **Tool** when:
 - It handles binary data, streaming, or real-time events
 - Examples: browser automation, TTS, vision analysis
 
-## [Skill Directory Structure](#skill-directory-structure)
+## Skill Directory Structure
 
 Bundled skills live in `skills/` organized by category. Official optional skills use the same structure in `optional-skills/`:
 
@@ -41,7 +41,7 @@ skills/
 └── ...
 ```
 
-## [SKILL.md Format](#skillmd-format)
+## SKILL.md Format
 
 ```
 ---
@@ -98,7 +98,7 @@ Known failure modes and how to handle them.
 How the agent confirms it worked.
 ```
 
-### [Platform-Specific Skills](#platform-specific-skills)
+### Platform-Specific Skills
 
 Skills can restrict themselves to specific operating systems using the `platforms` field:
 
@@ -110,7 +110,7 @@ platforms: [windows]          # Windows only
 
 When set, the skill is automatically hidden from the system prompt, `skills_list()`, and slash commands on incompatible platforms. If omitted or empty, the skill loads on all platforms (backward compatible).
 
-### [Conditional Skill Activation](#conditional-skill-activation)
+### Conditional Skill Activation
 
 Skills can declare dependencies on specific tools or toolsets. This controls whether the skill appears in the system prompt for a given session.
 
@@ -134,7 +134,7 @@ metadata:
 
 **Use case for `requires_*`:** Create a skill that only makes sense when certain tools are present. For example, a web scraping workflow skill with `requires_toolsets: [web]` won't clutter the prompt when web tools are disabled.
 
-### [Environment Variable Requirements](#environment-variable-requirements)
+### Environment Variable Requirements
 
 Skills can declare environment variables they need. When a skill is loaded via `skill_view`, its required vars are automatically registered for passthrough into sandboxed execution environments (terminal, execute\_code).
 
@@ -164,7 +164,7 @@ terminal:
 
 See `skills/apple/` for examples of macOS-only skills.
 
-## [Secure Setup on Load](#secure-setup-on-load)
+## Secure Setup on Load
 
 Use `required_environment_variables` when a skill needs an API key or token. Missing values do **not** hide the skill from discovery. Instead, Hermes prompts for them securely when the skill is loaded in the local CLI.
 
@@ -184,7 +184,7 @@ When your skill is loaded, any declared `required_environment_variables` that ar
 
 Legacy `prerequisites.env_vars` remains supported as a backward-compatible alias.
 
-### [Config Settings (config.yaml)](#config-settings-configyaml)
+### Config Settings (config.yaml)
 
 Skills can declare non-secret settings that are stored in `config.yaml` under the `skills.config` namespace. Unlike environment variables (which are secrets stored in `.env`), config settings are for paths, preferences, and other non-sensitive values.
 
@@ -239,7 +239,7 @@ When to use which
 
 Use `required_environment_variables` for API keys, tokens, and other **secrets** (stored in `~/.hermes/.env`, never shown to the model). Use `config` for **paths, preferences, and non-sensitive settings** (stored in `config.yaml`, visible in config show).
 
-### [Credential File Requirements (OAuth tokens, etc.)](#credential-file-requirements-oauth-tokens-etc)
+### Credential File Requirements (OAuth tokens, etc.)
 
 Skills that use OAuth or file-based credentials can declare files that need to be mounted into remote sandboxes. This is for credentials stored as **files** (not env vars) — typically OAuth token files produced by a setup script.
 
@@ -268,25 +268,25 @@ Use `required_environment_variables` for simple API keys and tokens (strings sto
 
 See the `skills/productivity/google-workspace/SKILL.md` for a complete example using both.
 
-## [Skill Guidelines](#skill-guidelines)
+## Skill Guidelines
 
-### [No External Dependencies](#no-external-dependencies)
+### No External Dependencies
 
 Prefer stdlib Python, curl, and existing Hermes tools (`web_extract`, `terminal`, `read_file`). If a dependency is needed, document installation steps in the skill.
 
-### [Progressive Disclosure](#progressive-disclosure)
+### Progressive Disclosure
 
 Put the most common workflow first. Edge cases and advanced usage go at the bottom. This keeps token usage low for common tasks.
 
-### [Include Helper Scripts](#include-helper-scripts)
+### Include Helper Scripts
 
 For XML/JSON parsing or complex logic, include helper scripts in `scripts/` — don't expect the LLM to write parsers inline every time.
 
-### [Deliver media as documents (`[[as_document]]`)](#deliver-media-as-documents-as_document)
+### Deliver media as documents (`[[as_document]]`)
 
 If your skill produces a high-resolution screenshot, chart, or any image where lossy preview compression would hurt — emit the literal directive `[[as_document]]` somewhere in the response (commonly the last line). The gateway strips the directive and delivers every extracted media path in that response as a downloadable file attachment instead of an inline image bubble. See [Skill output and media delivery](/docs/user-guide/features/skills#skill-output-and-media-delivery) for the full semantics.
 
-#### [Referencing bundled scripts from SKILL.md](#referencing-bundled-scripts-from-skillmd)
+#### Referencing bundled scripts from SKILL.md
 
 When a skill is loaded, the activation message exposes the absolute skill directory as `[Skill directory: /abs/path]` and also substitutes two template tokens anywhere in the SKILL.md body:
 
@@ -305,7 +305,7 @@ To analyse the input, run:
 
 The agent sees the substituted absolute path and invokes the `terminal` tool with a ready-to-run command — no path math, no extra `skill_view` round-trip. Disable substitution globally with `skills.template_vars: false` in `config.yaml`.
 
-#### [Inline shell snippets (opt-in)](#inline-shell-snippets-opt-in)
+#### Inline shell snippets (opt-in)
 
 Skills can also embed inline shell snippets written as `` !`cmd` `` in the SKILL.md body. When enabled, each snippet's stdout is inlined into the message before the agent reads it, so skills can inject dynamic context:
 
@@ -327,7 +327,7 @@ Snippets run with the skill directory as their working directory, and output is 
 
 Trust scoping: community hub installs never auto-execute snippets, even with the flag on — the hub's install scan blocks a community skill carrying this DSL on a caution/dangerous verdict, and a `--force` install (or one from before the scanner caught the pattern) must not re-arm what the gate refused. That covers every `SKILL.md` nested inside a community install and another agent's install reached through `skills.external_dirs`; if a skills tree's hub lock (`.hub/lock.json`) is unreadable, nothing in that tree expands until it is repaired. Bundled, trusted, and your own skills expand as before.
 
-### [Test It](#test-it)
+### Test It
 
 Run the skill and verify the agent follows the instructions correctly:
 
@@ -335,7 +335,7 @@ Run the skill and verify the agent follows the instructions correctly:
 hermes chat --toolsets skills -q "Use the X skill to do Y"
 ```
 
-## [Where Should the Skill Live?](#where-should-the-skill-live)
+## Where Should the Skill Live?
 
 Bundled skills (in `skills/`) ship with every Hermes install. They should be **broadly useful to most users**:
 
@@ -346,7 +346,7 @@ If your skill is official and useful but not universally needed (e.g., a paid se
 
 If your skill is specialized, community-contributed, or niche, it's better suited for a **Skills Hub** — upload it to a registry and share it via `hermes skills install`.
 
-## [Blueprints: skills that are also automations](#blueprints-skills-that-are-also-automations)
+## Blueprints: skills that are also automations
 
 A **blueprint** is an ordinary skill that additionally declares a schedule in its frontmatter. Add a `metadata.hermes.blueprint` block and the skill becomes a shareable, runnable automation:
 
@@ -380,7 +380,7 @@ Blueprints are one **source** of the unified Suggested Cron Jobs surface — the
 
 The blueprint layer adds no new object type, store, or transport — the blueprint is a skill, the schedule is a cron job, and sharing is the existing publish/tap/index path.
 
-## [Suggested Cron Jobs](#suggested-cron-jobs)
+## Suggested Cron Jobs
 
 Hermes can *propose* automations and let you accept them with one tap, instead of making you assemble cron jobs by hand. Every proposal flows through one surface — the `/suggestions` command — regardless of where it came from:
 
@@ -402,15 +402,15 @@ Accepting a suggestion calls the same `cron.jobs.create_job` the `cronjob_manage
 
 The **important-mail monitor** catalog entry is the poll→classify→surface pattern: it scores inbox items with a cheap classifier model (`auxiliary.monitor` in `config.yaml`) and delivers only the ones above an urgency threshold, staying silent otherwise.
 
-## [Publishing Skills](#publishing-skills)
+## Publishing Skills
 
-### [To the Skills Hub](#to-the-skills-hub)
+### To the Skills Hub
 
 ```
 hermes skills publish skills/my-skill --to github --repo owner/repo
 ```
 
-### [To a Custom Repository](#to-a-custom-repository)
+### To a Custom Repository
 
 Add your repo as a tap:
 
@@ -420,7 +420,7 @@ hermes skills tap add owner/repo
 
 Users can then search and install from your repository.
 
-## [Security Scanning](#security-scanning)
+## Security Scanning
 
 All hub-installed skills go through a security scanner that checks for:
 

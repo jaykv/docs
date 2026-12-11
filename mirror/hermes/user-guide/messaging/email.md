@@ -2,7 +2,7 @@
 
 Messaging PlatformsPopular
 
-# [Email Setup](#email-setup)
+# Email Setup
 
 Hermes can receive and reply to emails using standard IMAP and SMTP protocols. Send an email to the agent's address and it replies in-thread — no special client or bot API needed. Works with Gmail, Outlook, Yahoo, Fastmail, or any provider that supports IMAP/SMTP.
 
@@ -19,27 +19,27 @@ This is separate from the bundled [Himalaya email skill](/docs/user-guide/skills
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **A dedicated email account** for your Hermes agent (don't use your personal email)
 - **IMAP enabled** on the email account
 - **An app password** if using Gmail or another provider with 2FA
 
-### [Gmail Setup](#gmail-setup)
+### Gmail Setup
 
 1. Enable 2-Factor Authentication on your Google Account
 2. Go to [App Passwords](https://myaccount.google.com/apppasswords)
 3. Create a new App Password (select "Mail" or "Other")
 4. Copy the 16-character password — you'll use this instead of your regular password
 
-### [Outlook / Microsoft 365](#outlook--microsoft-365)
+### Outlook / Microsoft 365
 
 1. Go to [Security Settings](https://account.microsoft.com/security)
 2. Enable 2FA if not already active
 3. Create an App Password under "Additional security options"
 4. IMAP host: `outlook.office365.com`, SMTP host: `smtp.office365.com`
 
-### [Other Providers](#other-providers)
+### Other Providers
 
 Most email providers support IMAP/SMTP. Check your provider's documentation for:
 
@@ -47,7 +47,7 @@ Most email providers support IMAP/SMTP. Check your provider's documentation for:
 - SMTP host and port (usually port 587 with STARTTLS)
 - Whether app passwords are required
 
-### [Proton Mail Bridge / local relays](#proton-mail-bridge--local-relays)
+### Proton Mail Bridge / local relays
 
 Proton Mail Bridge (and similar local relays such as a self-hosted MTA) listen on
 loopback with **STARTTLS** and a self-signed certificate, so the defaults
@@ -74,7 +74,7 @@ Hermes logs a warning when verification is off for any other host.
 
 ---
 
-## [Step 1: Configure Hermes](#step-1-configure-hermes)
+## Step 1: Configure Hermes
 
 The easiest way:
 
@@ -84,7 +84,7 @@ hermes gateway setup
 
 Select **Email** from the platform menu. The wizard prompts for your email address, password, IMAP/SMTP hosts, and allowed senders.
 
-### [Manual Configuration](#manual-configuration)
+### Manual Configuration
 
 Add to `~/.hermes/.env`:
 
@@ -111,7 +111,7 @@ EMAIL_HOME_ADDRESS=your@email.com      # Default delivery target for cron jobs
 
 ---
 
-## [Step 2: Start the Gateway](#step-2-start-the-gateway)
+## Step 2: Start the Gateway
 
 ```
 hermes gateway              # Run in foreground
@@ -127,9 +127,9 @@ On startup, the adapter:
 
 ---
 
-## [How It Works](#how-it-works)
+## How It Works
 
-### [Receiving Messages](#receiving-messages)
+### Receiving Messages
 
 The adapter polls the IMAP inbox for UNSEEN messages at a configurable interval (default: 15 seconds). For each new email:
 
@@ -142,7 +142,7 @@ The adapter polls the IMAP inbox for UNSEEN messages at a configurable interval 
 - **Self-messages** are filtered out to prevent reply loops
 - **Automated/noreply senders** are silently ignored — `noreply@`, `mailer-daemon@`, `bounce@`, `no-reply@`, and emails with `Auto-Submitted`, `Precedence: bulk`, or `List-Unsubscribe` headers
 
-### [Sending Replies](#sending-replies)
+### Sending Replies
 
 Replies are sent via SMTP with proper email threading:
 
@@ -151,11 +151,11 @@ Replies are sent via SMTP with proper email threading:
 - **Message-ID** generated with the agent's domain
 - Responses are sent as plain text (UTF-8)
 
-### [File Attachments](#file-attachments)
+### File Attachments
 
 The agent can send file attachments in replies. Include `MEDIA:/path/to/file` in the response and the file is attached to the outgoing email.
 
-### [Skipping Attachments](#skipping-attachments)
+### Skipping Attachments
 
 To ignore all incoming attachments (for malware protection or bandwidth savings), add to your `config.yaml`:
 
@@ -169,7 +169,7 @@ When enabled, attachment and inline parts are skipped before payload decoding. T
 
 ---
 
-## [Access Control](#access-control)
+## Access Control
 
 Email access is stricter by default than chat-style platforms:
 
@@ -191,7 +191,7 @@ warning
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
@@ -205,7 +205,7 @@ warning
 
 ---
 
-## [Security](#security)
+## Security
 
 warning
 
@@ -219,7 +219,7 @@ warning
 
 ---
 
-## [Environment Variables Reference](#environment-variables-reference)
+## Environment Variables Reference
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |

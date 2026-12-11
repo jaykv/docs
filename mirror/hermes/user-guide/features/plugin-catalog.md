@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Plugin Catalog](#plugin-catalog)
+# Plugin Catalog
 
 The plugin catalog is a curated, human-reviewed directory of Hermes plugins you
 can install by name with a single command:
@@ -27,7 +27,7 @@ During desktop onboarding, the setup guide can also offer catalog plugins and sk
 approval card. Each row installs into your `default` agent only when you click Install, at the
 same reviewed commit this page describes.
 
-## [What's in an entry](#whats-in-an-entry)
+## What's in an entry
 
 Each catalog entry is a small YAML file in the
 [`plugin-catalog/`](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog)
@@ -56,7 +56,7 @@ directory of the hermes-agent repository, declaring:
 | `screenshots` | Up to 6 images shown as a gallery on the plugin page, same host rule as `image` (optional). Pin them to the entry's commit too |
 | `readme` | The plugin page renders the repository README (the entry's `subdir` first, else the repo root) by default. It is fetched **from the pinned commit** — never from a branch — so the page shows the README the reviewer read and changes only when the pin does. Set `false` to hide it. GitHub and GitLab repos (optional, default `true`) |
 
-## [Trust model](#trust-model)
+## Trust model
 
 The catalog is designed so you know exactly what you're installing:
 
@@ -120,7 +120,7 @@ declarations were checked, and the repo met the submission bar. It is not a
 security audit, and it says nothing about other commits in the same
 repository. Review the code of anything you give credentials to.
 
-## [Installing from the catalog](#installing-from-the-catalog)
+## Installing from the catalog
 
 ```
 # Install a reviewed catalog entry by name (checks out the pinned SHA)
@@ -166,7 +166,7 @@ hermes plugins install snyk
 hermes plugins enable snyk
 ```
 
-### [Platform plugins whose credentials are already set](#platform-plugins-whose-credentials-are-already-set)
+### Platform plugins whose credentials are already set
 
 When the gateway starts (or rescans a served agent after its `.env` changes), it looks for
 `category: platform` entries whose `capabilities.requires_env` variables are all set for that agent
@@ -176,7 +176,7 @@ logs, and the agent's next chat shows, one line naming `hermes plugins install <
 was installed automatically once and then removed, or that `plugins.disabled` names, is left alone, and
 nothing is fetched where `security.allow_lazy_installs` is off.
 
-### [Updating a catalog install](#updating-a-catalog-install)
+### Updating a catalog install
 
 `hermes plugins update <name>` never runs `git pull` for catalog installs —
 it compares your installed pin against the current catalog pin and, when the
@@ -215,13 +215,13 @@ Plugins tab and `update` all report it as off the reviewed pin.
 Custom Git plugins retain their recorded Git/feed update policy but use the same
 PM validation and publication path.
 
-### [Names not in the catalog](#names-not-in-the-catalog)
+### Names not in the catalog
 
 A bare name that isn't a catalog entry is an error: there is no second,
 unreviewed name index. Install such plugins by `owner/repo` or Git URL instead
 (custom source, see below), or submit them to the catalog.
 
-### [Live refresh](#live-refresh)
+### Live refresh
 
 The docs build publishes the catalog as one JSON document
 (`https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json`).
@@ -237,7 +237,7 @@ checkout whose catalog was committed after the document was published (a fresh
 from the in-tree list and the live list are always both enforced, whatever the
 cache's age.
 
-### [Custom git URLs are different](#custom-git-urls-are-different)
+### Custom git URLs are different
 
 `hermes plugins install <git-url>` still works for any repository, but it
 bypasses the catalog entirely:
@@ -249,7 +249,7 @@ bypasses the catalog entirely:
 Use the git-URL path for your own plugins and repos you already trust; use the
 catalog for discovery.
 
-## [Submitting a plugin to the catalog](#submitting-a-plugin-to-the-catalog)
+## Submitting a plugin to the catalog
 
 Submissions are pull requests that add one `plugin-catalog/<name>.yaml` file.
 The complete guidelines live in
@@ -265,7 +265,7 @@ maintainer sweep), lives in a public repository, pins an exact commit, passes
 Hermes only through public hooks and the Desktop SDK, never by patching core
 code or Desktop UI at runtime.
 
-## [See also](#see-also)
+## See also
 
 - [Plugins](/docs/user-guide/features/plugins) — the plugin system itself: manifest format, enabling,
   configuration

@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Managed Scope](#managed-scope)
+# Managed Scope
 
 **Managed scope** lets an administrator push a baseline of configuration and
 secrets that a standard (non-root) user **cannot override**. It is intended for
@@ -21,7 +21,7 @@ config mutation and tells you to use your package manager. Managed scope is a
 separate mechanism: it injects *specific immutable values* on a per-key basis
 rather than locking the whole config. The two are independent and can coexist.
 
-## [Where it lives](#where-it-lives)
+## Where it lives
 
 Managed scope is read from a system-level directory, default `/etc/hermes` on
 Linux and macOS (native Windows has no default; see below):
@@ -41,7 +41,7 @@ Either file is optional. A missing managed directory or missing file simply
 means "no managed scope," and configuration resolves exactly as it does without
 the feature.
 
-### [Relocating the directory](#relocating-the-directory)
+### Relocating the directory
 
 The location can be relocated with the `HERMES_MANAGED_DIR` environment variable
 (for containers or non-`/etc` deployments). This is a deployment/bootstrap path
@@ -92,7 +92,7 @@ by the administrator (e.g. baked into the service unit / container image), not
 left user-settable. `hermes doctor` reports the *resolved* managed directory so
 a redirect is visible.
 
-## [Precedence](#precedence)
+## Precedence
 
 For the keys a managed layer specifies, the order is (highest wins):
 
@@ -125,7 +125,7 @@ When the managed `config.yaml` pins a non-empty `terminal.backend`, an agent
 them and passes the keys as environment) loads as absent with a warning; without
 that pin the read error still stops Hermes.
 
-## [Seeing what's managed](#seeing-whats-managed)
+## Seeing what's managed
 
 ```
 hermes config        # shows a header naming the managed source + the pinned keys
@@ -143,7 +143,7 @@ Cannot set 'model.default': it is managed by your administrator
 The same applies to managed secrets — `hermes config set` / setup will not write
 a user value for an env key pinned by the managed `.env`.
 
-## [Setting up a managed scope (administrators)](#setting-up-a-managed-scope-administrators)
+## Setting up a managed scope (administrators)
 
 ```
 sudo mkdir -p /etc/hermes
@@ -169,7 +169,7 @@ Changes take effect on the next Hermes start (a malformed managed file is logged
 loudly and ignored — it never blocks startup, but the admin should check
 `hermes doctor` to confirm the policy is being applied).
 
-## [Security model and limitations (v1)](#security-model-and-limitations-v1)
+## Security model and limitations (v1)
 
 - **Enforcement is filesystem permissions only.** If a user has write access to
   the managed directory (or runs Hermes as `root`), managed scope is advisory.

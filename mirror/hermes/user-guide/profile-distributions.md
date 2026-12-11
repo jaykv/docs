@@ -2,13 +2,13 @@
 
 Using Hermes
 
-# [Agent Distributions: Share a Whole Agent](#profile-distributions-share-a-whole-agent)
+# Agent Distributions: Share a Whole Agent
 
 An **agent distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
 
 If an [agent](/docs/user-guide/profiles) lives on one machine, a distribution is that agent made shareable.
 
-## [Two ways to share an agent](#two-ways-to-share-a-profile)
+## Two ways to share an agent
 
 Hermes has two sharing paths, and they answer different questions. Distributions are the durable one; export files are the quick one.
 
@@ -28,7 +28,7 @@ Pick an **export file** when you just want someone to have your setup right now,
 
 The two aren't exclusive. Plenty of authors dogfood an agent, `/export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
 
-## [What this means](#what-this-means)
+## What this means
 
 Before distributions, sharing a Hermes agent meant sending someone:
 
@@ -61,7 +61,7 @@ hermes profile install github.com/you/my-research-agent --alias
 
 …and they now have the whole agent. They fill in their own API keys (`.env.EXAMPLE` → `.env`), and they can run `my-research-agent chat` or address it through Telegram / Discord / Slack / any gateway platform. When you push a new version, they run `hermes profile update my-research-agent` and pull your changes — their memories and sessions stay put.
 
-## [Why git?](#why-git)
+## Why git?
 
 We considered tarballs, HTTP archives, a custom format. None of them beat git:
 
@@ -74,7 +74,7 @@ We considered tarballs, HTTP archives, a custom format. None of them beat git:
 
 The tradeoff: recipients need git installed. On any machine running Hermes in 2026, that's already true.
 
-## [When should you use a distribution?](#when-should-you-use-a-distribution)
+## When should you use a distribution?
 
 Good fits:
 
@@ -94,15 +94,15 @@ caution
 
 **Hermes does not control git.** The file exclusions described on this page are applied by the **installer** when someone runs `hermes profile install` or `hermes profile update`. They are **not** applied when you run `git add` or `git commit`.
 
-## [The lifecycle: author to installer to update](#the-lifecycle-author-to-installer-to-update)
+## The lifecycle: author to installer to update
 
 Below is the full end-to-end flow. Pick the side you care about.
 
 ---
 
-## [For authors: publishing a distribution](#for-authors-publishing-a-distribution)
+## For authors: publishing a distribution
 
-### [Step 1 — Start from a working agent](#step-1--start-from-a-working-profile)
+### Step 1 — Start from a working agent
 
 Build and refine the agent like any other agent:
 
@@ -114,7 +114,7 @@ research-bot setup                    # configure model, API keys
 research-bot chat                     # dogfood until it feels right
 ```
 
-### [Step 2 — Add a `distribution.yaml`](#step-2--add-a-distributionyaml)
+### Step 2 — Add a `distribution.yaml`
 
 Create `~/.hermes/profiles/research-bot/distribution.yaml`:
 
@@ -141,7 +141,7 @@ env_requires:
 
 That's the whole manifest. Every field except `name` has a sensible default.
 
-### [Step 3 — Create a `.gitignore` before the first commit](#step-3--create-a-gitignore-before-the-first-commit)
+### Step 3 — Create a `.gitignore` before the first commit
 
 warning
 
@@ -216,7 +216,7 @@ For cron, commit only `cron/jobs.json`. Hermes treats every other entry under `c
 
 A shipped job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's own timezone. See [Pinned and local-time jobs in a shipped agent](/docs/user-guide/features/cron#pinned-and-local-time-jobs-in-a-shipped-profile).
 
-### [Step 4 — Push to a git repo](#step-4--push-to-a-git-repo)
+### Step 4 — Push to a git repo
 
 ```
 cd ~/.hermes/profiles/research-bot
@@ -234,7 +234,7 @@ note
 
 The installer will additionally strip the [hard-excluded paths](#whats-not-in-a-distribution-ever) even if an author somehow ships them — but that only protects installers, not the author.
 
-### [Step 5 — Tag versioned releases](#step-5--tag-versioned-releases)
+### Step 5 — Tag versioned releases
 
 Every time the agent reaches a stable point, bump the version and tag:
 
@@ -248,7 +248,7 @@ git push --tags
 
 Recipients who run `hermes profile update research-bot` will pull the latest.
 
-### [What the repo looks like](#what-the-repo-looks-like)
+### What the repo looks like
 
 A complete authored distribution:
 
@@ -268,7 +268,7 @@ research-bot/
 └── README.md                    # human-facing description (optional)
 ```
 
-### [Distribution-owned vs user-owned](#distribution-owned-vs-user-owned)
+### Distribution-owned vs user-owned
 
 When an installer updates to a new version, some things get replaced (author's domain) and some things stay put (installer's domain). Defaults:
 
@@ -291,9 +291,9 @@ When omitted, the defaults above apply — which is what most distributions want
 
 ---
 
-## [For installers: using a distribution](#for-installers-using-a-distribution)
+## For installers: using a distribution
 
-### [Install](#install)
+### Install
 
 ```
 hermes profile install github.com/you/research-bot --alias
@@ -309,7 +309,7 @@ What happens:
 6. Writes `.env.EXAMPLE` with the required keys commented out — copy to `.env` and fill in.
 7. With `--alias`, creates a wrapper so you can run `research-bot chat` directly.
 
-### [Source types](#source-types)
+### Source types
 
 Any git URL works:
 
@@ -333,7 +333,7 @@ hermes profile install git@github.com:your-org/internal-bot.git
 hermes profile install ~/my-profile-in-progress/
 ```
 
-### [Override the agent name](#override-the-profile-name)
+### Override the agent name
 
 Two users wanting the same distribution under different agent names:
 
@@ -344,7 +344,7 @@ hermes profile install github.com/acme/support-bot --name support-us --alias
 hermes profile install github.com/acme/support-bot --name support-eu --alias
 ```
 
-### [Fill in env vars](#fill-in-env-vars)
+### Fill in env vars
 
 After install, the agent's directory contains a `.env.EXAMPLE`:
 
@@ -370,7 +370,7 @@ cp ~/.hermes/profiles/research-bot/.env.EXAMPLE ~/.hermes/profiles/research-bot/
 
 Required keys that were already in your shell environment (e.g. `OPENAI_API_KEY` exported in your `~/.zshrc`) are marked `✓ set` during install — you don't need to duplicate them in `.env`.
 
-### [Check what you installed](#check-what-you-installed)
+### Check what you installed
 
 ```
 hermes profile info research-bot
@@ -403,7 +403,7 @@ Environment variables:
   telemetry       claude-sonnet-4              running      telemetry    telemetry@2.3.1
 ```
 
-### [Update](#update)
+### Update
 
 ```
 hermes profile update research-bot
@@ -418,7 +418,7 @@ What happens:
 
 No re-downloading the whole archive. No stomping your local changes to config. No deleting your conversation history.
 
-### [Remove](#remove)
+### Remove
 
 ```
 hermes profile delete research-bot
@@ -445,9 +445,9 @@ So you never accidentally delete an agent without knowing where it came from or 
 
 ---
 
-## [Use cases and patterns](#use-cases-and-patterns)
+## Use cases and patterns
 
-### [Personal: sync one agent across machines](#personal-sync-one-agent-across-machines)
+### Personal: sync one agent across machines
 
 You built a research assistant on your laptop. You want the same agent on your workstation.
 
@@ -466,7 +466,7 @@ hermes profile install github.com/you/research-bot --alias
 
 Any iteration on the laptop (`git commit && push`) pulls onto the workstation with `hermes profile update research-bot`. Memories stay per-machine — the laptop remembers its own conversations, the workstation remembers its own, they don't collide.
 
-### [Team: ship a reviewed internal agent](#team-ship-a-reviewed-internal-agent)
+### Team: ship a reviewed internal agent
 
 Your engineering team wants a shared PR-review bot with a specific SOUL, specific skills, and a cron that runs every PR through it.
 
@@ -487,7 +487,7 @@ pr-reviewer chat
 
 When the lead ships v1.1 (better SOUL, new skill), engineers run `hermes profile update pr-reviewer` and everyone's on the new version within minutes.
 
-### [Community: publish a public agent](#community-publish-a-public-agent)
+### Community: publish a public agent
 
 You built something novel — maybe a "Polymarket trader" or an "academic paper summarizer" or a "Minecraft server ops assistant." You want to share it.
 
@@ -508,7 +508,7 @@ hermes profile install github.com/you/hermes-polymarket-trader --alias
 
 Tweet the install command. People who try it send you issues and PRs. If someone wants to customize, they fork — same git workflow everyone already knows.
 
-### [Product: ship an opinionated agent](#product-ship-an-opinionated-agent)
+### Product: ship an opinionated agent
 
 You built Hermes-on-top — maybe a compliance-monitoring harness, a customer-support stack, a domain-specific research platform. You want to distribute it as a product.
 
@@ -536,7 +536,7 @@ env_requires:
 
 Your customers install via a single command; the install preview tells them exactly which keys to have ready; updates roll out the moment you tag a new release; their compliance data (`memories/`, `sessions/`) never leaves their machine.
 
-### [Ephemeral: one-off scripts on shared infra](#ephemeral-one-off-scripts-on-shared-infra)
+### Ephemeral: one-off scripts on shared infra
 
 You're the ops lead. You want a temporary agent that diagnoses a production incident — a canned SOUL with the right tools and MCP connections — and runs on three on-call engineers' laptops for the next week.
 
@@ -556,15 +556,15 @@ The install-delete cycle is cheap enough to be disposable.
 
 ---
 
-## [Recipes](#recipes)
+## Recipes
 
-### [Pin to a specific version](#pin-to-a-specific-version)
+### Pin to a specific version
 
 note
 
 Git ref pinning (`#v1.2.0`) is planned but not in the initial release — install currently tracks the default branch. Track your installed version via `hermes profile info <name>` and hold off on updates until you're ready.
 
-### [Check what version you're on vs. latest](#check-what-version-youre-on-vs-latest)
+### Check what version you're on vs. latest
 
 ```
 # Your installed version
@@ -574,7 +574,7 @@ hermes profile info research-bot | grep Version
 git ls-remote --tags https://github.com/you/research-bot | tail -5
 ```
 
-### [Keep local config customizations through updates](#keep-local-config-customizations-through-updates)
+### Keep local config customizations through updates
 
 The default update behavior already does this: `config.yaml` is preserved. To be safe, write your local tweaks to a file the distribution doesn't own:
 
@@ -585,7 +585,7 @@ The default update behavior already does this: `config.yaml` is preserved. To be
 
 …and reference it from `config.yaml` or your SOUL as needed.
 
-### [Force a clean re-install](#force-a-clean-re-install)
+### Force a clean re-install
 
 ```
 # Nuke and re-install from scratch (loses memories/sessions too)
@@ -596,7 +596,7 @@ hermes profile install github.com/you/research-bot --alias
 hermes profile update research-bot --force-config --yes
 ```
 
-### [Fork and customize](#fork-and-customize)
+### Fork and customize
 
 The standard git workflow — distributions are just repos:
 
@@ -609,7 +609,7 @@ hermes profile install github.com/yourname/forked-research-bot --alias
 # Upstream changes: pull them into your fork the usual way
 ```
 
-### [Test a distribution before pushing](#test-a-distribution-before-pushing)
+### Test a distribution before pushing
 
 From the author's machine:
 
@@ -624,11 +624,11 @@ hermes profile install ~/.hermes/profiles/research-bot --name research-bot-test
 
 ---
 
-## [Export and import an agent file](#export-and-import-a-profile-file)
+## Export and import an agent file
 
 When you don't need versioning, skip the repo. `/export` packs an agent into a single `.tar.gz`; `/import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
 
-### [Export](#export)
+### Export
 
 In the CLI, TUI, or desktop chat:
 
@@ -666,7 +666,7 @@ In the **desktop app** there are three doors, all landing on a native save dialo
 
 A desktop export adds one extra file the CLI doesn't: `desktop.json`, carrying your skin, light/dark mode, any custom theme definitions the skin needs, the agent's rail color, and your window layout. That's why an agent shared from the desktop arrives *looking* like yours, not just behaving like yours.
 
-### [Import](#import)
+### Import
 
 ```
 /import ~/Downloads/research-bot.tar.gz
@@ -686,7 +686,7 @@ note
 
 You cannot import as `default` — that name is the built-in root agent (`~/.hermes`). Pass `--name something-else`.
 
-### [What an export file contains](#what-an-export-file-contains)
+### What an export file contains
 
 Always excluded, both agent types: `auth.json`, `.env` and the other credential stores Hermes reads from an agent (OAuth and bot token files such as WeChat's `weixin/accounts/`, `honcho.json`, `mcp-tokens/`, `vault/`, the iron-proxy keys in `proxy/`, browser profiles including the `/browser connect` one in `chrome-debug/`, platform sessions and pairing stores, the Teams pipeline's `teams_pipeline_store.json` with its Graph webhook `clientState`), and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc`, at the root or nested under a skill. Your API keys never leave the machine. `honcho.json` and `mem0.json` can hold the provider's API key next to its settings, so after an import run `hermes honcho setup` or `hermes memory setup` again.
 
@@ -708,7 +708,7 @@ tar -tzf research-bot.tar.gz | less
 
 If it carries conversation history you'd rather not hand over, publish a [distribution](#for-authors-publishing-a-distribution) instead — those never ship memories or sessions.
 
-## [What's NOT in a distribution (ever)](#whats-not-in-a-distribution-ever)
+## What's NOT in a distribution (ever)
 
 The installer hard-excludes these paths even if an author accidentally ships them. No config option lets you override this — the safety guard is a regression-tested invariant:
 
@@ -730,7 +730,7 @@ caution
 
 This exclusion runs at **install / update time on the installer's machine**. It does **not** prevent an author from commiting sensitive/unnecessary files. Authors must use a [`.gitignore`](#step-3--create-a-gitignore-before-the-first-commit) to keep secrets out of the repo.
 
-## [Security and trust](#security-and-trust)
+## Security and trust
 
 Agent distributions are unsigned by default. You're trusting:
 
@@ -743,7 +743,7 @@ Rough analogy: installing a distribution is like installing a browser extension 
 
 Future versions may add signing, a lockfile (`.distribution-lock.yaml`) with a resolved commit SHA, and a `--dry-run` flag that prints the diff before applying an update. None of those are shipping yet.
 
-## [Under the hood](#under-the-hood)
+## Under the hood
 
 For implementation details, precise CLI behavior, and all flags, see the [Agent Commands reference](/docs/reference/profile-commands#distribution-commands).
 
@@ -755,7 +755,7 @@ The short version:
 - After clone, `.git/` is stripped — the installed agent isn't itself a git checkout, avoiding "oh my, I accidentally committed my `.env` to the distribution's git history" traps.
 - Reserved agent names (`hermes`, `test`, `tmp`, `root`, `sudo`) are rejected at install time to avoid collisions with common binaries.
 
-## [See also](#see-also)
+## See also
 
 - [Agents](/docs/user-guide/profiles) — the base concept
 - [Agent Commands reference](/docs/reference/profile-commands) — every flag, every option

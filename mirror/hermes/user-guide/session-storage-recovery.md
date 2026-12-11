@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Session storage recovery](#session-storage-recovery)
+# Session storage recovery
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two
 sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`.
@@ -19,7 +19,7 @@ purpose and every turn answers with a message like:
 This page is the guide that message links to. Nothing is lost when you see it; the
 refusal exists precisely so nothing gets lost.
 
-## [The fix in three steps](#the-fix-in-three-steps)
+## The fix in three steps
 
 1. **Quit every Hermes process on that agent.** Desktop app, gateway, dashboard, cron:
 
@@ -43,7 +43,7 @@ refusal exists precisely so nothing gets lost.
 3. **Start Hermes again** (one process first — the gateway or the Desktop app) and send your
    message once more. Your conversation resumes from where it stopped.
 
-## [Do not](#do-not)
+## Do not
 
 - **Do not run `hermes doctor --fix` while the processes are running.** Doctor refuses the
   checkpoint while it can see a process holding the retired log, but on a host where it cannot
@@ -56,7 +56,7 @@ refusal exists precisely so nothing gets lost.
 - **Do not ask the agent to fix it.** The agent's own session is in the same store; it will
   hit the same refusal.
 
-## [Maintenance commands refuse while someone is writing](#maintenance-commands-refuse-while-someone-is-writing)
+## Maintenance commands refuse while someone is writing
 
 `hermes sessions optimize`, `hermes sessions optimize-storage` and `hermes sessions prune`
 rewrite the store (VACUUM, a full-text index rebuild, bulk deletes). Running one of them under
@@ -84,7 +84,7 @@ mid-run) it pauses between chunks so that process's writes get through, which ma
 the selected sessions (skipping any with a turn still running). It refuses as above only when
 no gateway is running and some other process holds the database.
 
-## [Files you may find beside `state.db`](#files-you-may-find-beside-statedb)
+## Files you may find beside `state.db`
 
 | File or directory | What it is | What to do |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ no gateway is running and some other process holds the database.
 | `state.db.corrupt.<timestamp>.bak`, `*.malformed-backup` | Copies of a file Hermes found damaged before it repaired or quarantined it. | Do not restore them over `state.db` — they are the same damage. Keep for a report; safe to delete once you are back to normal. |
 | `state-snapshots/` | Quick snapshots `hermes update` and `hermes backup` take. | Restore with every Hermes process stopped; see [`hermes backup`](/docs/reference/cli-commands#hermes-backup). |
 
-## [When the three steps do not work](#when-the-three-steps-do-not-work)
+## When the three steps do not work
 
 If every Hermes process is stopped, `hermes doctor` no longer lists a holder, and the
 gateway still refuses to write when you start it, the file itself may be damaged. Stop

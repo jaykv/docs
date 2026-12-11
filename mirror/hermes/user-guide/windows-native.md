@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Windows (Native) Guide](#windows-native-guide)
+# Windows (Native) Guide
 
 Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Docker. This page is the deep dive: what works natively, what's WSL-only, what the installer actually does, and the Windows-specific knobs you might need to touch.
 
@@ -12,7 +12,7 @@ Want WSL instead?
 
 If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[Windows (WSL2) Guide](/docs/user-guide/windows-wsl-quickstart)**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
 
-## [Quick install](#quick-install)
+## Quick install
 
 Open **PowerShell** (or Windows Terminal) and run:
 
@@ -45,7 +45,7 @@ No admin rights required. The installer goes to `%LOCALAPPDATA%\hermes\` and add
 The current script does not accept `-NoVenv` or `-Tag`. `-SkipSetup` is still accepted as a deprecated alias for `-NonInteractive` so older install wrappers keep binding.
 To diagnose an unexpected short Windows path, use `-ShowResolvedPaths` first.
 
-### [MSIX / App Installer and Microsoft Store](#msix--app-installer-and-microsoft-store)
+### MSIX / App Installer and Microsoft Store
 
 The bundled desktop is separate from the source script. Both the Microsoft Store
 package and the sideload `.appinstaller` MSIX bundle (x64 and ARM64) require
@@ -80,7 +80,7 @@ bundled runtime does not run Git against package files.
 checkout through the scripts. Do not confuse it with the self-contained MSIX
 package. See [Updating & Uninstalling](/docs/getting-started/updating).
 
-### [Dependency bootstrap](#dependency-bootstrap)
+### Dependency bootstrap
 
 PM owns managed tools. Feature code asks PM for the package it needs
 (`pm.ensure("<package>")`, e.g. `cua-driver` for Computer Use) instead of
@@ -94,7 +94,7 @@ hermes pm doctor
 hermes pm install
 ```
 
-## [What the source installer does](#what-the-source-installer-does)
+## What the source installer does
 
 1. Locate Git, or stage the verified Git for Windows pin when Git is absent.
 2. Clone the selected repository branch and apply an optional commit pin.
@@ -114,7 +114,7 @@ Skip provider hunting on Windows
 
 On Windows, per-tool API key setup (Firecrawl, FAL, Browser Use, OpenAI TTS) is the highest-friction part of getting a useful agent. A [Nous Portal](/docs/user-guide/features/tool-gateway) subscription covers the model **and** all of those tools through one OAuth login. After the installer finishes, run `hermes setup --portal` to wire everything up.
 
-## [Feature matrix](#feature-matrix)
+## Feature matrix
 
 Windows support is feature- and architecture-specific. The base interfaces run
 natively, but some optional SDKs are excluded from particular targets.
@@ -136,7 +136,7 @@ The dashboard uses its `pywinpty`/ConPTY bridge on Windows and `ptyprocess`
 on POSIX. A missing or broken native dependency can make the terminal
 unavailable; WSL is an alternative, not a requirement of the current design.
 
-### [Optional dependency limits](#optional-dependency-limits)
+### Optional dependency limits
 
 - Matrix's native encrypted adapter is Linux-only; use a supported proxy route
   or a Linux backend on Windows.
@@ -149,7 +149,7 @@ unavailable; WSL is an alternative, not a requirement of the current design.
 The platform markers in `pyproject.toml` define the packaged dependency set.
 A general gateway or voice feature claim does not override those markers.
 
-## [How Hermes runs shell commands on Windows](#how-hermes-runs-shell-commands-on-windows)
+## How Hermes runs shell commands on Windows
 
 Hermes's terminal tool runs commands through **Git Bash**, same strategy Claude Code uses. This sidesteps the POSIX-vs-Windows gap without rewriting every tool.
 
@@ -165,7 +165,7 @@ Do not disable Windows security controls to work around that boundary.
 The current installer does not set `HERMES_GIT_BASH_PATH`. MinGit is not a
 replacement for Git for Windows with Bash.
 
-## [UTF-8 console on Windows](#utf-8-console-on-windows)
+## UTF-8 console on Windows
 
 Python's default stdio on Windows uses the console's active code page (usually cp1252 or cp437). Hermes's banner, slash-command list, tool feed, Rich panels, and skill descriptions all contain Unicode. Without intervention, any of that crashes with `UnicodeEncodeError: 'charmap' codec can't encode character…`.
 
@@ -180,7 +180,7 @@ Idempotent. No-op on non-Windows.
 
 **Opt out:** `HERMES_DISABLE_WINDOWS_UTF8=1` in the environment falls back to the legacy cp1252 stdio path. Useful for bisecting an encoding bug; unlikely to be the right setting in normal operation.
 
-## [No implicit current-folder search for bare program names](#no-implicit-current-folder-search-for-bare-program-names)
+## No implicit current-folder search for bare program names
 
 Windows looks for a bare program name (`git`, `rg`, `node`, `powershell`) in the **parent process's current directory before `PATH`** — both `CreateProcess` and `cmd.exe` do. Hermes's working directory is the repository it is working in, so a `git.exe` committed to that repo's root would run as you on the next `git status`.
 
@@ -188,7 +188,7 @@ Hermes's entry points (the CLI, gateway, TUI and desktop backend) import `hermes
 
 Child processes inherit the variable, including MCP stdio servers. bash (Hermes's terminal tool) never searched the current folder for its own lookups, so nothing changes there. Inside `cmd.exe` children, including npm/npx lifecycle scripts, a program in the current folder must be called as `.\foo`, not `foo`, if its folder is not already on `PATH`; the tools npm puts in `node_modules\.bin` are on `PATH` and keep working.
 
-## [The editor (`Ctrl-X Ctrl-E`, `/edit`)](#the-editor-ctrl-x-ctrl-e-edit)
+## The editor (`Ctrl-X Ctrl-E`, `/edit`)
 
 Pre-#21561, pressing `Ctrl-X Ctrl-E` or typing `/edit` silently did nothing on Windows. prompt\_toolkit has a hardcoded POSIX-absolute fallback list (`/usr/bin/nano`, `/usr/bin/pico`, `/usr/bin/vi`, …) that never resolves on Windows — even with full Git for Windows installed.
 
@@ -214,17 +214,17 @@ $env:EDITOR = "code --wait"
 
 Or as a User environment variable in System Settings so every new shell picks it up.
 
-## [`Ctrl+Enter` for newline in the CLI](#ctrlenter-for-newline-in-the-cli)
+## `Ctrl+Enter` for newline in the CLI
 
 Windows Terminal passes `Ctrl+Enter` through as a dedicated key sequence. Hermes binds it to "insert newline" so you can compose multi-line prompts in the CLI without falling back to `Esc`-then-`Enter`. Works in Windows Terminal, VS Code integrated terminal, and any modern Windows console host that honors VT escape sequences.
 
 On legacy `cmd.exe` consoles `Ctrl+Enter` collapses to plain `Enter` — use `Esc Enter` instead, or upgrade to Windows Terminal (it's free and installed by default on Windows 11).
 
-## [Running the gateway at Windows login](#running-the-gateway-at-windows-login)
+## Running the gateway at Windows login
 
 `hermes gateway install` on Windows uses **Scheduled Tasks** with a Startup-folder fallback — no admin required.
 
-### [Install](#install)
+### Install
 
 ```
 hermes gateway install
@@ -240,7 +240,7 @@ What happens under the hood:
 
 Flags used when spawning: `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB`.
 
-### [Manage](#manage)
+### Manage
 
 ```
 hermes gateway status      # Merged view: schtasks + Startup folder + running PID
@@ -254,11 +254,11 @@ hermes gateway uninstall   # Removes schtasks entry, Startup shortcut, pid file
 
 Login auto-start is only ever installed on an explicit answer: `hermes gateway install`, a `Y` on a real terminal, or `HERMES_GATEWAY_INSTALL_START_ON_LOGIN=1`. A scripted or piped `hermes gateway start` (no TTY, or `HERMES_NONINTERACTIVE=1`) starts the gateway without touching the Scheduled Task or the Startup folder; set `HERMES_GATEWAY_INSTALL_START_ON_LOGIN=0` to skip the question on a terminal too.
 
-### [Why not a Windows Service?](#why-not-a-windows-service)
+### Why not a Windows Service?
 
 Services require admin rights to install and tie the gateway's lifecycle to machine boot, not user login. The typical Hermes user wants: log in → gateway available, log out → gateway gone. Scheduled Tasks do exactly that without elevation. If you genuinely want a service, use `nssm` or `sc create` manually — but you probably don't. If you do, name it `Hermes*` or point its binary path inside the Hermes install (`venv\Scripts\hermes.exe`, the checkout, or `gateway-service\`): `hermes update` stops and restarts only services it can positively identify as Hermes-owned through the Service Control Manager, and pauses a Scheduled-Task-launched gateway by PID (Task Scheduler itself is never touched).
 
-## [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)
+## Moving a dashboard backend to the gateway
 
 Hermes never sets up `hermes dashboard` or `hermes serve` to start by itself, so a dashboard that runs at sign-in on Windows is a Task Scheduler task or a Startup-folder entry you made. It is a second copy of Hermes beside the gateway: chats started in it run in its own process. The gateway's Webapp can serve its address instead. Automatic migration is not available on Windows: this command exits 6, changes nothing and prints the steps for the backend it found, one command per line, each valid as typed in PowerShell or Command Prompt (with `--detach` too, which starts nothing here). When it exits 3 instead, something blocks the move and it prints no steps: fix what it names and run it again.
 
@@ -301,7 +301,7 @@ Pick the gateway line by what `hermes gateway status` prints. Whenever it shows 
 - When a chat turn is running on the old backend, the command says how many: stopping it interrupts them, so let them finish first.
 - Afterwards the task stays disabled (or the shortcut set aside) across restarts. Started by hand later on the same address, the old `hermes dashboard` finds the port taken and its message names the gateway. See [What clients notice after the move](/docs/user-guide/features/web-dashboard#after-the-move).
 
-## [Data layout](#data-layout)
+## Data layout
 
 | Path | Contents |
 | --- | --- |
@@ -316,7 +316,7 @@ them. A full deletion of `%LOCALAPPDATA%\hermes` also deletes user data and
 can affect other installations that share it. Use the uninstall command or
 Windows package removal instead of deleting that root to repair an app.
 
-## [Browser tool](#browser-tool)
+## Browser tool
 
 The browser tool (`browser_exec`) is part of Hermes's Python environment, and
 the self-contained MSIX ships its driver (`browser-harness`) and the pinned
@@ -331,9 +331,9 @@ On Windows ARM64, the pinned Chromium is the x64 build and runs under
 Windows' x64 emulation. This differs from the native ARM64 Python runtime.
 See [Browser automation](/docs/user-guide/features/browser) for browser sources.
 
-## [Running Hermes on Windows — practical notes](#running-hermes-on-windows--practical-notes)
+## Running Hermes on Windows — practical notes
 
-### [PATH after install](#path-after-install)
+### PATH after install
 
 The installer adds `%LOCALAPPDATA%\hermes\bin` to your **User PATH** via `[Environment]::SetEnvironmentVariable`. Existing terminals don't pick this up — open a new PowerShell window (or Windows Terminal tab) after installation. Close-and-reopen, don't `$env:PATH += …` by hand unless you know what you're doing.
 
@@ -344,7 +344,7 @@ Get-Command hermes        # should print C:\Users\<you>\AppData\Local\hermes\bin
 hermes --version
 ```
 
-### [Environment variables](#environment-variables)
+### Environment variables
 
 Hermes honors both `$env:X` (process-scope) and User environment variables (permanent, set in System Properties → Environment Variables). Setting API keys in `%LOCALAPPDATA%\hermes\.env` (your `HERMES_HOME`) is the normal path — same as Linux:
 
@@ -355,7 +355,7 @@ TELEGRAM_BOT_TOKEN=...
 
 Don't put secrets in User environment variables unless you specifically want every Windows process to see them (it isn't what you want).
 
-### [Windows-specific env vars](#windows-specific-env-vars)
+### Windows-specific env vars
 
 These only affect native Windows installs:
 
@@ -364,7 +364,7 @@ These only affect native Windows installs:
 | `HERMES_DISABLE_WINDOWS_UTF8` | Set to `1` to disable the UTF-8 stdio shim and fall back to the locale code page. Useful for bisecting an encoding bug. |
 | `EDITOR` / `VISUAL` | Your editor for `/edit` and `Ctrl-X Ctrl-E`. Hermes defaults to `notepad` if both are unset. |
 
-## [Uninstall](#uninstall)
+## Uninstall
 
 From PowerShell:
 
@@ -387,7 +387,7 @@ A custom `HERMES_HOME` can be elsewhere, and package removal does not remove tha
 
 The `hermes uninstall` CLI subcommand also handles the case where the schtasks entry was registered under a different task name (older installs) — it searches by install path rather than by hardcoded task name.
 
-## [Process management internals](#process-management-internals)
+## Process management internals
 
 This is background material — skip unless you're debugging an "it's killing itself" weirdness.
 
@@ -397,7 +397,7 @@ Consequence: any codepath that said "check if this PID is alive" via `os.kill(pi
 
 `scripts/check-windows-footguns.py` enforces this in CI: any new `os.kill(pid, 0)` call fails the `Windows footguns (blocking)` check unless the line carries a `# windows-footgun: ok — <reason>` marker.
 
-## [Common pitfalls](#common-pitfalls)
+## Common pitfalls
 
 **`hermes: command not found` right after install.**
 Open a new PowerShell window. The installer added `%LOCALAPPDATA%\hermes\bin` to User PATH, but existing shells need to be restarted to pick it up. In the meantime you can run `& "$env:LOCALAPPDATA\hermes\bin\hermes.exe"`.
@@ -429,7 +429,7 @@ This is unrelated to Windows but sometimes surfaces first there. Usually it mean
 **"Works on my other machine" encoding weirdness after `git pull`.**
 If you edited Hermes config or a skill on Windows using a non-UTF-8 editor (Notepad on older Windows versions, some Chinese IMEs), the file may have been saved with a BOM. Hermes tolerates `utf-8-sig` on most config reads, but a BOM inside a folded YAML scalar (`description: >`) silently breaks YAML parsing. Re-save the file as plain UTF-8 without BOM.
 
-## [Where to go next](#where-to-go-next)
+## Where to go next
 
 - **[Installation](/docs/getting-started/installation)** — the full install page, including Linux/macOS/WSL2.
 - **[Windows (WSL2) Guide](/docs/user-guide/windows-wsl-quickstart)** — if you want POSIX semantics or the dashboard terminal pane.

@@ -1,692 +1,661 @@
 {
   "slug": "oh-my-pi",
-  "type": "git",
-  "source": "https://github.com/can1357/oh-my-pi",
-  "commit": "05c04a3d158dcfc3890d304e160d88a489c39890",
-  "updated": "2026-12-11T00:18:25+00:00",
-  "content_hash": "64ecabe83e8bc09eefe188090d1c08126b78d5be89bb40d26b603911f340df7e",
-  "pages": 136,
+  "type": "llms",
+  "source": "https://omp.sh/llms.txt",
+  "commit": null,
+  "updated": "2026-12-11T02:40:01+00:00",
+  "content_hash": "105535a77becd74231fba0234810676107d19208a3761a562211fefb3445d959",
+  "pages": 59,
   "failed": [],
   "files": [
     {
-      "path": "ERRATA-GPT5-HARMONY.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/ERRATA-GPT5-HARMONY.md",
-      "sha256": "356f98b5fab925b93afe8dc4103f9c36fb086244334a63f997d10b20a351370d"
+      "path": "index.md",
+      "title": "Overview",
+      "url": "https://omp.sh/docs/index.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/index.md",
+      "converted_from_html": false,
+      "sha256": "26e2ec2ef63b37477362db5c6f820d4292667806a0eb3a1dc2515c7becf1fcaf"
     },
     {
-      "path": "adding-a-provider.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/adding-a-provider.md",
-      "sha256": "9e037a0c32bbd9336375a0310c3114bbc01ceb9cedbd91c78d2fd2848f089507"
+      "path": "install.md",
+      "title": "Install & update",
+      "url": "https://omp.sh/docs/install.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/install.md",
+      "converted_from_html": false,
+      "sha256": "688818971856cefb1ac733ffc29c1f1e2b0a5e8af32ac116b72c84b0cc5b5ee3"
     },
     {
-      "path": "advisor-watchdog.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/advisor-watchdog.md",
-      "sha256": "d47e6d16323f44ac749e0106040f1988debba6d28fc14d9414a412d60da2983f"
+      "path": "quickstart.md",
+      "title": "Quickstart",
+      "url": "https://omp.sh/docs/quickstart.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/quickstart.md",
+      "converted_from_html": false,
+      "sha256": "f194b7045747066404722b2a02b95e2bb7bfcd802f2197b4e680d95b5f7f9ecc"
     },
     {
-      "path": "agent-hub.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/agent-hub.md",
-      "sha256": "6aefe468884de61e319720969ca1a11f0fe2757add01553eba3bfc6abbfe13b0"
+      "path": "how-it-works.md",
+      "title": "How omp works",
+      "url": "https://omp.sh/docs/how-it-works.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/how-it-works.md",
+      "converted_from_html": false,
+      "sha256": "9ce3917d4b919949b82eb1a7139db428f35338b73655c71a95dedeeb46f53c30"
     },
     {
-      "path": "ai-schema-normalize.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/ai-schema-normalize.md",
-      "sha256": "5fd76cc63348129c2785477db7bf6e34f9a58e4d49cbe85e61530fba5e677176"
+      "path": "coming-from.md",
+      "title": "Coming from other agents",
+      "url": "https://omp.sh/docs/coming-from.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/coming-from.md",
+      "converted_from_html": false,
+      "sha256": "d02bc2edc5312bd565f807d21d48fa719139cab1678a6a3c9128fe5a4ab24d79"
     },
     {
-      "path": "approval-mode.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/approval-mode.md",
-      "sha256": "420f3d219981b46f26984e5684a3e87ee653a847b42decf125696bea2a9a8eaa"
+      "path": "best-practices.md",
+      "title": "Best practices",
+      "url": "https://omp.sh/docs/best-practices.md",
+      "section": [
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/best-practices.md",
+      "converted_from_html": false,
+      "sha256": "8bb0fbcb8ea2bdab6c46e0be120180d0ebab09d8d211ec638e9141a66d2d051a"
     },
     {
-      "path": "auth-broker-gateway.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/auth-broker-gateway.md",
-      "sha256": "5875d974025b663694578fe6d4ed33a1f15adbef897ec08cd48ab69c6c6b997f"
+      "path": "using.md",
+      "title": "Using omp",
+      "url": "https://omp.sh/docs/using.md",
+      "section": [
+        "Using omp"
+      ],
+      "source": "https://omp.sh/docs/using.md",
+      "converted_from_html": false,
+      "sha256": "69fc0364842db686dec0eda1ed15a6c63d5a52abb65459167f3beccf2d0143d5"
     },
     {
-      "path": "autoresearch.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/autoresearch.md",
-      "sha256": "36c0e5683ba08d09d77d8be8ef31c646ab27ef45fbdad8374162b1e816dd1cf7"
+      "path": "plan.md",
+      "title": "Plan mode",
+      "url": "https://omp.sh/docs/plan.md",
+      "section": [
+        "Using omp"
+      ],
+      "source": "https://omp.sh/docs/plan.md",
+      "converted_from_html": false,
+      "sha256": "b1e430cf01a5455ad85b1843c3d2edf3f64b9c6f7790453168014852e002d4ef"
     },
     {
-      "path": "bash-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/bash-tool-runtime.md",
-      "sha256": "b8be88bcc7376b80d5afaa72bf1b859b41a691cba8282fc35c94cb7323500f0a"
+      "path": "goal.md",
+      "title": "Goals & loops",
+      "url": "https://omp.sh/docs/goal.md",
+      "section": [
+        "Using omp"
+      ],
+      "source": "https://omp.sh/docs/goal.md",
+      "converted_from_html": false,
+      "sha256": "d52e27f1fa2bb14688686b1c7fa11a87b7a6029edbbe09d1a964e6abd1258b03"
     },
     {
-      "path": "blob-artifact-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/blob-artifact-architecture.md",
-      "sha256": "ef40e17d5842f6c0389c667339bd41a3722eb0e387a789f331d15e8a8187f2ad"
+      "path": "tern.md",
+      "title": "Tern",
+      "url": "https://omp.sh/docs/tern.md",
+      "section": [
+        "Using omp"
+      ],
+      "source": "https://omp.sh/docs/tern.md",
+      "converted_from_html": false,
+      "sha256": "8691073153c0be7bf31eeb28e9e27450f0e21253f256624344d7ab266f372302"
     },
     {
-      "path": "cli-reference.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/cli-reference.md",
-      "sha256": "f1c65175b51b76d15aa58a64e951e4de231b7d7ca187e1bae3209cb4adeac804"
+      "path": "voice.md",
+      "title": "Voice",
+      "url": "https://omp.sh/docs/voice.md",
+      "section": [
+        "Using omp"
+      ],
+      "source": "https://omp.sh/docs/voice.md",
+      "converted_from_html": false,
+      "sha256": "0628bc8d58fda2911d326c027776820962ad14aa56f66fa8a9c6ab2e100c7b25"
     },
     {
-      "path": "collab.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/collab.md",
-      "sha256": "4927f59fb76118e9a4805e35a67300d1d9e17ed79e51b2b53fb8e68eac5540f5"
+      "path": "sessions.md",
+      "title": "Sessions",
+      "url": "https://omp.sh/docs/sessions.md",
+      "section": [
+        "Sessions & context"
+      ],
+      "source": "https://omp.sh/docs/sessions.md",
+      "converted_from_html": false,
+      "sha256": "7e4c312670a4aa9698028d6423191d31443f6bf0e5cee7beca13c82b0f5c3094"
     },
     {
-      "path": "compaction.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/compaction.md",
-      "sha256": "6a0ea75805c0fe8f5d571e1e97a348b5fc4f806175552a8d20c0645336024bbf"
+      "path": "session-tree.md",
+      "title": "Session tree",
+      "url": "https://omp.sh/docs/session-tree.md",
+      "section": [
+        "Sessions & context"
+      ],
+      "source": "https://omp.sh/docs/session-tree.md",
+      "converted_from_html": false,
+      "sha256": "a08c5e460351f318aca6eb8e149bac9ab6b25412bd5e9b27cc25f6f4b27aee1f"
     },
     {
-      "path": "computer-use.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/computer-use.md",
-      "sha256": "457674f3fa1bf1bc6a0c1c031a6d0f6b1d58145594067e5670a61fe4017b74d6"
-    },
-    {
-      "path": "config-usage.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/config-usage.md",
-      "sha256": "802626d8adde5bc0c992bbcf5a7e1ebb60efea74ba4bfc00a9831ebb151a4c98"
-    },
-    {
-      "path": "context-files.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/context-files.md",
-      "sha256": "65f96fd7ebc8d40a950168545470df8bc141de4067c060269dd886aa5bacbdf3"
-    },
-    {
-      "path": "custom-tools.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/custom-tools.md",
-      "sha256": "ddd624fe291fadfc6cced867d51065661a1fcd828080e4a3cfef6c7c9269ebd4"
-    },
-    {
-      "path": "environment-variables.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/environment-variables.md",
-      "sha256": "e5fd8d07f4a32405d6a95b20633d360ded45286c75f10e1b0921cfec5885b7b2"
-    },
-    {
-      "path": "extension-loading.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/extension-loading.md",
-      "sha256": "3115f8c0e67d955f8193f528a8ccecf4683d5eeeae1eca740d745a83676b4738"
-    },
-    {
-      "path": "extensions.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/extensions.md",
-      "sha256": "7a6f60be561e3ee45388f1841c702d84ae951fc079055b6538feec5213b003d5"
-    },
-    {
-      "path": "fs-scan-cache-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/fs-scan-cache-architecture.md",
-      "sha256": "17c73561680b038cc6e867ce7cb263fc5215563d8a1719634f2bfa62686a5b64"
-    },
-    {
-      "path": "handoff-generation-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/handoff-generation-pipeline.md",
-      "sha256": "785a68b4266e11b67c3a0b2515876a9a0bf0f94ac75ee69f29565d777bf97c12"
-    },
-    {
-      "path": "hooks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/hooks.md",
-      "sha256": "000c20d5cb6079c235fe6a107b2634d80258c54a2cd6211044bf024159b31212"
-    },
-    {
-      "path": "install-id.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/install-id.md",
-      "sha256": "42c9794cabe38ac28571dfae7189787c2d3565c7fd3c4fa1a6178596cebd29d2"
-    },
-    {
-      "path": "keybindings.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/keybindings.md",
-      "sha256": "16e6f0b24ac98e6d7bb1f24c8bf15a7184fb2472d40923d056e9b05d996a5003"
-    },
-    {
-      "path": "kiro.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/kiro.md",
-      "sha256": "f4326a4991821eba7c52b47dde58c12e55795daa52a5a7d3e8d93b75748fd109"
-    },
-    {
-      "path": "local-models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/local-models.md",
-      "sha256": "934bb1d45bf947ad603b548f733e1ff4e029c1318946e3fea84f044594c8dd84"
-    },
-    {
-      "path": "lsp-config.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/lsp-config.md",
-      "sha256": "e6758cdbd3591da0ba44edaf8e1ca2c7a6cb7f668f807f958ba76f53d9653835"
-    },
-    {
-      "path": "macos-signing-notarization.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/macos-signing-notarization.md",
-      "sha256": "2704ae7190edf939c5192e73db5350fe7412b1db5eb35783ffbbd93622458a33"
-    },
-    {
-      "path": "magic-keywords.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/magic-keywords.md",
-      "sha256": "d283d7e66ef88402ea8a4975d6ebe89d2de204cf6d6894498ec9166faa1dc079"
-    },
-    {
-      "path": "marketplace.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/marketplace.md",
-      "sha256": "83f8f62ae20c2e8b1e61598eb8edd972fb85de6b3512858fcc25e6a94457fd93"
-    },
-    {
-      "path": "mcp-config.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/mcp-config.md",
-      "sha256": "5389a60042a462a2f346431687916b81e7a10d0fcf110a46a5614f4343c99672"
-    },
-    {
-      "path": "mcp-protocol-transports.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/mcp-protocol-transports.md",
-      "sha256": "897a61dd9bcce14035546bb37825f9006333980f2dad3ba59cde1420f43c12fe"
-    },
-    {
-      "path": "mcp-runtime-lifecycle.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/mcp-runtime-lifecycle.md",
-      "sha256": "0f64dc67b94c65dabd0282db59b44184de150bf887d84642018a7d3c8699d808"
-    },
-    {
-      "path": "mcp-server-tool-authoring.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/mcp-server-tool-authoring.md",
-      "sha256": "0895e462b7624990fe7ad506216b96b46e04ddb54781ffb4da953a802d9cec30"
+      "path": "context.md",
+      "title": "Context & compaction",
+      "url": "https://omp.sh/docs/context.md",
+      "section": [
+        "Sessions & context"
+      ],
+      "source": "https://omp.sh/docs/context.md",
+      "converted_from_html": false,
+      "sha256": "4431d92a362a74209c1752225f159fb47a9c297caa61921d0c31916c54ab70f6"
     },
     {
       "path": "memory.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/memory.md",
-      "sha256": "1cf2a879328512986587c0a69f154151b5b0099100400bdc0a41cf68431f1173"
-    },
-    {
-      "path": "mnemosyne-memory-backend.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/mnemosyne-memory-backend.md",
-      "sha256": "bc429e427bc0da7c18e6307043f5b40af884533c3b0b84ec0a10e7e90fa4f5a2"
-    },
-    {
-      "path": "models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/models.md",
-      "sha256": "5f80e5835a6a1221d274d22e7306c6e50cbe9c5394e71bc0c2b87c6f41708dc2"
-    },
-    {
-      "path": "native-crates.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/native-crates.md",
-      "sha256": "d8b0822a0461ce8379c694f69c13e69790c75f3bb8600452772224aa67677150"
-    },
-    {
-      "path": "natives-addon-loader-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-addon-loader-runtime.md",
-      "sha256": "335211d86c83ac344d0972a85d60f622ff341bcb09a4019bba5c0e3b1858fda3"
-    },
-    {
-      "path": "natives-architecture.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-architecture.md",
-      "sha256": "8ec396b5760c89ede5500e3ce43fa27f9dcf1fb0d5d6301c08b4633d0ac6ab43"
-    },
-    {
-      "path": "natives-binding-contract.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-binding-contract.md",
-      "sha256": "c27fbd5eca50d06c7da35bb1b7eeffc4f79e957bdd97a41b8984c29b1f966662"
-    },
-    {
-      "path": "natives-build-release-debugging.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-build-release-debugging.md",
-      "sha256": "bf0143e51ccd2d62bde979709de52b2116dd73e89caf677d1f216769abf75a5e"
-    },
-    {
-      "path": "natives-media-system-utils.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-media-system-utils.md",
-      "sha256": "672bf18d05c51fcb1f389745b47d8e0b5cec7e6356a15e2f133a7d0c167737a0"
-    },
-    {
-      "path": "natives-rust-task-cancellation.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-rust-task-cancellation.md",
-      "sha256": "f39e9f146f8fb4758faee846b790358ef056bbbe767da7b1b2b57f695b84021e"
-    },
-    {
-      "path": "natives-shell-pty-process.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-shell-pty-process.md",
-      "sha256": "015015e6036e4df834dca4f7c1463ac842dc5d3cf63d89c061aa069181f27562"
-    },
-    {
-      "path": "natives-text-search-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/natives-text-search-pipeline.md",
-      "sha256": "55d474d0c83c6bf45a972570a5b7d830400769a24cadd6888cf8dc7e578cee4d"
-    },
-    {
-      "path": "non-compaction-retry-policy.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/non-compaction-retry-policy.md",
-      "sha256": "98f9fa815e18d515d0c93e07becd8f375267ef1c03529c8048746a54d94e6375"
-    },
-    {
-      "path": "notebook-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/notebook-tool-runtime.md",
-      "sha256": "174eacb3d79c44a1af0fdcbd1b26090199095462df52e8eb30fbccdf8d2a5291"
-    },
-    {
-      "path": "omptype-guide.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/omptype-guide.md",
-      "sha256": "258fb2d540fd5b8df695d6319b1c7d04a3044b8018e174becef03cc4295e257c"
-    },
-    {
-      "path": "plugin-manager-installer-plumbing.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/plugin-manager-installer-plumbing.md",
-      "sha256": "ce26ca6adf9a7f3bd1a8a4a205dc289ba5767eca0eee35675b7fae94a1710068"
-    },
-    {
-      "path": "porting-to-natives.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/porting-to-natives.md",
-      "sha256": "575e17ab1fb146168850dc0fa6f0af5408da77bc5779308f80ea2263b0ac41e1"
-    },
-    {
-      "path": "prewalk.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/prewalk.md",
-      "sha256": "4d5e773337b183b7edd0152dd567e1a1638aa27622561a2d9912d241816c1c4f"
-    },
-    {
-      "path": "provider-compat-reference.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/provider-compat-reference.md",
-      "sha256": "a5007c664d5008f992f2a96f9de71ffacfc4d9f2e0a2582d0abd97c6804fa10e"
-    },
-    {
-      "path": "provider-endpoint-constraints.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/provider-endpoint-constraints.md",
-      "sha256": "24e13c51fe3c416ae2c9cc4f0f50dbce8d9a66e45587aadf183d8e11b90862c2"
-    },
-    {
-      "path": "provider-quirks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/provider-quirks.md",
-      "sha256": "3f391ddc625ca5ba1c319bc72b6adebd9a9bb0c952fd100edeb3c0c2e062c9f1"
-    },
-    {
-      "path": "provider-streaming-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/provider-streaming-internals.md",
-      "sha256": "1da8922318df138007513d4743680b6b04b5763cbf59794e2069d58a5f3a16c5"
+      "title": "Memory",
+      "url": "https://omp.sh/docs/memory.md",
+      "section": [
+        "Sessions & context"
+      ],
+      "source": "https://omp.sh/docs/memory.md",
+      "converted_from_html": false,
+      "sha256": "9ca789b1ff7ffce48aac33ea6f750220a1eb4489e321a333f664fec3fae860a1"
     },
     {
       "path": "providers.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/providers.md",
-      "sha256": "a83d296d5a7008dd068128d78acabebdbe8fc3816afdf2e9dbd16d8fd1ddef79"
+      "title": "Providers",
+      "url": "https://omp.sh/docs/providers.md",
+      "section": [
+        "Models & accounts"
+      ],
+      "source": "https://omp.sh/docs/providers.md",
+      "converted_from_html": false,
+      "sha256": "b94218f210bba2fdae94deeccc0c3f16fc69bd4944f52d9a44b6b9c82010deb7"
     },
     {
-      "path": "python-repl.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/python-repl.md",
-      "sha256": "f9d9fb52e234bae5bda974b64c9a333f849869006c3acbf013983eeda1c309f0"
+      "path": "roles.md",
+      "title": "Models & roles",
+      "url": "https://omp.sh/docs/roles.md",
+      "section": [
+        "Models & accounts"
+      ],
+      "source": "https://omp.sh/docs/roles.md",
+      "converted_from_html": false,
+      "sha256": "5709eef0a6b6c00bc613ca72d8d3de47ed4b803144e61d1f95202fd97ca06b45"
     },
     {
-      "path": "resolve-tool-runtime.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/resolve-tool-runtime.md",
-      "sha256": "dbd04faa2b2d3f53fceeaddc87d44589055035c3f332fc2828198188213488ce"
+      "path": "usage.md",
+      "title": "Speed, usage & cost",
+      "url": "https://omp.sh/docs/usage.md",
+      "section": [
+        "Models & accounts"
+      ],
+      "source": "https://omp.sh/docs/usage.md",
+      "converted_from_html": false,
+      "sha256": "5b5212bdb7e5cae2f691351787f0475cc8421a0aa51db003c8827c335414c9c5"
     },
     {
-      "path": "rpc.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/rpc.md",
-      "sha256": "7425d31e1d7280cd8c35c3c853045482961d3b79e1887403be325d1e254ac103"
+      "path": "custom-models.md",
+      "title": "Custom & local models",
+      "url": "https://omp.sh/docs/custom-models.md",
+      "section": [
+        "Models & accounts"
+      ],
+      "source": "https://omp.sh/docs/custom-models.md",
+      "converted_from_html": false,
+      "sha256": "38ab9bf78c00ffa47f1ab4525c1ddfb814171adf9e7af6e091b335676f3f9194"
     },
     {
-      "path": "rulebook-matching-pipeline.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/rulebook-matching-pipeline.md",
-      "sha256": "8a1984ec8d2f3db55ebd72ec94c977531777568d725bee72fa02ae2826390f57"
+      "path": "prewalk.md",
+      "title": "Prewalk",
+      "url": "https://omp.sh/docs/prewalk.md",
+      "section": [
+        "Models & accounts"
+      ],
+      "source": "https://omp.sh/docs/prewalk.md",
+      "converted_from_html": false,
+      "sha256": "a356ba108d8babf0eea0ba2480bf5c7f83de911a563e165c16bdeb1d863cde42"
     },
     {
-      "path": "sdk.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/sdk.md",
-      "sha256": "9c90236da0cbe1887f2e7190ea0d38789cdff4275bee59d0055472d6521253a4"
+      "path": "files.md",
+      "title": "Files & shell",
+      "url": "https://omp.sh/docs/files.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/files.md",
+      "converted_from_html": false,
+      "sha256": "3aef91cebc9be1c5886e362e55138680b49a5fa6fad3cd5e3ce047366d111705"
+    },
+    {
+      "path": "editing.md",
+      "title": "Editing code",
+      "url": "https://omp.sh/docs/editing.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/editing.md",
+      "converted_from_html": false,
+      "sha256": "983ccbc95d43d3628a8f98581ba6325f135a0ee6ecf2ba04d53c6ad8198d3e5f"
+    },
+    {
+      "path": "code-intelligence.md",
+      "title": "Code intelligence & debugging",
+      "url": "https://omp.sh/docs/code-intelligence.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/code-intelligence.md",
+      "converted_from_html": false,
+      "sha256": "ddf8f511dfddb024425cf3cd48cb54fb0de9960a5e8a6d41716af109492a8183"
+    },
+    {
+      "path": "web.md",
+      "title": "Web & browser",
+      "url": "https://omp.sh/docs/web.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/web.md",
+      "converted_from_html": false,
+      "sha256": "d913acbfc1035a67b9690ec370f93c47753a33d52a0c985f924ce9a07b8a9bb2"
+    },
+    {
+      "path": "computer.md",
+      "title": "Desktop control",
+      "url": "https://omp.sh/docs/computer.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/computer.md",
+      "converted_from_html": false,
+      "sha256": "c406a0ff6f3026f70497d5961a7f0f8ff3d7ed5360ff92d86cb048f86ead833e"
+    },
+    {
+      "path": "review.md",
+      "title": "Code review",
+      "url": "https://omp.sh/docs/review.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/review.md",
+      "converted_from_html": false,
+      "sha256": "f3a46ffdf47eadbec1db6ef9a5685208e65baee78aa7ff7dda487a6bea75d4bc"
+    },
+    {
+      "path": "commit.md",
+      "title": "Commits & git",
+      "url": "https://omp.sh/docs/commit.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/commit.md",
+      "converted_from_html": false,
+      "sha256": "a79dd56d22a6f9358d3a8a0f50d912fc1dc3be1422ab43142493beca0789e215"
+    },
+    {
+      "path": "github.md",
+      "title": "GitHub & GitLab",
+      "url": "https://omp.sh/docs/github.md",
+      "section": [
+        "Tools & capabilities"
+      ],
+      "source": "https://omp.sh/docs/github.md",
+      "converted_from_html": false,
+      "sha256": "3e31a1bd28032ae7a5becb622148cdf041dad1e5313e0c3299c28a1dbf024368"
+    },
+    {
+      "path": "subagents.md",
+      "title": "Subagents",
+      "url": "https://omp.sh/docs/subagents.md",
+      "section": [
+        "Agents & collaboration"
+      ],
+      "source": "https://omp.sh/docs/subagents.md",
+      "converted_from_html": false,
+      "sha256": "0e215aa88a1e011533735ea5d03229e4c8b5ca64f43dc396deb98226137c1aa8"
+    },
+    {
+      "path": "advisor.md",
+      "title": "Advisor",
+      "url": "https://omp.sh/docs/advisor.md",
+      "section": [
+        "Agents & collaboration"
+      ],
+      "source": "https://omp.sh/docs/advisor.md",
+      "converted_from_html": false,
+      "sha256": "ed3c3f21074da87f360a058c4eb0849a5e7ce3e2dde61ed649c27ee87afaf66a"
+    },
+    {
+      "path": "vibe.md",
+      "title": "Vibe mode",
+      "url": "https://omp.sh/docs/vibe.md",
+      "section": [
+        "Agents & collaboration"
+      ],
+      "source": "https://omp.sh/docs/vibe.md",
+      "converted_from_html": false,
+      "sha256": "f8f6aa29dc8fe810288a58857879e2deed88280e65a319770b34930ecc0278d6"
+    },
+    {
+      "path": "collab.md",
+      "title": "Collab & streaming",
+      "url": "https://omp.sh/docs/collab.md",
+      "section": [
+        "Agents & collaboration"
+      ],
+      "source": "https://omp.sh/docs/collab.md",
+      "converted_from_html": false,
+      "sha256": "fc376b38d1c79b49c6eb8997f1bd9b3f90457a2992db9ce3cf37bb4db2f36901"
+    },
+    {
+      "path": "approvals.md",
+      "title": "Tool approvals",
+      "url": "https://omp.sh/docs/approvals.md",
+      "section": [
+        "Safety & privacy"
+      ],
+      "source": "https://omp.sh/docs/approvals.md",
+      "converted_from_html": false,
+      "sha256": "ef2602f29d576a1bb1d8c231b792b25d134f60a196b936ae2d89f35324641c36"
+    },
+    {
+      "path": "privacy.md",
+      "title": "What leaves your machine",
+      "url": "https://omp.sh/docs/privacy.md",
+      "section": [
+        "Safety & privacy"
+      ],
+      "source": "https://omp.sh/docs/privacy.md",
+      "converted_from_html": false,
+      "sha256": "b7b2c560dc474ee37433efe740f366f687ad1e5bd2e106361c4709bfc35ab019"
     },
     {
       "path": "secrets.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/secrets.md",
-      "sha256": "ad87feb9d362292b3e5fe4aae4a77ae542444e9cb384d3e6c8557233e8b0701b"
+      "title": "Credentials & secrets",
+      "url": "https://omp.sh/docs/secrets.md",
+      "section": [
+        "Safety & privacy"
+      ],
+      "source": "https://omp.sh/docs/secrets.md",
+      "converted_from_html": false,
+      "sha256": "e6d1649cf32c8b7bfed27ae9f241afcd296cea32ac31c3b7b9360016dee09620"
     },
     {
-      "path": "session-operations-export-share-fork-resume.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/session-operations-export-share-fork-resume.md",
-      "sha256": "ca10496c53bd36f80d530a8a58d9d22216e263dfa2a4bc0ca37fac6fe184e56e"
-    },
-    {
-      "path": "session-switching-and-recent-listing.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/session-switching-and-recent-listing.md",
-      "sha256": "489b78fc3a36ae047531c5592e6d670240b3c7112dcf31f906a9a3b2da0ac7a2"
-    },
-    {
-      "path": "session-tree-plan.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/session-tree-plan.md",
-      "sha256": "954ab389c2c6c8e404006a39ed3911b01e372a7d9d2cf82c0b5ddd43ecc9f584"
-    },
-    {
-      "path": "session.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/session.md",
-      "sha256": "3939a9eba0a91c324750091a98a29053e2601c98c6a9f66497bafe757dba18ce"
+      "path": "security.md",
+      "title": "Security scans",
+      "url": "https://omp.sh/docs/security.md",
+      "section": [
+        "Safety & privacy"
+      ],
+      "source": "https://omp.sh/docs/security.md",
+      "converted_from_html": false,
+      "sha256": "ca592d9dbebef9e820bc214f115bf027da3504452ebed8f964c0eb522289cd5f"
     },
     {
       "path": "settings.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/settings.md",
-      "sha256": "a80f7a0c2c1155a1285640ecda02b907affa051af445175ac818a9893a923897"
+      "title": "Settings",
+      "url": "https://omp.sh/docs/settings.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/settings.md",
+      "converted_from_html": false,
+      "sha256": "610fb76f03866762c61250a63b1c4b664808436f1f98053ceff25903c655e41d"
     },
     {
-      "path": "skills/authoring-extensions.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/authoring-extensions.md",
-      "sha256": "f29c84d57a31e8af1bf2e2ea2d9565b5a70ac1628b3edb1aba91d0ce1e9ae8e0"
+      "path": "extend.md",
+      "title": "Ways to extend omp",
+      "url": "https://omp.sh/docs/extend.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/extend.md",
+      "converted_from_html": false,
+      "sha256": "3243ea09d2d9fb72653eb8b550157798267584316c5f53adc138a5baa486215e"
     },
     {
-      "path": "skills/authoring-hooks.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/authoring-hooks.md",
-      "sha256": "7210ef85e1981154639315a1be3ea9535e2592f99b18dea44c51f386d80ce002"
-    },
-    {
-      "path": "skills/authoring-marketplaces.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/authoring-marketplaces.md",
-      "sha256": "8ada2974f7284079054e1c8776c14b4c289a882fa1e665fadb89a5d0a4fc31b8"
-    },
-    {
-      "path": "skills/examples/hello-extension/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/examples/hello-extension/README.md",
-      "sha256": "f699a46ed36f3118a2c18cca08b891700fd2ecee32745a898a9a2f2eb32f2048"
-    },
-    {
-      "path": "skills/examples/mini-marketplace/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/examples/mini-marketplace/README.md",
-      "sha256": "ab75678652feda7ef656e16bfee5e802c5fc42f536bf52478c81a461184ed64d"
-    },
-    {
-      "path": "skills/examples/safety-hook/README.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills/examples/safety-hook/README.md",
-      "sha256": "b1cb9fb45b2f7380dc6489371920d8adb07ec1473ce6769d74e40e9072326037"
+      "path": "context-files.md",
+      "title": "Context files",
+      "url": "https://omp.sh/docs/context-files.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/context-files.md",
+      "converted_from_html": false,
+      "sha256": "b2f6ea524a854315ddbb2e385cc85865de9911c76d79fa672b9fa109db2ce12a"
     },
     {
       "path": "skills.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/skills.md",
-      "sha256": "a95017b4b9d12526687b42fedc2355eb5ffc99e4e8413b54e628909055ff2205"
+      "title": "Skills",
+      "url": "https://omp.sh/docs/skills.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/skills.md",
+      "converted_from_html": false,
+      "sha256": "d0ff5c7ef0112d55c7dc6a23edbaa88fed1177c4854ba0a3a14b13aef7e151ac"
     },
     {
-      "path": "slash-command-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/slash-command-internals.md",
-      "sha256": "23b5068f9fba8632aee1dc2047199684b0517e5fd5dafc42187efeb822298247"
+      "path": "prompt-templates.md",
+      "title": "Prompt templates & keywords",
+      "url": "https://omp.sh/docs/prompt-templates.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/prompt-templates.md",
+      "converted_from_html": false,
+      "sha256": "c9fcac9bf0c29230806d1af3a58a9f458f498ba198fae87fcdeaf705a63fa2cc"
     },
     {
-      "path": "stream.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/stream.md",
-      "sha256": "b8669943ab5aedef202635185e7d90494f688fd52d67f9cef6bc0b48bd5963d5"
+      "path": "ttsr.md",
+      "title": "Stream rules",
+      "url": "https://omp.sh/docs/ttsr.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/ttsr.md",
+      "converted_from_html": false,
+      "sha256": "89209a8f29f536a3565d9aaead2dab8d7fec054c0da9905871ae6f0b1dd58418"
     },
     {
-      "path": "system-prompt-customization.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/system-prompt-customization.md",
-      "sha256": "775067e3034cecba8817b1120ab99065fdd71dff492da8eac1872884cf5d2538"
+      "path": "mcp.md",
+      "title": "MCP servers",
+      "url": "https://omp.sh/docs/mcp.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/mcp.md",
+      "converted_from_html": false,
+      "sha256": "239beb5a4aa1029f906fb487949bce415ee5ca7e979c9589a6cf7e95b7a58747"
     },
     {
-      "path": "task-agent-discovery.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/task-agent-discovery.md",
-      "sha256": "564d8b5b589357c181ed12c738fedc684724784bb89717c5e5e69ffd2be5aa2c"
+      "path": "plugins.md",
+      "title": "Plugins & marketplaces",
+      "url": "https://omp.sh/docs/plugins.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/plugins.md",
+      "converted_from_html": false,
+      "sha256": "b0528289adbdaaf228d3ac7aaece28b7a9645e604ea03c965cd73f0125443ba9"
     },
     {
-      "path": "theme.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/theme.md",
-      "sha256": "34b86a0459c72a1d468f219d0d2c506003ae6b0260c0546a47dc3ee3adc5e89d"
+      "path": "themes.md",
+      "title": "Themes & status line",
+      "url": "https://omp.sh/docs/themes.md",
+      "section": [
+        "Customize"
+      ],
+      "source": "https://omp.sh/docs/themes.md",
+      "converted_from_html": false,
+      "sha256": "977902e8ef165a97d72bc1bf4c9127df5e53726fa5d548536719982d87770961"
     },
     {
-      "path": "token-counting-for-foreign-models.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/token-counting-for-foreign-models.md",
-      "sha256": "8c6992d9254fb7cf3d13a8b3d8e039fd82d8abe28d3a13e4f174e3c9d446add1"
+      "path": "extension-authoring.md",
+      "title": "Authoring extensions",
+      "url": "https://omp.sh/docs/extension-authoring.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/extension-authoring.md",
+      "converted_from_html": false,
+      "sha256": "46535b5d6f36a3dd089d63774e7d73db1b94fa57bc679304779d85bf07b84dd6"
     },
     {
-      "path": "toolconv/anthropic.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/anthropic.md",
-      "sha256": "2ef18b943e7453fe711c4f3dad4f6acd3520babb577aeee6c3119f3cd808a26e"
+      "path": "subagent-authoring.md",
+      "title": "Authoring subagents",
+      "url": "https://omp.sh/docs/subagent-authoring.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/subagent-authoring.md",
+      "converted_from_html": false,
+      "sha256": "15bab9d25c19e7e7cb3a191ee94abbfd833de9d9554dbe4af513704393c82070"
     },
     {
-      "path": "toolconv/deepseek.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/deepseek.md",
-      "sha256": "c834fddddc4d14d2c6426bffbd81f02e05cf7ad0c877caba2b0764235c1ab31d"
+      "path": "mcp-authoring.md",
+      "title": "Authoring MCP servers",
+      "url": "https://omp.sh/docs/mcp-authoring.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/mcp-authoring.md",
+      "converted_from_html": false,
+      "sha256": "273c66abcd05945bc3cd5cd95184836f51d9bbf44a377b9d6f47157bd8c621ad"
     },
     {
-      "path": "toolconv/gemini.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/gemini.md",
-      "sha256": "1c0b1944c314b68a5ca839b68a61f408fe5dea4e7dfe8d0ba5ca7f906945e471"
+      "path": "headless.md",
+      "title": "Headless & CI",
+      "url": "https://omp.sh/docs/headless.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/headless.md",
+      "converted_from_html": false,
+      "sha256": "e41ff83bcdfaf62d1249839311b111e8997674b8015b80a05687b45e3943a71f"
     },
     {
-      "path": "toolconv/gemma.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/gemma.md",
-      "sha256": "336aa30ba5f6c7330a62237e98c31fe48d38d7c7e8591501fd2bc7fc6b368fbb"
+      "path": "sdk.md",
+      "title": "SDK",
+      "url": "https://omp.sh/docs/sdk.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/sdk.md",
+      "converted_from_html": false,
+      "sha256": "0661bdcdddcc29c302878c6f17de9f03ae70ce495ed207521c9d3701e5c136d5"
     },
     {
-      "path": "toolconv/glm-4.5.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/glm-4.5.md",
-      "sha256": "fb0d928438ecc6507a5ef13f86c6eae44cef5a175a6e7be96ec6005ac9d1d460"
+      "path": "rpc.md",
+      "title": "RPC",
+      "url": "https://omp.sh/docs/rpc.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/rpc.md",
+      "converted_from_html": false,
+      "sha256": "b76fc556185910b02220b311eadd04bb90f4273cc8e773491fb496bcbf662501"
     },
     {
-      "path": "toolconv/harmony.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/harmony.md",
-      "sha256": "530c63d6f30ddc72009a5362cf4f48fbc102f0e6a0de3fb44ab713ea30ce950d"
+      "path": "acp.md",
+      "title": "Editors (ACP)",
+      "url": "https://omp.sh/docs/acp.md",
+      "section": [
+        "Build & integrate"
+      ],
+      "source": "https://omp.sh/docs/acp.md",
+      "converted_from_html": false,
+      "sha256": "e241360c940d5d8ef8fd000ecf579f73049d68a19223dc9a62cb580a570c0aee"
     },
     {
-      "path": "toolconv/hermes.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/hermes.md",
-      "sha256": "a4c5b735df070d4cf06f0108c5cb17cf44f989844916db20ce86f6ba46e8fc3d"
+      "path": "cli.md",
+      "title": "CLI reference",
+      "url": "https://omp.sh/docs/cli.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/cli.md",
+      "converted_from_html": false,
+      "sha256": "a12bedf1e11f33c982aacc95f8c7535b1b262a9335039444288ff672ba9b979e"
     },
     {
-      "path": "toolconv/kimi-k2.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/kimi-k2.md",
-      "sha256": "fedd4165b918984fac6efba6ef95ee11a8acf65b613898434cb4bfc9cc4bdf45"
+      "path": "slash.md",
+      "title": "Slash commands",
+      "url": "https://omp.sh/docs/slash.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/slash.md",
+      "converted_from_html": false,
+      "sha256": "2d8e4478b23810fa997285e1547548f87bbdbbbeedf7d42b04dde57c734926a9"
     },
     {
-      "path": "toolconv/minimax.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/minimax.md",
-      "sha256": "6c1efa23028c175cb81964279701c02f3ad9e50199925f4092a555957f417895"
+      "path": "keybindings.md",
+      "title": "Keybindings",
+      "url": "https://omp.sh/docs/keybindings.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/keybindings.md",
+      "converted_from_html": false,
+      "sha256": "1e121cac0027b443e10b20cb5f52bc6c339cf12aedc115b64311fe2f4212052e"
     },
     {
-      "path": "toolconv/pi-native.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/pi-native.md",
-      "sha256": "d5301b7a97612e4c07d0cb204ebe748261055a7f22dc2686e1a5305a996ea8ba"
+      "path": "env.md",
+      "title": "Environment variables",
+      "url": "https://omp.sh/docs/env.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/env.md",
+      "converted_from_html": false,
+      "sha256": "3800f025d49aa9eeee047cd7780bea221e0e6fc61ddf678385c34fc6a79d01d7"
     },
     {
-      "path": "toolconv/qwen3.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/qwen3.md",
-      "sha256": "f7662db15fef822a57e27e7e19bde90868f8de6d4eb2412659f314cd04b6673d"
+      "path": "tools.md",
+      "title": "Built-in tools",
+      "url": "https://omp.sh/docs/tools.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/tools.md",
+      "converted_from_html": false,
+      "sha256": "545162b4d8095eb2c525f9068a56725e5a04140bf6e60d08ea3be66c04077921"
     },
     {
-      "path": "toolconv/xml.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/toolconv/xml.md",
-      "sha256": "18d4c30470aba5962a1c81573984176297044698fbfb1bac8a12fa3d19ae6235"
+      "path": "session-format.md",
+      "title": "Session format",
+      "url": "https://omp.sh/docs/session-format.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/session-format.md",
+      "converted_from_html": false,
+      "sha256": "9a44a8310ff31b45e95b9349a42307a70a314b3deeaf7589869904fad3f87dcc"
     },
     {
-      "path": "tools/ask.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/ask.md",
-      "sha256": "7364072791f6565596132faaabe9c0e069a1db681cd1727ffcd94620c3d69b3e"
-    },
-    {
-      "path": "tools/ast-edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/ast-edit.md",
-      "sha256": "4f84e9a584cd89f645e5cd6b6a7b221cf575021fa48717013d23a12db6462b1f"
-    },
-    {
-      "path": "tools/ast-grep.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/ast-grep.md",
-      "sha256": "06cc981881d4d035810f2de9f6ca7533cb4e2cdd85df3f62e3b85be8bda41404"
-    },
-    {
-      "path": "tools/bash.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/bash.md",
-      "sha256": "6bda3dbbf19625d2412eeef4bb417bbb64b686535de5e31d4dd5668332e0e0e8"
-    },
-    {
-      "path": "tools/browser.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/browser.md",
-      "sha256": "2821dc16c2a20e55b4587f540fba21e92a646613760a50c4f9c4a944bd21d964"
-    },
-    {
-      "path": "tools/checkpoint.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/checkpoint.md",
-      "sha256": "4fe517d9c9caf7d7b57bc7ec5682af7b7b835ee1f1197828f1869b45ce81ea5d"
-    },
-    {
-      "path": "tools/computer.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/computer.md",
-      "sha256": "159754363e7d024f49803981ebf15e7425f68fac9ac532605e6361f5430e5e9f"
-    },
-    {
-      "path": "tools/context-notes.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/context-notes.md",
-      "sha256": "680eceefe6d55d4059c4580bff227589b56083fe0707e21262e30b12af56b409"
-    },
-    {
-      "path": "tools/debug.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/debug.md",
-      "sha256": "43b93168172cc5369b1effe3b97949f0c5397832441f9f65ab86da73af529934"
-    },
-    {
-      "path": "tools/dsm.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/dsm.md",
-      "sha256": "6c3eb558471d6d6f0355ab7acface727b072d7fe4099e0489309a4015339ddde"
-    },
-    {
-      "path": "tools/edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/edit.md",
-      "sha256": "6bc22f0857e2d9e1a07681b49dc6753e868255788cf9d9b0f660cf8b57a984db"
-    },
-    {
-      "path": "tools/eval.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/eval.md",
-      "sha256": "ce32e367c34563c21e105a90222df54d8d9b7e52e079f57b10eebda2c09b88f2"
-    },
-    {
-      "path": "tools/find.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/find.md",
-      "sha256": "944aeb76e6301b788c87c9984b971317f51157ecfd1503d0943b81f433233bb1"
-    },
-    {
-      "path": "tools/generate_image.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/generate_image.md",
-      "sha256": "dec5cbeede3d28fd2b3ad6a686438b09b2dfdb0788c07da9f45c5a25808e8e10"
-    },
-    {
-      "path": "tools/github.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/github.md",
-      "sha256": "3e8c86e17a4fe6c1acd47fbcbe3038c222c14e6030c96c0ec5d9b3ad3a95fc66"
-    },
-    {
-      "path": "tools/gitlab.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/gitlab.md",
-      "sha256": "72b906fca50a81b2f8a0978a2de47140489ed00d867914cbb9eda635630320c6"
-    },
-    {
-      "path": "tools/glob.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/glob.md",
-      "sha256": "63a988faab366a250edb1978f7a70d9e91e0f82df1921dc872cc4cbd9a2d51b4"
-    },
-    {
-      "path": "tools/grep.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/grep.md",
-      "sha256": "a64e98cd30cac9add8dd326a019f498bae87a989ec12f8e34d133db6f8c8f9fe"
-    },
-    {
-      "path": "tools/learn.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/learn.md",
-      "sha256": "e53ae699fbd752dc084519d570c739319d513d5a8037bcc597bd58f8cfa7edf0"
-    },
-    {
-      "path": "tools/lsp.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/lsp.md",
-      "sha256": "139c026c768e8cd91eb01defaa725ad78cd1e3f030812616e4fa3cf268467f54"
-    },
-    {
-      "path": "tools/manage_skill.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/manage_skill.md",
-      "sha256": "b6504f07ce2afc4daf5f5a735ebcb4dbc2461a631da10eddfe42d07f34ad2952"
-    },
-    {
-      "path": "tools/memory_edit.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/memory_edit.md",
-      "sha256": "2ffff5e2f6458bda84ba327c515b3638e5effaaaee898fb0b424c0eab9a74bf3"
-    },
-    {
-      "path": "tools/new-context.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/new-context.md",
-      "sha256": "ef89e16178a4303bf008aea7fc22d4c487575215b752614a6dc00f45373baa6f"
-    },
-    {
-      "path": "tools/read.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/read.md",
-      "sha256": "b32a7a7286893856748b72a8c667e5b4748d131f8811741b0ab907464f9b5996"
-    },
-    {
-      "path": "tools/recall.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/recall.md",
-      "sha256": "4fc6f9683cac89283698774acca586771f1a592ce32c0a2339bcb493a3ce9546"
-    },
-    {
-      "path": "tools/reflect.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/reflect.md",
-      "sha256": "7fdfa31812bfd80718f63b71e9f8c56f0df3511c00fa57f2993768e457df62b3"
-    },
-    {
-      "path": "tools/retain.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/retain.md",
-      "sha256": "86b504dcf63182bbfe4348c6ada1f328ec54a925430b2e248a68ff4dbb68c6fc"
-    },
-    {
-      "path": "tools/rewind.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/rewind.md",
-      "sha256": "2241684a1820e7b7d73049215a9f678f57a87176d08edf32af637104c0800522"
-    },
-    {
-      "path": "tools/security_scan.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/security_scan.md",
-      "sha256": "77166193235cf7c985a4c66bd74639f3118b790ea20c8e6bcb9c98f093628cbc"
-    },
-    {
-      "path": "tools/task.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/task.md",
-      "sha256": "d7bf793d19840ba8a8c54342208fda65269c4c44fb2ccb012d4d0877c0853934"
-    },
-    {
-      "path": "tools/todo.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/todo.md",
-      "sha256": "fc06e4aaa564a56c12df6242b401b42878adc8c3487a66bc2752e4f75737e361"
-    },
-    {
-      "path": "tools/tts.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/tts.md",
-      "sha256": "f815d865a00bd1b2d3a01bc3435b59211e15736f9d3ed028663b90d654a39497"
-    },
-    {
-      "path": "tools/wait.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/wait.md",
-      "sha256": "65a8ec4d930a7c52f04e9ca6d9081f2693e43fdb236209eaab312482a191f452"
-    },
-    {
-      "path": "tools/web_search.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/web_search.md",
-      "sha256": "cf5f9492d7827163952d7dc00bae94ed66e93fe7b31af940b141daa832eee2bd"
-    },
-    {
-      "path": "tools/write.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tools/write.md",
-      "sha256": "8eb4e0ffb316f27fdfe9d1b8fd4be9978e3e2faae6ff3cb07353b83dfd714678"
-    },
-    {
-      "path": "tree.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tree.md",
-      "sha256": "7d7c8eabd4b5bf012fed22b5d213eabc645690244d029188002372339b727611"
-    },
-    {
-      "path": "ttsr-injection-lifecycle.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/ttsr-injection-lifecycle.md",
-      "sha256": "b51e42f377ea7cb566ee9195b8e5f64775a0adbedf523e524d1b525aeab86fe7"
-    },
-    {
-      "path": "tui-core-renderer.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tui-core-renderer.md",
-      "sha256": "4e7f00fe8edf209a9e2f4af2a7923939aeef25e3a8ee600986652524fd160420"
-    },
-    {
-      "path": "tui-runtime-internals.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tui-runtime-internals.md",
-      "sha256": "3fe9a44c780a92d39d212591e195bfb9ea3bc78b891efc27f29c6bd9728281de"
-    },
-    {
-      "path": "tui.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/tui.md",
-      "sha256": "ea848540c502c4375bb05460c46a3e0546beb136b6ccc4540883cef091520262"
-    },
-    {
-      "path": "user-facing-packages.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/user-facing-packages.md",
-      "sha256": "dc8a76614b0dd2b22038480a387decf6cff3f62e7493da515f387ad25c00e5e9"
-    },
-    {
-      "path": "vibe-mode.md",
-      "url": "https://github.com/can1357/oh-my-pi/blob/05c04a3d158dcfc3890d304e160d88a489c39890/docs/vibe-mode.md",
-      "sha256": "b3f02a25bb09990f696f36b37be69a32b480c32ac8a530be395c4480c6f34ae1"
+      "path": "troubleshooting.md",
+      "title": "Troubleshooting",
+      "url": "https://omp.sh/docs/troubleshooting.md",
+      "section": [
+        "Reference & help"
+      ],
+      "source": "https://omp.sh/docs/troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "24ad55ec70a8c9c4b37bc062f821f4ca4f17017bacebf200f9b303331d76126a"
     }
   ]
 }

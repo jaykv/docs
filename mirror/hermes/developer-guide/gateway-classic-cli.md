@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Classic gateway client (initial migration)](#classic-gateway-client-initial-migration)
+# Classic gateway client (initial migration)
 
 Normal `hermes --cli`, `hermes chat`, `hermes chat -q '…' -Q`, and top-level
 `hermes -z '…'` use the gateway authority. Direct `cli.main` chat launches also
@@ -52,7 +52,7 @@ gateway crash (clear it with `hermes sessions discard <id> --yes`), and 130 for 
 keyboard detach. A pending control does not imply cancellation. `-z` no longer
 implicitly bypasses approval policy.
 
-## [Launch options](#launch-options)
+## Launch options
 
 The gateway advertises its accepted creation parameters through `runtime.describe`
 (`session_create.parameters`, from `gateway.session_policy.CREATE_FIELDS`). The client
@@ -92,7 +92,7 @@ without `-Q` ends with main's `Resume this session with: hermes --resume <id>` b
 `--compact` is not a `hermes chat` option (argparse rejects it); a direct `cli.main`
 hand-off refuses it and names `display.compact`.
 
-## [Current parity limits — not full classic CLI parity](#current-parity-limits--not-full-classic-cli-parity)
+## Current parity limits — not full classic CLI parity
 
 Full legacy presentation, slash registry parity, interactive
 history editing, auto-reconnect, lost-ACK durable client journals, remote login

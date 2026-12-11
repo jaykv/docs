@@ -2,13 +2,13 @@
 
 Messaging PlatformsOther
 
-# [A2A (Agent-to-Agent)](#a2a-agent-to-agent)
+# A2A (Agent-to-Agent)
 
 [A2A](https://a2a-protocol.org) is the open Agent2Agent protocol (v1.0, stewarded by the Linux Foundation) for communication between independent AI agents. The Hermes A2A plugin works in **both directions**: your agent can call other A2A agents as tools, and other agents can send tasks to your Hermes over HTTP.
 
 It interoperates with any A2A-compliant peer — another Hermes, LangChain, CrewAI, Google ADK agents, or anything built on the official `a2a-sdk`.
 
-## [When to use A2A](#when-to-use-a2a)
+## When to use A2A
 
 - **Hermes ↔ Hermes across machines** — let your desktop agent hand tasks to a Hermes on a server, or vice versa, each with its own memory, tools, and credentials.
 - **Delegating to specialist agents** — a peer that advertises `web_search`/`research`/`coding` skills on its Agent Card can be discovered and called mid-conversation.
@@ -16,7 +16,7 @@ It interoperates with any A2A-compliant peer — another Hermes, LangChain, Crew
 
 When you want multiple agents on the **same machine**, prefer [delegation](/docs/user-guide/features/delegation) (in-process subagents) or the [kanban board](/docs/user-guide/features/kanban) (durable multi-agent work queue) — A2A is for crossing process/machine/framework boundaries.
 
-## [Enable](#enable)
+## Enable
 
 ```
 hermes gateway setup      # pick A2A
@@ -43,7 +43,7 @@ hermes tools enable a2a --platform a2a        # let inbound A2A tasks call peers
 
 The tools are available in every process type — CLI, TUI, gateway, and cron — without the inbound platform needing to be enabled.
 
-## [Outbound: calling other agents](#outbound-calling-other-agents)
+## Outbound: calling other agents
 
 With the `a2a` toolset enabled, the agent gets:
 
@@ -68,7 +68,7 @@ a2a_agents:
 
 Then just ask: *"Ask the researcher agent to summarize today's arXiv postings."* Direct URLs work too — `a2a_call` accepts any A2A endpoint.
 
-## [Inbound: being callable](#inbound-being-callable)
+## Inbound: being callable
 
 With the platform enabled, Hermes serves:
 
@@ -81,7 +81,7 @@ Inbound tasks are injected into a **live gateway session** — the same agent, m
 
 Interoperability is verified against the official Python `a2a-sdk` (card resolution, `SendMessage`, streaming).
 
-## [Forwarded agent sessions after the ownership cutover](#forwarded-profile-sessions-after-the-ownership-cutover)
+## Forwarded agent sessions after the ownership cutover
 
 Forwarding to another local agent now submits to that agent's gateway owner;
 there is no fallback `hermes chat` process writing its session database. New
@@ -110,7 +110,7 @@ configuration cannot recover information the old writer never stored. There is
 currently no supported migration command; do not retitle or edit database rows
 to bypass the ownership check.
 
-## [Security model](#security-model)
+## Security model
 
 Secure by default; every widening step is explicit:
 
@@ -123,7 +123,7 @@ Secure by default; every widening step is explicit:
 - **Anti-loop** — per-context turn caps stop two agents ping-ponging forever.
 - **Peer Agent Card signatures** (A2A v1.0 §8.4) — off until you set `A2A_TRUSTED_SIGNERS` to a JWKS of the public keys you trust. A peer card whose signature does not verify against one of them is refused by `a2a_discover`, `a2a_call` and `a2a_orchestrate`. An attacker who controls the card can also just drop its signature, so set `A2A_REQUIRE_CARD_SIGNATURE=true` to refuse unsigned or unfetchable cards too; without it an unsigned card is still accepted.
 
-## [Configuration reference](#configuration-reference)
+## Configuration reference
 
 | Env var | Default | Meaning |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ Secure by default; every widening step is explicit:
 
 Behind a reverse proxy or Kubernetes Service, set `A2A_PUBLIC_URL` (or rely on `X-Forwarded-Host`/`X-Forwarded-Proto`) so the Agent Card advertises a URL peers can actually call back.
 
-## [Quick test](#quick-test)
+## Quick test
 
 ```
 # From another machine / agent:
@@ -159,7 +159,7 @@ curl -X POST http://your-host:9900/ \
                  "parts":[{"text":"What tools do you have?"}]}}}'
 ```
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 - **Peers can't reach the card URL** — the card was advertising your bind address; set `A2A_PUBLIC_URL` to the externally routable URL.
 - **`401 Unauthorized`** — token mismatch; check `A2A_PEER_TOKENS`/`A2A_BEARER_TOKEN` on the server and the peer's `auth:` block. Every `A2A_PEER_TOKENS` entry must be `name:token`: a bare token is ignored, and a value with no `name:token` pair refuses every caller unless `A2A_BEARER_TOKEN` is also set (the gateway log has an ERROR saying which).

@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Streaming TTS](#streaming-tts)
+# Streaming TTS
 
 Hermes can stream TTS audio as it arrives from the provider, instead of waiting
 for the full audio before playing. This is used by voice mode (CLI/TUI live
@@ -11,7 +11,7 @@ conversation), the dashboard speak-stream WebSocket, and — via the gateway
 Voice replies start speaking after the first clause instead of after full
 generation + synthesis.
 
-## [Architecture](#architecture)
+## Architecture
 
 The streaming pipeline has four parts:
 
@@ -30,7 +30,7 @@ sync `text_to_speech_tool` path, so edge (the default) is conversational too.
 All spoken text is cleaned by `speech.synthesis.text_normalize.prepare_spoken_text`
 (one cleaner, all paths).
 
-## [How to pick a provider](#how-to-pick-a-provider)
+## How to pick a provider
 
 By default the dispatcher streams with the provider you already configured
 (`tts.provider`) when that provider has a chunked API — it never silently
@@ -54,7 +54,7 @@ tts:
     voice: Kore
 ```
 
-## [Capability matrix](#capability-matrix)
+## Capability matrix
 
 | Provider | Transport | Chunked PCM | Credentials |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ All credential lookups go through `resolve_provider_secret()`
 are capped at 16 MiB per sentence, mirroring the sync providers' bounded
 upstream-body invariant.
 
-## [Adding a new streaming provider](#adding-a-new-streaming-provider)
+## Adding a new streaming provider
 
 1. Subclass `StreamingTTSProvider` in `speech/synthesis/streaming.py`
 2. Set `sample_rate` (and `channels` / `sample_width` if not int16 mono)
@@ -83,7 +83,7 @@ The ABC enforces the contract; the registry makes the provider discoverable;
 the dispatcher (`stream_tts_to_speaker`) and the gateway consumer handle the
 sentence buffer, stop events, and audio sink for free.
 
-## [Plugin providers](#plugin-providers)
+## Plugin providers
 
 A plugin `TTSProvider` (registered with `ctx.register_tts_provider()`) joins this
 path without core changes. It sets `streams_pcm = True` and a positive
@@ -101,7 +101,7 @@ As with the built-in streamers, the speaker pipeline prefetches up to three
 sentences, so a plugin's `stream()` must tolerate concurrent calls (the sync
 path serializes `synthesize()`; this path does not).
 
-## [Gateway streaming (platform adapters)](#gateway-streaming-platform-adapters)
+## Gateway streaming (platform adapters)
 
 `gateway/streaming_tts_consumer.py` bridges agent deltas to an adapter's
 streaming-audio seam. Adapters opt in by overriding, on

@@ -2,13 +2,13 @@
 
 Getting Started
 
-# [Platform Support](#platform-support)
+# Platform Support
 
 Hermes Agent maintains support for many platforms and distribution methods, but we can't support every possible install method.
 
 ---
 
-## [Tier 1](#tier-1)
+## Tier 1
 
 We strive to never break installations and updates for these. Issues & regressions in Tier 1 are our first priority and take precedence over other platforms.
 
@@ -21,7 +21,7 @@ We strive to never break installations and updates for these. Issues & regressio
 
 ---
 
-## [Tier 2](#tier-2)
+## Tier 2
 
 These platforms are maintained in-tree only as a best effort.
 Releases may break them, and we can't promise we'll fix them promptly when they break.
@@ -33,7 +33,7 @@ PRs will be accepted to fix issues with them, but they will take precedence belo
 | **Nix** (macOS, Linux, NixOS) | [Nix flake and modules](/docs/getting-started/nix-setup) | Nix owns runtime installation and updates. |
 | **Android / [Termux](/docs/getting-started/termux)** (aarch64) | [Signed APT repository](/docs/getting-started/termux), then `pkg install hermes-agent` | Prerelease package with Python, Node, and TUI. Not built by default: only releases cut with `--with termux` (and `windows` and `macos-arm64`) update the APT channel. Run the gateway in a Termux session; Android can terminate background processes. |
 
-### [Build targets and support priority](#build-targets-and-support-priority)
+### Build targets and support priority
 
 Releases build the macOS desktop bundle (`Hermes Agent.app`) for **Apple Silicon
 (`arm64`) on macOS 13 Ventura or later** (`LSMinimumSystemVersion`
@@ -68,7 +68,7 @@ gating, default stable cuts leave Linux feeds unchanged. No release download
 page lists Linux AppImages yet, so [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2)
 remains the Linux installer.
 
-## [Unsupported](#unsupported)
+## Unsupported
 
 These platforms and distribution methods are **not** supported.
 We suggest that you migrate to a supported distribution method or platform.

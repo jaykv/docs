@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Migrate from OpenClaw](#migrate-from-openclaw)
+# Migrate from OpenClaw
 
 `hermes import-agent openclaw` imports your OpenClaw (or legacy Clawdbot/Moldbot) setup into Hermes. This guide covers exactly what gets migrated, the config key mappings, and what to verify after migration. Deciding between the two first? [Hermes Agent vs OpenClaw](https://hermesagent.com/compare/openclaw) compares licensing, models and hosting with sources.
 
@@ -16,7 +16,7 @@ tip
 
 If your OpenClaw setup was multi-provider, `hermes setup --portal` collapses it to one OAuth — 300+ models plus the Tool Gateway in a single login. See [Nous Portal](/docs/integrations/nous-portal).
 
-## [Quick start](#quick-start)
+## Quick start
 
 ```
 # Once per profile: the command comes from this plugin
@@ -36,7 +36,7 @@ The migration always shows a full preview of what will be imported before making
 
 Reads from `~/.openclaw/` by default. Legacy `~/.clawdbot/` or `~/.moltbot/` directories are detected automatically. Same for legacy config filenames (`clawdbot.json`, `moltbot.json`).
 
-## [Options](#options)
+## Options
 
 | Option | Description |
 | --- | --- |
@@ -50,9 +50,9 @@ Reads from `~/.openclaw/` by default. Legacy `~/.clawdbot/` or `~/.moltbot/` dir
 | `--skill-conflict <mode>` | `skip` (default), `overwrite`, or `rename`. |
 | `--yes` | Skip the confirmation prompt after preview. |
 
-## [What gets migrated](#what-gets-migrated)
+## What gets migrated
 
-### [Persona, memory, and instructions](#persona-memory-and-instructions)
+### Persona, memory, and instructions
 
 | What | OpenClaw source | Hermes destination | Notes |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Reads from `~/.openclaw/` by default. Legacy `~/.clawdbot/` or `~/.moltbot/` dir
 
 Workspace files are also checked at `workspace.default/` and `workspace-main/` as fallback paths (OpenClaw renamed `workspace/` to `workspace-main/` in recent versions, and uses `workspace-{agentId}` for multi-agent setups).
 
-### [Skills (4 sources)](#skills-4-sources)
+### Skills (4 sources)
 
 | Source | OpenClaw location | Hermes destination |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Workspace files are also checked at `workspace.default/` and `workspace-main/` a
 
 Skill conflicts are handled by `--skill-conflict`: `skip` leaves the existing Hermes skill, `overwrite` replaces it, `rename` creates a `-imported` copy.
 
-### [Model and provider configuration](#model-and-provider-configuration)
+### Model and provider configuration
 
 | What | OpenClaw config path | Hermes destination | Notes |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Skill conflicts are handled by `--skill-conflict`: `skip` leaves the existing He
 | Custom providers | `models.providers.*` | `config.yaml` → `custom_providers` (auto-migrated to the canonical `providers:` dict on the next `hermes update` config migration) | Maps `baseUrl`, `apiType`/`api` — handles both short ("openai", "anthropic") and hyphenated ("openai-completions", "anthropic-messages", "google-generative-ai") values |
 | Provider API keys | `models.providers.*.apiKey` | `~/.hermes/.env` | Requires `--migrate-secrets`. See [API key resolution](#api-key-resolution) below. |
 
-### [Agent behavior](#agent-behavior)
+### Agent behavior
 
 | What | OpenClaw config path | Hermes config path | Mapping |
 | --- | --- | --- | --- |
@@ -99,11 +99,11 @@ Skill conflicts are handled by `--skill-conflict`: `skip` leaves the existing He
 | Docker sandbox | `agents.defaults.sandbox.backend` | `terminal.backend` | "docker" → "docker" |
 | Docker image | `agents.defaults.sandbox.docker.image` | `terminal.docker_image` | Direct copy |
 
-### [Session lifetime](#session-lifetime)
+### Session lifetime
 
 Idle and daily reset timers are not imported: Hermes conversations persist until an explicit `/new` or `/reset`. Advanced session settings (identity links, thread bindings, maintenance, scope and send policy) remain archived for reference.
 
-### [MCP servers](#mcp-servers)
+### MCP servers
 
 | OpenClaw field | Hermes field | Notes |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Idle and daily reset timers are not imported: Hermes conversations persist until
 | `mcp.servers.*.tools.include` | `mcp_servers.*.tools.include` | Tool filtering |
 | `mcp.servers.*.tools.exclude` | `mcp_servers.*.tools.exclude` |  |
 
-### [TTS (text-to-speech)](#tts-text-to-speech)
+### TTS (text-to-speech)
 
 TTS settings are read from **two** OpenClaw config locations with this priority:
 
@@ -133,7 +133,7 @@ TTS settings are read from **two** OpenClaw config locations with this priority:
 | Edge TTS voice | `config.yaml` → `tts.edge.voice` (OpenClaw renamed "edge" to "microsoft" — both are recognized) |
 | TTS assets | `~/.hermes/tts/` (file copy) |
 
-### [Messaging platforms](#messaging-platforms)
+### Messaging platforms
 
 | Platform | OpenClaw config path | Hermes `.env` variable | Notes |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ TTS settings are read from **two** OpenClaw config locations with this priority:
 | Matrix | `channels.matrix.accessToken` or `.accounts.default.accessToken` | `MATRIX_ACCESS_TOKEN` | Uses `accessToken` (not `botToken`) |
 | Mattermost | `channels.mattermost.botToken` or `.accounts.default.botToken` | `MATTERMOST_BOT_TOKEN` |  |
 
-### [Other config](#other-config)
+### Other config
 
 | What | OpenClaw path | Hermes path | Notes |
 | --- | --- | --- | --- |
@@ -163,7 +163,7 @@ TTS settings are read from **two** OpenClaw config locations with this priority:
 | Gateway auth token | `gateway.auth.token` | `.env` → `HERMES_GATEWAY_TOKEN` | Requires `--migrate-secrets` |
 | Working directory | `agents.defaults.workspace` | `config.yaml` → `terminal.cwd` | Legacy migrations may still emit `MESSAGING_CWD` as a compatibility fallback |
 
-### [Archived (no direct Hermes equivalent)](#archived-no-direct-hermes-equivalent)
+### Archived (no direct Hermes equivalent)
 
 These are saved to `~/.hermes/migration/openclaw/<timestamp>/archive/` for manual review:
 
@@ -184,7 +184,7 @@ These are saved to `~/.hermes/migration/openclaw/<timestamp>/archive/` for manua
 | Channel bindings | `archive/bindings.json` | Manual setup per platform |
 | Complex channels | `archive/channels-deep-config.json` | Manual platform config |
 
-## [API key resolution](#api-key-resolution)
+## API key resolution
 
 When `--migrate-secrets` is enabled, API keys are collected from **four sources** in priority order:
 
@@ -195,13 +195,13 @@ When `--migrate-secrets` is enabled, API keys are collected from **four sources*
 
 Config values take priority. Each subsequent source fills any remaining gaps.
 
-### [Supported key targets](#supported-key-targets)
+### Supported key targets
 
 `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `ZAI_API_KEY`, `MINIMAX_API_KEY`, `ELEVENLABS_API_KEY`, `TELEGRAM_BOT_TOKEN`, `VOICE_TOOLS_OPENAI_KEY`
 
 Keys not in this allowlist are never copied.
 
-## [SecretRef handling](#secretref-handling)
+## SecretRef handling
 
 OpenClaw config values for tokens and API keys can be in three formats:
 
@@ -218,7 +218,7 @@ OpenClaw config values for tokens and API keys can be in three formats:
 
 The migration resolves all three formats. For env templates and SecretRef objects with `source: "env"`, it looks up the value in `~/.openclaw/.env` and the `openclaw.json` env sub-object. SecretRef objects with `source: "file"` or `source: "exec"` can't be resolved automatically — the migration warns about these, and those values must be added to Hermes manually via `hermes config set`.
 
-## [After migration](#after-migration)
+## After migration
 
 1. **Check the migration report** — printed on completion with counts of migrated, skipped, and conflicting items.
 2. **Review archived files** — anything in `~/.hermes/migration/openclaw/<timestamp>/archive/` needs manual attention.
@@ -229,25 +229,25 @@ The migration resolves all three formats. For env templates and SecretRef object
 7. **Re-pair WhatsApp** — WhatsApp uses QR code pairing (Baileys), not token migration. Run `hermes whatsapp` to pair.
 8. **Archive cleanup** — after confirming everything works, run `hermes claw cleanup` to rename leftover OpenClaw directories to `.pre-migration/` (prevents state confusion).
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### ["OpenClaw directory not found"](#openclaw-directory-not-found)
+### "OpenClaw directory not found"
 
 The migration checks `~/.openclaw/`, then `~/.clawdbot/`, then `~/.moltbot/`. If your installation is elsewhere, use `--source /path/to/your/openclaw`.
 
-### ["No provider API keys found"](#no-provider-api-keys-found)
+### "No provider API keys found"
 
 Keys might be stored in several places depending on your OpenClaw version: inline in `openclaw.json` under `models.providers.*.apiKey`, in `~/.openclaw/.env`, in the `openclaw.json` `"env"` sub-object, or in `agents/main/agent/auth-profiles.json`. The migration checks all four. If keys use `source: "file"` or `source: "exec"` SecretRefs, they can't be resolved automatically — add them via `hermes config set`.
 
-### [Skills not appearing after migration](#skills-not-appearing-after-migration)
+### Skills not appearing after migration
 
 Imported skills land in `~/.hermes/skills/openclaw-imports/`. Start a new session for them to take effect, or run `/skills` to verify they're loaded.
 
-### [TTS voice not migrated](#tts-voice-not-migrated)
+### TTS voice not migrated
 
 OpenClaw stores TTS settings in two places: `messages.tts.providers.*` and the top-level `talk` config. The migration checks both. If your voice ID was set via the OpenClaw UI (stored in a different path), you may need to set it manually: `hermes config set tts.elevenlabs.voice_id YOUR_VOICE_ID`.
 
-## [Upgrading from a version with `hermes claw` built in](#upgrading-from-a-version-with-hermes-claw-built-in)
+## Upgrading from a version with `hermes claw` built in
 
 OpenClaw migration used to ship inside Hermes core as `hermes claw migrate` and the optional `openclaw-migration` skill. Both moved into the `agent-importers` plugin, with the same flags and the same secrets rule (keys come over only with `--migrate-secrets`). Running `hermes claw` without the plugin prints the install command, and a fresh `hermes setup` that finds `~/.openclaw` offers to install it. The guided migration skill comes with the plugin as `agent-importers:openclaw-migration`. The old `official/migration/openclaw-migration` optional skill is gone. Nothing changes for an OpenClaw setup you have already migrated.
 

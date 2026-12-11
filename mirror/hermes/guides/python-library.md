@@ -2,13 +2,13 @@
 
 Guides & Tutorials
 
-# [Using Hermes as a Python Library](#using-hermes-as-a-python-library)
+# Using Hermes as a Python Library
 
 Hermes isn't just a CLI tool. You can import `AIAgent` directly and use it programmatically in your own Python scripts, web applications, or automation pipelines. This guide shows you how.
 
 ---
 
-## [Installation](#installation)
+## Installation
 
 Clone Hermes and prepare its source environment through PM. The Bash recipe is:
 
@@ -29,7 +29,7 @@ The same environment variables used by the CLI are required when using Hermes as
 
 ---
 
-## [Basic Usage](#basic-usage)
+## Basic Usage
 
 The simplest way to use Hermes is the `chat()` method — pass a message, get a string back:
 
@@ -52,7 +52,7 @@ Always set `quiet_mode=True` when embedding Hermes in your own code. Without it,
 
 ---
 
-## [Full Conversation Control](#full-conversation-control)
+## Full Conversation Control
 
 For more control over the conversation, use `run_conversation()` directly. It returns a dictionary with the full response, message history, and metadata:
 
@@ -89,7 +89,7 @@ result = agent.run_conversation(
 
 ---
 
-## [Configuring Tools](#configuring-tools)
+## Configuring Tools
 
 Control which toolsets the agent has access to using `enabled_toolsets` or `disabled_toolsets`:
 
@@ -115,7 +115,7 @@ Use `enabled_toolsets` when you want a minimal, locked-down agent (e.g., only we
 
 ---
 
-## [Multi-turn Conversations](#multi-turn-conversations)
+## Multi-turn Conversations
 
 Maintain conversation state across multiple turns by passing the message history back in:
 
@@ -141,7 +141,7 @@ The `conversation_history` parameter accepts the `messages` list from a previous
 
 ---
 
-## [Saving Trajectories](#saving-trajectories)
+## Saving Trajectories
 
 Enable trajectory saving to capture conversations in ShareGPT format — useful for generating training data or debugging:
 
@@ -160,7 +160,7 @@ Each conversation is appended as a single JSONL line, making it easy to collect 
 
 ---
 
-## [Custom System Prompts](#custom-system-prompts)
+## Custom System Prompts
 
 Use `ephemeral_system_prompt` to set a custom system prompt that guides the agent's behavior but is **not** saved to trajectory files (keeping your training data clean):
 
@@ -179,7 +179,7 @@ This is ideal for building specialized agents — a code reviewer, a documentati
 
 ---
 
-## [Batch Processing](#batch-processing)
+## Batch Processing
 
 For running many prompts in parallel, Hermes includes `batch_runner.py`. It manages concurrent `AIAgent` instances with proper resource isolation:
 
@@ -221,9 +221,9 @@ Always create a **new `AIAgent` instance per thread or task**. The agent maintai
 
 ---
 
-## [Integration Examples](#integration-examples)
+## Integration Examples
 
-### [FastAPI Endpoint](#fastapi-endpoint)
+### FastAPI Endpoint
 
 ```
 from fastapi import FastAPI
@@ -248,7 +248,7 @@ async def chat(request: ChatRequest):
     return {"response": response}
 ```
 
-### [Discord Bot](#discord-bot)
+### Discord Bot
 
 ```
 import discord
@@ -275,7 +275,7 @@ async def on_message(message):
 client.run("YOUR_DISCORD_TOKEN")
 ```
 
-### [CI/CD Pipeline Step](#cicd-pipeline-step)
+### CI/CD Pipeline Step
 
 ```
 #!/usr/bin/env python3
@@ -301,7 +301,7 @@ print(review)
 
 ---
 
-## [Key Constructor Parameters](#key-constructor-parameters)
+## Key Constructor Parameters
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -320,7 +320,7 @@ print(review)
 
 ---
 
-## [Important Notes](#important-notes)
+## Important Notes
 
 tip
 

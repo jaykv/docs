@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Delegation Provider Plugins](#delegation-provider-plugins)
+# Delegation Provider Plugins
 
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model,
 provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can
@@ -23,7 +23,7 @@ A configured backend that is not installed or reports unavailable **fails closed
 returns a tool error naming the backend and the fix, no child starts, and its schema parameters are
 absent. `/delegation` switches the backend (`agent.delegation_backends`, below).
 
-## [Skeleton](#skeleton)
+## Skeleton
 
 ```
 # ~/.hermes/plugins/delegation-tiers/__init__.py
@@ -78,7 +78,7 @@ delegation:
 hermes plugins enable delegation-tiers
 ```
 
-## [The interface](#the-interface)
+## The interface
 
 `DelegationProvider` (`agent/delegation_provider.py`) subclasses the shared `ProviderBase`. Every
 method receives `config`, the `delegation` section of the active agent's `config.yaml`: `dict(config)`
@@ -95,7 +95,7 @@ is the default route, and `self.settings(config)` is your backend's own block,
 | `is_available()` | no | No network calls. `False` fails delegation closed while your backend is selected: `delegate_task` returns a tool error naming it and the fix (`/delegation default`, or `hermes config set delegation.backend default`); it never switches to `default` on its own. |
 | `settings(config)` | inherited | `delegation.backends.<name>` as a mapping (empty when unset). Do not override. |
 
-### [Routes](#routes)
+### Routes
 
 A route is a dict with any of:
 
@@ -126,7 +126,7 @@ Unknown keys are dropped. On an agent route, `service_tier` and `reasoning_effor
 A non-agent route without `fallback_providers` of its own gets `delegation.fallback_providers`; return
 `"fallback_providers": []` to disable fallback for a route. An agent route keeps its agent's chain.
 
-### [Refusals are per task](#refusals-are-per-task)
+### Refusals are per task
 
 A `DelegationRouteError` from `route_task`, a parameter your backend did not declare, a value outside
 your parameter's `enum`, an unknown
@@ -136,7 +136,7 @@ your parameter's `enum`, an unknown
 the other tasks run. A background call lists refused entries under `refused` in its dispatch payload.
 The call is a tool error only when every task is refused.
 
-### [Result `route`](#result-route)
+### Result `route`
 
 Every result entry of a task routed by a non-default backend carries `route`: the backend, the label
 (when set), and what the child actually ran on, read off the child when its result is assembled:
@@ -149,7 +149,7 @@ Every result entry of a task routed by a non-default backend carries `route`: th
 `reasoning_effort` is `null` when the provider's default applies; `fallback_activated: true` is added
 when a fallback provider took over. The `default` backend's children leave the result entry unchanged.
 
-## [Picker metadata and switching backends](#picker-metadata-and-switching-backends)
+## Picker metadata and switching backends
 
 `display_name` and `summary` (one user-facing line; never shown to the model) label your backend in
 pickers such as `/delegation`. A plugin uses `ctx.delegation_backends` (same methods; `list_backends()` returns
@@ -184,20 +184,20 @@ session with /new.
 
 A parameter no installed backend declares is refused the same way, with "Resend it without ..." first.
 
-## [Prompt caching](#prompt-caching)
+## Prompt caching
 
 The `delegate_task` definition, including your parameters and description, is built once when a
 session's tool list is assembled. `task_parameters` and `description` must be deterministic for a
 given `config`: same config, same bytes. Never derive them from the clock, the network or anything
 that changes during a conversation.
 
-## [Process isolation](#process-isolation)
+## Process isolation
 
 Every argument and return value is plain JSON, so a provider runs unchanged under
 `plugins.isolation: host`: Hermes holds a proxy that subclasses `DelegationProvider` and every call
 runs in the plugin host process.
 
-## [Testing](#testing)
+## Testing
 
 Load the plugin through the real discovery path against a temporary `HERMES_HOME` whose
 `config.yaml` sets `plugins.enabled`, `delegation.backend` and `delegation.backends.<name>`, then assert on behaviour: the

@@ -2,11 +2,11 @@
 
 ReferenceCommand Reference
 
-# [Agent Commands Reference](#profile-commands-reference)
+# Agent Commands Reference
 
 This page covers all commands related to [Hermes agents](/docs/user-guide/profiles). For general CLI commands, see [CLI Commands Reference](/docs/reference/cli-commands).
 
-## [`hermes profile`](#hermes-profile)
+## `hermes profile`
 
 ```
 hermes profile <subcommand>
@@ -30,7 +30,7 @@ Top-level command for managing agents. Running `hermes profile` without a subcom
 | `update` | Re-pull a distribution-managed agent and re-apply its bundle. |
 | `info` | Show distribution metadata for an agent (origin URL, commit, last update). |
 
-## [`hermes profile list`](#hermes-profile-list)
+## `hermes profile list`
 
 ```
 hermes profile list
@@ -50,7 +50,7 @@ $ hermes profile list
 
 No options.
 
-## [`hermes profile use`](#hermes-profile-use)
+## `hermes profile use`
 
 ```
 hermes profile use <name>
@@ -69,7 +69,7 @@ hermes profile use work
 hermes profile use default
 ```
 
-## [`hermes profile create`](#hermes-profile-create)
+## `hermes profile create`
 
 ```
 hermes profile create <name> [options]
@@ -108,7 +108,7 @@ hermes profile create work2 --clone-from work
 hermes profile create work2-backup --clone-from work --clone-all
 ```
 
-## [`hermes profile describe`](#hermes-profile-describe)
+## `hermes profile describe`
 
 ```
 hermes profile describe [<name>] [options]
@@ -142,7 +142,7 @@ hermes profile describe researcher --auto
 hermes profile describe --all --auto
 ```
 
-## [`hermes profile delete`](#hermes-profile-delete)
+## `hermes profile delete`
 
 ```
 hermes profile delete <name> [options]
@@ -166,7 +166,7 @@ warning
 
 This permanently deletes the agent's entire directory including all config, memories, sessions, and skills. The `default` agent (`~/.hermes`) cannot be deleted — use `hermes uninstall` to remove everything.
 
-## [`hermes profile show`](#hermes-profile-show)
+## `hermes profile show`
 
 ```
 hermes profile show <name>
@@ -196,7 +196,7 @@ SOUL.md: exists
 Alias:   ~/.local/bin/work
 ```
 
-## [`hermes profile alias`](#hermes-profile-alias)
+## `hermes profile alias`
 
 ```
 hermes profile alias <name> [options]
@@ -223,7 +223,7 @@ hermes profile alias work --remove
 # Removes the wrapper script
 ```
 
-## [`hermes profile rename`](#hermes-profile-rename)
+## `hermes profile rename`
 
 ```
 hermes profile rename <old-name> <new-name>
@@ -256,7 +256,7 @@ live inside the agent directory is rekeyed to their new path as well, so it stay
 after the rename; `hermes profile migrate-identity` retries that step too if it was reported as
 failed.
 
-## [`hermes profile migrate-identity`](#hermes-profile-migrate-identity)
+## `hermes profile migrate-identity`
 
 ```
 hermes profile migrate-identity <old-name> <new-name>
@@ -284,7 +284,7 @@ hermes profile migrate-identity mybot assistant
 # ✓ Session/routing identity migrated: mybot → assistant
 ```
 
-## [`hermes profile purge-identity`](#hermes-profile-purge-identity)
+## `hermes profile purge-identity`
 
 ```
 hermes profile purge-identity <name>
@@ -318,7 +318,7 @@ hermes profile purge-identity mybot
 # ✓ Session/routing identity purged: mybot
 ```
 
-## [`hermes profile export`](#hermes-profile-export)
+## `hermes profile export`
 
 ```
 hermes profile export <name> [options]
@@ -344,7 +344,7 @@ hermes profile export work -o ./work-2026-03-29.tar.gz
 
 See [Export and import an agent file](/docs/user-guide/profile-distributions#export-and-import-a-profile-file) for exactly what lands in the archive and what to check before sending one to someone else.
 
-## [`hermes profile import`](#hermes-profile-import)
+## `hermes profile import`
 
 ```
 hermes profile import <archive> [options]
@@ -368,7 +368,7 @@ hermes profile import ./work-2026-03-29.tar.gz
 hermes profile import ./work-2026-03-29.tar.gz --name work-restored
 ```
 
-## [Distribution commands](#distribution-commands)
+## Distribution commands
 
 tip
 
@@ -390,7 +390,7 @@ info
 
 Two ways to share an agent, and they complement each other. `hermes profile export` / `import` (also `/export` and `/import` in chat) produce a **single file** — no repo, no manifest, and a desktop export carries your theme and layout too. Distribution (`install` / `update` / `info`) publishes an agent as a **git repo** so recipients can pull versioned updates later. Backup and restore is the export file's other job. See [Two ways to share an agent](/docs/user-guide/profile-distributions#two-ways-to-share-a-profile).
 
-### [`hermes profile install`](#hermes-profile-install)
+### `hermes profile install`
 
 ```
 hermes profile install <source> [--name <name>] [--alias] [--force] [--yes]
@@ -426,7 +426,7 @@ hermes profile install git@github.com:kyle/telemetry-distribution.git
 hermes profile install ./telemetry/
 ```
 
-### [`hermes profile update`](#hermes-profile-update)
+### `hermes profile update`
 
 ```
 hermes profile update <name> [--force-config] [--yes]
@@ -443,7 +443,7 @@ directory and re-run.
 `config.yaml` is preserved by default to keep your local overrides.
 Pass `--force-config` to reset it to the distribution's shipped config.
 
-### [`hermes profile info`](#hermes-profile-info)
+### `hermes profile info`
 
 ```
 hermes profile info <name>
@@ -461,7 +461,7 @@ needs before installing it, and for spotting "this agent was installed
 surface the source URL so you can tell at a glance which agents came
 from a git repo vs. were created locally.
 
-### [Private distributions](#private-distributions)
+### Private distributions
 
 A private git repository works as a distribution source with no extra
 configuration — the install shells out to your normal `git` binary, so
@@ -481,7 +481,7 @@ If a clone prompts for credentials interactively in your terminal during
 install, that prompt flows through. Set up your auth the way you'd
 normally use `git clone` against the same repo first, then install.
 
-### [Distribution manifest (`distribution.yaml`)](#distribution-manifest-distributionyaml)
+### Distribution manifest (`distribution.yaml`)
 
 Every distribution has a `distribution.yaml` at the root of its repository:
 
@@ -518,7 +518,7 @@ the distribution ships are replaced, and skills you added there stay. A skill
 the author later drops from the distribution is left in place on update, as
 with top-level `skills/`. If omitted, the defaults above apply.
 
-### [Publishing a distribution](#publishing-a-distribution)
+### Publishing a distribution
 
 Authoring a distribution is just a git push:
 
@@ -531,7 +531,7 @@ Authoring a distribution is just a git push:
 Use git tags for versioned releases — recipients who clone `HEAD` get your
 latest state, and you can always bump `version:` in the manifest.
 
-## [`hermes -p` / `hermes --profile`](#hermes--p--hermes---profile)
+## `hermes -p` / `hermes --profile`
 
 ```
 hermes -p <name> <command> [options]
@@ -553,7 +553,7 @@ hermes -p personal skills list
 hermes -p work config edit
 ```
 
-## [`hermes completion`](#hermes-completion)
+## `hermes completion`
 
 ```
 hermes completion <shell>
@@ -583,7 +583,7 @@ After installation, tab completion works for:
 - `hermes profile use <TAB>` — agent names
 - `hermes -p <TAB>` — agent names
 
-## [See also](#see-also)
+## See also
 
 - [Agents User Guide](/docs/user-guide/profiles)
 - [CLI Commands Reference](/docs/reference/cli-commands)

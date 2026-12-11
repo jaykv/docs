@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Submitting to the Plugin Catalog](#submitting-to-the-plugin-catalog)
+# Submitting to the Plugin Catalog
 
 The [plugin catalog](/docs/user-guide/features/plugin-catalog) is a human-reviewed
 directory of Hermes plugins. Being listed is the trust signal: users install a
@@ -14,7 +14,7 @@ The canonical copy of the admission rules is
 in the repository. The [rules section](#admission-rules) below mirrors it word
 for word, and a test fails the build if the two drift apart.
 
-## [Before you submit](#before-you-submit)
+## Before you submit
 
 - **A public repository.** The `repo` URL is an `https://` URL anyone can clone
   (GitHub or GitLab).
@@ -43,7 +43,7 @@ for word, and a test fails the build if the two drift apart.
   rules. Fix every failure before opening the PR, and read the warnings, since
   a reviewer will.
 
-## [Opening the PR](#opening-the-pr)
+## Opening the PR
 
 1. Add **one** file, `plugin-catalog/<name>.yaml`, to
    [`NousResearch/hermes-agent`](https://github.com/NousResearch/hermes-agent).
@@ -64,7 +64,7 @@ Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marke
 the same file. The README at the pinned commit renders there by default, and
 `screenshots:` fills the gallery. There is no separate listing to maintain.
 
-## [Admission rules](#admission-rules)
+## Admission rules
 
 1. **Human-merged gate.** Entries are added *only* via a PR to the
    `hermes-agent` repository, reviewed and merged by a maintainer. There is
@@ -262,7 +262,7 @@ the same file. The README at the pinned commit renders there by default, and
     markets, price tickers, safety and scam checks, and broadly adopted assets
     such as Bitcoin, Ethereum and Solana.
 
-## [Updating your entry](#updating-your-entry)
+## Updating your entry
 
 Pin updates (bumping `sha` to a newer commit) go through the same PR and review
 process. A reviewer reads the commit range you are adopting. Bump `version` in
@@ -277,7 +277,7 @@ out exactly the new pin.
 If a maintainer swept your plugin into the catalog and you want the entry
 changed or removed, open a PR on its file. Owners keep control of their entries.
 
-## [Delisting and removal](#delisting-and-removal)
+## Delisting and removal
 
 - **Delisting** deletes an entry's file: for plugins that are unmaintained,
   superseded, squatting a name, or no longer meet a rule. Users who already
@@ -296,7 +296,7 @@ changed or removed, open a PR on its file. Owners keep control of their entries.
   anything on that list, and installed copies stop updating and cannot be
   enabled.
 
-## [Asking for a hook](#asking-for-a-hook)
+## Asking for a hook
 
 If your plugin needs something the plugin surface doesn't offer, open an issue
 on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues)

@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Multiplexing Gateway](#multiplexing-gateway)
+# Multiplexing Gateway
 
 One gateway process can serve every agent in the install. The mode is on by
 default (`gateway.multiplex_profiles`, default `true`), and everything it
@@ -15,7 +15,7 @@ referenced from `agent/secret_scope.py` ("Workstream A"): what is isolated per
 agent, the mechanism that isolates it, and what deliberately stays
 process-global.
 
-## [Overview](#overview)
+## Overview
 
 Without multiplexing, one gateway process serves exactly one agent — its
 `.env`, sessions, skills, and platform adapters — and multi-agent installs
@@ -29,7 +29,7 @@ never observe agent B's state**. Secrets, homes, sessions, and adapter lanes
 are isolated per agent; anything that cannot yet be isolated fails closed or
 is documented as a known limitation at the end of this document.
 
-## [The mode flag](#the-mode-flag)
+## The mode flag
 
 - Config: `gateway.multiplex_profiles` (also accepted at top level). Parsed in
   `gateway/config.py` with precedence env > config > unset. `GatewayConfig`
@@ -81,7 +81,7 @@ is documented as a known limitation at the end of this document.
   instead of falling back to the launch agent's. "Whose is this?" with no
   answer is a fail-closed condition, never a borrow.
 
-## [Scope composition](#scope-composition)
+## Scope composition
 
 Every inbound event composes the same two context-local scopes before any
 agent-owned code runs:
@@ -116,7 +116,7 @@ Both scopes are `contextvars`, so they propagate into executor worker threads
 via `copy_context()` and unwind deterministically — nothing is written to
 `os.environ`, ever.
 
-### [One scope value](#one-scope-value)
+### One scope value
 
 The scope, the home override, the secret scope and the terminal policy are one
 immutable value, `hermes_scope.ScopeState`, in a single contextvar. The scope is
@@ -166,7 +166,7 @@ accepts only a policy owned by the bound agent. The code-health rule HX016 block
 through relative imports; existing ones migrate when their function is next
 edited.
 
-## [Workstream A: context-local secret scope](#workstream-a-context-local-secret-scope)
+## Workstream A: context-local secret scope
 
 `agent/secret_scope.py` exists because the obvious implementation — union all
 agent `.env` files into `os.environ` — leaks agent A's keys into agent
@@ -210,7 +210,7 @@ routed turn can reach: `${VAR}` / `${env:VAR}` references in an agent's
 `/pair` grant mirror) update the installed scope mapping instead of the
 process environment (`#88441`).
 
-## [The HERMES\_HOME override](#the-hermes_home-override)
+## The HERMES\_HOME override
 
 `hermes_constants.py` holds a context-local override consulted by
 `get_hermes_home()` before the `HERMES_HOME` env var. Everything that resolves
@@ -221,7 +221,7 @@ assets that must not follow the override. `hermes_home_key()` gives
 per-home registries a stable scope key. A one-shot warning (`#18594`) fires if
 agent-scoped code runs without the override where one is expected.
 
-## [Inbound routing](#inbound-routing)
+## Inbound routing
 
 `gateway.profile_routes` maps `(platform, user_id, guild_id, chat_id, thread_id)` to a
 agent; matching is conjunctive, most-specific-first, with parent-chain chat
@@ -230,7 +230,7 @@ matched route whose target is outside the served set is rejected (the event is
 dropped, not misdelivered). Full schema and matching rules:
 [Routing shared-bot chats to agents](/docs/user-guide/multi-profile-gateways#routing-shared-bot-chats-to-profiles-profile_routes).
 
-## [Serving selected agents](#serving-selected-profiles)
+## Serving selected agents
 
 `profiles_to_serve(multiplex, profile_allowlist)` in `hermes_cli/profiles.py`
 is the single chokepoint for which agents a multiplexer serves: default plus
@@ -240,7 +240,7 @@ cron ticking (`#69377`), `/p/<profile>/` HTTP admission, route eligibility,
 and the runtime status surface. An excluded agent stays installed and can
 still run its own standalone gateway.
 
-## [Per-agent persistence](#per-profile-persistence)
+## Per-agent persistence
 
 `SessionStore` binds no database handle at construction (`#88532`). Session
 DB handles are resolved at call time through the active HERMES\_HOME override —
@@ -248,7 +248,7 @@ one cached handle per resolved `profiles/<name>/state.db` — so sessions land
 in the owning agent's store even when the store object itself is shared.
 Pairing stores are constructed per served agent.
 
-## [Per-bot session lanes](#per-bot-session-lanes)
+## Per-bot session lanes
 
 Session keys are namespaced by agent (`agent:main` for default,
 `agent:<name>` for named agents). Every inbound event carries ONE frozen
@@ -275,7 +275,7 @@ one WARNING at the first seam it reaches, never keyed into `agent:main`. Copy a
 source with `session_identity.replace_source`, not `dataclasses.replace`, or the
 copy loses its transport and identity.
 
-## [Intake vs delivery: which bot acts on an event](#intake-vs-delivery-which-bot-acts-on-an-event)
+## Intake vs delivery: which bot acts on an event
 
 Two runner seams answer the two questions a multiplexed gateway keeps
 conflating (`gateway/authz_mixin.py`):
@@ -305,7 +305,7 @@ conflating (`gateway/authz_mixin.py`):
 Outside multiplexing there is one adapter per platform, so both seams return
 it. `tests/gateway/test_multiplex_transport_matrix.py` asserts every row.
 
-### [Restore, relay, callbacks and thread hops](#restore-relay-callbacks-and-thread-hops)
+### Restore, relay, callbacks and thread hops
 
 The routing entry persists `transport_profile` next to the key (and the
 `sessions.transport_profile` column in `state.db`), so after a restart a
@@ -329,7 +329,7 @@ key namespace) tells the connector which agent to stamp on the next
 the same agent. Deferred callbacks (`/model` picker) capture the routed home
 at command time and the gateway's executor hops copy the ContextVar scope.
 
-## [Control plane](#control-plane)
+## Control plane
 
 Desktop plugins reach the gateway only through the ws JSON-RPC door, so
 agent enumeration and configuration live in
@@ -338,7 +338,7 @@ agent enumeration and configuration live in
 `profiles.get_asset`. Reads and writes run under the target agent's
 HERMES\_HOME override. Asset writes are atomic, type- and size-capped.
 
-## [Failure modes](#failure-modes)
+## Failure modes
 
 - Fatal at startup: multiplex config errors and a secondary agent enabling a
   port-binding platform (`MultiplexConfigError`,
@@ -362,7 +362,7 @@ HERMES\_HOME override. Asset writes are atomic, type- and size-capped.
 - Fallback: an external `cron.provider` does not support multiplexing and
   falls back to the built-in ticker with a warning.
 
-## [Known limitations](#known-limitations)
+## Known limitations
 
 Process-global state that is not yet agent-scoped:
 
@@ -374,7 +374,7 @@ Process-global state that is not yet agent-scoped:
 | Provider/capability registries | Same hybrid overlay pattern (browser, image-gen, TTS, transcription, video-gen, web-search, secret sources). |
 | HTTP listener, relay ingress, process lock | One per process, owned by the default/active agent. Per-agent `runtime_status.json` is still written. |
 
-## [Non-goals](#non-goals)
+## Non-goals
 
 Multiplexing isolates *agents*; it does not authenticate or authorize *end
 users*. An agent is a configuration, not a person: the gateway trusts its
@@ -382,7 +382,7 @@ transport and its routing table to decide which agent an event belongs to.
 Request-level identity and per-user authorization above the agent layer are
 out of scope for this document.
 
-## [Related](#related)
+## Related
 
 - [Multi-agent gateways](/docs/user-guide/multi-profile-gateways) — user-facing guide, including `profile_routes`
   and the standalone one-gateway-per-agent alternative.

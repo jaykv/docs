@@ -2,7 +2,7 @@
 
 Integrations
 
-# [ACP Host Integration](#acp-host-integration)
+# ACP Host Integration
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -23,7 +23,7 @@ Hermes. ACP is a good fit when you want Hermes to keep its existing identity,
 provider setup, memory, skills, and tools while another application owns the
 conversation transport.
 
-## [What Hermes exposes in ACP mode](#what-hermes-exposes-in-acp-mode)
+## What Hermes exposes in ACP mode
 
 Hermes runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
 
@@ -57,7 +57,7 @@ agent:
 MCP servers that the editor sends with `session/new` are separate. The
 client asks for them per session, and they are always added.
 
-## [Editor-provided MCP servers](#editor-provided-mcp-servers)
+## Editor-provided MCP servers
 
 On gateways advertising `acp-session-mcp-v1`, editor `mcpServers` belong to the
 canonical session, not the ACP viewer process. The gateway uses separate registry
@@ -77,7 +77,7 @@ Missing credentials refuse execution; a changed specification or secret refuses
 reattachment rather than silently changing the session. Start a new session when
 changing the server configuration. Commands and paths run on the gateway host.
 
-## [Installation](#installation)
+## Installation
 
 Install Hermes normally, then add the ACP extra from the install checkout:
 
@@ -91,7 +91,7 @@ This installs the `agent-client-protocol` dependency and enables:
 - `hermes-acp`
 - `python -m acp_adapter`
 
-## [Launching the ACP server](#launching-the-acp-server)
+## Launching the ACP server
 
 Any of the following starts Hermes in ACP mode:
 
@@ -116,7 +116,7 @@ hermes acp --version
 hermes acp --check
 ```
 
-### [Browser tools (optional)](#browser-tools-optional)
+### Browser tools (optional)
 
 Browser tools (`browser_exec` and the CDP tools `browser_cdp`,
 `browser_dialog`, `browser_vault`) need a local Chromium, which isn't part of
@@ -136,9 +136,9 @@ What it does:
 
 The bootstrap is idempotent — re-running it is fast and skips work that's already done.
 
-## [Host setup](#host-setup)
+## Host setup
 
-### [Buzz channels (relay bridge)](#buzz-channels-relay-bridge)
+### Buzz channels (relay bridge)
 
 [Buzz](https://github.com/block/buzz) is a Nostr-based collaboration platform
 for people and agents. Its `buzz-acp` harness connects Buzz channels to any ACP
@@ -212,7 +212,7 @@ which Buzz users can prompt the agent (`buzz-acp` supports an owner-only
 respond gate via `BUZZ_ACP_AGENT_OWNER`), and grant membership only in channels
 where Hermes is expected to work.
 
-### [VS Code](#vs-code)
+### VS Code
 
 Install the [ACP Client](https://marketplace.visualstudio.com/items?itemName=formulahendry.acp-client) extension.
 
@@ -235,7 +235,7 @@ If you want to define Hermes manually, add it through VS Code settings under `ac
 }
 ```
 
-### [Zed](#zed)
+### Zed
 
 Configure Hermes as a custom agent server in Zed settings:
 
@@ -260,11 +260,11 @@ Prerequisites:
 
 - Configure Hermes provider credentials first with `hermes model`, or set them in `~/.hermes/.env` / `~/.hermes/config.yaml`.
 
-### [JetBrains](#jetbrains)
+### JetBrains
 
 Use an ACP-compatible plugin and point it at `hermes acp` or `hermes-acp`.
 
-### [Buzz Desktop](#buzz-desktop)
+### Buzz Desktop
 
 [Buzz](https://github.com/block/buzz) ships Hermes Agent as a preset runtime.
 With Hermes installed the normal way, Buzz discovers it automatically —
@@ -282,7 +282,7 @@ Recent installs write both `hermes` and `hermes-acp` launchers into
 older installs. As a manual fallback, configure Buzz's agent command as
 `hermes` with args `["acp"]`.
 
-#### [Model picker](#model-picker)
+#### Model picker
 
 Buzz Desktop (v0.5.1+) renders Hermes' full model menu in the agent's runtime
 settings. The list comes from Hermes itself over ACP: it shows every model
@@ -295,7 +295,7 @@ Entry IDs take the form `provider:model` (e.g. `openrouter:z-ai/glm-5.1`), or
 `config.yaml`. Picking a model applies to that agent's session; it does not
 change your Hermes-wide default — use `hermes model` for that.
 
-#### [Keep Buzz agents owner-only](#keep-buzz-agents-owner-only)
+#### Keep Buzz agents owner-only
 
 Buzz creates every agent with **Who can talk to this agent** set to `Owner only`.
 Leave it there when the runtime is Hermes.
@@ -320,7 +320,7 @@ toolsets, so name any plugin toolset you want gone in
 `!shutdown` from the owner stops the agent in any mode, and Buzz ignores that
 command from everyone else.
 
-## [Configuration and credentials](#configuration-and-credentials)
+## Configuration and credentials
 
 ACP mode uses the same Hermes configuration as the CLI:
 
@@ -331,7 +331,7 @@ ACP mode uses the same Hermes configuration as the CLI:
 
 Provider resolution uses Hermes' normal runtime resolver, so ACP inherits the currently configured provider and credentials. Hermes also advertises a terminal auth method (`--setup`) for first-run ACP clients; this opens Hermes' interactive model/provider setup.
 
-### [Service-tier picker](#service-tier-picker)
+### Service-tier picker
 
 ACP clients that render `configOptions` can select **Service tier** for a supported
 model route: **Normal**, **Fast**, **Auto**, **Cold**, and **Ultrafast** when its
@@ -344,7 +344,7 @@ while the same gateway session remains alive. Changes from another attached
 client update the ACP picker as well. See [the `/fast` reference](/docs/reference/slash-commands)
 for the bounded Auto and Cold modes.
 
-## [Host integration](#host-integration)
+## Host integration
 
 Older ACP hosts may still set this variable on the Hermes subprocess they
 spawn. It is not user configuration — do not set it by hand in `.env` or
@@ -366,7 +366,7 @@ to that canonical session (see
 [Editor-provided MCP servers](#editor-provided-mcp-servers)), whether or not
 the variable is set.
 
-## [Session behavior](#session-behavior)
+## Session behavior
 
 ACP sessions are tracked by the ACP adapter's in-memory session manager while the server is running.
 
@@ -389,11 +389,11 @@ row does not prove its client has disconnected. After closing the relevant edito
 sessions, inspect unwanted rows with `hermes sessions show <id>` and remove only
 confirmed unwanted sessions with `hermes sessions delete <id>`.
 
-## [Working directory behavior](#working-directory-behavior)
+## Working directory behavior
 
 ACP sessions bind the editor's cwd to the Hermes task ID so file and terminal tools run relative to the editor workspace, not the server process cwd.
 
-## [Approvals](#approvals)
+## Approvals
 
 Dangerous terminal commands can be routed back to the editor as approval prompts. ACP approval options are simpler than the CLI flow:
 
@@ -410,7 +410,7 @@ On timeout or error, the approval bridge denies the request. The wait is
 `approvals.timeout` from `config.yaml` (default 300 s), the same knob the CLI and
 gateway prompts use — raise it if your editor keeps approval cards open longer.
 
-### [Session-scoped edit auto-approval](#session-scoped-edit-auto-approval)
+### Session-scoped edit auto-approval
 
 ACP exposes a third tier between *allow once* and *allow always*: **Allow for session**. Picking it from the editor's permission prompt records the approval inside the current ACP session only — every subsequent matching command in that session goes through without prompting, but a new ACP session (or restarting the editor) resets the slate and re-prompts the first time.
 
@@ -425,9 +425,9 @@ ACP exposes a third tier between *allow once* and *allow always*: **Allow for se
 
 The ACP bridge maps these options onto Hermes' internal approval semantics — `allow_always` writes a permanent allowlist entry the same way the CLI does, while `allow_session` only affects the in-process approval cache for the current ACP session.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### [ACP agent does not appear in the editor](#acp-agent-does-not-appear-in-the-editor)
+### ACP agent does not appear in the editor
 
 Check:
 
@@ -435,7 +435,7 @@ Check:
 - Hermes is installed and on your PATH.
 - The ACP extra is installed (`cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['acp'], explicit=True)"`).
 
-### [ACP starts but immediately errors](#acp-starts-but-immediately-errors)
+### ACP starts but immediately errors
 
 Try these checks:
 
@@ -446,7 +446,7 @@ hermes doctor
 hermes status
 ```
 
-### [Missing credentials](#missing-credentials)
+### Missing credentials
 
 ACP mode uses Hermes' existing provider setup. Configure credentials with:
 
@@ -456,7 +456,7 @@ hermes model
 
 or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) can also trigger the interactive provider/model setup.
 
-## [See also](#see-also)
+## See also
 
 - [Buzz ACP harness](https://github.com/block/buzz/tree/main/crates/buzz-acp)
 - [ACP Internals](/docs/developer-guide/acp-internals)

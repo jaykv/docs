@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Public Subagent Lifecycle API](#public-subagent-lifecycle-api)
+# Public Subagent Lifecycle API
 
 Plugins can launch and supervise fresh Hermes child sessions without importing
 `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields.
@@ -71,7 +71,7 @@ timeouts are explicitly rejected until Hermes can
 support them without weakening isolation. Use `allowed_toolsets` to narrow a
 child; Hermes's existing unsafe-tool block remains enforced.
 
-## [Routing](#routing)
+## Routing
 
 Children follow the `delegation` config (`provider`, `model`, `base_url`,
 `api_key`, `api_mode`, `request_overrides`) exactly as `delegate_task` children do.

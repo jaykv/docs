@@ -2,7 +2,7 @@
 
 Getting Started
 
-# [Learning Path](#learning-path)
+# Learning Path
 
 Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automation, RL training, and more. This page helps you figure out where to start and what to read based on your experience level and what you're trying to accomplish.
 
@@ -14,13 +14,13 @@ First-time provider setup
 
 First-time users almost always want `hermes setup --portal` — one OAuth covers a model plus the four Tool Gateway tools (search/image/TTS/browser). See [Nous Portal](/docs/integrations/nous-portal).
 
-## [How to Use This Page](#how-to-use-this-page)
+## How to Use This Page
 
 - **Know your level?** Jump to the [experience-level table](#by-experience-level) and follow the reading order for your tier.
 - **Have a specific goal?** Skip to [By Use Case](#by-use-case) and find the scenario that matches.
 - **Just browsing?** Check the [Key Features](#key-features-at-a-glance) table for a quick overview of everything Hermes Agent can do.
 
-## [By Experience Level](#by-experience-level)
+## By Experience Level
 
 | Level | Goal | Recommended Reading | Time Estimate |
 | --- | --- | --- | --- |
@@ -28,11 +28,11 @@ First-time users almost always want `hermes setup --portal` — one OAuth covers
 | **Intermediate** | Set up messaging bots, use advanced features like memory, cron jobs, and skills | [Sessions](/docs/user-guide/sessions) → [Messaging](/docs/user-guide/messaging) → [Tools](/docs/user-guide/features/tools) → [Skills](/docs/user-guide/features/skills) → [Memory](/docs/user-guide/features/memory) → [Cron](/docs/user-guide/features/cron) | ~2–3 hours |
 | **Advanced** | Build custom tools, create skills, train models with RL, contribute to the project | [Architecture](/docs/developer-guide/architecture) → [Adding Tools](/docs/developer-guide/adding-tools) → [Creating Skills](/docs/developer-guide/creating-skills) → [Contributing](/docs/developer-guide/contributing) | ~4–6 hours |
 
-## [By Use Case](#by-use-case)
+## By Use Case
 
 Pick the scenario that matches what you want to do. Each one links you to the relevant docs in the order you should read them.
 
-### ["I want a CLI coding assistant"](#i-want-a-cli-coding-assistant)
+### "I want a CLI coding assistant"
 
 Use Hermes Agent as an interactive terminal assistant for writing, reviewing, and running code.
 
@@ -47,7 +47,7 @@ tip
 
 Pass files directly into your conversation with context files. Hermes Agent can read, edit, and run code in your projects.
 
-### ["I want a Telegram/Discord bot"](#i-want-a-telegramdiscord-bot)
+### "I want a Telegram/Discord bot"
 
 Deploy Hermes Agent as a bot on your favorite messaging platform.
 
@@ -65,7 +65,7 @@ For full project examples, see:
 - [Daily Briefing Bot](/docs/guides/daily-briefing-bot)
 - [Team Telegram Assistant](/docs/guides/team-telegram-assistant)
 
-### ["I want to automate tasks"](#i-want-to-automate-tasks)
+### "I want to automate tasks"
 
 Schedule recurring tasks, run batch jobs, or chain agent actions together.
 
@@ -79,7 +79,7 @@ tip
 
 Cron jobs let Hermes Agent run tasks on a schedule — daily summaries, periodic checks, automated reports — without you being present.
 
-### ["I want a team of specialist agents"](#i-want-a-team-of-specialist-bots)
+### "I want a team of specialist agents"
 
 Create named agents with their own model, memory, skills, routines, and chats, then bring them together in group chats or through `@mentions`.
 
@@ -89,7 +89,7 @@ Create named agents with their own model, memory, skills, routines, and chats, t
 4. [Cron Scheduling](/docs/user-guide/features/cron)
 5. [Multi-connection Desktop](/docs/user-guide/multi-connection-desktop)
 
-### ["I want to build custom tools/skills"](#i-want-to-build-custom-toolsskills)
+### "I want to build custom tools/skills"
 
 Extend Hermes Agent with your own tools and reusable skill packages.
 
@@ -107,7 +107,7 @@ tip
 For most custom tool creation, start with plugins. The [Adding Tools](/docs/developer-guide/adding-tools)
 page is for built-in Hermes core development, not the usual user/custom-tool path.
 
-### ["I want to train models"](#i-want-to-train-models)
+### "I want to train models"
 
 Use reinforcement learning to fine-tune model behavior with Hermes Agent's RL training pipeline (powered by [Atropos](https://github.com/NousResearch/atropos)).
 
@@ -121,7 +121,7 @@ tip
 
 RL training works best when you already understand the basics of how Hermes Agent handles conversations and tool calls. Run through the Beginner path first if you're new.
 
-### ["I want to use it as a Python library"](#i-want-to-use-it-as-a-python-library)
+### "I want to use it as a Python library"
 
 Integrate Hermes Agent into your own Python applications programmatically.
 
@@ -132,7 +132,7 @@ Integrate Hermes Agent into your own Python applications programmatically.
 5. [Tools](/docs/user-guide/features/tools)
 6. [Sessions](/docs/user-guide/sessions)
 
-## [Key Features at a Glance](#key-features-at-a-glance)
+## Key Features at a Glance
 
 Not sure what's available? Here's a quick directory of major features:
 
@@ -152,7 +152,7 @@ Not sure what's available? Here's a quick directory of major features:
 | **Batch Processing** | Process multiple inputs in bulk | [Batch Processing](/docs/user-guide/features/batch-processing) |
 | **Provider Routing** | Route requests across multiple LLM providers | [Provider Routing](/docs/user-guide/features/provider-routing) |
 
-## [What to Read Next](#what-to-read-next)
+## What to Read Next
 
 Based on where you are right now:
 

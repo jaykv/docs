@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Gateway Monitoring](#gateway-monitoring)
+# Gateway Monitoring
 
 Service health monitoring plus structured operational diagnostics for the
 Hermes gateway daemon, exported over OTLP/HTTP to an operator-configured
@@ -16,7 +16,7 @@ analytics, audit logs, or detailed execution traces. Run/model/tool trajectory
 capture is a separate plane served by Hermes's native NeMo Relay SDK
 integration and explicitly configured Relay subscribers or exporters.
 
-## [What gets exported](#what-gets-exported)
+## What gets exported
 
 | Signal | OTLP route | Content |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ hard-exits right after and the emitter is asynchronous, so the record would
 never leave; the next boot's `previous_exit` carries it. `memory_pressure`
 reads `unknown` when the heartbeat is older than 150 s.
 
-## [Enabling](#enabling)
+## Enabling
 
 ```
 # config.yaml
@@ -108,7 +108,7 @@ Works identically under systemd/launchd/s6 supervision, containers, tmux, or
 a plain `hermes gateway run`: the exporter lives in the gateway process, so
 no sidecar, agent, or collector is required on the host.
 
-## [Collecting into DataDog](#collecting-into-datadog)
+## Collecting into DataDog
 
 Run a customer-owned OpenTelemetry Collector and forward:
 
@@ -132,7 +132,7 @@ service:
 Point `monitoring.export.otlp.endpoint` at the collector. Alerts belong on
 `hermes.gateway.up`, `hermes.platform.up`, and `hermes.platform.degraded`.
 
-## [Generic fleet queries and alerts](#generic-fleet-queries-and-alerts)
+## Generic fleet queries and alerts
 
 The exact syntax depends on the customer's observability backend. The examples
 below use PromQL-style expressions and intentionally avoid vendor-specific
@@ -200,7 +200,7 @@ Keep alert thresholds and routing in deployment-owned configuration. Do not add
 job names, prompts, outputs, schedules, destinations, raw errors, agent names,
 or account identity merely to make a dashboard easier to read.
 
-## [Release-validation scenarios](#release-validation-scenarios)
+## Release-validation scenarios
 
 Before accepting a deployment, force and verify all five cases through the real
 collector and backend:
@@ -225,7 +225,7 @@ For every scenario, verify the signal and alert clear on recovery, other boxes
 remain unaffected, collector failure stays fail-open, and decoded metrics,
 spans, logs, and resource attributes remain content-free.
 
-## [Local smoke test (no Docker)](#local-smoke-test-no-docker)
+## Local smoke test (no Docker)
 
 ```
 # terminal 1: capture collector on :4318
@@ -240,7 +240,7 @@ python scripts/observability/gateway_health_export_probe.py \
 # exit 0 prints: {"requests": 6, "paths": ["/v1/logs", "/v1/metrics", "/v1/traces"]}
 ```
 
-## [Maintaining and extending this plane](#maintaining-and-extending-this-plane)
+## Maintaining and extending this plane
 
 This plane is a **fixed, enumerated, content-free vocabulary** by design. Adding
 a signal is not just "emit a new metric" — every new name and attribute must be
@@ -250,7 +250,7 @@ golden rule: **a new signal that is emitted but not declared in every layer
 looks like a code bug but is a vocabulary-registration bug — nothing errors, the
 signal just never arrives.**
 
-### [Content-free invariant (applies to every change)](#content-free-invariant-applies-to-every-change)
+### Content-free invariant (applies to every change)
 
 Before adding anything, confirm it cannot carry content. Numbers, booleans,
 ages, durations, monotonic counts, and one-way hashes are safe. **Never** add an
@@ -262,7 +262,7 @@ string attributes that could touch user input must pass through
 `redaction.redact_for_export` and be truncated (see `_span_attrs` in
 `agent/monitoring/otlp_exporter.py`).
 
-### [Adding a new gauge/metric](#adding-a-new-gaugemetric)
+### Adding a new gauge/metric
 
 1. Emit it in the snapshot builder (`agent/monitoring/gateway_health.py`
    `build_gateway_health_snapshot`, `cron_health.py` `build_cron_health_snapshot`,
@@ -282,7 +282,7 @@ string attributes that could touch user input must pass through
    correctly-emitted new metric never appears; call it out in the PR so the
    deploying operator updates their collector config.
 
-### [Adding a new subsystem (a new family of signals)](#adding-a-new-subsystem-a-new-family-of-signals)
+### Adding a new subsystem (a new family of signals)
 
 Mirror the cron pattern (`cron_health.py` + its wiring): put the read/projection
 logic in its own module, expose one `build_<subsystem>_health_snapshot()` that
@@ -292,7 +292,7 @@ Then do the "adding a metric" checklist for each new name, and the "adding an
 attribute" checklist for each new event attribute. Add a release-validation
 scenario below for the subsystem's failure mode.
 
-### [Extending the error-class / status / source / state vocabularies](#extending-the-error-class--status--source--state-vocabularies)
+### Extending the error-class / status / source / state vocabularies
 
 These are the closed enums that keep the plane bounded. Extend the SET, then the
 classifier, never one without the other:
@@ -310,7 +310,7 @@ must match on a stable keyword, not on message text that could vary; update the
 `hermes.error_class = ...` list in this file's alert section and the enum's unit
 test so the contract is asserted, not frozen as a count.
 
-### [Adding a content-free attribute to an existing event/span](#adding-a-content-free-attribute-to-an-existing-eventspan)
+### Adding a content-free attribute to an existing event/span
 
 Add the key to the emitter's per-kind `keep_by_kind` allowlist in
 `agent/monitoring/otlp_exporter.py::_span_attrs` (unlisted keys are dropped), run
@@ -318,7 +318,7 @@ it through redaction if it is ever string-shaped, and — as with metrics — if
 deployment's collector has a span-attribute `keep_keys(...)` allowlist, add the
 attribute there too or it is stripped in transit.
 
-### [Verify the whole chain, not just emission](#verify-the-whole-chain-not-just-emission)
+### Verify the whole chain, not just emission
 
 Emitting is necessary but not sufficient. Confirm the signal survives all the
 way to the backend, because the enums, the `metric_names` registration, the
@@ -336,7 +336,7 @@ Decode the captured OTLP payload and assert the new name/attribute is present
 AND that no content leaked. When a real collector sits in front, add its
 allowlist entries and re-verify against the backend, not just the local capture.
 
-## [Status reports to a deployment URL](#status-reports-to-a-deployment-url)
+## Status reports to a deployment URL
 
 Separate from the OTLP export above, and off unless the hosting deployment turns
 it on. A deployment that wants to know its gateway is alive without polling it
@@ -414,7 +414,7 @@ error text, paths or commit are sent.
 The contract and its test vectors are in `tests/fixtures/status_report/v1/`; the
 code is `gateway/status_report/`.
 
-## [Boundaries and roadmap](#boundaries-and-roadmap)
+## Boundaries and roadmap
 
 The `hermes monitoring` CLI intentionally exposes `status` only. This first
 release covers only Hermes Agent-owned service-health and operational-diagnostic

@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Tutorial: Build a GitHub PR Review Agent](#tutorial-build-a-github-pr-review-agent)
+# Tutorial: Build a GitHub PR Review Agent
 
 **The problem:** Your team opens PRs faster than you can review them. PRs sit for days waiting for eyeballs. Junior devs merge bugs because nobody had time to check. You spend your mornings catching up on diffs instead of building.
 
@@ -30,7 +30,7 @@ If you have a public endpoint available, check out [Automated GitHub PR Comments
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **Hermes Agent installed** — see the [Installation guide](/docs/getting-started/installation)
 - **Gateway running** for cron jobs:
@@ -58,7 +58,7 @@ Use `deliver: "local"` to save reviews to `~/.hermes/cron/output/`. Great for te
 
 ---
 
-## [Step 1: Verify the Setup](#step-1-verify-the-setup)
+## Step 1: Verify the Setup
 
 Make sure Hermes can access GitHub. Start a chat:
 
@@ -76,7 +76,7 @@ You should see a list of open PRs. If this works, you're ready.
 
 ---
 
-## [Step 2: Try a Manual Review](#step-2-try-a-manual-review)
+## Step 2: Try a Manual Review
 
 Still in the chat, ask Hermes to review a real PR:
 
@@ -97,7 +97,7 @@ If you're happy with the quality, time to automate it.
 
 ---
 
-## [Step 3: Create a Review Skill](#step-3-create-a-review-skill)
+## Step 3: Create a Review Skill
 
 A skill gives Hermes consistent review guidelines that persist across sessions and cron runs. Without one, review quality varies.
 
@@ -142,7 +142,7 @@ Verify it loaded — start `hermes` and you should see `code-review` in the skil
 
 ---
 
-## [Step 4: Teach It Your Conventions](#step-4-teach-it-your-conventions)
+## Step 4: Teach It Your Conventions
 
 This is what makes the reviewer actually useful. Start a session and teach Hermes your team's standards:
 
@@ -163,7 +163,7 @@ These memories persist forever — the reviewer will enforce your conventions wi
 
 ---
 
-## [Step 5: Create the Automated Cron Job](#step-5-create-the-automated-cron-job)
+## Step 5: Create the Automated Cron Job
 
 Now wire it all together. Create a cron job that runs every 2 hours:
 
@@ -200,7 +200,7 @@ Verify it's scheduled:
 hermes cron list
 ```
 
-### [Other useful schedules](#other-useful-schedules)
+### Other useful schedules
 
 | Schedule | When |
 | --- | --- |
@@ -211,7 +211,7 @@ hermes cron list
 
 ---
 
-## [Step 6: Run It On Demand](#step-6-run-it-on-demand)
+## Step 6: Run It On Demand
 
 Don't want to wait for the schedule? Trigger it manually:
 
@@ -227,9 +227,9 @@ Or from within a chat session:
 
 ---
 
-## [Going Further](#going-further)
+## Going Further
 
-### [Post Reviews Directly to GitHub](#post-reviews-directly-to-github)
+### Post Reviews Directly to GitHub
 
 Instead of delivering to Telegram, have the agent comment on the PR itself:
 
@@ -246,7 +246,7 @@ caution
 
 Make sure `gh` has a token with `repo` scope. Reviews are posted as whoever `gh` is authenticated as.
 
-### [Weekly PR Dashboard](#weekly-pr-dashboard)
+### Weekly PR Dashboard
 
 Create a Monday morning overview of all your repos:
 
@@ -268,38 +268,38 @@ Format as a clean summary." \
   --deliver telegram
 ```
 
-### [Multi-Repo Monitoring](#multi-repo-monitoring)
+### Multi-Repo Monitoring
 
 Scale up by adding more repos to the prompt. The agent processes them sequentially — no extra setup needed.
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### ["gh: command not found"](#gh-command-not-found)
+### "gh: command not found"
 
 The gateway runs in a minimal environment. Ensure `gh` is in the system PATH and restart the gateway.
 
-### [Reviews are too generic](#reviews-are-too-generic)
+### Reviews are too generic
 
 1. Add the `code-review` skill (Step 3)
 2. Teach Hermes your conventions via memory (Step 4)
 3. The more context it has about your stack, the better the reviews
 
-### [Cron job doesn't run](#cron-job-doesnt-run)
+### Cron job doesn't run
 
 ```
 hermes gateway status    # Is the gateway running?
 hermes cron list         # Is the job enabled?
 ```
 
-### [Rate limits](#rate-limits)
+### Rate limits
 
 GitHub allows 5,000 API requests/hour for authenticated users. Each PR review uses ~3-5 requests (list + diff + optional comments). Even reviewing 100 PRs/day stays well within limits.
 
 ---
 
-## [What's Next?](#whats-next)
+## What's Next?
 
 - **[Webhook-Based PR Reviews](/docs/guides/webhook-github-pr-review)** — get instant reviews when PRs are opened (requires a public endpoint)
 - **[Daily Briefing Bot](/docs/guides/daily-briefing-bot)** — combine PR reviews with your morning news digest

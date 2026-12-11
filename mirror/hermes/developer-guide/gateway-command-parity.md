@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Gateway command parity (local sessions)](#gateway-command-parity-local-sessions)
+# Gateway command parity (local sessions)
 
 Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gateway that owns
 the session. A slash command either runs in the client against a canonical verb

@@ -1,12 +1,12 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/google-workspace -->
 
-# [Google Workspace Skill](#google-workspace-skill)
+# Google Workspace Skill
 
 Gmail, Calendar, Drive, Contacts, Sheets, and Docs integration for Hermes. Uses OAuth2 with automatic token refresh. Prefers the [Google Workspace CLI (`gws`)](https://github.com/googleworkspace/cli) when available for broader coverage, and falls back to Google's Python client libraries otherwise.
 
 **Skill path:** `skills/productivity/google-workspace/`
 
-## [Setup](#setup)
+## Setup
 
 The setup is fully agent-driven — ask Hermes to set up Google Workspace and it walks you through each step. The flow:
 
@@ -19,9 +19,9 @@ Email-only users
 
 If you only need email (no Calendar/Drive/Sheets), use the **himalaya** skill instead — it works with a Gmail App Password and takes 2 minutes. No Google Cloud project needed.
 
-## [Gmail](#gmail)
+## Gmail
 
-### [Searching](#searching)
+### Searching
 
 ```
 $GAPI gmail search "is:unread" --max 10
@@ -31,7 +31,7 @@ $GAPI gmail search "has:attachment filename:pdf newer_than:7d"
 
 Returns JSON with `id`, `from`, `subject`, `date`, `snippet`, and `labels` for each message.
 
-### [Reading](#reading)
+### Reading
 
 ```
 $GAPI gmail get MESSAGE_ID
@@ -39,7 +39,7 @@ $GAPI gmail get MESSAGE_ID
 
 Returns the full message body as text (prefers plain text, falls back to HTML).
 
-### [Sending](#sending)
+### Sending
 
 ```
 # Basic send
@@ -58,7 +58,7 @@ $GAPI gmail send --to user@example.com --cc "team@example.com" \
   --subject "Update" --body "FYI"
 ```
 
-### [Custom From Header](#custom-from-header)
+### Custom From Header
 
 The `--from` flag lets you customize the sender display name on outgoing emails. This is useful when multiple agents share the same Gmail account but you want recipients to see different names:
 
@@ -83,7 +83,7 @@ $GAPI gmail reply MESSAGE_ID \
   --from '"Support Bot" <shared@company.com>' --body "We're on it"
 ```
 
-### [Replying](#replying)
+### Replying
 
 ```
 $GAPI gmail reply MESSAGE_ID --body "Thanks, that works for me."
@@ -91,7 +91,7 @@ $GAPI gmail reply MESSAGE_ID --body "Thanks, that works for me."
 
 Automatically threads the reply (sets `In-Reply-To` and `References` headers) and uses the original message's thread ID.
 
-### [Labels](#labels)
+### Labels
 
 ```
 # List all labels
@@ -102,7 +102,7 @@ $GAPI gmail modify MESSAGE_ID --add-labels LABEL_ID
 $GAPI gmail modify MESSAGE_ID --remove-labels UNREAD
 ```
 
-## [Calendar](#calendar)
+## Calendar
 
 ```
 # List events (defaults to next 7 days)
@@ -126,14 +126,14 @@ warning
 
 Calendar times **must** include a timezone offset (e.g. `-07:00`) or use UTC (`Z`). Bare datetimes like `2026-03-01T10:00:00` are ambiguous and will be treated as UTC.
 
-## [Drive](#drive)
+## Drive
 
 ```
 $GAPI drive search "quarterly report" --max 10
 $GAPI drive search "mimeType='application/pdf'" --raw-query --max 5
 ```
 
-## [Sheets](#sheets)
+## Sheets
 
 ```
 # Read a range
@@ -146,7 +146,7 @@ $GAPI sheets update SHEET_ID "Sheet1!A1:B2" --values '[["Name","Score"],["Alice"
 $GAPI sheets append SHEET_ID "Sheet1!A:C" --values '[["new","row","data"]]'
 ```
 
-## [Docs](#docs)
+## Docs
 
 ```
 $GAPI docs get DOC_ID
@@ -154,13 +154,13 @@ $GAPI docs get DOC_ID
 
 Returns the document title and full text content.
 
-## [Contacts](#contacts)
+## Contacts
 
 ```
 $GAPI contacts list --max 20
 ```
 
-## [Output Format](#output-format)
+## Output Format
 
 All commands return JSON. Key fields per service:
 
@@ -175,7 +175,7 @@ All commands return JSON. Key fields per service:
 | `contacts list` | `name`, `emails`, `phones` |
 | `sheets get` | 2D array of cell values |
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |

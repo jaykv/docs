@@ -2,14 +2,14 @@
 
 Developer GuideArchitecture
 
-# [Config Backend Seam](#config-backend-seam)
+# Config Backend Seam
 
 Every read, stat, existence check and write of an agent's user `config.yaml` goes through
 `hermes_cli/config_backend.py`. The backend is chosen once per process from
 `HERMES_CONFIG_BACKEND`, never from a config value: `file` is the default, and `remote` is
 [Remote Config](/docs/user-guide/remote-config) (`plugins/config_backends/remote/`).
 
-## [Helpers](#helpers)
+## Helpers
 
 | Helper | Use |
 | --- | --- |
@@ -46,7 +46,7 @@ Related keys that must change together (a model switch's `model.*` keys, the TUI
 toggle) go through `write_config_keys(path, {key: value, ...})`. A remote backend sends them
 as one CAS write, so a lock on any of them refuses all of them.
 
-## [Lints](#lints)
+## Lints
 
 - `scripts/check_config_yaml_writers.py` rejects a direct YAML dump of a config path.
 - `scripts/check_config_yaml_readers.py` rejects a direct `open` / `read_text` / `stat` /

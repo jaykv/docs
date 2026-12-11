@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [ACP Internals](#acp-internals)
+# ACP Internals
 
 The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server.
 
@@ -16,7 +16,7 @@ Key implementation files:
 - `acp_adapter/tools.py`
 - `acp_adapter/auth.py`
 
-## [Boot flow](#boot-flow)
+## Boot flow
 
 ```
 hermes acp / hermes-acp / python -m acp_adapter
@@ -30,7 +30,7 @@ hermes acp / hermes-acp / python -m acp_adapter
 
 Stdout is reserved for ACP JSON-RPC transport. Human-readable logs go to stderr.
 
-### [Gateway terminal projection](#gateway-terminal-projection)
+### Gateway terminal projection
 
 `acp_adapter/gateway_server.py` waits for the completion of the exact submitted
 admission. A cancelled admission returns `stopReason: cancelled`; a failed
@@ -41,9 +41,9 @@ message; actual partial assistant text remains visible. Terminal outcomes come
 from the gateway's structured execution result, not from assistant prose or a
 session-wide cancellation flag.
 
-## [Major components](#major-components)
+## Major components
 
-### [`HermesACPAgent`](#hermesacpagent)
+### `HermesACPAgent`
 
 `acp_adapter/server.py` implements the ACP agent protocol.
 
@@ -55,7 +55,7 @@ Responsibilities:
 - session model switching
 - wiring sync AIAgent callbacks into ACP async notifications
 
-### [`SessionManager`](#sessionmanager)
+### `SessionManager`
 
 `acp_adapter/session.py` tracks live ACP sessions.
 
@@ -78,7 +78,7 @@ The manager is thread-safe and supports:
 - cleanup
 - cwd updates
 
-### [Event bridge](#event-bridge)
+### Event bridge
 
 `acp_adapter/events.py` converts AIAgent callbacks into ACP `session_update` events.
 
@@ -100,7 +100,7 @@ Because `AIAgent` runs in a worker thread while ACP I/O lives on the main event 
 asyncio.run_coroutine_threadsafe(...)
 ```
 
-### [Permission bridge](#permission-bridge)
+### Permission bridge
 
 `acp_adapter/permissions.py` adapts dangerous terminal approval prompts into ACP permission requests.
 
@@ -112,7 +112,7 @@ Mapping:
 
 Timeouts and bridge failures deny by default.
 
-### [Tool rendering helpers](#tool-rendering-helpers)
+### Tool rendering helpers
 
 `acp_adapter/tools.py` maps Hermes tools to ACP tool kinds and builds editor-facing content.
 
@@ -123,7 +123,7 @@ Examples:
 - `read_file` / `search_files` -> text previews
 - large results -> truncated text blocks for UI safety
 
-## [Session lifecycle](#session-lifecycle)
+## Session lifecycle
 
 ```
 new_session(cwd)
@@ -150,7 +150,7 @@ durable transcript never ends on an open `user` row. Without it the next prompt 
 merged into the failed request and replayed. Context-overflow failures are exempt: their
 repair is session rotation, not another row.
 
-### [Cancelation](#cancelation)
+### Cancelation
 
 `cancel(session_id)`:
 
@@ -158,11 +158,11 @@ repair is session rotation, not another row.
 - calls `agent.interrupt()` when available
 - causes the prompt response to return `stop_reason="cancelled"`
 
-### [Forking](#forking)
+### Forking
 
 `fork_session()` deep-copies message history into a new live session, preserving conversation state while giving the fork its own session ID and cwd.
 
-## [Provider/auth behavior](#providerauth-behavior)
+## Provider/auth behavior
 
 ACP does not implement its own auth store.
 
@@ -173,13 +173,13 @@ Instead it reuses Hermes' runtime resolver:
 
 So ACP advertises and uses the currently configured Hermes provider/credentials. It also always advertises a terminal setup auth method (`hermes-setup`, args `--setup`) so first-run ACP clients can open Hermes' interactive model/provider configuration before starting a normal ACP session.
 
-## [Working directory binding](#working-directory-binding)
+## Working directory binding
 
 ACP sessions carry an editor cwd.
 
 The session manager binds that cwd to the ACP session ID via task-scoped terminal/file overrides, so file and terminal tools operate relative to the editor workspace.
 
-## [Duplicate same-name tool calls](#duplicate-same-name-tool-calls)
+## Duplicate same-name tool calls
 
 The event bridge tracks tool IDs FIFO per tool name, not just one ID per name. This is important for:
 
@@ -188,17 +188,17 @@ The event bridge tracks tool IDs FIFO per tool name, not just one ID per name. T
 
 Without FIFO queues, completion events would attach to the wrong tool invocation.
 
-## [Approval callback restoration](#approval-callback-restoration)
+## Approval callback restoration
 
 ACP temporarily installs an approval callback on the terminal tool during prompt execution, then restores the previous callback afterward. This avoids leaving ACP session-specific approval handlers installed globally forever.
 
-## [Current limitations](#current-limitations)
+## Current limitations
 
 - ACP sessions are persisted to the shared `~/.hermes/state.db` (through `persistence_assembly.open_persistence`) and transparently restored across process restarts; they appear in `session_search`
 - non-text prompt blocks are currently ignored for request text extraction
 - editor-specific UX varies by ACP client implementation
 
-## [Related files](#related-files)
+## Related files
 
 - `tests/acp_adapter/` — ACP test suite
 - `tools/toolsets.py` — `hermes-acp` toolset definition

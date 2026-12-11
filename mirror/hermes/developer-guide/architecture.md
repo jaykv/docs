@@ -2,11 +2,11 @@
 
 Developer GuideArchitecture
 
-# [Architecture](#architecture)
+# Architecture
 
 This page is the top-level map of Hermes Agent internals. Use it to orient yourself in the codebase, then dive into subsystem-specific docs for implementation details.
 
-## [System Overview](#system-overview)
+## System Overview
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -46,7 +46,7 @@ This page is the top-level map of Hermes Agent internals. Use it to orient yours
                                    └──────────────────────┘
 ```
 
-## [Directory Structure](#directory-structure)
+## Directory Structure
 
 ```
 hermes-agent/
@@ -140,9 +140,9 @@ hermes-agent/
 └── tests/                    # Pytest suite (~25,000 tests across ~1,250 files)
 ```
 
-## [Data Flow](#data-flow)
+## Data Flow
 
-### [CLI Session](#cli-session)
+### CLI Session
 
 ```
 User input → HermesCLI.process_input()
@@ -154,7 +154,7 @@ User input → HermesCLI.process_input()
     → final response → display → save to the session store
 ```
 
-### [Gateway Message](#gateway-message)
+### Gateway Message
 
 ```
 Platform event → Adapter.on_message() → MessageEvent
@@ -166,7 +166,7 @@ Platform event → Adapter.on_message() → MessageEvent
     → deliver response back through adapter
 ```
 
-### [Cron Job](#cron-job)
+### Cron Job
 
 ```
 Scheduler tick → load due jobs from jobs.json
@@ -177,7 +177,7 @@ Scheduler tick → load due jobs from jobs.json
   → update job state and next_run
 ```
 
-## [Recommended Reading Order](#recommended-reading-order)
+## Recommended Reading Order
 
 If you are new to the codebase:
 
@@ -192,15 +192,15 @@ If you are new to the codebase:
 9. **[Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)** — compression and caching
 10. **[ACP Internals](/docs/developer-guide/acp-internals)** — IDE integration
 
-## [Major Subsystems](#major-subsystems)
+## Major Subsystems
 
-### [Agent Loop](#agent-loop)
+### Agent Loop
 
 The synchronous orchestration engine (`AIAgent`, exposed by the `run_agent.py` facade; the loop lives in `agent/conversation_loop.py` and `agent/turn_*.py`). Handles provider selection, prompt construction, tool execution, retries, fallback, callbacks, compression, and persistence. Supports three API modes for different provider backends.
 
 → [Agent Loop Internals](/docs/developer-guide/agent-loop)
 
-### [Prompt System](#prompt-system)
+### Prompt System
 
 Prompt construction and maintenance across the conversation lifecycle:
 
@@ -210,55 +210,55 @@ Prompt construction and maintenance across the conversation lifecycle:
 
 → [Prompt Assembly](/docs/developer-guide/prompt-assembly), [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
 
-### [Provider Resolution](#provider-resolution)
+### Provider Resolution
 
 A shared runtime resolver used by CLI, gateway, cron, ACP, and auxiliary calls. Maps `(provider, model)` tuples to `(api_mode, api_key, base_url)`. Handles 18+ providers, OAuth flows, credential pools, and alias resolution.
 
 → [Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 
-### [Tool System](#tool-system)
+### Tool System
 
 Central tool registry (`tools/registry.py`) with 70+ registered tools across ~28 toolsets. Each tool file self-registers at import time. The registry handles schema collection, dispatch, availability checking, and error wrapping. Terminal tools support 6 built-in backends (local, Docker, SSH, Daytona, Modal, Vercel Sandbox) plus plugin backends (e.g. Singularity).
 
 → [Tools Runtime](/docs/developer-guide/tools-runtime)
 
-### [Session Persistence](#session-persistence)
+### Session Persistence
 
 SQLite-based session storage with FTS5 full-text search. Sessions have lineage tracking (parent/child across compressions), per-platform isolation, and atomic writes with contention handling.
 
 → [Session Storage](/docs/developer-guide/session-storage)
 
-### [Messaging Gateway](#messaging-gateway)
+### Messaging Gateway
 
 Long-running process with 25+ platform adapters (built-in + bundled plugins), unified session routing, user authorization (allowlists + DM pairing), slash command dispatch, hook system, cron ticking, and background maintenance.
 
 → [Gateway Internals](/docs/developer-guide/gateway-internals)
 
-### [Plugin System](#plugin-system)
+### Plugin System
 
 Three discovery sources: `~/.hermes/plugins/` (user), `.hermes/plugins/` (project), and pip entry points. Plugins register tools, hooks, and CLI commands through a context API. Two specialized plugin types exist: memory providers (`plugins/memory/`) and context engines (`plugins/context_engine/`). Both are single-select — only one of each can be active at a time, configured via `hermes plugins` or `config.yaml`.
 
 → [Plugin Guide](/docs/developer-guide/plugins), [Memory Provider Plugin](/docs/developer-guide/memory-provider-plugin)
 
-### [Cron](#cron)
+### Cron
 
 First-class agent tasks (not shell tasks). Jobs store in JSON, support multiple schedule formats, can attach skills and scripts, and deliver to any platform.
 
 → [Cron Internals](/docs/developer-guide/cron-internals)
 
-### [ACP Integration](#acp-integration)
+### ACP Integration
 
 Exposes Hermes as an editor-native agent over stdio/JSON-RPC for VS Code, Zed, and JetBrains.
 
 → [ACP Internals](/docs/developer-guide/acp-internals)
 
-### [Trajectories](#trajectories)
+### Trajectories
 
 Generates ShareGPT-format trajectories from agent sessions for training data generation.
 
 → [Trajectories & Training Format](/docs/developer-guide/trajectory-format)
 
-## [Design Principles](#design-principles)
+## Design Principles
 
 | Principle | What it means in practice |
 | --- | --- |
@@ -269,7 +269,7 @@ Generates ShareGPT-format trajectories from agent sessions for training data gen
 | **Loose coupling** | Optional subsystems (MCP, plugins, memory providers, RL environments) use registry patterns and check\_fn gating, not hard dependencies. |
 | **Agent isolation** | Each agent (`hermes -p <name>`) gets its own HERMES\_HOME, config, memory, sessions, and gateway PID. Multiple agents run concurrently. |
 
-## [File Dependency Chain](#file-dependency-chain)
+## File Dependency Chain
 
 ```
 tools/registry.py  (no deps — imported by all tool files)

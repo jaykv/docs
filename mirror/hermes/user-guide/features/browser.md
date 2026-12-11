@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Browser Automation](#browser-automation)
+# Browser Automation
 
 The `browser` toolset gives the agent a real web browser. One tool does the
 driving — **`browser_exec`**, which runs model-written Python against the
@@ -29,7 +29,7 @@ tip
 
 For simple information retrieval, prefer `web_search` or `web_extract` — they are faster and cheaper. Use the browser when the agent needs to **interact** with a page (click buttons, fill forms, handle dynamic content).
 
-## [How `browser_exec` works](#how-browser_exec-works)
+## How `browser_exec` works
 
 Each call sends a block of Python (`code`) that runs with browser helpers
 already imported; whatever the code prints comes back as the result. The
@@ -90,7 +90,7 @@ The driver is [browser-harness](https://github.com/browser-use/browser-use), the
 engine of the Browser Use CLI. It is a regular Python dependency of Hermes, so
 every install — the Desktop app included — ships it with no separate download.
 
-## [Local Chromium (default)](#local-chromium-default)
+## Local Chromium (default)
 
 With no cloud provider, `/browser connect` endpoint or real-profile toggle
 configured, Hermes starts a Chromium for the session itself and points
@@ -158,7 +158,7 @@ browser:
 then shares that one profile directory. Leave it empty for isolated, throwaway
 browsing.
 
-### [Headed mode (visible browser window)](#headed-mode-visible-browser-window)
+### Headed mode (visible browser window)
 
 ```
 browser:
@@ -178,7 +178,7 @@ them close on shutdown. On a display-less host (servers, CI) the browser always
 runs headless. Headed mode only affects local browsers — cloud sessions are
 unaffected.
 
-## [Cloud browsers](#cloud-browsers)
+## Cloud browsers
 
 Nous Subscribers
 
@@ -187,7 +187,7 @@ If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, 
 Pick a provider in `hermes tools` → Browser Automation. `browser_exec` then
 drives that provider's browser exactly as it drives local Chromium.
 
-### [Browser Use cloud](#browser-use-cloud)
+### Browser Use cloud
 
 ```
 # Add to ~/.hermes/.env
@@ -196,7 +196,7 @@ BROWSER_USE_API_KEY=***
 
 Get your API key at [browser-use.com](https://browser-use.com). Browser Use Cloud runs managed Chromium with [stealth](https://docs.browser-use.com/cloud/browser/stealth) and [residential proxies](https://docs.browser-use.com/cloud/browser/proxies) enabled by default, includes CAPTCHA solving, and supports [persistent profiles](https://docs.browser-use.com/cloud/guides/authentication) for cookies, localStorage, and saved passwords.
 
-### [Browserbase](#browserbase)
+### Browserbase
 
 ```
 # Add to ~/.hermes/.env
@@ -231,7 +231,7 @@ Browserbase stealth features:
 
 If paid features aren't available on your plan, Hermes automatically falls back — first disabling `keepAlive`, then proxies — so browsing still works on free plans.
 
-### [Firecrawl](#firecrawl)
+### Firecrawl
 
 ```
 # Add to ~/.hermes/.env
@@ -253,7 +253,7 @@ The `.env` keys above supply **credentials only**. The active browser is chosen 
 Cloud sessions consume provider credits. Hermes releases them when the
 conversation ends, after `browser.inactivity_timeout`, and on process exit.
 
-### [Hybrid routing: cloud for public URLs, local for LAN/localhost](#hybrid-routing-cloud-for-public-urls-local-for-lanlocalhost)
+### Hybrid routing: cloud for public URLs, local for LAN/localhost
 
 When a cloud provider is configured, Hermes auto-spawns a **local Chromium sidecar**
 for URLs that resolve to a private/loopback/LAN address (`localhost`, `127.0.0.1`,
@@ -295,7 +295,7 @@ so it needs that Chromium installed. Routing is decided from the URLs written in
 the `browser_exec` code: a public page that later redirects to a private address
 stays on the cloud browser, which cannot reach your network.
 
-## [Real profile browsing (use your own logins)](#real-profile-browsing-use-your-own-logins)
+## Real profile browsing (use your own logins)
 
 By default, local browsing runs in a clean, throwaway profile — the agent is
 logged into nothing. Turn on **real profile browsing** to let the agent browse
@@ -406,7 +406,7 @@ up your profile.
   Browser Profile** (the switch sits above the backend options), or in
   Settings → Config under the `browser` section.
 
-### [Scheduled and unattended runs](#scheduled-and-unattended-runs)
+### Scheduled and unattended runs
 
 A real-profile session lets a `cronjob` drive a site you're already signed into.
 The snapshot runs headless by default, and the auth files (`Cookies`,
@@ -440,7 +440,7 @@ shape — a JSON watch contract written during setup, then one scheduled tick th
 re-reads it, compares, and alerts on change — though it covers the scheduling
 half, not logins.
 
-## [Lightpanda local engine](#lightpanda-local-engine)
+## Lightpanda local engine
 
 [Lightpanda](https://lightpanda.io) is an open-source headless browser written from scratch. It starts instantly, runs 9x faster and uses 16x less memory than Chrome, which matters for agents that live on small VMs for long stretches.
 
@@ -459,7 +459,7 @@ Lightpanda has no graphical renderer, so `capture_screenshot()` is unavailable a
 
 **When the engine is ignored.** `browser.engine` is the lowest-precedence browser setting: a cloud provider (including the Nous subscription browser — and on never-configured setups, any `BROWSERBASE_API_KEY` / `BROWSER_USE_API_KEY` in `~/.hermes/.env` auto-selects one), a `browser.cdp_url` / `/browser connect` override, or `browser.use_real_profile` all take precedence. Picking Lightpanda in `hermes tools` writes `cloud_provider: local` for you; `/browser status` and `hermes doctor` report when the engine is configured but shadowed, and by what.
 
-## [Your own browser via CDP (`/browser connect`)](#your-own-browser-via-cdp-browser-connect)
+## Your own browser via CDP (`/browser connect`)
 
 Instead of the Chromium Hermes launches or a cloud provider, you can attach the browser tools to your own running Chrome, Brave, Chromium, or Edge instance via the Chrome DevTools Protocol (CDP). This is useful when you want to see what the agent is doing in real-time, interact with pages that require your own cookies/sessions, or avoid cloud browser costs.
 
@@ -522,7 +522,7 @@ A dedicated profile starts out signed out of everything. If you want the agent t
 
 When connected, `browser_exec`, `browser_cdp`, `browser_dialog` and `browser_vault` all drive your live browser instead of launching their own. The endpoint can also be set persistently with `browser.cdp_url` in `config.yaml` or the `BROWSER_CDP_URL` environment variable.
 
-### [WSL2 + Windows Chrome: prefer MCP over `/browser connect`](#wsl2--windows-chrome-prefer-mcp-over-browser-connect)
+### WSL2 + Windows Chrome: prefer MCP over `/browser connect`
 
 If Hermes runs inside WSL2 but the Chrome window you want to control runs on the Windows host, `/browser connect` is often not the best path.
 
@@ -538,7 +538,7 @@ See the MCP guide for the practical setup:
 
 - [Use MCP with Hermes](/docs/guides/use-mcp-with-hermes#wsl2-bridge-hermes-in-wsl-to-windows-chrome)
 
-## [Agent Screen](#bot-desktop-screen)
+## Agent Screen
 
 On a machine with the [Agent Screen](/docs/user-guide/features/bot-screen) running, the agent's
 browser and the dock's **Browser** icon are the same headed Chromium with one
@@ -546,7 +546,7 @@ persistent browser profile per agent, so you can take over, sign in to a site, a
 the session back to the agent. See that page for the profile location and how
 `browser.executable_path` / `browser.user_data_dir` apply there.
 
-## [Companion tools](#companion-tools)
+## Companion tools
 
 `browser_vault` operates on the same browser session `browser_exec` drives —
 local Chromium, a cloud browser, or the browser attached with `/browser connect`.
@@ -554,7 +554,7 @@ local Chromium, a cloud browser, or the browser attached with `/browser connect`
 configured — `/browser connect`, `BROWSER_CDP_URL` or `browser.cdp_url` — and act
 on that browser; a launched local or cloud session does not bring them.
 
-### [`browser_cdp`](#browser_cdp)
+### `browser_cdp`
 
 Raw Chrome DevTools Protocol passthrough — the escape hatch for one-off
 operations: native dialog handling, iframe-scoped evaluation, cookie/network
@@ -587,7 +587,7 @@ Browser-level methods (`Target.*`, `Browser.*`, `Storage.*`) omit `target_id`. P
 
 **Cross-origin iframes:** pass the `frame_id` of an out-of-process (cross-origin) iframe to route the call through the CDP supervisor's live session for that frame. This is how `Runtime.evaluate` inside a cross-origin iframe works on Browserbase, where stateless CDP connections would hit signed-URL expiry. Same-origin iframes don't need `frame_id` — use `document.querySelector('iframe').contentDocument` from a top-level `Runtime.evaluate` instead.
 
-### [`browser_dialog`](#browser_dialog)
+### `browser_dialog`
 
 Responds to a native JS dialog (`alert` / `confirm` / `prompt` / `beforeunload`). An open dialog blocks the page's JavaScript thread, so browser work on that page stalls until it is answered.
 
@@ -603,7 +603,7 @@ A persistent **CDP supervisor** — one WebSocket per task subscribed to Page/Ru
 | `auto_dismiss` | Capture, dismiss immediately. The agent doesn't have to act. |
 | `auto_accept` | Capture, accept immediately. Useful when navigating pages with aggressive `beforeunload` prompts. |
 
-### [`browser_vault`](#browser_vault)
+### `browser_vault`
 
 Uses saved logins, passwords, cards, addresses and one-time codes on the
 current page without the secrets ever entering the conversation. The agent
@@ -613,7 +613,7 @@ refused unless the page origin matches the saved item. See the
 [credential vault](/docs/user-guide/features/credential-vault) page for setup, password-manager
 backends, and headless use.
 
-## [Turning browsing off](#turning-browsing-off)
+## Turning browsing off
 
 There is no config switch for the browser — disable the `browser` toolset
 instead. Run `hermes tools` and untick **Browser Automation** for the platforms
@@ -626,7 +626,7 @@ hermes tools disable browser --platform telegram  # one gateway platform
 
 `browser_exec` also disappears from any session without the `terminal` toolset.
 
-## [Camofox](#camofox)
+## Camofox
 
 Camofox moved to a plugin: `hermes plugins install camofox`. Existing Camofox
 setups (`CAMOFOX_URL` set, or `browser.cloud_provider: camofox`) are migrated automatically on
@@ -636,9 +636,9 @@ too, so browsing stays off.
 A `browser.camofox` block with no `CAMOFOX_URL` is not a Camofox setup. An agent that sets up the
 plugin after the update keeps `browser_exec` alongside it.
 
-## [Practical examples](#practical-examples)
+## Practical examples
 
-### [Filling out a web form](#filling-out-a-web-form)
+### Filling out a web form
 
 ```
 User: Sign up for an account on example.com with my email john@example.com
@@ -657,7 +657,7 @@ print(page_info())
 For the password, the agent uses `browser_vault` (`save_login` prompts you in a
 masked field) instead of typing a secret itself.
 
-### [Researching dynamic content](#researching-dynamic-content)
+### Researching dynamic content
 
 ```
 User: What are the top trending repos on GitHub right now?
@@ -670,7 +670,7 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 """)
 ```
 
-## [Limitations](#limitations)
+## Limitations
 
 - **Session timeout** — cloud sessions expire based on your provider's plan settings.
 - **Cost** — cloud sessions consume provider credits; sessions are cleaned up when the conversation ends or after inactivity. Local Chromium and `/browser connect` are free.

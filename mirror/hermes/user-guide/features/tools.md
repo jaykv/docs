@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Tools & Toolsets](#tools--toolsets)
+# Tools & Toolsets
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -10,7 +10,7 @@ After a dependency change, reactivate the checkout and restart Hermes.
 
 Tools are functions that extend the agent's capabilities. They're organized into logical **toolsets** that can be enabled or disabled per platform.
 
-## [Available Tools](#available-tools)
+## Available Tools
 
 Hermes ships with a broad built-in tool registry covering web search, browser automation, terminal execution, file editing, memory, delegation, scheduled tasks, and more. Plugins add more tools — for example Home Assistant device control comes from the `homeassistant` catalog plugin.
 
@@ -38,7 +38,7 @@ Nous Tool Gateway
 
 Paid [Nous Portal](https://portal.nousresearch.com) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** — no separate API keys needed. Run `hermes model` to enable it, or configure individual tools with `hermes tools`.
 
-## [Using Toolsets](#using-toolsets)
+## Using Toolsets
 
 ```
 # Use specific toolsets
@@ -55,14 +55,14 @@ Common toolsets include `web`, `search`, `terminal`, `file`, `browser`, `vision`
 
 See [Toolsets Reference](/docs/reference/toolsets-reference) for the full set, including platform presets such as `hermes-cli`, `hermes-telegram`, and dynamic MCP toolsets like `mcp-<server>`.
 
-## [Tool result annotations](#tool-result-annotations)
+## Tool result annotations
 
 A few tool behaviors are worth knowing when you read agent transcripts:
 
 - **Signal deaths are explained.** When a terminal command is killed by a signal, the result carries a human-readable note instead of a bare numeric code — e.g. exit `-9`/`137` becomes "terminated by signal 9: SIGKILL — often the kernel OOM killer on memory exhaustion, or an explicit kill -9", and segfaults, aborts, SIGTERM, broken pipes, and CPU/file-size limits are labeled the same way. Negative codes (subprocess semantics) are stated definitively; the shell's `128+signum` convention is hedged with "usually" since an application can legitimately exit with those codes.
 - **UTF-16 text files are transcoded, not refused.** `read_file` detects UTF-16 (BOM or byte-pattern heuristic, either endianness — common for Windows Notepad files and PowerShell `>` redirects) and transcodes it to UTF-8 for display instead of flagging the file as binary. The result includes a hint disclosing the conversion; edits via `patch`/`write_file` re-encode as UTF-8. Files over 10 MB and genuinely binary files still get the binary-file refusal.
 
-## [Terminal Backends](#terminal-backends)
+## Terminal Backends
 
 The terminal tool can execute commands in different environments:
 
@@ -77,7 +77,7 @@ The terminal tool can execute commands in different environments:
 | `daytona` | Cloud sandbox workspace | Persistent remote dev environments |
 | `vercel_sandbox` | Vercel Sandbox cloud microVM | Cloud execution with snapshot-backed filesystem persistence |
 
-### [Configuration](#configuration)
+### Configuration
 
 ```
 # In ~/.hermes/config.yaml
@@ -87,7 +87,7 @@ terminal:
   timeout: 180      # Command timeout in seconds
 ```
 
-### [Shell startup files and non-interactive commands](#shell-startup-files-and-non-interactive-commands)
+### Shell startup files and non-interactive commands
 
 Agent terminal calls run your shell **non-interactively** — there is no TTY and no human at the prompt. Heavy or interactive shell initialisation that you never notice in a normal terminal can break or badly slow every command the agent runs:
 
@@ -113,7 +113,7 @@ Zsh users: put login-only setup in `.zprofile` and interactive-only setup in `.z
 
 If agent terminal commands hang or time out immediately after working in your own terminal, your shell init is the first suspect.
 
-### [Docker Backend](#docker-backend)
+### Docker Backend
 
 ```
 terminal:
@@ -125,7 +125,7 @@ terminal:
 
 This means the Docker backend behaves like a persistent sandbox VM, not a fresh container per command. If you `pip install foo` once, it's there for the rest of the session. If you `cd /workspace/project`, subsequent `ls` calls see that directory. See [Configuration → Docker Backend](/docs/user-guide/configuration#docker-backend) for the full lifecycle details and the `container_persistent` flag that controls whether `/workspace` and `/root` survive across Hermes restarts.
 
-### [SSH Backend](#ssh-backend)
+### SSH Backend
 
 Recommended for security — agent can't modify its own code:
 
@@ -141,7 +141,7 @@ TERMINAL_SSH_USER=myuser
 TERMINAL_SSH_KEY=~/.ssh/id_rsa
 ```
 
-### [Singularity/Apptainer](#singularityapptainer)
+### Singularity/Apptainer
 
 An official plugin ([`singularity`](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity)), formerly built in; `hermes update` installs it for agents that already use it.
 
@@ -156,7 +156,7 @@ hermes config set terminal.backend singularity
 hermes config set terminal.singularity_image ~/python.sif
 ```
 
-### [Sprites](#sprites)
+### Sprites
 
 A plugin ([`sprites`](https://github.com/NousResearch/hermes-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](/docs/user-guide/configuration#sprites-backend).
 
@@ -166,7 +166,7 @@ hermes config set terminal.backend sprites
 # Add SPRITES_TOKEN to ~/.hermes/.env
 ```
 
-### [Modal (Serverless Cloud)](#modal-serverless-cloud)
+### Modal (Serverless Cloud)
 
 ```
 python -c "import pm; pm.sync_venv(['modal'], explicit=True)"
@@ -174,7 +174,7 @@ modal setup
 hermes config set terminal.backend modal
 ```
 
-### [Vercel Sandbox](#vercel-sandbox)
+### Vercel Sandbox
 
 ```
 python -c "import pm; pm.sync_venv(['vercel'], explicit=True)"
@@ -204,7 +204,7 @@ Leave `container_disk` unset or at the shared default `51200`; custom disk sizin
 
 `container_cpu` sizes a Vercel sandbox (2048 MB of memory per vCPU), so `container_memory` applies only when `container_cpu` is `0`. When one Hermes process serves several profiles (a multi-profile gateway), each profile needs its own `VERCEL_TOKEN`, `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`, and `VERCEL_OIDC_TOKEN` is not used. See [Vercel Sandbox Backend](/docs/user-guide/configuration#vercel-sandbox-backend).
 
-### [Container Resources](#container-resources)
+### Container Resources
 
 Configure CPU, memory, disk, and persistence for all container backends:
 
@@ -219,7 +219,7 @@ terminal:
 
 When `container_persistent: true`, installed packages, files, and config survive across sessions.
 
-### [Container Security](#container-security)
+### Container Security
 
 All container backends run with security hardening:
 
@@ -232,7 +232,7 @@ All container backends run with security hardening:
 
 Docker can optionally receive an explicit env allowlist via `terminal.docker_forward_env`, but forwarded variables are visible to commands inside the container and should be treated as exposed to that session.
 
-## [Background Process Management](#background-process-management)
+## Background Process Management
 
 Start background processes and manage them:
 
@@ -261,7 +261,7 @@ wrappers, command substitutions (`$(...)`, backticks, `<(...)`) and commands
 whose approval category would change without the `&` are still refused with
 guidance, because Hermes cannot safely tell which part should keep running.
 
-### [Repeated waits on a quiet process](#repeated-waits-on-a-quiet-process)
+### Repeated waits on a quiet process
 
 When the agent calls `process(action="wait")` or `process(action="poll")` twice in a row on a
 process that is still running and has printed nothing new, Hermes turns on `notify_on_complete`
@@ -301,7 +301,7 @@ result reads or writes. Recovery does not rerun commands or replay completion
 notifications. This preserves work that finished while the parent was alive;
 it does not keep unfinished children alive after a timeout or crash.
 
-## [Sudo Support](#sudo-support)
+## Sudo Support
 
 On an interactive parent session, supported sudo commands use the masked password prompt (cached for the session). This includes literal absolute or quoted executable paths and `env` prefixes with ordinary options and assignments, such as `env -u UNUSED /usr/bin/sudo id`. Passwordless sudo does not need a prompt. You can also configure `SUDO_PASSWORD` in your agent's `.env` file on the agent machine. It is sent to whichever terminal backend runs the command, so set it to the sudo password of that backend (the remote host for SSH, the container user for Docker), not to a password that belongs to a different machine. Programs running in a container, cloud sandbox or remote backend can read the password there, so use one that is only valid in that environment, or set up passwordless sudo in its image; Hermes logs a one-time warning the first time it sends a sudo password to a backend other than the local one.
 

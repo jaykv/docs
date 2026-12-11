@@ -1,493 +1,343 @@
 # SDK
 
-The SDK is the in-process integration surface for `@oh-my-pi/pi-coding-agent`.
-Use it when you want direct access to agent state, event streaming, tool wiring, and session control from a Bun process.
+> Run omp sessions inside your own Bun application, stream their events, and give the agent tools that call your code.
 
-If you need cross-language/process isolation, use RPC mode instead.
+The SDK is the omp agent as a library. Your application creates a session, sends prompts, and receives events, all in one process. It is the same agent the CLI runs, with the same tools, settings, and credentials.
 
-## Installation
+Use the SDK when your host is TypeScript or JavaScript running on Bun. For any other language, or when you want omp in a separate process, use [RPC](https://omp.sh/docs/rpc). For a single prompt from a shell script, use [headless mode](https://omp.sh/docs/headless).
 
-```bash
+## Install
+
+```sh
 bun add @oh-my-pi/pi-coding-agent
 ```
 
-Requires Bun 1.4.4 or newer. Before the first model-backed prompt, configure
-credentials for a provider or run a keyless local provider; see
-[Providers](./providers.md). Session construction can succeed without an
-available model, but prompting cannot.
+The package needs Bun 1.4.4 or newer. It does not run on Node.js.
 
-## Entry points
+A session uses the credentials omp already has. Before your first prompt, sign in once with `omp` and `/login`, or set a provider API key such as `ANTHROPIC_API_KEY`. See [Providers](https://omp.sh/docs/providers).
 
-The package root, `@oh-my-pi/pi-coding-agent`, is the complete embedding surface. It includes `createAgentSession` and the focused `/sdk` exports, plus lower-level session, auth, model, mode, extension, and tool APIs.
+## Run one prompt
 
-Import these core embedding APIs from the package root:
-
-- `createAgentSession`
-- `SessionManager`
-- `Settings`
-- `AuthStorage`
-- `ModelRegistry`
-- `AgentRegistry`
-- `discoverAuthStorage`
-- Discovery helpers (`discoverExtensions`, `discoverSkills`, `discoverContextFiles`, `discoverPromptTemplates`, `discoverSlashCommands`, `discoverCustomTSCommands`, `discoverMCPServers`)
-- Tool factory surface (`createTools`, `BUILTIN_TOOLS`, tool classes)
-
-The narrower `@oh-my-pi/pi-coding-agent/sdk` subpath exports `createAgentSession`, its option/result types, `Settings`, `AgentRegistry`, discovery and system-prompt helpers, workspace-tree helpers, selected extension/MCP/tool types, and selected tool classes/factories. It does **not** export `SessionManager`, `AuthStorage`, or `ModelRegistry`; import those three from the package root as the examples below do.
-
-The injected `api.pi` in extensions, hooks, custom commands, and custom tools resolves the host SDK on first access. Registering callbacks or loading bundled commands does not eagerly load the full SDK and interactive composer.
-
-## Quick start (auto-discovery defaults)
+Create `embed.ts`:
 
 ```ts
 import { createAgentSession } from "@oh-my-pi/pi-coding-agent";
 
-const { session, modelFallbackMessage } = await createAgentSession();
+const { session, modelFallbackMessage } = await createAgentSession({
+  cwd: process.cwd(),
+});
 
 if (modelFallbackMessage) {
-	process.stderr.write(`${modelFallbackMessage}\n`);
+  console.error(modelFallbackMessage);
 }
 
-const unsubscribe = session.subscribe(event => {
-	if (event.type === "message_update" && event.assistantMessageEvent.type === "text_delta") {
-		process.stdout.write(event.assistantMessageEvent.delta);
-	}
+const unsubscribe = session.subscribe((event) => {
+  if (
+    event.type === "message_update" &&
+    event.assistantMessageEvent.type === "text_delta"
+  ) {
+    process.stdout.write(event.assistantMessageEvent.delta);
+  }
 });
 
-await session.prompt("Summarize this repository in 3 bullets.");
-unsubscribe();
-await session.dispose();
+try {
+  await session.prompt("Summarize this repository in three bullets.");
+  process.stdout.write("\n");
+} finally {
+  unsubscribe();
+  await session.dispose();
+}
 ```
 
-## Process shutdown
+Run it from the project omp should work on:
 
-Importing the SDK installs no signal or fatal-error handlers; the host owns its process lifecycle. OMP's registered cleanup still runs when the process exits. To run it earlier in an asynchronous shutdown, call `postmortem.cleanup()` from `@oh-my-pi/pi-utils` after disposing sessions.
-
-## What `createAgentSession()` discovers by default
-
-`createAgentSession()` follows “provide to override, omit to discover”.
-
-If omitted, it resolves:
-
-- `cwd`: `getProjectDir()`
-- `agentDir`: `~/.omp/agent` (via `getAgentDir()`)
-- `authStorage`: `discoverAuthStorage(agentDir, { settings, cwd })`
-- `modelRegistry`: a `ModelRegistry` using that auth store, `<agentDir>/models.yml`, effective settings, and the agent-directory model cache; background `refreshInBackground()` when the registry is not provided
-- `settings`: `await Settings.init({ cwd, agentDir })`
-- `sessionManager`: `SessionManager.create(cwd, SessionManager.getDefaultSessionDir(cwd, agentDir))` (file-backed)
-- skills/rules/context files/prompt templates/slash commands/extensions/custom TS commands
-- built-in tools via `createTools(...)`
-- MCP tools (enabled by default; Exa MCP servers are folded into native Exa integration, and browser automation MCP servers are filtered when the built-in Eval browser prelude is enabled)
-- LSP integration (enabled by default)
-- `eventBus`: new `EventBus()` unless supplied
-
-### Required vs optional inputs
-
-Typically you must provide only what you want to control:
-
-```ts
-function createAgentSession(options?: CreateAgentSessionOptions): Promise<CreateAgentSessionResult>;
+```sh
+bun run embed.ts
 ```
 
-- **Must provide**: nothing for a minimal session
-- **Usually provide explicitly** in embedders:
-   - `sessionManager` (if you need in-memory or custom location)
-   - `authStorage` + `modelRegistry` (if you own credential/model lifecycle)
-   - `model` or `modelPattern` (if deterministic model selection matters)
-   - `settings` (if you need isolated/test config)
+The answer streams to your terminal as it is written. `prompt()` resolves when the agent has finished its turn, including every tool call it made along the way.
 
-For multiple concurrent top-level sessions in one process, pass a private
-`AgentRegistry` to each session. The default process-global registry admits
-only one `"Main"` identity per generation.
+## What a session picks up on its own
 
-## Session manager behavior (persistent vs in-memory)
+`createAgentSession()` works with no options. Whatever you leave out, it discovers the way the CLI does:
 
-`AgentSession` always uses a `SessionManager`; behavior depends on which factory you use.
+- your credentials and the models they unlock;
+- your [settings](https://omp.sh/docs/settings), global and project;
+- the project's [context files](https://omp.sh/docs/context-files), [skills](https://omp.sh/docs/skills), rules, prompt templates, and slash commands;
+- extensions, [MCP servers](https://omp.sh/docs/mcp), and language servers;
+- the built-in tools enabled in settings;
+- a saved session file in omp's normal session store.
 
-### File-backed (default)
+So a session created in a project you already use with omp behaves like omp does there. Pass an option only for the parts your application needs to own.
+
+| Option | Default | Pass it to |
+| --- | --- | --- |
+| `cwd` | The process working directory | Work on a different project. |
+| `additionalDirectories` | None | Add more workspace directories. |
+| `sessionManager` | A saved session for `cwd` | Keep the session in memory, or resume a saved one. |
+| `model` | Chosen from the session, then settings | Use one specific model object. |
+| `modelPattern` | None | Choose a model by name the way `--model` does, such as `"opus"` or `"openai/gpt-5.2"`. |
+| `thinkingLevel` | From settings | Set the thinking level, such as `"low"` or `"high"`. |
+| `settings` | Your settings files | Use settings you build in code. |
+| `systemPrompt` | omp's system prompt | Replace the prompt, or pass a function that edits the default. |
+| `appendSystemPrompt` | None | Add standing instructions to the default prompt. |
+| `toolNames` | The tools enabled in settings | Ask for specific built-in tools by name. |
+| `restrictToolNames` | `false` | Make `toolNames` the complete list of tools. |
+| `customTools` | None | Give the agent tools implemented by your application. |
+| `extensions` | None | Load extensions defined in your code. |
+| `additionalExtensionPaths` | None | Load extra extension files. |
+| `disableExtensionDiscovery` | `false` | Skip the user's and project's extensions. |
+| `enableMCP` | `true` | Turn MCP server discovery off. |
+| `enableLsp` | `true` | Turn language servers off. |
+| `autoApprove` | `false` | Approve every tool call, like `--auto-approve`. |
+| `deadline` | None | Stop the session at a wall-clock time, in Unix milliseconds. |
+
+`createAgentSession()` returns more than the session. The fields most hosts use are `session`, `modelFallbackMessage` (set when omp could not use the model that was asked for, with the reason), and `mcpManager`.
+
+## Keep a session in memory or on disk
+
+By default the conversation is saved, and you can later open it in the terminal UI with `omp --resume`. For request-scoped work that should leave nothing behind, keep it in memory:
 
 ```ts
 import { createAgentSession, SessionManager } from "@oh-my-pi/pi-coding-agent";
 
 const { session } = await createAgentSession({
-	sessionManager: SessionManager.create(process.cwd()),
+  sessionManager: SessionManager.inMemory(),
 });
-
-console.log(session.sessionFile); // absolute .jsonl path
 ```
 
-- Persists conversation/messages/state deltas to session files.
-- Supports resume/open/list/fork workflows.
-- `session.sessionFile` is defined.
-
-### In-memory
+To continue earlier work, hand the session a manager that points at it:
 
 ```ts
-import { createAgentSession, SessionManager } from "@oh-my-pi/pi-coding-agent";
-
-const { session } = await createAgentSession({
-	sessionManager: SessionManager.inMemory(),
-});
-
-console.log(session.sessionFile); // undefined
-```
-
-- No filesystem persistence.
-- Useful for tests, ephemeral workers, request-scoped agents.
-- Session methods still work, but persistence-specific behaviors (file resume/fork paths) are naturally limited.
-
-### Resume/open/list helpers
-
-```ts
-import { SessionManager } from "@oh-my-pi/pi-coding-agent";
-
+// The most recent session for this project
 const recent = await SessionManager.continueRecent(process.cwd());
-const listed = await SessionManager.list(process.cwd());
-const opened = listed[0] ? await SessionManager.open(listed[0].path) : null;
+
+// Or pick one from the list
+const sessions = await SessionManager.list(process.cwd());
+const chosen = await SessionManager.open(sessions[0].path);
+
+const { session } = await createAgentSession({ sessionManager: chosen });
 ```
 
-## Model and auth wiring
+`session.sessionFile` is the path of the saved file, or `undefined` for an in-memory session. See [Sessions](https://omp.sh/docs/sessions) for what a saved session contains and [Session format](https://omp.sh/docs/session-format) for the file layout.
 
-`createAgentSession()` uses `ModelRegistry` + `AuthStorage` for model selection and API key resolution.
+## Choose the model and settings in code
 
-If both `authStorage` and `modelRegistry` are supplied,
-`modelRegistry.authStorage` MUST be the same instance; session creation rejects
-divergent stores.
-
-### Explicit wiring
-
-```ts
-import { createAgentSession, discoverAuthStorage, ModelRegistry, SessionManager } from "@oh-my-pi/pi-coding-agent";
-
-const authStorage = await discoverAuthStorage();
-const modelRegistry = new ModelRegistry(authStorage);
-await modelRegistry.refresh();
-
-const available = modelRegistry.getAvailable();
-if (available.length === 0) throw new Error("No authenticated models available");
-
-const { session } = await createAgentSession({
-	authStorage,
-	modelRegistry,
-	model: available[0],
-	thinkingLevel: "medium",
-	sessionManager: SessionManager.inMemory(),
-});
-```
-
-### Selection order when `model` is omitted
-
-When no explicit `model`/`modelPattern` is provided:
-
-1. restore model from existing session (if restorable + key available)
-2. settings default model role (`default`)
-3. an authenticated provider-default model in availability order (falling back to the first authenticated available model when no provider default is present)
-
-If restore fails, `modelFallbackMessage` explains fallback.
-
-### Auth priority
-
-`AuthStorage.keys.get(...)` resolves in this order:
-
-1. runtime override (`keys.setRuntime`, used by CLI `--api-key`)
-2. config-sourced API key override (`models.yml` provider `apiKey`)
-3. stored OAuth credential, including refresh when needed
-4. API key persisted by a successful `/login`
-5. provider environment variables
-6. other stored API-key credential in `agent.db` / broker-backed storage
-
-Configured values are resolved asynchronously through the registry-installed resolver; catalog construction does not execute credential commands. `ModelRegistry.getProviderHeaders(provider)` and `resolveModelHeaders(model, signal?)` return promises. For direct provider requests, await the latter instead of reading config-backed values from `model.headers`. The AI client's `stream()` and `streamSimple()` materialize `model.resolveHeaders` automatically for each request attempt, including authentication retries.
-
-## Event subscription model
-
-Subscribe with `session.subscribe(listener)`; it returns an unsubscribe function.
-
-```ts
-const unsubscribe = session.subscribe(event => {
-	switch (event.type) {
-		case "agent_start":
-		case "turn_start":
-		case "tool_execution_start":
-			break;
-		case "message_update":
-			if (event.assistantMessageEvent.type === "text_delta") {
-				process.stdout.write(event.assistantMessageEvent.delta);
-			}
-			break;
-	}
-});
-```
-
-`AgentSessionEvent` includes core `AgentEvent` plus session-level events:
-
-- `auto_compaction_start` / `auto_compaction_end`
-- `manual_compaction_start` / `manual_compaction_end` (`compact()`, `/compact`, extension `ctx.compact()`)
-- `auto_retry_start` / `auto_retry_end`
-- `retry_fallback_applied` / `retry_fallback_succeeded`
-- `model_changed`
-- `thinking_level_changed`
-- `ttsr_triggered`
-- `todo_reminder` / `todo_auto_clear`
-- `irc_message`
-- `notice`
-- `goal_updated`
-- `queue_update` (displayable `steering` and `followUp` string-array snapshots)
-- `cache_warming_start` / `cache_warming_end`
-- `config_warnings_changed`
-- `advisor_cost_changed` / `advisor_yielded`
-- `advisor_catchup_start` / `advisor_catchup_end` (the run is parked at a turn boundary until the named `advisors` catch up on review)
-
-`agent_end` includes `messages` and optional telemetry fields. It fires exactly
-once per run, when the run is over: nothing is streaming, no continuation is
-scheduled, and no background job, child agent or queued message can resume it.
-A model loop that stops while the run goes on emits `agent_pause` instead
-(`messages`, `yielded`, `awaiting`): `yielded: false` means the session
-continues the model's own work (retry, compaction continuation, stop-time
-reminder); `yielded: true` means the agent finished its turn and the run waits
-on queued input, a peer message, a background job or a child agent, with
-`awaiting: true` when only that outside work can resume it. Use
-`session.isRunActive`, `session.wakeSources` and `session.waitForRunEnd()` to
-inspect or await the run.
-
-The RPC and JSON print streams, the collab wire and the extension `agent_end`
-keep their per-loop shape: every stopped loop is an `agent_end`, with
-`isTerminal: false` (RPC/JSON/collab) or `willContinue: true` (extensions) while
-the run goes on.
-
-## Prompt lifecycle
-
-`session.prompt(text, options?)` is the primary entry point.
-
-Behavior:
-
-1. optional command/template expansion (`/` commands, custom commands, file slash commands, prompt templates)
-2. if currently streaming:
-   - `streamingBehavior: "steer" | "followUp"` chooses how `prompt()` queues
-   - without it, a turn the agent started on its own (an IRC wake, a background-job delivery, a scheduled continuation) is waited out and the prompt runs next; it is rejected while another client prompt is in flight
-   - extension `sendUserMessage(content)` defaults to steer when `deliverAs` is omitted
-   - queued messages are preserved instead of throwing work away
-3. if idle:
-   - validates model + API key
-   - appends user message
-   - starts agent turn
-
-Related APIs:
-
-- `sendUserMessage(content, { deliverAs?, attribution? })`
-- `steer(text, images?, { attribution? })`
-- `followUp(text, images?, { synthetic?, attribution? })`
-- `sendCustomMessage({ customType, content, ... }, { deliverAs?, triggerTurn? })`
-- `abort()`
-
-`deliverAs: "aside"` (both APIs) delivers at the next agent step boundary without interrupting the current tool batch, instead of steering (which skips remaining tools) or waiting for the run to finish. The one exception is a running interruptible `wait` or `vibe_wait`, which an aside ends so the message is not delayed behind it. When the session is idle both start a turn instead (in plan mode the custom message is folded into context without a turn).
-
-## Idle maintenance
-
-A session starts no autonomous idle work until its owner opts in with `session.enableIdleMaintenance({ isBlocked?, scheduledTurn?, onRecap? })`; the interactive TUI does, SDK, RPC and print sessions do not. After a turn whose last message is a generated assistant reply (text, thinking or a tool call, even if the turn was then aborted), once nothing is live, admitted, queued or scheduled, the session generates the idle recap (`recap.*` settings), journals it in the history database and passes the full nonblank reply to `onRecap`; the recap never enters the transcript or model context. Idle compaction (`compaction.idle*` settings) also waits until no background job or delivery can wake the session. `isBlocked` says the owner wants no autonomous work (a draft being composed, a view that left, startup unfinished); `scheduledTurn` says the owner has decided to start a turn it has not yet admitted. Call `session.refreshIdleMaintenance()` when either answer changes: work that is no longer wanted is dropped and what the stretch still owes is re-armed with a fresh delay. Repeated activation keeps the first owner's options; session disposal owns cleanup.
-
-## `AgentSession` lifecycle and disposal
-
-Call `await session.dispose()` when the embedder is completely done with a session. `dispose()` starts disposal itself and is idempotent: repeated or concurrent calls receive the same teardown promise, so shutdown events and owned resources are not drained twice.
-
-`beginDispose()` is the synchronous admission barrier for wrappers that must await their own teardown before calling `dispose()`. Call it before the wrapper's first `await`; otherwise deferred work can enter the gap. It immediately marks the session disposed, cancels memory startup, title generation, and auto-learn capture, clears queued yield/asides, stops advisor runtime, detaches aside delivery, and rejects new eval executions. Deferred session work checks the disposed state and is dropped or skipped. `beginDispose()` is also idempotent, and the later `dispose()` call remains required to finish asynchronous cleanup.
-
-```ts
-import type { AgentSession } from "@oh-my-pi/pi-coding-agent";
-
-async function closeEmbeddedSession(session: AgentSession, closeHostInputAndUi: () => Promise<void>): Promise<void> {
-	session.beginDispose(); // no new deferred work may enter after this point
-	await closeHostInputAndUi();
-	await session.dispose();
-}
-```
-
-During asynchronous disposal, the session records and synchronously flushes its exit diagnostic, emits `session_shutdown` once, stops extension fallback timers, aborts retries, compaction, and the active agent turn, and gives post-prompt and auto-learn work bounded time to settle. It then tears down session-owned async jobs, eval kernels, browser tabs, native computer sessions, MCP connections, advisor state, and memory state concurrently. These subsystem drains are best-effort and bounded where applicable; failures are logged rather than preventing the remaining subsystem cleanup.
-
-Only after work capable of appending session entries has settled does disposal clean up an empty moved session, close the `SessionManager`, close provider session state, disconnect the agent, and remove listeners. A failure from the final persistence cleanup or `SessionManager.close()` rejects the shared disposal promise; individual provider-session close failures are logged.
-
-## Tools and extension integration
-
-### Built-ins and filtering
-
-- Built-ins come from `createTools(...)` and `BUILTIN_TOOLS`.
-- `toolNames` requests named tools and can enable tools that are disabled by
-  default; by itself it is **not** an allowlist.
-- Set `restrictToolNames: true` to limit the session to the names in
-  `toolNames`. Restricted sessions disable ambient MCP, extensions, custom
-  commands, and LSP by default.
-- Restricted children retain hooks/providers from the parent's
-  `preloadedPreparedExtensions`, rebound to their own session. Their contributed
-  tools cannot extend or replace the restricted tool set, even when registered
-  later, unless `allowRestrictedExtensionTools: true`.
-- `allowRestrictedExtensionTools: true` admits tools registered by those bound
-  extensions, including same-name overrides of built-ins (for example a
-  sandboxed `bash`). An admitted tool starts active only when its name appears
-  in `toolNames`; the extension can enable or hide tools afterwards with
-  `pi.setActiveTools(...)`. Extension sources stay restricted (no discovery,
-  inline `extensions`, or extension paths). Restricted task subagents of the
-  session, including revived ones, inherit the opt-in. Isolated (worktree)
-  subagents bind no parent extensions, so nothing is admitted there.
-- In a restricted session, SDK-supplied `customTools` are excluded unless
-  `allowRestrictedCustomTools: true` and their names also appear in
-  `toolNames`.
-- Hidden tools (for example `yield`) are opt-in unless required by options.
-
-```ts
-const { session } = await createAgentSession({
-	toolNames: ["read", "grep", "glob", "write"],
-	restrictToolNames: true,
-	requireYieldTool: true,
-});
-```
-
-### Extensions
-
-- `extensions`: inline `ExtensionFactory[]`. In-process child sessions rebind
-  them; worker-thread subagents cannot import a closure and run without them
-  (see [Extension loading](./extension-loading.md#restricted-children-and-revival)).
-  Hooks that must run there belong in an extension file.
-- `additionalExtensionPaths`: load extra extension files
-- `disableExtensionDiscovery`: disable ambient scanning; explicit paths and
-  inline factories still load
-- `preloadedExtensions`: reuse an extension set loaded early by the same
-  session-owning process. Never pass loaded extension instances from a parent
-  to another session; use `preloadedPreparedExtensions` so each session gets its
-  own `ExtensionAPI` binding.
-- `preloadedPreparedExtensions`: already-imported factories to rebind, including
-  in restricted children; does not reevaluate the module graph.
-- `extensionRoots`: a live owner-root provider for child discovery and revival.
-  Its explicit roots, discovery mode, and configured roots take precedence over
-  the child's local extension-loading inputs.
-
-### Runtime tool set changes
-
-`AgentSession` supports runtime activation updates:
-
-- `getActiveToolNames()`
-- `getAllToolNames()`
-- `setActiveToolsByName(names)`
-- `refreshMCPTools(mcpTools)`
-
-System prompt is rebuilt to reflect active tool changes.
-
-## Discovery helpers
-
-Use these when you want partial control without recreating internal discovery logic:
-
-- `discoverAuthStorage(agentDir?, options?)` (effective settings/cwd and credential-discovery options)
-- `discoverExtensions(cwd?)`
-- `discoverSkills(cwd?, _agentDir?, settings?)`
-- `discoverContextFiles(cwd?, _agentDir?, disabledExtensions?)`
-- `discoverPromptTemplates(cwd?, agentDir?)`
-- `discoverSlashCommands(cwd?)`
-- `discoverCustomTSCommands(cwd?, agentDir?)`
-- `discoverMCPServers(cwd?)`
-- `buildSystemPrompt(options?)`
-
-## Host integration options
-
-- `hasUI` defaults to `false`; enable it only for hosts with interactive UI.
-- `interactivePrompts` defaults to `hasUI`. A non-TUI host that can answer
-  synchronous prompts can set it to `true` to enable `ask` without enabling
-  UI-only startup behavior such as LSP warmup.
-- `telemetry: {}` enables agent-loop OpenTelemetry spans. Without a registered
-  host OpenTelemetry SDK, the API uses a no-op tracer.
-- `additionalDirectories` adds absolute or cwd-relative workspace roots.
-- `providerSessionId` can reuse provider-side session identity while session
-  persistence stays isolated; `providerPromptCacheKey` sets a separate cache key.
-- `systemPromptTemplate`, `customSystemPrompt`, `appendSystemPrompt`, and
-  `systemPrompt` control different prompt layers. See
-  [System prompt customization](./system-prompt-customization.md) for their
-  replacement and discovery contracts.
-
-## Subagent-oriented options
-
-For SDK consumers building orchestrators (similar to task executor flow):
-
-- `outputSchema`: passes structured output expectation into tool context
-- `outputSchemaMode`: selects permissive or strict structured-output enforcement
-- `requireYieldTool`: forces `yield` tool inclusion
-- `taskDepth`: recursion-depth context for nested task sessions
-- `parentTaskPrefix`: artifact naming prefix for nested task outputs
-- `bindProcessState`: `false` for helper sessions spawned on a host session's behalf (see below)
-
-These are optional for normal single-agent embedding.
-
-Process-wide state that follows one settings instance — setting effects (theme, request limits, the fallback credential-redaction switch) and discovery provider toggles — is held by every top-level session on its own `settings` until it is disposed. With several live sessions the newest holder drives it, and disposing a session hands it back to the previous holder. Sessions with `parentTaskPrefix`/`taskDepth` or `bindProcessState: false` never take it. Independently of the holder, each session's own provider requests redact credential-shaped tokens per that session's `secrets.enabled`.
-
-## `createAgentSession()` return value
-
-```ts
-type CreateAgentSessionResult = {
-	session: AgentSession;
-	extensionsResult: LoadExtensionsResult;
-	setToolUIContext: (uiContext: ExtensionUIContext, hasUI: boolean) => void;
-	mcpManager?: MCPManager;
-	modelFallbackMessage?: string;
-	lspServers?: Array<{
-		name: string;
-		status: "connecting" | "ready" | "error" | "available";
-		fileTypes: string[];
-		error?: string;
-	}>;
-	startBackgroundModelDiscovery?: () => Promise<void>;
-	eventBus: EventBus;
-	subagentEventBus?: EventBus;
-};
-```
-
-Use `setToolUIContext(...)` only if your embedder provides UI capabilities that tools/extensions should call into.
-
-`subagentEventBus` carries `task:subagent:*` observability frames across the session tree. UI hosts can call `startBackgroundModelDiscovery()` after their first paint to start cache-aware online model discovery.
-
-## Startup performance
-
-`createAgentSession()` runs two background optimizations to overlap I/O with the rest of session setup:
-
-- **Model-host warm-up.** `prewarmModelConnection(model)` (`packages/ai/src/providers/connection-prewarm.ts`) sends a credential-less `HEAD` to the model's API origin through the same transport (proxy, extra CA, TLS options) real requests use, so the next request reuses the pooled socket instead of paying DNS + TCP + TLS. The SDK fires it as soon as the model is resolved, overlapping session setup; the interactive UI repeats it while idle (first frame, model change, typing), throttled to once per 30 s per origin. First-party Anthropic resolves its official endpoint up front and probes Claude Code's `/api/hello`; every other model warms only the origin its last inference request actually reached, so dispatch-time rewrites (Copilot plan hosts, `MOONSHOT_BASE_URL`, regional hosts) are never guessed and nothing is warmed before the first request. The origin must be the provider's own endpoint (its bundled base URL host or a KDL `endpoint-hosts` entry): custom `models.yml` providers, built-in provider ids routed to a gateway, and `ANTHROPIC_BASE_URL`/Foundry gateways are never probed. Failures are silently skipped. Applies to every mode (interactive, print, RPC, ACP).
-- **Conditional LSP warmup.** Startup LSP servers (those returned by `discoverStartupLspServers(cwd)`) are only warmed when **all** of these hold:
-   - LSP integration is enabled on the session options and `lsp.enabled` is `true`, **and**
-   - `options.hasUI === true` (interactive TUI), **and**
-   - the `lsp.lazy` setting is disabled (it defaults to `true`).
-
-   With `lsp.lazy` enabled — the default — no language servers are launched at startup at all; each server cold-starts on first use, i.e. when the agent invokes the `lsp` tool or an edit/write touches a file whose extension matches the server's `fileTypes`. Print / script / RPC / ACP invocations (`hasUI=false`) skip the warmup regardless of the setting: they don't render the warmup status indicator and typically finish before the language servers would stabilize, so warming them just spends CPU parsing big `initialize` responses concurrently with the LLM stream consumer and jitters perceived latency. Tools that actually need an LSP server still spin one up on demand through `getOrCreateClient()` — only the _startup_ warmup is skipped. The returned `lspServers` field in `CreateAgentSessionResult` is still populated for UI sessions in lazy mode — recognized servers are discovered (no processes spawned) and reported with status `"available"` so the welcome screen and `/status` can list them; it is `undefined` when LSP integration or `lsp.enabled` is disabled, or `hasUI` is false. Turning `lsp.lazy` off mid-session (via `/settings` or any `settings.set()`/reload) runs the same warmup once for those servers, updating their status in place and emitting the usual `lsp:startup` event.
-
-## Minimal controlled embed example
+Let omp discover credentials, then pick the model and settings yourself:
 
 ```ts
 import {
-	createAgentSession,
-	discoverAuthStorage,
-	ModelRegistry,
-	SessionManager,
-	Settings,
+  createAgentSession,
+  discoverAuthStorage,
+  ModelRegistry,
+  SessionManager,
+  Settings,
 } from "@oh-my-pi/pi-coding-agent";
 
 const authStorage = await discoverAuthStorage();
 const modelRegistry = new ModelRegistry(authStorage);
 await modelRegistry.refresh();
 
+const model = modelRegistry.getAvailable()[0];
+if (!model) {
+  throw new Error("No model is available. Sign in with omp first.");
+}
+
 const settings = Settings.isolated({
-	"compaction.enabled": true,
-	"retry.enabled": true,
+  "compaction.enabled": true,
+  "retry.enabled": true,
 });
 
 const { session } = await createAgentSession({
-	authStorage,
-	modelRegistry,
-	settings,
-	sessionManager: SessionManager.inMemory(),
-	toolNames: ["read", "grep", "glob", "edit", "write"],
-	restrictToolNames: true,
-	enableMCP: false,
-	enableLsp: true,
+  authStorage,
+  modelRegistry,
+  model,
+  thinkingLevel: "medium",
+  settings,
+  sessionManager: SessionManager.inMemory(),
+  enableMCP: false,
 });
+```
 
-session.subscribe(event => {
-	if (event.type === "message_update" && event.assistantMessageEvent.type === "text_delta") {
-		process.stdout.write(event.assistantMessageEvent.delta);
-	}
+`Settings.isolated()` builds settings from the keys you pass and nothing else, so the user's settings files do not leak into your application. `getAvailable()` returns only models that have a working credential.
+
+If you pass both `authStorage` and `modelRegistry`, build the registry from that same `authStorage` object. Session creation rejects a mismatched pair.
+
+## React to events
+
+`session.subscribe(listener)` returns a function that removes the listener. These are the events most hosts handle:
+
+| Event | Use it to |
+| --- | --- |
+| `message_update` | Stream output. `assistantMessageEvent.type` is `text_delta`, `thinking_delta`, a `toolcall_start` / `toolcall_delta` / `toolcall_end` step, `done`, or `error`. |
+| `message_start`, `message_end` | Get each complete user, assistant, and tool-result message. |
+| `tool_execution_start`, `tool_execution_update`, `tool_execution_end` | Show tool progress. The end event carries `result` and `isError`. |
+| `turn_start`, `turn_end` | Mark one model response and its tool results. |
+| `agent_start`, `agent_end` | Mark a run. `agent_end` fires once, when nothing can continue the run. |
+| `agent_pause` | Know the model stopped but the run is still open, for example while a background job or subagent is working. |
+| `auto_compaction_start`, `auto_compaction_end` | Show that omp is shrinking the context. |
+| `auto_retry_start`, `auto_retry_end` | Show that omp is retrying a failed provider request. |
+| `queue_update` | Show the messages waiting to be delivered. |
+| `notice` | Surface an informational, warning, or error message from the session. |
+
+The session does not wait for your listener. If a listener does slow or asynchronous work and order matters, queue that work yourself.
+
+## Send more input while the agent works
+
+| Call | What it does |
+| --- | --- |
+| `session.prompt(text, options?)` | Sends a prompt. Pass `{ images }` to attach images. |
+| `session.steer(text)` | Delivers a message to the running turn at its next safe point. |
+| `session.followUp(text)` | Queues a message for when the agent would otherwise stop. |
+| `session.abort()` | Cancels the running turn and waits until the agent is idle. |
+
+Calling `prompt()` while a turn is running needs `streamingBehavior: "steer"` or `"followUp"` in its options. Calling `steer()` or `followUp()` directly says the same thing more plainly.
+
+`prompt()` returns `false` when a slash command from an extension handled the text without calling the model, and `true` otherwise.
+
+## Wait for background work
+
+An agent can start background jobs and subagents that outlive its turn. Their results wake the session and start another turn. Before you read a final answer or dispose the session, wait for the whole run:
+
+```ts
+await session.prompt("Run the test suite in the background and fix what fails.");
+await session.waitForRunEnd();
+
+console.log(session.getLastAssistantText());
+```
+
+`session.isRunActive` tells you whether a run is still open without waiting.
+
+## Give the agent a tool from your application
+
+A custom tool is an object with a name, a description, a parameter schema, and an `execute` function. Build the schema with the `z` export from the package.
+
+```ts
+import {
+  createAgentSession,
+  type CustomTool,
+  z,
+} from "@oh-my-pi/pi-coding-agent";
+
+const lookupTicket: CustomTool = {
+  name: "lookup_ticket",
+  label: "Lookup ticket",
+  description: "Fetch a support ticket by its public ticket ID.",
+  parameters: z.object({ ticketId: z.string() }),
+
+  async execute(_toolCallId, { ticketId }, _onUpdate, _context, signal) {
+    const response = await fetch(
+      `https://support.example.test/tickets/${encodeURIComponent(ticketId)}`,
+      { signal },
+    );
+
+    if (!response.ok) {
+      return {
+        content: [{ type: "text", text: `Ticket lookup failed (${response.status}).` }],
+        isError: true,
+      };
+    }
+
+    return {
+      content: [{ type: "text", text: JSON.stringify(await response.json()) }],
+    };
+  },
+};
+
+const { session } = await createAgentSession({
+  customTools: [lookupTicket],
 });
+```
 
-await session.prompt("Find all TODO comments in this repo and propose fixes.");
+Three things keep a tool well behaved:
+
+- Pass `signal` to anything that can be cancelled. `session.abort()` reaches your code through it.
+- Return `isError: true` for a failure the model can react to, such as "not found". Throw only for cancellation or a bug.
+- Check permissions inside `execute`. The schema validates the shape of the arguments, not whether this user may read that ticket.
+
+To package tools, hooks, and commands for reuse outside your application, write an extension instead. See [Authoring extensions](https://omp.sh/docs/extension-authoring).
+
+## Limit what the agent can do
+
+`toolNames` asks for tools; on its own it does not remove the others. To make it the whole list, add `restrictToolNames: true`. A restricted session also leaves out MCP servers, extensions, custom commands, and language servers unless you ask for them.
+
+```ts
+const { session } = await createAgentSession({
+  toolNames: ["read", "grep", "glob"],
+  restrictToolNames: true,
+});
+```
+
+Your own `customTools` are excluded from a restricted session unless you list their names in `toolNames` and set `allowRestrictedCustomTools: true`.
+
+Tool approvals follow the user's `tools.approvalMode` setting, which defaults to approving everything. If that setting, or a per-tool policy, asks for confirmation and your host has no way to show a prompt, the call is refused and the model is told why. Pass `autoApprove: true` to approve every call, or use `Settings.isolated({ "tools.approvalMode": "write" })` to set a mode in code. See [Tool approvals](https://omp.sh/docs/approvals).
+
+## Compact the context or hand off
+
+Long sessions compact on their own. To do it at a moment you choose:
+
+```ts
+// Summarize older history in place
+await session.compact("Keep the decisions about the importer.");
+
+// Write a handoff document and continue from it
+await session.compact("Focus on what is left to do.", { mode: "handoff" });
+```
+
+Call `session.abortCompaction()` to cancel either one. See [Context & compaction](https://omp.sh/docs/context) for what each method keeps.
+
+## Run several sessions in one process
+
+Each top-level session registers itself under the name `Main`, and one registry allows only one `Main`. To run independent sessions side by side, give each its own registry:
+
+```ts
+import { AgentRegistry, createAgentSession } from "@oh-my-pi/pi-coding-agent";
+
+const { session } = await createAgentSession({
+  agentRegistry: new AgentRegistry(),
+});
+```
+
+## Clean up
+
+Always dispose a session, even after an error. `dispose()` stops running work, shuts down the session's background jobs, browser tabs, and MCP connections, and closes the session file. Calling it twice is safe.
+
+If your host has its own asynchronous shutdown steps, call `session.beginDispose()` first. It closes the session to new work immediately, so nothing starts while you are shutting down:
+
+```ts
+session.beginDispose();
+await closeMyOwnResources();
 await session.dispose();
 ```
+
+Importing the SDK installs no signal handlers. Your application decides what happens on `SIGINT` and `SIGTERM`.
+
+## Handle failures
+
+| What fails | How you see it |
+| --- | --- |
+| Session creation: bad options or a mismatched `authStorage` and `modelRegistry` | `createAgentSession()` rejects. |
+| A resumed session whose saved model is no longer available | `createAgentSession()` rejects with `Could not restore model <provider/id>`. Pass `model` to choose one. |
+| No model or credential | `session.prompt()` rejects. Sign in with `omp`, set an API key variable, or pass your own `authStorage`. |
+| A second prompt while your earlier prompt is still running | `session.prompt()` rejects unless you pass `streamingBehavior`. |
+| The provider request | A `message_update` event whose `assistantMessageEvent.type` is `"error"`, and a final assistant message with `stopReason: "error"`. |
+| A tool call | `tool_execution_end` with `isError: true`. The model sees the error and usually tries something else. |
+| The requested model was not found | `modelFallbackMessage` is set and explains what omp did instead. Show it to your user. |
+
+## Choose between the SDK and RPC
+
+| | SDK | RPC |
+| --- | --- | --- |
+| Host language | TypeScript or JavaScript on Bun | Anything that can start a process and parse JSON |
+| Where omp runs | Inside your process | In a child process |
+| Your tools | Functions called directly | Requests your host answers over stdio |
+| If omp crashes | Your process is affected | Only the child process exits |
+
+The package also exports `RpcClient`, a TypeScript client for the RPC protocol, for when you want omp in a child process but your host is still Bun. See [RPC](https://omp.sh/docs/rpc#use-a-client-library).
+
+## Related
+
+- [RPC](https://omp.sh/docs/rpc): drive omp from any language over JSON lines
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): package tools, hooks, and commands for reuse
+- [Headless & CI](https://omp.sh/docs/headless): one prompt from a script, no code
+- [Settings](https://omp.sh/docs/settings): the keys you can pass to `Settings.isolated()`

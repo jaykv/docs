@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Delegation & Parallel Work](#delegation--parallel-work)
+# Delegation & Parallel Work
 
 Hermes can spawn isolated child agents to work on tasks in parallel. Each subagent gets its own conversation, terminal session, and toolset. Only the final summary comes back — intermediate tool calls never enter your context window.
 
@@ -10,7 +10,7 @@ For the full feature reference, see [Subagent Delegation](/docs/user-guide/featu
 
 ---
 
-## [When to Delegate](#when-to-delegate)
+## When to Delegate
 
 **Good candidates for delegation:**
 
@@ -29,7 +29,7 @@ For the full feature reference, see [Subagent Delegation](/docs/user-guide/featu
 
 ---
 
-## [Pattern: Parallel Research](#pattern-parallel-research)
+## Pattern: Parallel Research
 
 Research three topics simultaneously and get structured summaries back:
 
@@ -65,7 +65,7 @@ All three run concurrently. Each subagent searches the web independently and ret
 
 ---
 
-## [Pattern: Code Review](#pattern-code-review)
+## Pattern: Code Review
 
 Delegate a security review to a fresh-context subagent that approaches the code without preconceptions:
 
@@ -94,7 +94,7 @@ Subagents know **absolutely nothing** about your conversation. They start comple
 
 ---
 
-## [Pattern: Compare Alternatives](#pattern-compare-alternatives)
+## Pattern: Compare Alternatives
 
 Evaluate multiple approaches to the same problem in parallel, then pick the best:
 
@@ -113,7 +113,7 @@ Each subagent researches one option independently. Because they're isolated, the
 
 ---
 
-## [Pattern: Multi-File Refactoring](#pattern-multi-file-refactoring)
+## Pattern: Multi-File Refactoring
 
 Split a large refactoring task across parallel subagents, each handling a different part of the codebase:
 
@@ -152,7 +152,7 @@ Each subagent gets its own terminal session. They can work on the same project d
 
 ---
 
-## [Pattern: Gather Then Analyze](#pattern-gather-then-analyze)
+## Pattern: Gather Then Analyze
 
 Use `execute_code` for mechanical data gathering, then delegate the reasoning-heavy analysis:
 
@@ -192,18 +192,18 @@ This is often the most efficient pattern: `execute_code` handles the 10+ sequent
 
 ---
 
-## [Inherited Tool Access](#inherited-tool-access)
+## Inherited Tool Access
 
 Subagents inherit the parent's enabled toolsets. `delegate_task` does not accept a model-facing `toolsets` parameter, so delegated work cannot grant itself capabilities that the parent does not have. Configure the parent's tools before starting the conversation when a delegated task needs web, terminal, file, or other access. Hermes still strips child-blocked tools such as `clarify`, `memory`, and `send_message`; children keep `execute_code` for programmatic tool calling.
 
 ---
 
-## [Constraints](#constraints)
+## Constraints
 
 - **Default 10 parallel tasks**: batches default to 10 concurrent subagents (configurable via `delegation.max_concurrent_children` in config.yaml, no hard ceiling, only a floor of 1)
 - **Nested delegation is opt-in**: leaf subagents (default) cannot call `delegate_task`, `clarify`, `memory`, `send_message`, or `cronjob_manage`. When `delegation.max_spawn_depth` is raised above the default of 1 (floor 1, no ceiling), children above the leaf depth keep `delegate_task` for further delegation; the other four remain blocked. Disable globally via `delegation.orchestrator_enabled: false`.
 
-### [Tuning Concurrency and Depth](#tuning-concurrency-and-depth)
+### Tuning Concurrency and Depth
 
 | Config | Default | Range | Effect |
 | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ delegation:
 
 ---
 
-## [Tips](#tips)
+## Tips
 
 **Be specific in goals.** "Fix the bug" is too vague. "Fix the TypeError in api/handlers.py line 47 where process\_request() receives None from parse\_body()" gives the subagent enough to work with.
 

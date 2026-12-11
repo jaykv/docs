@@ -2,13 +2,13 @@
 
 FeaturesAutomation
 
-# [Subagent Delegation](#subagent-delegation)
+# Subagent Delegation
 
 The `delegate_task` tool spawns child AIAgent instances with isolated context, inherited tool access, and their own terminal sessions. Each child gets a fresh conversation and works independently — only its final summary enters the parent's context.
 
 Top-level model calls run in the background wherever the session can receive a later message. Hermes returns a handle immediately so the conversation can continue, then posts the result back as a new message. One-shot runs, cron jobs, Kanban workers, stateless API requests and [inline gateway chats](#messaging-chats-without-interim-messages) wait for their children inside the call, as does a call made while the background pool is full. An orchestrator subagent waits for its own workers so it can synthesize their results before returning.
 
-## [Completion delivery](#completion-delivery)
+## Completion delivery
 
 Messaging gateways acknowledge background completions only after their adapter actually
 schedules the event or inserts it into the session's queue. Missing handlers, mismatched
@@ -23,19 +23,19 @@ Malformed messaging routes still produce diagnostics. On the API server, an asyn
 completion adds a durable timeline delivery row only: the client owns the next model turn.
 Setting background process notifications to `off` still drains pattern-watch events silently.
 
-## [Background process lifetime](#background-process-lifetime)
+## Background process lifetime
 
 Background terminal processes belong to the agent that starts them. Closing a child during delegation teardown terminates its remaining processes, including work started in earlier turns, without stopping processes owned by the parent or sibling agents. A process the child started with `persist_on_release=true` is left running. Sharing a terminal environment does not transfer process ownership.
 
 A child should wait for its builds, tests, and other bounded background commands before returning its final summary. Start a CI watcher or server in the parent session if it must continue after the child finishes; returning a process ID does not transfer ownership to the parent.
 
-## [Approvals from background children](#approvals-from-background-children)
+## Approvals from background children
 
 A background child that needs approval for a command after the parent's turn has ended still asks in the chat the parent was started from. On messaging platforms the approval card (or the plain-text `/approve` prompt) appears there, and `/approve`, `/deny` or a tap on the card answers that child's command. A card the child raised while the parent was still replying stays answerable after the parent finishes. Stopping the child (`/stop`), resetting the session (`/new`) or the child finishing withdraws its open prompts.
 
 Where no chat can show the prompt once the parent's turn is over (API-server runs, webhooks, local viewers), the child's command is refused with an explicit "no approval channel" result. It is never reported as pending.
 
-## [Single Task](#single-task)
+## Single Task
 
 ```
 delegate_task(
@@ -44,7 +44,7 @@ delegate_task(
 )
 ```
 
-## [Parallel Batch](#parallel-batch)
+## Parallel Batch
 
 Up to 10 concurrent subagents by default (configurable, no hard ceiling):
 
@@ -56,7 +56,7 @@ delegate_task(tasks=[
 ])
 ```
 
-## [Structured Output (`output_schema`)](#structured-output-output_schema)
+## Structured Output (`output_schema`)
 
 Each task can carry an optional `output_schema`, a JSON Schema object the child's final answer must validate against. The child sees the schema up front as an output contract ("Your FINAL response must be ONLY the JSON value that validates against this JSON Schema"); when the answer comes back the parent validates it, and on failure sends the child exactly one bounded correction turn carrying the validation errors verbatim, with the output contract and its schema appended again. The task's result then gains `schema_valid` (true/false) and, on failure, `schema_errors`.
 
@@ -81,7 +81,7 @@ delegate_task(
 
 Keep schemas forgiving: require only the fields you will actually read. Tasks without an `output_schema` are unaffected.
 
-## [How Subagent Context Works](#how-subagent-context-works)
+## How Subagent Context Works
 
 Critical: Subagents Know Nothing
 
@@ -110,7 +110,7 @@ delegate_task(
 
 The subagent's first message is your context followed by the goal. Its system prompt instructs it to complete the task and provide a structured summary of what it did, what it found, any files modified, and any issues encountered.
 
-### [Forwarding Images to a Subagent](#forwarding-images-to-a-subagent)
+### Forwarding Images to a Subagent
 
 Text context is not enough when the task is inherently visual — a screenshot the user sent, a design mock, a rendered chart. Each task accepts an optional `images` list (up to 8 entries; local file paths, `http(s)` URLs or `data:image/...` URLs):
 
@@ -130,9 +130,9 @@ Delivery follows the same routing as user-attached images (`agent.image_input_mo
 
 Forwarding is best-effort: unreadable paths are skipped with a log line, and any failure in the image plumbing falls back to the plain text goal — it can never break a spawn. Images are for things the child must *see*; put text file paths in `context` as usual.
 
-## [Practical Examples](#practical-examples)
+## Practical Examples
 
-### [Parallel Research](#parallel-research)
+### Parallel Research
 
 Research multiple topics simultaneously and collect summaries:
 
@@ -153,7 +153,7 @@ delegate_task(tasks=[
 ])
 ```
 
-### [Code Review + Fix](#code-review--fix)
+### Code Review + Fix
 
 Delegate a review-and-fix workflow to a fresh context:
 
@@ -168,7 +168,7 @@ delegate_task(
 )
 ```
 
-### [Multi-File Refactoring](#multi-file-refactoring)
+### Multi-File Refactoring
 
 Delegate a large refactoring task that would flood the parent's context:
 
@@ -187,11 +187,11 @@ delegate_task(
 )
 ```
 
-## [Batch Mode Details](#batch-mode-details)
+## Batch Mode Details
 
 When a top-level agent provides a `tasks` array in a session that can receive a later message, Hermes returns one background handle and runs the subagents in parallel. By default the call returns **one** consolidated message once every task has finished. Results are delivered only between the parent's turns: the parent should finish anything that does not depend on the children, then end its turn rather than polling transcripts, artifacts, or CI while it waits.
 
-### [Independent completions (opt-in)](#independent-completions-opt-in)
+### Independent completions (opt-in)
 
 Set `delegation.independent_completions: true` to have results land **per completion unit** as each finishes instead. The model-facing `group` field and grouping guidance are only advertised when this option is enabled. Start a new session after changing it so the tool schema can reflect the setting without changing an existing conversation's cached prefix. Old calls containing `group` remain accepted; with the option off, the whole call still returns together.
 
@@ -223,7 +223,7 @@ The dispatch handle lists each unit (`units[].delegation_id`, `group`, `task_ind
 
 Synchronous single-task delegation from an orchestrator runs directly without thread pool overhead.
 
-### [Durable background completions](#durable-background-completions)
+### Durable background completions
 
 When a background delegation finishes, Hermes stores its completion event in
 the active agent's `state.db` before publishing it to the normal fresh-turn
@@ -238,7 +238,7 @@ process disappears while it is still running is recorded as `unknown`, because
 Hermes cannot prove whether its external side effects happened. Pending and
 delivered records are bounded and agent-local.
 
-### [Child background-process notifications](#child-background-process-notifications)
+### Child background-process notifications
 
 Background processes a subagent starts (e.g. `npm ci` with
 `notify_on_complete`) technically route their completion and watch-pattern
@@ -258,7 +258,7 @@ delegation:
   surface_child_process_notifications: true   # default: false
 ```
 
-### [Handing a process to the parent](#handing-a-process-to-the-parent)
+### Handing a process to the parent
 
 A subagent's background processes are also **killed when the subagent finishes** (unless the child started them with `persist_on_release=true`), so a CI watcher or build a child starts with `notify=true` never reports to anyone. The child's `terminal` result says so (`notify_on_complete: false` plus a `subagent_note`), and the child has three honest options before it finishes:
 
@@ -268,7 +268,7 @@ A subagent's background processes are also **killed when the subagent finishes**
 
 A process that finishes while the child is still running needs no handoff: the child reads it (`poll`/`wait`/`log`) and reports it. If the child never reads it, the exit code and output tail are attached to its result as `unread_completions` and shown to the parent. Whatever is still running and was neither killed nor handed off is named on its result (`orphaned_processes`) and in the parent's delegation notice as terminated, so the parent hears from the runtime, never from the child's prose, that "the watcher is running" is no longer true. For CI watchers the better pattern is still: the child returns the fact (PR number, SHA) and the parent launches its own watcher.
 
-## [Model Override](#model-override)
+## Model Override
 
 You can configure a different model for subagents via `config.yaml` — useful for delegating simple tasks to cheaper/faster models:
 
@@ -283,7 +283,7 @@ If omitted, subagents use the same model as the parent.
 
 In Desktop, set the same keys under **Settings → Model → Subagents** (see [Desktop](/docs/user-guide/desktop#subagent-models-and-limits)). The page edits the agent chosen under **Applies to**, affects subagents launched after you click **Apply**, and never changes the main model or a child that is already running.
 
-### [Cost strategy: frontier planner, inexpensive workers](#cost-strategy-frontier-planner-inexpensive-workers)
+### Cost strategy: frontier planner, inexpensive workers
 
 Decomposing a problem into well-specified subtasks takes frontier-level judgment; executing a subtask that already comes with a clear goal, full context, and an output contract usually doesn't. Meanwhile the children are where the tokens go — a parallel batch of subagents typically burns the large majority of a run's total tokens, so the worker model is where the cost actually lives. Pinning `delegation.model` to an inexpensive model while your main session stays on a frontier model keeps the planning quality where it matters and cuts spend where the volume is:
 
@@ -300,7 +300,7 @@ Resolution order: `delegation.base_url` (direct endpoint) takes precedence unles
 
 Note that the pin is global: with the default strategy `delegate_task` has no per-task model parameter, so every child in a batch runs on the configured delegation model. For quality-sensitive subtasks that need a stronger model, either leave `delegation.model` unset for that session, use a delegation strategy plugin (below), or hand the task to the [kanban board](/docs/user-guide/features/kanban#per-task-model-override), which does support a per-task model override.
 
-### [Delegation strategies (`delegation.backend`)](#delegation-strategies-delegationbackend)
+### Delegation strategies (`delegation.backend`)
 
 `delegation.backend` selects how each task becomes a subagent. `default` (the default) is everything above. Strategy plugins can let the model choose per task, from options you define:
 
@@ -344,7 +344,7 @@ Agent routes share credentials
 
 Listing an agent in `delegation.backends.profile_routes` lets this agent's subagents use that agent's credentials, credential pool, `SOUL.md` and terminal policy. Only list agents whose keys and terminal access you are happy for this agent to use.
 
-## [The `/review` Command](#the-review-command)
+## The `/review` Command
 
 `/review` spawns an independent, full-privilege background subagent whose only job is to review the work your conversation just produced — a PR, a diff, code, documentation, a design. It works on every surface: CLI, TUI, the Desktop app, and every gateway messaging platform.
 
@@ -364,7 +364,7 @@ The canonical flow: your main agent opens a PR, you type `/review`, and a second
 
 Dispatch prints only “Review started. Results will return here.” A session that cannot receive a later message runs the review inside the command and prints its result instead. The live subagent viewer identifies the worker as **Review: your focus** (or **Review recent work** for bare `/review`), with a shortened single-line label; the reviewer still receives your full instructions. In the classic CLI, the dock above the composer shows elapsed time and latest activity; **Ctrl+T** (or **F6**) opens the roster with its transcript, steering, and stop controls. The same review label appears in the TUI and Desktop subagent viewers.
 
-### [Review model](#review-model)
+### Review model
 
 By default the reviewer is routed like any other subagent: on `delegation.model` / `delegation.provider` when those are set, otherwise on your main model. To pin a dedicated review model, set `auxiliary.review` in `config.yaml`:
 
@@ -379,7 +379,7 @@ Credentials resolve exactly like a `delegation.provider` pin (full runtime-provi
 
 `/review` is deliberately separate from `/refine`: `/refine` reviews the conversation to update memory and skills, `/review` reviews the *work product* the conversation created.
 
-## [Inherited Tool Access](#inherited-tool-access)
+## Inherited Tool Access
 
 `delegate_task` does not accept a model-facing `toolsets` parameter. Each subagent inherits the parent's enabled toolsets so the model cannot grant a child capabilities that the parent does not have. Configure the parent's tools before starting the conversation if delegated work needs additional capabilities.
 
@@ -393,7 +393,7 @@ Certain tools are blocked for subagents even when the parent has them:
 
 Both roles retain `execute_code` (programmatic tool calling) so children can batch mechanical work.
 
-## [Max Iterations](#max-iterations)
+## Max Iterations
 
 Subagents have **no iteration limit by default**, exactly like the main agent's `agent.max_turns`: a child runs until its task is done. A finite default (250, 50 before that) cut long delegated work off mid-task. A child that stops making progress is still caught by the [inactivity guards](#child-timeout) (the heartbeat staleness monitor, and `child_timeout_seconds` when you opt in), so an unlimited budget never means a child can hang forever.
 
@@ -407,7 +407,7 @@ delegation:
 
 A capped child that exhausts its budget returns with `exit_reason: max_iterations` and `truncated: true`, so the parent can tell a budget stop from a completed task.
 
-## [Child Timeout](#child-timeout)
+## Child Timeout
 
 By default there is **no wall-clock timeout** on subagents, and no iteration cap either. Children fail only from what they're actually doing — API errors, tool errors, or an iteration cap you configured — never from a delegation-level stopwatch. Earlier releases shipped a hard cap (300s, later 600s), which kept killing legitimately busy children mid-task: deep code reviews, large research fan-outs, and slow reasoning models routinely need more than 10 minutes while making steady progress the whole time.
 
@@ -436,7 +436,7 @@ provider from a runaway), and `timeout_phase`
 (`before_first_llm_call` when the child never reached its first request,
 `after_llm_calls` otherwise). All four are `null` on non-timeout errors.
 
-## [Failure Visibility](#failure-visibility)
+## Failure Visibility
 
 A subagent that fails — non-retryable provider error (404/400), timeout, crash, or no usable output — is never silent:
 
@@ -450,7 +450,7 @@ Diagnostic dump on zero-call timeout
 
 If a subagent times out having made **zero** API calls (usually: provider unreachable, auth failure, or tool-schema rejection), `delegate_task` writes a structured diagnostic to `~/.hermes/logs/subagent-timeout-<subagent_id>-<timestamp>.log` containing the subagent's config snapshot, toolsets, prompt and schema sizes, activity summary, and stack traces for the worker and other live threads (not just the child's own) — a child parked waiting on a nested helper thread is indistinguishable from a slow provider without the full picture.
 
-## [Stall Detection for Background Subagents](#stall-detection-for-background-subagents)
+## Stall Detection for Background Subagents
 
 Background delegations are watched by a
 **progress-based stall monitor** — on by default, zero config. Unlike a
@@ -485,7 +485,7 @@ API requests inline on their own conversation thread instead of a nested
 worker thread — the layer where the wedge lived. The stall monitor remains
 as the safety net for anything else.
 
-## [Monitoring Running Subagents (`/agents`)](#monitoring-running-subagents-agents)
+## Monitoring Running Subagents (`/agents`)
 
 The TUI ships a `/agents` overlay (alias `/tasks`) that turns recursive `delegate_task` fan-out into a first-class audit surface:
 
@@ -494,7 +494,7 @@ The TUI ships a `/agents` overlay (alias `/tasks`) that turns recursive `delegat
 - Kill and pause controls — cancel a specific subagent mid-flight without interrupting its siblings
 - Post-hoc review: step through each subagent's turn-by-turn history even after they've returned to the parent
 
-### [Live activity above the composer](#live-activity-above-the-composer)
+### Live activity above the composer
 
 The classic CLI, TUI, and Desktop automatically show live subagents above the composer (Desktop's Simple interface mode hides the section). You can keep writing while watching the live count, task names, elapsed time, and latest activity. The terminal dock limits visible rows according to screen height and shows how many additional workers are hidden; Desktop lists every live worker in a scrolling section.
 
@@ -534,11 +534,11 @@ A delegation the stall monitor has flagged shows as
 children show their quiet time so you can tell "slow" from "stuck" at a
 glance.
 
-## [Steering a Running Subagent](#steering-a-running-subagent)
+## Steering a Running Subagent
 
 Interrupting a child throws away its in-flight work; often you just want to redirect it.
 
-### [From the parent agent (model-facing)](#from-the-parent-agent-model-facing)
+### From the parent agent (model-facing)
 
 The parent agent orchestrates its own running children with the same `delegate_task` tool it spawned them with — no separate control tool:
 
@@ -568,7 +568,7 @@ Control actions run synchronously in-turn (never backgrounded), are scoped to th
 
 A resumable child's worktree (where its terminal was when it stopped, plus any worktree it created) is kept from the startup worktree sweep while its record lives: `delegation.resumable_ttl_hours` (default 48), at most `delegation.max_resumable` (default 32) per agent; beyond the cap the oldest loses its pin first. When the pin ends the normal sweep archives the tree to `refs/hermes/archive/` before removing it. Completed children and children you stopped are not pinned. Nothing resumes on its own unless you opt in with `delegation.auto_resume: true` (default `false`, see below).
 
-### [Automatic resume (`delegation.auto_resume`, opt-in)](#automatic-resume-delegationauto_resume-opt-in)
+### Automatic resume (`delegation.auto_resume`, opt-in)
 
 With `delegation.auto_resume: true` the gateway continues stopped background children on its own, through the same claim and `continue` path as `action='continue'`, on the child's own conversation and worktree, with a message naming the real cause ("Your run was stopped by a provider limit (rate\_limit); continue where you left off."). A gateway checks every agent it serves every 15 seconds, each under that agent's own configuration, credentials and `state.db`.
 
@@ -587,7 +587,7 @@ With `delegation.auto_resume: true` the gateway continues stopped background chi
 - **Bounded:** at most 2 automatic attempts per child, counted before each attempt runs, so a child whose resume crashes the gateway every time stops after two boots; the record says why. A resume that hits the limit again goes back to waiting with its attempt counted. Resumes stay within the agent's own `delegation.max_concurrent_children` (counting that agent's running background units only), wait while delegation spawning is paused, run on the parent conversation's own model route (its `/model` choice, channel override or launch policy), and children waiting on the same reset are started one per provider endpoint per pass (15 s apart) rather than all at once.
 - **Cost:** a resumed child spends tokens with nobody watching, and so does the parent turn its result starts. Leave it off where unattended spend is not wanted.
 
-### [From the TUI / gateway (session-facing)](#from-the-tui--gateway-session-facing)
+### From the TUI / gateway (session-facing)
 
 `steer_subagent(subagent_id, text)` in `agent/subagents/registry.py` is the redirection-side mirror of `interrupt_subagent()`: it queues text into a live child through the same mechanism as [`/steer`](/docs/reference/slash-commands) — the text is delivered as a user message after the child's current tool batch, the in-flight tool call is never cut, and the child sees it as an out-of-band user message. Programmatic hosts reach it through the session-scoped `subagent.steer` gateway RPC, which sits beside `subagent.interrupt`:
 
@@ -605,7 +605,7 @@ Subagent ids come from `delegation.status` (or `list_active_subagents()`) — th
 
 So the parent (or the operator driving it) can tell a steered child from one that finished on the old instructions, and re-issue the guidance as a follow-up instead of trusting that it landed.
 
-## [Live Transcripts](#live-transcripts)
+## Live Transcripts
 
 Every `delegate_task` dispatch also creates one **append-only, human-readable log per task** so you (or the parent agent) can watch a subagent work in real time instead of waiting for the consolidated summary:
 
@@ -621,7 +621,7 @@ tail -f ~/.hermes/cache/delegation/live/deleg_ab12cd34/task-0.log
 
 Each line is timestamped and shows the child's assistant text, thinking snippets, tool calls (`-> tool_name({args})`), tool results, and a final status marker. A `manifest.json` in the same directory describes the batch (goals, task count, per-task status). The logs persist after completion — they are a compact operational record alongside the summary (long lines are truncated and credentials redacted; the child's stored session holds the full text) — and directories older than 7 days are pruned automatically on new dispatches. Because they live under `cache/delegation`, they are also readable from remote terminal backends (Docker/Modal/SSH).
 
-## [Depth Limit and Nested Orchestration](#depth-limit-and-nested-orchestration)
+## Depth Limit and Nested Orchestration
 
 By default, delegation is **flat**: a parent (depth 0) spawns children (depth 1), and those children cannot delegate further. This prevents runaway recursive delegation.
 
@@ -640,7 +640,7 @@ delegation:
 
 **One-shot runs are capped separately.** `hermes chat -q` / `--oneshot` sessions may spawn at most `delegation.oneshot_max_children` subagents in total (default `2`, `0` = unlimited). A one-shot run has no later turn to receive results, and in benchmark trajectories most of its spawns were "independently review my own work" rather than parallel work — each such child re-pays a cold system prompt and re-reads the repo. Interactive and gateway sessions are unaffected. Because a one-shot joins its children inside the `delegate_task` call, its schema leaves out the live-control parameters (`action` list/steer/stop, `subagent_id`, `message`).
 
-## [Finite chat runs](#finite-chat-runs)
+## Finite chat runs
 
 When chat answers and exits (`-Q`, `chat --oneshot`, or a query with non-TTY
 stdio), `delegate_task` waits for its children and returns their results to the
@@ -667,7 +667,7 @@ Closing the CLI detaches rather than terminating its gateway-owned turn. Child
 execution is still process-local to that owner: use a durable scheduler for work
 that must survive an owner restart.
 
-## [Messaging chats without interim messages](#messaging-chats-without-interim-messages)
+## Messaging chats without interim messages
 
 On a messaging platform, a background delegation tells the parent to send a one-line
 status and end its turn. When `display.interim_assistant_messages` is off for that
@@ -722,7 +722,7 @@ Listing `delegate_task` in `tools.tool_search.defer` turns inline off for that s
 the model loads the regular (background) `delegate_task` schema through `tool_describe`,
 and delegation follows the schema the model sees.
 
-## [Lifetime and Durability](#lifetime-and-durability)
+## Lifetime and Durability
 
 Background completion durability is not durable execution
 
@@ -740,7 +740,7 @@ For **durable execution** that must survive session closure or process restart, 
 - `cronjob_manage` (action=`create`) — schedules a separate agent run; immune to parent-turn interrupts.
 - `terminal(background=true, persist_on_release=true)` — a shell command that outlives its session (session end, `/new`, compression). A gateway or host shutdown still ends it.
 
-## [Key Properties](#key-properties)
+## Key Properties
 
 - Each subagent gets its **own terminal session** (separate from the parent)
 - Subagents inherit the parent's enabled toolsets; the model cannot select or widen them per call
@@ -750,7 +750,7 @@ For **durable execution** that must survive session closure or process restart, 
 - Only the final summary enters the parent's context, keeping token usage efficient
 - Subagents inherit the parent's **API key, provider configuration, and credential pool** (enabling key rotation on rate limits)
 
-## [Worktree Isolation](#worktree-isolation)
+## Worktree Isolation
 
 By default, subagents share the parent's working directory — fine for research
 and read-heavy work, but parallel children editing the same repo can collide.
@@ -789,7 +789,7 @@ directory, on docker/ssh/modal backends, or if worktree creation fails, the
 setting degrades silently to today's shared-workspace behavior — never an
 error.
 
-## [Delegation vs execute\_code](#delegation-vs-execute_code)
+## Delegation vs execute\_code
 
 | Factor | delegate\_task | execute\_code |
 | --- | --- | --- |
@@ -803,7 +803,7 @@ error.
 
 **Rule of thumb:** Use `delegate_task` when the subtask requires reasoning, judgment, or multi-step problem solving. Use `execute_code` when you need mechanical data processing or scripted workflows.
 
-## [Configuration](#configuration)
+## Configuration
 
 ```
 # In ~/.hermes/config.yaml

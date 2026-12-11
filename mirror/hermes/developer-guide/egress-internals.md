@@ -2,13 +2,13 @@
 
 Developer GuideInternals
 
-# [Egress proxy internals](#egress-proxy-internals)
+# Egress proxy internals
 
 This page covers the architecture of the egress credential-injection firewall (`hermes egress` / iron-proxy) from a contributor / plugin author's perspective. End-user setup + usage docs live at [Egress proxy](/docs/user-guide/egress/iron-proxy).
 
 The threat model and high-level design are summarised on the user page; this page is about *how* it's wired, where the security-relevant code lives, and what invariants you have to preserve if you touch it.
 
-## [Module layout](#module-layout)
+## Module layout
 
 ```
 pm/security_packages.py              Pinned binary acquisition and publication
@@ -63,7 +63,7 @@ tests/agent/test_iron_proxy_e2e.py          Live E2E (gated on HERMES_RUN_E2E=1)
                                        end-to-end token swap verified.
 ```
 
-## [Lifecycle](#lifecycle)
+## Lifecycle
 
 ```
 hermes egress install
@@ -141,11 +141,11 @@ hermes egress stop
        _cleanup_state_files: unlink pidfile + nonce sibling.
 ```
 
-## [Security invariants](#security-invariants)
+## Security invariants
 
 These are the load-bearing properties. If you touch the module, you must preserve them. Where there's a regression test, it's named.
 
-### [Filesystem perms](#filesystem-perms)
+### Filesystem perms
 
 | Path | Mode | Test |
 | --- | --- | --- |
@@ -161,13 +161,13 @@ These are the load-bearing properties. If you touch the module, you must preserv
 
 All write paths use `os.open(O_WRONLY | O_CREAT | O_NOFOLLOW, 0o600)` + `os.fstat().st_uid` check. `shutil.copy2` + `os.chmod` is forbidden because it leaks a default-umask window.
 
-### [Subprocess env minimisation](#subprocess-env-minimisation)
+### Subprocess env minimisation
 
 `_build_proxy_subprocess_env` MUST NOT use `os.environ.copy()`. The allowlist is `_PROXY_SUBPROCESS_ENV_ALLOWLIST` (PATH, HOME, locale, etc.) plus the env names referenced by `load_mappings()`. Everything else stays on the host.
 
 Regression: `test_subprocess_env_strips_unrelated_secrets`, `test_subprocess_env_strips_proxy_recursion_vars`, `test_subprocess_env_keeps_infrastructure_vars`.
 
-### [Bind policy](#bind-policy)
+### Bind policy
 
 `_default_http_listen` returns a single-element list: on Linux the docker bridge gateway IP (containers reach the proxy via `host.docker.internal:host-gateway`, which resolves to the bridge gateway — a loopback bind is unreachable from inside containers there); on macOS/Windows Docker Desktop, loopback (VPNkit routes `host.docker.internal` to the host). Linux without a detectable docker0 bridge falls back to loopback with a warning. Never `0.0.0.0`, never `:PORT` (INADDR\_ANY).
 
@@ -179,19 +179,19 @@ The liveness probes (`start_proxy` poll loop, `get_status`) read the configured 
 
 Regression: `test_default_bind_is_loopback_not_zero_zero` (asserts no INADDR\_ANY AND that `http_listens` is NOT in the rendered yaml), `test_default_bind_uses_docker_bridge_on_linux`, `test_default_bind_falls_back_to_loopback_without_bridge`, `test_default_bind_is_loopback_on_macos`, `test_detect_docker_bridge_ip_rejects_dangerous` (parametrized over 8 attack inputs).
 
-### [Metrics port collision](#metrics-port-collision)
+### Metrics port collision
 
 `metrics.listen` defaults to `:9090` in iron-proxy v0.39 — the SAME port as Hermes's default `tunnel_port: 9090`. `build_proxy_config` MUST explicitly pin `metrics.listen: 127.0.0.1:0` so the metrics binding gets an ephemeral loopback port that can never collide with the proxy listener regardless of operator-chosen `tunnel_port`.
 
 Regression: `test_metrics_listener_pinned_to_loopback_ephemeral`.
 
-### [Default deny CIDRs](#default-deny-cidrs)
+### Default deny CIDRs
 
 `_DEFAULT_UPSTREAM_DENY_CIDRS` covers loopback (v4 + v6), link-local (incl. IMDS at 169.254.169.254 and the IPv4-mapped-v6 form), RFC1918, IPv6 ULA, CGNAT, and the RFC2544 benchmark range. `build_proxy_config(..., upstream_deny_cidrs=None)` MUST emit the default; only an explicit empty list opts out.
 
 Regression: `test_default_deny_cidrs_present_when_unspecified`, `test_default_deny_includes_ipv4_mapped_v6`.
 
-### [Audit log fail-loud](#audit-log-fail-loud)
+### Audit log fail-loud
 
 `ensure_audit_log` raises `RuntimeError` on any `OSError`. On the pinned v0.39 the daemon never writes this file (no `log.audit_path` field), so `cmd_setup` treats the failure as a WARNING (the file is non-load-bearing until the version bump) and qualifies the success line as "reserved". When the pin moves to a version with `log.audit_path`, revisit: the pre-create becomes load-bearing for the 0o600-from-first-byte guarantee and the wizard should fail loud again.
 
@@ -199,7 +199,7 @@ Regression: `test_default_deny_cidrs_present_when_unspecified`, `test_default_de
 
 Regression: `test_ensure_audit_log_raises_on_immutable_parent`, `test_audit_log_kwarg_does_not_inject_audit_path_v039`.
 
-### [Bitwarden mode fail-loud](#bitwarden-mode-fail-loud)
+### Bitwarden mode fail-loud
 
 When `credential_source: bitwarden` AND `proxy.allow_env_fallback: false` (default):
 
@@ -211,33 +211,33 @@ Falling back to host env in BW mode reintroduces exactly the staleness bug the B
 
 Regression: `test_cmd_start_refuses_when_bitwarden_token_missing` (CLI layer); strict-mode assertions in `_build_proxy_subprocess_env` (daemon layer).
 
-### [docker\_env collision detection](#docker_env-collision-detection)
+### docker\_env collision detection
 
 When `enforce_on_docker: true`, `docker_env` overrides on any of the egress-controlling vars (HTTPS\_PROXY, SSL\_CERT\_FILE, NODE\_EXTRA\_CA\_CERTS, etc.) OR any mapped `real_env_name` (OPENROUTER\_API\_KEY, etc.) raises `RuntimeError` BEFORE the container starts.
 
 Regression: `test_docker_env_collision_with_proxy_raises_when_enforce`.
 
-### [PID recycling defense](#pid-recycling-defense)
+### PID recycling defense
 
 `_pid_alive` MUST consult either the in-process `_proxy_nonce` (same-process case) OR the on-disk `iron-proxy.nonce` (cross-CLI case) before trusting an `argv[0]` basename match. `stop_proxy` MUST re-check `/proc/<pid>/stat` starttime before SIGKILL and suppress the signal on starttime drift.
 
 Regression: `test_stop_proxy_suppresses_sigkill_on_pid_recycle`, `test_pid_proc_starttime_parses_comm_with_parens`, `test_persisted_nonce_roundtrip`.
 
-### [Token preservation on re-setup](#token-preservation-on-re-setup)
+### Token preservation on re-setup
 
 `merge_mappings(existing, discovered, rotate=False)` MUST return prior tokens for providers that overlap. Re-running `hermes egress setup` cannot silently 401 running sandboxes. `--rotate-tokens` is the explicit opt-in.
 
 Regression: `test_merge_mappings_preserves_existing_tokens`, `test_merge_mappings_rotate_mints_fresh_tokens`.
 
-### [`credential_source` preservation](#credential_source-preservation)
+### `credential_source` preservation
 
 `cmd_setup` MUST NOT downgrade `credential_source: bitwarden` to `env` on re-run without an explicit `--no-bitwarden` flag. Running `hermes egress setup` (no flag) preserves whatever was previously configured.
 
 Tested via the `cmd_setup` flow in CLI tests (the bitwarden-preservation path is exercised when `--from-bitwarden` is followed by a plain `setup` re-run).
 
-## [Extension points](#extension-points)
+## Extension points
 
-### [Adding a new bearer-token provider](#adding-a-new-bearer-token-provider)
+### Adding a new bearer-token provider
 
 `_BEARER_PROVIDERS` in `iron_proxy.py` maps env var name -> tuple of upstream hosts. Adding an entry makes it discoverable by `discover_provider_mappings()`; the wizard mints a token for it automatically when the env var is present.
 
@@ -250,7 +250,7 @@ _BEARER_PROVIDERS: Dict[str, Tuple[str, ...]] = {
 
 Also update `_DEFAULT_ALLOWED_HOSTS` so the proxy allows the upstream by default. Run `test_discover_provider_mappings_*` to confirm.
 
-### [Adding a new header-token provider (x-api-key family)](#adding-a-new-header-token-provider-x-api-key-family)
+### Adding a new header-token provider (x-api-key family)
 
 If the provider authenticates with a static NON-Authorization header (like Anthropic's `x-api-key`, Azure's `api-key`, or Gemini's `x-goog-api-key`), add it to `_HEADER_AUTH_PROVIDERS` — iron-proxy's `secrets.replace.match_headers` targets arbitrary header names, so these are first-class swapped providers:
 
@@ -267,7 +267,7 @@ _HEADER_AUTH_PROVIDERS: Dict[str, Dict[str, Tuple[str, ...]]] = {
 
 Use `aliases` ONLY for interchangeable env-var names of the *same* credential (e.g. `GOOGLE_API_KEY` for `GEMINI_API_KEY`) — aliased names collapse into a single mapping, because two `require: true` rules on the same host reject each other's requests. Also update `_DEFAULT_ALLOWED_HOSTS`.
 
-### [Adding a new signature-auth provider (uncovered)](#adding-a-new-signature-auth-provider-uncovered)
+### Adding a new signature-auth provider (uncovered)
 
 If the provider uses SigV4 / SDK-minted OAuth / request signatures, a static header swap cannot cover it. Add the env var to `_NON_BEARER_PROVIDERS` so the wizard and `hermes egress status` warn about it:
 
@@ -278,7 +278,7 @@ _NON_BEARER_PROVIDERS: Tuple[str, ...] = (
 )
 ```
 
-### [Wiring iron-proxy into a non-Docker backend](#wiring-iron-proxy-into-a-non-docker-backend)
+### Wiring iron-proxy into a non-Docker backend
 
 `_egress_proxy_args_for_docker` is Docker-specific. Backends that want similar wiring need their own analogue that:
 
@@ -291,11 +291,11 @@ _NON_BEARER_PROVIDERS: Tuple[str, ...] = (
 
 The Docker implementation is ~150 lines; expect similar volume for Modal / Daytona / SSH.
 
-### [Subscribing to per-request audit events](#subscribing-to-per-request-audit-events)
+### Subscribing to per-request audit events
 
 iron-proxy writes line-delimited JSON to `~/.hermes/proxy/iron-proxy.log` on the currently pinned v0.39 (daemon + per-request records combined; see "Logging on iron-proxy v0.39" in the user guide). A plugin / external watcher can tail that file and react to allowlist denials, secret swaps, or upstream errors. When the pinned version is bumped to one that supports `log.audit_path`, the per-request stream moves to `audit.log` and watchers wired to that path go live without operator action. The schema is documented at [docs.iron.sh/audit](https://docs.iron.sh/audit) (link).
 
-## [Testing](#testing)
+## Testing
 
 ```
 # Hermetic suite (no network, no real binary)
@@ -311,7 +311,7 @@ HERMES_HOME=$HOME/.hermes/cache/scratch/hermes-egress-test python3 -m hermes_cli
 
 The CLI uses argparse, so `--help` is a good first probe for "did my new flag register correctly".
 
-## [See also](#see-also)
+## See also
 
 - User-facing setup + troubleshooting: [Egress proxy](https://hermesagent.com/docs/user-guide/egress/iron-proxy)
 - Docker backend internals: [Docker](https://hermesagent.com/docs/user-guide/docker)

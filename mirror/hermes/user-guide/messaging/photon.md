@@ -2,7 +2,7 @@
 
 Messaging PlatformsOther
 
-# [Photon iMessage](#photon-imessage)
+# Photon iMessage
 
 Connect Hermes to **iMessage** through [Photon](https://photon.codes/), a managed
 service that handles the Apple line allocation and abuse-prevention
@@ -20,7 +20,7 @@ Photon's shared-line pool is free. No subscription is required to send
 your first iMessage from Hermes — just a phone number we can bind to
 your account.
 
-## [Architecture](#architecture)
+## Architecture
 
 Photon is a **persistent-connection** channel, like Discord or Slack —
 **no webhook, no public URL, no signing secret to manage.**
@@ -39,7 +39,7 @@ small supervised **Node sidecar** and talks to it over loopback:
 The Python plugin starts, supervises, and shuts down the sidecar
 automatically.
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - A Photon account — sign up at [app.photon.codes](https://app.photon.codes/)
 - Node.js: Hermes uses its managed Node when available.
@@ -48,7 +48,7 @@ automatically.
 
 That's it — there is no public URL or tunnel to set up.
 
-## [First-time setup](#first-time-setup)
+## First-time setup
 
 Either run the unified gateway wizard and pick **Photon iMessage**:
 
@@ -86,7 +86,7 @@ the same place every other channel keeps its token. Management metadata
 (device token, dashboard project id) lives in `~/.hermes/auth.json` under
 `credential_pool.photon` / `credential_pool.photon_project`.
 
-## [Authorizing users](#authorizing-users)
+## Authorizing users
 
 Photon uses the same authorization model as every other Hermes
 channel. Choose one approach:
@@ -116,7 +116,7 @@ When `PHOTON_ALLOWED_USERS` is set, unknown senders are silently
 ignored rather than offered a pairing code (the allowlist signals you
 deliberately restricted access).
 
-### [Require mentions in group chats](#require-mentions-in-group-chats)
+### Require mentions in group chats
 
 By default Hermes responds to every authorized DM and group message.
 To make group chats opt-in, enable mention gating (DMs still always
@@ -147,7 +147,7 @@ Both keys also accept env vars (`PHOTON_REQUIRE_MENTION`,
 `PHOTON_MENTION_PATTERNS`). This is the same mention-gating model the
 BlueBubbles iMessage channel uses.
 
-## [Start the gateway](#start-the-gateway)
+## Start the gateway
 
 ```
 hermes gateway start
@@ -161,7 +161,7 @@ You'll see something like:
 
 Send an iMessage to your assigned number and Hermes will reply.
 
-## [Status & troubleshooting](#status--troubleshooting)
+## Status & troubleshooting
 
 ```
 hermes photon status
@@ -196,7 +196,7 @@ Common issues:
 - **Sidecar won't start** — confirm `node --version` is 18.17+ and that
   `hermes photon install-sidecar` completed without errors.
 
-## [Limits today](#limits-today)
+## Limits today
 
 - **Inbound attachments are metadata-only.** Inbound events carry the
   filename + MIME type; the agent sees a marker but can't yet read the
@@ -234,7 +234,7 @@ Common issues:
   up correctly — either have the recipient message the line once, or move
   to a dedicated line.
 
-## [Env vars](#env-vars)
+## Env vars
 
 | Variable | Default | Notes |
 | --- | --- | --- |

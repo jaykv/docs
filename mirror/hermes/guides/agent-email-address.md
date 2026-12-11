@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Give Your Agent Its Own Email Address](#give-your-agent-its-own-email-address)
+# Give Your Agent Its Own Email Address
 
 A dedicated email address turns your agent into something you (and services) can email: newsletters it summarises, receipts it files, booking confirmations it tracks, and outbound mail it sends on your behalf. This guide sets that up with the bundled [Himalaya email skill](/docs/user-guide/skills/bundled/email/email-himalaya), which drives the `himalaya` CLI over IMAP/SMTP from the agent's terminal tools.
 
@@ -10,7 +10,7 @@ Two different email features
 
 This is **not** the same as the [Email gateway adapter](/docs/user-guide/messaging/email), which lets people chat with Hermes *by* emailing it (send a mail, get a reply in-thread). This guide is about the agent *operating a mailbox* — reading, searching, composing, and organising mail as part of its tasks. You can run both, ideally on separate accounts.
 
-## [1. Create a dedicated account](#1-create-a-dedicated-account)
+## 1. Create a dedicated account
 
 Create a fresh mailbox for the agent — never hand it your personal inbox:
 
@@ -19,7 +19,7 @@ Create a fresh mailbox for the agent — never hand it your personal inbox:
 - If the provider uses 2FA (Gmail, Outlook), create an **app password** for the agent. For Gmail: enable 2FA, then create one at [App Passwords](https://myaccount.google.com/apppasswords).
 - A memorable address helps: `my-agent@yourdomain.com` or similar.
 
-## [2. Install and configure Himalaya](#2-install-and-configure-himalaya)
+## 2. Install and configure Himalaya
 
 Ask Hermes to do this for you — the skill contains the full procedure — or do it manually:
 
@@ -61,7 +61,7 @@ himalaya envelope list
 
 Once `himalaya` works from your own shell, the agent can use it too — the bundled skill teaches it the commands, so "check the agent inbox and summarise anything new" works in any chat.
 
-## [3. Poll the inbox on a schedule](#3-poll-the-inbox-on-a-schedule)
+## 3. Poll the inbox on a schedule
 
 The Himalaya path is pull-based: the agent only sees mail when it looks. Add a [cron job](/docs/guides/automate-with-cron) so it looks regularly:
 
@@ -75,7 +75,7 @@ A prompt along these lines works well:
 
 Every 15–30 minutes is plenty for most uses. If you need real replies-in-thread with sub-minute latency, use the [Email gateway adapter](/docs/user-guide/messaging/email) instead, which holds a persistent IMAP connection.
 
-## [4. Safety notes](#4-safety-notes)
+## 4. Safety notes
 
 Email is an unauthenticated inbound channel — anyone can write to the agent's address, which makes it a prompt-injection surface:
 
@@ -84,7 +84,7 @@ Email is an unauthenticated inbound channel — anyone can write to the agent's 
 - **Keep the account low-privilege.** Don't attach the agent's address to password resets, banking, or account recovery for anything that matters.
 - **Scope the credentials.** An app password for a dedicated mailbox is a small blast radius; your personal account's credentials are not.
 
-## [See also](#see-also)
+## See also
 
 - [Himalaya skill reference](/docs/user-guide/skills/bundled/email/email-himalaya) — full command set the agent uses
 - [Email gateway adapter](/docs/user-guide/messaging/email) — chat with Hermes over email instead

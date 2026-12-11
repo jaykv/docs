@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Wake Word ("Hey Hermes")](#wake-word-hey-hermes)
+# Wake Word ("Hey Hermes")
 
 The wake word turns Hermes into a hands-free assistant across the CLI, TUI, and
 desktop app: with one setting on, Hermes listens in the background for a spoken
@@ -15,7 +15,7 @@ Detection runs **entirely on-device**. The always-on listener only watches for
 the wake phrase; no audio leaves your machine until you actually speak a command
 to the agent.
 
-## [How it works](#how-it-works)
+## How it works
 
 1. With `wake_word.enabled: true` (or after `/wake on`), a lightweight hotword
    detector listens on your configured input device, or the process default
@@ -33,7 +33,7 @@ spoken command ends the conversation instead of being sent to the agent. Only a
 whole-utterance stop command matches, so a real request like "stop the docker
 container" still goes through normally.
 
-## [Remote desktop (client capture)](#remote-desktop-client-capture)
+## Remote desktop (client capture)
 
 When the desktop app connects to a **remote** Hermes backend (for example a
 headless Docker host or a machine in another room), the backend often has **no
@@ -68,7 +68,7 @@ desktop↔backend WebSocket (same channel as the rest of the session). Detection
 still does not send audio to third-party wake APIs; the engine is local to the
 backend process.
 
-## [Engines](#engines)
+## Engines
 
 | Engine | Cost | API key | Notes |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ later, glibc Linux 2.35 or later, and Windows x64. These requirements apply to
 that engine, not every Hermes feature. Termux's core/ACP package does not
 include this wake stack.
 
-## [Quick start](#quick-start)
+## Quick start
 
 ```
 # In an interactive `hermes` session:
@@ -137,7 +137,7 @@ wake_word:
   enabled: true
 ```
 
-## [Configuration](#configuration)
+## Configuration
 
 ```
 wake_word:
@@ -165,7 +165,7 @@ is a display label; their model or keyword selects the detection phrase.
 device-name substring. This setting only changes wake-word capture; desktop
 push-to-talk still uses the desktop application's microphone path.
 
-### [Reducing false triggers on ambient speech](#reducing-false-triggers-on-ambient-speech)
+### Reducing false triggers on ambient speech
 
 openWakeWord scores one short (~80ms) audio frame at a time, so a stray phoneme
 in background conversation can occasionally spike a single frame over the
@@ -196,7 +196,7 @@ the TFLite library and shared feature models. Hermes uses the bundled
 `hey_hermes.tflite` model by default. ONNX wake models and the
 `inference_framework` setting are no longer supported.
 
-### [Surfaces (CLI, TUI, GUI)](#surfaces-cli-tui-gui)
+### Surfaces (CLI, TUI, GUI)
 
 The wake word works in all three Hermes surfaces, and `surface` picks which one
 owns the listener and opens the new session when it fires:
@@ -217,14 +217,14 @@ The TUI and desktop GUI share the same Python backend (`tui_gateway`), which
 runs the detector server-side and yields the mic to voice capture while a
 command records.
 
-## [Using a different phrase](#using-a-different-phrase)
+## Using a different phrase
 
 "Hey Hermes" is the default detection phrase with openWakeWord and sherpa.
 Porcupine uses its configured keyword instead ("jarvis" by default).
 To wake on something else, the easiest path on supported platforms is the
 open-vocabulary engine:
 
-### [Option A — sherpa (any phrase, zero training)](#option-a--sherpa-any-phrase-zero-training)
+### Option A — sherpa (any phrase, zero training)
 
 Type the phrase you want; it's tokenized at runtime — "hey coder",
 "computer", "wake up neo", anything:
@@ -239,7 +239,7 @@ wake_word:
 The small English KWS model (~13 MB) downloads once on first use. Each
 agent can set its own phrase — "hey <agent>" for every agent you run.
 
-### [Waking a specific agent (desktop)](#waking-a-specific-profile-desktop)
+### Waking a specific agent (desktop)
 
 With the sherpa engine, ONE listener can wake ANY agent. Every agent
 whose config has `wake_word.enabled: true` is enrolled automatically; its
@@ -261,7 +261,7 @@ phrases with distinct, 2+ syllable names work best. Very short names, heavy
 non-English phonology, or two agents with similar-sounding names will
 degrade accuracy — tune per-agent `sensitivity` if needed.
 
-### [Option B — openWakeWord (free, trained model)](#option-b--openwakeword-free-trained-model)
+### Option B — openWakeWord (free, trained model)
 
 For a different phrase, obtain or train a compatible openWakeWord TFLite model.
 Set its absolute path in the configuration. Hermes does not resolve built-in
@@ -287,7 +287,7 @@ Wake phrases that don't collide with everyday speech generalize best. Two
 syllables with an uncommon word ("hermes" qualifies) beat common words like
 "hello" or "stop".
 
-### [Option C — Porcupine (custom keyword in seconds)](#option-c--porcupine-custom-keyword-in-seconds)
+### Option C — Porcupine (custom keyword in seconds)
 
 Create a "Hey Hermes" keyword in the [Picovoice Console](https://console.picovoice.ai/),
 download the `.ppn`, and:
@@ -307,7 +307,7 @@ Set your access key in `~/.hermes/.env`:
 PORCUPINE_ACCESS_KEY=your-key-here
 ```
 
-## [Requirements](#requirements)
+## Requirements
 
 - A working microphone and the `sounddevice` + `numpy` audio stack (shared with
   voice mode).
@@ -321,7 +321,7 @@ PORCUPINE_ACCESS_KEY=your-key-here
 
 `/wake status` reports exactly what's missing if the listener won't start.
 
-### ["Listening" but never wakes (macOS)](#listening-but-never-wakes-macos)
+### "Listening" but never wakes (macOS)
 
 macOS grants microphone access per **process**. STT working in the desktop app
 proves the *renderer* has mic access — the wake listener runs in the Python
@@ -334,7 +334,7 @@ Fix: System Settings → Privacy & Security → Microphone → enable the Hermes
 backend (it may appear as your terminal, `python`, or Hermes), then toggle the
 wake word off and on.
 
-### ["Listening" but receives silence (Windows)](#listening-but-receives-silence-windows)
+### "Listening" but receives silence (Windows)
 
 Desktop push-to-talk and wake-word capture use different microphone paths.
 Push-to-talk uses the desktop application's browser capture, while the
@@ -355,7 +355,7 @@ Use `null` to return to the process default:
 hermes config set wake_word.input_device null
 ```
 
-## [Notes & limits](#notes--limits)
+## Notes & limits
 
 - **Local surfaces only.** The wake word runs in the CLI, TUI, and desktop GUI —
   wherever a local microphone is available. It does not run in the messaging

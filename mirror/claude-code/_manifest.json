@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://code.claude.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T01:35:56+00:00",
-  "content_hash": "6171938b9b4f3658ba08cff72af9e1f7b92a8f4c432e76848b185aaa4a08acc1",
+  "updated": "2026-12-11T02:39:54+00:00",
+  "content_hash": "71dcd97d0c99277f1fd5d6a2cbd1a8248117018392ef4552d3cfcc8e62632226",
   "pages": 223,
   "failed": [],
   "files": [
@@ -2540,7 +2540,7 @@
       ],
       "source": "https://code.claude.com/docs/en/glossary.md",
       "converted_from_html": false,
-      "sha256": "ee22e99a80be5e65a79b65b7446bdd6cb2a8b4b44625f1fcde46b591731cbf66"
+      "sha256": "de2ca8de2c63548720c12cce05625fdba17bac6b3b7449a908c662fba7925268"
     },
     {
       "path": "agent-sdk/overview.md",

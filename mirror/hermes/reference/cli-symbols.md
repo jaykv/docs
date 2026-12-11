@@ -2,7 +2,7 @@
 
 Reference
 
-# [CLI Symbols Glossary](#cli-symbols-glossary)
+# CLI Symbols Glossary
 
 The Hermes terminal interfaces speak a compact visual language: dots, chevrons, braille spinners, and status glyphs. This page is the decoder ring. It covers the [TUI](/docs/user-guide/tui) (where most of these render) and notes the pieces shared with the [Classic CLI](/docs/user-guide/cli).
 
@@ -10,7 +10,7 @@ Skins can restyle some of these
 
 Glyphs marked *themeable* below are brand defaults — a [skin](/docs/user-guide/features/skins) can override them (for example `tool_prefix` and the prompt symbol). Everything else is fixed in the renderer.
 
-## [Transcript symbols](#transcript-symbols)
+## Transcript symbols
 
 What you see in the conversation flow while the agent works.
 
@@ -29,7 +29,7 @@ What you see in the conversation flow while the agent works.
 | `☐` / `☑` / `•` | Markdown task-list items (open / done) and plain list bullets. |
 | `▶` | Collapsed `<details>` summary inside rendered markdown. |
 
-## [Status-bar symbols](#status-bar-symbols)
+## Status-bar symbols
 
 The single line at the bottom of the TUI. Segments appear only when relevant and drop off first on narrow terminals.
 
@@ -53,7 +53,7 @@ The single line at the bottom of the TUI. Segments appear only when relevant and
 | `N bg` | N background terminal processes tracked in this session. |
 | `N live sessions` | Open TUI sessions in this process — click to open the session switcher. |
 
-## [Notices](#notices)
+## Notices
 
 Short-lived status-bar notices carry their own leading glyph, set by severity:
 
@@ -64,7 +64,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 | `⚠` | Warning (also used for credit warnings). |
 | `✕` | Error notice. |
 
-## [Approval and confirmation prompts](#approval-and-confirmation-prompts)
+## Approval and confirmation prompts
 
 | Symbol | Meaning |
 | --- | --- |
@@ -73,7 +73,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 | `🔐` | Sudo password prompt (input is masked). |
 | `🔑` | Credential/secret input prompt (input is masked). |
 
-## [Subagents overlay (`/agents`)](#subagents-overlay-agents)
+## Subagents overlay (`/agents`)
 
 | Symbol | Meaning |
 | --- | --- |
@@ -87,7 +87,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 | `⚡N` | N currently-active agents in a rollup row. |
 | `▁▂▃▄▅▆▇█` | Activity sparkline — recent event volume per branch. |
 
-## [Session switcher (`Ctrl+X`)](#session-switcher-ctrlx)
+## Session switcher (`Ctrl+X`)
 
 | Symbol | Meaning |
 | --- | --- |
@@ -97,7 +97,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 | `▶` | Working. |
 | `✎ draft` | The composer in that session holds an unsent draft. |
 
-## [Pickers and hubs](#pickers-and-hubs)
+## Pickers and hubs
 
 | Symbol | Meaning |
 | --- | --- |
@@ -108,7 +108,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 | `↑ N more` / `↓ N more` | More rows above/below the visible window of a list. |
 | `┃` | Scrollbar thumb on scrollable overlays. |
 
-## [Goals](#goals)
+## Goals
 
 Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with their state:
 
@@ -118,7 +118,7 @@ Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with
 | `↻` | Goal continuing — another iteration was scheduled. |
 | `⏸` | Goal paused. |
 
-## [See also](#see-also)
+## See also
 
 - [TUI](/docs/user-guide/tui) — status line, details modes, busy-indicator styles
 - [Classic CLI](/docs/user-guide/cli) — shared keybindings and slash commands

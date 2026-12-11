@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Remote Config](#remote-config)
+# Remote Config
 
 **Remote config mode** replaces `config.yaml` with the config plane: each
 agent's config is the document the plane resolves for this Hermes instance
@@ -13,7 +13,7 @@ keys at an upper level, and the agent cannot change a locked key.
 Remote config is for fleet deployments, for example Hermes Cloud. A single
 machine with one user should keep `config.yaml`.
 
-## [Turning it on](#turning-it-on)
+## Turning it on
 
 Set the following in the environment, in `~/.hermes/.env`, or in the managed
 `/etc/hermes/.env` (which wins over the other two). A value in `config.yaml`
@@ -50,7 +50,7 @@ It does not inherit the plane credential: on-prem, put the
 `/etc/hermes/.env`) or in each agent's `.env`. Without one, the process
 exits with an error rather than read a local file.
 
-## [What changes](#what-changes)
+## What changes
 
 - **Startup fetches config and fails closed.** Every Hermes process (gateway,
   dashboard, CLI, terminal children) fetches its agent's config when it
@@ -99,14 +99,14 @@ exits with an error rather than read a local file.
 - **Unknown keys** in the fetched document are ignored with a warning, for
   example a key added by a newer Hermes.
 
-## [Managed scope](#managed-scope)
+## Managed scope
 
 `/etc/hermes/config.yaml` (see [Managed Scope](/docs/user-guide/managed-scope)) is
 **ignored** in remote mode: config and locks come only from the plane. Hermes
 warns at startup, and `hermes doctor` flags the file. The managed
 `/etc/hermes/.env` still applies.
 
-## [Commands that work on the config file](#commands-that-work-on-the-config-file)
+## Commands that work on the config file
 
 These commands copy or edit `config.yaml` and are refused in remote mode:
 

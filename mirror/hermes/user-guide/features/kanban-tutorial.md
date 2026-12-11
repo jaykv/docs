@@ -2,11 +2,11 @@
 
 FeaturesAutomation
 
-# [Kanban tutorial](#kanban-tutorial)
+# Kanban tutorial
 
 A walkthrough of the four use-cases the Hermes Kanban system was designed for, with the dashboard open in a browser. If you haven't read the [Kanban overview](/docs/user-guide/features/kanban) yet, start there — this assumes you know what a task, run, assignee, and dispatcher are.
 
-## [Setup](#setup)
+## Setup
 
 ```
 hermes kanban init           # optional; first `hermes kanban <anything>` auto-inits
@@ -20,7 +20,7 @@ This tutorial uses the `default` board throughout. If you want multiple isolated
 
 Throughout the tutorial, **code blocks labelled `bash` are commands *you* run.** Code blocks labelled `# worker tool calls` are what the spawned worker's model emits as tool calls — shown here so you can see the loop end-to-end, not because you'd ever run them yourself.
 
-## [The board at a glance](#the-board-at-a-glance)
+## The board at a glance
 
 ![Kanban board overview](/docs/img/kanban-tutorial/01-board-overview.png)
 
@@ -35,13 +35,13 @@ Six columns, left to right:
 
 The top bar has filters for search, tenant, and assignee, plus a `Lanes by profile` toggle and a `Nudge dispatcher` button that runs one dispatch tick right now instead of waiting for the daemon's next interval. Clicking any card opens its drawer on the right.
 
-### [Flat view](#flat-view)
+### Flat view
 
 If the agent lanes are noisy, toggle "Lanes by profile" off and the In Progress column collapses to a single flat list ordered by claim time:
 
 ![Board with lanes by profile off](/docs/img/kanban-tutorial/02-board-flat.png)
 
-## [Story 1 — Solo dev shipping a feature](#story-1--solo-dev-shipping-a-feature)
+## Story 1 — Solo dev shipping a feature
 
 You're building a feature. Classic flow: design a schema, implement the API, write the tests. Three tasks with parent→child dependencies.
 
@@ -108,7 +108,7 @@ hermes kanban runs $SCHEMA
 #     → users(id, email, pw_hash), sessions(id, user_id, jti, expires_at); refresh tokens ...
 ```
 
-## [Story 2 — Fleet farming](#story-2--fleet-farming)
+## Story 2 — Fleet farming
 
 You have three workers (a translator, a transcriber, a copywriter) and a pile of independent tasks. You want all three pulling in parallel and making visible progress. This is the simplest kanban use-case and the one the original design optimized for.
 
@@ -145,7 +145,7 @@ Two transcribes done, one running, two ready waiting for the next dispatcher tic
 
 **Everything Story 1 said about structured handoff still applies here.** A translator worker completing a call emits `kanban_complete(summary="translated 4 pages, style matched existing marketing voice", metadata={"duration_seconds": 720, "tokens_used": 2100})` — useful for analytics and for any downstream task that depends on this one.
 
-## [Story 3 — Role pipeline with retry](#story-3--role-pipeline-with-retry)
+## Story 3 — Role pipeline with retry
 
 This is where Kanban earns its keep over a flat TODO list. A PM writes a spec. An engineer implements it. A reviewer rejects the first attempt. The engineer tries again with changes. The reviewer approves.
 
@@ -208,11 +208,11 @@ If you intentionally use the downstream-card model shown in the screenshot, the 
 
 The reviewer card's `worker_context` includes the completed implementation handoff. That is a separate card workflow; do not combine it with same-card `kanban_request_review` or you will duplicate the review lane.
 
-## [Story 4 — Circuit breaker and crash recovery](#story-4--circuit-breaker-and-crash-recovery)
+## Story 4 — Circuit breaker and crash recovery
 
 Real workers fail. Missing credentials, OOM kills, transient network errors. The dispatcher has two lines of defense: a **circuit breaker** that auto-blocks after N consecutive failures so the board doesn't thrash forever, and **crash detection** that reclaims a task whose worker PID went away before its TTL expired.
 
-### [Circuit breaker — permanent-looking failure](#circuit-breaker--permanent-looking-failure)
+### Circuit breaker — permanent-looking failure
 
 A deploy task that can't spawn its worker because `AWS_ACCESS_KEY_ID` isn't set in the agent's environment:
 
@@ -245,7 +245,7 @@ hermes kanban runs t_ef5d
 
 If Telegram / Discord / Slack is wired in, a gateway notification fires on the `gave_up` event so you hear about the outage without having to check the board.
 
-### [Crash recovery — worker dies mid-flight](#crash-recovery--worker-dies-mid-flight)
+### Crash recovery — worker dies mid-flight
 
 Sometimes the spawn succeeds but the worker process dies later — segfault, OOM, `systemctl stop`. The dispatcher polls `kill(pid, 0)` and detects the dead pid; the claim releases, the task goes back to `ready`, and the next tick gives it to a fresh worker.
 
@@ -263,7 +263,7 @@ The drawer shows the full two-attempt history:
 
 Run 1 — `crashed`, with the error `OOM kill at row 2.3M (process 99999 gone)`. Run 2 — `completed`, with `"strategy": "chunked with LIMIT + WHERE id > last_id"` in its metadata. The retrying worker saw the crash of run 1 in its context and picked a safer strategy; the metadata makes it obvious to a future observer (or postmortem writer) what changed.
 
-## [Structured handoff — why `summary` and `metadata` matter](#structured-handoff--why-summary-and-metadata-matter)
+## Structured handoff — why `summary` and `metadata` matter
 
 In every story above, workers called `kanban_complete(summary=..., metadata=...)` at the end. That's not decoration — it's the primary handoff channel between stages of a workflow.
 
@@ -276,7 +276,7 @@ This replaces the "dig through comments and the work output" dance that plagues 
 
 The bulk-close guard exists because this data is per-run. `hermes kanban complete a b c --summary X` (you, from the CLI) is refused — copy-pasting the same summary to three tasks is almost always wrong. Bulk close without the handoff flags still works for the common "I finished a pile of admin tasks" case. The tool surface doesn't expose a bulk variant at all; `kanban_complete` is always single-task-at-a-time for the same reason.
 
-## [Follow-up on a done card — CI remediation via the parent link](#follow-up-on-a-done-card--ci-remediation-via-the-parent-link)
+## Follow-up on a done card — CI remediation via the parent link
 
 Story 1's implementation card is `done`. Two hours later CI fails on the merged branch. Don't reopen the done card — completed cards are history, and their handoff flows forward. Create a remediation card with the done card as its **parent**:
 
@@ -298,7 +298,7 @@ Three things make this work:
 
 Prefer a fresh worktree/branch for the remediation card. Checking out the original branch gives the worker repo *state* but none of the *rationale* — the parent handoff carries that. Same assignee agent is usually right: the agent that wrote the code has the skills to fix it.
 
-## [Inspecting a task currently running](#inspecting-a-task-currently-running)
+## Inspecting a task currently running
 
 For completeness — here's the drawer of a task still in flight (the API implementation from Story 1, claimed by `backend-dev` but not yet complete):
 
@@ -306,7 +306,7 @@ For completeness — here's the drawer of a task still in flight (the API implem
 
 Status is `Running`. The active run appears in the Run History section with outcome `active` and no `ended_at`. If this worker dies or times out, the dispatcher closes this run with the appropriate outcome and opens a new one on the next claim — the attempt row never disappears.
 
-## [Next steps](#next-steps)
+## Next steps
 
 - [Kanban overview](/docs/user-guide/features/kanban) — the full data model, event vocabulary, and CLI reference.
 - `hermes kanban --help` — every subcommand, every flag.

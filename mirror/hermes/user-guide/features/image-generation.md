@@ -2,11 +2,11 @@
 
 FeaturesMedia & Web
 
-# [Image Generation](#image-generation)
+# Image Generation
 
 Hermes Agent generates images from text prompts via FAL.ai. Eleven models are supported out of the box, each with different speed, quality, and cost tradeoffs. The active model is user-configurable via `hermes tools` and persists in `config.yaml`.
 
-## [Supported Models](#supported-models)
+## Supported Models
 
 | Model | Speed | Strengths | Price |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Hermes Agent generates images from text prompts via FAL.ai. Eleven models are su
 
 Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for current numbers.
 
-## [Setup](#setup)
+## Setup
 
 Nous Subscribers
 
@@ -34,12 +34,12 @@ The **Nous Subscription** row is the only managed row. Its model picker spans ev
 
 If the managed gateway returns `HTTP 4xx` for a specific model, that model isn't yet proxied on the portal side — the agent will tell you so, with remediation steps (switch to FAL.ai in `hermes tools` with your own `FAL_KEY` for direct access, or pick a different model).
 
-### [Get a FAL API Key](#get-a-fal-api-key)
+### Get a FAL API Key
 
 1. Sign up at [fal.ai](https://fal.ai/)
 2. Generate an API key from your dashboard
 
-### [Configure and Pick a Model](#configure-and-pick-a-model)
+### Configure and Pick a Model
 
 Run the tools command:
 
@@ -72,7 +72,7 @@ image_gen:
 to the global tool-worker limit, so image providers receive bounded parallel
 requests without allowing an image batch to bypass the agent's concurrency cap.
 
-### [OpenRouter: the full Image API catalog](#openrouter-the-full-image-api-catalog)
+### OpenRouter: the full Image API catalog
 
 With `image_gen.provider: openrouter`, the model picker lists OpenRouter's
 entire live image catalog — the dedicated
@@ -99,11 +99,11 @@ image_gen:
     output_format: png
 ```
 
-### [GPT-Image Quality](#gpt-image-quality)
+### GPT-Image Quality
 
 The `fal-ai/gpt-image-1.5` and `fal-ai/gpt-image-2` request quality is pinned to `medium` (~$0.034–$0.06/image at 1024×1024). We don't expose the `low` / `high` tiers as a user-facing option so that Nous Portal billing stays predictable across all users — the cost spread between tiers is 3–22×. If you want a cheaper option, pick Klein 9B or Z-Image Turbo; if you want higher quality, use Nano Banana Pro or Recraft V4 Pro.
 
-### [Meta Model API: Muse Image](#meta-model-api-muse-image)
+### Meta Model API: Muse Image
 
 With `image_gen.provider: meta-ai`, images are generated through the
 [Meta Model API](https://api.meta.ai) (`https://api.meta.ai/v1`), the same
@@ -125,7 +125,7 @@ Auth reuses the same env vars as the Meta chat provider — `MODEL_API_KEY`
 as aliases. Set `META_BASE_URL` to point at a proxy or alternate host. Text-to-image
 only for now; responses are saved to `$HERMES_HOME/cache/images/`.
 
-## [FAL: GPT Image 2.6](#fal-gpt-image-26)
+## FAL: GPT Image 2.6
 
 GPT Image 2.6 (November 2026) is listed beside 2.5 under `hermes tools` →
 Image Generation → FAL.ai as **GPT Image 2.6 Flare** and **GPT Image 2.6 Sunburst**:
@@ -138,7 +138,7 @@ It behaves like 2.5 in Hermes: reference images route to the matching
 `medium`, and token pricing matches 2.5. The 2.6 GIF/SVG output formats are not
 exposed; Hermes always requests raster PNG.
 
-## [FAL: GPT Image 2.5](#fal-gpt-image-25)
+## FAL: GPT Image 2.5
 
 Select **GPT Image 2.5 Flare** or **GPT Image 2.5 Sunburst** under
 `hermes tools` → Image Generation → FAL.ai. The model IDs are:
@@ -169,7 +169,7 @@ pages. Direct FAL requires a funded `FAL_KEY`; managed-gateway availability
 depends on that gateway's endpoint allowlist and is not implied by FAL availability.
 Existing provider and model defaults are unchanged.
 
-## [OpenAI API: GPT Image 2.5](#openai-api-gpt-image-25)
+## OpenAI API: GPT Image 2.5
 
 The **OpenAI** provider supports GPT Image 2.5 Flare (fast everyday creation)
 and Sunburst (precision generation and editing), using `OPENAI_API_KEY`.
@@ -199,7 +199,7 @@ accepts any `model` value (including nonexistent ids) and generates with its
 own server-managed engine, so a "selected" Flare or Sunburst tier would be a
 label with no effect. Pick the direct OpenAI API provider or FAL for 2.5.
 
-### [Custom OpenAI-compatible image endpoint](#custom-openai-compatible-image-endpoint)
+### Custom OpenAI-compatible image endpoint
 
 The **OpenAI** provider can point at any OpenAI-compatible `/v1/images/generations`
 endpoint (a local gateway, a task-scoped proxy, a third-party API gateway),
@@ -257,7 +257,7 @@ named endpoint's `api_key`/`key_env` → `OPENAI_API_KEY`; an explicit `base_url
 or `key_env` next to `provider` therefore overrides that part of the endpoint. A
 name that matches no `providers:` entry is logged as a warning and ignored.
 
-## [Usage](#usage)
+## Usage
 
 The agent-facing schema is intentionally minimal — the model picks up whatever you've configured:
 
@@ -273,7 +273,7 @@ Create a square portrait of a wise old owl — use the typography model
 Make me a futuristic cityscape, landscape orientation
 ```
 
-## [Image-to-Image / Editing](#image-to-image--editing)
+## Image-to-Image / Editing
 
 The same `image_generate` tool also **edits existing images** when the active
 model supports it — pass a source image and the backend routes to its editing
@@ -293,7 +293,7 @@ Two inputs drive the edit:
 - **`image_url`** — the primary source image to edit/transform (public URL or local path).
 - **`reference_image_urls`** — additional style/composition references (capped per-model).
 
-### [Which backends support editing](#which-backends-support-editing)
+### Which backends support editing
 
 | Backend | Image-to-image | Reference cap | How |
 | --- | --- | --- | --- |
@@ -328,7 +328,7 @@ The active model's editing capability is surfaced in the tool description at
 runtime, so the agent knows whether `image_url` will be honored before it
 calls the tool.
 
-## [Aspect Ratios](#aspect-ratios)
+## Aspect Ratios
 
 Every model accepts the same three aspect ratios from the agent's perspective. Internally, each model's native size spec is filled in automatically:
 
@@ -342,16 +342,16 @@ GPT Image 2 maps to 4:3 presets rather than 16:9 because its minimum pixel count
 
 This translation happens in `_build_fal_payload()` — agent code never has to know about per-model schema differences.
 
-## [Upscaling](#upscaling)
+## Upscaling
 
-### [Opt-in only](#opt-in-only)
+### Opt-in only
 
 No model upscales by default. Modern image models emit their best quality
 natively, and the available upscalers are *creative* enhancers (diffusion
 passes) that can subtly redraw content — degrading rendered text, faces, and
 fine detail. Upscaling only runs when the agent explicitly requests it.
 
-### [The `upscale` parameter (per-call opt-in)](#the-upscale-parameter-per-call-opt-in)
+### The `upscale` parameter (per-call opt-in)
 
 - `upscale: true` — chain a high-resolution pass after generation:
 
@@ -379,7 +379,7 @@ When the FAL image pass runs, it uses these settings:
 
 If upscaling fails (network issue, rate limit), the original image is returned automatically. The response reports `upscaled: true/false` so the agent knows which resolution it got.
 
-## [How It Works Internally](#how-it-works-internally)
+## How It Works Internally
 
 1. **Model resolution** — `_resolve_fal_model()` reads `image_gen.model` from `config.yaml`, falls back to the `FAL_IMAGE_MODEL` env var, then to `fal-ai/flux-2/klein/9b`.
 2. **Payload building** — `_build_fal_payload()` translates your `aspect_ratio` into the model's native format (preset enum, aspect-ratio enum, or GPT literal), merges the model's default params, applies any caller overrides, then filters to the model's `supports` whitelist so unsupported keys are never sent.
@@ -388,7 +388,7 @@ If upscaling fails (network issue, rate limit), the original image is returned a
 5. **Delivery** — final image URL returned to the agent, which emits a `MEDIA:<url>` tag that platform adapters convert to native media.
 6. **Usage accounting** — token-billed image models (OpenRouter chat-image and Image API models such as `google/gemini-3.1-flash-lite-image`, OpenAI `gpt-image`) return real token counts, so each call is recorded in `session_model_usage` as task `image_generation` under the billing provider and model, and shows up in `hermes insights` and the dashboard's Usage analytics alongside other model calls. Per-image backends (FAL, xAI, Krea, ...) return no token usage and are not recorded there.
 
-## [Debugging](#debugging)
+## Debugging
 
 Enable debug logging:
 
@@ -398,7 +398,7 @@ export IMAGE_TOOLS_DEBUG=true
 
 Debug logs go to `./logs/image_tools_debug_<session_id>.json` with per-call details (model, parameters, timing, errors).
 
-## [Platform Delivery](#platform-delivery)
+## Platform Delivery
 
 | Platform | Delivery |
 | --- | --- |
@@ -409,7 +409,7 @@ Debug logs go to `./logs/image_tools_debug_<session_id>.json` with per-call deta
 | **WhatsApp** | Media message |
 | **Others** | URL in plain text |
 
-## [Limitations](#limitations)
+## Limitations
 
 - **Requires credentials** for the active backend (FAL `FAL_KEY` / Nous Subscription, `OPENAI_API_KEY`, xAI OAuth, `KREA_API_KEY`)
 - **Editing is model-dependent** — image-to-image works only on edit-capable models (see the table above); text-to-image-only models reject image inputs with a clear error

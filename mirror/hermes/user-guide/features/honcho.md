@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Honcho Memory](#honcho-memory)
+# Honcho Memory
 
 [Honcho](https://github.com/plastic-labs/honcho) is an AI-native memory backend that adds dialectic reasoning and deep user modeling on top of Hermes's built-in memory system. Instead of simple key-value storage, Honcho maintains a running model of who the user is — their preferences, communication style, goals, and patterns — by reasoning about conversations after they happen.
 
@@ -10,7 +10,7 @@ Honcho is a catalog Memory Provider Plugin
 
 Honcho is maintained by Plastic Labs and installed from the [plugin catalog](/docs/user-guide/features/plugins) (`hermes plugins install honcho`); source lives in [plastic-labs/honcho](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho). It plugs into the [Memory Providers](/docs/user-guide/features/memory-providers) system, so all features below are available through the unified memory provider interface. Homes upgraded from a release that bundled Honcho get the plugin installed automatically — config and memory carry over untouched.
 
-## [What Honcho Adds](#what-honcho-adds)
+## What Honcho Adds
 
 | Capability | Built-in Memory | Honcho |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Honcho is maintained by Plastic Labs and installed from the [plugin catalog](/do
 
 **Multi-agent profiles**: When multiple Hermes instances talk to the same user (e.g., a coding assistant and a personal assistant), Honcho maintains separate "peer" profiles. Each peer sees only its own observations and conclusions, preventing cross-contamination of context.
 
-## [Setup](#setup)
+## Setup
 
 ```
 hermes plugins install honcho   # from the plugin catalog
@@ -49,9 +49,9 @@ echo 'HONCHO_API_KEY=***' >> ~/.hermes/.env
 
 Get an API key at [honcho.dev](https://honcho.dev).
 
-## [Architecture](#architecture)
+## Architecture
 
-### [Two-Layer Context Injection](#two-layer-context-injection)
+### Two-Layer Context Injection
 
 Every turn (in `hybrid` or `context` mode), Honcho assembles two layers of context injected into the system prompt:
 
@@ -60,7 +60,7 @@ Every turn (in `hybrid` or `context` mode), Honcho assembles two layers of conte
 
 Both layers are concatenated and truncated to the `contextTokens` budget (if set).
 
-### [Cold/Warm Prompt Selection](#coldwarm-prompt-selection)
+### Cold/Warm Prompt Selection
 
 The dialectic automatically selects between two prompt strategies:
 
@@ -69,7 +69,7 @@ The dialectic automatically selects between two prompt strategies:
 
 This happens automatically based on whether base context has been populated.
 
-### [Three Orthogonal Config Knobs](#three-orthogonal-config-knobs)
+### Three Orthogonal Config Knobs
 
 Cost and depth are controlled by three independent knobs:
 
@@ -81,7 +81,7 @@ Cost and depth are controlled by three independent knobs:
 
 These are orthogonal — you can have frequent context refreshes with infrequent dialectic, or deep multi-pass dialectic at low frequency. Example: `contextCadence: 1, dialecticCadence: 5, dialecticDepth: 2` refreshes base context every turn, runs dialectic every 5 turns, and each dialectic run makes 2 passes.
 
-### [Dialectic Depth (Multi-Pass)](#dialectic-depth-multi-pass)
+### Dialectic Depth (Multi-Pass)
 
 When `dialecticDepth` > 1, each dialectic invocation runs multiple `.chat()` passes:
 
@@ -93,23 +93,23 @@ Each pass uses a proportional reasoning level (lighter early passes, base level 
 
 Passes bail out early if the prior pass returned strong signal (long, structured output), so depth 3 doesn't always mean 3 LLM calls.
 
-### [Session-Start Prewarm](#session-start-prewarm)
+### Session-Start Prewarm
 
 On session init, Honcho fires a dialectic call in the background at the full configured `dialecticDepth` and hands the result directly to turn 1's context assembly. A single-pass prewarm on a cold peer often returns thin output — multi-pass depth runs the audit/reconcile cycle before the user ever speaks. If prewarm hasn't landed by turn 1, turn 1 falls back to a synchronous call with a bounded timeout.
 
-### [Query-Adaptive Reasoning Level](#query-adaptive-reasoning-level)
+### Query-Adaptive Reasoning Level
 
 The auto-injected dialectic scales `dialecticReasoningLevel` by query length: +1 level at ≥120 chars, +2 at ≥400, clamped at `reasoningLevelCap` (default `"high"`). Disable with `reasoningHeuristic: false` to pin every auto call to `dialecticReasoningLevel`. Available levels: `minimal`, `low`, `medium`, `high`, `max`.
 
-## [Configuration Options](#configuration-options)
+## Configuration Options
 
 Honcho is configured in `~/.honcho/config.json` (global) or `$HERMES_HOME/honcho.json` (agent-local). The setup wizard handles this for you.
 
-### [Self-Hosted Honcho with Authentication](#self-hosted-honcho-with-authentication)
+### Self-Hosted Honcho with Authentication
 
 When pointing Hermes at a self-hosted Honcho server, `hermes honcho setup` (and `hermes memory setup`) ask for a **local JWT / bearer token** after the base URL. Paste a JWT signed with the server's `AUTH_JWT_SECRET` (the Honcho compose env var) to enable authenticated access; leave it blank for servers running with `AUTH_USE_AUTH=false`. The local token is stored under the host block (`hosts.<host>.apiKey` in `honcho.json`), separate from any cloud `apiKey`, so you can flip the `Cloud or local?` prompt back to `cloud` later without losing either credential.
 
-### [Full Config Reference](#full-config-reference)
+### Full Config Reference
 
 | Key | Default | Description |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ In `tools` mode, the model is fully in control — it calls `honcho_reasoning` w
 
 **Startup behaviour and `initOnSessionStart`.** In `hybrid` and `context` mode the session is created in a background thread and startup fails open if Honcho is slow or down. `tools` mode is different by design: with `initOnSessionStart: false` (the default) nothing touches Honcho until the first `honcho_*` tool call, and with `initOnSessionStart: true` the session is created **synchronously during agent construction** so a tool call on turn 1 never races a half-initialized session. That guarantee means startup waits for Honcho: if the server is unreachable, every SDK call in that eager path runs to its connection/`timeout` limit before the agent is ready, which on Desktop shows up as `request timed out: session.resume` / `prompt.submit` (the renderer gives up after 30 s). Keep `initOnSessionStart` at `false` on Desktop and whenever your Honcho is a local service that may not be running, and set `timeout` (seconds) in `honcho.json` to bound each call if you do enable it.
 
-## [Gateway Identity Mapping](#gateway-identity-mapping)
+## Gateway Identity Mapping
 
 These settings only matter when you run the [Hermes gateway](/docs/developer-guide/gateway-internals) — the one entrypoint where users arrive with platform-native runtime IDs (Telegram UID, Discord snowflake, Slack user). CLI, TUI, and desktop sessions have no runtime ID and always resolve to `peerName`, so off-gateway these keys do nothing.
 
@@ -197,7 +197,7 @@ Deprecated key
 
 `pinPeerName` is a legacy alias for `pinUserPeer` — still read for back-compat (`pinUserPeer` wins where both are set), never written. Re-running setup migrates it onto the canonical key.
 
-## [Observation (Directional vs. Unified)](#observation-directional-vs-unified)
+## Observation (Directional vs. Unified)
 
 Honcho models a conversation as peers exchanging messages. Each peer has two observation toggles that map 1:1 to Honcho's `SessionPeerConfig`:
 
@@ -232,7 +232,7 @@ Common patterns:
 
 Server-side toggles set via the [Honcho dashboard](https://app.honcho.dev) win over local defaults — Hermes syncs them back at session init.
 
-## [Tools](#tools)
+## Tools
 
 When Honcho is active as the memory provider, five tools become available:
 
@@ -244,7 +244,7 @@ When Honcho is active as the memory provider, five tools become available:
 | `honcho_reasoning` | Synthesized answer from Honcho's LLM — pass `reasoning_level` (minimal/low/medium/high/max) to control depth |
 | `honcho_conclude` | Create or delete conclusions — pass `conclusion` to create, `delete_id` to remove (PII only) |
 
-## [CLI Commands](#cli-commands)
+## CLI Commands
 
 The `hermes honcho` subcommand is **only registered when Honcho is the active memory provider** (`memory.provider: honcho` in `config.yaml`). On a fresh install, configure Honcho directly with `hermes memory setup honcho` (or run `hermes memory setup` and pick it from the list); the `hermes honcho` subcommand then appears on the next invocation.
 
@@ -266,7 +266,7 @@ hermes honcho disable         # Disable Honcho for the active profile
 hermes honcho migrate         # Step-by-step migration guide from openclaw-honcho
 ```
 
-## [Migrating from `hermes honcho`](#migrating-from-hermes-honcho)
+## Migrating from `hermes honcho`
 
 If you previously used the standalone `hermes honcho setup`:
 
@@ -276,7 +276,7 @@ If you previously used the standalone `hermes honcho setup`:
 
 No re-login or re-setup needed. Run `hermes memory setup` and select "honcho" — the wizard detects your existing config.
 
-## [Full Documentation](#full-documentation)
+## Full Documentation
 
 See [Memory Providers — Honcho](/docs/user-guide/features/memory-providers#honcho) for the complete reference.
 

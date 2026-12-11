@@ -2,7 +2,7 @@
 
 Getting Started
 
-# [Hermes on Android with Termux](#hermes-on-android-with-termux)
+# Hermes on Android with Termux
 
 Termux is currently broken
 
@@ -32,7 +32,7 @@ environment during installation. The package uses Python 3.14 with the bionic
 interpreter pin; it does not require the same patch version as desktop CPython.
 The wheel closure is core plus `acp`, not all desktop extras.
 
-## [Install](#install)
+## Install
 
 Use the standard [Termux](https://termux.dev/) application.
 The package requires its standard prefix, `/data/data/com.termux/files/usr`.
@@ -89,7 +89,7 @@ Do not use the desktop/server `install.sh` or a glibc Linux archive on this targ
 The `hermes`, `hermes-agent`, and `hermes-acp` commands use the packaged runtimes.
 They do not require Termux's `python` or `nodejs` packages.
 
-## [Files and updates](#files-and-updates)
+## Files and updates
 
 | Contents | Location |
 | --- | --- |
@@ -111,7 +111,7 @@ stable version. Each suite only lists its own channel's packages; to move
 between channels (once stable is published), edit the channel path and suite in `hermes-agent.list`, then
 `pkg update && pkg upgrade hermes-agent`.
 
-## [Gateway](#gateway)
+## Gateway
 
 This APT installation does not use systemd, launchd, or Windows Scheduled Tasks.
 Run the gateway in a Termux session:
@@ -132,7 +132,7 @@ Android process limits
 Android can suspend or terminate background Termux processes.
 Battery optimization exemptions and `termux-wake-lock` can help, but do not guarantee persistent operation.
 
-## [Limits](#limits)
+## Limits
 
 The package does not include the `nemo-relay` exporter. Its vendored build
 toolchain does not support this target.
@@ -151,7 +151,7 @@ that do not support Android.
 Python 3.14 on this target reports `sys.platform == "android"`. A dependency
 or skill gated only to `linux` is not automatically available on Android.
 
-## [Uninstall](#uninstall)
+## Uninstall
 
 ```
 pkg uninstall hermes-agent
@@ -159,7 +159,7 @@ pkg uninstall hermes-agent
 
 APT removes the package and its command symlinks. It preserves your configuration, sessions, skills, and memories.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 - **Package not found:** verify the repository entry, then run `pkg update`.
 - **Signature error:** verify the public key fingerprint. Do not use an unsigned repository or bypass the error.

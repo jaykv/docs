@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Passwords & Logins](#passwords--logins)
+# Passwords & Logins
 
 Say **"log into GitHub"** and the agent signs in for you. The first time it
 reaches a sign-in page it has no login for, it asks you, right there, in a
@@ -11,7 +11,7 @@ machine and injected straight into the page; the model never sees them.
 
 There is nothing to set up.
 
-## [What it looks like](#what-it-looks-like)
+## What it looks like
 
 **CLI / TUI**
 
@@ -39,7 +39,7 @@ the login's site before the fill is checked gets a refusal instead. The tool res
 tells the agent to type it before submitting); the password is also
 registered with the redactor so a later page read cannot echo it back.
 
-### [Desktop preview or managed browser](#desktop-preview-or-managed-browser)
+### Desktop preview or managed browser
 
 The Desktop preview and the managed automation browser are separate pages.
 For a login open in the preview, the agent calls `browser_vault` (`fill`,
@@ -54,7 +54,7 @@ Vault requests are live-only and are not replayed after a reconnect. A failed
 preview fill never switches to a different browser. Filling does not submit
 the login form.
 
-## [Two-factor codes](#two-factor-codes)
+## Two-factor codes
 
 Sites that ask for a code after the password are handled the same way:
 
@@ -71,7 +71,7 @@ Sites that ask for a code after the password are handled the same way:
   to type. The agent tells you to complete it on your device and waits for
   the page to move on.
 
-## [Already using 1Password or Bitwarden?](#already-using-1password-or-bitwarden)
+## Already using 1Password or Bitwarden?
 
 Nothing to enable. If the `op` or `bw` command-line tool is installed and signed
 in, Hermes picks it up automatically and its website logins become fillable
@@ -87,7 +87,7 @@ origins; nothing is inferred beyond the URLs saved on the item.
 Prefer not to use a detected manager? `hermes vault sources --disable bitwarden`,
 or the switch in **Settings → Passwords & Logins**.
 
-## [Logins saved in your real browser](#logins-saved-in-your-real-browser)
+## Logins saved in your real browser
 
 If you turn on [real-profile browsing](/docs/user-guide/features/browser#real-profile-browsing-use-your-own-logins)
 (`browser.use_real_profile: true`), the passwords your everyday Chrome / Brave /
@@ -106,7 +106,7 @@ disappears (along with the profile snapshot) when you turn it off. This is the
 saved-passwords companion to the real-profile **cookies** that the in-app browser
 already carries.
 
-## [Paying and filling addresses](#paying-and-filling-addresses)
+## Paying and filling addresses
 
 Cards and addresses work the same way as logins: saved once (**Settings →
 Passwords & Logins → Add**, or `hermes vault add`), bound to the checkout site,
@@ -118,7 +118,7 @@ cannot spend. Address fills need no confirmation. Card and address values are
 written straight into their fields like the password; only a login's identifier
 is ever typed as browser input.
 
-## [Managing what's saved](#managing-whats-saved)
+## Managing what's saved
 
 - **Desktop → Settings → Passwords & Logins**: everything saved, the detected
   password managers with Unlock/Lock, Add, Remove.
@@ -129,7 +129,7 @@ Items live encrypted under `~/.hermes/vault/`, scoped to the agent. Labels,
 site origins and login identifiers are visible metadata; passwords and card
 values never leave the vault except into the page.
 
-## [Where the vault key is kept](#where-the-vault-key-is-kept)
+## Where the vault key is kept
 
 By default the encryption key sits in `~/.hermes/vault/vault.key` (`0600`),
 next to the encrypted `vault.json.enc`. You can keep it in your operating
@@ -180,7 +180,7 @@ What changes in keychain mode:
 
 That is why keychain storage is opt-in rather than the default.
 
-## [Headless sessions](#headless-sessions)
+## Headless sessions
 
 Cron jobs, webhooks, the API server and `hermes chat -q` have nobody to answer a
 prompt. Saved local logins keep working there; a locked password manager reports
@@ -198,7 +198,7 @@ vault:
     enabled: false
 ```
 
-## [What this does and does not guarantee](#what-this-does-and-does-not-guarantee)
+## What this does and does not guarantee
 
 **Does:** the password never enters the model's context through Hermes: not in
 tool results, logs, the session database, or the CLI arguments of any process.
@@ -222,7 +222,7 @@ yourself. On a cloud browser backend the vendor's browser sees the page like any
 other. The origin binding is the guard against filling on the wrong site, not
 against a compromised right one.
 
-### [Who can get at the vault](#who-can-get-at-the-vault)
+### Who can get at the vault
 
 | Who | `vault.key` file (default) | Keychain storage |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/local-models -->
 
-# [Local Models](#local-models)
+# Local Models
 
 Hermes can run open models entirely on your own machine. It downloads and
 manages the inference engine (llama.cpp), picks the right build of each
@@ -10,7 +10,7 @@ sizes, GPU layers, or quantization. You pick a model; Hermes does the rest.
 Nothing leaves your computer: no account, no API key, and no network access
 after a model is downloaded.
 
-## [Desktop availability and downloads](#desktop-availability-and-downloads)
+## Desktop availability and downloads
 
 Local Models is on by default in the desktop app on macOS, Windows, and Linux
 (x64 and arm64), on every release channel. On other platforms, launch the app
@@ -37,7 +37,7 @@ Partial downloads use PM's writable `cache/partials` area, outside a signed
 app package. Range-capable hosts resume missing bytes. Hosts without Range
 support restart the current file. Completed files are reused.
 
-## [Getting started](#getting-started)
+## Getting started
 
 1. Open **Settings → Providers → Local Models** (or choose **Run models
    locally** during onboarding).
@@ -57,7 +57,7 @@ installs the pinned engine, downloads the model with live progress, starts
 the server, and makes the model your default. Models already on disk are
 offered too. Ctrl+C pauses a download; choosing the model again resumes it.
 
-## [How Hermes picks what to download](#how-hermes-picks-what-to-download)
+## How Hermes picks what to download
 
 Every model in the catalog is priced against **your machine** before you
 download anything. Each row shows:
@@ -85,7 +85,7 @@ maker can set a different default, and Hermes recommends that model
 whenever it fits. When no model reaches the floor, Hermes recommends none,
 and you can still choose any model that fits.
 
-## [How memory management works](#how-memory-management-works)
+## How memory management works
 
 Local models live or die by memory placement, so Hermes manages it
 end-to-end and exposes no knobs:
@@ -110,13 +110,13 @@ end-to-end and exposes no knobs:
 - Idle models are unloaded after 15 minutes to free GPU memory; they
   reload automatically on the next message.
 
-## [The status bar](#the-status-bar)
+## The status bar
 
 Right-click the status bar and enable **System resources** to see live GPU
 utilization, GPU memory, and RAM while local models run. The context meter
 always reflects the window the model is actually running with.
 
-## [Finding more models](#finding-more-models)
+## Finding more models
 
 The catalog is a curated starting point, not a boundary. The **Find more
 models** section on the same page searches all of Hugging Face:
@@ -132,7 +132,7 @@ models** section on the same page searches all of Hugging Face:
   your library without copying it (the original stays where it is), and
   it's usable immediately.
 
-## [Using your own llama-server](#using-your-own-llama-server)
+## Using your own llama-server
 
 If a llama-server is already running on your machine, Hermes detects it
 and uses it instead of starting its own. Point a custom endpoint at any
@@ -145,7 +145,7 @@ builds, headless CLI machines), see
 [Run Hermes Locally with Ollama](/docs/guides/local-ollama-setup) and
 [Run Local LLMs on Mac](/docs/guides/local-llm-on-mac).
 
-## [Configuration](#configuration)
+## Configuration
 
 The managed runtime is controlled by the `local_runtime` section of
 `config.yaml`. The desktop UI writes these values for you; they're
@@ -186,7 +186,7 @@ in PM's store; `runtimes/llamacpp/` holds mutable presets and server state.
 Selecting a local model as your main model uses the standard
 `model.provider: llamacpp` + `model.default` settings.
 
-## [Requirements and limits](#requirements-and-limits)
+## Requirements and limits
 
 - **Windows:** CUDA on supported NVIDIA targets, Vulkan on x64, or CPU.
   **Linux:** CUDA on x64 and arm64 NVIDIA (needs a CUDA 13 driver), Vulkan, or CPU.

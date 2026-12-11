@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Vision & Image Paste](#vision--image-paste)
+# Vision & Image Paste
 
 Hermes Agent supports **multimodal vision** — you can paste images from your clipboard directly into the CLI and ask the agent to analyze, describe, or work with them. Images are sent to the model as base64-encoded content blocks, so any vision-capable model can process them.
 
@@ -10,7 +10,7 @@ tip
 
 Portal subscribers get vision-capable models (Claude, GPT-5, Gemini) in the same catalog — no extra credentials needed. See [Nous Portal](/docs/integrations/nous-portal).
 
-## [How It Works](#how-it-works)
+## How It Works
 
 1. Copy an image to your clipboard (screenshot, browser image, etc.)
 2. Attach it using one of the methods below
@@ -22,11 +22,11 @@ You can attach multiple images before sending — each gets its own badge. Press
 
 Images are saved to `~/.hermes/images/` as PNG files with timestamped filenames.
 
-## [Paste Methods](#paste-methods)
+## Paste Methods
 
 How you attach an image depends on your terminal environment. Not all methods work everywhere — here's the full breakdown:
 
-### [`/paste` Command](#paste-command)
+### `/paste` Command
 
 **The most reliable explicit image-attach fallback.**
 
@@ -36,7 +36,7 @@ How you attach an image depends on your terminal environment. Not all methods wo
 
 Type `/paste` and press Enter. Hermes checks your clipboard for an image and attaches it. This is the safest option when your terminal rewrites `Cmd+V`/`Ctrl+V`, or when you copied only an image and there is no bracketed-paste text payload to inspect.
 
-### [Ctrl+V / Cmd+V](#ctrlv--cmdv)
+### Ctrl+V / Cmd+V
 
 Hermes now treats paste as a layered flow:
 
@@ -50,7 +50,7 @@ warning
 
 If your clipboard has **only an image** (no text), terminals still cannot send binary image bytes directly. Use `/paste` as the explicit image-attach fallback.
 
-### [`/terminal-setup` for VS Code / Cursor / Windsurf](#terminal-setup-for-vs-code--cursor--windsurf)
+### `/terminal-setup` for VS Code / Cursor / Windsurf
 
 If you run the TUI inside a local VS Code-family integrated terminal on macOS, Hermes can install the recommended `workbench.action.terminal.sendSequence` bindings for better multiline and undo/redo parity:
 
@@ -60,7 +60,7 @@ If you run the TUI inside a local VS Code-family integrated terminal on macOS, H
 
 This is especially useful when `Cmd+Enter`, `Cmd+Z`, or `Shift+Cmd+Z` are being intercepted by the IDE. Run it on the local machine only — not inside an SSH session.
 
-## [Platform Compatibility](#platform-compatibility)
+## Platform Compatibility
 
 | Environment | `/paste` | Cmd/Ctrl+V | `/terminal-setup` | Notes |
 | --- | --- | --- | --- | --- |
@@ -76,9 +76,9 @@ This is especially useful when `Cmd+Enter`, `Cmd+Z`, or `Shift+Cmd+Z` are being 
 ² See [SSH & Remote Sessions](#ssh--remote-sessions) below
 ³ The command writes local IDE keybindings and should not be run from the remote host
 
-## [Platform-Specific Setup](#platform-specific-setup)
+## Platform-Specific Setup
 
-### [macOS](#macos)
+### macOS
 
 **No setup required.** Hermes uses `osascript` (built into macOS) to read the clipboard. For faster performance, optionally install `pngpaste`:
 
@@ -86,7 +86,7 @@ This is especially useful when `Cmd+Enter`, `Cmd+Z`, or `Shift+Cmd+Z` are being 
 brew install pngpaste
 ```
 
-### [Linux (X11)](#linux-x11)
+### Linux (X11)
 
 Install `xclip`:
 
@@ -101,7 +101,7 @@ sudo dnf install xclip
 sudo pacman -S xclip
 ```
 
-### [Linux (Wayland)](#linux-wayland)
+### Linux (Wayland)
 
 Modern Linux desktops (Ubuntu 22.04+, Fedora 34+) often use Wayland by default. Install `wl-clipboard`:
 
@@ -123,7 +123,7 @@ echo $XDG_SESSION_TYPE
 # "wayland" = Wayland, "x11" = X11, "tty" = no display server
 ```
 
-### [WSL2](#wsl2)
+### WSL2
 
 **No extra setup required.** Hermes detects WSL2 automatically (via `/proc/version`) and uses `powershell.exe` to access the Windows clipboard through .NET's `System.Windows.Forms.Clipboard`. This is built into WSL2's Windows interop — `powershell.exe` is available by default.
 
@@ -133,7 +133,7 @@ WSLg Note
 
 If you're running WSLg (WSL2 with GUI support), Hermes tries the PowerShell path first, then falls back to `wl-paste`. WSLg's clipboard bridge only supports BMP format for images — Hermes auto-converts BMP to PNG using Pillow (if installed) or ImageMagick's `convert` command.
 
-#### [Verify WSL2 clipboard access](#verify-wsl2-clipboard-access)
+#### Verify WSL2 clipboard access
 
 ```
 # 1. Check WSL detection
@@ -147,20 +147,20 @@ powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms;
 # Should print "True"
 ```
 
-## [SSH & Remote Sessions](#ssh--remote-sessions)
+## SSH & Remote Sessions
 
 **Clipboard image paste does not fully work over SSH.** When you SSH into a remote machine, the Hermes CLI runs on the remote host. Clipboard tools (`xclip`, `wl-paste`, `powershell.exe`, `osascript`) read the clipboard of the machine they run on — which is the remote server, not your local machine. Your local clipboard image is therefore inaccessible from the remote side.
 
 Text can sometimes still bridge through terminal paste or OSC52, but image clipboard access and local screenshot temp paths remain tied to the machine running Hermes.
 
-### [Workarounds for SSH](#workarounds-for-ssh)
+### Workarounds for SSH
 
 1. **Upload the image file** — Save the image locally, upload it to the remote server via `scp`, VSCode's file explorer (drag-and-drop), or any file transfer method. Then reference it by path. *(A `/attach <filepath>` command is planned for a future release.)*
 2. **Use a URL** — If the image is accessible online, just paste the URL in your message. The agent can use `vision_analyze` to look at any image URL directly.
 3. **X11 forwarding** — Connect with `ssh -X` to forward X11. This lets `xclip` on the remote machine access your local X11 clipboard. Requires an X server running locally (XQuartz on macOS, built-in on Linux X11 desktops). Slow for large images.
 4. **Use a messaging platform** — Send images to Hermes via Telegram, Discord, Slack, or WhatsApp. These platforms handle image upload natively and are not affected by clipboard/terminal limitations.
 
-## [Why Terminals Can't Paste Images](#why-terminals-cant-paste-images)
+## Why Terminals Can't Paste Images
 
 This is a common source of confusion, so here's the technical explanation:
 
@@ -174,7 +174,7 @@ If the clipboard contains only an image (no text), the terminal has nothing to s
 
 This is why Hermes uses a separate clipboard check — instead of receiving image data through the terminal paste event, it calls OS-level tools (`osascript`, `powershell.exe`, `xclip`, `wl-paste`) directly via subprocess to read the clipboard independently.
 
-## [Supported Models](#supported-models)
+## Supported Models
 
 Image paste works with any vision-capable model. The image is sent as a base64-encoded data URL in the OpenAI vision content format:
 
@@ -189,7 +189,7 @@ Image paste works with any vision-capable model. The image is sent as a base64-e
 
 Most modern models support this format, including GPT-4 Vision, Claude (with vision), Gemini, and open-source multimodal models served through OpenRouter.
 
-## [Image Routing (Vision-Capable vs Text-Only Models)](#image-routing-vision-capable-vs-text-only-models)
+## Image Routing (Vision-Capable vs Text-Only Models)
 
 When a user attaches an image — from the CLI clipboard, the gateway (Telegram/Discord photo), or any other entry point — Hermes routes it based on whether your current model actually supports vision:
 
@@ -212,7 +212,7 @@ This is the knob to reach for when a backend accepts text but rejects native ima
 
 Which auxiliary model handles the text-description path is configurable under `auxiliary.vision` — see [Auxiliary Models](/docs/user-guide/configuration#auxiliary-models).
 
-### [`vision_analyze` has the same dual behavior](#vision_analyze-has-the-same-dual-behavior)
+### `vision_analyze` has the same dual behavior
 
 The `vision_analyze` tool itself follows the same routing. When the active main model is vision-capable **and** its provider supports image content inside tool results (currently the Anthropic, OpenAI, Azure-OpenAI, and Gemini 3.x stacks), `vision_analyze` short-circuits the auxiliary describer and returns the raw image pixels as a multimodal tool-result envelope. The main model sees the image natively on its next turn — no aux call, no text-summary information loss, no extra latency. One exception: an image that is already attached natively to the current user message is not re-embedded — `vision_analyze` on that same path returns a short text result saying the image is already in context (pass a `region` to zoom into part of it, which does embed the crop).
 
@@ -220,11 +220,11 @@ For text-only main models (or providers whose tool-result channel doesn't carry 
 
 Every other tool that hands the model an image uses this same decision: browser screenshots, `computer_use` captures (which are described by the auxiliary vision model when the main model can't take them natively), and [MCP image results](/docs/user-guide/features/mcp#image-results). `agent.image_input_mode: text` therefore keeps pixels out of all of them.
 
-### [SVG and other non-raster images on Responses backends](#svg-and-other-non-raster-images-on-responses-backends)
+### SVG and other non-raster images on Responses backends
 
 Responses-style backends (for example `openai-codex`) accept only inline JPEG, PNG, GIF and WebP; any other `data:image/*` part makes them reject the **whole** request, and because the part stays in history every later turn fails the same way. Hermes handles this at the send layer: an inline **SVG** is rasterized to PNG when a rasterizer is installed (`cairosvg`, `svglib`+`reportlab`, `rsvg-convert`, or `inkscape` — the same soft dependencies `vision_analyze` uses), so the model still sees the drawing. Without a rasterizer, an SVG — and any other unsupported inline format such as BMP or TIFF — is replaced by a short text placeholder (`[image omitted: image/svg+xml is not a supported image format]`) while the valid images in the same message are still sent.
 
-### [Native embeds ride the session: `vision.embed_target_bytes` and `vision.max_calls_per_image`](#native-embeds-ride-the-session-visionembed_target_bytes-and-visionmax_calls_per_image)
+### Native embeds ride the session: `vision.embed_target_bytes` and `vision.max_calls_per_image`
 
 A native `vision_analyze` result bakes the image into the tool result, and that result is re-sent on every later API call of the session. Two `config.yaml` keys bound the recurring cost:
 
@@ -237,7 +237,7 @@ vision:
 - **`embed_target_bytes`** — images above the budget (or wider than 1568 px) are downscaled to a JPEG that fits. 256 KB keeps ordinary screenshots cheap; dense phone screenshots of tables can come out unreadable at that size, so raise it (say `1048576`) when the model keeps calling figures "unreadable". Browser screenshots delivered natively use the same budget.
 - **`max_calls_per_image`** — how often the *same* image (region crops of it included; local paths compare by resolved path) may be embedded per session. Once the cap is hit the tool returns `"vision_analyze refused: this image has already been loaded into context N time(s) …"` instead of another embed, so the model answers from what it already sees. Left unset, only delegated `delegate_task` subagents are capped (at 3): they run unattended and cannot be steered mid-loop from the CLI, and a re-load loop there once burned 158 calls on five files. Set a number to cap every session, or `0` for unlimited everywhere.
 
-### [Images in follow-up turns: `vision.replay_recent_images`](#images-in-follow-up-turns-visionreplay_recent_images)
+### Images in follow-up turns: `vision.replay_recent_images`
 
 The session database stores user messages as text, with one `[screenshot]` line per attached image. A turn whose history is rebuilt from the database (every request to the [API server](/docs/user-guide/features/api-server) that continues a session with `X-Hermes-Session-Id`, `hermes chat --resume`, a gateway restart) used to show the model that placeholder, so a follow-up question about a photo sent one message earlier got a guess.
 

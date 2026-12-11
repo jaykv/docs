@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Working with Skills](#working-with-skills)
+# Working with Skills
 
 Skills are on-demand knowledge documents that teach Hermes how to handle specific tasks — from generating ASCII art to managing GitHub PRs. This guide walks you through using them day to day.
 
@@ -10,7 +10,7 @@ For the full technical reference, see [Skills System](/docs/user-guide/features/
 
 ---
 
-## [Finding Skills](#finding-skills)
+## Finding Skills
 
 Every Hermes installation ships with bundled skills. See what's available:
 
@@ -32,7 +32,7 @@ plan              Plan mode — inspect context, write a markdown...
 excalidraw        Create hand-drawn style diagrams using Excalidraw...
 ```
 
-### [Searching for a Skill](#searching-for-a-skill)
+### Searching for a Skill
 
 ```
 # Search by keyword
@@ -40,7 +40,7 @@ excalidraw        Create hand-drawn style diagrams using Excalidraw...
 /skills search music
 ```
 
-### [The Skills Hub](#the-skills-hub)
+### The Skills Hub
 
 Official optional skills (heavier or niche skills not active by default) are available via the Hub:
 
@@ -54,7 +54,7 @@ Official optional skills (heavier or niche skills not active by default) are ava
 
 ---
 
-## [Using a Skill](#using-a-skill)
+## Using a Skill
 
 Every installed skill is automatically a slash command. Just type its name:
 
@@ -70,7 +70,7 @@ Every installed skill is automatically a slash command. Just type its name:
 
 You can also trigger skills through natural conversation — ask Hermes to use a specific skill, and it will load it via the `skill_view` tool.
 
-### [Progressive Disclosure](#progressive-disclosure)
+### Progressive Disclosure
 
 Skills use a token-efficient loading pattern. The agent doesn't load everything at once:
 
@@ -82,7 +82,7 @@ This means skills don't cost tokens until they're actually used.
 
 ---
 
-## [Installing from the Hub](#installing-from-the-hub)
+## Installing from the Hub
 
 Official optional skills ship with Hermes but aren't active by default. Install them explicitly:
 
@@ -108,7 +108,7 @@ tip
 
 Installed skills take effect in new sessions. If you want it available in the current session, use `/reset` to start fresh, or add `--now` to invalidate the prompt cache immediately (costs more tokens on the next turn).
 
-### [Verifying Installation](#verifying-installation)
+### Verifying Installation
 
 ```
 # Check it's there
@@ -120,7 +120,7 @@ hermes skills list | grep arxiv
 
 ---
 
-## [Plugin-Provided Skills](#plugin-provided-skills)
+## Plugin-Provided Skills
 
 Plugins can bundle their own skills using namespaced names (`plugin:skill`). This prevents name collisions with built-in skills.
 
@@ -138,7 +138,7 @@ For how to ship skills in your own plugin, see [Build a Hermes Plugin → Bundle
 
 ---
 
-## [Configuring Skill Settings](#configuring-skill-settings)
+## Configuring Skill Settings
 
 Some skills declare configuration they need in their frontmatter:
 
@@ -166,17 +166,17 @@ hermes config get skills.config --json
 
 ---
 
-## [Creating Your Own Skill](#creating-your-own-skill)
+## Creating Your Own Skill
 
 Skills are just markdown files with YAML frontmatter. Creating one takes under five minutes.
 
-### [1. Create the Directory](#1-create-the-directory)
+### 1. Create the Directory
 
 ```
 mkdir -p ~/.hermes/skills/my-category/my-skill
 ```
 
-### [2. Write SKILL.md](#2-write-skillmd)
+### 2. Write SKILL.md
 
 ~/.hermes/skills/my-category/my-skill/SKILL.md
 
@@ -209,7 +209,7 @@ Use this skill when the user asks about [specific topic] or needs to [specific t
 Run `check-command` to confirm the result is correct.
 ```
 
-### [3. Add Reference Files (Optional)](#3-add-reference-files-optional)
+### 3. Add Reference Files (Optional)
 
 Skills can include supporting files the agent loads on demand:
 
@@ -231,7 +231,7 @@ Reference these in your SKILL.md:
 For API details, load the reference: `skill_view("my-skill", "references/api-docs.md")`
 ```
 
-### [4. Test It](#4-test-it)
+### 4. Test It
 
 Start a new session and try your skill:
 
@@ -247,7 +247,7 @@ The agent can also create and update skills itself using `skill_manage`. After s
 
 ---
 
-## [Per-Platform Skill Management](#per-platform-skill-management)
+## Per-Platform Skill Management
 
 Control which skills are available on which platforms:
 
@@ -259,7 +259,7 @@ This opens an interactive TUI where you can enable or disable skills per platfor
 
 ---
 
-## [Skills vs Memory](#skills-vs-memory)
+## Skills vs Memory
 
 Both are persistent across sessions, but they serve different purposes:
 
@@ -276,7 +276,7 @@ Both are persistent across sessions, but they serve different purposes:
 
 ---
 
-## [Tips](#tips)
+## Tips
 
 **Keep skills focused.** A skill that tries to cover "all of DevOps" will be too long and too vague. A skill that covers "deploy a Python app to Fly.io" is specific enough to be genuinely useful.
 

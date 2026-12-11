@@ -2,11 +2,11 @@
 
 Developer GuideArchitecture
 
-# [Gateway Internals](#gateway-internals)
+# Gateway Internals
 
 The messaging gateway is the long-running process that connects Hermes to 20+ external messaging platforms through a unified architecture.
 
-## [Canonical group metadata and agent discovery](#canonical-group-metadata-and-profile-discovery)
+## Canonical group metadata and agent discovery
 
 The authenticated canonical WebSocket exposes `groups.capabilities`, `groups.list`,
 `groups.state`, and `groups.log` with `session:read`; `groups.create`,
@@ -37,7 +37,7 @@ reused while an agent's store has not moved. Discovery does not create, restore,
 or unarchive sessions, open a database handle of its own or reopen one an unserve
 closed, or run inference.
 
-## [Canonical ancillary reads](#canonical-ancillary-reads)
+## Canonical ancillary reads
 
 Desktop and Ink use authenticated `session.control.read`, `process.list`,
 `subagent.list`, and `subagent.tail` with `session_id`. They require
@@ -64,7 +64,7 @@ the owner's process-local registry cannot truthfully describe another interprete
 Control mutations (`session.control`), process mutations and subagent steering are
 not enabled by these read projections.
 
-## [Shared authority pending-input snapshots](#shared-authority-pending-input-snapshots)
+## Shared authority pending-input snapshots
 
 `session.resume` returns each pending admission with its original `input_id` and
 committed public `text`, alongside the canonical `admission_id`, sequence and status.
@@ -98,7 +98,7 @@ stay queued. Their delivery waiters are released with the pause reason instead o
 adapter loop. `/reset` rotates the route to a new session (the lost turn and its followers stay
 on the old one); the operator can alternatively resolve the unknown row from Desktop or the CLI.
 
-## [Shared authority prompt attachments](#shared-authority-prompt-attachments)
+## Shared authority prompt attachments
 
 `prompt.submit` accepts an optional `attachments: [{path, mime}]` list beside `text`.
 The client stages image bytes in the agent image cache (`cache/images/` under the
@@ -115,7 +115,7 @@ Text-only submissions keep the `{text}` payload and fingerprint. The ACP transpo
 agent uses this for image, image resource-link and embedded-image prompt blocks;
 Ink and Desktop still attach through the legacy `image.attach`/`file.attach` RPCs.
 
-## [Native admission startup recovery](#native-admission-startup-recovery)
+## Native admission startup recovery
 
 Ordinary gateway startup recovers accepted native inputs after adapter connection,
 route publication, and the startup restore gate. Only never-started queued work is
@@ -139,7 +139,7 @@ clients discover the multiplexer through the default home's descriptor
 (`served_profiles`) and attach to its control socket with their own `profile_id`
 ([Local control socket](#local-control-socket-public-client-contract)).
 
-## [Shared authority local slash commands](#shared-authority-local-slash-commands)
+## Shared authority local slash commands
 
 Authenticated local sessions accept `slash.exec({session_id, command})` and
 `command.dispatch({session_id, name, arg})`. Both use the existing command registry
@@ -168,7 +168,7 @@ Other commands return `unsupported_command`: bundles, configuration/runtime chan
 lifecycle commands, and approval/secret slash shortcuts are not exposed. Existing generation-bound approval and interrupt
 RPCs remain separate. Catalog discovery is broader than this reviewed execution set.
 
-## [Shared authority busy input and corrections](#shared-authority-busy-input-and-corrections)
+## Shared authority busy input and corrections
 
 `config.get({session_id, key: "busy"})` projects the session's frozen busy-input
 preference. `config.set({session_id, key: "busy", value})` accepts `interrupt`,
@@ -188,7 +188,7 @@ active correction window, while `stale_generation` rejects settled/replaced work
 Managed-worker corrections currently return `unsupported_control`; normal durable
 queue submission and Stop remain separate controls.
 
-## [Shared authority setup readiness](#shared-authority-setup-readiness)
+## Shared authority setup readiness
 
 Authenticated local clients can call `setup.status` and `setup.runtime_check` before
 creating a session. Both require `session:create` and run against the daemon's owned
@@ -197,7 +197,7 @@ existing provider resolver off the event loop and does not create a legacy sessi
 runtime. Missing provider credentials remain a failed readiness result, not a bypass
 of onboarding.
 
-## [Shared authority clarification protocol](#shared-authority-clarification-protocol)
+## Shared authority clarification protocol
 
 When the HTTP/WebSocket surface is bound to a `SessionAuthority`, attached authorized
 viewers receive `clarify.request` events and pending questions in the `session.resume`
@@ -218,7 +218,7 @@ create an actionable shared form. Ordinary approvals use the separate `approval.
 permission path; sudo/secret prompts and durable control restoration after daemon restart
 are not implemented by this clarification path.
 
-## [Revision-checked session metadata](#revision-checked-session-metadata)
+## Revision-checked session metadata
 
 The authority-bound WebSocket accepts `session.mutate` for a registered session.
 Parameters are `session_id`, `request_id`, `expected_revision`, `operation`, and
@@ -248,7 +248,7 @@ ACP and finite CLI viewers detach with an explicit recovery notice if an accepte
 input becomes blocked behind an unknown execution. The accepted input remains
 queued: resolve the lost turn before continuing, rather than resending it.
 
-## [Private control request workers](#private-control-request-workers)
+## Private control request workers
 
 The POSIX control listener owns two executors of its own: one for hosted producer
 requests and one for every other control request. A `hosted-producer` operation
@@ -277,7 +277,7 @@ cancelling the task. Discard of an indeterminate attempt follows the same rule.
 This preserves history and lets the next group input proceed without replaying
 the lost turn.
 
-## [Private native HTTP authentication](#private-native-http-authentication)
+## Private native HTTP authentication
 
 The authoritative daemon accepts a **fresh, one-use HTTP grant per request** from
 its same-user private control socket. Send `session-ticket` with exactly
@@ -333,7 +333,7 @@ probes in `tests/gateway/test_native_http_auth.py`, alongside gated OAuth/cookie
 actual non-loopback-peer controls. This does not establish native Desktop UI parity
 or platform-specific Windows/macOS bootstrap validation.
 
-## [Frozen local launch credentials](#frozen-local-launch-credentials)
+## Frozen local launch credentials
 
 Local `session.create` receipts retain the launch policy, not plaintext API keys.
 Inline credentials in the agent config are borrowed from that existing private
@@ -354,7 +354,7 @@ credentials. Credential fingerprints are private metadata, never public API resp
 CLI cost/data-training consent runs before gateway discovery and session creation,
 including top-level one-shot launches. It does not become a process-wide option.
 
-## [Key Files](#key-files)
+## Key Files
 
 | File | Purpose |
 | --- | --- |
@@ -370,7 +370,7 @@ including top-level one-shot launches. It does not become a process-wide option.
 | `plugins/platforms/<name>/` | Bundled messaging adapters (most platforms: `adapter.py` + `plugin.yaml`) |
 | `gateway/platforms/` | Shared `base.py` plus legacy/direct adapters (Signal, API server, webhooks, …) |
 
-## [Optional service installation](#optional-service-installation)
+## Optional service installation
 
 A running gateway and an installed OS service are different things. `hermes gateway run`
 works without a service, including with no messaging platforms configured.
@@ -430,7 +430,7 @@ Setup orchestration lives in `hermes_cli/gateway_setup_service.py`. Its
 `ensure_gateway_service` helper is not a general runtime discovery or auto-start API:
 ordinary calls never reinstall a missing service based only on stored preference.
 
-## [`hermes gateway ensure`](#hermes-gateway-ensure)
+## `hermes gateway ensure`
 
 Clients (Desktop, `hermes chat`, the TUI) discover or start the agent's session
 runtime with `hermes gateway ensure --json --timeout 60`; the summary is in the
@@ -510,7 +510,7 @@ Service persistence is separately opt-in during setup. Imports and noninteractiv
 setup do not install a missing service based on an imported preference. See
 [optional service installation](#optional-service-installation).
 
-## [Local control socket (public client contract)](#local-control-socket-public-client-contract)
+## Local control socket (public client contract)
 
 Each gateway listens on a local control socket. It is how a client on the same machine finds the
 gateway that serves its agent and gets a WebSocket ticket, without spawning Python. Three verbs
@@ -617,7 +617,7 @@ The contract is pinned by `apps/shared/src/node/control-socket.vectors.json`: re
 pairs a client in any language can replay, run against the gateway by
 `tests/gateway/test_control_socket_vectors.py`.
 
-## [`hermes gateway attach`](#hermes-gateway-attach)
+## `hermes gateway attach`
 
 `hermes gateway attach --json` is the public attach step for a local client that has its own UI
 and dials the gateway itself. It runs `hermes_cli/gateway_runtime_attach.py::attach_gateway`, the
@@ -688,7 +688,7 @@ verdict is `inaccessible`/`ticket_unavailable` (exit `7`) with the bounded cause
 repair command, in `detail`; run `attach` again. Invalid arguments exit `2` with `ensure`'s
 `invalid_invocation` line.
 
-## [Architecture Overview](#architecture-overview)
+## Architecture Overview
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -714,7 +714,7 @@ repair command, in `detail`; run `attach` again. Invalid arguments exit `2` with
 └───────┴─────────────┴─────────────┴─────────────┘
 ```
 
-## [Message Flow](#message-flow)
+## Message Flow
 
 When a message arrives from any platform:
 
@@ -730,7 +730,7 @@ When a message arrives from any platform:
    - Otherwise → create `AIAgent` instance and run conversation
 4. **Response** is sent back through the platform adapter
 
-### [Session Key Format](#session-key-format)
+### Session Key Format
 
 Session keys encode the full routing context:
 
@@ -744,7 +744,7 @@ For example: `agent:main:telegram:private:123456789` for the default agent, or
 
 Thread-aware platforms (Telegram forum topics, Discord threads, Slack threads) may include thread IDs in the chat\_id portion. **Never construct session keys manually** — always use `build_session_key()` from `gateway/session.py`.
 
-### [Two-Level Message Guard](#two-level-message-guard)
+### Two-Level Message Guard
 
 When an agent is actively running, incoming messages pass through two sequential guards:
 
@@ -753,7 +753,7 @@ When an agent is actively running, incoming messages pass through two sequential
 
 Commands that must reach the runner while the agent is blocked (like `/approve`) are dispatched **inline** via `await self._message_handler(event)` — they bypass the background task system to avoid race conditions.
 
-## [Authorization](#authorization)
+## Authorization
 
 The gateway uses a multi-layer authorization check, evaluated in order:
 
@@ -763,7 +763,7 @@ The gateway uses a multi-layer authorization check, evaluated in order:
 4. **Global allow-all** (`GATEWAY_ALLOW_ALL_USERS`, or `gateway.allow_all_users` in `config.yaml`, bridged to the env var by `gateway/config_loader.py::bridge_core_env_settings`) — if set, all users across all platforms are authorized
 5. **Default: deny** — unauthorized users are rejected
 
-### [DM Pairing Flow](#dm-pairing-flow)
+### DM Pairing Flow
 
 ```
 Admin: /pair
@@ -774,7 +774,7 @@ Gateway: "Paired! You're now authorized."
 
 Pairing state is persisted in `gateway/pairing.py` and survives restarts.
 
-## [Slash Command Dispatch](#slash-command-dispatch)
+## Slash Command Dispatch
 
 All slash commands in the gateway flow through the same resolution pipeline:
 
@@ -783,7 +783,7 @@ All slash commands in the gateway flow through the same resolution pipeline:
 3. `_handle_message()` (`gateway/run_inbound.py`) looks the handler up by name — `_handle_<name>_command` on the `gateway/slash_commands_*.py` mixins — via `_command_handler_table` over `_IDLE_COMMANDS` / `_PLAIN_COMMANDS` in `gateway/run_busy.py`; there is no `if canonical == ...` chain
 4. Some commands are gated on config (`gateway_config_gate` on `CommandDef`)
 
-### [Running-Agent Guard](#running-agent-guard)
+### Running-Agent Guard
 
 Commands that must NOT execute while the agent is processing are rejected early:
 
@@ -791,7 +791,7 @@ While `_quick_key in self._running_agents`, `_dispatch_busy_slash_command()` in 
 
 Bypass commands (`/stop`, `/new`, `/approve`, `/deny`, `/queue`, `/status`) have mid-run handlers and are dispatched inline.
 
-## [Config Sources](#config-sources)
+## Config Sources
 
 The gateway reads configuration from multiple sources:
 
@@ -803,7 +803,7 @@ The gateway reads configuration from multiple sources:
 
 Unlike the CLI (whose `load_cli_config()` is `load_config()`, with the shared `DEFAULT_CONFIG` merged in, plus a few CLI-only defaults), the gateway reads `config.yaml` and the managed overlay without defaults (`load_user_config_effective()`). A key neither sets is absent there, so a gateway reader supplies its own fallback.
 
-## [Platform Adapters](#platform-adapters)
+## Platform Adapters
 
 Every messaging platform ships as a plugin adapter under `plugins/platforms/<name>/`; `gateway/platforms/` keeps the base class and the HTTP ingress adapters (`api_server`, `webhook`, `msgraph_webhook`). All extend `BasePlatformAdapter` from `gateway/platforms/base.py`:
 
@@ -853,13 +853,13 @@ not equate a consumed/dropped callback with acceptance. This receipt is separate
 from heartbeat execution accounting and does not bypass authorization, emergency
 stop, or later turn-preparation gates.
 
-### [Token Locks](#token-locks)
+### Token Locks
 
 Adapters that connect with unique credentials call `acquire_scoped_lock()` in `connect()` and `release_scoped_lock()` in `disconnect()`. This prevents two agents from using the same bot token simultaneously.
 
 A lock conflict is emitted as `{scope}_lock` with `retryable=True` so a **mid-run** reconnect can recover once the other holder exits. At **startup**, though, a live foreign holder is a configuration conflict: `gateway/restart.py::is_global_startup_conflict()` recognizes the `*_lock` / `lock_conflict` code families and the startup router parks the platform `fatal` instead of retry-queueing it. With nothing else connected the gateway exits `78` (`EX_CONFIG`, `gateway_state=startup_failed`) so the supervisor stops restarting it: systemd via `RestartPreventExitStatus=78`, s6 via finish→125, launchd via `KeepAlive.SuccessfulExit=false` after the stderr wrapper maps 78→0. Alongside a genuinely transient peer failure the gateway stays alive and only the peer retries.
 
-## [Delivery Path](#delivery-path)
+## Delivery Path
 
 Outgoing deliveries (`gateway/delivery.py`) handle:
 
@@ -870,11 +870,11 @@ Outgoing deliveries (`gateway/delivery.py`) handle:
 
 Cron job deliveries are NOT mirrored into gateway session history — they live in their own cron session only. This is a deliberate design choice to avoid message alternation violations.
 
-## [Hooks](#hooks)
+## Hooks
 
 Gateway hooks are Python modules that respond to lifecycle events:
 
-### [Gateway Hook Events](#gateway-hook-events)
+### Gateway Hook Events
 
 | Event | When fired |
 | --- | --- |
@@ -889,7 +889,7 @@ Gateway hooks are Python modules that respond to lifecycle events:
 
 Hooks are discovered from `<profile home>/hooks/` (user-installed; `~/.hermes/hooks/` for the default agent, one directory per served agent under multiplexing — paths resolve at call time, never at import). Each hook is a directory with a `HOOK.yaml` manifest and `handler.py`.
 
-## [Memory Provider Integration](#memory-provider-integration)
+## Memory Provider Integration
 
 When a memory provider plugin (e.g., Honcho) is enabled:
 
@@ -905,13 +905,13 @@ AIAgent._invoke_tool()
 
 4. On session end/reset, `on_session_end()` fires for cleanup and final data flush
 
-### [Memory Flush Lifecycle](#memory-flush-lifecycle)
+### Memory Flush Lifecycle
 
 Explicit conversation boundaries (such as `/new`, `/reset`, or `/resume`) flush and finalize the outgoing session. Idle time and daily boundaries never finalize it.
 
 Resource-only TTL, LRU, and memory-pressure eviction commits the cached transcript to configured memory providers before releasing the agent's clients. It does not close the durable conversation: the next turn reloads the same transcript and identity.
 
-## [Background Maintenance](#background-maintenance)
+## Background Maintenance
 
 The gateway runs periodic maintenance alongside message handling:
 
@@ -920,7 +920,7 @@ The gateway runs periodic maintenance alongside message handling:
 - **Memory flush** — commits memory before soft cache eviction
 - **Cache refresh** — refreshes model lists and provider status
 
-## [Process Management](#process-management)
+## Process Management
 
 The gateway runs as a long-lived process, managed via:
 
@@ -930,7 +930,7 @@ The gateway runs as a long-lived process, managed via:
 
 **Agent-scoped vs global**: `start_gateway()` uses agent-scoped PID files. Standalone (one gateway per agent), `hermes -p x gateway stop` stops only that agent's gateway. Under multiplexing there is ONE gateway process per host, owned by whichever agent launched it (`gateway/host_rendezvous.py` publishes its PID, home and served set; `gateway/host_attach.py` is the attach/rescan/refuse decision every lifecycle verb goes through): `hermes gateway stop` on the owner takes every served agent down, and `hermes -p x gateway stop` for a served secondary refuses with exit 78 (it has no gateway of its own). A second `gateway run` for a served agent attaches and exits 0 — under a service supervisor it exits 75 (EX\_TEMPFAIL) instead, so the redundant unit is RETRIED rather than parked: "someone else serves me right now" is a runtime observation that ends when that process does, and 78 (which systemd, s6 and launchd all treat as permanent) would strand the agent. ATTACH requires a live `identify` answer from the owner; a rendezvous record with nothing answering behind it proves an owner exists but never that it serves you, so it yields a transient refusal (exit 75), never an attach. An owner that answers `multiplex: False` to the rescan is another agent's *standalone* gateway, not a multiplexer that excluded you: the verb starts this agent's own gateway beside it (the one-process-per-agent topology), it does not refuse — refusing there exited 78 and parked every launchd unit but the first to claim the host lock. `hermes gateway stop --all` uses global `ps aux` scanning to kill all gateway processes (used during updates). Liveness is decided by `gateway.status.live_gateway_pid_for_home` (PID + start-time fingerprint), never bare PID existence.
 
-## [Background process notifications](#background-process-notifications)
+## Background process notifications
 
 `terminal(background=true, notify_on_complete=true)` starts a gateway watcher that detects
 completion and triggers a new agent turn. Verbosity: `display.background_process_notifications`
@@ -968,7 +968,7 @@ or opted-in explicit targets. `all` expansions do not gain home mirror eligibili
 briefs are labelled user turns appended at a turn boundary, preserving role alternation
 (`cron/AGENTS.md`).
 
-## [`/login` (off-turn, paired DM only)](#login-off-turn-paired-dm-only)
+## `/login` (off-turn, paired DM only)
 
 `/login` is registered in `hermes_cli/commands.py` with `busy_policy="dispatch"` and
 `desktop="settings"`, listed in `run_busy.py::_PLAIN_COMMANDS`, and handled by
@@ -1000,7 +1000,7 @@ turn re-resolves the config and the credentials, and `_agent_config_signature` a
 rebuild when the route changes — so an in-place swap buys no cache warmth and an override would pin
 an expiring access token that nothing refreshes.
 
-## [Multiplexed agents](#multiplexed-profiles)
+## Multiplexed agents
 
 With `gateway.multiplex_profiles: true` one process serves the default agent plus every live directory under `profiles/` (`hermes_cli/profiles.py::profiles_to_serve(multiplex=True)`). `os.environ` and module globals hold the **launch** agent's values, so every activity for a secondary binds its scope explicitly — an agent is home + secret scope + terminal scope together:
 
@@ -1016,7 +1016,7 @@ With `gateway.multiplex_profiles: true` one process serves the default agent plu
 
 Secret reads fail closed (`agent.secret_scope.get_secret` raises `UnscopedSecretError`) only after `set_multiplex_active(True)`, which the gateway, cron, `gateway migrate` and the Desktop/dashboard `serve` backend set. Adapter YAML never reaches `os.environ` under multiplex: `gateway/platforms/_shared.py::apply_yaml_bridge` seeds `PlatformConfig.extra` and skips the environ write under a secondary's scope; gates read through `platform_gate_env`. Shared-ingress platforms (WhatsApp bridge, Relay) run on the default agent only; a secondary that enables one is logged once and stamped into runtime status (`run_adapters.py::_note_unserved_secondary_platform`). Per-agent isolation as the user sees it: [Multi-agent gateways § What is isolated per agent](/docs/user-guide/multi-profile-gateways#what-is-isolated-per-profile).
 
-## [Mid-run plugin loading](#mid-run-plugin-loading)
+## Mid-run plugin loading
 
 Plugins that load after the adapters connected (install/enable from the CLI, Desktop, dashboard or
 `plugins.manage`; a tool-triggered force re-discovery) re-wire their platform handlers without a restart
@@ -1037,7 +1037,7 @@ Plugins that load after the adapters connected (install/enable from the CLI, Des
 - **Scope limit** — handlers only. Tools and system-prompt sections of a late plugin wait for the next
   session (prompt-cache invariant); portable MCP servers wait for `mcp.reload`. Nothing un-wires on disable.
 
-## [Related Docs](#related-docs)
+## Related Docs
 
 - [Session Storage](/docs/developer-guide/session-storage)
 - [Cron Internals](/docs/developer-guide/cron-internals)

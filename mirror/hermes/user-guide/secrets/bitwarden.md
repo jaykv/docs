@@ -2,11 +2,11 @@
 
 Using HermesSecrets
 
-# [Bitwarden Secrets Manager](#bitwarden-secrets-manager)
+# Bitwarden Secrets Manager
 
 Pull API keys from [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) at process startup instead of storing them in plaintext inside `~/.hermes/.env`. One bootstrap secret (a machine-account access token) replaces N per-provider keys, and rotating a credential becomes a single change in the Bitwarden web app.
 
-## [How it works](#how-it-works)
+## How it works
 
 1. You create a **machine account** in Bitwarden Secrets Manager, give it read access to a project, and generate an **access token**.
 2. Hermes stores that single token in `~/.hermes/.env` as `BWS_ACCESS_TOKEN`.
@@ -17,15 +17,15 @@ Hermes honors a `bws` executable on `PATH` before checking PM selection.
 If neither exists, first use requests the pinned package from
 [PM](/docs/reference/package-management#optional-security-tools), subject to the lazy-install policy.
 
-## [Why machine accounts (and why no 2FA prompt)](#why-machine-accounts-and-why-no-2fa-prompt)
+## Why machine accounts (and why no 2FA prompt)
 
 Bitwarden Secrets Manager is designed for non-interactive workloads: machine accounts can't be 2FA-gated because there's no human in the loop. The access token is the credential. Anyone with it can read every secret the machine account has access to, so treat it like a high-value bearer token — store it in `.env` (not `config.yaml`), and revoke + regenerate from the Bitwarden web app if it ever leaks.
 
 You set up the machine account *in the web app*, where your normal 2FA applies. After that the token is autonomous.
 
-## [Setup](#setup)
+## Setup
 
-### [1. Create a machine account and access token](#1-create-a-machine-account-and-access-token)
+### 1. Create a machine account and access token
 
 In the [Bitwarden web app](https://vault.bitwarden.com) (or [vault.bitwarden.eu](https://vault.bitwarden.eu) for EU accounts):
 
@@ -37,7 +37,7 @@ In the [Bitwarden web app](https://vault.bitwarden.com) (or [vault.bitwarden.eu]
 
 Secrets Manager is included on the Bitwarden free tier with limits; no paid plan needed to try this.
 
-### [2. Run the wizard](#2-run-the-wizard)
+### 2. Run the wizard
 
 ```
 hermes secrets bitwarden setup
@@ -61,7 +61,7 @@ hermes secrets bitwarden setup \
   --project-id <project-uuid>
 ```
 
-### [3. Confirm](#3-confirm)
+### 3. Confirm
 
 ```
 hermes secrets bitwarden status
@@ -69,7 +69,7 @@ hermes secrets bitwarden status
 
 From now on, every `hermes` invocation pulls fresh secrets at startup. You'll see a one-line summary in stderr the first time secrets are applied in a process.
 
-## [CLI](#cli)
+## CLI
 
 | Command | What it does |
 | --- | --- |
@@ -82,7 +82,7 @@ From now on, every `hermes` invocation pulls fresh secrets at startup. You'll se
 | `hermes secrets bitwarden install --force` | Check and repair the managed copy. Valid entries can be reused without another download. |
 | `hermes secrets bitwarden disable` | Flip `enabled: false`; leaves token + project id in place |
 
-## [Rotating an expired or revoked token](#rotating-an-expired-or-revoked-token)
+## Rotating an expired or revoked token
 
 When the machine-account token expires, gets revoked, or the account is deleted, startup shows:
 
@@ -100,7 +100,7 @@ hermes secrets bitwarden token --access-token 0.…  # non-interactive
 
 The command probes Bitwarden with the new token **before** writing anything — a rejected token leaves your current `.env` untouched. On success it stores the token, clears the fetch caches, and warns if the configured project is not visible to the new machine account.
 
-## [Configuration](#configuration)
+## Configuration
 
 Defaults in `~/.hermes/config.yaml`:
 
@@ -131,7 +131,7 @@ secrets:
 | `override_existing` | `true` | When true, Bitwarden values overwrite anything already in env (so rotation in the web app actually takes effect). Flip to `false` if you want `.env` / shell exports to win locally. |
 | `auto_install` | `true` | Requests the PM-pinned `bws` package when no binary exists. PM's lazy-install policy also applies. |
 
-## [Failure modes](#failure-modes)
+## Failure modes
 
 Bitwarden never blocks Hermes startup. If anything goes wrong, you'll see a one-line warning in stderr and Hermes continues with whatever credentials `.env` already had:
 
@@ -146,7 +146,7 @@ Bitwarden never blocks Hermes startup. If anything goes wrong, you'll see a one-
 
 Startup warnings now include a `→` remediation line telling you exactly which command fixes the failure.
 
-## [Security notes](#security-notes)
+## Security notes
 
 - The bootstrap token (`BWS_ACCESS_TOKEN`) is itself sensitive — anyone with it can read every secret the machine account has access to. Treat it the same as any other API key.
 - Hermes will refuse to let Bitwarden overwrite the bootstrap token itself, even with `override_existing: true`. If you store `BWS_ACCESS_TOKEN` as a secret inside the project, it's silently skipped during apply.
@@ -154,7 +154,7 @@ Startup warnings now include a `→` remediation line telling you exactly which 
 - PM checks the managed archive against its SHA-256 hash in `pm/lock.json`. A mismatch aborts installation.
 - The same lock declares the version. First use does not resolve a "latest" release. External binaries remain outside these PM checks.
 
-## [When NOT to use this](#when-not-to-use-this)
+## When NOT to use this
 
 - **Single-machine personal setups** where `~/.hermes/.env` is fine. You're trading one credential for another and adding a network dependency at startup.
 - **Air-gapped environments** that can't reach `api.bitwarden.com`.

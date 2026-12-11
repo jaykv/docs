@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Browser CDP Supervisor](#browser-cdp-supervisor)
+# Browser CDP Supervisor
 
 The CDP supervisor closes two long-standing gaps in Hermes' browser tooling:
 
@@ -18,7 +18,7 @@ The supervisor solves both by holding a persistent WebSocket to the backend's
 CDP endpoint per browser task, tracking pending dialogs and frame structure
 in its snapshot, and exposing a `browser_dialog` tool for explicit responses.
 
-## [Backend support](#backend-support)
+## Backend support
 
 | Backend | Dialog detect | Dialog respond | Frame tree | OOPIF `Runtime.evaluate` via `browser_cdp(frame_id=...)` |
 | --- | --- | --- | --- | --- |
@@ -42,9 +42,9 @@ API either way.
 The Camofox catalog plugin (`hermes plugins install camofox`) drives a REST-only
 browser with no CDP surface, so the supervisor does not apply to it.
 
-## [Architecture](#architecture)
+## Architecture
 
-### [CDPSupervisor](#cdpsupervisor)
+### CDPSupervisor
 
 One `asyncio.Task` running in a background daemon thread per Hermes `task_id`.
 Holds a persistent WebSocket to the backend's CDP endpoint. Maintains:
@@ -63,7 +63,7 @@ Subscribes on attach:
 Thread-safe state access via a snapshot lock; tool handlers (sync) read the
 frozen snapshot without awaiting.
 
-### [Lifecycle](#lifecycle)
+### Lifecycle
 
 - **Start:** `SupervisorRegistry.get_or_start(task_id, cdp_url)` — called when
   `browser_exec` attaches to a session (local, cloud provider or CDP override)
@@ -79,7 +79,7 @@ frozen snapshot without awaiting.
   old supervisor is stopped and a fresh one started — state is never reused
   across endpoints.
 
-### [Dialog policy](#dialog-policy)
+### Dialog policy
 
 Configurable via `config.yaml` under `browser.dialog_policy`:
 
@@ -94,7 +94,7 @@ Configurable via `config.yaml` under `browser.dialog_policy`:
 
 Policy is per-task; no per-dialog overrides.
 
-## [Trusted plugin CDP access](#trusted-plugin-cdp-access)
+## Trusted plugin CDP access
 
 In-process plugin code can send raw CDP commands over a task's supervisor
 connection through one public call, instead of writing the supervisor's private
@@ -142,9 +142,9 @@ not already reach, and it enforces no origin, consent or target-ownership
 policy: a plugin that acts on pages must enforce its own. It is not exposed as a
 model tool and has no config switch.
 
-## [Agent surface](#agent-surface)
+## Agent surface
 
-### [`browser_dialog` tool](#browser_dialog-tool)
+### `browser_dialog` tool
 
 ```
 browser_dialog(action, prompt_text=None, dialog_id=None)
@@ -157,7 +157,7 @@ browser_dialog(action, prompt_text=None, dialog_id=None)
 Tool is response-only. With a single pending dialog, `dialog_id` can be
 omitted.
 
-### [Supervisor snapshot](#supervisor-snapshot)
+### Supervisor snapshot
 
 `CDPSupervisor.snapshot()` carries three fields while a supervisor is attached:
 
@@ -194,13 +194,13 @@ omitted.
   pages. `truncated: true` surfaces when limits were hit; agents needing
   the full tree can use `browser_cdp` with `Page.getFrameTree`.
 
-### [Availability gating](#availability-gating)
+### Availability gating
 
 `browser_dialog` and `browser_cdp` gate on CDP reachability (the supervisor
 can only run when a CDP endpoint is reachable). Without one, the dialog tool is
 hidden — no schema bloat.
 
-## [Cross-origin iframe interaction](#cross-origin-iframe-interaction)
+## Cross-origin iframe interaction
 
 `browser_cdp(frame_id=...)` routes CDP calls (notably `Runtime.evaluate`)
 through the supervisor's already-connected WebSocket using the OOPIF's child
@@ -215,7 +215,7 @@ On Browserbase, this is the only reliable path for iframe interaction —
 stateless CDP connections (opened per `browser_cdp` call) hit signed-URL
 expiry, while the supervisor's long-lived connection keeps a valid session.
 
-## [File layout](#file-layout)
+## File layout
 
 - `browser/supervisor.py` — `CDPSupervisor`, `SupervisorRegistry`, `PendingDialog`, `FrameInfo`
 - `browser/supervisor_capture.py` — `CapturedCDP` / `CapturedCDPInvalid`, the trusted-plugin CDP seam behind `SUPERVISOR_REGISTRY.capture`
@@ -225,14 +225,14 @@ expiry, while the supervisor's long-lived connection keeps a valid session.
 - `tools/toolsets.py` — registers `browser_dialog` in `browser`, `hermes-acp`, `hermes-api-server`, and core toolsets (gated on CDP reachability)
 - `hermes_cli/config.py` — `browser.dialog_policy` and `browser.dialog_timeout_s` defaults
 
-## [Non-goals](#non-goals)
+## Non-goals
 
 - Streaming dialog/frame events live to the user (would require gateway hooks)
 - Persisting dialog history across sessions (in-memory only)
 - Per-iframe dialog policies (agent can express this via `dialog_id`)
 - Replacing `browser_cdp` — it stays as the escape hatch for the long tail (cookies, viewport, network throttling)
 
-## [Testing](#testing)
+## Testing
 
 Unit tests (`tests/browser/test_browser_supervisor.py`) use an asyncio mock CDP
 server that speaks enough of the protocol to exercise all state transitions:

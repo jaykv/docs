@@ -1,10 +1,10 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/cli-internals -->
 
-# [CLI Internals](#cli-internals)
+# CLI Internals
 
 Companion to `hermes_cli/AGENTS.md` (the rules) — this page holds the longer explanations.
 
-## [Update pipeline](#update-pipeline)
+## Update pipeline
 
 User-facing behaviour (receipts, `--plan`, snapshot modes) is in
 [Updating](/docs/getting-started/updating); `hermes_cli/AGENTS.md` carries the short form of the rules.
@@ -108,7 +108,7 @@ weeks, months and years. The combined timeout is capped below the native signed
 unit limits cannot overflow subprocess polling. Zero/unknown/infinite phase
 limits use the bounded fallback. This does not change active-turn drain settings.
 
-## [Nous sign-in](#nous-sign-in)
+## Nous sign-in
 
 Every Nous sign-in is the plain device-code login. Sign-in completion is one function,
 `settle_after_upgrade`, called once per completion: it moves a config on the welcome route to the
@@ -144,7 +144,7 @@ and the shared-store import); that is the same plain device login, and it prints
 the same way. Every sign-in that saves an account (`run_sign_in`, `_login_nous`, `hermes auth add nous`, the billing step-up, the tool-setup login) calls `settle_after_upgrade` itself once its locks
 are released; the handoff runner never settles.
 
-### [Guest handoff after a sign-in](#guest-handoff-after-a-sign-in)
+### Guest handoff after a sign-in
 
 When any writer saves a Nous account over a free-tier identity, `hermes_cli/guest_handoff.py` hands
 that identity's connected apps to the account: `POST /api/anonymous/claim {"token": "<anon_...>"}`
@@ -183,7 +183,7 @@ codes included, and every transport failure retries after 1 minute, 10 minutes, 
 (Retry-After honoured), then the record is Failed. A Claimed record is never reopened, and user copy
 never shows a server code; app slugs show as display names (`tools.tool_labels.app_title`).
 
-## [Process identity: never infer it from argv substrings](#process-identity-never-infer-it-from-argv-substrings)
+## Process identity: never infer it from argv substrings
 
 The bug class behind ~10 fleet-update issues (#90778, #87594, #78089, #76129, #91964, ...):
 classifying a process by `"serve" in cmdline` or similar. `kanban --preserve-cache` contains
@@ -202,7 +202,7 @@ subcommand. Rules:
 - Before adding any new scan heuristic, read #92091 — the gateway control socket replaces scans as
   the primary coordination mechanism; scans are the fallback layer for old/crashed processes.
 
-## [Skin engine — what skins customize](#skin-engine--what-skins-customize)
+## Skin engine — what skins customize
 
 | Element | Skin key | Used by |
 | --- | --- | --- |
@@ -220,7 +220,7 @@ User skins are `~/.hermes/skins/<name>.yaml` with the same keys, activated with 
 `display.skin: <name>`; the full YAML template is in the
 [Skins & Themes](/docs/user-guide/features/skins) user guide.
 
-## [Agents: multi-instance support](#profiles-multi-instance-support)
+## Agents: multi-instance support
 
 Hermes supports agents — fully isolated instances, each with its own `HERMES_HOME` (config, API
 keys, memory, sessions, skills, gateway). For single-agent commands (`hermes -p x <cmd>`),

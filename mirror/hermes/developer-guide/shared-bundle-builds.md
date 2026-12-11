@@ -2,14 +2,14 @@
 
 Developer GuidePackaging & Releases
 
-# [Shared bundle builds](#shared-bundle-builds)
+# Shared bundle builds
 
 Hermes separates dependency preparation, product builds, and distribution
 packaging. The compiler and agent-assembly interfaces live in
 [`scripts/build/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/scripts/build/README.md). These are current
 interfaces, not proof that every distribution passed native acceptance.
 
-## [Providers, products, and distributions](#providers-products-and-distributions)
+## Providers, products, and distributions
 
 | Layer | Responsibility | Implementation |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The desktop UI compiler does not depend on the dashboard. A bundled desktop
 selects an agent with TUI and dashboard products. A light desktop does not
 select an agent payload.
 
-## [Build and packaging entrypoints](#build-and-packaging-entrypoints)
+## Build and packaging entrypoints
 
 Source updates and source UI launches use the same dependency provider and
 product builders. `hermes_cli/source_build.py` selects the workspace union,
@@ -70,7 +70,7 @@ utilities, and (except for light) the application and independent PM environment
 Only then does it compile products, assemble the payload, and package Electron.
 MSIX metadata, signing, notarization, and package formats remain adapter work.
 
-### [Split desktop preparation and consumption](#split-desktop-preparation-and-consumption)
+### Split desktop preparation and consumption
 
 The one-command build and CI use the same preparation operation. To stop before
 product compilation and packaging:
@@ -138,7 +138,7 @@ the application environment, and the agent. That PM command does not build
 frontends. `pnpm --dir apps/desktop run payload` uses the stage driver
 that includes them. Neither command creates an Electron installer.
 
-### [Split PM Bundle preparation and assembly](#split-pm-bundle-preparation-and-assembly)
+### Split PM Bundle preparation and assembly
 
 PM Bundle uses the same isolated tool bootstrap and native preparation slice,
 without installing desktop workspaces, icons, Electron bindings or packagers:
@@ -183,7 +183,7 @@ the TUI workspace, calls the shared TUI builder, and passes that product to
 The CLI contracts are in `scripts/bundles/desktop.py`,
 `scripts/bundles/stage.py`, `pm/cli.py`, and `scripts/termux/build.py`.
 
-## [Shared agent and launcher contract](#shared-agent-and-launcher-contract)
+## Shared agent and launcher contract
 
 `AgentInputs` supplies explicit paths and a placement mode:
 
@@ -212,7 +212,7 @@ explicit interpreter, source, and dependency paths. Structural assembly does
 not replace target-native launch tests. A manifest alone does not prove that
 a relocated or signed artifact runs.
 
-## [Independent PM runtime](#independent-pm-runtime)
+## Independent PM runtime
 
 PM dependencies come from `pm/pyproject.toml` and `pm/uv.lock`, not the
 application dependency graph. The application environment and `pm-runtime`
@@ -237,7 +237,7 @@ uses the same provider as source setup and CI. Live PM retains plugin
 admission, generation selection, and transaction state. Both paths use
 `pm.environment.PythonEnvironment` for explicit uv environment construction.
 
-## [Distribution boundaries and output paths](#distribution-boundaries-and-output-paths)
+## Distribution boundaries and output paths
 
 | Distribution | Selected products | Current output layout |
 | --- | --- | --- |
@@ -306,7 +306,7 @@ suites are `hermes-stable` and `hermes-canary`. Package files publish before
 signed metadata. [Stable release admission](/docs/developer-guide/stable-releases) coordinates
 acceptance and publication across distributions.
 
-## [Public artifact handoffs](#public-artifact-handoffs)
+## Public artifact handoffs
 
 The desktop release workflow downloads and installs each supported bundled
 format on a fresh native runner, then runs the same composer/provider/reply
@@ -329,7 +329,7 @@ cannot replace an existing verified destination. Receipt files are saved only
 after all selected artifacts verify. Selection of one desktop format must still
 reject missing or ambiguous matches before installation.
 
-## [Cache ownership](#cache-ownership)
+## Cache ownership
 
 PM binary download archives and the native uv wheel cache have different
 consumers. They are not interchangeable cleanup targets.
@@ -390,7 +390,7 @@ Default-branch canary dispatch retains default-branch cache scope; changing a
 checkout SHA does not change the workflow ref's cache scope. See GitHub's
 [cache access contract](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#controlling-cache-access-with-cache-mode).
 
-## [Pinned binary inputs](#pinned-binary-inputs)
+## Pinned binary inputs
 
 `python -m scripts.ci.archive_inputs` preserves every HTTPS artifact in
 `pm/lock.json`, across all targets, plus the Termux runtime-library and license
@@ -426,7 +426,7 @@ not cover its prefix. This covers PM binary pins and Termux runtime inputs,
 not unpinned apt packages, OCI images, language-package registries, or native
 Electron/SDK archives independently downloaded by their build tools.
 
-## [Verification boundary](#verification-boundary)
+## Verification boundary
 
 The checks below distinguish product tests from distribution acceptance.
 Signed installers and Android device execution require their native runners.

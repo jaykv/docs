@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Agent Screen](#bot-screen)
+# Agent Screen
 
 On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent
 gets its **own desktop**: an Xfce screen the agent's `computer_use` and headed
@@ -40,7 +40,7 @@ epoch regardless of the window). And the viewer's single-use, 30-second
 negotiate WebSocket subprotocols, so a header is not an option — which means a
 reverse proxy's access log may record an already-spent ticket.
 
-## [Requirements](#requirements)
+## Requirements
 
 - The machine runs Linux. macOS and Windows hosts already have a real
   display; the pane is not offered there.
@@ -97,7 +97,7 @@ reverse proxy's access log may record an already-spent ticket.
   for small instances: 4 GB runs the desktop, 8 GB is where a takeover with a
   browser is comfortable.
 
-### [Baking the packages into a container image](#baking-the-packages-into-a-container-image)
+### Baking the packages into a container image
 
 An image for a hosted or unprivileged deployment cannot install anything at run
 time, so the packages have to be built in. CI publishes two variants of every
@@ -124,7 +124,7 @@ or `-desktop`, already carries PM's pinned full Chromium, which can open a
 window. Nothing starts at boot; an image built this way costs no memory until a
 screen is started.
 
-## [Using it](#using-it)
+## Using it
 
 Every agent's computer is one click away in three places of Hermes Desktop:
 
@@ -179,7 +179,7 @@ waiting for you.
 Two viewers on one screen: the most recent **Take over** wins; the previous
 controller drops back to watching.
 
-## [Browser sessions that survive the handoff](#browser-sessions-that-survive-the-handoff)
+## Browser sessions that survive the handoff
 
 While the screen runs, the agent's browser tool and the dock's **Browser** icon are
 the same browser: the Chromium `browser_exec` drives, with one persistent
@@ -219,7 +219,7 @@ The dock icon starts the browser with the same sandbox settings Hermes's
 Chromium launcher uses in that container, so the human's Browser and the agent's browser are one
 and the same.
 
-## [CLI](#cli)
+## CLI
 
 ```
 hermes computer-use screen status          # installed? running? who holds control?
@@ -230,7 +230,7 @@ hermes computer-use screen install [-y]    # apt/dnf/pacman the packages
 hermes -p research computer-use screen start   # another bot's screen
 ```
 
-## [Where the screen runs](#where-the-screen-runs)
+## Where the screen runs
 
 `computer_use`, the agent's browser and the screen they act on always run in the
 same place. `bot_desktop.placement` decides where:
@@ -257,7 +257,7 @@ it, so the restarted gateway re-attaches to a still-running sandbox, and
 `Stop` takes down the screen where it actually runs even if you changed
 `placement` in the meantime.
 
-### [The sandbox image](#the-sandbox-image)
+### The sandbox image
 
 The sandbox needs the desktop stack. `nousresearch/hermes-sandbox:desktop` is
 the default image for every container backend (Docker, Modal, Daytona,
@@ -332,7 +332,7 @@ paths keep working, the pane's thumbnail is grabbed inside the sandbox, and
 `browser_exec` / the vault autofill reach the sandbox's Chromium through a port
 forwarded over the same `docker exec` / `ssh` channel.
 
-## [Configuration](#configuration)
+## Configuration
 
 ```
 bot_desktop:
@@ -351,7 +351,7 @@ time the agent calls `computer_use` or opens a headed browser (`browser.headed: 
 State lives under `<HERMES_HOME>/bot-desktop/` per agent (RFB Unix socket,
 Xauthority, launcher log, per-agent xfconf).
 
-## [How it works](#how-it-works)
+## How it works
 
 - **TigerVNC `Xvnc`** is the X server and the RFB server in one process, per
   agent, listening only on a `0600` Unix socket. No TCP port, no VNC
@@ -379,7 +379,7 @@ Xauthority, launcher log, per-agent xfconf).
   D-Bus address; every cua-driver and headed-browser spawn for that agent
   inherits them, so the agent never acts on a display a human is sitting at.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 - **"Screen packages missing"** — click **Install on host** in the pane, or run
   the printed install line on the agent's machine (not on the computer running
@@ -398,7 +398,7 @@ Xauthority, launcher log, per-agent xfconf).
   runbook can never yank a live takeover); `hermes computer-use screen start`
   brings it back with the agent in control.
 
-### [Testing under WSL](#testing-under-wsl)
+### Testing under WSL
 
 WSL2 counts as a supported Linux host: `screen status` reports it as such and
 the pane is offered. One WSLg quirk gets in the way of the first start: WSLg

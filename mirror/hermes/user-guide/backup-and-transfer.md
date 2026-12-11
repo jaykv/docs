@@ -1,6 +1,6 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/backup-and-transfer -->
 
-# [Backup & Transfer](#backup--transfer)
+# Backup & Transfer
 
 **Settings ▸ Backup & Transfer** in Hermes Desktop (and the Webapp) does two things:
 
@@ -9,11 +9,11 @@
 
 On a Webapp that Hermes Cloud itself serves, the section is called **Backup** and has only the backup. That tab already is a cloud agent.
 
-## [Back up](#back-up)
+## Back up
 
 **Back up** runs [`hermes backup`](/docs/reference/cli-commands#hermes-backup) on the agent Settings is showing, then asks where to save the zip. The zip holds the whole Hermes home: every agent, memory, persona, skills, conversations, scheduled jobs, settings, and your keys and logins (`.env`, `auth.json`). Keep it private. To restore it, run `hermes import <zip>`.
 
-## [Transfer to Hermes Cloud](#transfer-to-hermes-cloud)
+## Transfer to Hermes Cloud
 
 1. Sign in to Nous Portal if the section asks you to. It then lists your Hermes Cloud agents.
 2. Pick the agent to replace.
@@ -35,7 +35,7 @@ Hermes checks that the cloud agent can receive a transfer (one older than this f
 
 **New cloud agent** opens Nous Portal, where you create one. Hermes Desktop cannot create agents yet; `hermes cloud transfer --new` can (below).
 
-## [From the command line](#from-the-command-line)
+## From the command line
 
 On a computer with no screen, such as a VPS, `hermes cloud` does the same transfer over SSH. It uses this install's Nous Portal sign-in. If you signed in before this command existed, sign in once more with `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked on the Connect screen.
 

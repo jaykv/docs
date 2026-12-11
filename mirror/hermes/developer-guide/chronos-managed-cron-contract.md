@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Chronos managed-cron — agent ↔ NAS wire contract](#chronos-managed-cron--agent--nas-wire-contract)
+# Chronos managed-cron — agent ↔ NAS wire contract
 
 **Status:** authoritative wire spec for the Chronos cron provider.
 **Audience:** the NAS-side implementer of the `agent-cron` endpoints
@@ -40,7 +40,7 @@ NAS mints a short-lived agent-audience JWT (purpose=cron_fire)
 agent verifies the NAS JWT → store CAS claim → run_one_job → re-arm next one-shot
 ```
 
-## [Trust model (read this first)](#trust-model-read-this-first)
+## Trust model (read this first)
 
 | Hop | Who calls whom | Auth mechanism | Verified by |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ already performs.
 
 ---
 
-## [Endpoint 1 — `POST /api/agent-cron/provision` (agent → NAS)](#endpoint-1--post-apiagent-cronprovision--agent--nas)
+## Endpoint 1 — `POST /api/agent-cron/provision` (agent → NAS)
 
 Arm (or re-arm, idempotently) exactly one one-shot for a job.
 
@@ -101,7 +101,7 @@ Arm (or re-arm, idempotently) exactly one one-shot for a job.
   loop to mint the agent JWT. Persist `(agent_id, job_id, schedule_id, agent_callback_url)`.
 - **Response:** `200 {"schedule_id": "<opaque>"}`.
 
-## [Endpoint 2 — `POST /api/agent-cron/cancel` (agent → NAS)](#endpoint-2--post-apiagent-croncancel--agent--nas)
+## Endpoint 2 — `POST /api/agent-cron/cancel` (agent → NAS)
 
 - **Auth:** same as Endpoint 1.
 - **Body:** `{"job_id": "ab12cd34"}`.
@@ -109,7 +109,7 @@ Arm (or re-arm, idempotently) exactly one one-shot for a job.
   row. Idempotent — cancelling an unknown job is a 200 no-op.
 - **Response:** `200 {"ok": true}`.
 
-## [Endpoint 3 — `POST /api/agent-cron/relay` (scheduler → NAS, the fire relay)](#endpoint-3--post-apiagent-cronrelay--scheduler--nas-the-fire-relay)
+## Endpoint 3 — `POST /api/agent-cron/relay` (scheduler → NAS, the fire relay)
 
 - **Auth:** the scheduler's request **signature**, verified by NAS with the
   signature path it already has. This is the trust boundary for the fire — a
@@ -129,7 +129,7 @@ Arm (or re-arm, idempotently) exactly one one-shot for a job.
 
 ---
 
-## [Inbound `POST /api/cron/fire` (NAS → agent) — agent side, already implemented](#inbound-post-apicronfire--nas--agent--agent-side-already-implemented)
+## Inbound `POST /api/cron/fire` (NAS → agent) — agent side, already implemented
 
 This is the agent endpoint NAS calls in Endpoint 3 step 3. Two hops on hosted
 deployments:
@@ -193,7 +193,7 @@ There is deliberately no in-dashboard execution fallback. The verifier is
 
 ---
 
-## [At-most-once & re-arm semantics](#at-most-once--re-arm-semantics)
+## At-most-once & re-arm semantics
 
 - **Recurring (cron/interval):** on fire, the agent advances `next_run_at`
   (under its store lock) as part of the claim, runs the job, then re-provisions
@@ -208,7 +208,7 @@ There is deliberately no in-dashboard execution fallback. The verifier is
   gateway replicas sharing one `HERMES_HOME` — exactly one replica runs each
   fire.
 
-## [Reconcile (self-healing)](#reconcile-self-healing)
+## Reconcile (self-healing)
 
 The agent reconciles desired (`jobs.json`) vs armed on:
 
@@ -220,7 +220,7 @@ Reconcile arms missing/changed-time jobs and cancels orphans. A missed
 provision (transient NAS error) self-heals on the next reconcile. There is **no
 periodic wake** of a sleeping agent — that would negate scale-to-zero.
 
-## [Config (agent side)](#config-agent-side)
+## Config (agent side)
 
 All non-secret (`cron.chronos.*` in `config.yaml`); the agent holds no scheduler
 credentials. For hosted agents NAS sets these at provision time:
@@ -267,7 +267,7 @@ the built-in ticker, and every arming path asks the same
 `effective_cron_scheduler()`, so nothing is armed in NAS. A gateway that fell
 back cancels the one-shots armed for each profile's jobs at start (best-effort).
 
-## [Escape hatch (not default)](#escape-hatch-not-default)
+## Escape hatch (not default)
 
 The inbound `/api/cron/fire` verifier is pluggable (`get_fire_verifier()`). If
 relay volume through NAS ever saturates, a direct scheduler→agent mode with a

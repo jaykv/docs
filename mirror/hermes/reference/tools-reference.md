@@ -2,7 +2,7 @@
 
 ReferenceTools & Skills Reference
 
-# [Built-in Tools Reference](#built-in-tools-reference)
+# Built-in Tools Reference
 
 This page documents Hermes' built-in tools, grouped by toolset. Availability varies by platform, credentials, and enabled toolsets.
 
@@ -12,7 +12,7 @@ MCP Tools
 
 In addition to built-in tools, Hermes can load tools dynamically from MCP servers. MCP tools appear with the prefix `mcp__<server>__` (e.g., `mcp__github__create_issue` for the `github` MCP server). See [MCP Integration](/docs/user-guide/features/mcp) for configuration.
 
-## [`browser` toolset](#browser-toolset)
+## `browser` toolset
 
 `browser_exec` and `browser_vault` drive the browser session — the Chromium Hermes launches, a cloud browser, or the browser attached with `/browser connect`. `browser_cdp` and `browser_dialog` are offered only while a CDP endpoint is configured (`/browser connect`, `BROWSER_CDP_URL` or `browser.cdp_url`) and act on that browser; they are absent for launched and cloud sessions. See [Browser Automation](/docs/user-guide/features/browser).
 
@@ -23,13 +23,13 @@ In addition to built-in tools, Hermes can load tools dynamically from MCP server
 | `browser_dialog` | Respond to a native JavaScript dialog (alert / confirm / prompt / beforeunload) blocking the page: `browser_dialog(action='accept'|'dismiss')`, with `prompt_text` for `prompt()` and `dialog_id` when several are queued. | CDP endpoint |
 | `browser_vault` | Use saved logins, passwords, cards, addresses and one-time codes on the current page without secrets entering the conversation. Actions: `list`, `fill`, `save_login`, `enter_code`, `unlock`. | — |
 
-## [`clarify` toolset](#clarify-toolset)
+## `clarify` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `clarify` | Ask the user one or more questions when you need clarification, feedback, or a decision before proceeding. Every call passes `questions`, an array of 1–5 entries (a single question is a one-entry array). Each question supports three modes: 1. **Single-select multiple choice** — up to 4 choices; the user picks one or types their own answer via a 5th 'Other' option. 2. **Multi-select multiple choice** — `multi_select=true` renders checkboxes and returns a list of selected choices. 3. **Open-ended** — no choices; the user types a free-form response. Choices are ordered best-first, so the first one is labelled `(Recommended)` on every surface and is the default highlight; the label is presentation only and is stripped from the answer the agent reads. On the classic CLI multi-select uses Space-to-toggle checkboxes; on messaging platforms without native checkbox UIs the user replies with comma/space-separated numbers (e.g. "1, 3") or the option text. | — |
 
-### [Asking multiple questions at once](#asking-multiple-questions-at-once)
+### Asking multiple questions at once
 
 The `clarify` tool takes a `questions` array (1–5 independent questions, each with its own `choices` and `multi_select`) so the agent can batch several clarification needs into a single prompt instead of asking sequentially. The result is `{responses, outcome}`: a `responses` array in the same order, each entry with the question text, `choices_offered`, a `status` (`answered`, `skipped` or `unanswered`) and `user_response` (null unless answered). `outcome` is `submitted`, `cancelled`, `timed_out` or `undelivered`.
 
@@ -41,7 +41,7 @@ Per-surface behavior:
 
 If the prompt times out part-way, answers the user already locked are kept: the tool result carries them with `"outcome": "timed_out"` and marks the rest `"status": "unanswered"`, so the agent can distinguish a deliberate skip from an absent user. On messaging platforms the result also carries a `"notice"` saying why the wait ended (`[user did not respond within Nm]`, or `[clarify prompt could not be delivered]` when the platform rejected the card — Hermes first retries the question as a plain numbered-list message, and only reports this when that fails too; `[clarify prompt could not be delivered: no chat surface]` when the run has no chat to prompt in), so an undelivered prompt is never reported as user inactivity.
 
-## [`connections` toolset](#connections-toolset)
+## `connections` toolset
 
 One tool for both kinds of external app. A target is a managed connector (`"gmail"` or
 `{"name": "gmail"}`, authorized through the Nous gateway) or a local MCP server
@@ -56,25 +56,25 @@ reopening the chat or restarting the desktop never extends it. The tool is prese
 Nous Portal has enabled connectors for the signed-in account (the `managed_tools` claim on its
 token). Other sessions do not see it.
 
-## [`code_execution` toolset](#code_execution-toolset)
+## `code_execution` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `execute_code` | Run a Python script that can call Hermes tools programmatically. Use this when you need 3+ tool calls with processing logic between them, need to filter/reduce large tool outputs before they enter your context, need conditional branching (… | — |
 
-## [`cronjob` toolset](#cronjob-toolset)
+## `cronjob` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `cronjob_manage` | Unified scheduled-task manager. Use `action="create"`, `"list"`, `"update"`, `"pause"`, `"resume"`, `"run"`, or `"remove"` to manage jobs. Supports skill-backed jobs with one or more attached skills, and `skills=[]` on update clears attached skills. Cron runs happen in fresh sessions with no current-chat context. | — |
 
-## [`delegation` toolset](#delegation-toolset)
+## `delegation` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `delegate_task` | Spawn isolated subagents. Each gets its own conversation, terminal session, and toolset, and only its final summary returns to you. `tasks` takes one entry per subagent; `action` lists, steers, stops or continues children. | — |
 
-## [`file` toolset](#file-toolset)
+## `file` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ token). Other sessions do not see it.
 
 For local files, a full unredacted read (including all pages of the same file version), a successful `write_file`, or your own `patch` of a file you had read in full supplies a whole-file baseline. Reading a smaller region afterward does not discard that baseline while the bytes remain unchanged. A file changed by another writer, an unread file, a file patched without a full read, or a view with hidden/redacted or clamped content still needs a full current read before replacement; `patch` remains available for targeted edits. Writes made through terminal commands or `execute_code` do not establish a `write_file` baseline.
 
-## [`computer_use` toolset](#computer_use-toolset)
+## `computer_use` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
@@ -103,13 +103,13 @@ note
 
 **Feishu / Lark tools** (`feishu_doc_read`, `feishu_drive_list_comments`, `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`, toolsets `feishu_doc` / `feishu_drive`) are no longer built-in. They come from the official `feishu` plugin (`hermes plugins install feishu`; agents that already used Feishu get it automatically on upgrade), offered to the model only once Feishu's App ID and App Secret are set. See [Feishu / Lark](/docs/user-guide/messaging/feishu).
 
-## [`image_gen` toolset](#image_gen-toolset)
+## `image_gen` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `image_generate` | Generate images from text prompts (text-to-image) or edit/transform an existing image (image-to-image) via the user-configured backend (FAL.ai, OpenAI, OpenAI Codex auth, xAI, Krea). Pass `image_url` to edit an image and `reference_image_urls` for style references; omit both for text-to-image. The model is user-configured and not selectable by the agent. Returns a single image URL or local path. | FAL\_KEY / OPENAI\_API\_KEY / Codex OAuth / xAI OAuth / KREA\_API\_KEY |
 
-## [`kanban` toolset](#kanban-toolset)
+## `kanban` toolset
 
 Registered when the agent is either (a) spawned by the kanban dispatcher (`HERMES_KANBAN_TASK` env set) or (b) running under an agent whose config enables the `kanban` toolset. Task-scoped workers use lifecycle tools for their assigned task; orchestrator agents additionally get board-routing tools like `kanban_list` and `kanban_unblock`. See [Kanban Multi-Agent](/docs/user-guide/features/kanban) for the full workflow.
 
@@ -130,7 +130,7 @@ Registered when the agent is either (a) spawned by the kanban dispatcher (`HERME
 | `kanban_attach_url` | Attach a file to a task by URL — Hermes downloads it server-side and stores it as a real attachment (capped at 25 MB). Only http/https URLs. | `HERMES_KANBAN_TASK` or `kanban` toolset |
 | `kanban_attachments` | List the files attached to a task: id, filename, content\_type, size, uploader, and the absolute on-disk path. | `HERMES_KANBAN_TASK` or `kanban` toolset |
 
-## [`project` toolset](#project-toolset)
+## `project` toolset
 
 Tools for driving desktop [Projects](/docs/user-guide/cli) — named, multi-folder workspaces. Registered when the `project` toolset is enabled (primarily the desktop app / dashboard surfaces).
 
@@ -138,13 +138,13 @@ Tools for driving desktop [Projects](/docs/user-guide/cli) — named, multi-fold
 | --- | --- | --- |
 | `desktop_project` | One action enum for the three Project verbs: `create` makes a desktop Project (a named workspace); pass `path` to anchor it to a repo/folder. The chat stays where it is and the active project is unchanged. `list` shows the desktop Projects and which one this chat is in (the active project, for CLI and messaging callers). `switch` moves this chat into an existing Project (by name, slug, or id), moving the session workspace to the project's primary folder; in a Desktop or TUI chat the move lands when the turn ends (`moved: "pending"`), and a chat that cannot move gets `moved: false` with the reason while the active project changes instead. | — |
 
-## [`memory` toolset](#memory-toolset)
+## `memory` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `memory` | Save important information to persistent memory that survives across sessions. Your memory appears in your system prompt at session start -- it's how you remember things about the user and your environment between conversations. WHEN TO SA… | — |
 
-## [`catalog` toolset](#catalog-toolset)
+## `catalog` toolset
 
 Enabled for sessions whose source is the desktop app, whichever backend it's connected to. CLI, TUI, `hermes -z`, cron, kanban and messaging sessions never get it, even when a config list names it. `all` does not include it. Remove it with `agent.disabled_toolsets: [catalog]`.
 
@@ -152,13 +152,13 @@ Enabled for sessions whose source is the desktop app, whichever backend it's con
 | --- | --- | --- |
 | `manage_catalog` | Desktop sessions only, deferred behind `tool_search` by default. `search` lists catalog plugins and hub skills matching `query` (optionally one `kind`) with `id`, `kind`, `display`, `tier`, `platforms` and `installed` (present in this chat's agent); it changes nothing. `install` takes `items: [{kind, id}]` and shows one approval card with a row per item (Install, Advanced, Skip); an id the catalog does not know, or a plugin this OS cannot run, is drawn failed with the reason. An approved row installs into this chat's agent (or the agent chosen under Advanced) at the catalog's reviewed commit, with the same kill list, security scan and live activation as the Plugins tab, so the plugin's MCP tools and skills are usable in that agent's open chats at once. The result lists each row as `connected` (with `tools` and `skill`), `skipped`, `failed` (with `detail`) or `not_connected`; a failed row ends the wait like an installed or skipped one, and an install turns on a catalog plugin that is on disk but not enabled. The model cannot pass a source, commit, agent or setting. Anywhere else the call returns the `hermes plugins install` / `hermes skills install` command to run instead. | — |
 
-## [`session_search` toolset](#session_search-toolset)
+## `session_search` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `session_search` | Search past sessions stored in the local session DB, or scroll inside one. FTS5-backed retrieval; returns actual messages from the DB (no LLM calls). Four shapes: discovery (pass `query`), scroll (pass `session_id` + `around_message_id`), read (pass `session_id` only), browse (no args). Discovery supports time bounds (`after`/`before` — ISO dates or relative durations like `7d`, `24h`, `2w`) and `exclude_session_ids` for iterative re-finding. | — |
 
-## [`skills` toolset](#skills-toolset)
+## `skills` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
@@ -166,14 +166,14 @@ Enabled for sessions whose source is the desktop app, whichever backend it's con
 | `skill_view` | Skills allow for loading information about specific tasks and workflows, as well as scripts and templates. Load a skill's full content or access its linked files (references, templates, scripts). First call returns SKILL.md content plus a… | — |
 | `skills_list` | List available skills (name + description). Use skill\_view(name) to load full content. | — |
 
-## [`terminal` toolset](#terminal-toolset)
+## `terminal` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `process_manage` | Manage background processes started with terminal(background=true). Actions: 'list' (show all), 'poll' (check status + new output), 'log' (full output with pagination), 'wait' (block until done or timeout), 'kill' (terminate), 'write' (sen… | — |
 | `terminal` | Execute shell commands on a Linux environment. Filesystem persists between calls. Set `background=true` for long-running servers. Set `notify_on_complete=true` (with `background=true`) to get an automatic notification when the process finishes — no polling needed. Add `heartbeat=N` (seconds, min 60) to also receive a periodic notification carrying the output produced since the previous one — for long bounded jobs such as a merge train or a full test suite, so a failure is seen within N seconds instead of at exit; a tick with no new output is skipped, and the wake is hidden from the transcript on Desktop/TUI (only the agent's reply shows). Do NOT use cat/head/tail — use read\_file. Do NOT use grep/rg/find — use search\_files. | — |
 
-## [`desktop_ui` toolset](#desktop_ui-toolset)
+## `desktop_ui` toolset
 
 Enabled for sessions whose source is the Hermes desktop app, on any backend it
 is connected to (local, SSH, URL, or Hermes Cloud). Absent from CLI, TUI,
@@ -193,7 +193,7 @@ messaging, and cron sessions.
 | `show_tip` | Point at one element with a small accent bubble and an arrow — the quiet sibling of `gui_tour`, with no dimming, no spotlight, and no Next/Prev. Same `data-tour` handles and the same `tour(action='targets')` discovery call. | — |
 | `set_theme` | Set the Hermes desktop app's accent colour (a swatch id, `theme`, or `#rrggbb`), light/dark/system mode, and layout preset (Simple: `sidebar-left`, `sidebar-right`; Advanced: `default`, `basic`, `focus`, `terminal-deck`, `quad`; or a saved layout's id). The result reports what was applied; an unknown value comes back with the available ids. `picker` (`accent` or `layout`) shows a picker card in the chat and waits up to 5 minutes for the pick. | — |
 
-### [Tours](#tours)
+### Tours
 
 For a general look around the app, `gui_tour(action='start')` with no steps runs the desktop app's built-in tour. `preset='quick'` shows four essentials (sessions, composer, new session, model); `preset='full'` (the default) adds the stops for the current interface mode. Stops whose element is not on screen are skipped. The built-in tour runs only on `surface='app'`, and `preset` cannot be combined with `steps`.
 
@@ -241,7 +241,7 @@ startTour([
 
 Pass `'preview'` as the second argument to run against the page in the preview pane instead of the app.
 
-### [Tips](#tips)
+### Tips
 
 A tip is a tour step without the production: one bubble, one arrow, no scrim and
 nothing to page through. It's the right weight for a sentence that would be
@@ -269,19 +269,19 @@ to use. Like every schema change, that lands on the next session — a running
 conversation keeps the toolset it started with, and the app declines the call in
 the meantime.
 
-## [`todo` toolset](#todo-toolset)
+## `todo` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `todo_list` | Manage your task list for the current session. Use for complex tasks with 3+ steps or when the user provides multiple tasks. Call with no parameters to read the current list. Items may nest: an item's optional `parent` field points at another item's id, making it a subtask — surfaces render the tree indented. | — |
 
-## [`vision` toolset](#vision-toolset)
+## `vision` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `vision_analyze` | Analyze images using AI vision. On vision-capable main models, returns the raw image pixels as a multimodal tool result so the model sees them natively on its next turn. On text-only main models, falls back to an auxiliary vision model that describes the image and returns the description as text. Tool signature is identical either way. | — |
 
-## [`video` toolset](#video-toolset)
+## `video` toolset
 
 Opt-in toolset (not loaded in the default `hermes-cli` set). Add via `--toolsets video` or include `video` in your `toolsets:` config.
 
@@ -289,7 +289,7 @@ Opt-in toolset (not loaded in the default `hermes-cli` set). Add via `--toolsets
 | --- | --- | --- |
 | `video_analyze` | Analyze video content from a URL or file path — captions, scene breakdowns, key timestamps, and visual descriptions. | — |
 
-## [`video_gen` toolset](#video_gen-toolset)
+## `video_gen` toolset
 
 Opt-in toolset (not loaded in the default `hermes-cli` set). Add via `--toolsets video_gen` or enable it in `hermes tools` → Video Generation, which also walks you through picking a backend.
 
@@ -308,26 +308,26 @@ The single `video_generate` tool covers both modalities — pass `image_url` to 
 | `xai_video_edit` | Edit an existing video with xAI Imagine. Provider-specific (separate from `video_generate`). `video_url` must be the public HTTPS MP4 URL from a prior Imagine result. | xAI Imagine credentials (SuperGrok OAuth or `XAI_API_KEY`) |
 | `xai_video_extend` | Extend an existing video with xAI Imagine. Provider-specific (separate from `video_generate`). `video_url` must be the public HTTPS MP4 URL from a prior Imagine result. | xAI Imagine credentials (SuperGrok OAuth or `XAI_API_KEY`) |
 
-## [`web` toolset](#web-toolset)
+## `web` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `web_search` | Search the web for information. Returns up to 5 results by default with titles, URLs, and descriptions. Accepts an optional `limit` (1-100, default 5). The query is passed through to the configured backend, so operators such as `site:domain`, `filetype:pdf`, `intitle:word`, `-term`, and `"exact phrase"` may work when the backend supports them. | EXA\_API\_KEY or PARALLEL\_API\_KEY or FIRECRAWL\_API\_KEY or TAVILY\_API\_KEY or PERPLEXITY\_API\_KEY or KEENABLE\_API\_KEY |
 | `web_extract` | Extract content from web page URLs. Returns clean page content in markdown/text (no LLM summarization — fast). Also works with PDF URLs (arxiv papers, documents) — pass the PDF link directly. Pages within the char budget (default 15000) return whole; larger pages return a head+tail window with a footer pointing at the full text saved on disk. Max 5 URLs per call. | EXA\_API\_KEY or PARALLEL\_API\_KEY or FIRECRAWL\_API\_KEY or TAVILY\_API\_KEY or PERPLEXITY\_API\_KEY or KEENABLE\_API\_KEY |
 
-## [`x_search` toolset](#x_search-toolset)
+## `x_search` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `x_search` | Search X (Twitter) posts, profiles, and threads using xAI's built-in `x_search` Responses tool. Read-only public X discovery for current discussion, reactions, or claims on public X (not general web pages). Does not post, reply, like, DM, upload media, delete, or inspect the authenticated X account — those need a separate authenticated X API surface (e.g. the `xurl` skill). Off by default — opt in via `hermes tools` → 🐦 X (Twitter) Search. Schema is only registered when xAI credentials are configured (check\_fn-gated). | XAI\_API\_KEY **or** xAI Grok OAuth (SuperGrok / Premium+) login |
 
-## [`tts` toolset](#tts-toolset)
+## `tts` toolset
 
 | Tool | Description | Requires environment |
 | --- | --- | --- |
 | `text_to_speech` | Convert text to speech audio. Returns a MEDIA: path that the platform delivers as a voice message. On Telegram it plays as a voice bubble, on Discord/WhatsApp as an audio attachment. In CLI mode, saves to ~/voice-memos/. Voice and provider… | — |
 
-## [`discord` toolset](#discord-toolset)
+## `discord` toolset
 
 Registered on the `hermes-discord` platform toolset (gateway only). Uses the same bot token as the messaging adapter.
 
@@ -335,7 +335,7 @@ Registered on the `hermes-discord` platform toolset (gateway only). Uses the sam
 | --- | --- | --- |
 | `discord` | Read and participate in a Discord server. Actions include `search_members`, `fetch_messages`, `send_message`, `react`, `fetch_channel`, `list_channels`, and more. | `DISCORD_BOT_TOKEN` |
 
-## [`discord_admin` toolset](#discord_admin-toolset)
+## `discord_admin` toolset
 
 Registered on the `hermes-discord` platform toolset. Moderation actions require the bot to hold the matching Discord permissions.
 

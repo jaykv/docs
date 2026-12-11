@@ -2,11 +2,11 @@
 
 Messaging PlatformsChinese platforms
 
-# [QQ Bot](#qq-bot)
+# QQ Bot
 
 The [QQ Bot](https://q.qq.com) gateway platform (Official QQ Bot API v2: C2C, group @-mentions, guild and direct messages, voice transcription) is no longer part of Hermes core. It ships as the official `qqbot` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot), maintained by Nous Research, which carries the full setup guide.
 
-## [Install](#install)
+## Install
 
 Nothing to do: the `qqbot` plugin is installed automatically on every Hermes home, and it stays idle until `QQ_APP_ID` and `QQ_CLIENT_SECRET` are set. To reinstall it (for example after `hermes plugins remove qqbot`):
 

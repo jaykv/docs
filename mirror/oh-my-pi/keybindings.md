@@ -1,223 +1,246 @@
 # Keybindings
 
-Run `/hotkeys` inside an `omp` session for the built-in shortcut reference. Application-action rows reflect remaps loaded from disk; navigation/editing examples use fixed chords. This is not an inventory of extension-registered shortcuts.
+> Learn the default shortcuts for each part of omp and remap the ones you want.
 
-Base editor, input, and selector actions use `tui.editor.*`, `tui.input.*`, and `tui.select.*`; application actions use `app.*`. Definitions live in `packages/coding-agent/src/config/keybindings/tui-keybindings.ts` and `packages/coding-agent/src/config/keybindings/app-keybindings.ts`; the keymap that loads `keybindings.yml` and matches keys is `packages/coding-agent/src/config/keybindings/keybindings.ts`.
+Shortcuts depend on what has focus: the prompt box, the transcript, a picker, or a dialog. This page lists the defaults by place, then shows how to change them.
 
-The `tui.select.*` actions (`up`, `down`, `pageUp`, `pageDown`, `confirm`, `cancel`) drive every list: pickers, menus, settings pages, dialogs and the setup wizard. Editor and newline bindings work in text fields, including the prompt. `tui.editor.redo` applies only to the prompt with Vim mode off. `tui.input.submit` submits single-purpose inputs (renames, labels, form fields). Home/End, Space, Tab and ←/→ in lists, and Alt+Enter as a new line in fields, stay fixed. Key hints and button tooltips show the keys you bound.
+Inside a session, `/hotkeys` shows the same list with your remaps applied and your platform's key names.
 
-## Customize keybindings
+## The shortcuts to learn first
 
-User remaps live in `~/.omp/agent/keybindings.yml`. The file is a YAML mapping whose keys are keybinding action IDs and whose values are either one chord string or an array of chord strings. It is not read from `~/.omp/agent/config.yml`, and there is no nested `keybindings` object.
+| Key | What it does |
+|---|---|
+| `Enter` | Send the prompt. |
+| `Shift+Enter`, `Ctrl+J`, `Alt+Enter` | Insert a new line. |
+| `Esc` | Close a menu, or interrupt omp while it works. |
+| `Ctrl+Q`, `Ctrl+Enter` | Queue a follow-up message for after the current turn. |
+| `Ctrl+O` | Expand or collapse tool output. |
+| `Ctrl+R` | Search your prompt history. |
+| `Shift+Tab` | Cycle the thinking level. |
+| `Ctrl+P` | Cycle between your role models. |
+| `Ctrl+C` | Clear the prompt. Press again to quit. |
+| `Ctrl+D` | Quit when the prompt is empty. |
 
-With a named profile, bindings from the default profile's agent directory are loaded first and the active profile's `keybindings.yml` overrides them action by action. The inherited file is read-only during that profile's startup.
+## Prompt box
 
-```yaml
-app.model.cycleForward: Ctrl+P
-app.model.selectTemporary: Alt+P
-app.plan.toggle: Alt+Shift+P
+The **ID** column is the name you use to remap a shortcut. Rows marked *fixed* cannot be remapped.
+
+### Send and steer
+
+| Key | What it does | ID |
+|---|---|---|
+| `Enter` | Send the prompt. | *fixed* |
+| `Shift+Enter`, `Ctrl+J` | Insert a new line. `Alt+Enter` also works and is fixed. | `tui.input.newLine` |
+| `Ctrl+Q`, `Ctrl+Enter` | Queue a follow-up message. | `app.message.followUp` |
+| `Alt+Up`, `Shift+Up` | Pull the last queued message back into the prompt. | `app.message.dequeue` |
+| `Esc` | Close autocomplete, or interrupt the running turn. | `app.interrupt` |
+| `Esc` `Esc` | With an empty prompt, rewind to an earlier message. Change it with the `doubleEscapeAction` setting (`rewind`, `tree`, or `none`). | *fixed* |
+| `F5`, `Alt+R` | Retry the last failed turn. | `app.retry` |
+| `Ctrl+C` | Clear the prompt; press again to quit. Press `Up` after clearing to get the draft back. | `app.clear` |
+| `Ctrl+D` | Quit when the prompt is empty. With text in the prompt it deletes the next character. | `app.exit` |
+| `Ctrl+Z` | Suspend omp to the background. Resume with `fg`. | `app.suspend` |
+
+### Edit text
+
+| Key | What it does | ID |
+|---|---|---|
+| `Up`, `Down` | Move the cursor. In an empty prompt, browse earlier prompts. | `tui.editor.cursorUp`, `tui.editor.cursorDown` |
+| `Left`, `Right` (`Ctrl+B`, `Ctrl+F`) | Move one character. | `tui.editor.cursorLeft`, `tui.editor.cursorRight` |
+| `Alt+Left`, `Alt+Right` (`Ctrl+Left`, `Ctrl+Right`, `Alt+B`, `Alt+F`) | Move one word. | `tui.editor.cursorWordLeft`, `tui.editor.cursorWordRight` |
+| `Home`, `Ctrl+A` | Go to the start of the line. | `tui.editor.cursorLineStart` |
+| `End`, `Ctrl+E` | Go to the end of the line. | `tui.editor.cursorLineEnd` |
+| `Ctrl+W`, `Alt+Backspace`, `Ctrl+Backspace` | Delete the previous word. | `tui.editor.deleteWordBackward` |
+| `Alt+D`, `Alt+Delete`, `Ctrl+Delete` | Delete the next word. | `tui.editor.deleteWordForward` |
+| `Ctrl+U` | Delete to the start of the line. | `tui.editor.deleteToLineStart` |
+| `Ctrl+K` | Delete to the end of the line. | `tui.editor.deleteToLineEnd` |
+| `Ctrl+Y` | Paste back the last deleted text. `Alt+Y` cycles through older deletions. | `tui.editor.yank`, `tui.editor.yankPop` |
+| `Ctrl+-` | Undo. | `tui.editor.undo` |
+| `Ctrl+]` | Jump forward to the next character you type. `Ctrl+Alt+]` jumps backward. | `tui.editor.jumpForward`, `tui.editor.jumpBackward` |
+| `Ctrl+.` | Show spelling suggestions. | `tui.editor.spellingSuggestions` |
+| `Tab` | Complete a path or accept the highlighted suggestion. | `tui.input.tab` |
+| `Ctrl+G` | Edit the draft in `$VISUAL` or `$EDITOR`. | `app.editor.external` |
+| `Ctrl+R` | Search prompt history. | `app.history.search` |
+
+### Copy and paste
+
+| Key | What it does | ID |
+|---|---|---|
+| `Ctrl+V` | Paste from the clipboard. An image is attached; otherwise text is pasted. Also `Cmd+V` on macOS and `Alt+V` on Windows. | `app.clipboard.pasteImage` |
+| `Ctrl+Shift+V`, `Alt+Shift+V` | Paste text as is, without collapsing a large paste. | `app.clipboard.pasteTextRaw` |
+| `Alt+Shift+L` | Copy the current line of the prompt. | `app.clipboard.copyLine` |
+| `Alt+Shift+C` | Copy the whole prompt. | `app.clipboard.copyPrompt` |
+
+### Characters that start something
+
+These are typed as the first character of the prompt, or inline where noted.
+
+| Type | What it does |
+|---|---|
+| `/` | Open the [slash command](https://omp.sh/docs/slash) menu. |
+| `!` | Run a shell command. `!!` runs it without adding the output to the conversation. |
+| `$` | Run Python in the shared kernel. `$$` runs it without adding the output to the conversation. |
+| `#` | Open prompt actions: copy, undo, or move the cursor. |
+| `#123` | Reference a GitHub issue or pull request by number. |
+
+## Models, thinking, and modes
+
+| Key | What it does | ID |
+|---|---|---|
+| `Ctrl+P` | Cycle forward through your role models (`slow`, `default`, `smol`). | `app.model.cycleForward` |
+| `Shift+Ctrl+P` | Cycle backward. | `app.model.cycleBackward` |
+| `Alt+P` | Pick a model for this session only. | `app.model.selectTemporary` |
+| `Alt+M` | Open the model picker and assign roles. | `app.model.select` |
+| `Shift+Tab` | Cycle the thinking level. | `app.thinking.cycle` |
+| `Ctrl+T` | Show or hide thinking blocks. | `app.thinking.toggle` |
+| `Alt+Shift+P` | Toggle plan mode. | `app.plan.toggle` |
+
+## Transcript
+
+| Key | What it does | ID |
+|---|---|---|
+| `Ctrl+O` | Expand or collapse tool output. | `app.tools.expand` |
+| `Ctrl+Shift+O` | Cycle how much tool activity is shown: detailed, concise, hidden. | `app.tools.toggleVisibility` |
+| `Alt+O` | Tag the links on screen so you can pick one by typing its tag. Press again to browse every link in the transcript. | `app.links.hint` |
+| `Alt+L` | Redraw the screen. | `app.display.reset` |
+
+The keys below work in fullscreen mode (`tui.screen: fullscreen`). In the default inline mode your terminal scrolls the transcript, and these keys go to the prompt box.
+
+| Key | What it does | ID |
+|---|---|---|
+| `PageUp`, `PageDown` | Scroll one page. | `app.transcript.pageUp`, `app.transcript.pageDown` |
+| `Ctrl+Up`, `Ctrl+Down` | Scroll one line. `Ctrl+Shift+Up` and `Ctrl+Shift+Down` also work. | `app.transcript.lineUp`, `app.transcript.lineDown` |
+| `Ctrl+Home`, `Ctrl+End` | Jump to the start, or to the end and follow new output. | `app.transcript.top`, `app.transcript.bottom` |
+| `Alt+PageUp`, `Alt+PageDown` | Jump to the previous or next prompt you sent. | `app.transcript.previousPrompt`, `app.transcript.nextPrompt` |
+| `Alt+/` | Find text in the transcript. | `app.transcript.search` |
+| `Alt+C`, `Ctrl+Shift+C`, `Cmd+C` | Copy the selected text. | `app.transcript.copySelection` |
+
+## Pickers and menus
+
+Every list uses the same keys: the command menu, model picker, settings, and dialogs.
+
+| Key | What it does | ID |
+|---|---|---|
+| `Up`, `Down` | Move the selection. | `tui.select.up`, `tui.select.down` |
+| `PageUp`, `PageDown` | Move one page. | `tui.select.pageUp`, `tui.select.pageDown` |
+| `Enter` | Confirm. | `tui.select.confirm` |
+| `Esc`, `Ctrl+C` | Cancel. | `tui.select.cancel` |
+
+Typing filters most lists.
+
+## Resume picker
+
+These keys apply in the session list that `/resume` and `omp --resume` open.
+
+| Key | What it does | ID |
+|---|---|---|
+| `Enter` | Open the selected session. | `tui.select.confirm` |
+| `Tab` | Switch between sessions for this folder and all projects. | *fixed* |
+| `F2` | Rename the selected session. | *fixed* |
+| `Alt+K` | Pin the selected session to the top. | `app.session.pin` |
+| `Alt+Shift+K` | Unpin it. | `app.session.unpin` |
+| `Backspace`, `Delete` | Delete the selected session, after a confirmation. While you are typing a search, `Backspace` edits the search instead. | `app.session.delete` |
+| `Esc` | Close the picker. | `app.interrupt` |
+
+In the session tree (`/tree`), `Alt+Up` and `Alt+Down` jump between turns, and `Ctrl+O` cycles the filter. See [Session tree](https://omp.sh/docs/session-tree).
+
+## Questions and approvals
+
+| Key | What it does | ID |
+|---|---|---|
+| `Ctrl+Enter`, `Ctrl+Q` | Approve a pending tool call. `Esc` denies it. | `app.approval.approve` |
+| `Alt+H` | Shrink a pending question from omp to one line, or bring it back. | `app.ask.hide` |
+| `N`, `Alt+N` | Add a note to the highlighted answer. | `app.ask.note` |
+
+## Agents
+
+| Key | What it does | ID |
+|---|---|---|
+| `Alt+A`, `Ctrl+S` | Open the Agent Hub, the view of your subagents. | `app.agents.hub`, `app.session.observe` |
+| `Left` `Left` | With an empty prompt, also opens the Agent Hub. | *fixed* |
+| `Alt+G` | Pick one of the session's `local://` scratch files and open it in your editor. | `app.local.open` |
+| `Alt+I` | Send the suggested follow-up from a `/btw` answer to the main session. Needs the `btw.inject` setting. | `app.btw.inject` |
+
+## Voice
+
+| Key | What it does | ID |
+|---|---|---|
+| Hold `Space` | Record while held, transcribe on release. Works when `stt.enabled` is on. A quick tap still types a space. | `app.stt.pushToTalk` |
+| Unbound | Start or stop dictation with one press. | `app.stt.toggle` |
+| `Ctrl+L` | Start or stop live voice mode, like `/live`. | `app.live.toggle` |
+
+See [Voice](https://omp.sh/docs/voice).
+
+## Change a shortcut
+
+Shortcuts live in their own file, not in your settings file:
+
+```text
+~/.omp/agent/keybindings.yml
 ```
 
-Chord names are case-insensitive and use the same notation shown in the UI, such as `Ctrl+P`, `Alt+Shift+P`, `Shift+Enter`, and `Ctrl+Backspace`. Modifier order does not matter (`Shift+Ctrl+P` is `Ctrl+Shift+P`), `Esc`/`Return` mean `Escape`/`Enter`, and a symbol typed with Shift is written as the symbol itself: `?` and `Shift+?` are the same key.
-
-If your terminal reports `Ctrl+Shift+Z` as a distinct chord, you can set `tui.editor.redo: ctrl+shift+z`.
-
-Set an action to an empty array to disable it:
+Each line maps an ID from the tables above to one key, a list of keys, or an empty list:
 
 ```yaml
+# One key
+app.plan.toggle: f7
+
+# Several keys
+app.message.followUp: [ctrl+q, f6]
+
+# Turn a shortcut off
 app.history.search: []
 ```
 
-## Common action IDs
+Restart omp, then run `/hotkeys` to check the result.
 
-| Action ID                    | Default                                                               | Meaning                                                                                                                                                |
-| ---------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `app.model.cycleForward`     | `Ctrl+P`                                                              | Cycle role models forward                                                                                                                              |
-| `app.model.cycleBackward`    | `Shift+Ctrl+P`                                                        | Cycle role models backward                                                                                                                             |
-| `app.model.selectTemporary`  | `Alt+P`                                                               | Pick a model temporarily for this session                                                                                                              |
-| `app.model.select`           | `Alt+M`                                                               | Open the model selector and set roles                                                                                                                  |
-| `app.plan.toggle`            | `Alt+Shift+P`                                                         | Toggle plan mode                                                                                                                                       |
-| `app.history.search`         | `Ctrl+R`                                                              | Search prompt history                                                                                                                                  |
-| `tui.editor.redo`            | `Ctrl+^`, `Ctrl+Shift+6`                                               | Redo an edit to the prompt with Vim mode off                                                                                                           |
-| `app.tools.expand`           | `Ctrl+O`                                                              | Toggle tool-output expansion                                                                                                                           |
-| `app.tools.toggleVisibility` | `Ctrl+Shift+O`                                                        | Cycle tool activity: detailed, concise, hidden (`display.toolActivity`)                                                                                |
-| `app.links.hint`             | `Alt+O`                                                               | Tag each [extension link](./extensions.md#extension-link-schemes) on screen; type a tag to pick it, `Esc` cancels; again or `Page Up` browses all      |
-| `app.ask.hide`               | `Alt+H`                                                               | Hide a pending `ask` question to one line (the Hide button in Tern); the same key, `Enter`, or Show brings it back                                     |
-| `app.ask.note`               | `N`, `Alt+N`                                                          | Add or edit a note on the highlighted `ask` option; dropdowns use the first key that does not type text, since letters jump to options                 |
-| `app.approval.approve`       | `Ctrl+Enter`, `Ctrl+Q`                                                | Approve a pending tool call outright (the Approve button in Tern); `Esc` denies, and `Enter` takes the Approve/Deny choice highlighted with the arrows |
-| `app.thinking.toggle`        | `Ctrl+T`                                                              | Toggle thinking-block visibility                                                                                                                       |
-| `app.thinking.cycle`         | `Shift+Tab`                                                           | Cycle thinking level                                                                                                                                   |
-| `app.editor.external`        | `Ctrl+G`                                                              | Edit the draft in `$VISUAL` / `$EDITOR`                                                                                                                |
-| `app.local.open`             | `Alt+G`                                                               | Pick a session `local://` file and edit it in `$VISUAL` / `$EDITOR` (same as `/local`)                                                                 |
-| `app.message.followUp`       | `Ctrl+Q`, `Ctrl+Enter`                                                | Queue a follow-up message                                                                                                                              |
-| `app.message.dequeue`        | `Alt+Up`, `Shift+Up`                                                  | Dequeue a queued message back into the editor                                                                                                          |
-| `app.btw.inject`             | `Alt+I`                                                               | Send a `/btw` answer's steering prompt to the main session (needs `btw.inject`)                                                                        |
-| `app.retry`                  | `F5`, `Alt+R`                                                         | Retry the last failed assistant turn                                                                                                                   |
-| `app.display.reset`          | `Alt+L`                                                               | Reset terminal display                                                                                                                                 |
-| `app.clipboard.copyLine`     | `Alt+Shift+L`                                                         | Copy the current line                                                                                                                                  |
-| `app.clipboard.copyPrompt`   | `Alt+Shift+C`                                                         | Copy the whole prompt                                                                                                                                  |
-| `app.transcript.pageUp`      | `PageUp`                                                              | Scroll the fullscreen transcript up a page (`tui.screen: fullscreen`; inline the key reaches the editor)                                               |
-| `app.transcript.pageDown`    | `PageDown`                                                            | Scroll the fullscreen transcript down a page; at the end it follows new output again                                                                   |
-| `app.transcript.top`         | `Ctrl+Home`                                                           | Scroll the fullscreen transcript to its start                                                                                                          |
-| `app.transcript.bottom`      | `Ctrl+End`                                                            | Scroll the fullscreen transcript to its end and follow new output                                                                                      |
-| `app.transcript.lineUp` / `lineDown` | `Ctrl+Shift+Up` / `Ctrl+Shift+Down`, `Ctrl+Up` / `Ctrl+Down` | Scroll the fullscreen transcript by one line, like a terminal's own scrollback keys (which cannot reach the alternate screen). Inline, these keys reach the editor. |
-| `app.transcript.halfPageUp` / `halfPageDown` | Unbound | Scroll by half the fullscreen transcript window. |
-| `app.transcript.previousPrompt` / `nextPrompt` | `Alt+PageUp` / `Alt+PageDown` | Go to the previous or next user prompt. |
-| `app.transcript.search` | `Alt+/` | Find text without replacing the draft. Enter / Shift+Enter step through results; Escape cancels and returns to the original position; Ctrl+Enter closes at the match. |
-| `app.transcript.selectLeft` / `selectRight` / `selectUp` / `selectDown` / `selectLineStart` / `selectLineEnd` / `clearSelection` | Unbound | Adjust or clear the active transcript selection without reaching for the mouse. Bind these explicitly to avoid taking composer selection and dequeue keys. |
-| `app.transcript.copySelection` | `Alt+C`, `Ctrl+Shift+C`, `Super+C` | Copy the selected transcript text, including when automatic copying is disabled. |
-| `app.clipboard.pasteTextRaw` | `Ctrl+Shift+V`, `Alt+Shift+V`                                         | Paste clipboard text without collapsing it                                                                                                             |
-| `app.clipboard.pasteImage`   | Linux: `Ctrl+V`; macOS: `Ctrl+V`, `Cmd+V`; Windows: `Ctrl+V`, `Alt+V` | Paste from the clipboard (image preferred, text fallback)                                                                                              |
-| `app.stt.pushToTalk`         | `Space`                                                               | Hold to record and release to transcribe. Remap this action or set it to `[]` to disable push-to-talk without disabling speech-to-text.                |
-| `app.stt.toggle`             | Unbound                                                               | Start or stop speech-to-text recording with each press; independent of push-to-talk.                                                                   |
-| `app.live.toggle`            | `Ctrl+L`                                                              | Start or stop live voice mode (same as `/live`)                                                                                                        |
-| `app.agents.hub`             | `Alt+A`                                                               | [Open the Agent Hub](./agent-hub.md)                                                                                                                   |
-| `app.session.delete`         | `Backspace`, `Delete`                                                 | Ask to delete the selected session in the resume picker; a key that also deletes backward edits a typed search query instead                           |
-| `app.session.pin`            | `Alt+K`                                                               | Pin the selected session in the resume picker; pinned sessions stay on top, including in search results                                                |
-| `app.session.unpin`          | `Alt+Shift+K`                                                         | Unpin the selected session in the resume picker                                                                                                        |
-| `app.session.family`         | `Alt+E`                                                               | Show or hide how the selected session's rewinds, edits and retries fork in the resume picker: a graph in a popover over the list in Tern, unfolded in the list elsewhere |
-| `app.tree.previousBranch`    | Unbound                                                               | Jump to the previous visible branch in `/tree` ([details](./tree.md))                                                                                  |
-| `app.tree.nextBranch`        | Unbound                                                               | Jump to the next visible branch in `/tree` ([details](./tree.md))                                                                                      |
-| `app.tree.graph`             | `Alt+B`                                                               | Swap `/tree` between its Branches graph and its entry list ([details](./tree.md))                                                                      |
+- **A remap replaces the defaults.** List every key you want to keep.
+- **Key names are not case-sensitive.** Join keys with `+`: `ctrl+p`, `alt+shift+p`, `shift+enter`. Modifier order does not matter.
+- **Modifiers** are `ctrl`, `shift`, `alt`, and `super`. On macOS, `alt` is Option and `super` is Command.
+- **Named keys** include `enter`, `escape`, `tab`, `space`, `backspace`, `delete`, `home`, `end`, `pageUp`, `pageDown`, the arrows `up` `down` `left` `right`, and `f1` to `f12`. `esc` and `return` also work.
+- **Key sequences are not supported.** A shortcut is one key press with modifiers.
+- **A named profile** reads the default profile's file first, then its own, which wins line by line.
 
-To disable push-to-talk while keeping speech-to-text available through a separate toggle binding:
+### Shortcuts with no default key
+
+These actions do nothing until you give them a key.
+
+| ID | What it does |
+|---|---|
+| `app.session.new` | Start a new session. |
+| `app.session.resume` | Open the resume picker. |
+| `app.session.tree` | Open the session tree. |
+| `app.session.fork` | Fork the session. |
+| `app.tree.previousBranch`, `app.tree.nextBranch` | Jump between branches in `/tree`. |
+| `app.stt.toggle` | Start or stop dictation. |
+| `app.transcript.halfPageUp`, `app.transcript.halfPageDown` | Scroll the fullscreen transcript half a page. |
+| `app.transcript.selectLeft`, `selectRight`, `selectUp`, `selectDown`, `selectLineStart`, `selectLineEnd`, `clearSelection` | Change or clear the fullscreen text selection from the keyboard. Each ID starts with `app.transcript.`. |
+
+Example: dictate with a toggle instead of holding `Space`.
 
 ```yaml
 app.stt.pushToTalk: []
-app.stt.toggle: Ctrl+Shift+S
+app.stt.toggle: ctrl+shift+s
 ```
 
-While speech-to-text is enabled, non-printable keys and chords assigned to `app.stt.pushToTalk` are reserved: a tap is swallowed instead of running its normal editing or application action. A plain printable key tap still types normally. Text-assistance transformations from initial taps are preserved; only unchanged literal repeat text is removed when a hold is recognized. Each configured alternative is independent; alternating between alternatives does not combine them into one hold. Hold detection requires a terminal that delivers key auto-repeat.
+## Use Vim keys in the prompt
 
-### Click to dictate in Tern
+Vim editing is off by default. Turn on **Vim Editing Mode** in `/settings`, or set `tui.vimMode: true`. The prompt then starts in Insert mode, and `Esc` switches to Normal mode. `Ctrl` shortcuts, `Enter`, and `Tab` keep working in every mode.
 
-With `stt.enabled` on, the native composer shows a microphone beside Send. Click it to start recording without holding a key. While the speech model loads, the button shows **Starting…**; click it again to cancel. Once it changes to **Recording · Stop**, click it to stop, then wait for **Transcribing…** to finish.
+## Fix a shortcut that does not work
 
-Dictation started with this button stays in the draft, regardless of `stt.submitTrigger`. Review or edit the text, then press Enter or click Send. While dictation is recording or transcribing into the draft, Enter and Send do nothing.
+| Symptom | Fix |
+|---|---|
+| `Shift+Enter` sends instead of adding a line | Your terminal does not report the key. Use `Ctrl+J` or `Alt+Enter`. |
+| `Ctrl+Enter` does nothing in Windows Terminal | Use `Ctrl+Q`. |
+| `Ctrl+V` does not paste an image on Windows | The terminal takes the key. Use `Alt+V`. |
+| `Alt+Up` does nothing in macOS Terminal | Terminal uses Option to type special characters. Use `Shift+Up`. |
+| A remap has no effect | Check that the file is `keybindings.yml` in `~/.omp/agent`, that the ID matches a table above exactly, and that you restarted omp. |
+| A key does something else | Another surface has focus. Press `Esc` to close it and try again. |
+| The key never reaches omp | Your terminal, multiplexer, or desktop uses it. Change that binding or pick another key in omp. |
 
-For live English transcription, select **Nemotron 0.6B (live streaming, English)** in `omp setup speech`, or set `modelRoles.dictation` to `local/nemotron-streaming-en-0.6b`. Words appear in the draft while you speak. The first recording waits for the model to load before opening the microphone; start speaking when the button says **Recording · Stop**. Later recordings reuse the loaded model. See [local speech models](local-models.md#speech-to-text) for download and language details.
+## Related
 
-## Recover a cleared prompt
-
-Press `Ctrl+C` to clear an unsent composer draft, then `Up` to recall it. Older drafts and submitted prompts share the existing Up/Down navigation. Recalled drafts remain editable and are never sent until you submit them.
-
-Cleared drafts preserve whitespace, collapsed pastes, and image attachments in the current editor's bounded history (100 entries). They are not written to persistent prompt history and do not appear in `Ctrl+R` search. Closing the process discards these canceled drafts; the separate save-on-exit behavior still applies to text currently in the composer. This is not a per-agent stash: history follows the editor, including when Agent Hub changes focus.
-
-The existing double-`Ctrl+C` exit behavior is unchanged. Empty clears do not add history entries.
-
-To guard a non-empty draft against a stray `Ctrl+C`, set **Clear Confirmation** (`input.confirmClear`) to `double` (a second press within a moment clears) or `confirm` (a yes/no dialog). A clear that passes the gate does not arm the double-`Ctrl+C` exit. Likewise, **Confirm Stopping a Turn** (`input.confirmInterrupt`) makes `Esc` on a running main-agent turn ask before stopping it; the working row's stop control still stops at once.
-
-Recovery is on by default. Turn off **Recall Cleared Drafts** in `/settings` under Interaction > Input, or set `composer.recallClearedDrafts: false`. This takes effect on the next clear without restarting; previously retained drafts remain in history until evicted or the editor closes.
-
-On Windows Terminal, `Ctrl+V` may be handled by the terminal paste command before `omp` sees it; use the `Alt+V` fallback when clipboard image paste appears to do nothing. When the clipboard holds no image, `app.clipboard.pasteImage` pastes the clipboard text instead, so hosts that deliver only this chord (VS Code's integrated terminal when configured to forward `Ctrl+V`, Windows clipboard history via `Win+V`) work for both payload kinds. Windows Terminal also swallows `Ctrl+Enter`, so the `app.message.followUp` chord also binds `Ctrl+Q` — the same chord GitHub Copilot CLI uses — and the same chord submits the agent dashboard's new-agent description and hook-editor prompts. If your existing `keybindings.yml` already assigns `Ctrl+Q` to another action, that user remap wins and follow-up keeps `Ctrl+Enter` unless you explicitly bind `app.message.followUp`.
-
-Terminals that implement OSC 5522 enhanced paste can send clipboard MIME data directly to `omp`; image pastes are attached as `[Image #N]`, while text/plain paste events keep normal paste behavior. When OSC 5522 is unavailable, bracketed paste still handles text, and a pasted single image-file path is loaded as an image when the file is readable from the `omp` host.
-
-Older unqualified action names are migrated when `keybindings.yml` is loaded, but new docs and new configs should use the namespaced action IDs above. Existing `keybindings.json` files are still accepted and migrated to `keybindings.yml`; `keybindings.yaml` is also accepted.
-
-## Vim editing mode
-
-Off by default. Turn it on with **Vim Editing Mode** in `/settings` (Interaction → Input), or set it directly:
-
-```yaml
-tui.vimMode: true
-```
-
-Each prompt starts in Insert mode, or in Normal mode with **Vim Start Mode** (`tui.vimStartMode: normal`): at startup, after every message you send, and in dialog text boxes. `Escape` switches to Normal mode; the prompt border changes color to show the mode (bash/python mode colors take precedence). The software cursor underlines the current character in Insert mode and uses a block in Normal mode; at line end Insert uses a bar, and Visual mode highlights the selection. The terminal cursor shape is set via DECSCUSR to a bar in Insert and a block in Normal/Visual, and restored on exit. This is a useful subset of Vim, not a full implementation.
-
-The status line also shows the mode, the command being typed, and multi-line Visual selection size. **Vim Mode Indicator** (`tui.vimModeDisplay`) selects `text` (default), `icon`, or `none` (hides the mode). **Vim Show Command** (`tui.vimShowCommand`, on by default) echoes a half-typed command like Vim's `showcmd`, so `15d` shows before its last `d`; it shows even when the mode is hidden. Turn it off to hide it.
-
-Text boxes in dialogs use the same Vim mode: ask-form textareas, one-line text fields, "Other" answers, and option notes, and the ask tool's typed answers and extension text prompts. There `Escape` first leaves Insert mode, and only a second `Escape` closes the note, hands the keys back to the composer, or cancels the prompt. Password fields stay plain. The terminal cursor shape follows whichever box has the keys. On an ask form's option rows and Submit, `j` and `k` move down and up like the arrow keys, and in a text box in Normal mode they leave it from its last or first line. A dropdown keeps `j` and `k` for its letter type-ahead; use the arrow keys there.
-
-| Mode        | Enter with              | Leave with                             |
-| ----------- | ----------------------- | -------------------------------------- |
-| Insert      | `i` `a` `I` `A` `o` `O` | `Escape`                               |
-| Normal      | `Escape` from Insert    | any Insert-mode key                    |
-| Visual      | `v`                     | `Escape`, or an operator (`y` `d` `c`) |
-| Visual line | `V`                     | `Escape`, or an operator (`y` `d` `c`) |
-
-### Normal mode
-
-| Keys                                | Meaning                                                                                                                                                                           |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `h` `j` `k` `l`                     | Move by character and line (arrow keys work too). Past the first line, `k` (and `-`) loads the previous prompt from history, and past the last line `j` (and `+`) the next one, as in zsh's vi mode; `j` past the newest prompt brings back your draft, undo history included. Edits to a recalled prompt are kept until you send |
-| `gj` `gk`                           | Move by screen row through a wrapped line, keeping the screen column (`j`/`k` move by whole lines, as in Vim)                                                                     |
-| `0` `^` `$`                         | Line start / first non-blank / line end                                                                                                                                           |
-| `-` `+` `_`                         | Previous / next / current line, on its first non-blank; linewise under an operator (`d-`, `c+`, `2d_`)                                                                            |
-| `w` `b` `e` `ge` / `W` `B` `E` `gE` | Move by word / whitespace-delimited WORD, across lines like Vim (an empty line counts as a word)                                                                                  |
-| `f` `F` `t` `T` + char              | Find / till that character on the line (`;` repeats, `,` reverses)                                                                                                                |
-| `gg` `G`                            | First line, last line, on its first non-blank (`5gg` and `5G` jump to line 5)                                                                                                     |
-| `1`–`9` prefix                      | Repeat a motion or operator, e.g. `3w`, `5j`, `2dd`                                                                                                                               |
-| `i` `a` `I` `A`                     | Insert before / after cursor, at line start / line end; a count repeats the typed text (`3ix` types `xxx`)                                                                        |
-| `o` `O`                             | Open a line below / above and insert (`2ofoo` opens two)                                                                                                                          |
-| `gi`                                | Insert where Insert mode was last left                                                                                                                                            |
-| `x` `X`                             | Delete the character under / before the cursor                                                                                                                                    |
-| `D` `C` `Y`                         | `d$`, `c$`, and `yy` (`2D` deletes to the end of the next line)                                                                                                                   |
-| `s` `S`                             | Substitute: `s` is `cl` (`3s` changes three characters), `S` is `cc` (`2S` changes two lines)                                                                                     |
-| `r` + char                          | Replace the character under the cursor (`3rx` replaces three)                                                                                                                     |
-| `R`                                 | Replace mode: typed characters overwrite until Escape                                                                                                                             |
-| `~`                                 | Toggle the case of the character under the cursor and move right (`3~` toggles three)                                                                                             |
-| `%`                                 | Jump to the matching `()` `[]` `{}` `"` `'` on or after the cursor. Quotes stay on the line; brackets can cross lines. With a count, `50%` goes to that percentage of the buffer. |
-| `{` `}`                             | Previous / next paragraph (blank-line boundary)                                                                                                                                   |
-| `J` `gJ`                            | Join lines; `J` drops the indent of the following line (an empty line joins without a space), `gJ` keeps all whitespace                                                           |
-| `>>` `<<`                           | Indent / outdent by two spaces (`3>>` shifts three lines; `>}` shifts a motion). Empty lines are left alone.                                                                      |
-| `d` `y` `c` + motion                | Operate over a motion, e.g. `dw`, `d$`, `yb`, `cw`; a multi-line delete that starts in the indent becomes linewise, as in Vim                                                     |
-| `g~` `gu` `gU` + motion             | Toggle / lower / upper case over a motion or text object (`gUiw`); doubled (`gUU`, `guu`, `g~~`) for whole lines                                                                  |
-| `dd` `yy` `cc`                      | Linewise delete / yank / change; `cc` keeps one empty line and stores the old lines whole, so `p` puts them back as lines                                                         |
-| `d` `y` `c` + text object           | Operate over a text object, e.g. `diw`, `ca(`, `ci"`, `dap`                                                                                                                       |
-| `p` `P` / `gp` `gP`                 | Put after / before the cursor; `gp` and `gP` leave the cursor just past the put text                                                                                              |
-| `"x` prefix                         | Use register `x` for the next yank, delete, or put (see [Registers](#registers))                                                                                                  |
-| `u` `Ctrl+R`                        | Undo / redo, with counts (`3u`); a whole Insert session, or a whole `.`, is one step, and the cursor returns to where the change began                                            |
-| `/` `?`                             | Open prompt-history search, the same one `Ctrl+R` opens                                                                                                                           |
-| `:`                                 | On an empty prompt, start a slash command: types `/` in Insert mode, so the command menu opens. With a draft it does nothing                                                      |
-| `.`                                 | Repeat the last change, including text typed in the Insert session it opened; a count replaces the original one (`3.`)                                                            |
-| `gv`                                | Reselect the last Visual selection                                                                                                                                                |
-
-### Text objects
-
-A text object follows an operator (`diw`) or extends a Visual selection (`viw`). `i` takes the inside, `a` takes the surroundings; counts apply, e.g. `d2aw`.
-
-| Object              | Covers                                                                 |
-| ------------------- | ---------------------------------------------------------------------- |
-| `iw` `aw`           | Word; `aw` also takes the adjoining whitespace                         |
-| `iW` `aW`           | Whitespace-delimited WORD                                              |
-| `i"` `i'` `` i` ``  | Inside the quotes on the current line (`a"` takes the quotes too)      |
-| `i(` `i[` `i{` `i<` | Inside the innermost matching pair, nesting-aware and across lines; with none around the cursor, the next pair ahead, as in Vim 9.2 |
-| `a(` `a[` `a{` `a<` | The same pair including its delimiters (`b` and `B` alias `(` and `{`) |
-| `ip` `ap`           | Paragraph — the run of non-blank (or blank) lines, linewise            |
-
-### Visual mode
-
-`v` starts a character-wise selection and `V` a line-wise one; motions move the free end, and `$` extends through the line break. `y` copies the selection to the register, so `p` puts it back (the system clipboard only with `"+` or `tui.vimYankToClipboard`, see [Registers](#registers)), `d` deletes it, and `c` deletes it and drops into Insert mode. `x` deletes like `d`, `s` changes like `c`, `r` + char replaces every character, `u` / `U` / `~` lower / upper / toggle its case, and `J` / `gJ` join its lines. `X`, `D`, `Y`, `C`, `S`, and `R` act on every line the selection touches, even a character-wise one. `p` and `P` replace the selection with the register (`p` then keeps the replaced text in the register; `P` leaves the register alone). `o` jumps to the other end of the selection. `Escape` cancels.
-
-### Registers
-
-Yanks and deletes fill registers the way Vim's do. An unnamed `p` puts the latest one; `"x` picks another:
-
-| Register  | Holds                                                                                                     |
-| --------- | --------------------------------------------------------------------------------------------------------- |
-| `"a`–`"z` | Named registers; `"A`–`"Z` append to them                                                                 |
-| `"0`      | The last yank made without a register name                                                                |
-| `"1`–`"9` | Deletes of whole lines or several lines, newest in `"1`                                                   |
-| `"-`      | The last delete within a line                                                                             |
-| `"_`      | Black hole: the delete is not stored anywhere                                                             |
-| `"+` `"*` | The system clipboard: `"+y` copies to it and `"+p` puts it (text ending in a newline puts as whole lines) |
-
-Text killed in Insert mode (`Ctrl+K`, `Ctrl+W`) is what an unnamed `p` puts until Vim stores something newer, and Vim's yanks and deletes stay on the kill ring for `Ctrl+Y`.
-
-Only `"+y` and `"*y` copy to the system clipboard, as in Vim. Turn on **Vim Yanks Copy to Clipboard** (`tui.vimYankToClipboard: true`) to make every yank copy there too, as in Vim with `clipboard=unnamed`. Deletes reach the clipboard only through `"+` / `"*`.
-
-A selection that would cut through an attachment chip such as `📷 #1` or `📄 #2` takes the whole chip with it, so a delete can never leave a corrupt fragment behind.
-
-### Escape
-
-`Escape` is shared with the app-level interrupt, so Vim mode takes it only when it has something to do:
-
-- **Insert mode** → switch to Normal mode (an open autocomplete popup gets the first Escape to dismiss it).
-- **Visual mode**, or a half-typed count or operator → cancel back to a quiet Normal mode.
-- **Replace mode** (`R`) → switch to Normal mode, stepping back onto the last overwritten character.
-- **Normal mode with nothing pending** → falls through to app behavior: dismiss autocomplete, abort active work, or run the configured double-Escape action with an empty editor. An idle main-session draft is preserved; bash/python and focused-agent views have their own Escape behavior.
-
-Vim keys never shadow app chords: `Ctrl`-combinations, `Enter`, and `Tab` keep their normal behavior in every mode, so `Enter` still submits from Normal mode. There are two exceptions: `Ctrl+R` is Vim's redo in Normal mode (history search stays on it in Insert mode), and `Ctrl+[` does what `Escape` does inside the Vim modes, whichever keyboard protocol the terminal uses. Such a key also cancels a half-typed command (`d`, `r`, `f`) first, so the command never carries over into the next prompt. In Normal mode `Up`/`Down` are `k`/`j`, history steps included; in Insert mode they browse history as without Vim mode.
-
-Not supported: marks (`m`, `'`, `` ` ``), searching the draft (`/` and `?` open history search), `n` / `N`, `*` and `#`, macros (`q`, `@`), `Ctrl+A` / `Ctrl+X`, line undo (`U`), and Ex commands (`:` only starts a slash command).
+- [Slash commands](https://omp.sh/docs/slash): commands for the same actions
+- [Using omp](https://omp.sh/docs/using): the prompt, the transcript, and steering a turn
+- [Settings](https://omp.sh/docs/settings): settings mentioned here, such as `tui.screen` and `tui.vimMode`
+- [Voice](https://omp.sh/docs/voice): set up dictation and live voice

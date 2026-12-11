@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Google Vertex AI](#google-vertex-ai)
+# Google Vertex AI
 
 Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike [Hermes Agent with Gemini](/docs/guides/google-gemini) (which connects via your Google AI Ultra plan or a Gemini API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account.
 
@@ -10,7 +10,7 @@ Vertex authenticates with OAuth2, not an API key
 
 Vertex has **no static API key** for the standard endpoint. Every request needs a short-lived **OAuth2 access token** (≈1 hour TTL) minted from either a service-account JSON or Application Default Credentials (ADC). Hermes mints and **auto-refreshes** these tokens for you — you never paste a token by hand. This is why pasting a temporary token into a custom provider's `api_key` field does not work: it expires mid-session.
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **A Google Cloud project** with the **Vertex AI API enabled** and billing active.
 - **Credentials**, one of:
@@ -18,7 +18,7 @@ Vertex has **no static API key** for the standard endpoint. Every request needs 
   - **Application Default Credentials** via `gcloud auth application-default login` (or the metadata server when running on a GCP VM).
 - **`google-auth`** — installed automatically the first time you select Vertex (lazy install). Run `hermes setup` to repair a managed install if that fails.
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 # Option A — service account JSON (recommended for servers / gateways)
@@ -38,7 +38,7 @@ hermes model
 hermes chat
 ```
 
-## [Configuration](#configuration)
+## Configuration
 
 Vertex splits its settings by sensitivity:
 
@@ -69,7 +69,7 @@ Environment variables win over config.yaml
 
 `VERTEX_PROJECT_ID` and `VERTEX_REGION` override the `vertex.project_id` / `vertex.region` values in `config.yaml`. Use them for per-shell overrides; keep the durable settings in `config.yaml`.
 
-### [How authentication works](#how-authentication-works)
+### How authentication works
 
 1. Hermes resolves credentials in this order: `VERTEX_CREDENTIALS_PATH` → `GOOGLE_APPLICATION_CREDENTIALS` → ADC.
 2. It mints an OAuth2 access token (`cloud-platform` scope) and caches it, refreshing when the token is within 5 minutes of expiry.
@@ -82,7 +82,7 @@ Environment variables win over config.yaml
    Regional locations use a `{region}-aiplatform.googleapis.com` host instead.
 4. If a session runs longer than the token lifetime and a request returns `401`, Hermes re-mints the token and retries automatically. On a long-running gateway, if ADC's refresh token has itself expired, Hermes falls back to the service-account JSON when one is configured.
 
-## [Available Models](#available-models)
+## Available Models
 
 Vertex requires the `google/` vendor prefix on model IDs. The `hermes model` picker offers:
 
@@ -108,7 +108,7 @@ Google is deprecating `gemini-2.5-pro` and `gemini-2.5-flash` on **December 1**.
 
 The Gemini 3.x preview models and the Gemini 4 models are served through the `global` endpoint. Regional endpoints (`us-central1`, etc.) may 404 them. Leave `region: global` unless you have a specific reason to pin a region.
 
-## [Switching Models Mid-Session](#switching-models-mid-session)
+## Switching Models Mid-Session
 
 ```
 /model google/gemini-3-pro-preview
@@ -117,11 +117,11 @@ The Gemini 3.x preview models and the Gemini 4 models are served through the `gl
 
 `/model` switches among already-configured providers and models; it does not collect new credentials. Configure Vertex with `hermes model` first.
 
-## [Reasoning / Thinking](#reasoning--thinking)
+## Reasoning / Thinking
 
 Vertex exposes Gemini's thinking budget through the OpenAI-compatible surface. Hermes maps its reasoning-effort setting onto `extra_body.google.thinking_config` automatically, so `reasoning_effort` works the same way it does on other Gemini surfaces. On Gemini 4 Hydrogen and Neon, the `xhigh`, `max` and `ultra` efforts send the `xhigh` thinking level; Gemini 4 Argon and Carbon stop at `high`. Long decode (output past 64K) is not available on this surface.
 
-## [Diagnostics](#diagnostics)
+## Diagnostics
 
 ```
 hermes doctor
@@ -129,25 +129,25 @@ hermes doctor
 
 The doctor reports whether Vertex credentials can be resolved (service-account path or ADC) and whether the provider is configured.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### ["Vertex AI credentials could not be resolved"](#vertex-ai-credentials-could-not-be-resolved)
+### "Vertex AI credentials could not be resolved"
 
 Hermes found neither a service-account JSON nor working ADC. Either set `VERTEX_CREDENTIALS_PATH` in `~/.hermes/.env`, or run `gcloud auth application-default login`. If your project isn't embedded in the credentials, set `vertex.project_id` in `config.yaml`.
 
-### [`google-auth` not installed](#google-auth-not-installed)
+### `google-auth` not installed
 
 Hermes lazy-installs it the first time you select the Vertex provider. If that fails, run `hermes setup` to repair the managed install.
 
-### [404 on Gemini 3.x models](#404-on-gemini-3x-models)
+### 404 on Gemini 3.x models
 
 You are probably on a regional endpoint. Set `region: global` in the `vertex:` section of `config.yaml` (or unset `VERTEX_REGION`).
 
-### [403 / permission denied](#403--permission-denied)
+### 403 / permission denied
 
 The service account (or your ADC identity) needs the `roles/aiplatform.user` role on the project, and the Vertex AI API must be enabled for that project.
 
-## [Related](#related)
+## Related
 
 - [Hermes Agent with Gemini](/docs/guides/google-gemini) — Google AI Ultra plan or Gemini API key without GCP
 - [AWS Bedrock](/docs/guides/aws-bedrock) — another native cloud-provider integration

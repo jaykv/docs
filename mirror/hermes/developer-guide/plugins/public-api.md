@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Public plugin API](#public-plugin-api)
+# Public plugin API
 
 These are the Hermes modules and names a plugin may import. `hermes plugins validate` reads the same
 list (`hermes_cli/data/plugin_api.json`) and warns, without failing, on any other import of a Hermes

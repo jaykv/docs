@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Tutorial: Build a Daily Briefing Bot](#tutorial-build-a-daily-briefing-bot)
+# Tutorial: Build a Daily Briefing Bot
 
 In this tutorial, you'll build a personal briefing bot that wakes up every morning, researches topics you care about, summarizes the findings, and delivers a concise briefing straight to your Telegram or Discord.
 
@@ -12,7 +12,7 @@ tip
 
 This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `hermes setup --portal`. See [Nous Portal](/docs/integrations/nous-portal).
 
-## [What We're Building](#what-were-building)
+## What We're Building
 
 Here's the flow:
 
@@ -24,7 +24,7 @@ Here's the flow:
 
 The whole thing runs hands-free. You just read your briefing with your morning coffee.
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 Before starting, make sure you have:
 
@@ -44,7 +44,7 @@ No messaging? No problem
 
 You can still follow this tutorial using `deliver: "local"`. Briefings will be saved to `~/.hermes/cron/output/` and you can read them anytime.
 
-## [Step 1: Test the Workflow Manually](#step-1-test-the-workflow-manually)
+## Step 1: Test the Workflow Manually
 
 Before automating anything, let's make sure the briefing works. Start a chat session:
 
@@ -89,13 +89,13 @@ Iterate on the format
 
 Try different prompts until you get output you love. Add instructions like "use emoji headers" or "keep each summary under 2 sentences." Whatever you settle on goes into the cron job.
 
-## [Step 2: Create the Cron Job](#step-2-create-the-cron-job)
+## Step 2: Create the Cron Job
 
 Now let's schedule this to run automatically every morning. You can do this in two ways.
 
 Before creating cron jobs, ensure Hermes has a default model and provider configured globally. If you want a specific job to use different values, set explicit per-job model/provider overrides when creating it.
 
-### [Option A: Natural Language (in chat)](#option-a-natural-language-in-chat)
+### Option A: Natural Language (in chat)
 
 Just tell Hermes what you want:
 
@@ -107,7 +107,7 @@ with links. Use a friendly, professional tone. Deliver to telegram.
 
 Hermes will create the cron job for you using the unified `cronjob_manage` tool.
 
-### [Option B: CLI Slash Command](#option-b-cli-slash-command)
+### Option B: CLI Slash Command
 
 Use the `/cron` command for more control:
 
@@ -115,7 +115,7 @@ Use the `/cron` command for more control:
 /cron add "0 8 * * *" "Search the web for the latest news about AI agents and open source LLMs. Find at least 5 recent articles from the past 24 hours. Summarize the top 3 most important stories in a concise daily briefing format. For each story include: a clear headline, a 2-sentence summary, and the source URL. Use a friendly, professional tone. Format with emoji bullet points and end with a total story count."
 ```
 
-### [The Golden Rule: Self-Contained Prompts](#the-golden-rule-self-contained-prompts)
+### The Golden Rule: Self-Contained Prompts
 
 Critical concept
 
@@ -139,11 +139,11 @@ Use a friendly, professional tone. Format with emoji bullet points.
 
 The good prompt is specific about **what to search**, **how many articles**, **what format**, and **what tone**. It's everything the agent needs in one shot.
 
-## [Step 3: Customize the Briefing](#step-3-customize-the-briefing)
+## Step 3: Customize the Briefing
 
 Once the basic briefing works, you can get creative.
 
-### [Multi-Topic Briefings](#multi-topic-briefings)
+### Multi-Topic Briefings
 
 Cover several areas in one briefing:
 
@@ -158,7 +158,7 @@ Topics:
 Format as a clean briefing with section headers and emoji. End with today's date and a motivational quote."
 ```
 
-### [Using Delegation for Parallel Research](#using-delegation-for-parallel-research)
+### Using Delegation for Parallel Research
 
 For faster briefings, tell Hermes to delegate each topic to a sub-agent:
 
@@ -174,7 +174,7 @@ Collect all results and combine them into a single clean briefing with section h
 
 Each sub-agent searches independently and in parallel, then the main agent combines everything into one polished briefing. See the [Delegation docs](/docs/user-guide/features/delegation) for more on how this works.
 
-### [Weekday-Only Schedule](#weekday-only-schedule)
+### Weekday-Only Schedule
 
 Don't need briefings on weekends? Use a cron expression that targets Monday–Friday:
 
@@ -182,7 +182,7 @@ Don't need briefings on weekends? Use a cron expression that targets Monday–Fr
 /cron add "0 8 * * 1-5" "Search for the latest AI and tech news..."
 ```
 
-### [Twice-Daily Briefings](#twice-daily-briefings)
+### Twice-Daily Briefings
 
 Get a morning overview and an evening recap:
 
@@ -191,7 +191,7 @@ Get a morning overview and an evening recap:
 /cron add "0 18 * * *" "Evening recap: search for AI news from the past 12 hours..."
 ```
 
-### [Adding Personal Context with Memory](#adding-personal-context-with-memory)
+### Adding Personal Context with Memory
 
 If you have [memory](/docs/user-guide/features/memory) enabled, you can store preferences that persist across sessions. But remember — cron jobs run in fresh sessions without conversational memory. To add personal context, bake it directly into the prompt:
 
@@ -205,9 +205,9 @@ Tailor the persona
 
 Including details about who the briefing is *for* dramatically improves relevance. Tell the agent your role, interests, and what to skip.
 
-## [Step 4: Manage Your Jobs](#step-4-manage-your-jobs)
+## Step 4: Manage Your Jobs
 
-### [List All Scheduled Jobs](#list-all-scheduled-jobs)
+### List All Scheduled Jobs
 
 In chat:
 
@@ -230,7 +230,7 @@ a1b2c3d4    | Morning Briefing  | 0 8 * * *   | 2026-03-09 08:00   | telegram
 e5f6g7h8    | Evening Recap     | 0 18 * * *  | 2026-03-08 18:00   | telegram
 ```
 
-### [Remove a Job](#remove-a-job)
+### Remove a Job
 
 In chat:
 
@@ -246,7 +246,7 @@ Remove my morning briefing cron job.
 
 Hermes will use `cronjob(action="list")` to find it and `cronjob(action="remove")` to delete it.
 
-### [Check Gateway Status](#check-gateway-status)
+### Check Gateway Status
 
 Make sure the scheduler is actually running:
 
@@ -262,7 +262,7 @@ hermes gateway install
 sudo hermes gateway install --system
 ```
 
-## [Going Further](#going-further)
+## Going Further
 
 You've built a working daily briefing bot. Here are some directions to explore next:
 

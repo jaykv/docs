@@ -2,7 +2,7 @@
 
 Using HermesSecrets
 
-# [Secrets](#secrets)
+# Secrets
 
 Hermes can pull API keys from external secret managers at process startup instead of storing them in `~/.hermes/.env`. The bootstrap token for the secret manager lives in `.env`; every other provider key (OpenAI, Anthropic, OpenRouter, etc.) can stay in the manager and rotate centrally.
 
@@ -12,7 +12,7 @@ Supported:
 - [1Password](/docs/user-guide/secrets/onepassword) — `op://` references via the official `op` CLI; service-account or desktop session auth.
 - [Command helper](/docs/user-guide/secrets/command) — any CLI vault (`keepassxc-cli`, `secret-tool`, `pass`, custom scripts) via a user-configured helper that prints `KEY=VALUE` lines.
 
-## [Multiple sources at once](#multiple-sources-at-once)
+## Multiple sources at once
 
 You can enable more than one secret source at the same time — for example a team Bitwarden project alongside a personal vault plugin. Sources compose per env var with a deterministic precedence ladder:
 
@@ -32,7 +32,7 @@ secrets:
 
 Every credential injected by a source is labelled with its origin — setup flows and `hermes model` show `(from Bitwarden)` next to detected keys so you always know where a value came from.
 
-## [Agents and shared vaults](#profiles-and-shared-vaults)
+## Agents and shared vaults
 
 Two orchestrator-level knobs make one shared vault safe across [agents](/docs/user-guide/profiles):
 
@@ -48,11 +48,11 @@ Both apply to every source — bundled and plugin — because they live in the o
 
 One more shared-vault caveat: when several agents share a single Bitwarden **machine account**, their gateways can start together and Bitwarden rate-limits the burst with `429 Too Many Requests`. Hermes treats that as transient: it retries after the delay the server suggests (up to two retries) and, if they are exhausted, falls back to the last successful fetch when one is cached — the plaintext disk cache by default (when `cache_ttl_seconds` is above 0), or, with `encrypted_cache.enabled: true`, the encrypted cache when it is younger than a positive `encrypted_cache.max_stale_seconds` (see the [Bitwarden page](/docs/user-guide/secrets/bitwarden)). With no usable cached copy the fetch still fails and the agent starts without those secrets. If bursts are frequent, stagger the gateway restarts (`hermes -p <profile> gateway restart`) or give each agent its own machine account.
 
-## [Secrets in child processes](#secrets-in-child-processes)
+## Secrets in child processes
 
 Terminal commands, `execute_code` sandboxes and [`no_agent` cron scripts](/docs/user-guide/features/cron#giving-a-script-a-credential) run with a sanitized environment: Hermes-managed credentials are stripped, and only variables you declare in `terminal.env_passthrough` (or a loaded skill's `required_environment_variables`) are forwarded. A declared variable is forwarded with the **owning agent's** value — from that agent's `.env` or its secret sources — even when the agent is served by a multi-agent gateway or the Desktop/dashboard backend and its secrets never entered the process environment. An agent's declared value never reaches another agent's children, and the launch agent's `.env` credentials are dropped from children that run for a served agent. Provider credentials cannot be declared; see [Security → Credential scoping](/docs/user-guide/security).
 
-## [Adding your own backend](#adding-your-own-backend)
+## Adding your own backend
 
 Third-party secret managers ship as standalone plugins, not core PRs. A backend subclasses `agent.secret_sources.base.SecretSource` (one required method: `fetch(cfg, home_path) -> FetchResult`) and registers via `ctx.register_secret_source(MySource())` in the plugin's `register(ctx)`. The orchestrator owns precedence, conflict handling, timeouts, and provenance — your source only fetches. Full guide with the contract rules, subprocess-safety helper, and conformance kit: [Building a Secret Source Plugin](/docs/developer-guide/secret-source-plugin).
 

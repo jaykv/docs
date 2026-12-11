@@ -2,11 +2,11 @@
 
 Developer GuideExtending
 
-# [Extending the CLI](#extending-the-cli)
+# Extending the CLI
 
 Hermes exposes protected extension hooks on `HermesCLI` so wrapper CLIs can add widgets, keybindings, and layout customizations without overriding the `run()` method or the TUI construction in `hermes_cli/cli_tui_mixin.py` (where these hooks are defined; `HermesCLI` in `cli.py` mixes it in). This keeps your extension decoupled from internal changes.
 
-## [Extension points](#extension-points)
+## Extension points
 
 There are five extension seams available:
 
@@ -20,7 +20,7 @@ There are five extension seams available:
 
 The first three are new protected hooks. The last two already existed.
 
-## [Quick start: a wrapper CLI](#quick-start-a-wrapper-cli)
+## Quick start: a wrapper CLI
 
 ```
 #!/usr/bin/env python3
@@ -77,9 +77,9 @@ source ./activate
 python my_cli.py
 ```
 
-## [Hook reference](#hook-reference)
+## Hook reference
 
-### [`_get_extra_tui_widgets()`](#_get_extra_tui_widgets)
+### `_get_extra_tui_widgets()`
 
 Returns a list of prompt\_toolkit widgets to insert into the TUI layout. Widgets appear **between the spacer and the status bar** — above the input area but below the main output.
 
@@ -103,7 +103,7 @@ def _get_extra_tui_widgets(self):
     ]
 ```
 
-### [`_register_extra_tui_keybindings(kb, *, input_area)`](#_register_extra_tui_keybindingskb--input_area)
+### `_register_extra_tui_keybindings(kb, *, input_area)`
 
 Called after Hermes registers its own keybindings and before the layout is built. Add your keybindings to `kb`.
 
@@ -132,7 +132,7 @@ def _register_extra_tui_keybindings(self, kb, *, input_area):
 
 **Avoid conflicts** with built-in keybindings: `Enter` (submit), `Escape Enter` (newline), `Ctrl-C` (interrupt), `Ctrl-D` (exit), `Tab` (auto-suggest accept). Function keys F2+ and Ctrl-combinations are generally safe.
 
-### [`_build_tui_layout_children(**widgets)`](#_build_tui_layout_childrenwidgets)
+### `_build_tui_layout_children(**widgets)`
 
 Override this only when you need full control over widget ordering. Most extensions should use `_get_extra_tui_widgets()` instead.
 
@@ -167,7 +167,7 @@ The default implementation returns (any `None` widgets are filtered out):
 ]
 ```
 
-## [Layout diagram](#layout-diagram)
+## Layout diagram
 
 The default layout from top to bottom:
 
@@ -180,7 +180,7 @@ The default layout from top to bottom:
 7. **Voice status** — recording indicator
 8. **Completions menu** — autocomplete suggestions
 
-## [Tips](#tips)
+## Tips
 
 - **Invalidate the display** after state changes: call `self._invalidate()` to trigger a prompt\_toolkit redraw.
 - **Access agent state**: `self.agent`, `self.model`, `self.conversation_history` are all available.

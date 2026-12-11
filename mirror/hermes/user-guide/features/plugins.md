@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Plugins](#plugins)
+# Plugins
 
 Hermes has a plugin system for adding custom tools, hooks, and integrations without modifying core code.
 
@@ -13,7 +13,7 @@ core tools that live in `tools/` and `tools/toolsets.py`.
 
 **→ [Build a Hermes Plugin](/docs/developer-guide/plugins)** — step-by-step guide with a complete working example.
 
-## [Quick overview](#quick-overview)
+## Quick overview
 
 Drop a directory into `~/.hermes/plugins/` with a `plugin.yaml` and Python code:
 
@@ -27,7 +27,7 @@ Drop a directory into `~/.hermes/plugins/` with a `plugin.yaml` and Python code:
 
 Start Hermes — your tools appear alongside built-in tools. The model can call them immediately.
 
-### [Minimal working example](#minimal-working-example)
+### Minimal working example
 
 Here is a complete plugin that adds a `hello_world` tool and logs every tool call via a hook.
 
@@ -90,13 +90,13 @@ Drop both files into `~/.hermes/plugins/hello-world/`, restart Hermes, and the m
 
 The model-facing tool description belongs in `schema["description"]`. The optional `ctx.register_tool(description=...)` value is separate `ToolEntry` registry metadata: when omitted, it defaults to the schema description, but Hermes does not copy it back into a schema that lacks `description`. Prefer defining the text once in the schema. If you provide both values, keep them synchronized; the model sees the schema value.
 
-### [Project-local plugins (`./.hermes/plugins/`)](#project-local-plugins)
+### Project-local plugins (`./.hermes/plugins/`)
 
 The gateway does not load project-local plugins. Every Hermes session (`hermes`, `hermes --tui`, the Desktop app, messaging and cron) runs in the one gateway, which discovers plugins once for the whole process and never from the folder you started a session in. Setting `HERMES_ENABLE_PROJECT_PLUGINS=true` therefore has no effect on sessions: when a CLI or TUI session on the gateway's machine starts with it set in a folder whose `./.hermes/plugins/` has plugins, Hermes shows a warning at the start of that session and writes the same line to `gateway.log`.
 
 To use a plugin, install it as a user plugin (`~/.hermes/plugins/` or `hermes plugins install`) and enable it with `hermes plugins enable <name>`.
 
-## [What plugins can do](#what-plugins-can-do)
+## What plugins can do
 
 Every `ctx.*` API below is available inside a plugin's `register(ctx)` function.
 
@@ -139,7 +139,7 @@ The classic CLI waits for the reply for as long as the handler runs. Ctrl+C stop
 
 See [Register slash commands](/docs/developer-guide/plugins#register-slash-commands).
 
-## [Plugin discovery](#plugin-discovery)
+## Plugin discovery
 
 | Source | Path | Use case |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ See [Register slash commands](/docs/developer-guide/plugins#register-slash-comma
 
 Later sources override earlier ones on name collision, so a user plugin with the same name as a bundled plugin replaces it.
 
-### [Plugin sub-categories](#plugin-sub-categories)
+### Plugin sub-categories
 
 Within each source, Hermes also recognizes sub-category directories that route plugins to specialized discovery systems:
 
@@ -167,7 +167,7 @@ Within each source, Hermes also recognizes sub-category directories that route p
 
 User plugins at `~/.hermes/plugins/model-providers/<name>/` override bundled model providers of the same name (last-writer-wins in `register_provider()`), so you can replace a built-in provider profile without any repo edits. Memory providers resolve the other way round: for `~/.hermes/plugins/memory/<name>/` the **bundled** provider wins on a name collision (bundled, then user, then project, then entry points; first seen wins), so a user memory provider needs its own unique name.
 
-## [Plugins are opt-in (with a few exceptions)](#plugins-are-opt-in-with-a-few-exceptions)
+## Plugins are opt-in (with a few exceptions)
 
 **General plugins and user-installed backends are disabled by default** — discovery finds them (so they show up in `hermes plugins` and `/plugins`), but nothing with hooks or tools loads until you add the plugin's name to `plugins.enabled` in `~/.hermes/config.yaml`. This stops third-party code from running without your explicit consent.
 
@@ -245,7 +245,7 @@ can confirm everyone is running the same commit. `hermes plugins list` prints
 the pin in its Source column (`git pinned@<sha8>`). Pins work for private
 repositories too, through the same stored credentials described below.
 
-### [Installing from a private repository](#installing-from-a-private-repository)
+### Installing from a private repository
 
 `hermes plugins install` clones non-interactively (it never prompts for a
 username or password), so a private repo needs a credential Hermes can find on
@@ -270,7 +270,7 @@ installs from git, and agent distributions fetched from a git URL.
 (under **API Connectivity**) and, when GitHub rejects it, names the variable and the
 `.env` file that carries the expired token so you can remove or replace it.
 
-### [What the allow-list does NOT gate](#what-the-allow-list-does-not-gate)
+### What the allow-list does NOT gate
 
 Several categories of plugin bypass `plugins.enabled` — they're part of Hermes' built-in surface and would break basic functionality if gated off by default:
 
@@ -286,7 +286,7 @@ Several categories of plugin bypass `plugins.enabled` — they're part of Hermes
 
 In short: **bundled "always-works" infrastructure loads automatically; third-party general plugins are opt-in.** The `plugins.enabled` allow-list is the gate specifically for arbitrary code a user drops into `~/.hermes/plugins/`.
 
-### [Approval transports](#approval-transports)
+### Approval transports
 
 An approval transport changes **where a human sees and answers** an existing
 Hermes tool-approval request. It does not decide whether a command needs
@@ -340,11 +340,11 @@ intentionally **no plugin approval policy, auto-allow callback, or required
 may use the plugin capability-consent model, but transport selection does not
 grant it.
 
-### [Migration for existing users](#migration-for-existing-users)
+### Migration for existing users
 
 When you upgrade to a version of Hermes that has opt-in plugins (config schema v21+), any user plugins already installed under `~/.hermes/plugins/` that weren't already in `plugins.disabled` are **automatically grandfathered** into `plugins.enabled`. Your existing setup keeps working. Bundled standalone plugins are NOT grandfathered — even existing users have to opt in explicitly. (Bundled platform/backend plugins never needed grandfathering because they were never gated.)
 
-## [Available hooks](#available-hooks)
+## Available hooks
 
 Plugins can register the 51 lifecycle events currently accepted by `hermes_cli.plugins.VALID_HOOKS`. The **[Event Hooks catalog](/docs/user-guide/features/hooks#shipped-plugin-hook-catalog)** is canonical for exact timing, return handling, payload fields, and privacy notes.
 
@@ -356,7 +356,7 @@ Plugins can register the 51 lifecycle events currently accepted by `hermes_cli.p
 
 These categories describe current behavior rather than defining future naming rules. Plugin middleware remains a separate registry/surface.
 
-## [Plugin types](#plugin-types)
+## Plugin types
 
 Hermes has four kinds of plugins:
 
@@ -369,7 +369,7 @@ Hermes has four kinds of plugins:
 
 Memory providers and context engines are **provider plugins** — only one of each type can be active at a time. Model providers are also plugins, but many load simultaneously; the user picks one at a time via `--provider` or `config.yaml`. General plugins can be enabled in any combination.
 
-## [Pluggable interfaces — where to go for each](#pluggable-interfaces--where-to-go-for-each)
+## Pluggable interfaces — where to go for each
 
 The table above shows the four plugin categories, but within "General plugins" the `PluginContext` exposes several distinct extension points — and Hermes also accepts extensions outside the Python plugin system (config-driven backends, shell-hooked commands, external servers, etc.). Use this table to find the right doc for what you want to build:
 
@@ -399,7 +399,7 @@ note
 
 Not everything is a Python plugin. Some extension surfaces intentionally use **config-driven shell commands** (TTS, STT, shell hooks) so any CLI you already have becomes a plugin without writing Python. Others are **external servers** (MCP) the agent connects to and auto-registers tools from. And some are **drop-in directories** (gateway hooks) with their own manifest format. Pick the right surface for the integration style that fits your use case; the authoring guides in the table above each cover placeholders, discovery, and examples.
 
-## [NixOS declarative plugins](#nixos-declarative-plugins)
+## NixOS declarative plugins
 
 On NixOS, plugins can be installed declaratively via the module options — no `hermes plugins install` needed. See the **[Nix Setup guide](/docs/getting-started/nix-setup#plugins)** for full details.
 
@@ -416,7 +416,7 @@ services.hermes-agent = {
 
 Declarative plugins are symlinked with a `nix-managed-` prefix — they coexist with manually installed plugins and are cleaned up automatically when removed from the Nix config.
 
-## [Managing plugins](#managing-plugins)
+## Managing plugins
 
 ```
 hermes plugins                               # unified interactive UI
@@ -446,7 +446,7 @@ hermes plugins adopt my-plugin               # track a self-cloned plugin dir (r
 hermes plugins trust-update-url my-plugin    # confirm a changed update_url after review
 ```
 
-### [Update checks and provenance](#update-checks-and-provenance)
+### Update checks and provenance
 
 Hermes records Git install source and revision in `.install-metadata.json`.
 Unpinned tracked installs compare the saved source's remote HEAD, or a matching
@@ -522,7 +522,7 @@ If a manifest changes or introduces `update_url`, Hermes refuses the new address
 until you approve it with `hermes plugins trust-update-url NAME`. This is a
 feed-source check, not a sandbox against already trusted plugin code.
 
-### [Dependency preparation and preservation](#dependency-preparation-and-preservation)
+### Dependency preparation and preservation
 
 Python dependency installation has a separate consent/admission step.
 `plugins install --enable` does not bypass that step. A declined or
@@ -547,7 +547,7 @@ wrapper files and external sidecar links. Explicit plugin updates or removals
 can change those files. See [Package management](/docs/reference/package-management)
 and the [plugin authoring guide](/docs/developer-guide/plugins#lazy-install-optional-python-dependencies).
 
-### [One-click install links (Desktop)](#one-click-install-links-desktop)
+### One-click install links (Desktop)
 
 Hermes Desktop registers the `hermes://` URL scheme, so a website, README, or
 chat message can link straight to a plugin install:
@@ -594,7 +594,7 @@ Websites need no SDK — a normal anchor works:
 MCP servers have the equivalent link form — see
 [Add to Hermes link](/docs/reference/mcp-config-reference#add-to-hermes-link).
 
-### [Plugin capabilities and consent](#plugin-capabilities-and-consent)
+### Plugin capabilities and consent
 
 Plugins can declare the privileged host surfaces they want in their
 `plugin.yaml`:
@@ -663,7 +663,7 @@ Granting a capability is a statement of trust in the plugin author — it is
 not a code audit, and Hermes has not reviewed the plugin's code. Only install
 plugins from sources you trust.
 
-### [Platform actions](#platform-actions)
+### Platform actions
 
 `ctx.platform_actions` gives a plugin a minimal, capability-gated verb set for
 acting on connected chat platforms through the live gateway adapter registry —
@@ -710,7 +710,7 @@ surface — per the #64176 round-2 design correction it requires its own
 capability (`gateway.raw_events`) with a "no stability guarantee" label and a
 separate design, and has not shipped.
 
-### [Discovering plugins — the Hermes plugin catalog](#discovering-plugins--the-hermes-plugin-catalog)
+### Discovering plugins — the Hermes plugin catalog
 
 `hermes plugins search <term>` searches the **Hermes plugin catalog** — the
 curated, SHA-pinned catalog maintained in the hermes-agent repository
@@ -746,7 +746,7 @@ through the normal consent flow (plugins install disabled by default,
 enabling is an explicit step, and tool-override rights require a separate
 grant). Review a plugin's source before enabling it.
 
-### [Plugin packs](#plugin-packs)
+### Plugin packs
 
 A **plugin pack** is a declarative, shareable YAML file (`hermes-pack.yaml`)
 that pins a set of plugins — like sharing a modpack. Installing a pack fans
@@ -813,7 +813,7 @@ The `skills:` list is parsed and displayed at install time but not yet
 auto-installed — install those manually for now (`hermes skills`). Wiring
 skill-hub ids into pack install is a documented follow-up seam.
 
-### [Install-time security scanning](#install-time-security-scanning)
+### Install-time security scanning
 
 Every `hermes plugins install` and `hermes plugins update` runs a static
 security scan over the plugin tree before it is activated (inspired by
@@ -897,7 +897,7 @@ plugins:
   scan_on_install: false
 ```
 
-### [Running plugins out of process (`plugins.isolation`)](#running-plugins-out-of-process-pluginsisolation)
+### Running plugins out of process (`plugins.isolation`)
 
 By default third-party Python plugins are imported into the Hermes process, as they always have been.
 Setting `plugins.isolation: host` moves them into a **plugin host**: one separate Python process per
@@ -967,7 +967,7 @@ reach the operator's files.
 and, if not, why. Across the plugin catalog at the time of writing, 299 of 348 entries run in the host
 unchanged.
 
-### [Interactive UI](#interactive-ui)
+### Interactive UI
 
 Running `hermes plugins` with no arguments opens a composite interactive screen:
 
@@ -999,7 +999,7 @@ context:
   engine: "compressor"    # default built-in compressor
 ```
 
-### [Enabled vs. disabled vs. neither](#enabled-vs-disabled-vs-neither)
+### Enabled vs. disabled vs. neither
 
 Plugins occupy one of three states:
 
@@ -1013,7 +1013,7 @@ The default for a newly-installed or bundled plugin is `not enabled`. `hermes pl
 
 In a running session, `/plugins` shows which plugins are currently loaded.
 
-## [Posting a live message](#posting-a-live-message)
+## Posting a live message
 
 A plugin can post one message into the conversation it is working for and update that same message
 later, on any channel, with no per-platform code. Use it for live progress (a checklist while a long
@@ -1066,7 +1066,7 @@ because the message can only reach the conversation that already invoked the plu
 `ctx.post_message` is not available to plugins running in the out-of-process plugin host
 (`plugins.isolation: host`): the handle is bound to the gateway's event loop and live adapter.
 
-## [Posting a card](#posting-a-card)
+## Posting a card
 
 Experimental
 
@@ -1150,7 +1150,7 @@ screen. It is separate from `allow_gateway_injection` because a card runs no mod
 nothing to a platform, and puts no plugin-authored text in front of the model or a memory provider: the
 model is told a card was posted, never its text.
 
-## [Injecting Messages](#injecting-messages)
+## Injecting Messages
 
 Plugins can inject messages into a CLI conversation, a known gateway session, or a new gateway session in a given chat using `ctx.inject_message()`:
 
@@ -1239,7 +1239,7 @@ note
 
 This plugin API does not expose a public HTTP endpoint or CLI command for external processes. The plugin must already know the target gateway `session_key`, for example from its own trusted configuration or previously retained session state.
 
-## [Plugin code inside the gateway](#plugin-code-inside-the-gateway)
+## Plugin code inside the gateway
 
 Hooks, tools and injected turns of every chat and every local session (CLI, TUI, Desktop) run in the one gateway process, not in the client you launched. Some process-level habits from the classic CLI do not carry over:
 
@@ -1256,7 +1256,7 @@ Hooks, tools and injected turns of every chat and every local session (CLI, TUI,
 
 In the classic CLI process itself (for example a plugin slash command), `ctx.session_cwd()` is the launch directory and `ctx.session_surface()` is `"cli"`.
 
-## [A plugin with its own chat client](#a-plugin-with-its-own-chat-client)
+## A plugin with its own chat client
 
 A plugin can add a command (`hermes <name>`, through `ctx.register_cli_command`) that starts its own chat frontend. The frontend attaches to the agent's shared gateway with `hermes gateway attach --json` (see [Programmatic integration](/docs/developer-guide/programmatic-integration)).
 
@@ -1321,7 +1321,7 @@ def register(ctx):
     ctx.register_cli_command("my-client", "Chat in my client", _arguments, _run_chat)
 ```
 
-### [`-w`: run the session in a fresh worktree](#-w-run-the-session-in-a-fresh-worktree)
+### `-w`: run the session in a fresh worktree
 
 The same launcher can offer `-w` the way `hermes --tui -w` does. It calls three functions from `hermes_cli.session_worktree`:
 
@@ -1350,7 +1350,7 @@ finally:
         finish(info, session_id, ask=code == 0)
 ```
 
-## [Calling MCP servers from plugins](#calling-mcp-servers-from-plugins)
+## Calling MCP servers from plugins
 
 `ctx.call_mcp()` lets a plugin call a tool on one of the user's configured MCP servers — synchronously, from any hook or tool handler — routing through Hermes' existing native MCP client (same connections, trust-tier gates, circuit breaker, and reconnect logic as model-invoked MCP tools; never a parallel client).
 
@@ -1371,7 +1371,7 @@ else:
 
 Returns a stable envelope: `{"ok": True, "result": ...}` (plus `structuredContent` when the server provides it) or `{"ok": False, "error": "..."}`. Results over ~64 KB are truncated and flagged with `"truncated": True`.
 
-### [Security: default-off, per-server allowlist](#security-default-off-per-server-allowlist)
+### Security: default-off, per-server allowlist
 
 A plugin has **no MCP access by default**. The operator must grant each server explicitly in `config.yaml`:
 

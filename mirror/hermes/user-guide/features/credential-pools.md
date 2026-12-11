@@ -2,7 +2,7 @@
 
 Integrations
 
-# [Credential Pools](#credential-pools)
+# Credential Pools
 
 Credential pools let you register multiple API keys or OAuth tokens for the same provider. When one key hits a rate limit or billing quota, Hermes automatically rotates to the next healthy key — keeping your session alive without switching providers.
 
@@ -16,7 +16,7 @@ tip
 
 Credential pools are mainly for API-key providers (OpenRouter, Anthropic). A single [Nous Portal](/docs/integrations/nous-portal) OAuth covers 300+ models, so most users don't need a pool when on Portal.
 
-## [How It Works](#how-it-works)
+## How It Works
 
 ```
 Your request
@@ -45,7 +45,7 @@ Your request
   → Success → continue normally
 ```
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 If you already have an API key set in `.env`, Hermes auto-discovers it as a 1-key pool. To benefit from pooling, add more keys:
 
@@ -87,7 +87,7 @@ The `←` marks the currently selected credential. `id=` is the entry id accepte
 `hermes auth remove <provider> <target>` when a label is ambiguous, and `priority=` is
 the order the pool tries credentials in under the `fill_first` strategy.
 
-## [Interactive Management](#interactive-management)
+## Interactive Management
 
 Run `hermes auth` with no subcommand for an interactive wizard:
 
@@ -117,7 +117,7 @@ Type [1/2]:
 
 Each `hermes auth add openai-codex` login becomes its own pool entry, but only **different** OpenAI accounts rotate independently: two logins of the same account share one token family upstream, so OpenAI revokes the older one and the second entry adds no quota. Hermes warns at add time (`warning: this login is the same OpenAI account as openai-codex credential #N`) — log into a different account, or keep just one.
 
-## [CLI Commands](#cli-commands)
+## CLI Commands
 
 | Command | Description |
 | --- | --- |
@@ -141,7 +141,7 @@ cooldowns are preserved. Reauthenticate with `hermes auth add nous --type oauth`
 to update the singleton; this does not refresh an independent account. Other
 providers retain their existing source-specific refresh support.
 
-## [Rotation Strategies](#rotation-strategies)
+## Rotation Strategies
 
 Priority positions are zero-based and clamp to the pool's ends; displayed targets
 are one-based indices, entry IDs, or unambiguous exact labels. An all-digit
@@ -177,7 +177,7 @@ credential_pool_strategies:
 | `least_used` | Always pick the key with the lowest request count |
 | `random` | Random selection among healthy keys |
 
-### [Demoting a healthy credential](#demoting-a-healthy-credential)
+### Demoting a healthy credential
 
 The pool only benches a credential *after* the provider rejects it (429/402/401). To keep a
 credential you are actively using elsewhere — for example a Codex login whose weekly window
@@ -198,7 +198,7 @@ credential ahead of it is benched.
 Sessions that already hold a credential keep it until they rotate; new sessions (and the next
 gateway start) follow the new order.
 
-## [Error Recovery](#error-recovery)
+## Error Recovery
 
 The pool handles different errors differently:
 
@@ -210,7 +210,7 @@ The pool handles different errors differently:
 | **400 Codex model entitlement** (`The '<model>' model is not supported when using Codex with a ChatGPT account.`) | Bench this key for the rejected model only and rotate to the next key; other models keep using the key. Other 400s never rotate | Until `hermes auth reset` or a re-login with a new token (per model; an entitlement is a plan property, not a window). A caller that names no model still sees the key as available |
 | **All keys exhausted** | Fall through to `fallback_model` if configured | — |
 
-### [How long a rate-limited key sits out](#how-long-a-rate-limited-key-sits-out)
+### How long a rate-limited key sits out
 
 Every rate limit that benches a key is sorted into one of three kinds, from the response itself
 (headers, body fields and the error text), and the kind is saved with the cooldown in `auth.json` so
@@ -272,11 +272,11 @@ the remaining cooldown (or the `hermes auth add <provider>` re-login for a dead 
 "No inference provider is configured yet" wizard is offered only when the resolver finds nothing
 configured at all.
 
-## [Agent-CLI providers (several logins in one agent)](#agent-cli-providers-several-logins-in-one-profile)
+## Agent-CLI providers (several logins in one agent)
 
 A provider plugin that runs an agent CLI (for example the Claude Subscription DirectSDK plugin, which runs Claude Code) can pool that CLI's logins the same way: `hermes auth add <provider>` stores one row per login (the plugin decides what a row is: a CLI config directory, or a long-lived token), and every request, auxiliary call and rotation hands the selected row to the CLI. A usage-limit error benches that login until its reset time and the next request uses the next login; a signed-out login shows as `signed out (left rotation; sign in again)` in `hermes auth list` and is skipped. `credential_pool_strategies` applies to them like any pool: the pick moves on each runtime resolution, not each turn (a chat keeps the login it started on until that login is benched; a one-shot run can resolve more than once), and every resolution is saved, so `least_used` and `round_robin` balance across sessions, one-shot runs and processes. Keep the default `fill_first` for these: every switch to another account starts with a cold prompt cache there. When every login is cooling down or signed out, the turn is refused with the soonest reset instead of running the CLI on its default login; an auxiliary task (titles, compression) with a `fallback_chain` uses that backup instead. A signed-out login stays in the pool (it is not pruned after a day like a dead API key), so the profile keeps refusing until you sign it in again or `hermes auth remove` it. These logins belong to the profile that added them: unlike API keys, a named profile never falls back to the root profile's rows, so its own login (and the plugin's profile-isolation setting) still applies.
 
-## [Custom Endpoint Pools](#custom-endpoint-pools)
+## Custom Endpoint Pools
 
 Custom OpenAI-compatible endpoints (Together.ai, RunPod, local servers) get their own pools, keyed by the endpoint name from the `providers:` dict in config.yaml (or the legacy `custom_providers` list, which is auto-migrated).
 
@@ -308,7 +308,7 @@ A custom endpoint named like a built-in provider (`OpenRouter`, `zai`) doesn't t
 
 A key added for a custom endpoint (`hermes auth add`, or the dashboard's credential pool) records the endpoint address it was entered for, and is only ever sent to that origin (scheme, host and port). If you change the endpoint's address, its pooled keys stay behind: the Desktop and dashboard editors ask for the new address's key (or an explicit blank for none) rather than reuse them. Keys added before addresses were recorded are bound to the endpoint's address the first time they are used. A built-in provider's keys (for example `DEEPSEEK_API_KEY` for a `providers.deepseek` entry) serve the entry only on that provider's own address, unless the entry names the variable as its `key_env` (for example `key_env: DEEPSEEK_API_KEY`); Hermes logs one warning per entry when it withholds them. This also covers a delegated subagent (`delegation.provider: deepseek`) and auxiliary tasks on that entry. A key added to a built-in provider's pool without an address belongs to that provider's own address, never to a same-named entry's. An origin is scheme, host and port only: two endpoints on the same host that differ only by path (`https://gw.example/tenantA/v1` and `https://gw.example/tenantB/v1`) count as one origin, so their pooled keys can serve each other.
 
-## [Auto-Discovery](#auto-discovery)
+## Auto-Discovery
 
 Hermes automatically discovers credentials from multiple sources and seeds the pool on startup:
 
@@ -324,7 +324,7 @@ Hermes automatically discovers credentials from multiple sources and seeds the p
 
 Auto-seeded entries are updated on each pool load — if you remove an env var, its pool entry is automatically pruned. Manual entries (added via `hermes auth add`) are never auto-pruned.
 
-### [Several keys from the environment](#several-keys-from-the-environment)
+### Several keys from the environment
 
 Want more than one key for a provider without storing any of them in `auth.json`? Number them. Next to `NVIDIA_API_KEY` set `NVIDIA_API_KEY_2`, `NVIDIA_API_KEY_3`, … in your shell, `.env`, or secret manager (Bitwarden Secrets, Vault, …) and each becomes its own pool entry on the next load — no command, no config. Discovery stops at the first missing number, so a stray `_5` with no `_4` is ignored. Combine with `credential_pool_strategies` to rotate them:
 
@@ -335,7 +335,7 @@ credential_pool_strategies:
 
 Borrowed runtime secrets (for example env vars, Bitwarden/Vault/keyring/systemd references, and custom config values) are reference-only at the `auth.json` boundary. Hermes can use the resolved value in memory for the current run, but it persists only metadata such as the source ref, label, status, request counters, and a non-reversible fingerprint. Manual entries and Hermes-owned OAuth/device-code state keep the durable tokens they need to refresh.
 
-## [Delegation & Subagent Sharing](#delegation--subagent-sharing)
+## Delegation & Subagent Sharing
 
 When the agent spawns subagents via `delegate_task`, the parent's credential pool is automatically shared with children:
 
@@ -345,13 +345,13 @@ When the agent spawns subagents via `delegate_task`, the parent's credential poo
 
 This means subagents benefit from the same rate-limit resilience as the parent, with no extra configuration needed. Per-task credential leasing ensures children don't conflict with each other when rotating keys concurrently.
 
-## [Thread Safety](#thread-safety)
+## Thread Safety
 
 The credential pool uses a threading lock for all state mutations (`select()`, `mark_exhausted_and_rotate()`, `try_refresh_current()`, `mark_used()`). This ensures safe concurrent access when the gateway handles multiple chat sessions simultaneously.
 
 Across processes (many subagents, a gateway plus a CLI, cron jobs), OAuth refreshes are serialized through a file lock on `auth.json`. When one shared OAuth grant expires under many concurrent processes, exactly one process performs the refresh; the others detect that the on-disk token no longer matches the one that failed and adopt it instead of rotating the single-use refresh token again. A process that loses the lock race keeps its entry healthy and retries — lock contention is never recorded as a credential failure. A session or process still holding an older copy of the pool never writes that copy's tokens back over a pair another one rotated since; it keeps the newer pair on disk and adopts it.
 
-## [Architecture](#architecture)
+## Architecture
 
 For the full data flow diagram, see [`docs/credential-pool-flow.excalidraw`](https://excalidraw.com/#json=2Ycqhqpi6f12E_3ITyiwh,c7u9jSt5BwrmiVzHGbm87g) in the repository.
 
@@ -362,7 +362,7 @@ The credential pool integrates at the provider resolution layer:
 3. **`hermes_cli/runtime_provider.py`** — Pool-aware credential resolution
 4. **`agent/turn_api_error.py`** — Error recovery: 429/402/401 → pool rotation → fallback
 
-## [Storage](#storage)
+## Storage
 
 Pool state is stored in `~/.hermes/auth.json` under the `credential_pool` key:
 

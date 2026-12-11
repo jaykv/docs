@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Microsoft Foundry](#microsoft-foundry)
+# Microsoft Foundry
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -15,13 +15,13 @@ Hermes Agent's `azure-foundry` provider supports Microsoft Foundry (formerly Azu
 
 The setup wizard probes your endpoint and auto-detects which transport it uses, which deployments are available, and each model's context length.
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - A Microsoft Foundry or Azure OpenAI resource with at least one deployment
 - The deployment's endpoint URL
 - **Either** an API key (from the Azure Portal under "Keys and Endpoint") **or** the **Azure AI User** RBAC role on the Foundry resource if you plan to use Microsoft Entra ID (the keyless path Microsoft recommends). Some tenants may show the role as **Foundry User** during Microsoft's rename rollout.
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 hermes model
@@ -45,7 +45,7 @@ The wizard will:
 
 Context length for the chosen model is resolved via Hermes' standard metadata chain (`models.dev`, provider metadata, and hardcoded family fallbacks) and stored in `config.yaml` so the model can size its own context window correctly.
 
-## [Microsoft Entra ID (keyless, RBAC) — recommended](#microsoft-entra-id-keyless-rbac--recommended)
+## Microsoft Entra ID (keyless, RBAC) — recommended
 
 Microsoft recommends [keyless authentication with Microsoft Entra ID](https://learn.microsoft.com/azure/ai-foundry/foundry-models/how-to/configure-entra-id) for production Foundry workloads. Hermes supports Entra ID for **both** API surfaces:
 
@@ -57,7 +57,7 @@ Foundry's RBAC is per-resource (`Azure AI User` grants both surfaces; some tenan
 - OpenAI-style uses the OpenAI Python SDK's native callable `api_key=` contract — the SDK mints a fresh JWT per request automatically.
 - Anthropic-style uses an `httpx.Client` with a request event hook installed by `agent.azure_identity_adapter.build_bearer_http_client`, because the Anthropic SDK does not accept callable `auth_token` natively. The hook rewrites `Authorization: Bearer <fresh-jwt>` per outbound request. Same Microsoft RBAC, same Foundry scope — the SDK contract is the only difference.
 
-### [Why use Entra ID?](#why-use-entra-id)
+### Why use Entra ID?
 
 - No long-lived API keys to rotate or revoke.
 - RBAC-driven access — grant or remove `Azure AI User` on the Foundry resource, no config rewrite needed.
@@ -65,7 +65,7 @@ Foundry's RBAC is per-resource (`Azure AI User` grants both surfaces; some tenan
 - Single auth surface for Azure VMs, AKS pods, App Service, Functions, Container Apps, and Foundry Agent Service via managed identity.
 - Workload identity and service-principal flows for CI/CD pipelines.
 
-### [One-time setup (Azure side)](#one-time-setup-azure-side)
+### One-time setup (Azure side)
 
 1. In the Azure Portal, open your Foundry resource → **Access control (IAM)** → **Add → Add role assignment**.
 2. Pick the **Azure AI User** role (or **Foundry User** if your tenant has the renamed role).
@@ -85,7 +85,7 @@ az role assignment create \
   --scope <foundry-resource-id>
 ```
 
-### [One-time setup (Hermes side)](#one-time-setup-hermes-side)
+### One-time setup (Hermes side)
 
 ```
 hermes model
@@ -106,7 +106,7 @@ The wizard runs a bounded preflight probe (10 s timeout). On failure it offers t
 python -c "import pm; pm.sync_venv(['azure-identity'], explicit=True)"
 ```
 
-### [Configuration written to `config.yaml`](#configuration-written-to-configyaml)
+### Configuration written to `config.yaml`
 
 ```
 model:
@@ -128,7 +128,7 @@ Everything else (tenant, service principal secret, federated token file, soverei
 
 No secrets land in `~/.hermes/.env` for Entra mode — `azure-identity` caches tokens in-process (and where available, in your OS keychain / `~/.IdentityService`).
 
-### [Credential resolution order](#credential-resolution-order)
+### Credential resolution order
 
 `azure-identity`'s `DefaultAzureCredential` walks this chain on each token request, stopping at the first credential that returns a token:
 
@@ -145,7 +145,7 @@ Interactive browser credential is excluded by default for unattended Hermes runs
 
 **Multiplexed agents (`gateway.multiplex_profiles: true`):** every source in that chain resolves from the *process* — the launch agent's `AZURE_*`, its `az login` session, the host's managed identity. A served agent that sets no `AZURE_*` of its own is therefore refused instead of borrowing the launch identity (the same rule the Vertex adapter applies to Application Default Credentials). Give each agent its own `AZURE_TENANT_ID` + `AZURE_CLIENT_ID` + `AZURE_CLIENT_SECRET` (or `AZURE_FEDERATED_TOKEN_FILE`) in its `.env`; `AZURE_CLIENT_ID` alone opts that agent into the host's user-assigned managed identity. Single-agent runs (`hermes`, `hermes -p beta`) keep the full chain.
 
-### [Deployment patterns](#deployment-patterns)
+### Deployment patterns
 
 **Local development:**
 
@@ -179,11 +179,11 @@ hermes         # uses your az login token
 
 - Set `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` in the runner env.
 
-#### [Sovereign clouds (Government, China)](#sovereign-clouds-government-china)
+#### Sovereign clouds (Government, China)
 
 Export `AZURE_AUTHORITY_HOST` (e.g. `https://login.microsoftonline.us` for Azure Government, `https://login.partner.microsoftonline.cn` for Azure China). `azure-identity` reads it directly.
 
-### [Health checks](#health-checks)
+### Health checks
 
 `hermes doctor` runs a 10 s probe against `DefaultAzureCredential` when `model.auth_mode: entra_id`, reporting which inner credential won (env vars present, managed identity endpoint reachable, etc.).
 
@@ -198,13 +198,13 @@ azure-foundry (Microsoft Entra ID):
 
 Auxiliary tasks that follow the main model (`provider: auto` — session titles, context compression, smart approval) reuse the main session's Entra token provider instead of re-authenticating; a `--api-key` string on the CLI still overrides it for one-off testing.
 
-### [Limitations](#limitations)
+### Limitations
 
 - **Anthropic-style endpoints use an httpx event hook.** The Anthropic Python SDK does not accept a callable `auth_token` natively (≤ 0.86.0). Hermes installs a request event hook on a custom `httpx.Client` that mints a fresh JWT per outbound request and rewrites `Authorization: Bearer <jwt>`. This is functionally equivalent to the OpenAI SDK's native `Callable[[], str]` contract but adds one indirection layer. If the Anthropic SDK adds first-class callable-auth support in a future release, Hermes will switch to it transparently.
 - **Batch jobs and `multiprocessing.Pool`.** The Entra token provider is a closure that cannot be pickled across process boundaries. `batch_runner.py` automatically drops the callable from the worker config and lets each worker process rebuild its own provider from `config.yaml` — no user action required, but each worker pays one chain walk at startup.
 - **No bearer JWT persistence in `auth.json`.** Hermes does not duplicate `azure-identity`'s internal token cache; cold starts walk the credential chain on first inference.
 
-## [Configuration (written to `config.yaml`)](#configuration-written-to-configyaml-1)
+## Configuration (written to `config.yaml`)
 
 After running the wizard you'll see something like this:
 
@@ -223,7 +223,7 @@ And in `~/.hermes/.env`:
 AZURE_FOUNDRY_API_KEY=<your-azure-key>
 ```
 
-## [OpenAI-style endpoints (GPT, Llama, etc.)](#openai-style-endpoints-gpt-llama-etc)
+## OpenAI-style endpoints (GPT, Llama, etc.)
 
 Azure OpenAI's v1 GA endpoint accepts the standard `openai` Python client with minimal changes:
 
@@ -242,7 +242,7 @@ Important behaviour:
 - **`max_completion_tokens` is used automatically.** Azure OpenAI (like direct OpenAI) requires `max_completion_tokens` for gpt-4o, o-series, and gpt-5.x models. Hermes sends the right parameter based on the endpoint.
 - **Pre-v1 endpoints that require `api-version`.** If you have a legacy base URL like `https://<resource>.openai.azure.com/openai?api-version=2025-04-01-preview`, Hermes extracts the query string and forwards it via `default_query` on every request (the OpenAI SDK otherwise drops it when joining paths).
 
-## [Anthropic-style endpoints (Claude via Microsoft Foundry)](#anthropic-style-endpoints-claude-via-microsoft-foundry)
+## Anthropic-style endpoints (Claude via Microsoft Foundry)
 
 For Claude deployments, use the Anthropic-style route:
 
@@ -263,7 +263,7 @@ Important behaviour:
 - **OAuth token refresh is disabled.** Azure deployments use static API keys. The `~/.claude/.credentials.json` OAuth token refresh loop that applies to Anthropic Console is explicitly skipped for Azure endpoints to prevent the Claude Code OAuth token from overwriting your Azure key mid-session.
 - **`hermes doctor` probes the same route.** The `/anthropic` route has no `GET /models`, so the connectivity check sends a one-token `POST /v1/messages` with the same Bearer auth and `api-version` query the runtime uses; a 200 (or a 400 from the Messages API) reports the endpoint as healthy, 401/403 as an auth problem.
 
-## [Alternative: `provider: anthropic` + Azure base URL](#alternative-provider-anthropic--azure-base-url)
+## Alternative: `provider: anthropic` + Azure base URL
 
 If you already have `provider: anthropic` configured and just want to point it at Microsoft Foundry for Claude, you can skip the `azure-foundry` provider entirely:
 
@@ -281,7 +281,7 @@ Hermes never sends the Claude Code OAuth token to an `azure.com` host, from the 
 
 `key_env` is the canonical snake\_case field name; `api_key_env` (and the camelCase `keyEnv` / `apiKeyEnv`) are accepted as aliases. If both `key_env` and `AZURE_ANTHROPIC_KEY`/`ANTHROPIC_API_KEY` are set, the `key_env`-named env var wins.
 
-## [Model discovery](#model-discovery)
+## Model discovery
 
 Azure does **not** expose a pure-API-key endpoint to list your *deployed* model deployments. Deployment enumeration requires Azure Resource Manager authentication (`az cognitiveservices account deployment list`) with an Azure AD principal, not the inference API key.
 
@@ -306,7 +306,7 @@ providers:
 
 The runtime picker resolves the endpoint from `model.base_url` while Azure Foundry is the active provider; set `AZURE_FOUNDRY_BASE_URL` as well if you want the row to stay populated after switching to another provider.
 
-## [Environment variables](#environment-variables)
+## Environment variables
 
 | Variable | Purpose |
 | --- | --- |
@@ -323,7 +323,7 @@ The runtime picker resolves the endpoint from `model.base_url` while Azure Found
 
 The Azure SDK reads the `AZURE_*` env vars directly. Hermes never inspects them other than to report which sources are present in `hermes doctor` output.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 **401 Unauthorized on gpt-5.x deployments.**
 Azure serves gpt-5.x on `/chat/completions`, not `/responses`. Hermes handles this automatically when the URL contains `openai.azure.com`, but if you see a 401 with an `Invalid API key` body, check that `api_mode` in your `config.yaml` is `chat_completions`.
@@ -356,7 +356,7 @@ The 10 s preflight is a soft check. Choose "Save anyway and validate later" and 
 **401 on Anthropic-style endpoint with Entra ID.**
 Verify the same `Azure AI User` (or `Foundry User`) role is assigned on the Foundry resource (it covers both `/openai/v1` and `/anthropic` paths). If the OpenAI-style probe works during the wizard but `claude-*` requests fail at runtime, the most common cause is a stale `model.entra.scope` left over from an earlier wizard run — delete the `entra.scope` line from `config.yaml` so the runtime falls back to the default `https://ai.azure.com/.default` scope.
 
-## [Related](#related)
+## Related
 
 - [Environment variables](/docs/reference/environment-variables)
 - [Configuration](/docs/user-guide/configuration)

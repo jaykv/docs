@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Hermes Desktop](#hermes-desktop)
+# Hermes Desktop
 
 The Hermes desktop app is a native app built around the **same** agent you get from the CLI and the gateway: same config, same API keys, same sessions, same skills, same memory. It drives the same Hermes Agent core through a graphical workspace. Everything you configure in the terminal carries over, and everything you do in the app shows up back in the CLI.
 
@@ -19,7 +19,7 @@ Hermes ships several front ends that all talk to the same agent and share state:
 
 Pick whichever fits the moment. You can start a session in one and resume it in another.
 
-## [Install](#install)
+## Install
 
 Download the desktop package from the [Hermes Desktop product page](https://hermesagent.com/desktop), or follow the [installation instructions for Hermes Desktop](/docs/getting-started/installation), which give each package's OS requirements and the installer to use on older systems.
 
@@ -31,7 +31,7 @@ hermes desktop
 
 That uses your current config, keys, sessions, and skills. An AppImage you build yourself uses them too; [Desktop packages on macOS, Windows, and Linux](/docs/getting-started/installation#desktop-packages-on-macos-windows-and-linux) covers running one.
 
-## [Setup guide](#setup-guide)
+## Setup guide
 
 With **Redesigned interface** enabled, first-run setup is a guide, not a chat:
 choose appearance and optional metrics, then check your model connection.
@@ -44,7 +44,7 @@ Use **Settings → Advanced → Run again** to revisit setup, unless your instal
 administrator has disabled it. Turning off **Redesigned interface** restores the
 classic conversational setup flow.
 
-## [Agent workspace](#agent-workspace)
+## Agent workspace
 
 The redesigned workspace is the default for both new and existing installations, with a global
 navigation rail beside New session, pinned chats, and chats nested under their agents.
@@ -86,7 +86,7 @@ attachments, microphone, and Send below. The machine status menu reports connect
 and inference readiness separately. Simple mode keeps reconnect and recent
 activity; Advanced adds system details, restart, and logs.
 
-## [Use the Desktop workspace from a browser](#use-the-desktop-workspace-from-a-browser)
+## Use the Desktop workspace from a browser
 
 The gateway can serve this same workspace directly to any normal browser: sessions, agents, Capabilities, Messaging, Artifacts, scheduled jobs, the host file tree, Git review, previews, and the terminal rail. This is the **Webapp** (the replacement for the deprecated Web Dashboard).
 
@@ -100,7 +100,7 @@ hermes webapp
 
 For a named agent, run `hermes -p work webapp`. Agents served by the default gateway share its Webapp; a standalone agent with its own gateway serves its own.
 
-### [How local sign-in and sessions work](#how-local-sign-in-and-sessions-work)
+### How local sign-in and sessions work
 
 - **One-use launch links:** On loopback (`127.0.0.1`), `hermes webapp` mints a link valid for 60 seconds and a single use. The browser exchanges it for a tab-scoped sign-in that survives reloads and gateway restarts. Opening a bare URL or a fresh tab shows sign-in instructions until you run `hermes webapp` again. **New Window**, profile windows, and session pop-outs pass their own one-use links automatically.
 - **OS-level link protection:** On Linux, the gateway verifies that the browser connection belongs to your OS user. On Windows, the link travels only in the browser launcher's command line, which other standard users cannot read. On macOS, BSDs, and illumos, `hermes webapp` writes the link to an owner-only HTML file in the gateway home's `webapp` folder so the launcher only sees a file path.
@@ -108,7 +108,7 @@ For a named agent, run `hermes -p work webapp`. Agents served by the default gat
 - **Signing out (`hermes webapp --sign-out`):** Closes all active Webapp sockets (including Agent Screen viewers), invalidates one-use links, and signs out every browser authenticated through the sign-in gate. Account tokens stored in browser cookies work on the Webapp only as that browser login (the gateway refuses them as standalone bearer tokens, query tokens, or refresh tokens), so signing out ends them completely. Native Hermes apps that signed in on their own stay signed in.
 - **Deployment session tokens:** When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned and the `session-token` provider is enabled, that token is also accepted on its own as a bearer token, in the `X-Hermes-Session-Token` header (used by Desktop on REST), or on a WebSocket URL. See [Deployment session token](/docs/user-guide/features/webapp-auth#deployment-session-token).
 
-### [Opening the Webapp from another machine](#opening-the-webapp-from-another-machine)
+### Opening the Webapp from another machine
 
 Binding the Webapp beyond loopback (`0.0.0.0`, `::`, or a LAN/Tailscale IP) or setting `webapp.public_url` turns on the [Webapp sign-in gate](/docs/user-guide/features/webapp-auth). The gateway refuses to serve the Webapp remotely until at least one sign-in provider is configured.
 
@@ -158,7 +158,7 @@ includes chats a phone app started through the dashboard login under its own lab
 they continue like Desktop chats. Rows a separate WebUI process wrote with its own agent, and old cron
 or subagent runs, stay read-only.
 
-### [Open it from your phone or another computer](#open-it-from-your-phone-or-another-computer)
+### Open it from your phone or another computer
 
 In the native app, **Settings → Web Access** turns the Webapp on for other devices, behind sign-in with
 your Nous account (Providers → Accounts). It appears only in the native app on its local connection,
@@ -195,7 +195,7 @@ whenever an agent has it turned on.
 If that build fails, the gateway reports the Webapp unavailable, and the page says so, until
 `hermes webapp` rebuilds it.
 
-### [Reach your other machines from one Webapp](#reach-your-other-gateways-from-one-webapp)
+### Reach your other machines from one Webapp
 
 The Webapp's **Settings → Machines** has the same **Saved connections** list as the native app,
 and it is the same list: a machine keeps one, in `gateway-connections.json` in its Hermes home
@@ -221,7 +221,7 @@ and **Set as default** are offered for that machine's own agents. Open another m
 switcher. A chat on another machine stays in the tab: popping it out says so instead of opening a
 window.
 
-### [Terminal in the Webapp](#terminal-in-the-webapp)
+### Terminal in the Webapp
 
 The terminal rail opens the host's interactive shell, running as a child of the gateway, in your home
 folder unless `terminal.cwd` names another. Dropping files onto it uploads them to the host (**16 MiB**
@@ -246,13 +246,13 @@ The bundle's npm dependencies install into `.build/webapp-workspace` in the chec
 the native Desktop, and reinstall only when the lockfile changes. With lazy installs disabled, a plain
 `hermes webapp` does not install them; `--build-only` or `--force-build` does.
 
-## [What's in the app](#whats-in-the-app)
+## What's in the app
 
 The desktop app is organized as a chat-first window with a left sidebar for navigation. It's built to allow managing multiple simultaneous agent conversations, configuring messaging providers, creating artifacts, browsing projects' folder structures, and working on multiple projects at once.
 
 Sidebar selection follows the focused chat pane. Opening or focusing a session tab clears a page's highlight, including contributed pages such as Kanban, even when the workspace retains that page's route.
 
-### [Chat](#chat)
+### Chat
 
 The center of the app. You get:
 
@@ -277,7 +277,7 @@ The center of the app. You get:
 
 Async cron and delegation completions appear as collapsed timeline disclosures. Open the completion label to read the result body (including job output) as Markdown; long reports scroll within the disclosure. Task instructions and delivery envelopes are not shown as report content.
 
-#### [Status bar](#status-bar)
+#### Status bar
 
 The bar along the bottom of the chat shows live session state and exposes quick controls without opening Settings:
 
@@ -288,14 +288,14 @@ The bar along the bottom of the chat shows live session state and exposes quick 
 
 Chatting against a Hermes instance on another machine instead of the bundled local backend? See [Connecting to a remote backend](#connecting-to-a-remote-backend) below — and for the full sign-in provider reference (Nous Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](/docs/user-guide/features/webapp-auth).
 
-#### [Fonts](#fonts)
+#### Fonts
 
 Two independent font settings live in **Settings → Appearance**, both stored per agent in `config.yaml`:
 
 - **Chat Font** (`desktop.font_family`) — chat and the rest of the app's UI. Readability faces such as OpenDyslexic or Atkinson Hyperlegible work as soon as they are installed on the system; the active theme's stack stays behind your pick so missing glyphs still render. Blank means the theme's font.
 - **Terminal Font** (`terminal.font_family`) — the embedded terminal pane; Nerd Fonts render shell icons here. Blank means the bundled JetBrains Mono.
 
-#### [Repository discovery](#repository-discovery)
+#### Repository discovery
 
 Hermes Desktop discovers local Git repositories for the Projects sidebar by scanning your home directory to a bounded depth. You can change this per agent in **Settings → Workspace**, or in `config.yaml`:
 
@@ -314,7 +314,7 @@ Changing any of these values invalidates only that agent's disk-discovery cache 
 
 With **Group by → Projects**, each project row previews its three most recent sessions. A project with more ends in a **Show all N sessions** row that expands the rest in place; the sidebar menu's **Show all sessions** toggle removes the preview cap for every project at once.
 
-#### [Choosing a model](#choosing-a-model)
+#### Choosing a model
 
 The model picker lives in the **composer**, just left of the microphone. Click it to switch the model; hover a model row for its options (thinking, effort, fast). Next to it, a **reasoning pill** shows the active model's effort level (`Med`, `High`, …) and opens the same options directly, so you can change effort without finding the model's row. The pill is hidden for models whose catalog reports no reasoning control. When the route clamps a Hermes-internal step (`ultra` is sent as the route's strongest level, e.g. `max`), the pill shows both ends (`Ultra→Max`) and its tooltip spells out the same wording as the CLI, `Ultra (sends Max on this route)`, so the level you see is the level that is sent. When the gateway flags a switch as risky (a large cached context, an expensive model, a data-training tier), the app asks first in a dialog: **Switch anyway** applies it, **Keep current model** (or Esc) leaves everything as it was.
 
@@ -326,7 +326,7 @@ The **microphone** is dictation; hover it and the other voice toggles fan out ab
 - **Favorite models.** Click the star on the left of a model row (or shift-click the row, the same gesture that pins a chat in the sidebar; Shift+Enter from the search box) to lift it into a **Favorites** section at the top of the picker. Starring never selects the model or closes the menu, so the same gesture undoes it. The section only appears once something is starred. Favorites show in the composer, in session tiles, and anywhere else a model is picked, because they are one stored preference. They persist per device, keep the order you starred them, and ignore the **Edit models** shortlist (a star IS an explicit "always show me this one"); a favorite for a provider that is not connected is kept and reappears when it reconnects. Searching is unaffected — a query lists every match in its provider's place.
 - **Mid-chat switches reset the prompt cache.** Switching the model inside a live chat means the next message re-reads the whole conversation at full input price (provider prompt caches are keyed to the model). Fine occasionally; on a long chat, a fresh chat on the new model is often cheaper than bouncing back and forth.
 
-#### [Subagent models and limits](#subagent-models-and-limits)
+#### Subagent models and limits
 
 Open **Settings → Model → Subagents** to choose a delegated agent's provider and model and adjust its turn limit, concurrency, timeout, and reasoning effort. Provider and model dropdowns have separate labeled rows, with controls aligned to the right on wide windows and stacked below their labels on narrow windows. The catalog and saved changes belong to the agent selected under **Applies to**.
 
@@ -334,11 +334,11 @@ Provider and model changes remain a local draft until you click **Apply**. **Can
 
 **Inherit from main agent** uses the parent's model and credentials. **Custom model (use parent credentials)** overrides only the model. Existing direct endpoints are shown as **Direct endpoint override**. Applying a different route clears the superseded delegation endpoint, its stored key and its wire protocol together, without removing other request settings. If the catalog is unavailable, use **Custom provider...** and **Custom model…** to enter a route manually, or click **Retry** without losing your draft.
 
-### [File browser](#file-browser)
+### File browser
 
 Explore and preview the working directory without leaving the app — useful for following along as the agent reads, writes, and edits files. Set the initial project directory with `hermes desktop --cwd <path>` (or the `HERMES_DESKTOP_CWD` environment variable).
 
-### [Artifacts](#artifacts)
+### Artifacts
 
 Preview links above the composer are session suggestions, not a task-completion checklist. Dismissing one keeps historical tool rows from bringing it back after navigation or reload. A new successful tool completion can offer the file again. Read-only file inspection and failed writes do not create suggestions. Files with the same name show enough directory context to distinguish them; dismissing a suggestion does not delete its file or transcript. Changing a `/goal` does not erase a conversation's artifacts.
 
@@ -348,7 +348,7 @@ If Desktop closes before an image message is acknowledged, reopen its original c
 
 The **Artifacts** view collects what your sessions generate — **images, files, and links** — into one searchable, browsable gallery. Open it from the sidebar, the command palette (**Artifacts — Browse generated outputs**), or a `nav.artifacts` shortcut you bind yourself. It indexes recent session outputs automatically; every artifact shows which session produced it with a jump back to that chat, and images and files open in a preview with download / open-in-browser / copy actions.
 
-### [Windows, tabs & panes](#windows-tabs--panes)
+### Windows, tabs & panes
 
 The app is built for working on several things at once:
 
@@ -356,7 +356,7 @@ The app is built for working on several things at once:
 - **Multiple windows** — **Cmd/Ctrl+Shift+N** opens a new window, and any session can be popped out via its context menu (**New window**) or from the command palette. A popped-out window renders that single chat without the global sidebar — handy for parking a long-running session on another monitor. Live agent output streams into every window showing the session.
 - **Panes** — **Cmd/Ctrl+B** toggles the left sidebar, **Cmd/Ctrl+J** the right one, and **Cmd/Ctrl+\** swaps which side the sidebars sit on.
 
-#### [Interface mode](#interface-mode)
+#### Interface mode
 
 The layout editor (titlebar button, or **Cmd/Ctrl+Shift+\**) opens with an **Interface mode** choice — also under **Settings → Appearance → Window & layout** and as *Simple mode* in the command palette. It changes what is shown, not what Hermes can do.
 
@@ -371,7 +371,7 @@ Existing layouts are retained on upgrade. Advanced continues using the original 
 
 Simple shadows your display preferences instead of overwriting them. Every keybind still works in Simple — **Ctrl+`**, **Cmd/Ctrl+J** and **Cmd/Ctrl+G** open the terminal, file browser and review for the current session, and the next launch is quiet again. With more than one agent the agent rail stays, since it is then the only way to switch. First-run onboarding sets the mode from the layout you pick: *Basic* starts in Simple, *Elite* in Advanced; skipping leaves it on Advanced.
 
-#### [Minimize to tray](#minimize-to-tray)
+#### Minimize to tray
 
 Enable **Settings → Appearance → Window layout → Minimize to tray** to hide minimized windows from the taskbar or Dock while their sessions keep running. The setting is off by default and applies only to this device.
 
@@ -379,7 +379,7 @@ With the setting enabled and a tray available, closing the main window with **X*
 
 On macOS, the Dock icon hides only when no ordinary Hermes window remains visible. On Linux, a registered StatusNotifier tray host is required; desktops without one keep normal minimize behavior. If the host disappears, hidden windows are restored.
 
-### [Terminal](#terminal)
+### Terminal
 
 A real terminal lives in the right sidebar, next to the file browser:
 
@@ -398,30 +398,30 @@ and says so. After a relaunch, each tab reopens on its own machine. Editing an S
 disconnects its tabs (press Enter to reconnect). If a tab's machine was removed, the tab says so and
 does not start a shell anywhere else.
 
-### [Live subagents](#live-subagents)
+### Live subagents
 
 While delegated workers are live, a **Subagents** frame appears above the composer with their count, task names, elapsed time, and latest activity. It previews up to three workers; expand the header for the roster, then select a worker for details and **Steer** / **Stop** controls. Each frame belongs to its chat, including in split panes. Steering acknowledges that guidance is queued for a checkpoint, not that the child has already read it. See [Monitoring subagents](/docs/user-guide/features/delegation#monitoring-running-subagents-agents).
 
-### [Git review & worktrees](#git-review--worktrees)
+### Git review & worktrees
 
 For sessions running inside a Git repository, the app has a built-in source-control surface:
 
 - **Review pane** — **Cmd/Ctrl+G** toggles the working-tree review pane: branch and ahead/behind status, changed files (list or tree view), and diffs scoped to **Uncommitted**, **Branch**, or **Last turn** (just what the agent changed in its most recent turn). Stage/unstage files, revert changes, write a commit message (or **Generate commit message**), then **Commit** or **Commit & Push** — and **Create PR** via the GitHub CLI (`gh`), or hand the whole thing to the agent with **Ask Hermes to open PR**. You can also create and switch branches from here. The **Last turn** scope shows everything changed since the most recent turn in this repo began (including any commits the agent made mid-turn); it is empty until a turn has run here. The **Branch** and **Last turn** scopes are read-only — stage, revert, and commit only apply to uncommitted changes.
 - **Worktrees** — **Cmd/Ctrl+Shift+B** (or **New worktree** on a project in the sidebar) creates a Git worktree on a new branch so an agent can work on a parallel copy of the repo without touching your checkout. Worktrees show up as their own lanes under the project; removing one offers to delete the worktree directory (the branch stays) or just hide the lane and leave it on disk, with a force option when it has uncommitted changes. A chat also **follows the agent**: when you ask it to make a worktree and work in it, the chat moves to that lane at the end of the turn and the sidebar re-scopes with it. Only a workspace you deliberately switched the chat to (the folder picker, or a project switch) stays put.
 
-### [Memory Graph](#memory-graph)
+### Memory Graph
 
 The **Memory Graph** (command palette → *Memory Graph*, or the status-bar item) is an interactive map of what Hermes has learned for you — skills and memories laid out as a zoomable node graph with a timeline, filterable by **All / Used / Learned**. A share control exports the map layout as a compact code you can paste to someone else (layout only — none of your memory or skill text is included) and imports codes the same way.
 
-### [Quick Entry](#quick-entry)
+### Quick Entry
 
 Quick Entry is a small always-available composer summoned by a **global hotkey from anywhere on your system** — fire off a prompt without switching to (or even opening) the main window. Enable it in **Settings → Advanced → Quick Entry**; the default shortcut is **Ctrl/Cmd+Shift+Space** and you can set your own (it needs at least one modifier). If another app already owns the chord, the settings row tells you so you can pick a different one.
 
-### [Voice](#voice)
+### Voice
 
 Talk to Hermes and hear it back, the same [voice mode](/docs/user-guide/features/voice-mode) available elsewhere. On macOS the OS will prompt once for microphone access.
 
-### [HUD mode](#hud-mode)
+### HUD mode
 
 **⌘/Ctrl+Shift+H** (or the titlebar button) detaches the chat into a chrome-free, always-on-top floating bar that sits over whatever you are working in. The app window steps aside; the HUD keeps your live conversation and a composer. Where you park it is context — the bar's position tells Hermes which app and screen you're asking about, so "this", "here", and "that page" resolve to what's underneath it.
 
@@ -432,7 +432,7 @@ Talk to Hermes and hear it back, the same [voice mode](/docs/user-guide/features
 - **Snap to pointer** — **⌘/Ctrl+Shift+G** (a global hotkey, works from any app) jumps the HUD to wherever your cursor is. On native Wayland this is a no-op — the compositor owns placement.
 - **Exiting** — click the exit button on the bar, press **⌘/Ctrl+Shift+H** again, or press **⌘/Ctrl+W** while the HUD has focus. The app window comes back in front with your session and the caret in its composer.
 
-#### [Linux / Wayland](#linux--wayland)
+#### Linux / Wayland
 
 On a local Wayland session (`XDG_SESSION_TYPE=wayland`, or `WAYLAND_DISPLAY` set) Hermes launches with `--ozone-platform=wayland` so Electron does not fall back to XWayland. The platform has to be on the process command line before application JavaScript loads. An explicit `--ozone-platform`, `desktop.ozone_platform_hint: x11`, or an ozone platform in `desktop.electron_flags` still wins. Drag, click-through, and resize work on the native Wayland path.
 
@@ -447,13 +447,13 @@ desktop:
 
 That bridges to `ELECTRON_OZONE_PLATFORM_HINT` at launch (an explicit env var still wins). The trade: X11 cannot restore a window that has ignored the mouse, so the HUD stays a solid window instead of click-through. Some KDE setups also report keyboard breakage with the X11 ozone backend — leave the hint on `auto` unless you need always-on-top.
 
-#### [WSLg (Windows GPU from WSL2)](#wslg-windows-gpu-from-wsl2)
+#### WSLg (Windows GPU from WSL2)
 
 Under local WSLg, Hermes launches with `--ozone-platform=wayland` to avoid the XWayland maximized-window offset and shifted mouse hit-testing ([microsoft/wslg#1015](https://github.com/microsoft/wslg/issues/1015)). The platform must be selected at process launch, before Electron loads application JavaScript. Explicit `--ozone-platform=x11` and `desktop.ozone_platform_hint: x11` remain available. The app draws its own minimize, maximize and close controls on WSLg.
 
 When `hermes gui` runs inside WSL2 with `/dev/dxg` present and Mesa's `d3d12_dri.so` installed, the launcher sets `GALLIUM_DRIVER=d3d12` for Electron so rendering uses the Windows GPU instead of the llvmpipe software rasterizer; an explicit `GALLIUM_DRIVER`, `MESA_LOADER_DRIVER_OVERRIDE`, `LIBGL_ALWAYS_SOFTWARE`, or `LIBGL_DRIVERS_PATH` in your environment is left untouched (for example `GALLIUM_DRIVER=llvmpipe hermes gui` keeps software rendering).
 
-#### [Launch flags and the renderer heap ceiling](#launch-flags-and-the-renderer-heap-ceiling)
+#### Launch flags and the renderer heap ceiling
 
 Two `desktop.*` keys reach Chromium at launch on every path — `hermes desktop`, the Start-menu shortcut and the Linux `.desktop` entry alike (the app reads them from `config.yaml` before its first window opens):
 
@@ -476,7 +476,7 @@ desktop:
 
 The pre-window reader is a small YAML subset, not the full parser the rest of Hermes uses, because it has to run before the app loads anything. Other indentations are valid YAML but are ignored here; when that happens the app logs `desktop.electron_flags / desktop.renderer_max_old_space_mb were ignored` at startup and launches with Chromium's defaults.
 
-### [Settings & onboarding](#settings--onboarding)
+### Settings & onboarding
 
 Manage providers, models, tools, and credentials from a real UI instead of editing YAML. First-run onboarding gets you to your first message in seconds. The settings panes cover providers/keys, model selection, toolset configuration, MCP servers, machines, and session management.
 
@@ -496,7 +496,7 @@ Manage providers, models, tools, and credentials from a real UI instead of editi
 
 The [setup guide](#setup-guide) can be skipped and resumed without creating a chat. With **Redesigned interface** off, the classic conversational setup remains available.
 
-#### [Where your display preferences live](#where-your-display-preferences-live)
+#### Where your display preferences live
 
 Display preferences (theme and light/dark mode, session-list density and sidebar layout, status-bar readouts, transcript and tool display, sounds, keybinds, saved layouts, model-picker favourites, and which tips, tours and first-run onboarding you already saw or skipped) are stored once per computer, in `ui-preferences.json` in the root Hermes home (`~/.hermes/ui-preferences.json` by default; with a custom `HERMES_HOME`, the root of that home, never an agent folder). The desktop app on that computer and every browser that opens the [Webapp](#use-the-desktop-workspace-from-a-browser) it serves read and write the same file. A change in one reaches the others: the desktop app's windows get it within a couple of seconds and Webapp tabs when they regain focus or within about ten seconds. Theme, mode, density and the other settings an open window already follows across windows repaint at once; the rest apply the next time a window or tab loads. This includes another device, a private window, and another address for the same Webapp (`127.0.0.1`, the LAN address, `webapp.public_url`).
 
@@ -505,7 +505,7 @@ The file belongs to the computer, not to a machine connection or an agent. A des
 First-run setup progress is separate: `onboarding.run` and `onboarding.step` live
 in the root/default agent's `config.yaml`, not `ui-preferences.json`.
 
-#### [Per-agent settings: the "Applies to" scope](#per-profile-settings-the-applies-to-scope)
+#### Per-agent settings: the "Applies to" scope
 
 When you have two or more [agents](/docs/user-guide/profiles), the config-backed settings pages — **Model, Workspace, Safety, Memory & Context, Voice, Chat, Advanced, and Tools & Keys** — plus **Providers → Custom Endpoints** and the **Messaging** overlay show a shared **Applies to** chip row at the top. It selects which agent your edits target:
 
@@ -516,7 +516,7 @@ When you have two or more [agents](/docs/user-guide/profiles), the config-backed
 
 (The Machines page handles agents differently — via its **Per-agent overrides** subsection — and the Capabilities and Scheduled Jobs views have their own scope selectors.)
 
-### [Management panes](#management-panes)
+### Management panes
 
 The app also surfaces the broader Hermes management surface so you don't have to drop to a terminal:
 
@@ -527,7 +527,7 @@ The app also surfaces the broader Hermes management surface so you don't have to
 - **Messaging** — set up gateway channels. Telegram has a **Quick setup** card: click **Create with QR**, scan the code (or open the link) in Telegram, and Hermes creates the bot, detects your user ID for the allowlist, saves the credentials, and restarts the gateway for you. Any credential save, clear, or enable toggle keeps a **Restart now** banner on the page until the gateway has actually restarted; if a restart fails, the banner stays so you can retry or restart manually.
 - **Agents** and **Command Center** — orchestration surfaces for multi-agent work.
 
-### [Agents (built in)](#bot-mode-built-in)
+### Agents (built in)
 
 The **Agents** view ships with both [Hermes Desktop](#agent-workspace) and the
 [Webapp](#use-the-desktop-workspace-from-a-browser) and is on by default: a
@@ -600,21 +600,21 @@ Full guide — creating agents (including the multi-machine **Create on**
 picker), the roster across connections, agent-to-agent mentions, and how group
 chats decide who replies: [Agents](/docs/user-guide/bot-mode).
 
-### [Keyboard & navigation](#keyboard--navigation)
+### Keyboard & navigation
 
 - **Command palette** — press **Cmd+K** or **Cmd+P** (Ctrl+K / Ctrl+P on Windows/Linux) to jump to actions and navigate the app from the keyboard: open any page or settings section, jump to a session by title or id, switch model/theme/color mode, spawn a terminal, restart the gateway, update Hermes, and more.
 - **Rebindable shortcuts** — **Settings → Keyboard Shortcuts** (or **Cmd/Ctrl+/**) opens the shortcuts panel where you can remap almost every binding — agent switching, session navigation, view toggles, and any shortcuts contributed by desktop plugins. Duplicate assignments are flagged as conflicts. A few defaults worth knowing: **Cmd/Ctrl+N** new session, **Cmd/Ctrl+.** Command Center, **Cmd/Ctrl+,** Settings, **Cmd/Ctrl+Shift+F** search sessions, **Cmd/Ctrl+1–9** switch to the Nth tab of the pane under the pointer (or the focused pane) and switch agents when no pane has a tab strip, **Shift+X** toggle light/dark.
 - **Custom zoom shortcuts** — zoom the interface in half-step increments for finer control over text size.
 - **UI language switcher** — change the app's interface language in-app: English, Simplified Chinese (zh-Hans), Traditional Chinese (zh-Hant), Japanese, Arabic (RTL), and Russian.
 
-### [Sessions & agents](#sessions--profiles)
+### Sessions & agents
 
 - **Session-list overhaul** — a reworked session list with archiving and general session hygiene to keep the list manageable as it grows.
 - **Search sessions by id** — find a specific session directly by its id.
 - **Concurrent multi-agent sessions** — run sessions across multiple [agents](/docs/user-guide/profiles) at the same time, and reference a session in another agent with cross-agent `@session` links.
 - **Export / import an agent** — share a whole setup as a single file. **⌘K → Export agent…** (or right-click an agent square in the rail) writes a `.tar.gz` with skills, memory, persona, crons, plugins, and settings; API keys are stripped. Exporting from the desktop also bundles your appearance and interface — skin, light/dark mode, custom themes, the agent's rail color, and your window layout — so an imported agent arrives looking the way the sender had it. Import via **⌘K → Import agent…** or the button beside the rail's **+**; it applies the overlay and drops you into the new agent. The same archive works with `/export` / `/import` in chat and `hermes profile export` / `import` from a shell. See [Export and import an agent file](/docs/user-guide/profile-distributions#export-and-import-a-profile-file).
 
-## [Updating](#updating)
+## Updating
 
 The app checks for updates in the background and offers a one-click update when one is ready.
 
@@ -641,7 +641,7 @@ After any backend update, the app also re-checks its own version and warns with 
 
 The [manual update process](https://hermesagent.com/docs/getting-started/updating) also works with the GUI.
 
-## [Uninstalling](#uninstalling)
+## Uninstalling
 
 For installations managed by the app, open **Settings → About → Danger zone** and pick how much to remove:
 
@@ -663,7 +663,7 @@ Running `hermes uninstall --gui` from a **source checkout** (a `hermes desktop` 
 
 `hermes update` keeps a desktop app current once it has been built in the checkout, even on a server that never opens it. On a headless Linux host, or when the desktop app's own Node dependencies fail to install (for example a compiler too old for `node-pty`), the update still builds the TUI and web UI, reports the desktop build as owed, and suggests `hermes uninstall --gui`. After that uninstall, later updates skip the desktop app.
 
-## [CLI reference: `hermes desktop`](#cli-reference-hermes-desktop)
+## CLI reference: `hermes desktop`
 
 To launch via the CLI, simply run `hermes desktop`. By default it installs workspace Node dependencies, builds the current OS's unpacked Electron app, then launches that packaged artifact.
 
@@ -688,11 +688,11 @@ When you start Hermes from the application grid or menu (the launcher sets `DESK
 | `--ignore-existing` | Skip the installed Hermes runtime so no local backend starts; offer connect or install |
 | `--fake-boot` | Enable deterministic boot delays for validating the startup UI |
 
-## [How it works](#how-it-works)
+## How it works
 
 The packaged app ships the Electron shell and a native React chat surface. On first launch it can install the Hermes Agent runtime into `HERMES_HOME` (`~/.hermes`, or `%LOCALAPPDATA%\hermes` on Windows) — **the same layout a CLI install uses**, which is why the two are interchangeable. Bundled apps use their included backend. Without a bundled backend, resolution honours `HERMES_DESKTOP_HERMES_ROOT`, then the development checkout, then an explicit `HERMES_DESKTOP_HERMES` command override for packagers such as Nix, and finally a usable managed install. The command override takes precedence over the managed install so a Nix desktop cannot silently launch an older mutable runtime. The React renderer talks to the agent's **gateway**: on first use of a local agent the app runs `hermes gateway ensure`, which attaches to the gateway that serves that agent or, when there is none, starts it (an already-installed systemd/launchd service where one exists, otherwise a detached daemon; `ensure` never installs a service). One gateway per host serves every agent unless an agent is marked `gateway.standalone: true`, and Desktop dials it over `/api/ws` with one-use tickets — the same process `hermes chat`, the TUI and messaging channels use. That gateway is not tied to the app's lifetime: it keeps running after you quit and has no idle shutdown; stop it with `hermes gateway stop` (or the gateway controls in Settings). The desktop app is **self-contained**: it needs no separate `hermes serve` process and never opens or requires the [web dashboard](/docs/user-guide/features/web-dashboard). Install, backend-resolution, and self-update logic live in the Electron main process.
 
-## [Connecting to a remote backend](#connecting-to-a-remote-backend)
+## Connecting to a remote backend
 
 By default the app starts and manages its own **local** backend. You can instead point it at a Hermes backend running on another machine — a VPS, a home server, or a Mini behind Tailscale.
 
@@ -705,7 +705,7 @@ Everything connection-related lives on one settings page: **Settings → Machine
 
 Machine connections are **app-level**: the Machines page manages which machines this desktop can connect to, and agents are discovered *from* the machines you connect. Sessions select one machine at a time, while the adjacent agent rail selects an agent discovered on that machine.
 
-### [The multi-connection registry](#the-multi-connection-registry)
+### The multi-connection registry
 
 Under **Settings → Machines → Saved connections**, the registry manages a named list of every Hermes machine the app knows about — the local runtime, any number of remote machines (LAN, Tailscale, internet), Hermes Cloud instances, and SSH hosts — all persisted together in one place. You can jump there from the plug button at the right end of the sidebar agent rail (**Manage machines…**) or via **⌘K → Machines**. The full guide, including the union agent roster, `@name-device` handles, fleet-wide updates, and the plugin SDK surface, is at [Connecting Desktop to Many Hermes Instances](/docs/user-guide/multi-connection-desktop).
 
@@ -734,7 +734,7 @@ The connection has two halves: on the backend you protect it with an **auth prov
 
 The rest of this section shows the username/password path because it's the quickest to stand up on a trusted network; for the OAuth path see [Webapp Authentication → Nous Research](/docs/user-guide/features/webapp-auth#nous-research).
 
-### [On the backend (the remote machine)](#on-the-backend-the-remote-machine)
+### On the backend (the remote machine)
 
 Set a username and password with `hermes webapp password`, then serve the Webapp on a reachable address:
 
@@ -754,7 +754,7 @@ warning
 
 A signed-in remote backend can read and write your `.env` (API keys, secrets) and run agent commands. The **username/password** setup shown above is for a trusted network — never expose a password-protected backend directly to the open internet; put it behind a VPN. [Tailscale](https://tailscale.com/) is the clean option: bind to the machine's tailscale IP (`--host <tailscale-ip>`) and use `http://<tailscale-ip>:9120` as the Remote URL so only your tailnet can reach it. To reach a backend over the public internet, use an OAuth identity provider instead.
 
-### [In the app](#in-the-app)
+### In the app
 
 There are two ways in, both under **Settings → Machines**.
 
@@ -796,7 +796,7 @@ Saved connections and agent scope
 
 Saved connections belong to the whole app, and switching agents does not change their saved machine URL or authentication method. A single [agent](/docs/user-guide/profiles) can still be pointed at its own remote backend separately, from the agent rail's **Connect to a remote machine…** menu item; that per-agent override takes precedence for that agent. The menu item is offered only while a single machine is registered — once you add a saved connection it is hidden, and you manage remotes as saved connections instead.
 
-### [Troubleshooting](#troubleshooting)
+### Troubleshooting
 
 - **Sign-in fails with 401 / "Invalid credentials"** — the username or password doesn't match the backend's configured credentials (`hermes webapp password` or `HERMES_DASHBOARD_BASIC_AUTH_*`). The backend returns the same generic error for an unknown user and a wrong password (no enumeration oracle), so double-check both. Confirm the gate is on with `curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'` — it should report `true` and include `"basic"`.
 - **The sign-in label says “Sign in with your identity provider”** — provider probing failed or the machine advertised no providers. This is a display fallback, not an authentication bypass: the backend still requires sign-in, and the app keeps the generic identity-provider sign-in path instead of guessing that the machine uses password auth. Check the URL and reachability, then retry.
@@ -806,7 +806,7 @@ Saved connections belong to the whole app, and switching agents does not change 
 
 For all remote sign-in providers (Nous Portal OAuth, username/password, deployment session tokens, self-hosted OIDC, and `webapp.public_url`), see [Webapp Authentication](/docs/user-guide/features/webapp-auth); the env vars are catalogued under [Environment Variables → Webapp & Hermes Desktop](/docs/reference/environment-variables#web-dashboard--hermes-desktop).
 
-### [Window context unavailable on Windows ARM64](#window-context-unavailable-on-windows-arm64)
+### Window context unavailable on Windows ARM64
 
 Check that the installed `get-windows` package includes a working
 `win32-arm64` native binding. Without one, `read_window_below` and HUD window
@@ -819,7 +819,7 @@ backend or granting macOS screen permissions cannot fix a missing Windows
 binding; enumeration runs on the computer hosting the desktop app. This
 diagnostic does not add native ARM64 window enumeration support.
 
-## [Extending the desktop app](#extending-the-desktop-app)
+## Extending the desktop app
 
 The desktop app is contribution-driven — panes, pages, sidebar nav, status-bar
 items, palette commands, keybinds, and themes all register through one SDK, and
@@ -921,23 +921,23 @@ git source `hermes plugins install` accepts, including private repos over
 contains a symbolic link is refused. Old `Settings → Plugins` links redirect
 here.
 
-## [Troubleshooting](#troubleshooting-1)
+## Troubleshooting
 
-### [Reconnect without restarting the app](#reconnect-without-restarting-the-app)
+### Reconnect without restarting the app
 
 If a Desktop chat or agent stops responding while the connection still shows **Connected**, select that agent or machine, open the status bar's machine menu, and click **Reconnect machine**. Reconnect stays available for open, connecting, and disconnected transports. It redials the active route without restarting Desktop or deliberately closing other routes' sockets. In-flight requests on the selected socket can be interrupted; this is an explicit recovery action, not a backend or model restart.
 
-### [The app vanished after `hermes update`](#the-app-vanished-after-hermes-update)
+### The app vanished after `hermes update`
 
 An earlier update that replaced the checkout without keeping `apps/desktop/release/` leaves no packaged app to launch. As long as `HERMES_HOME/desktop-build-stamp.json` (written only by a successful Desktop build) still exists, the next `hermes update` notices the missing app and rebuilds it. To rebuild by hand: `hermes desktop --build-only --force-build`. On Windows the ZIP fallback also keeps the built app, its renderer bundle and its Electron `node_modules` across the swap.
 
-### [The local backend stopped in the background](#the-local-backend-stopped-in-the-background)
+### The local backend stopped in the background
 
 If the local Hermes backend process exits after it was ready, Desktop restarts it on its own and shows a **Hermes stopped working in the background** notice; the chat reconnects once the replacement is up. `HERMES_HOME/logs/desktop.log` records the exit code together with the backend's last output lines (`Hermes backend exited (1)` followed by `Recent backend output:`), so the reason it died is in the log even when the app recovered by itself. A backend that keeps dying within seconds of every restart points at the backend itself — look at the traceback in that tail. After three such restarts within two minutes Desktop stops respawning and shows a **keeps crashing** notice instead of cycling; relaunch the app once the cause is fixed.
 
 After the local machine has connected once, a failed runtime check during reconnect does not reopen first-run setup. Use **Reconnect machine** and check `desktop.log` if the failure persists.
 
-### [Failed turns name the failing layer](#failed-turns-name-the-failing-layer)
+### Failed turns name the failing layer
 
 When a turn fails, the chat renders an error card that names **which layer
 failed** — provider/model, custom endpoint, streaming connection,
@@ -1010,7 +1010,7 @@ damaged application files, repair through the
 tccutil reset Microphone com.nousresearch.hermes
 ```
 
-### [Windows: the SSH client is missing or broken](#windows-the-ssh-client-is-missing-or-broken)
+### Windows: the SSH client is missing or broken
 
 On Windows the app runs SSH through the built-in OpenSSH client (`%SystemRoot%\System32\OpenSSH\ssh.exe`). If that client is not installed, it falls back to Git for Windows' bundled `usr\bin\ssh.exe` and then to whatever `ssh` is on `PATH`. If the built-in client is installed but broken (for example, every `ssh.exe` exits with code 255 after a Windows update), boot stops on an error naming the client instead of retrying. To use a different client, set it in `config.yaml` and restart the app:
 
@@ -1021,7 +1021,7 @@ desktop:
 
 Use single quotes or no quotes so the backslashes stay literal. The key goes two spaces under `desktop:`, like the launch keys above. It has no effect on macOS or Linux.
 
-### [SSH remote: the connection times out on a slow link](#ssh-remote-the-connection-times-out-on-a-slow-link)
+### SSH remote: the connection times out on a slow link
 
 The app gives SSH 15 seconds to connect and 15 seconds to set up its port forward. It passes the connect limit to `ssh` on the command line, so a `ConnectTimeout` in `~/.ssh/config` does not raise it. If your network needs longer (a VPN that takes a while to come up, a jump host, a lossy link) and boot keeps failing with `ssh timed out after 15000ms`, raise the limits in `config.yaml` and restart the app:
 
@@ -1033,7 +1033,7 @@ desktop:
 
 Both take a whole number of seconds, up to 120. Anything else (`60s`, `1.5`, `0`) is ignored and the app logs `desktop.ssh_connect_timeout was ignored` at startup. The keys go two spaces under `desktop:`, like the launch keys above.
 
-### ["The host key has CHANGED since you last connected" (SSH remote)](#the-host-key-has-changed-since-you-last-connected-ssh-remote)
+### "The host key has CHANGED since you last connected" (SSH remote)
 
 If your SSH remote was reinstalled or its host key rotated, SSH fails closed
 and Desktop latches an error overlay instead of retrying (retrying can never
@@ -1047,7 +1047,7 @@ ssh-keygen -R <host>
 Click **Retry** (or re-apply the connection in Settings → Machines) after
 clearing the entry — the latch resets and the next boot dials fresh.
 
-### ["Build desktop app" stuck on Electron download](#build-desktop-app-stuck-on-electron-download)
+### "Build desktop app" stuck on Electron download
 
 The build downloads the Electron runtime (~114 MB) from `github.com/electron/electron/releases`. If the installer hangs on the **Build desktop app** step with the live output repeating `retrying attempt=…`, GitHub is being blocked or throttled on your network (firewall, proxy, or region).
 
@@ -1071,7 +1071,7 @@ rm -f "$HOME/Library/Caches/electron"/electron-*.zip   # macOS
 rm -f "$HOME/.cache/electron"/electron-*.zip            # Linux
 ```
 
-## [Building from source](#building-from-source)
+## Building from source
 
 If you want to hack on the app itself, install workspace deps from the repo root once, then run the dev server from `apps/desktop`:
 
@@ -1104,7 +1104,7 @@ macOS/Windows signing and notarization run automatically when the relevant crede
 
 The opt-in HUD modifier-tap helper is built with the Electron bundle and packaged outside ASAR. macOS uses the existing Xcode command-line tools prerequisite. Windows builds use the C# compiler included with the operating system's .NET Framework; no Clang or developer SDK is required. Windows packaging fails rather than silently omitting the helper. Linux builds need a C compiler and X11/XInput development headers (`libx11-dev` and `libxi-dev` on Debian/Ubuntu); without those optional Linux prerequisites, packaging continues without modifier-tap support. Build on the target OS; Linux also requires the target architecture. Installed users do not need a developer toolchain. Settings distinguishes a missing helper from startup failure and an unsupported desktop session; the X11/Wayland warning is not shown for a missing or failed Windows helper.
 
-### [macOS permissions and local rebuilds (TCC)](#macos-permissions-and-local-rebuilds-tcc)
+### macOS permissions and local rebuilds (TCC)
 
 **Silence every folder prompt with one switch.** macOS prompts per-category
 (Desktop, then Downloads, then Documents, ...) as Hermes touches each folder.
@@ -1172,7 +1172,7 @@ this fix) changes the app's identity once, so macOS will re-prompt one final
 time. Grants are stable from then on. If a permission gets stuck, reset it with
 `tccutil reset All com.nousresearch.hermes` and re-grant.
 
-## [See also](#see-also)
+## See also
 
 - [CLI Guide](/docs/user-guide/cli) — the terminal interface
 - [TUI](/docs/user-guide/tui) — the modern terminal UI used by `hermes --tui` and the dashboard chat tab

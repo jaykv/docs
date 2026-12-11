@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Web Search & Extract](#web-search--extract)
+# Web Search & Extract
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -15,7 +15,7 @@ Hermes Agent includes two model-callable web tools backed by multiple providers:
 
 Both are configured through a single backend selection. Providers are chosen via `hermes tools` or set directly in `config.yaml`.
 
-## [Backends](#backends)
+## Backends
 
 | Provider | Env Var | Search | Extract | Free tier |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, 
 
 ---
 
-## [How `web_extract` handles long pages](#how-web_extract-handles-long-pages)
+## How `web_extract` handles long pages
 
 Backends return raw page markdown, which can be huge (forum threads, docs sites, news articles with embedded comments). To keep your context window usable, `web_extract` applies a **deterministic character budget** — no LLM summarization is involved:
 
@@ -61,13 +61,13 @@ The per-page budget is configurable via `web.extract_char_limit` in `config.yaml
 
 Each provider dispatch is also bounded by a wall-clock timeout (`web.extract_timeout` in `config.yaml`, default `120` seconds; `0` disables it). A backend that keeps the response open without finishing returns per-URL timeout errors instead of stalling the tool call indefinitely.
 
-### [When truncation gets in the way](#when-truncation-gets-in-the-way)
+### When truncation gets in the way
 
 If you specifically need the live DOM rather than extracted markdown — for example, a JS-heavy page where extraction returns little content — use `browser_exec` instead: open the page with `new_tab(url)` + `wait_for_load()`, then read it with `page_info()` or a `js()` DOM extraction. It works on the live, rendered page.
 
 ---
 
-## [Result caching](#result-caching)
+## Result caching
 
 Repeat web calls within a short window are served from cache instead of the paid backend — this saves credits and latency in the two patterns where duplicates are common: subagent fan-outs (several delegated agents researching the same topic) and the agent re-checking a page it read minutes ago.
 
@@ -103,9 +103,9 @@ If you're researching genuinely live data (scores, prices, breaking news) and ne
 
 ---
 
-## [Setup](#setup)
+## Setup
 
-### [Quick setup via `hermes tools`](#quick-setup-via-hermes-tools)
+### Quick setup via `hermes tools`
 
 Run `hermes tools`, navigate to **Web Search & Extract**, and pick a provider. The wizard prompts for the required URL or API key and writes it to your config.
 
@@ -115,7 +115,7 @@ hermes tools
 
 ---
 
-### [Firecrawl (default)](#firecrawl-default)
+### Firecrawl (default)
 
 Full-featured search and extract. Recommended for most users.
 
@@ -137,13 +137,13 @@ When `FIRECRAWL_API_URL` is set, the API key is optional (disable server auth wi
 
 ---
 
-### [SearXNG (free, self-hosted)](#searxng-free-self-hosted)
+### SearXNG (free, self-hosted)
 
 SearXNG is a privacy-respecting, open-source metasearch engine that aggregates results from 70+ search engines. **No API key required** — just point Hermes at a running SearXNG instance.
 
 SearXNG is **search-only** — `web_extract` requires a separate extract provider.
 
-#### [Option A — Self-host with Docker (recommended)](#option-a--self-host-with-docker-recommended)
+#### Option A — Self-host with Docker (recommended)
 
 This gives you a private instance with no rate limits.
 
@@ -249,7 +249,7 @@ Or set via `hermes tools` → Web Search & Extract → SearXNG.
 
 ---
 
-#### [Option B — Use a public instance](#option-b--use-a-public-instance)
+#### Option B — Use a public instance
 
 Public SearXNG instances are listed at [searx.space](https://searx.space/). Filter by instances that have **JSON format enabled** (shown in the table).
 
@@ -264,7 +264,7 @@ Public instances have rate limits, variable uptime, and may disable JSON format 
 
 ---
 
-#### [Pair SearXNG with an extract provider](#pair-searxng-with-an-extract-provider)
+#### Pair SearXNG with an extract provider
 
 SearXNG handles search; you need a separate provider for `web_extract`. Use the per-capability keys:
 
@@ -279,7 +279,7 @@ With this config, Hermes uses SearXNG for all search queries and Firecrawl for U
 
 ---
 
-### [Tavily](#tavily)
+### Tavily
 
 AI-optimised search and extract. Select Tavily in `hermes tools` (or set `web.backend: tavily`) to use it **keyless** with no account (rate-limited). Set an API key when you want higher limits.
 
@@ -293,7 +293,7 @@ Get a key at [app.tavily.com](https://app.tavily.com/home). See [Tavily keyless]
 
 ---
 
-### [Perplexity](#perplexity)
+### Perplexity
 
 [Perplexity's Search API](https://docs.perplexity.ai/docs/search/quickstart) returns ranked, date-stamped results from Perplexity's own index (`web_search`). For `web_extract` it uses the same query-relevant *snippets* route as the official `pplx` CLI: you get the passages of each page that matter, with elisions marked `…`, rather than a verbatim full-page dump — pick Firecrawl / Exa / Parallel as `web.extract_backend` when you need the whole page. Keyed only at Perplexity itself; the managed Nous route (any Nous identity, guests included) serves `web_search` without a key.
 
@@ -306,7 +306,7 @@ Get a key at [perplexity.ai/account/api](https://www.perplexity.ai/account/api).
 
 ---
 
-### [Exa](#exa)
+### Exa
 
 Neural search with semantic understanding. Good for research and finding conceptually related content.
 
@@ -319,7 +319,7 @@ Get a key at [exa.ai](https://exa.ai). The free tier includes 1 000 searches/mon
 
 ---
 
-### [Parallel](#parallel)
+### Parallel
 
 AI-native search and extraction with deep research capabilities.
 
@@ -332,7 +332,7 @@ Get access at [parallel.ai](https://parallel.ai).
 
 ---
 
-### [xAI (Grok)](#xai-grok)
+### xAI (Grok)
 
 Routes `web_search` through Grok's server-side [web\_search tool](https://docs.x.ai/developers/tools/web-search) on the Responses API. Grok runs the actual searching and returns the top results as structured JSON.
 
@@ -377,7 +377,7 @@ Trust model
 
 Unlike index-backed providers (Brave, Tavily, Exa) which return verbatim search-engine results, xAI is an LLM choosing which URLs to surface and writing the titles and descriptions itself. The *content* of the query influences the output, so a maliciously crafted query (e.g. injected via untrusted upstream input the agent picked up) can in principle steer Grok into emitting attacker-chosen URLs. Treat returned URLs the same way you'd treat any model-generated link — validate before fetching, especially if the query came from untrusted input.
 
-### [OpenAI Native (Codex Responses)](#openai-native)
+### OpenAI Native (Codex Responses)
 
 Declares OpenAI's provider-executed `web_search` tool on the Codex Responses endpoint (ChatGPT/Codex subscriptions). The model drives search server-side and folds the results into its own answer — Hermes never runs a client-side search in this mode.
 
@@ -397,9 +397,9 @@ Requirements and scope:
 
 ---
 
-## [Configuration](#configuration)
+## Configuration
 
-### [Single backend](#single-backend)
+### Single backend
 
 Set one provider for all web capabilities:
 
@@ -409,7 +409,7 @@ web:
   backend: "searxng"   # firecrawl | searxng | brave-free | ddgs | tavily | perplexity | keenable | exa | parallel | xai
 ```
 
-### [Per-capability configuration](#per-capability-configuration)
+### Per-capability configuration
 
 Use different providers for search vs extract. This lets you combine free search (SearXNG) with a paid extract provider, or vice versa:
 
@@ -428,7 +428,7 @@ When a per-capability key is empty, that capability falls through to `web.backen
 2. `web.backend` (shared fallback; `nous` = managed Tool Gateway)
 3. Auto-detect from environment variables (no shared selection written)
 
-### [Auto-detection](#auto-detection)
+### Auto-detection
 
 If no shared backend has **ever** been selected (no `web.backend` written by you or `hermes tools`), Hermes picks the first available one based on which credentials are set:
 
@@ -454,7 +454,7 @@ xAI Web Search is **not** in the auto-detection chain — having `XAI_API_KEY` s
 
 ---
 
-## [Verify your setup](#verify-your-setup)
+## Verify your setup
 
 Run `hermes setup` to see which web backend is detected:
 
@@ -481,15 +481,15 @@ This prints the active backend and its status:
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### [`web_search` returns `{"success": false}`](#web_search-returns-success-false)
+### `web_search` returns `{"success": false}`
 
 - Check `SEARXNG_URL` is reachable: `curl -s "http://localhost:8888/search?q=test&format=json"`
 - If you get HTTP 403, JSON format is disabled — add `json` to the `formats` list in `settings.yml` and restart
 - If you get a connection error, the container may not be running: `docker ps | grep searxng`
 
-### [`web_extract` says "search-only backend"](#web_extract-says-search-only-backend)
+### `web_extract` says "search-only backend"
 
 SearXNG cannot extract URL content. Set `web.extract_backend` to a provider that supports extraction:
 
@@ -499,7 +499,7 @@ web:
   extract_backend: "firecrawl"  # or tavily / perplexity / keenable / exa / parallel
 ```
 
-### [SearXNG returns 0 results](#searxng-returns-0-results)
+### SearXNG returns 0 results
 
 Some public instances disable certain search engines or categories. Try:
 
@@ -507,11 +507,11 @@ Some public instances disable certain search engines or categories. Try:
 - A different public instance from [searx.space](https://searx.space/)
 - Self-hosting your own instance for reliable results
 
-### [Rate limited on a public instance](#rate-limited-on-a-public-instance)
+### Rate limited on a public instance
 
 Switch to a self-hosted instance (see [Option A](#option-a--self-host-with-docker-recommended) above). With Docker, your own instance has no rate limits.
 
-### [`web_extract` returns truncated content with a `[TRUNCATED]` footer](#web_extract-returns-truncated-content-with-a-truncated-footer)
+### `web_extract` returns truncated content with a `[TRUNCATED]` footer
 
 That's expected for pages over the character budget. The footer names the on-disk file holding the full clean text and the exact `read_file` call to page through the omitted middle. To see more inline, raise `web.extract_char_limit` in `config.yaml` or pass a larger `char_limit` on the call.
 

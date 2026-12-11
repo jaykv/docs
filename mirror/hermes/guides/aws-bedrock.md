@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [AWS Bedrock](#aws-bedrock)
+# AWS Bedrock
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -23,7 +23,7 @@ All three routes share the same AWS credential chain and region resolution — n
 
 On the native Claude route, `AWS_BEARER_TOKEN_BEDROCK` takes precedence over IAM keys and `AWS_PROFILE`. In a multi-agent gateway, this selection uses the active agent's credentials. If that agent has no bearer, its configured IAM credentials are used even when the launch environment contains a bearer. Standalone runs retain the default AWS credential chain when no bearer is set. This applies to auxiliary Claude calls, including context compression and title generation.
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **AWS credentials** — any source supported by the [boto3 credential chain](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html):
   - IAM instance role (EC2, ECS, Lambda — zero config)
@@ -40,7 +40,7 @@ EC2 / ECS / Lambda
 
 On AWS compute, attach an IAM role with `AmazonBedrockFullAccess` and you're done. No API keys, no `.env` configuration — Hermes detects the instance role automatically.
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 # Install with Bedrock support
@@ -55,7 +55,7 @@ hermes model
 hermes chat
 ```
 
-## [Configuration](#configuration)
+## Configuration
 
 After running `hermes model`, your `~/.hermes/config.yaml` will contain:
 
@@ -69,7 +69,7 @@ bedrock:
   region: us-east-2
 ```
 
-### [Region](#region)
+### Region
 
 Set the AWS region in any of these ways (highest priority first):
 
@@ -78,7 +78,7 @@ Set the AWS region in any of these ways (highest priority first):
 3. `AWS_DEFAULT_REGION` environment variable
 4. Default: `us-east-1`
 
-### [Ultrafast on Mantle](#ultrafast-on-mantle)
+### Ultrafast on Mantle
 
 For **GPT-6.1 Sol on Mantle in `us-east-1`**, the CLI and messaging gateway
 turn builders support the existing `agent.service_tier: ultrafast` setting:
@@ -116,7 +116,7 @@ See the [AWS Sol service-tier documentation](https://docs.aws.amazon.com/bedrock
 for pricing and availability. Mantle Responses does not apply Guardrails.
 Do not switch a guardrail-dependent workload from Converse just to request a tier.
 
-### [Guardrails](#guardrails)
+### Guardrails
 
 To apply [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) to all model invocations:
 
@@ -134,7 +134,7 @@ The guardrail is attached on the Converse route (`guardrailConfig`) and on the C
 
 AWS does not apply Guardrails to the Mantle Responses endpoint used by bare `openai.gpt-*` IDs ([AWS docs](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html)). Use a Converse-served model, such as a `us.` or `global.` OpenAI inference profile, when a guardrail is required.
 
-### [Model Discovery](#model-discovery)
+### Model Discovery
 
 Hermes auto-discovers available models via the Bedrock control plane. You can customize discovery:
 
@@ -146,11 +146,11 @@ bedrock:
     refresh_interval: 3600                     # Cache for 1 hour
 ```
 
-### [Prompt caching (cachePoint)](#prompt-caching-cachepoint)
+### Prompt caching (cachePoint)
 
 Hermes automatically applies prompt caching on the Bedrock **Converse API** path by inserting `cachePoint` markers after the system prompt, tool definitions, and the latest message. Because sending a `cachePoint` block to a model that doesn't support it raises a `ValidationException`, markers are only added for models on a known-good allowlist (Anthropic Claude and Amazon Nova model IDs); unknown models default to no cache markers. Claude models normally use the AnthropicBedrock SDK path, which has its own prompt caching — the Converse `cachePoint` path covers Nova and the bearer-token Claude fallback. No configuration needed; cache reads/writes show up in usage accounting.
 
-### [Context-window probing](#context-window-probing)
+### Context-window probing
 
 For models whose context window isn't in Hermes' static table, Hermes can probe the real limit by sending oversized requests at fixed tiers (~1.3M and ~2.2M tokens) and parsing the `maximum` reported in Bedrock's length-validation error. Probed values feed the same metadata cache as the static table; stale cached entries that under-report a model's window (e.g. entries seeded before a model's 1M window went GA) are dropped automatically in favor of the larger known value.
 
@@ -160,7 +160,7 @@ When nothing knows a model, Hermes uses a 128,000-token fallback and logs a WARN
 
 **Application inference profiles.** An ARN such as `arn:aws:bedrock:us-west-2:123456789012:application-inference-profile/abcdef123456` names no model, so neither the probe nor the static table can size it. Hermes calls `bedrock:GetInferenceProfile` in the ARN's region and sizes the window from the model the profile wraps (1M for a profile wrapping Claude Sonnet 4.6). Without that permission the 128,000-token default applies and a WARNING names the profile; set `model.context_length` explicitly to override either way.
 
-## [Available Models](#available-models)
+## Available Models
 
 Bedrock models use **inference profile IDs** for on-demand invocation. The `hermes model` picker shows these automatically, with recommended models at the top:
 
@@ -190,7 +190,7 @@ Models prefixed with `us.` use cross-region inference profiles, which provide be
 
 OpenAI models have two endpoint forms. The bare `openai.*` ID is in-Region and Hermes sends it to Bedrock Mantle's Responses endpoint in the configured region. The `us.openai.*` and `global.openai.*` IDs are cross-Region inference profiles. Hermes sends them to `bedrock-runtime` through the Converse API, the same path as other inference profiles. Each AWS model card lists the profiles a model offers and the regions Mantle serves it in.
 
-## [Switching Models Mid-Session](#switching-models-mid-session)
+## Switching Models Mid-Session
 
 Use the `/model` command during a conversation:
 
@@ -200,7 +200,7 @@ Use the `/model` command during a conversation:
 /model us.anthropic.claude-opus-4-6-v1
 ```
 
-## [Diagnostics](#diagnostics)
+## Diagnostics
 
 ```
 hermes doctor
@@ -213,7 +213,7 @@ The doctor checks:
 - Whether the Bedrock API is reachable (ListFoundationModels)
 - Number of available models in your region
 
-## [Gateway (Messaging Platforms)](#gateway-messaging-platforms)
+## Gateway (Messaging Platforms)
 
 Bedrock works with all Hermes gateway platforms (Telegram, Discord, Slack, Feishu, etc.). Configure Bedrock as your provider, then start the gateway normally:
 
@@ -224,9 +224,9 @@ hermes gateway start
 
 The gateway reads `config.yaml` and uses the same Bedrock provider configuration.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### ["No API key found" / "No AWS credentials"](#no-api-key-found--no-aws-credentials)
+### "No API key found" / "No AWS credentials"
 
 Hermes checks for credentials in this order:
 
@@ -239,18 +239,18 @@ Hermes checks for credentials in this order:
 
 If none are found, run `aws configure` or attach an IAM role to your compute instance.
 
-### ["Invocation of model ID ... with on-demand throughput isn't supported"](#invocation-of-model-id--with-on-demand-throughput-isnt-supported)
+### "Invocation of model ID ... with on-demand throughput isn't supported"
 
 Use an **inference profile ID** (prefixed with `us.` or `global.`) instead of the bare foundation model ID. For example:
 
 - ❌ `anthropic.claude-sonnet-4-6`
 - ✅ `us.anthropic.claude-sonnet-4-6`
 
-### ["ThrottlingException"](#throttlingexception)
+### "ThrottlingException"
 
 You've hit the Bedrock per-model rate limit. Hermes automatically retries with backoff. To increase limits, request a quota increase in the [AWS Service Quotas console](https://console.aws.amazon.com/servicequotas/).
 
-## [One-Click AWS Deployment](#one-click-aws-deployment)
+## One-Click AWS Deployment
 
 For a fully automated deployment on EC2 with CloudFormation:
 

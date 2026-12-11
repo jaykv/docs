@@ -2,13 +2,13 @@
 
 Messaging PlatformsChinese platforms
 
-# [Weixin (WeChat)](#weixin-wechat)
+# Weixin (WeChat)
 
 Hermes connects to [WeChat](https://weixin.qq.com/) (微信) personal accounts through Tencent's **iLink Bot API**. This is not WeCom (Enterprise WeChat); for that, see the [WeCom adapter](/docs/user-guide/messaging/wecom).
 
 The Weixin gateway platform is no longer part of Hermes core. It ships as the official `weixin` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin), maintained by Nous Research. The plugin repository has the full guide: access policies, media, context tokens and troubleshooting.
 
-## [Install](#install)
+## Install
 
 Nothing to do: the `weixin` plugin is installed automatically on every Hermes home. To reinstall it (for example after `hermes plugins remove weixin`):
 
@@ -18,7 +18,7 @@ hermes plugins install weixin
 
 Plugins are installed per agent; use `hermes -p <profile> plugins install weixin` for another agent. Restart the gateway afterwards so it serves the platform.
 
-## [Setup](#setup)
+## Setup
 
 Setup is unchanged. Run `hermes gateway setup`, pick **Weixin**, and scan the QR code with WeChat to log in. The wizard saves the iLink credentials to your `.env`.
 

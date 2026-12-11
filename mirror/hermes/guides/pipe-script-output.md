@@ -1,6 +1,6 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/pipe-script-output -->
 
-# [Pipe Script Output to Messaging Platforms](#pipe-script-output-to-messaging-platforms)
+# Pipe Script Output to Messaging Platforms
 
 `hermes send` is a small, scriptable CLI that pushes a message to any
 messaging platform Hermes is already configured for. Think of it as a
@@ -21,7 +21,7 @@ maintain.
 
 ---
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 # Plain text to the home channel for a platform
@@ -48,7 +48,7 @@ hermes send --list telegram
 
 ---
 
-## [Argument Reference](#argument-reference)
+## Argument Reference
 
 | Flag | Description |
 | --- | --- |
@@ -61,7 +61,7 @@ hermes send --list telegram
 | `--json` | Emit the raw JSON result of the send. |
 | `-h, --help` | Show the built-in help text. |
 
-### [Target Formats](#target-formats)
+### Target Formats
 
 | Format | Example | Meaning |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Any platform Hermes ships adapters for works as a target:
 `mattermost`, `feishu`, `dingtalk`, `wecom`, `weixin`, `email`, and
 others.
 
-### [Exit Codes](#exit-codes)
+### Exit Codes
 
 | Code | Meaning |
 | --- | --- |
@@ -89,7 +89,7 @@ branch on them the same way they would on `curl` or `grep`.
 
 ---
 
-## [Message Body Resolution](#message-body-resolution)
+## Message Body Resolution
 
 `hermes send` resolves the message body in this order:
 
@@ -103,9 +103,9 @@ accidentally omit the body.
 
 ---
 
-## [Real-World Examples](#real-world-examples)
+## Real-World Examples
 
-### [Monitoring: Memory / Disk Alerts](#monitoring-memory--disk-alerts)
+### Monitoring: Memory / Disk Alerts
 
 Replace ad-hoc `curl https://api.telegram.org/...` calls in your watchdogs
 with a single portable line:
@@ -130,7 +130,7 @@ alerts, disk-full alerts), keep using a minimal `curl` call instead of
 `hermes send`. If the Python interpreter can't load because the box is
 thrashing, you still want that alert to go out.
 
-### [CI / CD: Build and Test Results](#ci--cd-build-and-test-results)
+### CI / CD: Build and Test Results
 
 ```
 # In .github/workflows/deploy.yml or any CI script
@@ -143,7 +143,7 @@ else
 fi
 ```
 
-### [Cron: Daily Report](#cron-daily-report)
+### Cron: Daily Report
 
 ```
 # Crontab entry
@@ -152,7 +152,7 @@ fi
       --to telegram --subject "Daily metrics $(date +%Y-%m-%d)"
 ```
 
-### [Long-Running Tasks: Ping When Done](#long-running-tasks-ping-when-done)
+### Long-Running Tasks: Ping When Done
 
 ```
 ./train.py --epochs 200 && \
@@ -160,7 +160,7 @@ fi
   hermes send --to telegram "training failed (exit $?)"
 ```
 
-### [Scripting with `--json` and `--quiet`](#scripting-with---json-and---quiet)
+### Scripting with `--json` and `--quiet`
 
 ```
 # Hard-fail a script if delivery fails; don't clutter logs on success
@@ -176,7 +176,7 @@ msg_id=$(hermes send --to discord:#ops --json "build started" \
 
 ---
 
-## [Does `hermes send` Need the Gateway Running?](#does-hermes-send-need-the-gateway-running)
+## Does `hermes send` Need the Gateway Running?
 
 **Usually no.** For any bot-token platform — Telegram, Discord, Slack,
 Signal, SMS, WhatsApp Cloud API, and most others — `hermes send` calls
@@ -203,7 +203,7 @@ pointing at the gateway; start it with `hermes gateway start` and retry.
 
 ---
 
-## [Listing and Discovering Targets](#listing-and-discovering-targets)
+## Listing and Discovering Targets
 
 Before sending to a specific channel, you can inspect what's available:
 
@@ -228,7 +228,7 @@ IDs.
 
 ---
 
-## [Comparison with Other Approaches](#comparison-with-other-approaches)
+## Comparison with Other Approaches
 
 | Approach | Multi-platform | Reuses Hermes creds | Needs gateway | Best for |
 | --- | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ If you just need to pipe a raw string, reach for `hermes send`.
 
 ---
 
-## [Related](#related)
+## Related
 
 - [Automate Anything with Cron](/docs/guides/automate-with-cron) —
   scheduled jobs whose output auto-delivers to any platform.

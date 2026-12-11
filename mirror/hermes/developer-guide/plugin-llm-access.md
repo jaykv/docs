@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Plugin LLM Access](#plugin-llm-access)
+# Plugin LLM Access
 
 `ctx.llm` is the supported way for a plugin to make an LLM call.
 Chat completion, structured extraction, sync, async, with or without
@@ -20,7 +20,7 @@ the agent up for at all.
 These are jobs the agent shouldn't be in the loop on. They want one
 LLM call, a typed answer, and to be done.
 
-## [The smallest possible call](#the-smallest-possible-call)
+## The smallest possible call
 
 ```
 result = ctx.llm.complete(messages=[{"role": "user", "content": "ping"}])
@@ -32,7 +32,7 @@ SDK initialisation. The plugin runs against whatever provider and
 model the user is currently using — when they switch providers, the
 plugin follows them automatically.
 
-## [A more complete chat example](#a-more-complete-chat-example)
+## A more complete chat example
 
 ```
 result = ctx.llm.complete(
@@ -50,7 +50,7 @@ return result.text
 and in `result.audit` so operators can see which plugin made which
 call. Optional but recommended for anything that fires often.
 
-## [Structured output](#structured-output)
+## Structured output
 
 When the plugin needs a typed answer, switch to the structured lane:
 
@@ -74,7 +74,7 @@ installed, and hands back a Python object on `result.parsed`. If the
 model couldn't produce valid JSON, `result.parsed` is `None` and
 `result.text` carries the raw response.
 
-## [What this lane gives you](#what-this-lane-gives-you)
+## What this lane gives you
 
 - **One call, four shapes.** `complete()` for chat,
   `complete_structured()` for typed JSON, `acomplete()` and
@@ -92,13 +92,13 @@ model couldn't produce valid JSON, `result.parsed` is `None` and
   default posture is "use what the user is using." Operators opt in
   to specific overrides, per plugin, in `config.yaml`.
 
-## [Quick start](#quick-start)
+## Quick start
 
 Two complete plugins below — one chat, one structured. Both ship
 inside a single `register(ctx)` function and need zero outside
 configuration to run against whatever model the user has active.
 
-### [Chat completion — `/tldr`](#chat-completion--tldr)
+### Chat completion — `/tldr`
 
 ```
 def register(ctx):
@@ -129,7 +129,7 @@ def _tldr(ctx, raw_args: str) -> str:
 `result.text` is the model's response; `result.usage` carries token
 counts; `result.provider` and `result.model` carry attribution.
 
-### [Structured extraction — `/paste-to-tasks`](#structured-extraction--paste-to-tasks)
+### Structured extraction — `/paste-to-tasks`
 
 ```
 def register(ctx):
@@ -188,7 +188,7 @@ hermes-agent itself). For the async surface (`acomplete()` /
 [`plugin-llm-async-example`](https://github.com/NousResearch/hermes-example-plugins/tree/main/plugin-llm-async-example)
 in the same repo.
 
-## [When to use which](#when-to-use-which)
+## When to use which
 
 | You want… | Reach for |
 | --- | --- |
@@ -201,11 +201,11 @@ in the same repo.
 Everything else — provider selection, model resolution, auth, fallback,
 timeout, vision routing — is the same across all four.
 
-## [API surface](#api-surface)
+## API surface
 
 `ctx.llm` is an instance of `agent.plugin_llm.PluginLlm`.
 
-### [`complete()`](#complete)
+### `complete()`
 
 ```
 result = ctx.llm.complete(
@@ -234,7 +234,7 @@ just `model=` to use the user's active provider with a different
 model on it. Set both to switch providers entirely. Either argument
 without operator opt-in raises `PluginLlmTrustError`.
 
-### [`complete_structured()`](#complete_structured)
+### `complete_structured()`
 
 ```
 result = ctx.llm.complete_structured(
@@ -273,7 +273,7 @@ against your schema if `jsonschema` is installed.
 - `result.content_type == "text"` — parsing or validation failed;
   inspect `result.text` for the raw model response.
 
-### [Async](#async)
+### Async
 
 ```
 result = await ctx.llm.acomplete(messages=..., task="classifier")
@@ -286,7 +286,7 @@ Same arguments and result types as their sync counterparts. Use
 these from gateway adapters, async hooks, or any plugin code
 already running on an asyncio loop.
 
-### [Task-routed auxiliary calls](#task-routed-auxiliary-calls)
+### Task-routed auxiliary calls
 
 Pass `task=` to any of the four call shapes when a plugin needs its
 own configured auxiliary route. Register that task during plugin setup;
@@ -323,7 +323,7 @@ invocation. `allow_task_override: true` is an explicit operator grant for
 using Hermes built-in auxiliary tasks; it does not permit another plugin's
 tasks. Omit `task=` (or use `"auto"`) to keep the active main provider/model.
 
-#### [From the plugin's frontend: a plugin RPC method](#from-the-plugins-frontend-a-plugin-rpc-method)
+#### From the plugin's frontend: a plugin RPC method
 
 A plugin's frontend (a Desktop page, or a client attached to the shared
 gateway) does not call the model itself. It calls its own Python half
@@ -405,7 +405,7 @@ the call with reason `plugin_rpc_failed`.
   does not match `json_schema` raises `ValueError` when the optional
   `jsonschema` package is installed; without it, the schema is not checked.
 
-#### [Inheriting a built-in slot](#inheriting-a-built-in-slot)
+#### Inheriting a built-in slot
 
 `inherit_from` names a built-in auxiliary task the model picker lists
 (`compression`, `mcp`, `vision`, `curator`, ...), `background_review`, or a
@@ -464,7 +464,7 @@ The Models settings show an unpinned inheriting task as
 `GET /api/model/auxiliary` returns `inherit_from` plus an `effective`
 `{provider, model, base_url}` on such rows.
 
-### [Result attributes](#result-attributes)
+### Result attributes
 
 ```
 @dataclass
@@ -488,7 +488,7 @@ class PluginLlmStructuredResult:
 `cache_read_tokens`, `cache_write_tokens`, and `cost_usd` when the
 provider returns those fields.
 
-## [Trust gate](#trust-gate)
+## Trust gate
 
 The default behaviour is fail-closed. With no `plugins.entries`
 config block, a plugin can:
@@ -547,7 +547,7 @@ The plugin id is the manifest `name:` field for flat plugins, or the
 path-derived key for nested plugins (`image_gen/openai`,
 `memory/honcho`, etc.).
 
-### [What the gate enforces](#what-the-gate-enforces)
+### What the gate enforces
 
 | Override | Default | Config key |
 | --- | --- | --- |
@@ -565,7 +565,7 @@ does **not** also grant `allow_provider_override` — a plugin trusted
 to pick a model is still pinned to the user's active provider unless
 it gets the provider gate as well.
 
-### [What the gate does NOT need to enforce](#what-the-gate-does-not-need-to-enforce)
+### What the gate does NOT need to enforce
 
 - Request-shaping arguments — `temperature`, `max_tokens`,
   `timeout`, `system_prompt`, `purpose`, `messages`, `instructions`,
@@ -576,7 +576,7 @@ it gets the provider gate as well.
   Operators only need to think about `plugins.entries` for plugins
   that want finer routing.
 
-## [What the host owns](#what-the-host-owns)
+## What the host owns
 
 A complete list of the things `ctx.llm` does for the plugin so you
 don't have to:
@@ -603,7 +603,7 @@ don't have to:
 - **Audit log.** Each call writes one INFO line to `agent.log` with
   the plugin id, provider/model, purpose, and token totals.
 
-## [What the plugin owns](#what-the-plugin-owns)
+## What the plugin owns
 
 - **Request shape.** `messages` for chat, `instructions` + `input`
   for structured. The plugin builds the prompt; the host runs it.
@@ -618,7 +618,7 @@ don't have to:
   loop on `complete()` for every gateway message without thinking
   about token spend.
 
-## [Asking the session's own agent (`ctx.side_question`)](#asking-the-sessions-own-agent-ctxside_question)
+## Asking the session's own agent (`ctx.side_question`)
 
 `ctx.llm` runs a fresh call that knows only what the plugin sends it.
 `ctx.side_question` asks the session's *own* agent instead: the same
@@ -663,7 +663,7 @@ capabilities:
   - llm.side_question
 ```
 
-### [Lease rules](#lease-rules)
+### Lease rules
 
 - `post_llm_call` receives `side_question_token` (a string) when at
   least one loaded plugin holds the capability, else `None`. Cron runs
@@ -681,7 +681,7 @@ capabilities:
 - `timeout` defaults to **15 seconds** and is capped at 60. It covers
   the whole call, including setting up the request.
 
-### [What you get back](#what-you-get-back)
+### What you get back
 
 The text of the agent's reply, or `None`. `None` means the call was
 refused or failed: a Mixture-of-Agents runtime, an agent-as-provider
@@ -706,7 +706,7 @@ Observability plugins see the call as an auxiliary call:
 plugin, and the turn-scoped `pre_api_request` /
 `post_api_request` do not fire for it.
 
-## [Forking the session's own agent (`ctx.fork_session`)](#forking-the-sessions-own-agent-ctxfork_session)
+## Forking the session's own agent (`ctx.fork_session`)
 
 Experimental
 
@@ -766,7 +766,7 @@ The consent screen shows: "Run a background copy of your agent after a
 turn. It sees the whole session, including memory, can use the
 plugin's own tools, and spends your main model's tokens."
 
-### [Signature and rules](#signature-and-rules)
+### Signature and rules
 
 `ctx.fork_session(token, prompt, *, tools=(), max_iterations=8, input_budget=None, task=None, timeout=None, on_tool=None)` returns a handle, or `None`
 when nothing was started.
@@ -876,7 +876,7 @@ when nothing was started.
   `handle.edit`, or `ctx.emit_to_session` for a Desktop pane); an exception it
   raises is logged and never reaches the fork. A denied call never reaches it.
 
-### [Granting core tools to one plugin's forks (`fork_tools`)](#granting-core-tools-to-one-plugins-forks-fork_tools)
+### Granting core tools to one plugin's forks (`fork_tools`)
 
 No core tool is fork-safe by default: a handler like `terminal` starts
 processes, and `read_file` reads whatever the workspace holds. The user can
@@ -909,7 +909,7 @@ processes: both resolve against the session the fork belongs to, not the
 fork's own task id. Grant only what the plugin's job needs: an MCP tool or a tool that
 starts background work can outlive the fork's dispatch guard.
 
-### [From a slash command](#from-a-slash-command)
+### From a slash command
 
 A slash-command handler that names a `side_question_token` keyword gets a
 lease on the calling session's live agent, taken when the command runs, on
@@ -929,7 +929,7 @@ round is left out), on the warm prompt cache, and the main turn keeps going.
 The fork is cancelled when the session's *next* turn starts, and by an
 interrupt or the session ending, like every plugin fork.
 
-### [Building a side-thread plugin (the `/btw --explore` pattern)](#building-a-side-thread-plugin-the-btw---explore-pattern)
+### Building a side-thread plugin (the `/btw --explore` pattern)
 
 These pieces are enough to run a tool-using side investigation beside the main
 conversation, report back, and bring the report in only when the user asks:
@@ -987,7 +987,7 @@ On Desktop the same plugin can dock its side chat beside the conversation: a
 with its follow-up box sending the plugin's slash command for the session, so
 each follow-up gets a fresh `side_question_token`.
 
-### [The handle](#the-handle)
+### The handle
 
 `handle.done`, `handle.cancelled`, `handle.outcome`, `handle.result` (the
 fork's final text, or `None`), `handle.actions` (the whitelisted tool
@@ -1002,7 +1002,7 @@ Mixture-of-Agents runtime), `agent_provider` (an agent-as-provider
 runtime that runs its own tools) or `runtime_changed` (the session
 switched model or provider since the turn). The handle never exposes the fork agent itself.
 
-### [Telling a fork from the live agent](#telling-a-fork-from-the-live-agent)
+### Telling a fork from the live agent
 
 A tool handler called inside the fork receives the keyword
 `turn_origin="plugin_fork:<plugin id>"` (declare it, or accept
@@ -1015,7 +1015,7 @@ fork's provider requests fires `pre_auxiliary_call` /
 `post_auxiliary_call` with `aux_task="plugin_fork"` and `plugin_id`, never
 the turn-scoped `pre_api_request` / `post_api_request`.
 
-## [Idle tasks (`ctx.register_idle_task`)](#idle-tasks-ctxregister_idle_task)
+## Idle tasks (`ctx.register_idle_task`)
 
 Experimental, like `fork_session` (see the note [above](#forking-the-sessions-own-agent-ctxfork_session)).
 `ctx.register_idle_task(name, fn, *, interval_hours, min_idle_hours=2, first_run="defer")` runs a
@@ -1043,7 +1043,7 @@ The contract a task's `fn` is written against:
 - Model calls from `fn` go through `ctx.llm` and its trust gate. `fn` has no turn, so it gets no
   `side_question_token` and cannot fork the session.
 
-## [Where this fits in the plugin surface](#where-this-fits-in-the-plugin-surface)
+## Where this fits in the plugin surface
 
 Existing `ctx.*` methods extend an existing Hermes subsystem:
 
@@ -1061,7 +1061,7 @@ tool the agent invokes, use `register_tool`. If it needs to react
 to a lifecycle event, use `register_hook`. If it needs to make its
 own model call — for any reason, structured or not — `ctx.llm`.
 
-## [Reference](#reference)
+## Reference
 
 - Implementation: [`agent/plugin_llm.py`](https://github.com/NousResearch/hermes-agent/blob/main/agent/plugin_llm.py)
 - Tests: [`tests/agent/test_plugin_llm.py`](https://github.com/NousResearch/hermes-agent/blob/main/tests/agent/test_plugin_llm.py)

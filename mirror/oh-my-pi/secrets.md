@@ -1,163 +1,211 @@
-# Secret Obfuscation
+# Credentials & secrets
 
-Redacts sensitive values (API keys, tokens, passwords) in conversation messages sent to LLM providers. With `on`, configured secrets and built-in credential-shaped token patterns are replaced in supported message and replay text fields. Static system prompts, static tool definitions, and binary payloads are not redacted by this subsystem. Reversible placeholders are restored in model-authored tool arguments before execution and when local session context is rebuilt for display or resume.
+> Understand how omp stores and encrypts credentials, resolves precedence, loads .env files, and shares auth across machines.
 
-## Modes
+This page covers how omp stores, encrypts, selects, transfers, and proxies **provider credentials** (OAuth sign-ins and API keys). If you want to redact secrets inside prompts and tool results before they reach a model provider, see [What leaves your machine](https://omp.sh/docs/privacy#redact-secrets-before-they-leave-your-machine).
 
-`secrets.enabled` is `auto` by default. Change it in `/settings` (Providers → Privacy → Hide Secrets) or in `config.yml`:
+The recommended way to sign in is `/login` inside a session (or `omp login` from the shell). It avoids putting keys in shell history, refreshes OAuth tokens automatically, and lets you inspect or remove accounts from the same menu:
 
-```yaml
-secrets:
-   enabled: "on" # "auto" (default) | "on" | "off"
+```text
+/login
+/login anthropic
+/logout anthropic
 ```
 
-| Value            | Behavior                                                                                                                                  |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `auto` (default) | Pasted text that looks like a secret becomes a lock placeholder in the draft, and `@s:` saved secrets reach the model as placeholders.    |
-| `on`             | Everything `auto` does, plus the startup scan described in [How it works](#how-it-works).                                                 |
-| `off`            | No paste detection, no `@s:` secrets, no redaction: pasted text reaches the model verbatim.                                              |
+Paste API keys or callback URLs only into omp's login prompt—never into a chat message. omp excludes `/login <callback-or-code>` commands from composer history.
 
-Legacy boolean values still load: `true` maps to `on`, `false` to `off`.
+## Where credentials live and encryption at rest
 
-## How it works
+Without an auth broker, stored credentials live in SQLite at:
 
-1. With `on`, secrets are collected on session startup from:
-   - **Environment variables** whose names match common secret patterns (`KEY`, `SECRET`, `TOKEN`, `PASSWORD`, `PASS`, `AUTH`, `CREDENTIAL`, `PRIVATE`, `OAUTH`) with values at least 8 characters long
-   - **`secrets.yml` files** (see below)
-   - Built-in reversible regexes for common credential shapes that appear only in session content or tool results: GitHub, GitLab, OpenAI, and Anthropic tokens, AWS access keys, Google API keys, Slack tokens, npm tokens, Stripe secret and restricted keys and webhook secrets, Hugging Face tokens, SendGrid keys, JWTs, Bearer header tokens, and PEM private key blocks
-   - Passwords embedded in connection-URL environment values — any variable holding a `scheme://user:password@host`-style value (for example `DATABASE_URL`) has its password registered regardless of the variable name when it is at least 8 characters long. Both raw and percent-decoded forms are collected when they meet that limit.
-
-2. Provider-visible text has matching values replaced with deterministic placeholders such as `$$3P8W5JH1TK2Q$$`, `$$3P8W5JH1TK2Q:L$$`, or `$$GITHUBTOKEN_3P8W5JH1TK2Q:L$$`.
-
-3. Live model-authored tool arguments are deep-walked and placeholders are restored before the tool executes. Session context restores placeholders for local display/resume and re-obfuscates it before provider replay. Replace-mode substitutions are one-way and are not restored.
-
-Two modes control what happens to each secret:
-
-| Mode                  | Behavior                                                                                      | Reversible |
-| --------------------- | --------------------------------------------------------------------------------------------- | ---------- |
-| `obfuscate` (default) | Replaced with a deterministic `$$HASH(:hint)$$` or `$$FRIENDLY_HASH(:hint)$$` placeholder     | Yes        |
-| `replace`             | Replaced with the configured `replacement`, or a deterministic same-length value when omitted | No         |
-
-Obfuscate-mode plain values and regex matches shorter than 8 characters are ignored to avoid redacting ordinary short words. Replace mode can handle short values; a replace-mode regex with no custom replacement is rejected only when every possible 1–2 character match would be impossible to redact to a distinct stable value.
-
-## secrets.yml
-
-Define custom secret entries in YAML. Two locations are checked:
-
-| Level   | Path                                                                   | Purpose                                            |
-| ------- | ---------------------------------------------------------------------- | -------------------------------------------------- |
-| Global  | `<active-agent-dir>/secrets.yml` (normally `~/.omp/agent/secrets.yml`) | Secrets across projects using that agent directory |
-| Project | `<cwd>/.omp/secrets.yml`                                               | Project-specific secrets                           |
-
-Project entries override global entries with matching `content`. The global location follows the session's agent directory, including named profiles and explicit SDK agent-directory overrides.
-
-### Schema
-
-Each entry in the array has these fields:
-
-| Field          | Type                         | Required | Description                                                   |
-| -------------- | ---------------------------- | -------- | ------------------------------------------------------------- |
-| `type`         | `"plain"` or `"regex"`       | Yes      | Match strategy                                                |
-| `content`      | string                       | Yes      | The secret value (plain) or regex pattern (regex)             |
-| `mode`         | `"obfuscate"` or `"replace"` | No       | Default: `"obfuscate"`                                        |
-| `replacement`  | string                       | No       | Custom replacement (replace mode only)                        |
-| `flags`        | string                       | No       | Regex flags (regex type only)                                 |
-| `friendlyName` | string                       | No       | Sanitized model-visible label for obfuscate-mode placeholders |
-
-### Examples
-
-#### Plain secrets
-
-```yaml
-# Obfuscate a specific API key (default mode)
-- type: plain
-  content: sk-proj-abc123def456
-
-# Replace a database password with a fixed string
-- type: plain
-  content: hunter2
-  mode: replace
-  replacement: "********"
+```text
+~/.omp/agent/agent.db
 ```
 
-#### Friendly names
+Named profiles (`--profile`), `PI_CODING_AGENT_DIR`, and XDG data directories can relocate this file; `/login` prints the active path after saving. On POSIX systems, omp creates the directory with mode `0700` and the database with mode `0600`. Protect `agent.db-wal`, `agent.db-shm`, and backups with the same permissions.
 
-`friendlyName` adds semantic context to reversible obfuscation placeholders without exposing the secret value:
+### Encrypt credentials with your OS vault (`auth.encrypt`)
 
-```yaml
-- type: plain
-  content: github_pat_abc123def456
-  friendlyName: GitHub Token
-```
+omp can encrypt credential rows in `agent.db` (AES-256-GCM) under a 32-byte master key kept in your OS credential vault: macOS Keychain, Windows Credential Manager, or a Linux Secret Service keyring.
 
-This produces placeholders shaped like `$$GITHUBTOKEN_3P8W5JH1TK2Q:L$$`. The friendly name is sanitized to uppercase letters and digits, capped at 32 characters, and omitted if it sanitizes to an empty value. Invalid optional `friendlyName` metadata does not disable the secret entry; the secret still obfuscates with an unlabeled placeholder. A label is also dropped for a particular placeholder if it would expose a configured literal secret or match a configured secret regex.
+When `auth.encrypt` is unset (the default):
 
-Native Responses replay plaintext is obfuscated too, including message text, tool arguments/results, and file/web-search text. Dynamic definitions in `mcp_list_tools`, `tool_search_output`, and `additional_tools` also redact tool/namespace descriptions, shell skill descriptions, MCP annotations, and schema descriptive annotations and examples. Schema constraints (including `enum`/`const`), execution defaults, unknown schema extensions, identifiers, authentication/routing settings, and grammars remain unchanged and outside text redaction. Static `context.tools`, system prompts, and image/file bytes are unchanged.
+- an existing unencrypted store stays unencrypted;
+- an existing encrypted store stays encrypted; and
+- a fresh store encrypts automatically if your OS vault answers without prompting. Headless hosts (SSH sessions, CI, Linux without a display) never touch the vault automatically.
 
-Native collision values are collected through the same field traversal before redaction, so a value found only in a dynamic definition or search item can invalidate an earlier friendly prefix in history or pending advisor updates. Advisors re-scrub replay and its next-compaction source after maintenance commits, including snapshots containing newly discovered values. Encrypted replay and unknown protocol variants remain opaque; encrypted history cannot be retrospectively inspected or rewritten.
-
-The 12-character hash base is an HMAC of the exact secret under a private per-install key (stored at `~/.omp/agent/secret-placeholder.key`, or `$XDG_STATE_HOME/omp/secret-placeholder.key` on XDG-enabled installs, never sent to a model). This prevents a transcript reader from dictionary-hashing a placeholder back to its secret. Secrets that differ only by case receive independent bases, so seeing one placeholder does not let a provider synthesize another by changing the case hint. If the key cannot be persisted on the lazy built-in-token path, the session warns and uses a process-ephemeral key; obfuscation remains reversible within that process but placeholders are not stable across restarts. A case-hint suffix labels the casing of the redacted value:
-
-| Hint | Meaning                                        |
-| ---- | ---------------------------------------------- |
-| `:U` | all cased ASCII letters are uppercase          |
-| `:L` | all cased ASCII letters are lowercase          |
-| `:C` | first cased ASCII letter uppercase, rest lower |
-| `:M` | mixed ASCII casing                             |
-
-`friendlyName` on regex entries labels the configured regex entry, not the matched value. Keep regex labels broad enough to be true for every match.
-
-#### Regex secrets
+To control encryption explicitly, set `auth.encrypt` in global `~/.omp/agent/config.yml` (project config cannot change this) or export `OMP_AUTH_ENCRYPT`:
 
 ```yaml
-# Obfuscate any AWS-style key
-- type: regex
-  content: "AKIA[0-9A-Z]{16}"
-
-# Case-insensitive match with explicit flags
-- type: regex
-  content: "api[_-]?key\\s*=\\s*\\w+"
-  flags: "i"
-
-# Regex literal syntax (pattern and flags in one string)
-- type: regex
-  content: "/bearer\\s+[a-zA-Z0-9._~+\\/=-]+/i"
+# ~/.omp/agent/config.yml
+auth:
+  encrypt: true   # or OMP_AUTH_ENCRYPT=1
 ```
 
-Regex entries always scan globally (the `g` flag is enforced automatically). The regex literal syntax `/pattern/flags` is supported as an alternative to separate `content` + `flags` fields. Escaped slashes within the pattern (`\\/`) are handled correctly.
+Setting `auth.encrypt: false` (or `OMP_AUTH_ENCRYPT=0`) decrypts already-encrypted rows on the next start (one final vault read) and stops using the OS vault afterward.
 
-Entries run as `LinearRegExp` (`packages/utils/src/regex/linear-regexp.ts`): JavaScript syntax and matches, with a matcher designed to avoid catastrophic backtracking. It supports Unicode modes (`u` and `v`) and scoped modifiers such as `(?i:…)`. Unicode properties of strings such as `\p{RGI_Emoji}` use native matching only for the individual class, not the full expression. Patterns outside the engine’s supported shapes or size limits can still use the native engine.
+To back up or copy the master key to another machine:
 
-#### Replace mode with regex
-
-```yaml
-# One-way replace connection strings (not reversible)
-- type: regex
-  content: "postgres://[^\\s]+"
-  mode: replace
-  replacement: "postgres://***"
+```sh
+omp auth key                           # print the base64 master key (keep secret)
+omp auth key | ssh host omp auth key - # install on another machine and re-encrypt its agent.db
 ```
 
-## Invalid entries and files
+> **Note:** Google AI Ultra sign-ins bind to a device-specific key and stay in that machine's `agent.db`, even if you copy the database or configure an auth broker. Sign in on each machine separately.
 
-- A missing `secrets.yml` is treated as no entries.
-- A parse failure or non-array document is ignored with a warning.
-- Invalid entries are skipped individually with a warning. `type` must be `plain` or `regex`; `content` must be a non-empty string; `mode`, `replacement`, `flags`, and regex syntax are validated as shown above.
-- Invalid optional `friendlyName` metadata is dropped without dropping an otherwise valid entry.
+## Which credential wins
 
-## Interaction with automatic detection
+When more than one credential exists for the same provider, omp picks the first match in this order:
 
-Environment variables are collected first, file-defined entries follow, and the built-in credential regex runs last so configured entries see matching content before the generic detector. Duplicate environment values are collapsed within the environment scan. Environment and file entries are not deduplicated against each other, so a plain value present in both is registered twice; both placeholders restore to the same secret, so deobfuscation is unaffected.
+| Priority | Source | Notes |
+|---|---|---|
+| 1 | `omp --api-key <key>` | One-run override for the selected model's provider. Avoid on shared hosts (visible in shell history and process lists). |
+| 2 | `providers.<id>.apiKey` in `models.yml` | Explicit provider override, typically for a custom `baseUrl` or gateway. Intentionally beats stored OAuth. |
+| 3 | Stored OAuth login | Refreshed and rotated across multiple accounts automatically. |
+| 4 | API key saved via `/login` | An interactive `/login` key beats environment variables. |
+| 5 | Extension provider `apiKey` fallback | Used when an extension registers both an `apiKey` reference and a login flow. |
+| 6 | Provider environment variable | Includes values loaded from `.env` files (for example `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`). |
+| 7 | Other stored static API key | For example a key migrated to a broker. |
 
-## Key files
+Because stored `/login` credentials outrank environment variables, exporting `ANTHROPIC_API_KEY` will **not** override an existing `/login anthropic` session. Run `/logout anthropic` first, or pin the key in `models.yml`.
 
-- `packages/coding-agent/src/secrets/index.ts` -- loading, merging, env var collection
-- `packages/coding-agent/src/secrets/obfuscator.ts` -- `SecretObfuscator` class, placeholder generation, message obfuscation
-- `packages/coding-agent/src/secrets/regex.ts` -- regex literal parsing and compilation
-- `packages/coding-agent/src/secrets/message-transform.ts` -- provider-context and local-context transforms
-- `packages/coding-agent/src/secrets/patterns.ts` -- built-in credential patterns
-- `packages/coding-agent/src/secrets/settings.ts` -- `secrets.enabled` setting definition
+## How `.env` files are loaded
 
-## See also
+Before looking up provider environment variables, omp loads `.env` files in this order. For each variable, the first **non-empty** value wins:
 
-- [`auth-broker-gateway.md`](./auth-broker-gateway.md) -- remote credential vault and forward-proxy that keep provider OAuth refresh tokens and access tokens off developer hosts entirely (complementary to in-process obfuscation).
+1. Non-empty value already in the process environment
+2. `<project>/.env`
+3. `~/.omp/agent/.env` (active agent directory)
+4. `~/.omp/.env` (active config root)
+5. `~/.env`
+
+An empty process variable can be filled by a `.env` file. Within the same file, an `OMP_*` key also mirrors to the matching `PI_*` name. Never commit a `.env` file containing secrets to source control.
+
+## Manage multiple accounts and sign out
+
+Run `/login <provider>` again to add another account, organization, or workspace (for example a personal Claude Max plan and a Team seat, or multiple ChatGPT workspaces). omp rotates across stored accounts automatically; see [Speed, usage & cost](https://omp.sh/docs/usage#rotate-across-multiple-accounts).
+
+Run `/logout` (or `/logout <provider>`) to remove **one** selected stored account. `/logout` does not unset environment variables, remove `models.yml` keys, or clear `--api-key`; after removing a credential, omp tells you if another source is still active.
+
+Removing a local row does not revoke the token at the provider. If a machine is lost or a key leaks:
+
+1. Revoke the OAuth grant or API key in the provider's security console (for Google AI Ultra, `/logout google-ai-ultra` also offers **Disconnect Google Account** on `F5`).
+2. Remove the local entry with `/logout`.
+3. Sign in again or replace the key, and verify in `/login`.
+
+## Copy credentials between machines (`omp auth`)
+
+Use `omp auth export` and `omp auth import` to move stored local credentials from one machine's `agent.db` to another:
+
+```sh
+# Export to a file (keep it secret and delete after import)
+omp auth export > credentials.json
+omp auth import credentials.json
+
+# Or copy directly over SSH without writing a file
+omp auth export | ssh devbox omp auth import -
+```
+
+`omp auth import` merges into the target store: an imported OAuth login replaces an existing login for the same account, an imported API key replaces that provider's stored API key, and all other credentials stay untouched. Both commands operate on local `agent.db` only and refuse to run when an auth broker is configured.
+
+> **Warning:** `omp auth export` outputs live secrets, including OAuth refresh tokens. Providers that rotate refresh tokens on use accept only the newest token—once the second machine refreshes, the original machine may be signed out. To share live OAuth accounts across machines without token collisions, use an auth broker instead.
+
+## Share credentials across machines (`omp auth-broker`)
+
+Use `omp auth-broker` when several trusted machines should share one pool of accounts and keep OAuth refresh tokens on one host.
+
+On the broker host:
+
+```sh
+omp auth-broker login anthropic
+omp auth-broker serve                # default bind: 127.0.0.1:8765
+omp auth-broker token                # print the bearer token
+```
+
+For a remote broker host where the OAuth browser callback must reach your laptop, tunnel the callback over SSH:
+
+```sh
+omp auth-broker login anthropic --via=user@broker
+```
+
+Expose the broker only over a private network (such as Tailscale or WireGuard) or behind a TLS-terminating reverse proxy—the broker speaks plain HTTP.
+
+On each client machine, point omp at the broker via environment variables or global `~/.omp/agent/config.yml` (project config can never redirect credentials):
+
+```sh
+export OMP_AUTH_BROKER_URL="https://auth.example.internal"
+export OMP_AUTH_BROKER_TOKEN="<broker-token>"
+omp auth-broker status
+```
+
+Key broker behaviors:
+
+- **Trust boundary:** clients receive API keys and OAuth **access** tokens so they call providers directly; OAuth **refresh** tokens stay on the broker. Clients cache a short-lived encrypted snapshot at `~/.omp/cache/auth-broker-snapshot.enc`.
+- **Fail closed:** if `auth.broker.url` is set without a token, startup fails instead of silently falling back to local `agent.db`.
+- **Migration & rotation:** upload existing local credentials with `omp auth-broker migrate --from-local` (add `--include-oauth` or `--include-env` as needed). Rotate the broker bearer with `omp auth-broker token --regenerate`, then restart the broker and update clients.
+
+## Proxy requests without sharing tokens (`omp auth-gateway`)
+
+Use `omp auth-gateway` when less-trusted clients (containers, CI runners, helper tools) need to call models without ever receiving provider API keys or OAuth tokens.
+
+### Network gateway (`serve`)
+
+The network gateway sits in front of an auth broker and serves OpenAI, Anthropic, Responses, pi-native, image, speech, transcription, embedding, rerank, and Spotlight routes:
+
+```sh
+omp auth-gateway serve               # default bind: 127.0.0.1:4000
+omp auth-gateway token               # print or --regenerate the gateway bearer
+omp auth-gateway check               # verify broker credentials
+```
+
+To issue restricted tokens for specific tools or CI jobs, pass `--clients=<file>` with SHA-256 token digests (`tokenSha256`), allowed `models`, and optional `accounts` (identity keys from `omp usage accounts`):
+
+```json
+{
+  "ci": {
+    "tokenSha256": "<hex-sha256-of-client-token>",
+    "models": ["anthropic/claude-opus-5-5", "openai-codex/*"],
+    "accounts": {
+      "anthropic": ["email:ci@example.com|org:org-team"]
+    }
+  }
+}
+```
+
+Client tokens cannot query `/v1/usage`, cannot use unlisted models or accounts, and are reloaded every 10 seconds without restarting the gateway.
+
+### Local parent-process gateway (`stdio`)
+
+For a single trusted local parent process (an editor, script, or helper tool), run:
+
+```sh
+omp auth-gateway stdio
+```
+
+`stdio` needs no port, no bearer token, and no auth broker—it reads JSON-line requests from `stdin` and uses omp's own credentials, `models.yml`, and model roles (including `@role` selectors and `retry.fallbackChains`).
+
+## Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| `auth.encrypt` | unset | Force AES-256-GCM encryption of `agent.db` credentials using your OS vault (`true`, `false`, or `OMP_AUTH_ENCRYPT`). Global only. |
+| `auth.broker.url` | unset | URL of a shared `omp auth-broker serve` instance (`OMP_AUTH_BROKER_URL`). Global only. |
+| `auth.broker.token` | unset | Bearer token for the auth broker (`OMP_AUTH_BROKER_TOKEN`). Global only. |
+| `auth.unpausedProviders` | `[]` | Opt back into providers paused for account risk. Global only. |
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Exported API key is ignored | A stored `/login` account, `models.yml` key, or `--api-key` outranks environment variables. Run `/logout <provider>` or inspect `/login` to see which source is active. |
+| `/logout` left the provider still authenticated | You have another stored account, an exported environment variable, a `.env` entry, or a `models.yml` key. Check the message after `/logout` to see the remaining source. |
+| `omp auth export` refuses to run | An auth broker is configured; credentials live on the broker host, not in local `agent.db`. Run `omp auth export` on the broker host or clear `auth.broker.url`. |
+| Browser OAuth callback fails on a remote machine | Use the provider's device flow (for example `/login openai-codex-device`), paste the callback URL or code back when prompted, or use `omp auth-broker login <provider> --via=user@host`. |
+| Broker clients fail to start | Run `omp auth-broker status`. Verify URL reachability and that `OMP_AUTH_BROKER_TOKEN` matches the running broker (restart the broker after `--regenerate`). |
+
+## Related
+
+- [Providers](https://omp.sh/docs/providers): provider-specific sign-in steps, plan routes, and caveats.
+- [What leaves your machine](https://omp.sh/docs/privacy): secret redaction (`secrets.yml`) and outbound network flows.
+- [Environment variables](https://omp.sh/docs/env): exact environment variable names for every provider and auth setting.
+- [Speed, usage & cost](https://omp.sh/docs/usage): account rotation, usage limits, and `omp usage accounts`.

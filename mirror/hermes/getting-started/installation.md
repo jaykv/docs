@@ -2,7 +2,7 @@
 
 Getting Started
 
-# [Installation](#installation)
+# Installation
 
 Get Hermes Agent up and running in under two minutes!
 
@@ -11,9 +11,9 @@ Platform Support
 For the full platform support matrix (which OSes, distribution methods, and
 platform-gated features are supported), see **[Platform Support](/docs/getting-started/platform-support)**.
 
-## [Quick Install](#quick-install)
+## Quick Install
 
-### [Desktop packages on macOS, Windows, and Linux](#desktop-packages-on-macos-windows-and-linux)
+### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
 [Hermes website](https://hermesagent.com/). Linux AppImages are
@@ -70,17 +70,17 @@ Desktop bundle OS requirements and fallbacks
 - **Windows Desktop Bundle (Microsoft Store & `.appinstaller` MSIX):** requires **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64. On Windows 10 or Windows 11 earlier than 22H2, use the [Windows source installer (`install.ps1`)](#windows-native) below or [WSL2](/docs/user-guide/windows-wsl-quickstart).
 - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 
-### [Without Hermes Desktop:](#without-hermes-desktop)
+### Without Hermes Desktop:
 
 For a command-line only install without Hermes Desktop, run:
 
-#### [Linux / macOS / WSL2](#linux--macos--wsl2)
+#### Linux / macOS / WSL2
 
 ```
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-#### [Windows (native)](#windows-native)
+#### Windows (native)
 
 Run in powershell:
 
@@ -94,13 +94,13 @@ If you want to install & run Hermes Desktop after a command-line only install, s
 hermes desktop
 ```
 
-### [Android / Termux](#android--termux)
+### Android / Termux
 
 Use the [Termux APT package](/docs/getting-started/termux) on aarch64 Android devices.
 Configure its signed repository before running `pkg install hermes-agent`.
 The desktop/server scripts are not the Termux installation path.
 
-### [What the source installer does](#what-the-source-installer-does)
+### What the source installer does
 
 The scripts clone the source, bootstrap uv, and delegate dependency preparation
 to PM. PM provides pinned Python, Node.js, npm, pnpm, ripgrep, and FFmpeg. The source
@@ -137,7 +137,7 @@ directory; a failed step prints its last lines and the log path. CI (`CI` or
 `GITHUB_ACTIONS` set), redirected output, `--verbose` / `-Verbose` or
 `HERMES_INSTALL_VERBOSE=1` stream everything instead.
 
-#### [Install layout](#install-layout)
+#### Install layout
 
 | Method | Code | CLI entry point | Default user data |
 | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ PM's tool store and per-install Python generations have separate lifetimes.
 See [Package management](/docs/reference/package-management) for their locations.
 Do not remove the data root to repair an application installation.
 
-### [After Installation](#after-installation)
+### After Installation
 
 Reload your shell and start chatting:
 
@@ -193,7 +193,7 @@ You don't need to rebuild your setup from scratch. Restore a full backup with `h
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 For the POSIX source script, provide Git, curl, tar, and SHA-256 utilities.
 Windows can bootstrap its pinned Git for Windows archive when Git is absent.
@@ -227,7 +227,7 @@ Nix is **no longer an explicitly supported install path** (best-effort only). If
 
 ---
 
-## [Manual / Developer Installation](#manual--developer-installation)
+## Manual / Developer Installation
 
 For a source checkout, start with the
 [PM developer workflow](/docs/reference/package-management#developer-workflow).
@@ -236,7 +236,7 @@ It covers activation, daily commands, dependency refresh, and current bootstrap 
 
 ---
 
-## [Non-Sudo / System Service User Installs](#non-sudo--system-service-user-installs)
+## Non-Sudo / System Service User Installs
 
 Run the source installer as the intended service user. Its home, tool store,
 configuration, and launcher must belong to that user.
@@ -271,7 +271,7 @@ ask an administrator to run. See
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
@@ -281,7 +281,7 @@ ask an administrator to run. See
 
 For more diagnostics, run `hermes doctor` — it will tell you exactly what's missing and how to fix it.
 
-### [Symlinked home directories and external storage](#symlinked-home-directories-and-external-storage)
+### Symlinked home directories and external storage
 
 Hermes supports a symlinked `HERMES_HOME` and symlinked home subdirectories,
 including `hooks`, `skills`, `sessions`, and `logs`. During home initialization,
@@ -301,7 +301,7 @@ Keep your existing `config.yaml`; running `hermes setup` is not the repair for a
 unavailable directory. This is a directory-availability check, not a mount monitor:
 an existing directory cannot establish that the intended volume is mounted.
 
-## [Install method auto-detection](#install-method-auto-detection)
+## Install method auto-detection
 
 The update owner depends on the running installation, not only its data home.
 Source checkouts use the managed Git update path. Desktop bundles, Docker,

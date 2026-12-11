@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Terminal Environment Provider Plugins](#terminal-environment-provider-plugins)
+# Terminal Environment Provider Plugins
 
 Hermes runs shell commands through a pluggable set of **terminal backends**.
 The built-in backends (local, Docker, Modal, Daytona, Vercel Sandbox, SSH)
@@ -16,7 +16,7 @@ exactly like a built-in one via `terminal.backend` in `config.yaml`.
 This page mirrors the [Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
 guide — same registration flow, same scope semantics.
 
-## [What a provider controls](#what-a-provider-controls)
+## What a provider controls
 
 A registered backend automatically participates in every core surface:
 
@@ -39,7 +39,7 @@ Declaring these flags on the provider closes the classic "new backend missed
 classification site N" bug class — the core consults the registry at each
 site instead of a hardcoded list of names.
 
-## [Minimal provider](#minimal-provider)
+## Minimal provider
 
 ~/.hermes/plugins/acmebox/\_\_init\_\_.py
 
@@ -108,7 +108,7 @@ hermes plugins enable acmebox
 hermes config set terminal.backend acmebox
 ```
 
-## [Rules](#rules)
+## Rules
 
 - **Reserved names.** Registrations that collide with a built-in backend name
   (`local`, `docker`, `modal`, `managed_modal`, `daytona`, `vercel_sandbox`,
@@ -127,7 +127,7 @@ hermes config set terminal.backend acmebox
   spawned subprocess unconditionally, like the built-in `MODAL_*` /
   `DAYTONA_API_KEY` handling.
 
-## [Environment object contract](#environment-object-contract)
+## Environment object contract
 
 `create_environment()` returns an object satisfying the same duck-typed
 interface as `tools.environments.base.BaseEnvironment`:
@@ -139,7 +139,7 @@ interface as `tools.environments.base.BaseEnvironment`:
 Subclassing `BaseEnvironment` is recommended (you inherit the shared file-sync
 and background-process plumbing) but not required.
 
-## [Background processes and `cleanup()`](#background-processes-and-cleanup)
+## Background processes and `cleanup()`
 
 A background command (`terminal(background=true)`) on a non-local backend is
 polled through the environment object that spawned it. When Hermes tears that
@@ -165,7 +165,7 @@ It also applies to duck-typed environments that don't declare the attribute. So
 raise from `cleanup()` only while the sandbox may still be live; once it is
 destroyed, log any later failure (snapshot bookkeeping, client shutdown) instead.
 
-## [File tools and the host filesystem](#file-tools-and-the-host-filesystem)
+## File tools and the host filesystem
 
 `read_file`, `write_file`, `patch` and `search_files` go through your
 environment's `execute()`, so they see exactly the files your commands see.
@@ -192,7 +192,7 @@ is `False`. Hermes v0.22.5 and earlier ignore the attribute and use the host
 fast path for every `LocalEnvironment` subclass, so pin `requires_hermes` past
 that.
 
-## [Images](#images)
+## Images
 
 Your backend reads its own image setting (a `config_schema` key, or a
 `terminal.<name>_image` key you document). Hermes passes `image=` only for a
@@ -201,7 +201,7 @@ container registers it as `<name>_image` for the active backend, and that value
 reaches `create_environment(image=...)`. Otherwise `image` is `""`; fall back to
 your setting.
 
-## [Starting directory](#starting-directory)
+## Starting directory
 
 Without `default_cwd`, a plugin backend starts in `/root`, and a host-looking
 `terminal.cwd` is replaced by `/root` when `is_container` is set. Return an
@@ -237,7 +237,7 @@ host path.
 `default_cwd` is read on every command, so keep it cheap (no network calls).
 Relative paths are ignored, because Hermes would anchor them on the host.
 
-## [Agent screen and `computer_use`](#bot-desktop-and-computer_use)
+## Agent screen and `computer_use`
 
 The screen, `computer_use` and the browser follow the terminal into Docker and
 SSH sandboxes (and the Singularity plugin's) by spawning long-lived processes there with stdin and
@@ -272,7 +272,7 @@ boundary, so creating the environment refuses with a message naming
 `plugins.isolation: in_process` (before the host starts a sandbox), and the agent
 screen refuses a `supports_streams` backend the same way.
 
-## [Session isolation semantics](#session-isolation-semantics)
+## Session isolation semantics
 
 If your sandbox is **resumed by name** (a durable VM the backend re-attaches
 to), set `session_isolated_when_nonpersistent = True`. With
@@ -281,7 +281,7 @@ sandbox identity instead of sharing one — without this, two independent
 ephemeral runs could attach one live VM and delete it out from under each
 other.
 
-## [Hosted scopes](#hosted-scopes)
+## Hosted scopes
 
 A hosted deployment runs many tenants' agents in one Hermes process, and each
 agent's commands, code, background processes and files live in that agent's

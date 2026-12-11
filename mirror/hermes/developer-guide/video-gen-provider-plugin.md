@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Building a Video Generation Provider Plugin](#building-a-video-generation-provider-plugin)
+# Building a Video Generation Provider Plugin
 
 Video-gen provider plugins register a backend that services every `video_generate` tool call. Built-in providers (xAI, FAL, OpenRouter, DeepInfra) ship as plugins. Add a new one, or override a bundled one, by dropping a directory into `plugins/video_gen/<name>/`.
 
@@ -10,7 +10,7 @@ tip
 
 Video-gen mirrors [Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin) almost line-for-line — if you've built an image-gen backend, you already know the shape. The main differences: a `capabilities()` method advertising modalities/aspect-ratios/durations, and a routing convention (pass `image_url` to use image-to-video, omit it to use text-to-video — the provider picks the right endpoint internally).
 
-## [The unified surface (one tool, two modalities)](#the-unified-surface-one-tool-two-modalities)
+## The unified surface (one tool, two modalities)
 
 The `video_generate` tool exposes two modalities through one parameter:
 
@@ -19,7 +19,7 @@ The `video_generate` tool exposes two modalities through one parameter:
 
 Edit and extend are intentionally out of scope. Most backends don't support them and the inconsistency would force per-backend prose into the agent's tool description.
 
-## [How discovery works](#how-discovery-works)
+## How discovery works
 
 Hermes scans for video-gen backends in three places:
 
@@ -29,7 +29,7 @@ Hermes scans for video-gen backends in three places:
 
 Each plugin's `register(ctx)` function calls `ctx.register_video_gen_provider(...)`. The active provider is picked by `video_gen.provider` in `config.yaml`; `hermes tools` → Video Generation walks users through selection. Unlike `image_generate`, there is no in-tree legacy backend — every provider is a plugin.
 
-## [Directory structure](#directory-structure)
+## Directory structure
 
 ```
 plugins/video_gen/my-backend/
@@ -37,7 +37,7 @@ plugins/video_gen/my-backend/
 └── plugin.yaml      # Manifest with kind: backend
 ```
 
-## [The VideoGenProvider ABC](#the-videogenprovider-abc)
+## The VideoGenProvider ABC
 
 Subclass `agent.video_gen_provider.VideoGenProvider`. Required: `name` property and `generate()` method.
 
@@ -147,7 +147,7 @@ def register(ctx) -> None:
     ctx.register_video_gen_provider(MyVideoGenProvider())
 ```
 
-## [The plugin manifest](#the-plugin-manifest)
+## The plugin manifest
 
 ```
 # plugins/video_gen/my-backend/plugin.yaml
@@ -160,7 +160,7 @@ requires_env:
   - MY_API_KEY
 ```
 
-## [The `video_generate` schema](#the-video_generate-schema)
+## The `video_generate` schema
 
 The tool exposes one schema across every backend. Providers ignore parameters they don't support.
 
@@ -182,7 +182,7 @@ The provider's `capabilities()` advertises which of these are honored. The agent
 
 Local image paths never reach your `generate()`: the tool layer reads them through Hermes' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size.
 
-## [Model families and endpoint routing (the FAL pattern)](#model-families-and-endpoint-routing-the-fal-pattern)
+## Model families and endpoint routing (the FAL pattern)
 
 When your backend has multiple endpoints per "model" — like FAL, where every family (Veo 3.1, Pixverse v6, Kling O3) has both a `/text-to-video` and an `/image-to-video` URL — represent each **family** as one catalog entry. Your `generate()` picks the right endpoint based on whether `image_url` was passed:
 
@@ -203,7 +203,7 @@ def generate(self, prompt, *, image_url=None, model=None, **kwargs):
 
 The user picks `veo3.1` once in `hermes tools`. The agent never thinks about endpoints — it just passes (or doesn't pass) `image_url`.
 
-## [Selection precedence](#selection-precedence)
+## Selection precedence
 
 For per-instance model knobs (see `plugins/video_gen/fal/__init__.py`):
 
@@ -214,7 +214,7 @@ For per-instance model knobs (see `plugins/video_gen/fal/__init__.py`):
 
 The `model=` keyword your `generate()` receives is the outcome of this resolution — a `model` in the agent's tool call is ignored, so the LLM cannot switch backends or billing tiers on its own.
 
-## [Response shape](#response-shape)
+## Response shape
 
 `success_response()` and `error_response()` produce the dict shape every backend returns. Use them — don't hand-roll the dict.
 
@@ -222,11 +222,11 @@ Success keys: `success`, `video` (URL or absolute path), `model`, `prompt`, `mod
 
 Error keys: `success`, `video` (None), `error`, `error_type`, `model`, `prompt`, `aspect_ratio`, `provider`.
 
-## [Where to save artifacts](#where-to-save-artifacts)
+## Where to save artifacts
 
 If your backend returns base64, use `save_b64_video()` to write under `$HERMES_HOME/cache/videos/`. For raw bytes from a follow-up HTTP fetch, use `save_bytes_video()`. Otherwise return the upstream URL directly — the gateway resolves remote URLs on delivery.
 
-## [Testing](#testing)
+## Testing
 
 Drop a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py`. The xAI and FAL tests show the pattern — register, verify catalog, exercise routing both with and without `image_url`, assert clean error responses on missing auth.
 

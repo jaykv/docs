@@ -2,7 +2,7 @@
 
 Messaging PlatformsChinese platforms
 
-# [WeCom Callback (Self-Built App)](#wecom-callback-self-built-app)
+# WeCom Callback (Self-Built App)
 
 Hermes Labs plugin
 
@@ -10,7 +10,7 @@ WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and li
 
 The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of Hermes core. It ships in the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](/docs/user-guide/messaging/wecom) mode; the plugin carries the full setup guide.
 
-## [Install](#install)
+## Install
 
 ```
 hermes plugins install wecom

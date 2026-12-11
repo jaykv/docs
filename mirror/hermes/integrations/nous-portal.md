@@ -2,7 +2,7 @@
 
 Integrations
 
-# [Nous Portal](#nous-portal)
+# Nous Portal
 
 [Nous Portal](https://portal.nousresearch.com) is Nous Research's unified subscription gateway and **the recommended way to run Hermes Agent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [Nous Portal vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
 
@@ -16,9 +16,9 @@ That single command runs the Portal OAuth, lets you pick a Nous model, sets Nous
 
 Don't have a subscription yet? [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) — sign up, then come back and run the command above.
 
-## [What's in the subscription](#whats-in-the-subscription)
+## What's in the subscription
 
-### [300+ frontier models, one bill](#300-frontier-models-one-bill)
+### 300+ frontier models, one bill
 
 The Portal proxies a curated catalog of agentic models from across the ecosystem — billed against your Nous subscription instead of one credit balance per lab.
 
@@ -46,7 +46,7 @@ note
 
 Because routing is per-model and not always through OpenRouter, OpenRouter-specific request extensions (such as `provider` routing preferences, `session_id` sticky routing, or top-level `cache_control`) are not part of the Portal's API contract and may be ignored depending on which backend serves the model.
 
-### [The Nous Tool Gateway](#the-nous-tool-gateway)
+### The Nous Tool Gateway
 
 The same subscription unlocks the [Tool Gateway](/docs/user-guide/features/tool-gateway), which routes Hermes Agent's tool calls through Nous-managed infrastructure. Five backends, one login:
 
@@ -62,15 +62,15 @@ Without the gateway, hooking each of those up means a web search account, a FAL 
 
 You can also enable just specific gateway tools (e.g. web search but not image generation) — see [Mixing the gateway with your own backends](#mixing-the-gateway-with-your-own-backends) below.
 
-### [No credentials in your dotfiles](#no-credentials-in-your-dotfiles)
+### No credentials in your dotfiles
 
 Because everything routes through one OAuth-authenticated Portal session, you don't accumulate a `.env` file with a dozen long-lived API keys. The refresh token at `~/.hermes/auth.json` is the only credential on disk, and Hermes mints short-lived JWTs from it per request — see [Token handling](#token-handling) below.
 
-### [Cross-platform parity](#cross-platform-parity)
+### Cross-platform parity
 
 [Native Windows](/docs/user-guide/windows-native) makes per-tool API key setup its rough edge — installing a web search account, a FAL account, a Browser Use account, an OpenAI key from Windows is the highest-friction part of getting a useful agent. A Portal subscription smooths that out: one OAuth covers the model and every gateway tool, so Windows users get the same experience as macOS/Linux without manually configuring four backends.
 
-## [A note on Hermes 4](#a-note-on-hermes-4)
+## A note on Hermes 4
 
 Nous Research's own **Hermes 4** family (Hermes-4-70B, Hermes-4-405B) is available through the Portal at heavily discounted rates. These are **frontier hybrid-reasoning chat models** — strong at math, science, instruction following, schema adherence, roleplay, and long-form writing.
 
@@ -85,9 +85,9 @@ They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is t
 
 The Portal's own [model info page](https://portal.nousresearch.com/info) carries the same warning, so this isn't a Hermes-side opinion — it's the official guidance from Nous Research.
 
-## [Setup](#setup)
+## Setup
 
-### [Fresh install — one command](#fresh-install--one-command)
+### Fresh install — one command
 
 ```
 hermes setup --portal
@@ -104,7 +104,7 @@ This runs the full setup in one shot:
 
 If you don't have a subscription yet, sign up at [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) first.
 
-### [Existing install — add Portal alongside other providers](#existing-install--add-portal-alongside-other-providers)
+### Existing install — add Portal alongside other providers
 
 If you already have Hermes configured with OpenRouter, Anthropic, or any other provider and you want to add the Portal alongside them:
 
@@ -116,17 +116,17 @@ hermes model
 
 Your existing providers stay configured. You can switch between them with `/model` mid-session or `hermes model` between sessions — the Portal becomes one of your available providers, not your only one.
 
-### [Headless / SSH / remote setup](#headless--ssh--remote-setup)
+### Headless / SSH / remote setup
 
 OAuth needs a browser, but the loopback callback runs on the machine where Hermes is running. For remote hosts, see [OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh) — the same patterns work for the Portal as for any other OAuth-based provider (`ssh -L` port forwarding).
 
-### [Agent setup](#profile-setup)
+### Agent setup
 
 If you use [Hermes agents](/docs/user-guide/profiles), the Portal refresh token is automatically shared across all agents via a shared token store. Sign in once on any agent, and the rest pick it up automatically — no need to repeat the OAuth flow per agent.
 
-## [Using the Portal day-to-day](#using-the-portal-day-to-day)
+## Using the Portal day-to-day
 
-### [Inspecting what's wired up](#inspecting-whats-wired-up)
+### Inspecting what's wired up
 
 ```
 hermes portal            # log in to Nous Portal + set it up (one-shot onboarding)
@@ -156,7 +156,7 @@ hermes portal open       # open the subscription management page in your browser
   Cloud terminal        not configured
 ```
 
-### [Switching models](#switching-models)
+### Switching models
 
 Inside a session:
 
@@ -179,7 +179,7 @@ Outside a session (the full setup wizard, useful when adding a new provider):
 hermes model
 ```
 
-### [Mixing the gateway with your own backends](#mixing-the-gateway-with-your-own-backends)
+### Mixing the gateway with your own backends
 
 If you already have, say, a Browserbase account and want to keep using it while routing web search and image generation through Nous, that's supported. Use `hermes tools` to pick backends per tool:
 
@@ -193,14 +193,14 @@ hermes tools
 
 The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends show up in `hermes tools` whether or not you're logged into Nous Portal — if you pick "Nous Subscription" before authenticating, Hermes runs the Portal login inline (it won't change your inference provider or touch your other tools). See the [Tool Gateway docs](/docs/user-guide/features/tool-gateway) for the full per-tool configuration matrix.
 
-### [Subscription management](#subscription-management)
+### Subscription management
 
 Manage your plan, view usage, or upgrade/cancel at any time:
 
 - **Web:** [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription)
 - **CLI shortcut:** `hermes portal open` (opens the same page in your default browser)
 
-## [Configuration reference](#configuration-reference)
+## Configuration reference
 
 After `hermes setup --portal`, `~/.hermes/config.yaml` will look like:
 
@@ -231,7 +231,7 @@ The runtime always follows the stored selection — direct API keys left in `.en
 
 The OAuth refresh token is stored separately at `~/.hermes/auth.json` (not in `config.yaml` — credentials and configuration are kept separate by design).
 
-## [Token handling](#token-handling)
+## Token handling
 
 Hermes mints a short-lived JWT from your stored Portal refresh token on each inference call rather than reusing a long-lived API key. The token lifecycle is fully automatic — refresh, mint, retry on transient 401 — and you never see it.
 
@@ -246,9 +246,9 @@ If the Portal invalidates the refresh token (password change, manual revoke, ses
 
 A device-code sign-in (`hermes auth add nous --type oauth`, `/login` from chat, the Desktop sign-in) expires after 30 days without a token refresh. When the Portal reports that deadline with each token (`refresh_token_expires_in`), every refresh moves it forward, so a gateway that keeps running stays signed in. Against a Portal that does not report it, Hermes assumes the older rule: 30 days from the moment you approved the sign-in, however often the token refreshes. Either way, during the last three days `hermes auth status nous` prints the deadline, and a running gateway posts a warning once a day to each home channel of the agent that is about to lose its sign-in. Send `/login` to the bot in a direct message, or run `hermes auth add nous --type oauth` on the host, to start a new 30 days. A sign-in that has neither a reported deadline nor a recorded approval time shows no deadline until its next refresh or sign-in.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### [`hermes portal info` shows "not logged in"](#hermes-portal-info-shows-not-logged-in)
+### `hermes portal info` shows "not logged in"
 
 You haven't completed the OAuth flow, or your refresh token was wiped. Run:
 
@@ -258,11 +258,11 @@ hermes portal
 
 or use `hermes model` and re-select Nous Portal.
 
-### [Got a "re-authentication required" message mid-session](#got-a-re-authentication-required-message-mid-session)
+### Got a "re-authentication required" message mid-session
 
 Your Portal refresh token was invalidated (password change, manual revoke, or session expiry). Run `hermes auth add nous` and your next request will use the new credentials. Any quarantine on the old token clears automatically on successful re-login.
 
-### [Want to use a specific provider model that the Portal doesn't expose](#want-to-use-a-specific-provider-model-that-the-portal-doesnt-expose)
+### Want to use a specific provider model that the Portal doesn't expose
 
 The Portal routes each model to a suitable backend — some through OpenRouter, others through proprietary or secondary providers — so most models OpenRouter supports are generally available. If a specific model isn't appearing in `/model`, try the OpenRouter-style slug directly:
 
@@ -272,11 +272,11 @@ The Portal routes each model to a suitable backend — some through OpenRouter, 
 
 If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.
 
-### [Bills not appearing on my Portal account](#bills-not-appearing-on-my-portal-account)
+### Bills not appearing on my Portal account
 
 Check `hermes portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using Nous as inference provider`), your local config has drifted. Run `hermes model`, pick Nous Portal, and the next request will route through your subscription.
 
-## [See also](#see-also)
+## See also
 
 - **[Tool Gateway](/docs/user-guide/features/tool-gateway)** — Full details on every gateway tool, per-tool config, and pricing
 - **[Subscription proxy](/docs/user-guide/features/subscription-proxy)** — Use your Portal subscription from non-Hermes tools (other agents, scripts, third-party clients)

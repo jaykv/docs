@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Prompt Assembly](#prompt-assembly)
+# Prompt Assembly
 
 Hermes deliberately separates:
 
@@ -22,7 +22,7 @@ Primary files:
 - `agent/prompt_builder.py`
 - `tools/memory_tool.py`
 
-## [Cached system prompt layers](#cached-system-prompt-layers)
+## Cached system prompt layers
 
 The cached system prompt is assembled as three ordered tiers (see `agent/system_prompt.py`):
 
@@ -62,7 +62,7 @@ host-before-context anchor, so prompts persisted before the reorder still valida
 
 When `skip_context_files` is set (e.g., subagent delegation), SOUL.md is not loaded and the hardcoded `DEFAULT_AGENT_IDENTITY` is used instead.
 
-### [Concrete example: assembled system prompt](#concrete-example-assembled-system-prompt)
+### Concrete example: assembled system prompt
 
 Here is a simplified view of what the final system prompt looks like when all layers are present (comments show the source of each section):
 
@@ -137,7 +137,7 @@ You are a CLI AI Agent. Try not to use markdown but simple text
 renderable inside a terminal.
 ```
 
-## [Customizing platform hints](#customizing-platform-hints)
+## Customizing platform hints
 
 The platform hint (Layer 10 above) is the per-surface guidance Hermes
 injects for Telegram, WhatsApp, Slack, CLI, and other platforms — for
@@ -182,7 +182,7 @@ byte-stable hint for a fixed config, so it lives in the **stable** tier
 alongside the built-in hint and does not break prompt caching — it is
 not a live mid-session mutation of a frozen prompt.
 
-## [How SOUL.md appears in the prompt](#how-soulmd-appears-in-the-prompt)
+## How SOUL.md appears in the prompt
 
 `SOUL.md` lives at `~/.hermes/SOUL.md` and serves as the agent's identity — the very first section of the system prompt. The loading logic in `prompt_builder.py` works as follows:
 
@@ -215,7 +215,7 @@ is earned — give it when the user asks for detail, teaches, or the
 stakes demand it, not by default.
 ```
 
-## [How context files are injected](#how-context-files-are-injected)
+## How context files are injected
 
 `build_context_files_prompt()` uses a **priority system** — only one project context type is loaded (first match wins):
 
@@ -253,7 +253,7 @@ def build_context_files_prompt(cwd=None, skip_soul=False):
     )
 ```
 
-### [Context file discovery details](#context-file-discovery-details)
+### Context file discovery details
 
 | Priority | Files | Search scope | Notes |
 | --- | --- | --- | --- |
@@ -268,7 +268,7 @@ All context files are:
 - **Truncated** — capped at `context_file_max_chars` characters using a 70/20 head/tail split with a truncation marker. The cap scales with the model's context window (20,000-char floor, 500K ceiling); an explicit `context_file_max_chars` in `config.yaml` always wins.
 - **YAML frontmatter stripped** — `.hermes.md` frontmatter is removed (reserved for future config overrides)
 
-## [API-call-time-only layers](#api-call-time-only-layers)
+## API-call-time-only layers
 
 These are intentionally *not* persisted as part of the cached system prompt:
 
@@ -281,11 +281,11 @@ These are intentionally *not* persisted as part of the cached system prompt:
 
 This separation keeps the stable prefix stable for caching.
 
-## [Memory snapshots](#memory-snapshots)
+## Memory snapshots
 
 Local memory and user profile data are captured in the system prompt's **volatile tier**. Mid-session writes update disk state but do not mutate the already-built cached system prompt until a rebuild path runs (new session, or explicit invalidation/rebuild flow such as compression-triggered rebuild).
 
-## [Context files](#context-files)
+## Context files
 
 `agent/prompt_builder.py` scans and sanitizes project context files using a **priority system** — only one type is loaded (first match wins):
 
@@ -298,15 +298,15 @@ Local memory and user profile data are captured in the system prompt's **volatil
 
 Long files are truncated before injection.
 
-## [Skills index](#skills-index)
+## Skills index
 
 The skills system contributes a compact skills index to the prompt when skills tooling is available.
 
-## [Supported prompt customization surfaces](#supported-prompt-customization-surfaces)
+## Supported prompt customization surfaces
 
 Most users should treat `agent/prompt_builder.py` as implementation code, not a configuration surface. The supported customization path is to change the prompt inputs Hermes already loads, rather than editing Python templates in place.
 
-### [Use these surfaces first](#use-these-surfaces-first)
+### Use these surfaces first
 
 - `~/.hermes/SOUL.md` — replace the built-in default identity block with your own agent persona and standing behavior.
 - `~/.hermes/MEMORY.md` and `~/.hermes/USER.md` — provide durable cross-session facts and user profile data that should be snapshotted into new sessions.
@@ -315,7 +315,7 @@ Most users should treat `agent/prompt_builder.py` as implementation code, not a 
 - Optional system prompt config / API overrides — add deployment-specific instruction text without forking Hermes.
 - Ephemeral overlays such as `HERMES_EPHEMERAL_SYSTEM_PROMPT` or prefill messages — add turn-scoped guidance that should not become part of the cached prompt prefix.
 
-### [When to edit code instead](#when-to-edit-code-instead)
+### When to edit code instead
 
 Edit `agent/prompt_builder.py` only if you are intentionally maintaining a fork or contributing upstream behavior changes. That file assembles the prompt plumbing, cache boundaries, and injection order for every session. Direct edits there are global product changes, not per-user prompt customization.
 
@@ -326,7 +326,7 @@ In other words:
 - if you want reusable operating procedures, add or modify skills
 - if you want to change how Hermes assembles prompts for everyone, change Python and treat it as a code contribution
 
-## [Reviewing changes to the prompt surface](#reviewing-changes-to-the-prompt-surface)
+## Reviewing changes to the prompt surface
 
 The **prompt surface** is what a stock install sends before the first user message: the system prompt and the `tools[]` array. A one-line code change can rewrite either without the diff showing it. A guidance constant can move tiers, a toolset can gain a tool, or a schema rewriter can edit a description. So the rendered surface is committed and reviewed like code:
 
@@ -343,7 +343,7 @@ scripts/run-in-hermes-env python scripts/ci/prompt_surface.py render
 
 User-side customization (`SOUL.md`, context files, skills you install, `platform_hints`, `agent.*` guidance toggles) never touches the snapshot. The render uses stock defaults and only bundled skills.
 
-## [Why prompt assembly is split this way](#why-prompt-assembly-is-split-this-way)
+## Why prompt assembly is split this way
 
 The architecture is intentionally optimized to:
 
@@ -352,7 +352,7 @@ The architecture is intentionally optimized to:
 - keep memory semantics understandable
 - let gateway/ACP/CLI add context without poisoning persistent prompt state
 
-## [Related docs](#related-docs)
+## Related docs
 
 - [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
 - [Session Storage](/docs/developer-guide/session-storage)

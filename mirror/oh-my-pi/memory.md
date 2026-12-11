@@ -1,202 +1,209 @@
-# Autonomous Memory
+# Memory
 
-omp supports five memory modes. Memory is disabled by default; select one backend via `/settings` or `config.yml`:
+> Turn on memory so omp carries decisions, conventions, and preferences from one session into the next.
 
-| `memory.backend` | Storage and behavior                                                                               | Guide                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `off`            | No memory backend                                                                                  | —                                                       |
-| `local`          | Project-scoped summaries and lessons generated from persisted sessions                             | This page                                               |
-| `hindsight`      | Remote, bank-scoped Hindsight memory                                                               | [Hindsight](#hindsight-remote-backend)                  |
-| `mnemopi`        | Local Mnemopi SQLite memory                                                                        | [Mnemopi memory backend](./mnemosyne-memory-backend.md) |
-| `sharpshooter`   | Friction-gated project decision files (architecture/product/style), consolidated in the background | [Sharpshooter](#sharpshooter-backend)                   |
+Memory lets omp remember things across sessions: how this repository is built, what you decided last week, how you like reviews done. Without it, every new session starts from your [context files](https://omp.sh/docs/context-files) and nothing else.
 
-Enable the local summary pipeline:
+Memory is off by default. It differs from its neighbours in who writes it and how long it lasts:
+
+| Feature | Who writes it | Lasts |
+| --- | --- | --- |
+| [Context files](https://omp.sh/docs/context-files) | You | Until you edit them |
+| [Compaction](https://omp.sh/docs/context) | omp, to shorten one long session | That session |
+| Memory | omp, from your past sessions | Across sessions |
+
+## Turn memory on
+
+Pick one backend. A backend is the store and the method omp uses to remember.
+
+```sh
+omp config set memory.backend sharpshooter
+```
+
+You can also choose it in `/settings` on the **Memory** tab. To use a backend for one repository only, set the same key in that repository's `.omp/config.yml`. See [Settings](https://omp.sh/docs/settings).
+
+Then work as usual. In a later session, run `/memory` to see what omp now brings into each new session.
+
+## Choose a backend
+
+| You want | Use | Where it is stored |
+| --- | --- | --- |
+| A short, readable record of the decisions you make in a project | `sharpshooter` | Files on your machine, per project |
+| Searchable memory you can add to, correct, and forget one item at a time | `mnemopi` | A database on your machine |
+| A summary of past sessions, built without any effort from you | `local` | Files on your machine, per project |
+| Memory on a server, shared across machines or with a team | `hindsight` | Your Hindsight server |
+| No memory | `off` (default) | Nothing |
+
+Only one backend is active at a time. Switching backends does not move memories between them, and turning a backend off does not delete what it stored.
+
+### Sharpshooter
+
+Sharpshooter keeps three short files per project: architecture decisions, product decisions, and style decisions. It reads the prompts you type and records the durable choices in them: a decision, a constraint, an approach you rejected, a correction. Every few minutes it folds the new notes into the three files. New sessions in that project start with the files in context.
+
+It suits projects where the important knowledge is what you decided, not what happened in each session. It needs no server.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `sharpshooter.model` | unset | Model that extracts and merges decisions. Unset uses the `smol` [role](https://omp.sh/docs/roles). |
+| `sharpshooter.minPromptLength` | `16` | Prompts shorter than this many characters are not examined. Lower it to capture short answers such as "option 2". |
+| `sharpshooter.intervalMinutes` | `5` | Shortest time between merges into the files. |
+
+`/memory queue` lists the notes waiting to be merged. `/memory sync` merges them now.
+
+### Mnemopi
+
+Mnemopi is a searchable memory in a local database. At the start of a session omp recalls the memories that fit your first prompt. As you work, it saves completed turns in the background. You can also tell omp what to remember and what to forget in plain language.
+
+By default each project has its own memory. `mnemopi.scoping` changes that:
+
+| Value | Behavior |
+| --- | --- |
+| `per-project` (default) | Each project folder has its own memory. Nothing is shared. |
+| `per-project-tagged` | omp writes to the project's memory and recalls from both the project and a shared global memory. |
+| `global` | One memory for every project. |
+
+Mnemopi runs a local embedding model to search by meaning. It also uses the model in your `memory` role to extract facts, so session text goes to that model's provider. Set `mnemopi.llmMode` to `none` to do without that step.
+
+### Local
+
+The local backend reads your past sessions in the background when omp starts, extracts what is worth keeping, and writes a summary for the project. The next session in that project starts with the summary in context.
+
+It is a batch summary, not a store you can search. You cannot ask it to remember or forget one fact. It uses your regular models to read past sessions, so their text goes to your model provider again.
+
+A session needs time to settle before the local backend reads it, so memory from today's work appears in later sessions, not at once.
+
+### Hindsight
+
+Hindsight stores memory on a [Hindsight](https://hindsight.vectorize.io/) server that you run or have access to. The server groups memories into banks.
 
 ```yaml
 memory:
-   backend: local
-```
-
-## Usage
-
-### What gets injected
-
-At session start, if a consolidated summary or manually captured lesson exists for the current project, it is injected into the system prompt as a **Memory Guidance** block. The summary and lessons share `memories.summaryInjectionTokenLimit`.
-
-If startup consolidation finishes after the first prompt build, the active session's summary snapshot is refreshed. Captured lessons remain pinned to the initial snapshot, so a concurrent `learn` call still affects only later sessions.
-
-- Treat memory as heuristic context — useful for process and prior decisions, not authoritative on current repo state.
-- Cite the memory artifact path when memory changes the plan, and pair it with current-repo evidence before acting.
-- Prefer repo state and user instruction when they conflict with memory; treat conflicting memory as stale.
-
-### Reading memory artifacts
-
-The agent can read memory files directly using `memory://` URLs with the `read` tool:
-
-| URL                                    | Content                                                                                                                                  |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `memory://root`                        | Compact summary injected at startup                                                                                                      |
-| `memory://root/MEMORY.md`              | Full long-term memory document                                                                                                           |
-| `memory://root/learned.md`             | Lessons captured by the `learn` tool                                                                                                     |
-| `memory://root/skills/<name>/SKILL.md` | A generated skill playbook                                                                                                               |
-| `memory://<memory-id>`                 | Full Mnemopi memory row (working or episodic) with a YAML frontmatter metadata header; only available when `memory.backend` is `mnemopi` |
-
-The `memory://<memory-id>` form returns the full stored row rather than the clipped recall preview (recall content that exceeds the preview cap ends with a trailing `…`); agents are instructed to read it before any `memory_edit update`.
-
-The `memory://root[/…]` rows are file-backed and only exist with `memory.backend: local`, which populates the on-disk memory root via the consolidation pipeline. Under `hindsight` or `mnemopi` the root is never written, so those URLs do not resolve — use `recall`/`reflect` (and `read memory://<memory-id>` on `mnemopi`) instead.
-
-### `/memory` slash command
-
-| Subcommand            | Effect                                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `view`                | Show the current backend injection payload                                                                               |
-| `stats`               | Show backend-specific memory statistics, when supported                                                                  |
-| `diagnose`            | Show backend-specific diagnostics, when supported                                                                        |
-| `queue`               | Show pending memory deltas awaiting consolidation                                                                        |
-| `sync`                | Run memory consolidation now                                                                                             |
-| `clear` / `reset`     | Delete active backend memory data/artifacts                                                                              |
-| `enqueue` / `rebuild` | Force consolidation/retention work for the active backend                                                                |
-| `mm …`                | Hindsight mental-model maintenance (`list`/`show`/`refresh`/`history`/`seed`/`delete`/`reload`); unsupported in ACP mode |
-
-### Capturing lessons
-
-Enable `autolearn.enabled` to make the `learn` tool available:
-
-```yaml
-autolearn:
-   enabled: true
-```
-
-A `learn` call (or `manage_skill`) may also create or update a managed skill under `~/.omp/agent/managed-skills`, stamped with the sessions and projects it was learned from. Review them with `/skills learned`; delete one with `/skills forget <name>`.
-
-With the local backend active, `learn` saves explicit durable lessons to the project's `learned.md`. Lessons are newest-first, deduplicated, secret-redacted, capped at 100 entries, and injected starting with the next session; a `learn` call does not mutate the active session's prompt-cache prefix. Each lesson's content is capped at 2,000 characters and optional context at 400 characters. Structured memory search, `recall`, `retain`, `reflect`, and `memory_edit` are not available for the local backend.
-
-## How it works
-
-Local summary memories are built by a background pipeline that runs at startup; `/memory enqueue` marks consolidation work that the next startup picks up. The pipeline is skipped for subagents and for sessions that are not persisted to a session file.
-
-**Phase 1 — per-session extraction:** For each past session that has changed since it was last processed, a model reads the session history and extracts durable signal: technical decisions, constraints, resolved failures, recurring workflows. Sessions that are too recent, too old, currently active, or beyond the configured scan/age limits are skipped. Each extraction produces a raw memory block and a short synopsis for that session.
-
-**Phase 2 — consolidation:** After extraction, a second model pass reads all per-session extractions and produces three generated outputs written to disk:
-
-- `MEMORY.md` — a curated long-term memory document
-- `memory_summary.md` — the compact text injected at session start
-- `skills/` — reusable procedural playbooks, each in its own subdirectory
-
-The separately maintained `learned.md` is not overwritten by consolidation.
-
-Phase 2 uses a lease and heartbeat to prevent double-running when multiple processes start simultaneously. Stale skill directories from prior runs are pruned automatically.
-
-Consolidated output is redacted for common secret/token patterns before `MEMORY.md`, `memory_summary.md`, or generated skills are written to disk.
-
-### Extraction behavior
-
-Memory extraction and consolidation behavior is driven by static prompt files in `packages/coding-agent/src/prompts/memories/`.
-
-| File                      | Purpose                                          | Variables                                   |
-| ------------------------- | ------------------------------------------------ | ------------------------------------------- |
-| `stage_one_system.md`     | System prompt for per-session extraction         | —                                           |
-| `stage_one_input.md`      | User-turn template wrapping session content      | `{{thread_id}}`, `{{response_items_json}}`  |
-| `consolidation_system.md` | System prompt for cross-session consolidation    | —                                           |
-| `consolidation.md`        | User-turn prompt for cross-session consolidation | `{{raw_memories}}`, `{{rollout_summaries}}` |
-| `read-path.md`            | Memory guidance injected into live sessions      | `{{memory_summary}}`, `{{learned}}`         |
-
-### Model selection
-
-Memory piggybacks on the model role system.
-
-| Phase                   | Role                                                                | Purpose                          |
-| ----------------------- | ------------------------------------------------------------------- | -------------------------------- |
-| Phase 1 (extraction)    | `default`                                                           | Per-session knowledge extraction |
-| Phase 2 (consolidation) | `smol` (falls back to `default`, then current/first registry model) | Cross-session synthesis          |
-
-If the requested memory role is not configured, memory model resolution falls back to the `default` role, then the active session model, then the first model in the registry.
-
-## Configuration
-
-| Setting                               | Default | Description                                                                                                                              |
-| ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `memory.backend`                      | `off`   | Select `local` for this pipeline; legacy `memories.enabled: true` is migrated to `memory.backend: local` when no explicit backend is set |
-| `memories.maxRolloutAgeDays`          | `30`    | Sessions older than this are not processed                                                                                               |
-| `memories.minRolloutIdleHours`        | `12`    | Sessions active more recently than this are skipped                                                                                      |
-| `memories.maxRolloutsPerStartup`      | `64`    | Cap on sessions processed in a single startup                                                                                            |
-| `memories.threadScanLimit`            | `300`   | Maximum recent session records scanned at startup                                                                                        |
-| `memories.maxRawMemoriesForGlobal`    | `200`   | Maximum per-session extractions supplied to global consolidation                                                                         |
-| `memories.stage1Concurrency`          | `8`     | Concurrent per-session extraction jobs                                                                                                   |
-| `memories.stage1LeaseSeconds`         | `120`   | Extraction job lease duration                                                                                                            |
-| `memories.stage1RetryDelaySeconds`    | `120`   | Delay before a failed extraction becomes claimable again                                                                                 |
-| `memories.phase2LeaseSeconds`         | `180`   | Consolidation lease duration                                                                                                             |
-| `memories.phase2RetryDelaySeconds`    | `180`   | Delay before failed consolidation is retried                                                                                             |
-| `memories.phase2HeartbeatSeconds`     | `30`    | Consolidation lease heartbeat interval                                                                                                   |
-| `memories.rolloutPayloadPercent`      | `0.7`   | Fraction of the selected model's context budget available to rollout payloads                                                            |
-| `memories.phase1InputTokenLimit`      | `4000`  | Per-session extraction input cap                                                                                                         |
-| `memories.fallbackTokenLimit`         | `16000` | Model token budget used when the model has no finite declared context window                                                             |
-| `memories.summaryInjectionTokenLimit` | `5000`  | Shared approximate token cap for the summary and captured lessons injected into the system prompt                                        |
-
-## Hindsight remote backend
-
-Hindsight requires a reachable [Hindsight](https://hindsight.vectorize.io/) server. The default endpoint is `http://localhost:8888`; set a token when the server requires authentication:
-
-```yaml
-memory:
-   backend: hindsight
+  backend: hindsight
 hindsight:
-   apiUrl: http://localhost:8888
-   apiToken: ${HINDSIGHT_API_TOKEN}
+  apiUrl: http://localhost:8888
 ```
 
-`HINDSIGHT_*` environment variables override `hindsight.*` settings, which override built-in defaults. See the [complete Hindsight environment-variable table](./environment-variables.md#hindsight-memory-backend) for all 18 supported overrides, accepted values, parsing rules, precedence, and defaults.
+When the server needs a token, set `hindsight.apiToken` or the `HINDSIGHT_API_TOKEN` environment variable.
 
-By default, Hindsight uses `per-project-tagged` scoping: writes go to a shared bank with a project tag, while recall includes project-tagged and untagged global memories. With `hindsight.globalScope: true` (off by default), `retain` and `learn` accept `scope: "global"` to write such an untagged memory, so a preference or lesson that holds everywhere reaches every project. Recall finds the global fact itself in every project. Per-project mental models refresh with strict project-tag matching, so they never include global memories; the untagged `user-preferences` model does. Consolidation may also fold a global fact into an existing project-tagged observation, so observation results in other projects can miss that consolidated form. A bank configuration that tags extracted facts (an `entity_labels` group with `tag: true`) adds a tag to every fact carrying such a label, and a global fact tagged that way no longer surfaces in other projects. `per-project` isolates each working-directory project in its own bank and does not offer `scope: "global"`; `global` uses one shared bank. An explicit `hindsight.bankId` selects the bank base. Changes to the bank ID, prefix, or scoping rebuild the primary session state so later operations use the new scope.
+omp recalls memory on the first turn of a session and sends completed conversation turns to the server every few turns. Your prompts and omp's replies leave your machine and go to that server.
 
-Both project-scoped modes name the project the same way: take the repository's primary checkout root (so every linked worktree of one repository resolves to the same directory), then lowercase its basename. A checkout at `~/code/General` therefore tags `project:general`. Tags are matched literally, so this fold is what keeps one repository in one memory scope no matter how the path is capitalised.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `hindsight.apiUrl` | `http://localhost:8888` | Address of the server. |
+| `hindsight.apiToken` | unset | Token, when the server needs one. `HINDSIGHT_API_TOKEN` also sets it. |
+| `hindsight.scoping` | `per-project-tagged` | `per-project-tagged` shares one bank and tags each project's memories. `per-project` gives each project its own bank. `global` uses one bank with no project separation. |
+| `hindsight.autoRecall` | `true` | Recalls memory on the first turn. |
+| `hindsight.autoRetain` | `true` | Sends completed turns to the server. |
 
-The primary session recalls on its first model turn (`hindsight.autoRecall: true`) and automatically retains completed conversation turns every three user turns by default. `/memory enqueue` flushes queued tool retains and forces retention of the current session. At agent end, the primary state schedules cadence-based retention and flushes the retain queue; session disposal drains that queue before releasing the state. Request failures and configured timeouts are logged and leave the coding session usable. Subagents alias the parent's client, bank, and scope for explicit `recall`, `retain`, and `reflect` calls, but do not run their own automatic recall or retention.
+Hindsight also keeps mental models, which are standing summaries the server maintains, for example of your preferences. Manage them with `/memory mm`:
 
-Set `hindsight.conversationTags` in `config.yml` to add tags to conversation transcripts retained automatically or by `/memory enqueue`. The list defaults to empty. These tags are combined with any project tags, with duplicates removed.
+| Command | Effect |
+| --- | --- |
+| `/memory mm list` | List the mental models |
+| `/memory mm show <id>` | Show one |
+| `/memory mm refresh [id]` | Refresh one, or all that refresh automatically |
+| `/memory mm history <id>` | Show how one changed |
+| `/memory mm seed` | Create the built-in mental models that are missing |
+| `/memory mm delete <id>` | Delete one from the server |
+| `/memory mm reload` | Load the mental models into this session again |
 
-```yaml
-hindsight:
-   conversationTags:
-      - source:chat
-      - harness:omp
+## Tell omp what to remember
+
+With `mnemopi` or `hindsight`, use ordinary prompts:
+
+```text
+Remember that this repository uses pnpm and Node 22.
 ```
 
-This setting does not affect explicit `retain` or `learn` writes or change recall filters. Changing it does not bulk-update previously retained transcripts.
-
-Tool-initiated `retain` and `learn` writes go through a durable outbox: each memory is written to a private file under `<agentDir>/hindsight-outbox/` (without the bearer token, with recognizable secrets redacted) before the tool reports it queued, and the file is deleted once the server accepts it. Failed deliveries stay on disk and retry with exponential backoff; the next primary session for the same API URL and bank delivers what earlier processes left. Each memory's id doubles as its server `document_id`, so a resend replaces instead of duplicating. Requests the server refuses (HTTP 400, 413, 422), malformed files, and events undelivered for 7 days move to `hindsight-outbox/quarantine/` with a warning and are deleted 30 days later. A 2xx response means server acceptance, not completed extraction. Automatic transcript retention does not use the outbox.
-
-Recall is injected as background context, not instructions, and recalled memory is also available as extra context during compaction. The first-turn recall is stored in the session file, so resuming, switching to, or forking the session sends it unchanged instead of recalling again; a context reset, a different bank or tag filter, or a branch that edits the first prompt recalls afresh. If the first-turn recall fails or times out, the session continues without it and later prompts do not retry, so the system prompt stays the same; a resumed session recalls afresh. Hindsight memories cannot be looked up by id, so changes to them since the recall are not reported. Mental models are still reloaded when a new process starts. Selecting Hindsight exposes `recall`, `retain`, and `reflect`; `memory_edit` is not available because upstream Hindsight memories are not edited through this backend.
-
-`/memory view`, `/memory stats`, `/memory diagnose`, and `/memory enqueue` operate through the active Hindsight state. `/memory clear` first drains pending retains, then clears only the local session state and recall cache. It **does not delete the server-side bank**; delete that bank with the Hindsight UI or API.
-
-## Sharpshooter backend
-
-Sharpshooter keeps three short project decision files — `architecture.md`, `product.md`, and `style.md` — and injects them into the system prompt. It needs no server; files live under `<agentDir>/memories/sharpshooter/<bank>/`, where the bank is derived from the working directory, so each project has its own decisions.
-
-```yaml
-memory:
-   backend: sharpshooter
-sharpshooter:
-   minPromptLength: 4
-   intervalMinutes: 5
+```text
+Before changing authentication, recall why we rejected session cookies.
 ```
 
-**Extraction:** each user prompt in the main session (subagents are skipped) goes to the extraction model, which records durable decisions the user made — architecture, product, and style decisions, constraints, rejected approaches, and corrections — as deltas in a per-session queue. Slash commands and prompts shorter than `sharpshooter.minPromptLength` characters are not sent; a session runs one extraction at a time, and a prompt that arrives while one is running is not extracted. Short replies such as "opt 2" are resolved against the preceding assistant message, but at the default of 16 characters they are too short to be sent — lower `sharpshooter.minPromptLength` to capture them.
+```text
+What have you learned about how I review pull requests?
+```
 
-**Consolidation:** a scheduler checks every minute and, once `sharpshooter.intervalMinutes` have passed since the last run, applies the queued deltas to the three files in one model pass and removes them from the queue. `/memory enqueue` consolidates immediately; `/memory queue` lists pending deltas and `/memory clear` deletes the project's files and queue.
+With `sharpshooter`, state the decision in your prompt. omp records it without being asked:
 
-| Setting                            | Default | Description                                                                                                                                                                                                                                                                        |
-| ---------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `memory.backend`                   | `off`   | Set to `sharpshooter` to enable this backend                                                                                                                                                                                                                                       |
-| `sharpshooter.model`               | unset   | Model selector for extraction and consolidation; unset uses the `smol` role                                                                                                                                                                                                        |
-| `sharpshooter.minPromptLength`     | `16`    | Prompts shorter than this many characters are not sent for extraction; values below `2` act as `2`. Characters are counted as displayed (one CJK character or emoji is one), the same in every language, so Chinese users may lower it to capture short replies such as "用方案二" |
-| `sharpshooter.intervalMinutes`     | `5`     | Minimum minutes between consolidation runs                                                                                                                                                                                                                                         |
-| `sharpshooter.injectionTokenLimit` | `15000` | Approximate token cap for the decision files injected into the system prompt                                                                                                                                                                                                       |
+```text
+We will not add an ORM. Keep all queries in plain SQL under db/queries.
+```
 
-## Key files
+The `local` backend has no way to save one fact on request. It learns from finished sessions.
 
-- `packages/coding-agent/src/memories/index.ts` — pipeline orchestration, injection, clear/enqueue entry points (the `/memory` command routes here via `packages/coding-agent/src/memory-backend/local-backend.ts`)
-- `packages/coding-agent/src/memories/storage.ts` — SQLite-backed job queue and thread registry
-- `packages/coding-agent/src/prompts/memories/` — memory prompt templates
-- `packages/coding-agent/src/internal-urls/memory-protocol.ts` — `memory://` URL handler
+Memory is background knowledge, not instruction. When memory disagrees with your current prompt or with the code in front of it, omp follows the prompt and the code.
+
+## See what omp remembers
+
+| Command | Shows |
+| --- | --- |
+| `/memory` or `/memory view` | The memory omp adds to this session |
+| `/memory stats` | Statistics for the active backend, when it has any |
+| `/memory diagnose` | Diagnostics for the active backend, when it has any |
+| `/memory queue` | Notes waiting to be merged (`sharpshooter` only) |
+
+If `/memory` answers **Memory payload is empty (memory backend off, disabled, or no memory available).**, the backend is off or has nothing for this project yet.
+
+## Update memory now
+
+`/memory sync` runs the active backend's upkeep now. `/memory enqueue` does the same work; `/memory rebuild` is another name for it.
+
+| Backend | What it does |
+| --- | --- |
+| `sharpshooter` | Merges waiting notes into the decision files now. |
+| `mnemopi` | Saves the current session and tidies stored memories. |
+| `hindsight` | Sends anything still waiting, including the current session. |
+| `local` | Marks the project for a new summary. The summary is built the next time omp starts. |
+
+## Forget memories
+
+To forget one thing, ask. This works with `mnemopi`:
+
+```text
+Forget the memory that says releases happen on Fridays. That policy was retired.
+```
+
+When the description could match more than one memory, ask omp to show the candidates first.
+
+To forget everything the active backend holds for the current project, run:
+
+```text
+/memory clear
+```
+
+> **Warning:** `/memory clear` deletes at once and does not ask for confirmation. `/memory reset` is the same command.
+
+| Backend | What `/memory clear` removes |
+| --- | --- |
+| `sharpshooter` | The project's decision files and waiting notes |
+| `mnemopi` | The stored memories for the current scope |
+| `local` | The project's summary and saved lessons |
+| `hindsight` | Only this session's local copy. Memories on the server stay. Delete them on the Hindsight server. |
+
+Clearing memory never deletes your session history. Memory that a session already recalled also stays in that session's transcript.
+
+## Limits
+
+- Memory does not replace context files. Put rules omp must always follow in [context files](https://omp.sh/docs/context-files).
+- Memory can be stale. A remembered decision may have changed since it was saved.
+- Subagents use the main session's memory. They do not build their own.
+- omp filters common secret patterns before it stores memory, but do not ask it to remember secrets.
+- When another program runs omp through RPC or ACP, memory starts off unless that program turns it on.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| **Memory backend is off — there is nothing to show.** | Set `memory.backend`. |
+| **Memory queue is not available for the local backend.** | Only `sharpshooter` has a queue. The message names your active backend. |
+| **Hindsight backend is not active for this session.** | `/memory mm` needs `memory.backend: hindsight`. |
+| Sharpshooter records nothing from short answers | Lower `sharpshooter.minPromptLength`. |
+| The local backend shows nothing after a day of work | It reads sessions only after they have been idle for some hours, and builds the summary at startup. Start a new session later. |
+| omp keeps using an outdated fact | Ask it to forget or correct the memory (`mnemopi`), or run `/memory clear`. |
+
+## Related
+
+- [Context files](https://omp.sh/docs/context-files): instructions you write yourself
+- [Context & compaction](https://omp.sh/docs/context): keeping one long session within its context window
+- [Skills](https://omp.sh/docs/skills): reusable playbooks, including ones omp learns
+- [What leaves your machine](https://omp.sh/docs/privacy): where session text goes

@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Script-Only Cron Jobs](#script-only-cron-jobs)
+# Script-Only Cron Jobs
 
 Sometimes you already know exactly what message you want to send. You don't need an agent to reason about it — you just need a script to run on a timer, and its output (if any) to land in Telegram / Discord / Slack / Signal.
 
@@ -27,7 +27,7 @@ Hermes calls this **no-agent mode**. It's the cron system minus the LLM.
 - **Bash or Python.** `.sh` / `.bash` files run under `bash` from `PATH` when available, otherwise `/bin/bash`; any other extension runs under the current Python interpreter. A Python script can also pin a **user-managed venv** via `--interpreter` (see [Using your own Python environment](#using-your-own-python-environment)). Paths must resolve inside `~/.hermes/scripts/` (relative, absolute, or `~` forms are OK if they stay in that directory). Cron scripts do **not** inherit provider credentials from the Hermes process environment.
 - **Same scheduler.** Lives in `cronjob` alongside LLM jobs — pausing, resuming, listing, logs, and delivery targeting all work the same way.
 
-## [When to Use It](#when-to-use-it)
+## When to Use It
 
 Use no-agent mode for:
 
@@ -39,11 +39,11 @@ Use no-agent mode for:
 
 Use a normal (LLM-driven) cron job when you need the agent to **decide** what to say — summarize a long document, pick interesting items from a feed, draft a human-friendly message. The no-agent path is for cases where the script's stdout already IS the message.
 
-## [Create One from Chat](#create-one-from-chat)
+## Create One from Chat
 
 The real win of no-agent mode is that the agent itself can set up the watchdog for you — no editor, no shell, no remembering CLI flags. You describe what you want, Hermes writes the script, schedules it, and tells you when it'll fire.
 
-### [Example transcript](#example-transcript)
+### Example transcript
 
 > **You:** ping me on telegram if RAM is over 85% every 5 minutes
 >
@@ -79,13 +79,13 @@ cronjob(
 
 From that point on every tick is free: the scheduler runs the script, pipes its stdout to Telegram if non-empty, and never touches a model.
 
-### [What the agent decides for you](#what-the-agent-decides-for-you)
+### What the agent decides for you
 
 When you phrase a request like "alert me when X" or "every N minutes check Y and tell me if Z", Hermes' `cronjob_manage` tool description tells it to reach for `no_agent=True` whenever the message content is fully determined by the script. It falls back to the normal LLM-driven path when the request needs reasoning (*"summarize the new issues"*, *"pick the most interesting headlines"*, *"draft a friendly reminder"*).
 
 You don't have to specify `--no-agent` yourself. Just describe the behavior.
 
-### [Managing watchdogs from chat](#managing-watchdogs-from-chat)
+### Managing watchdogs from chat
 
 The agent can pause, resume, edit, and remove jobs the same way it creates them:
 
@@ -101,7 +101,7 @@ The agent can pause, resume, edit, and remove jobs the same way it creates them:
 
 The full lifecycle (create / list / update / pause / resume / run-now / remove) is available to the agent without you learning any CLI commands.
 
-## [Create One from the CLI](#create-one-from-the-cli)
+## Create One from the CLI
 
 Prefer the shell? The CLI path gives you the same result with three commands:
 
@@ -132,7 +132,7 @@ hermes cron run <job_id>    # fire it once to test
 
 That's the whole thing. No prompt, no skill, no model.
 
-## [How Script Output Maps to Delivery](#how-script-output-maps-to-delivery)
+## How Script Output Maps to Delivery
 
 | Script behavior | Result |
 | --- | --- |
@@ -144,7 +144,7 @@ That's the whole thing. No prompt, no skill, no model.
 
 The "silent when empty" behavior is the key to the classic watchdog pattern: the script is free to run every minute, but the channel only sees a message when something actually needs attention.
 
-## [Script Rules](#script-rules)
+## Script Rules
 
 Scripts must resolve inside `~/.hermes/scripts/`. This is enforced at run time — relative names, absolute paths, and `~`-prefixed paths are accepted when the resolved target stays in that directory; path traversal and symlink escapes are rejected. The same directory is shared with the pre-check script gate used by LLM jobs.
 
@@ -157,7 +157,7 @@ Interpreter choice is by file extension:
 
 We intentionally do NOT honour `#!/...` shebangs — keeping the interpreter set explicit and small reduces the surface the scheduler trusts.
 
-### [Using your own Python environment](#using-your-own-python-environment)
+### Using your own Python environment
 
 By default a Python cron script runs under Hermes' own Python environment, which only carries Hermes' own dependencies — so a script that imports `openpyxl`, a database driver, or any other package you installed would fail with `ModuleNotFoundError`.
 
@@ -188,7 +188,7 @@ Rules:
 - It is validated **at run time**, not at creation — a cron job is long-lived, and the venv may be rebuilt or moved between when you create the job and when it fires. A missing or non-executable interpreter produces a clear script failure that is delivered like any other error.
 - To clear it later: `hermes cron edit <job_id> --interpreter ""`.
 
-## [Schedule Syntax](#schedule-syntax)
+## Schedule Syntax
 
 Same as all other cron jobs:
 
@@ -201,7 +201,7 @@ hermes cron create "30m"             # one-shot: run once in 30 minutes
 
 See the [cron feature reference](/docs/user-guide/features/cron) for the full syntax.
 
-## [Delivery Targets](#delivery-targets)
+## Delivery Targets
 
 `--deliver` accepts everything the gateway knows about. Some common shapes:
 
@@ -217,7 +217,7 @@ See the [cron feature reference](/docs/user-guide/features/cron) for the full sy
 
 No running gateway is required at script-run time for bot-token platforms (Telegram, Discord, Slack, Signal, SMS, WhatsApp) — the tool calls each platform's REST endpoint directly using the credentials already in `~/.hermes/.env` / `~/.hermes/config.yaml`.
 
-## [Editing and Lifecycle](#editing-and-lifecycle)
+## Editing and Lifecycle
 
 ```
 hermes cron list                                    # see all jobs
@@ -231,7 +231,7 @@ hermes cron remove <job_id>                         # delete it
 
 Everything that works on LLM jobs (pause, resume, manual trigger, delivery target changes) works on no-agent jobs too.
 
-## [Worked Example: Disk Space Alert](#worked-example-disk-space-alert)
+## Worked Example: Disk Space Alert
 
 ```
 cat > ~/.hermes/scripts/disk-alert.sh <<'EOF'
@@ -255,7 +255,7 @@ hermes cron create "*/15 * * * *" \
 
 Silent when both filesystems are under 90%; fires exactly one line per over-threshold filesystem when one fills up.
 
-## [Comparison with Other Patterns](#comparison-with-other-patterns)
+## Comparison with Other Patterns
 
 | Approach | What runs | When to use |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Silent when both filesystems are under 90%; fires exactly one line per over-thre
 
 For critical system-health watchdogs that must fire *even when the gateway is down*, use OS-level cron with a plain `curl` to a Hermes webhook subscription (or any external alerting endpoint) — those run as independent OS processes and don't depend on Hermes being up. The in-gateway scheduler is the right choice when the thing being monitored is external.
 
-## [Related](#related)
+## Related
 
 - [Automate Anything with Cron](/docs/guides/automate-with-cron) — LLM-driven cron patterns.
 - [Scheduled Tasks (Cron) reference](/docs/user-guide/features/cron) — full schedule syntax, lifecycle, delivery routing.

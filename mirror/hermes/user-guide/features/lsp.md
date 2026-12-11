@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Language Server Protocol (LSP)](#language-server-protocol-lsp)
+# Language Server Protocol (LSP)
 
 Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer,
 clangd, and ~20 more — as background
@@ -16,7 +16,7 @@ This is the same architecture top-tier coding agents use. Hermes
 ships it self-contained: no editor host required, no plugins to
 install, no separate daemon to manage.
 
-## [When LSP runs](#when-lsp-runs)
+## When LSP runs
 
 LSP is gated on **git workspace detection**. When the agent's working
 directory (or the file being edited) is inside a git repository, LSP
@@ -74,7 +74,7 @@ real language server. Two channels, independent signals — the
 agent sees a syntax-clean file with semantic problems as
 `lint: ok` plus a populated `lsp_diagnostics`.
 
-### [Workspace trust](#workspace-trust)
+### Workspace trust
 
 Many language servers run code that the project itself ships:
 pyright executes the configured Python interpreter,
@@ -144,7 +144,7 @@ lsp:
     - ~/code/my-app
 ```
 
-## [Supported languages](#supported-languages)
+## Supported languages
 
 | Language | Server | Auto-install |
 | --- | --- | --- |
@@ -217,7 +217,7 @@ manager makes sense for that language (rustup, ghcup, opam, brew,
 …). Hermes auto-detects the binary on PATH or in
 `<HERMES_HOME>/lsp/bin/`.
 
-### [PowerShell](#powershell)
+### PowerShell
 
 PowerShellEditorServices isn't a single binary — it's a PowerShell
 module bundle launched by a `pwsh` (PowerShell 7+) or `powershell`
@@ -239,7 +239,7 @@ host. Setup:
 bundle is missing you'll see a one-time warning in the logs with the
 download link.
 
-### [Laravel Blade](#laravel-blade)
+### Laravel Blade
 
 `.blade.php` templates go to [laravel-lsp](https://github.com/laravel/lsp)
 (Blade, Eloquent, Facades) while plain `.php` files stay with
@@ -273,7 +273,7 @@ one-time `vue-language-server: ... 3.x` warning; delete
 then run `hermes lsp install vue-language-server` (the recipe co-installs the
 TypeScript SDK).
 
-## [CLI](#cli)
+## CLI
 
 ```
 hermes lsp status          # service state + per-server install status
@@ -288,7 +288,7 @@ hermes lsp which <id>      # print resolved binary path
 languages will get semantic diagnostics today and which need a
 binary installed.
 
-## [Configuration](#configuration)
+## Configuration
 
 The defaults work for typical setups; nothing to set if the binaries
 are on PATH.
@@ -382,7 +382,7 @@ lsp:
       disabled: true       # skip TS even when its extensions match
 ```
 
-### [Per-server keys](#per-server-keys)
+### Per-server keys
 
 - `disabled: true` — skip this server entirely even when its
   extensions match a file.
@@ -396,7 +396,7 @@ lsp:
   `initializationOptions` payload sent in the `initialize`
   handshake. Server-specific; consult the language server's docs.
 
-### [Custom servers](#custom-servers)
+### Custom servers
 
 Any `lsp.servers` key that is **not** a built-in server id declares
 your own language server. It needs `command` and `extensions`; the
@@ -422,7 +422,7 @@ give an absolute path) and `hermes lsp status` lists it as
 `installed`. A malformed entry is logged and skipped without
 affecting the other servers.
 
-## [Installation locations](#installation-locations)
+## Installation locations
 
 When `install_strategy: auto`, Hermes installs binaries into
 `<HERMES_HOME>/lsp/bin/`. NPM packages land in
@@ -434,7 +434,7 @@ Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other
 shared location — the staging dir is fully Hermes-owned and is
 removed when you reset the agent.
 
-## [Performance characteristics](#performance-characteristics)
+## Performance characteristics
 
 LSP servers are **lazy-spawned** on first use. Editing a Python file
 in a project that's never seen `.py` traffic spawns ty; the
@@ -496,7 +496,7 @@ it, and every further project root — for example sibling git worktrees
 edited by parallel subagents — is attached to that same server as an
 additional workspace folder instead of starting another copy.
 
-## [Disabling](#disabling)
+## Disabling
 
 Set `lsp.enabled: false` in `config.yaml` to disable the entire
 subsystem. The post-write check falls back to the in-process syntax
@@ -512,7 +512,7 @@ lsp:
       disabled: true
 ```
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 **`hermes lsp status` shows a server as "missing"**
 

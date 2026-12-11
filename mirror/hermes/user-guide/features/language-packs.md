@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Language Packs](#language-packs)
+# Language Packs
 
 Hermes ships 17 UI languages (`display.language`). The list is **pluggable**: a language pack is a
 plugin (or a folder in your Hermes home) that adds a new language or overrides the wording of an
@@ -12,7 +12,7 @@ existing one — for the Python side (CLI approval prompts, gateway replies, too
 What a pack translates is the **static UI text**. Agent responses, tool output, logs and slash-command
 *names* stay as they are; to make the agent itself answer in another language, say so in your prompt.
 
-## [Where languages come from](#where-languages-come-from)
+## Where languages come from
 
 When Hermes looks up a string it walks these layers, top first, and takes the first hit:
 
@@ -34,7 +34,7 @@ $ hermes config set display.language pl
   Install a language pack plugin (hermes plugins install <pack>) or drop <HERMES_HOME>/locales/<id>.yaml to add one.
 ```
 
-## [Using a pack](#using-a-pack)
+## Using a pack
 
 ```
 hermes plugins install https://github.com/teknium1/hermes-lang-pl   # or a catalog name
@@ -45,7 +45,7 @@ Restart running gateways/TUIs so they pick up the pack. The TUI and Desktop lang
 bundled languages, your overlay languages and every installed pack by their native name (endonym).
 The `HERMES_LANGUAGE` entry in `.env` still overrides `display.language`.
 
-## [Writing a pack](#writing-a-pack)
+## Writing a pack
 
 A pack needs **no Python code**. Minimal layout:
 
@@ -74,7 +74,7 @@ provides_locales:
 When the manifest declares `provides_locales`, the plugin loader registers every
 `locales/<lang>[.tui|.desktop].yaml` automatically.
 
-### [Files and keys](#files-and-keys)
+### Files and keys
 
 - **`pl.yaml` (core)** mirrors the structure of the bundled `locales/en.yaml`. Nested YAML flattens to
   dotted keys (`approval.denied`, `gateway.goal_cleared`). Copy `en.yaml`, translate the values, delete
@@ -85,7 +85,7 @@ When the manifest declares `provides_locales`, the plugin loader registers every
 - YAML values must be **text**. A number, list, `true`/`false` or empty value is rejected.
 - Never use YAML reserved words (`on`, `off`, `yes`, `no`) as keys.
 
-### [Placeholders](#placeholders)
+### Placeholders
 
 - Core (Python) strings use **named** placeholders exactly as English does: `"⏳ Draining {count} active agent(s)..."`.
   Keep every `{name}` from the English value; a missing or misspelled placeholder makes Hermes fall
@@ -93,7 +93,7 @@ When the manifest declares `provides_locales`, the plugin loader registers every
 - TUI and Desktop entries whose English value is a *function* (it takes arguments) are written in YAML
   as strings with **positional** placeholders: `"{0} of {1} sessions"`.
 
-### [Validate](#validate)
+### Validate
 
 ```
 hermes plugins validate ./hermes-lang-pl
@@ -104,7 +104,7 @@ text-only (a non-text value is an **error**), and **warns** — listing them —
 exist in the English catalog for that surface (they are harmless but do nothing). The `.tui.yaml` /
 `.desktop.yaml` checks run when the corresponding `_keys.*.json` export is present.
 
-### [Register from Python (optional)](#register-from-python-optional)
+### Register from Python (optional)
 
 A plugin that already has Python code can register catalogs itself:
 
@@ -123,7 +123,7 @@ def register(ctx):
 mapping; `surface` is `core`, `tui` or `desktop`. Registration is undone when the plugin unloads and
 never changes `display.language`.
 
-## [Personal overrides without a plugin](#personal-overrides-without-a-plugin)
+## Personal overrides without a plugin
 
 Drop a partial file into your Hermes home:
 
@@ -137,7 +137,7 @@ The overlay applies to that agent only (`~/.hermes/profiles/<name>/locales/` for
 Overlay files for a language Hermes does not bundle make that language selectable too. Edits are read
 on the next start or the next `display.language` change.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 - **`Unknown language ... for display.language`** — the pack is not installed or not enabled
   (`hermes plugins list`), or the id in `provides_locales` does not match the file name

@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Gateway over SSH: client contract](#gateway-over-ssh-client-contract)
+# Gateway over SSH: client contract
 
 This page is for authors of a client that reaches a Hermes host over SSH: it runs commands on
 the host, forwards the gateway's loopback port, and then talks to the gateway as a local client
@@ -19,7 +19,7 @@ A `--serve` request can name another agent that the same gateway serves.
 A non-interactive SSH command often does not have `hermes` on its `PATH`; the client has to
 locate the binary.
 
-## [`hermes gateway tickets --probe --json`](#hermes-gateway-tickets---probe---json)
+## `hermes gateway tickets --probe --json`
 
 Starts nothing and contacts no gateway. Exits `0` and prints one JSON line:
 
@@ -48,7 +48,7 @@ key is treated as `false`. It is the value `attach --json` reports in
 A host whose Hermes predates this command exits non-zero and prints no JSON on stdout. That is
 the signal to use the client's previous SSH path.
 
-## [`hermes gateway tickets --serve --json`](#hermes-gateway-tickets---serve---json)
+## `hermes gateway tickets --serve --json`
 
 Run it once per connection and keep its SSH channel open. It finds the running gateway for the
 agent as `attach` without flags does. It never starts one: run `attach --start` first.
@@ -108,7 +108,7 @@ reply. Each request line gets exactly one reply line, in order, carrying your `i
 
 Close stdin to end the command; it exits `0`.
 
-### [Agents](#profiles)
+### Agents
 
 One gateway usually serves every agent of the host, and each ticket is bound to one of them.
 The gateway answers `403` with `{"detail": "profile_scope_mismatch"}` when a request selects an
@@ -137,7 +137,7 @@ Creating, renaming or deleting an agent makes the gateway rescan what it serves.
 after it, a ticket request can fail with `ticket_unavailable` or `profile_not_served`, or a
 request with `401`; retry.
 
-### [The WebSocket ticket](#the-websocket-ticket)
+### The WebSocket ticket
 
 ```
 {"id": 8, "purpose": "interactive"}
@@ -167,7 +167,7 @@ ticket `attach` returns is for the WebSocket only; the HTTP API answers `401` to
 Tickets are credentials. The command writes them to its stdout only, never to stderr or a log;
 a client must not log them either.
 
-## [Client rules](#client-rules)
+## Client rules
 
 1. **Probe first.** Run `hermes gateway tickets --probe --json` (one SSH exec). If it fails or
    does not print JSON, use your previous SSH path unchanged. Once the probe has succeeded, never

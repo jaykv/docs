@@ -2,7 +2,7 @@
 
 Messaging PlatformsChinese platforms
 
-# [DingTalk](#dingtalk)
+# DingTalk
 
 Hermes Labs plugin
 
@@ -10,7 +10,7 @@ DingTalk is now a Hermes Labs plugin: built by Nous Research, not supported, and
 
 The [DingTalk](https://www.dingtalk.com/) gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no longer part of Hermes core. It ships as the `dingtalk` plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/dingtalk), which carries the full setup guide.
 
-## [Install](#install)
+## Install
 
 ```
 hermes plugins install dingtalk

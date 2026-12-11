@@ -2,7 +2,7 @@
 
 FeaturesAutomation
 
-# [Automation Blueprints](#automation-blueprints)
+# Automation Blueprints
 
 Automation Blueprints are ready-to-run automations. Pick one, fill in a couple
 of fields, and Hermes schedules it as a cron job — no cron syntax required.
@@ -24,7 +24,7 @@ is created. Manage created jobs anytime with `/cron`.
 
 Loading blueprints…
 
-## [Blueprints from plugins](#blueprints-from-plugins)
+## Blueprints from plugins
 
 Plugins can add their own blueprints. They show up in the same catalog as the
 built-ins: in `/blueprint`, the dashboard's Blueprints tab, and the desktop Cron
@@ -37,7 +37,7 @@ A job you create from a plugin blueprint is an ordinary cron job. Disabling the
 plugin removes the blueprint from the catalog, but jobs you already created keep
 running.
 
-## [Writing your own](#writing-your-own)
+## Writing your own
 
 A blueprint is just a skill with a `metadata.hermes.blueprint` block in its
 `SKILL.md` frontmatter. See

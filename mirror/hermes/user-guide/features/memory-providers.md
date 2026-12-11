@@ -2,11 +2,11 @@
 
 FeaturesCore
 
-# [Memory Providers](#memory-providers)
+# Memory Providers
 
 External memory provider plugins give the agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. They install from the [plugin catalog](/docs/user-guide/features/plugins) (Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic, and the Hermes Labs ByteRover and RetainDB plugins). Only **one** external provider can be active at a time — the built-in memory is always active alongside it.
 
-## [Quick Start](#quick-start)
+## Quick Start
 
 ```
 hermes memory setup      # interactive picker + configuration
@@ -24,7 +24,7 @@ memory:
                     # (plugin catalog — run `hermes plugins install <name>` first)
 ```
 
-## [How It Works](#how-it-works)
+## How It Works
 
 When a memory provider is active, Hermes automatically:
 
@@ -39,9 +39,9 @@ The built-in memory (MEMORY.md / USER.md) continues to work exactly as before. T
 
 Everything Hermes hands a provider (turns, the transcript including tool output, recall queries, session-end and pre-compression transcripts, mirrored memory writes, delegation results and the arguments of the provider's own tools) passes through the same secret scrub as chat-platform and cron delivery first, so a key echoed into tool output is masked before the provider can store it. Like that delivery scrub it applies even with `security.redact_secrets: false`. Unlike chat delivery, credential-named URL query parameters (`?api_key=…`, `?accessToken=…`) and URL userinfo are masked too in what a provider stores; the arguments of the provider's own tools keep their URLs intact, because a tool may fetch the URL it is given (a pre-signed or share link). A remote image in a synced turn is stored too, so a signed image URL (`?X-Amz-Signature=…`) reaches the provider masked; inline (`data:`) images pass through unchanged. Credentials with no recognisable shape (an arbitrary password, an opaque token outside a `key=value` or `Bearer` context) are not detected; your local transcript keeps the original text.
 
-## [Available Providers](#available-providers)
+## Available Providers
 
-### [Honcho](#honcho)
+### Honcho
 
 Plugin catalog
 
@@ -158,7 +158,7 @@ The mapping:
 | **AI peer** (`aiPeer`) | One per Hermes agent. Host key `hermes` → default; `hermes.<profile>` for others. |
 | **Observation** | Per-peer toggles controlling what Honcho models from whose messages. `directional` (default, all four on) or `unified` (single-observer pool). |
 
-### [New agent, fresh Honcho peer](#new-profile-fresh-honcho-peer)
+### New agent, fresh Honcho peer
 
 ```
 hermes profile create coder --clone
@@ -166,7 +166,7 @@ hermes profile create coder --clone
 
 `--clone` (which carries `memory.provider: honcho`) lets the Honcho plugin create a `hermes_coder` host block in `honcho.json` with `aiPeer: "coder"`, shared `workspace`, inherited `peerName`, `recallMode`, `writeFrequency`, `observation`, etc. The AI peer is eagerly created in Honcho so it exists before the first message. `hermes profile rename` lets the plugin re-key that host block, keeping its peers. Both need a Honcho plugin version with the profile hooks.
 
-### [Existing agents, backfill Honcho peers](#existing-profiles-backfill-honcho-peers)
+### Existing agents, backfill Honcho peers
 
 ```
 hermes honcho sync
@@ -174,7 +174,7 @@ hermes honcho sync
 
 Scans every Hermes agent, creates host blocks for any agent without one, inherits settings from the default `hermes` block, and creates the new AI peers eagerly. Idempotent — skips agents that already have a host block. `hermes update` no longer does this for you: run it once for agents created before Honcho was set up.
 
-### [Per-agent observation](#per-profile-observation)
+### Per-agent observation
 
 Each host block can override the observation config independently. Example: a code-focused agent where the AI peer observes the user but doesn't self-model:
 
@@ -204,7 +204,7 @@ Server-side toggles set via the [Honcho dashboard](https://app.honcho.dev) win o
 
 See the [Honcho page](/docs/user-guide/features/honcho#observation-directional-vs-unified) for the full observation reference.
 
-### [Gateway identity mapping](#gateway-identity-mapping)
+### Gateway identity mapping
 
 The peer model above covers CLI, TUI, and desktop sessions, where every conversation resolves to `peerName`. The [gateway](/docs/developer-guide/gateway-internals) adds a second axis: users arrive with platform-native runtime IDs (Telegram UID, Discord snowflake, Slack user), and three keys decide which peer each ID resolves to.
 
@@ -271,13 +271,13 @@ Full honcho.json example (multi-agent)
 
 See the [plugin README](https://github.com/plastic-labs/honcho/tree/main/hermes-plugin-honcho) and [Honcho integration guide](https://docs.honcho.dev/v3/guides/integrations/hermes).
 
-#### [Upgrading from the bundled Honcho](#upgrading-from-the-bundled-honcho)
+#### Upgrading from the bundled Honcho
 
 Earlier Hermes releases shipped Honcho in-tree. If an agent still has `memory.provider: honcho`, Hermes installs the catalog plugin automatically the next time it starts or runs `hermes update` — your `~/.honcho/config.json` (or `$HERMES_HOME/honcho.json`), host blocks, peers and session mappings are read exactly as before, so no memory is lost. To do it by hand, or on a machine without network access at startup, run `hermes plugins install honcho`.
 
 ---
 
-### [OpenViking](#openviking)
+### OpenViking
 
 Plugin catalog
 
@@ -360,7 +360,7 @@ Hermes sends `User-Agent: openviking-memory-hermes/<version>` on OpenViking
 requests. This standard harness identifier contains no per-user identifier and
 does not add a separate request.
 
-### [Migrating from bundled OpenViking](#migrating-from-bundled-openviking)
+### Migrating from bundled OpenViking
 
 OpenViking used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: openviking`, there is nothing to do for most users:
 
@@ -372,7 +372,7 @@ OpenViking used to ship inside the Hermes tree. If your `config.yaml` already ha
 
 ---
 
-### [Mem0](#mem0)
+### Mem0
 
 Plugin catalog
 
@@ -460,7 +460,7 @@ The plugin authenticates with `X-API-Key` and uses the server's `/search` / `/me
 
 **Switching modes:** Re-run `hermes memory setup mem0 --mode <platform|selfhosted|oss>` or edit `mem0.json` directly.
 
-### [Migrating from bundled Mem0](#migrating-from-bundled-mem0)
+### Migrating from bundled Mem0
 
 Mem0 used to ship inside the Hermes tree (and as the `hermes-agent[mem0]` pip extra). If your `config.yaml` already has `memory.provider: mem0`, there is nothing to do for most users:
 
@@ -472,7 +472,7 @@ Mem0 used to ship inside the Hermes tree (and as the `hermes-agent[mem0]` pip ex
 
 ---
 
-### [Hindsight](#hindsight)
+### Hindsight
 
 Plugin catalog
 
@@ -523,7 +523,7 @@ The plugin lands in `~/.hermes/plugins/hindsight/` (per agent home). A memory pr
 
 See the [upstream Hermes integration docs](https://hindsight.vectorize.io/sdks/integrations/hermes) for the full configuration reference.
 
-#### [Migrating from bundled Hindsight](#migrating-from-bundled-hindsight)
+#### Migrating from bundled Hindsight
 
 Hindsight used to ship inside the Hermes tree (and as the `hermes-agent[hindsight]` pip extra). If your `config.yaml` already has `memory.provider: hindsight`, there is nothing to do for most users:
 
@@ -540,7 +540,7 @@ Hindsight reads `$HERMES_HOME/hindsight/config.json` (per agent home), `~/.hinds
 
 ---
 
-### [Holographic](#holographic)
+### Holographic
 
 Plugin catalog
 
@@ -583,7 +583,7 @@ hermes config set memory.provider holographic
 
 The catalog plugin has its own release notes and options beyond this list; see its [README](https://github.com/itpartypattaya/hermes-plugin-holographic) for the current tool actions and settings.
 
-#### [Migrating from bundled Holographic](#migrating-from-bundled-holographic)
+#### Migrating from bundled Holographic
 
 Holographic used to ship inside the Hermes tree. If your `config.yaml` already has `memory.provider: holographic`, there is nothing to do:
 
@@ -597,7 +597,7 @@ If you installed Nous Research's interim copy by URL (`NousResearch/hermes-plugi
 
 ---
 
-### [Supermemory](#supermemory)
+### Supermemory
 
 Plugin catalog
 
@@ -684,7 +684,7 @@ Multi-container example
 
 **Support:** [Discord](https://supermemory.link/discord) · [support@supermemory.com](mailto:support@supermemory.com)
 
-### [Migrating from bundled Supermemory](#migrating-from-bundled-supermemory)
+### Migrating from bundled Supermemory
 
 Supermemory used to ship inside the Hermes tree (and as the `hermes-agent[supermemory]` pip extra). If your `config.yaml` already has `memory.provider: supermemory`, there is nothing to do for most users:
 
@@ -694,7 +694,7 @@ Supermemory used to ship inside the Hermes tree (and as the `hermes-agent[superm
 
 What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and `config.yaml` gains `plugins.enabled: [supermemory]`. The Supermemory SDK is installed from the plugin's own package metadata, so the `hermes-agent[supermemory]` extra is no longer needed. `memory.provider`, `$HERMES_HOME/supermemory.json`, the `SUPERMEMORY_*` keys in `.env` and the memories stored in your Supermemory account are untouched. Verify with `hermes memory status` (provider active) and `hermes plugins list` (plugin installed and enabled).
 
-### [ByteRover and RetainDB (Hermes Labs)](#byterover-and-retaindb-hermes-labs)
+### ByteRover and RetainDB (Hermes Labs)
 
 Hermes Labs plugins: not supported
 
@@ -730,7 +730,7 @@ echo "RETAINDB_API_KEY=your-key" >> ~/.hermes/.env
 
 ---
 
-### [Memori](#memori)
+### Memori
 
 Structured long-term memory using Memori Cloud, with background completed-turn capture, tool-aware turn context, and explicit recall tools for facts, summaries, quota, signup, and feedback.
 
@@ -766,7 +766,7 @@ package command. Restart Hermes after successful dependency preparation.
 
 ---
 
-## [Provider Comparison](#provider-comparison)
+## Provider Comparison
 
 | Provider | Storage | Cost | Tools | Dependencies | Unique Feature |
 | --- | --- | --- | --- | --- | --- |
@@ -780,7 +780,7 @@ package command. Restart Hermes after successful dependency preparation.
 | **RetainDB** (Hermes Labs, unsupported) | Cloud | Paid | 10 | `hermes plugins install retaindb` | Delta compression |
 | **Memori** | Cloud | Free/Paid | 5 | `hermes-memori` | Tool-aware memory + structured recall |
 
-## [Agent Isolation](#profile-isolation)
+## Agent Isolation
 
 Each provider's data is isolated per [agent](/docs/user-guide/profiles):
 
@@ -789,7 +789,7 @@ Each provider's data is isolated per [agent](/docs/user-guide/profiles):
 - **Cloud providers** (RetainDB) auto-derive agent-scoped project names
 - **Env var providers** (OpenViking) are configured via each agent's `.env` file
 
-## [Providers Moving to the Plugin Catalog](#providers-moving-to-the-plugin-catalog)
+## Providers Moving to the Plugin Catalog
 
 Memory providers are moving out of the Hermes tree into their maintainers' own repositories,
 published through the [plugin catalog](/docs/user-guide/features/plugins). Hindsight moved first (see
@@ -815,7 +815,7 @@ Nous Research, not supported). They migrate the same way: `hermes update` or the
 installs the catalog plugin for an agent that names one, and that install line adds once that it
 is now an unsupported Hermes Labs plugin. Your config, data directory and keys stay as they are.
 
-## [Building a Memory Provider](#building-a-memory-provider)
+## Building a Memory Provider
 
 See the [Developer Guide: Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) for how to create your own.
 

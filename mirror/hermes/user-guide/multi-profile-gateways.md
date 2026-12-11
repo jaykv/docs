@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Running Many Gateways at Once](#running-many-gateways-at-once)
+# Running Many Gateways at Once
 
 Operate multiple [agents](/docs/user-guide/profiles) — each with its own bot tokens,
 sessions, and memory — as managed services on a single machine. This page
@@ -15,7 +15,7 @@ If you only run one Hermes agent, you don't need this page — see
 *different* machines that one desktop app should reach simultaneously, see
 [Connecting Desktop to Many Hermes Instances](/docs/user-guide/multi-connection-desktop).
 
-## [When to use this](#when-to-use-this)
+## When to use this
 
 You want this setup when you have two or more Hermes agents that should all
 be online at the same time. Common reasons:
@@ -34,7 +34,7 @@ Windows Scheduled Task, or an s6/Docker service — and the Desktop app spawns i
 per-agent `hermes serve` backend. This guide adds the patterns for managing them
 collectively.
 
-## [Quick start](#quick-start)
+## Quick start
 
 ```
 # Create profiles (once)
@@ -61,7 +61,7 @@ research gateway start
 That's it — three independent agents, each on its own process, restarting
 automatically on crash and on user login.
 
-## [Alternative: one gateway for all agents (multiplexing)](#alternative-one-gateway-for-all-profiles-multiplexing)
+## Alternative: one gateway for all agents (multiplexing)
 
 The model above runs **one process per agent**. The alternative is a
 **single multiplexing gateway**: one gateway process — whichever agent
@@ -142,7 +142,7 @@ Other processes (`hermes -p <name> gateway start`, the dashboard, `hermes gatewa
 default gateway's `served_profiles` record, and fall back to the explicit flag
 only when no gateway runs.
 
-### [When to prefer multiplexing](#when-to-prefer-multiplexing)
+### When to prefer multiplexing
 
 - A container/VPS deployment where N supervisor units, N ports, and N PID files
   are a burden.
@@ -158,7 +158,7 @@ boundary blocks the fold — a fleet split across
 UNIX users, or a `HERMES_HOME` outside `<default home>/profiles/` — every
 agent keeps `--force` as its path.
 
-### [Pinning the flag](#pinning-the-flag)
+### Pinning the flag
 
 With the flag unset, the default gateway decides at each boot (above). To pin
 it, set it on the agent whose gateway runs as the host process (usually the
@@ -187,7 +187,7 @@ keys** — credentials are never shared across agents.
 The host automatically serves unparked secondary agents. Use `gateway start`
 on a parked agent to bring it back online.
 
-### [Stopping one agent without stopping the host](#stopping-one-profile-without-stopping-the-host)
+### Stopping one agent without stopping the host
 
 For a named agent served by the host multiplexer:
 
@@ -231,7 +231,7 @@ same thing: Stop parks it (`/api/gateway/stop?profile=coder` spawns
 and `/api/status` lists `parked_profiles`. Start on a named agent that is
 *not* parked still answers `409` — it would need a gateway of its own.
 
-#### [Parked vs `gateway.standalone: true`](#parked-vs-gatewaystandalone-true)
+#### Parked vs `gateway.standalone: true`
 
 The two never apply to the same agent at the same time, and neither one
 implies the other:
@@ -248,7 +248,7 @@ that agent keep their per-process meaning. Parking is the multiplex-native way
 to take one agent offline — it is what closes the "per-agent stop/restart"
 gap the [temporary shim](#temporary-gatewaystandalone-true) was kept open for.
 
-### [Agents a plugin runs elsewhere](#profiles-a-plugin-runs-elsewhere)
+### Agents a plugin runs elsewhere
 
 A plugin that runs an agent's whole backend somewhere other than this host (for
 example in a sandbox) marks the agent with
@@ -319,7 +319,7 @@ loads, the refusal names the marker file: deleting that file lets Hermes run
 the agent on this host again. Do not delete it while the plugin still runs
 the agent.
 
-### [No new per-agent gateways](#no-new-per-profile-gateways)
+### No new per-agent gateways
 
 By default, one host gateway serves every agent, and a named agent does
 not get a gateway of its own. Without the opt-out below,
@@ -357,7 +357,7 @@ line reads `The host gateway already serves profile 'coder'.` with the owner's
 PID and served set, and the pointer is `hermes -p default gateway restart`.
 The dashboard's **Start** button for a named agent returns the same refusal.
 
-### [Temporary: `gateway.standalone: true`](#temporary-gatewaystandalone-true)
+### Temporary: `gateway.standalone: true`
 
 Temporary backwards compatibility, not a topology we keep
 
@@ -416,13 +416,13 @@ boundary cases the refusal names (a fleet split across UNIX users, a
 that service (its `ExecStart` carries no `--force`) keeps starting normally
 afterwards.
 
-### [What changes when multiplexing is on](#what-changes-when-multiplexing-is-on)
+### What changes when multiplexing is on
 
 Multiplexing changes how a few things behave. None of these apply to an agent
 that opts out with `gateway.standalone: true` or runs a separate `--force`
 gateway on a blocked host.
 
-#### [1. Secondary agents must not start their own gateway](#1-secondary-profiles-must-not-start-their-own-gateway)
+#### 1. Secondary agents must not start their own gateway
 
 With a multiplexer running, a named agent's `gateway run` attaches to it;
 `gateway install` refuses to create another process (exit code 78). The CLI
@@ -461,7 +461,7 @@ blocks the fold. The cross-agent
 lifecycle wrapper script earlier on this page is therefore **not** used in
 multiplex mode — manage the host or its named agents directly.
 
-#### [2. HTTP-inbound platforms are reached via a `/p/<profile>/` URL prefix](#2-http-inbound-platforms-are-reached-via-a-pprofile-url-prefix)
+#### 2. HTTP-inbound platforms are reached via a `/p/<profile>/` URL prefix
 
 HTTP-inbound traffic for a secondary agent arrives on the default agent's
 **one** listener under an agent prefix, **not** a second port:
@@ -547,7 +547,7 @@ Named API requests fail closed when the target agent has no
 platform-specific allow-all opt-in still aborts gateway startup rather than
 silently dropping the unsafe agent.
 
-#### [Inbound-port platforms under the multiplexer](#inbound-port-platforms-under-the-multiplexer)
+#### Inbound-port platforms under the multiplexer
 
 A standalone `hermes -p coder gateway run` binds coder's Twilio, LINE, Teams,
 … webhook servers on their own ports. Under the multiplexer those adapters are
@@ -606,7 +606,7 @@ answering under the `/p/coder/` prefix. A per-agent
 ignored under the multiplexer (nothing binds); it applies again the moment that
 agent runs its own standalone gateway.
 
-#### [3. Per-credential platforms still need their own token per agent](#3-per-credential-platforms-still-need-their-own-token-per-profile)
+#### 3. Per-credential platforms still need their own token per agent
 
 Polling/connection platforms (Telegram, Discord, Slack, Matrix, Signal, …) work
 fine multiplexed, but each agent that enables one must supply its **own** bot
@@ -619,7 +619,7 @@ adapter is always the secondary's (see
 [Token-conflict safety](#token-conflict-safety) — the rule is unchanged, it's
 just enforced inside the one process now).
 
-#### [4. Session keys are namespaced by agent](#4-session-keys-are-namespaced-by-profile)
+#### 4. Session keys are namespaced by agent
 
 Each agent's sessions live under an `agent:<profile>:…` namespace so two
 agents on the same platform/chat never collide in the shared session store.
@@ -640,7 +640,7 @@ The Desktop/TUI backend's own store is likewise pinned to the home it launched
 under, and a Bot Chat's side agents (`prompt.background`) persist next to their
 parent conversation.
 
-#### [5. One PID/lock and one status surface](#5-one-pidlock-and-one-status-surface)
+#### 5. One PID/lock and one status surface
 
 There is a single process-level PID and lock (the multiplexer, under the default home). `hermes status --full` on the default agent reports the multiplexer and lists the agents it serves (`Serves: coder, research`). `hermes -p coder status` and `hermes -p coder gateway status` report "running via the default-agent multiplexer" instead of "stopped". The dashboard's `/api/status?profile=coder` / Channels page report the multiplexer as coder's running gateway, with coder's own adapters as its platforms. The single `gateway_state.json` lives under the default home: secondary adapters appear there as `<profile>:<platform>` entries beside `served_profiles`; no per-agent gateway status file is written.
 
@@ -648,7 +648,7 @@ There is a single process-level PID and lock (the multiplexer, under the default
 
 When no gateway owns the host role, `cron status` tells you to start the **one** host gateway (`hermes --profile default gateway install` / `gateway run`) and to make sure it serves this agent. Installing a per-agent service is shown only under `LEGACY (pre-multiplex topology, not recommended)`: it would start a second gateway process on the host. `hermes doctor` follows the same rule — under s6 it reports `Host gateway: the host gateway (PID 4211) serving profiles default, coder` instead of a per-agent slot count, flags any still-supervised per-agent slot as LEGACY, and checks the host systemd unit's linger even when you run doctor from a served agent. The `state.db` holder lines name the shared host process too, so "3 process(es) holding the DB open" says which gateway and which agents stopping it would affect.
 
-#### [What does **not** change](#what-does-not-change)
+#### What does **not** change
 
 Per-agent `.env` credential isolation is preserved and, if anything,
 stricter: an agent's keys are resolved from its own scope and are never unioned
@@ -730,7 +730,7 @@ only for that agent's events. Shell hooks run with the routed agent's
 `HERMES_HOME`, without the default agent's secrets in their environment, and
 their stdin payload carries a `profile` field naming the agent that fired them.
 
-#### [What is isolated per agent](#what-is-isolated-per-profile)
+#### What is isolated per agent
 
 A quick reference for what a multiplexed turn resolves from **its own**
 agent and never shares with the default or any sibling:
@@ -773,7 +773,7 @@ What is **shared** by design: the process, its PID/lock and `gateway_state.json`
 (default home), the one HTTP listener, and the `profile_routes` table (declared
 on the default agent).
 
-### [Which agents are served](#which-profiles-are-served)
+### Which agents are served
 
 `gateway.multiplex_profiles: true` serves the default agent plus **every**
 live named agent under `profiles/`, except the ones that opted out with
@@ -821,7 +821,7 @@ An agent whose `state.db` cannot be opened is **parked** — logged as
 agent keeps booting; fix the store and re-run `hermes profile create` or wait
 for the periodic rescan.
 
-### [Routing shared-bot chats to agents (`profile_routes`)](#routing-shared-bot-chats-to-profiles-profile_routes)
+### Routing shared-bot chats to agents (`profile_routes`)
 
 Multiplexing selects an agent per **credential** (each agent's own bot
 token) or per **URL prefix** (`/p/<profile>/` for HTTP platforms). When several
@@ -983,7 +983,7 @@ reaction target (`telegram:<chat>:<topic>`). A plugin's
 `ctx.platform_actions.add_reaction` names no thread; when it targets the turn's
 own message, the turn's topic or thread is used.
 
-## [Start, stop, or restart all gateways at once](#start-stop-or-restart-all-gateways-at-once)
+## Start, stop, or restart all gateways at once
 
 The CLI ships with single-agent lifecycle commands. To act across every
 agent, wrap them in a shell loop. Put the snippet below in
@@ -1043,7 +1043,7 @@ tip
 The `default` agent is targeted with `hermes gateway <action>` (no `-p`),
 not `hermes -p default gateway <action>`. The wrapper above handles both forms.
 
-## [Manage one agent](#manage-one-profile)
+## Manage one agent
 
 The shortcut commands every agent installs:
 
@@ -1061,7 +1061,7 @@ These are equivalent to `hermes -p coder gateway <action>` — useful if a
 agent alias is not on `PATH` or if you target agents dynamically from a
 script.
 
-## [Service files](#service-files)
+## Service files
 
 Each agent installs its own service with a unique name, so installations
 never clash:
@@ -1074,7 +1074,7 @@ never clash:
 The default agent keeps the historical names: `ai.hermes.gateway.plist` /
 `hermes-gateway.service`.
 
-## [Viewing logs](#viewing-logs)
+## Viewing logs
 
 Each agent writes to its own log files:
 
@@ -1102,7 +1102,7 @@ hermes -p coder logs -f         # follow one profile
 hermes logs --help              # filters, levels, JSON output
 ```
 
-## [Identify what's actually running](#identify-whats-actually-running)
+## Identify what's actually running
 
 ```
 hermes profile list             # profiles + model + gateway state
@@ -1111,7 +1111,7 @@ launchctl list | grep hermes    # macOS — PIDs and labels
 systemctl --user list-units 'hermes-gateway-*'   # Linux — units
 ```
 
-## [Editing configuration](#editing-configuration)
+## Editing configuration
 
 Every agent keeps its config inside its own directory:
 
@@ -1139,12 +1139,12 @@ coder gateway restart
 hermes-gateways restart
 ```
 
-## [Keeping the host awake](#keeping-the-host-awake)
+## Keeping the host awake
 
 The gateway process can run all day, but the operating system will still try
 to sleep when idle. Two patterns:
 
-### [macOS — `caffeinate`](#macos--caffeinate)
+### macOS — `caffeinate`
 
 `caffeinate` is built into macOS and prevents sleep while it runs. No install.
 
@@ -1178,7 +1178,7 @@ Lid-close still sleeps the Mac
 For lid-closed operation, change your Energy Saver / Battery preferences or
 use a third-party tool.
 
-### [Linux — `systemd-inhibit` or `loginctl`](#linux--systemd-inhibit-or-loginctl)
+### Linux — `systemd-inhibit` or `loginctl`
 
 ```
 # Inhibit suspend while a command runs
@@ -1193,7 +1193,7 @@ After enabling lingering, your systemd user units (including
 `hermes-gateway-<profile>.service`) continue running across SSH disconnects
 and reboots.
 
-## [Token-conflict safety](#token-conflict-safety)
+## Token-conflict safety
 
 Each agent must use unique bot tokens for each platform. If two agents
 share a Telegram, Discord, Slack, WhatsApp, or Signal token, the second
@@ -1209,7 +1209,7 @@ grep -H 'TELEGRAM_BOT_TOKEN\|DISCORD_BOT_TOKEN' \
      ~/.hermes/.env ~/.hermes/profiles/*/.env
 ```
 
-## [Migrating from per-agent gateways](#migrating-from-per-profile-gateways)
+## Migrating from per-agent gateways
 
 If your agents each run their own gateway today (one systemd unit or launchd
 agent each, from a release before multiplex-only), the default gateway's
@@ -1231,7 +1231,7 @@ the host gateway with `gateway.standalone: true` (see
 [No new per-agent gateways](#no-new-per-profile-gateways)), which
 `hermes gateway migrate --multiplex` respects.
 
-### [Docker / Hermes Cloud (s6-supervised container)](#docker--hermes-cloud-s6-supervised-container)
+### Docker / Hermes Cloud (s6-supervised container)
 
 Inside the official image every agent has an s6 slot
 (`/run/hermes-service/gateway-<profile>`). The container's boot registers every *named*
@@ -1244,7 +1244,7 @@ registered-down slot is never a blocker — only a slot that is actually up is.
 The one thing the command still cannot do from inside is create a root slot the
 boot never registered; that case names itself and asks for a container restart.
 
-### [What `hermes update` does](#what-hermes-update-does)
+### What `hermes update` does
 
 After a successful update, when the install has two or more agents, at least
 one secondary agent runs its own gateway (a live process or an installed
@@ -1262,7 +1262,7 @@ install that is already multiplexing is left alone. `hermes update` also does
 nothing when no secondary agent runs its own gateway — it never flips modes
 on an install where nothing was running.
 
-### [Boundaries `hermes update` never crosses on its own](#boundaries-hermes-update-never-crosses-on-its-own)
+### Boundaries `hermes update` never crosses on its own
 
 The unattended hook only folds agents that share **one UNIX user, one service
 domain and one `profiles/` tree** — the shape `hermes profile create` produces.
@@ -1285,7 +1285,7 @@ which is an operator's decision. The explicit command still makes it: the same
 findings appear as **notices** in `hermes gateway migrate --multiplex --dry-run`
 so you can read them first, and `--multiplex` proceeds when you confirm.
 
-### [Opting out of the automatic migration](#opting-out-of-the-automatic-migration)
+### Opting out of the automatic migration
 
 Set `gateway.auto_multiplex_migration: false` on the **default** agent to keep
 the automatic fold from ever running on this install:
@@ -1325,7 +1325,7 @@ behind (see [Agents → messaging channels are never cloned](/docs/user-guide/pr
 so a fleet of clones no longer trips the duplicate-credential blocker below.
 Older clones that still carry them are flagged by `hermes profile list`.
 
-### [What the migration does](#what-the-migration-does)
+### What the migration does
 
 1. Stops each secondary agent's standalone gateway and uninstalls its
    service (systemd user/system unit or launchd agent). What was removed is
@@ -1338,7 +1338,7 @@ Older clones that still carry them are flagged by `hermes profile list`.
 4. Waits for the default gateway to record `served_profiles` covering every
    agent, then prints a summary.
 
-### [Blockers and fixes](#blockers-and-fixes)
+### Blockers and fixes
 
 | Blocker | Why | Fix |
 | --- | --- | --- |
@@ -1351,7 +1351,7 @@ a `/p/<profile>/` ingress is read from the adapters themselves (each declares
 `serves_profile_prefix`), so the preflight stays correct as new HTTP-inbound
 adapters gain the prefix.
 
-### [What changes for inbound-port agents](#what-changes-for-inbound-port-profiles)
+### What changes for inbound-port agents
 
 A secondary agent that used `api_server` or `webhook` on its own port is
 **not** blocked — but its URL changes. The preflight prints the exact new URL,
@@ -1366,14 +1366,14 @@ clients that call the old per-profile port).
 The agent's own `API_SERVER_KEY` / webhook secret keeps authenticating the
 prefixed URL; nothing else about the key changes.
 
-### [Agents created after the migration](#profiles-created-after-the-migration)
+### Agents created after the migration
 
 An agent created while the multiplexer runs is served without a restart (see
 above). `hermes profile create` confirms this when the live multiplexer picked the
 agent up; it prints the `hermes gateway restart` reminder only when it could not
 reach the multiplexer (for example, a gateway started from an older build).
 
-### [Failure handling and resuming](#failure-handling-and-resuming)
+### Failure handling and resuming
 
 The migration is transactional. Failures it can see
 coming from the plan (a system unit that would have to run as root without a
@@ -1397,7 +1397,7 @@ run intent instead). Windows Scheduled Tasks are folded by the command. The dash
 System page offers the same migration as a button when the preflight finds an
 eligible install.
 
-## [Updating the code](#updating-the-code)
+## Updating the code
 
 `hermes update` pulls the latest code once and syncs new bundled skills into
 every agent:
@@ -1416,16 +1416,16 @@ one-liner to run yourself.
 
 User-modified skills are never overwritten.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### ["Could not find service in domain for user gui: 501"](#could-not-find-service-in-domain-for-user-gui-501)
+### "Could not find service in domain for user gui: 501"
 
 You ran `hermes gateway start` after a previous `hermes gateway stop`. The
 CLI's `stop` does a full `launchctl unload`, which removes the service from
 launchd's registry. The CLI catches this specific error on `start` and
 automatically re-loads the plist (`↻ launchd job was unloaded; reloading service definition`). The service starts normally. Nothing to fix.
 
-### [Stale PID after a crash](#stale-pid-after-a-crash)
+### Stale PID after a crash
 
 If an agent's gateway shows `not running` but a process is still alive:
 
@@ -1437,7 +1437,7 @@ kill -KILL <pid>          # if that fails after a few seconds
 <profile> gateway start
 ```
 
-### [Forcing a hard reset of one service](#forcing-a-hard-reset-of-one-service)
+### Forcing a hard reset of one service
 
 ```
 # macOS
@@ -1448,7 +1448,7 @@ launchctl load   ~/Library/LaunchAgents/ai.hermes.gateway-<profile>.plist
 systemctl --user restart hermes-gateway-<profile>.service
 ```
 
-### [Health check](#health-check)
+### Health check
 
 ```
 hermes doctor                  # default profile

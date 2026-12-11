@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Relay ↔ Connector Contract (v1, EXPERIMENTAL)](#relay--connector-contract-v1-experimental)
+# Relay ↔ Connector Contract (v1, EXPERIMENTAL)
 
 > **Status:** EXPERIMENTAL. This contract MAY CHANGE without a deprecation
 > cycle until at least two real Class-1 platforms (Discord + Telegram) have
@@ -22,7 +22,7 @@ connector owns all platform-specific socket/identity logic.
 
 ---
 
-## [1. Handshake](#1-handshake)
+## 1. Handshake
 
 1. Gateway opens the transport (`connect`).
 2. Gateway calls `handshake()`; connector returns a `CapabilityDescriptor`
@@ -37,7 +37,7 @@ fields from defaults.
 
 ---
 
-## [2. CapabilityDescriptor (handshake payload)](#2-capabilitydescriptor-handshake-payload)
+## 2. CapabilityDescriptor (handshake payload)
 
 JSON object. Source of truth: `gateway/relay/descriptor.py`.
 
@@ -66,7 +66,7 @@ live platform adapter's capability methods.
 
 ---
 
-## [3. Inbound: `MessageEvent` envelope](#3-inbound-messageevent-envelope)
+## 3. Inbound: `MessageEvent` envelope
 
 The connector normalizes each platform wire event into a `MessageEvent`
 (`gateway/platforms/base.py`) and delivers it to the gateway. **Inbound is
@@ -76,7 +76,7 @@ gateway already dialed. The gateway keys the session via `build_session_key()`
 from the embedded `SessionSource` — so populating the right discriminators is
 the single highest-correctness responsibility of the connector.
 
-### [Inbound transport (WS back-channel, not HTTP)](#inbound-transport-ws-back-channel-not-http)
+### Inbound transport (WS back-channel, not HTTP)
 
 The gateway dials **out** to the connector's `/relay` WebSocket for the
 handshake + outbound actions (§4) + its own `/stop` egress (§5). Inbound rides
@@ -152,7 +152,7 @@ old HTTP path needed). The relay-bus hop is inside the connector trust domain
 > `passthrough_forward` frame above), so a hosted gateway needs zero public
 > inbound surface and `gatewayEndpoint` is retired once the cutover lands.
 
-### [3.1 Passthrough-plane forward (§5.1)](#31-passthrough-plane-forward-51)
+### 3.1 Passthrough-plane forward (§5.1)
 
 The passthrough plane answers the provider's latency-critical ACK at the
 connector EDGE (e.g. Discord's deferred interaction response within ~3s), then
@@ -175,7 +175,7 @@ same way, or the two lanes name one user differently. `bufferId` is
 present when the forward was buffered (Phase 5 §5.3 buffered-only flip) and the
 gateway acks it after durable handoff.
 
-### [SessionSource fields (the wire surface)](#sessionsource-fields-the-wire-surface)
+### SessionSource fields (the wire surface)
 
 Source of truth: `SessionSource.to_dict()` in `gateway/session.py`. These are
 every key the gateway accepts on the wire. `platform`, `chat_id`, `chat_type`,
@@ -204,7 +204,7 @@ present (may be `null`); the rest are included only when set.
 > `to_dict()`. Do not add it to the connector's `SessionSource` until it is
 > first added here and to `to_dict()` (additive bump).
 
-### [SessionSource discriminators per platform](#sessionsource-discriminators-per-platform)
+### SessionSource discriminators per platform
 
 | Platform | chat\_id | chat\_type | user\_id | thread\_id | scope\_id |
 | --- | --- | --- | --- | --- | --- |
@@ -217,7 +217,7 @@ conformance oracle: for a given `SessionSource`, the connector's normalization
 must produce the same key the Python adapter would. (The Phase-1 stub tests
 assert known-input → known-key.)
 
-### [Bot identity vs tenant (single-bot consolidation, Appendix A)](#bot-identity-vs-tenant-single-bot-consolidation-appendix-a)
+### Bot identity vs tenant (single-bot consolidation, Appendix A)
 
 The envelope carries the **originating bot identity** as a field **distinct from
 tenant**. Tenant is resolved from the event's own discriminator (Discord
@@ -225,7 +225,7 @@ tenant**. Tenant is resolved from the event's own discriminator (Discord
 token/socket/process delivered it. This keeps one shared bot able to front many
 tenants (Phase 6) without overloading an existing field.
 
-### [Author-first resolution + the account-link (DM) path (Phase 7)](#author-first-resolution--the-account-link-dm-path-phase-7)
+### Author-first resolution + the account-link (DM) path (Phase 7)
 
 Phase 7 adds **self-serve, per-user onboarding to a shared bot**, which changes
 *which* discriminator resolves the instance for a routed inbound message — and
@@ -275,7 +275,7 @@ terminal revocation: it stops reconnecting and reports the relay platform as
 **disabled** (not a retryable error). A 4401 *before* any successful handshake
 stays retryable (a cold-start / not-yet-provisioned race, not a revocation).
 
-### [3.2 Going-idle / buffered-flip primitive (§5.3)](#32-going-idle--buffered-flip-primitive-53)
+### 3.2 Going-idle / buffered-flip primitive (§5.3)
 
 A scale-to-zero PRIMITIVE (not the behaviour — nothing here decides to sleep or
 suspends a machine; a later workstream consumes these frames). It lets a gateway
@@ -314,7 +314,7 @@ only flip/drain ITS OWN instance.
 > primitive is "when the gateway drains, relay flips to buffered + replays on
 > reconnect, with no loss/dup"; WHAT triggers the drain is out of scope.
 
-### [3.3 Wake poke (§5.2)](#33-wake-poke-52)
+### 3.3 Wake poke (§5.2)
 
 The other half of the sleep/wake loop: how a SUSPENDED gateway finds out it has
 buffered work waiting. A PRIMITIVE — nothing here suspends a machine; it wires
@@ -348,7 +348,7 @@ the wake SIGNAL so a future scale-to-zero behaviour layer can rely on "buffered
 > primitive is "buffered event for a sleeping instance ⇒ its wakeUrl gets poked";
 > WHAT makes the instance sleep (and wake-to-serve) is the behaviour layer.
 
-### [3.4 Obligations on a future scale-to-zero behaviour layer](#34-obligations-on-a-future-scale-to-zero-behaviour-layer)
+### 3.4 Obligations on a future scale-to-zero behaviour layer
 
 §3.2 and §3.3 ship the **primitives**; this section is the **contract a separate
 scale-to-zero behaviour workstream must honour to consume them safely.** It owns
@@ -410,7 +410,7 @@ first buffered event for a flipped instance).
 
 ---
 
-## [4. Outbound: action set](#4-outbound-action-set)
+## 4. Outbound: action set
 
 The gateway calls the transport with action dicts. Source of truth:
 `gateway/relay/transport.py` + `gateway/relay/adapter.py`.
@@ -598,7 +598,7 @@ gateway holds zero capability material). Source of truth:
 
 ---
 
-## [5. Interrupt (`/stop`) routing](#5-interrupt-stop-routing)
+## 5. Interrupt (`/stop`) routing
 
 - **Gateway → connector:** `send_interrupt(session_key, reason?)` egresses a
   mid-turn `/stop` over the outbound WS. The connector MUST forward it to the
@@ -616,7 +616,7 @@ back-channel as a normalized event.
 
 ---
 
-## [6. Trust boundary & signed-body handling (A2)](#6-trust-boundary--signed-body-handling-a2)
+## 6. Trust boundary & signed-body handling (A2)
 
 **The connector is the sole crypto/identity boundary. The gateway re-validates
 nothing.**
@@ -655,7 +655,7 @@ relay planes — both are "verify at the edge → emit a normalized event," diff
 only in transport. See `docs/capability-trust-boundary.md` (connector repo:
 `gateway-gateway`) for the full A2 rationale and the connector-side vault.
 
-### [6.1 Channel authentication (the connector⇄gateway link itself)](#61-channel-authentication-the-connectorgateway-link-itself)
+### 6.1 Channel authentication (the connector⇄gateway link itself)
 
 A2 makes the connector the sole holder of platform secrets while the gateway may
 be **customer-managed and internet-exposed**, so the connector⇄gateway channel
@@ -679,7 +679,7 @@ enrollment/rotation/kill-switch design: `docs/connector-gateway-auth-design.md`
 
 ---
 
-## [7. Per-instance delivery & the management plane (Phase 6)](#7-per-instance-delivery--the-management-plane-phase-6)
+## 7. Per-instance delivery & the management plane (Phase 6)
 
 Phases 1–5 treat the connector as a single-tenant front: inbound events for a
 tenant fan out to that tenant's gateway socket(s). **Phase 6 makes delivery
@@ -689,7 +689,7 @@ Discord guild, one Telegram bot) without cross-delivery — and adds a small
 and what's-relevant. All of this lives **connector-side**; the gateway's only new
 responsibility is to **declare its relevance policy** at boot (§7.3).
 
-### [7.1 The delivery gate (connector-side, informational)](#71-the-delivery-gate-connector-side-informational)
+### 7.1 The delivery gate (connector-side, informational)
 
 For each inbound event the connector decides which instances receive it by
 composing three AND-ed filters. The gateway does not implement these — they run
@@ -707,7 +707,7 @@ A message authored by an unbound user reaches no instance (fail-closed). The
 full design + invariants live in the connector repo
 (`NousResearch/gateway-gateway`); this section is the gateway-facing summary.
 
-### [7.2 Management routes (connector-side, authenticated)](#72-management-routes-connector-side-authenticated)
+### 7.2 Management routes (connector-side, authenticated)
 
 The connector mounts authenticated management routes. They share the **same
 dual-auth** as the WS upgrade: either a managed NAS-signed `aud=agent:{instanceId}`
@@ -728,7 +728,7 @@ These are connector-owned (the management plane is not part of the gateway's
 agent path); the gateway only calls `POST /relay/policy` (§7.3). The others are
 driven by the managed Portal / `hermes` CLI.
 
-### [7.3 Relevance-policy declaration (the gateway's responsibility)](#73-relevance-policy-declaration-the-gateways-responsibility)
+### 7.3 Relevance-policy declaration (the gateway's responsibility)
 
 The relevance layer (§7.1) is the per-tenant parity for the gateway's own
 behaviour knobs (`require_mention`, `free_response_channels`,
@@ -761,7 +761,7 @@ per-gateway secret and the same host as `/relay/provision`.
 
 ---
 
-## [8. Gateway-side platform behavior controls (enterprise)](#8-gateway-side-platform-behavior-controls-enterprise)
+## 8. Gateway-side platform behavior controls (enterprise)
 
 Enterprise deployments configure fronted-platform behavior on the GATEWAY
 side, under `platforms.relay.extra.<platform>` — a supported subset of that
@@ -810,7 +810,7 @@ Changes take effect on gateway restart; no connector involvement.
 
 ---
 
-## [9. Versioning policy](#9-versioning-policy)
+## 9. Versioning policy
 
 - `contract_version` is an int; bump **only** for additive changes during the
   experimental phase (new optional fields, new `op`s).

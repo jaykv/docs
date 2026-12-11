@@ -2,11 +2,11 @@
 
 FeaturesCore
 
-# [Document Extraction](#document-extraction)
+# Document Extraction
 
 The `read_file` tool automatically converts common document formats to readable text, so the agent can inspect a PDF or spreadsheet the same way it reads source code.
 
-## [Supported formats](#supported-formats)
+## Supported formats
 
 | Format | Extensions | Converter | Availability |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Notebook cell outputs longer than 20,000 characters are truncated; the truncatio
 
 Extraction works with remote terminal backends (Docker, Modal, SSH): the file's bytes are transferred across the backend boundary and converted host-side, so a document inside a sandbox reads the same as a local one.
 
-## [Scanned PDFs: the coverage warning](#scanned-pdfs-the-coverage-warning)
+## Scanned PDFs: the coverage warning
 
 PDF conversion reads the **text layer only**. Pages that are scanned images — common in legal documents, resale packages, signed contracts, faxes — contain no text layer and silently convert to nothing. The telltale signature is section headers with empty bodies.
 

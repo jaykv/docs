@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [State database and FTS recovery](#state-database-and-fts-recovery)
+# State database and FTS recovery
 
 For the user-facing walkthrough (what to stop, what the files beside `state.db` are, why
 maintenance commands refuse while a writer is live) see
@@ -16,7 +16,7 @@ maintenance commands refuse while a writer is live) see
 The derived indexes may be detached temporarily. They must not turn a live
 message write or search into an unbounded full-transcript rebuild.
 
-## [Live behavior when FTS is corrupt](#live-behavior-when-fts-is-corrupt)
+## Live behavior when FTS is corrupt
 
 If an FTS write or search reports the corruption error class, the SQLite store:
 
@@ -31,7 +31,7 @@ cross-process admission lock and foreign-holder guard. If that guarded rebuild
 cannot run, FTS remains detached, canonical writes stay available, and
 `hermes doctor` reports the explicit repair command.
 
-## [Live behavior when the file itself is corrupt](#live-behavior-when-the-file-itself-is-corrupt)
+## Live behavior when the file itself is corrupt
 
 If a live write reports bare `SQLITE_CORRUPT` / `SQLITE_NOTADB` (`database disk image is malformed`, `file is not a database`) with no FTS provenance,
 the damage is in a canonical B-tree, the schema, or the freelist. The store
@@ -71,7 +71,7 @@ HERMES_HOME="$HOME/.hermes" hermes sessions recover --source "$HOME/.hermes/stat
 
 or restore the newest snapshot from `state-snapshots/`.
 
-## [Explicit repair](#explicit-repair)
+## Explicit repair
 
 Stop every process that can open the agent's database before repairing it.
 Keep them stopped for the complete repair and verification window.

@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Application declarations](#application-declarations)
+# Application declarations
 
 A plugin whose MCP server fronts a desktop application declares which application that is and what the server needs of it. The core evaluates the declaration on the host and gates the server's tools, and any skill that names the application, on the answer. The parser imports only the standard library and `hermes_platform`.
 
@@ -24,7 +24,7 @@ declaration.register("my-server", decl)
 
 An unregistered MCP server keeps its connection-only check. A skill that explicitly names an unregistered server is hidden. `clear()` removes every registration and is not a per-plugin unload operation. Registrations are process-wide, not agent-scoped.
 
-## [`app` — how to find the application on each OS](#app--how-to-find-the-application-on-each-os)
+## `app` — how to find the application on each OS
 
 ```
 app:
@@ -92,7 +92,7 @@ Each kind's OS, key, presence and locator are one `LOCATION_KINDS` entry in `her
 
 When `requires.app` is true, an OS missing from `app:` gives `unsupported_os`.
 
-## [`requires` — what the server needs before it is offered](#requires--what-the-server-needs-before-it-is-offered)
+## `requires` — what the server needs before it is offered
 
 ```
 requires:
@@ -110,7 +110,7 @@ requires:
 
 `gpu` is for an application that has no install location to check, or that needs the hardware whatever is installed. `gpu_class()` reads the registry on Windows, sysfs on Linux and the CPU architecture on macOS, never a subprocess or a driver library. When it cannot read the GPU (`unknown`), the requirement passes: a failed read must not lock out a machine that has the GPU, and the connection check still applies. Only `nvidia` is accepted: `gpu_class()` reports the highest-priority vendor present, which answers "is an NVIDIA GPU here" exactly and would not answer the same question for AMD or Intel on a machine that also has an NVIDIA GPU.
 
-## [Availability: the one evaluation every reader uses](#availability-the-one-evaluation-every-reader-uses)
+## Availability: the one evaluation every reader uses
 
 `hermes_platform/resolver/availability.py::availability(decl) -> Availability`
 
@@ -134,7 +134,7 @@ Availability(
 
 Evaluation uses `locate`, optional version inspection and the cached GPU fact. It never probes a server, launches an application, or connects. The tool registry retains its existing availability cache.
 
-## [The two gates](#the-two-gates)
+## The two gates
 
 - **MCP `check_fn`** (`tools/mcp/handlers.py::_make_check_fn`): connection alive AND, when a declaration with `requires.app` is registered for the server, `availability(decl).offerable`. Returns a plain `bool` because the registry caches `bool(fn())`.
 - **Skill `requires_apps:` frontmatter** (`agent/skill_utils.py::skill_matches_apps`): each name resolves through `declaration.lookup`; an unknown name hides the skill (fail closed). Offer-time filter, like `environments:`.

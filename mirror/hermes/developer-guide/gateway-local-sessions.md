@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Gateway-owned fresh local sessions](#gateway-owned-fresh-local-sessions)
+# Gateway-owned fresh local sessions
 
 The composed gateway listener can create fresh local **CLI, TUI, or GUI-policy** sessions without
 starting `tui_gateway`'s separate agent runtime. The existing `GatewayRunner` / `TurnRunner`
@@ -25,7 +25,7 @@ Repeating the request ID for the same principal and agent reuses that identity a
 policy, including after daemon death. Omit the ID for a new session; clients that need
 lost-ACK retry protection must retain it. A failed transaction publishes no live session.
 
-### [Naming the client](#naming-the-client)
+### Naming the client
 
 A client may say who it is with an optional `client` object on `session.create`, for example
 `"client": {"name": "my-client", "version": "1.2.0", "kind": "desktop"}`. `name` is 1-64 characters
@@ -90,7 +90,7 @@ admission, not inference completion. Closing every viewer leaves the execution a
 pending approval alive. A new viewer can resume the same identity and answer through
 `approval.respond({session_id, execution_generation, prompt_id, choice})`.
 
-## [Deliberate behavior change: shared operator access](#deliberate-behavior-change-shared-operator-access)
+## Deliberate behavior change: shared operator access
 
 Verified operators of the same agent's gateway may attach to canonical local sessions
 created through another operator authentication path. This replaces the creator-subject-only
@@ -145,7 +145,7 @@ links are then off. `dashboard.public_url` never applies to the Webapp's listene
 gateway's private listener for native clients reads it as main does, so hosted sign-in on that
 listener keeps working.
 
-## [Deliberately limited compatibility](#deliberately-limited-compatibility)
+## Deliberately limited compatibility
 
 - `source` accepts `cli` (default), `tui`, `gui`, `acp`, `tool` and `oneshot`
   (`gateway.session_policy.SURFACES`). They select the agent platforms `cli`, `tui`,
@@ -303,7 +303,7 @@ listener keeps working.
   either transition, and shared controls/stream callbacks keep the same execution owner.
   Clients continue resuming the creation ID, not an internal physical continuation ID.
 
-## [Verification](#verification)
+## Verification
 
 `tests/gateway/test_operator_cross_surface.py` exercises native-created/dashboard-attached
 and dashboard-created/native-attached sessions through real bootstrap and dashboard

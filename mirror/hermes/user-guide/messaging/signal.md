@@ -2,7 +2,7 @@
 
 Messaging PlatformsPopular
 
-# [Signal Setup](#signal-setup)
+# Signal Setup
 
 Hermes connects to Signal through the [signal-cli](https://github.com/AsamK/signal-cli) daemon running in HTTP mode. The adapter streams messages in real-time via SSE (Server-Sent Events) and sends responses via JSON-RPC.
 
@@ -14,13 +14,13 @@ The Signal adapter uses `httpx` (already a core Hermes dependency) for all commu
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **signal-cli** — Java-based Signal client ([GitHub](https://github.com/AsamK/signal-cli))
 - **Java 17+** runtime — required by signal-cli
 - **A phone number** with Signal installed (for linking as a secondary device)
 
-### [Installing signal-cli](#installing-signal-cli)
+### Installing signal-cli
 
 ```
 # macOS
@@ -40,7 +40,7 @@ signal-cli is **not** in apt or snap repositories. The Linux install above downl
 
 ---
 
-## [Step 1: Link Your Signal Account](#step-1-link-your-signal-account)
+## Step 1: Link Your Signal Account
 
 Signal-cli works as a **linked device** — like WhatsApp Web, but for Signal. Your phone stays the primary device.
 
@@ -56,7 +56,7 @@ signal-cli link -n "HermesAgent"
 
 ---
 
-## [Step 2: Start the signal-cli Daemon](#step-2-start-the-signal-cli-daemon)
+## Step 2: Start the signal-cli Daemon
 
 ```
 # Replace +1234567890 with your Signal phone number (E.164 format)
@@ -76,7 +76,7 @@ curl http://127.0.0.1:8080/api/v1/check
 
 ---
 
-## [Step 3: Configure Hermes](#step-3-configure-hermes)
+## Step 3: Configure Hermes
 
 The easiest way:
 
@@ -92,7 +92,7 @@ Select **Signal** from the platform menu. The wizard will:
 4. Ask for your account phone number
 5. Configure allowed users and access policies
 
-### [Manual Configuration](#manual-configuration)
+### Manual Configuration
 
 Add to `~/.hermes/.env`:
 
@@ -119,9 +119,9 @@ sudo hermes gateway install --system   # Linux only: boot-time system service
 
 ---
 
-## [Access Control](#access-control)
+## Access Control
 
-### [DM Access](#dm-access)
+### DM Access
 
 DM access follows the same pattern as all other Hermes platforms:
 
@@ -129,7 +129,7 @@ DM access follows the same pattern as all other Hermes platforms:
 2. **No allowlist set** → unknown users get a DM pairing code (approve via `hermes pairing approve signal CODE`)
 3. **`SIGNAL_ALLOW_ALL_USERS=true`** → anyone can message (use with caution)
 
-### [Group Access](#group-access)
+### Group Access
 
 Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
 
@@ -141,9 +141,9 @@ Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
 
 ---
 
-## [Features](#features)
+## Features
 
-### [Attachments](#attachments)
+### Attachments
 
 The adapter supports sending and receiving media in both directions.
 
@@ -170,7 +170,7 @@ warning
 
 **Signal servers will rate-limit attachment uploads**, the adapter uses a scheduler for multiple image sending that batches images in groups of 32 and throttles uploads to match the Signal server policy.
 
-### [Native Formatting, Reply Quotes, and Reactions](#native-formatting-reply-quotes-and-reactions)
+### Native Formatting, Reply Quotes, and Reactions
 
 Signal messages render with **native formatting** instead of literal markdown characters. The adapter converts markdown (`**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, `||spoiler||`, headings) into Signal `bodyRanges` so the text shows up with real styling on the recipient's client rather than as visible `**` / `` ` `` characters.
 
@@ -180,28 +180,28 @@ Signal messages render with **native formatting** instead of literal markdown ch
 
 None of this requires additional config — it ships on by default in recent signal-cli builds. If your `signal-cli` version is too old, Hermes falls back to plaintext delivery and logs a one-time warning.
 
-### [Long Messages](#long-messages)
+### Long Messages
 
 Signal caps a single message at **8,000 characters**. Hermes splits longer responses into numbered chunks (`(1/3)`, `(2/3)`, …) automatically instead of truncating them. This applies to every delivery path — live conversation replies, cron job deliveries, `hermes send`, and MCP `send_message` calls — and native formatting (bold, italic, code, spoilers) is preserved across chunk boundaries.
 
-### [Typing Indicators](#typing-indicators)
+### Typing Indicators
 
 The bot sends typing indicators while processing messages, refreshing every 8 seconds.
 
-### [Tool Progress Display](#tool-progress-display)
+### Tool Progress Display
 
 Signal does not support editing already-sent messages. Hermes therefore suppresses gateway tool-progress bubbles on Signal, even when `/verbose` is enabled and saves a non-`off` mode for the platform.
 
 You can still see tool activity in the CLI, and final Signal replies can include normal assistant output. If you need live per-tool progress in chat, use a messaging platform with message editing support.
 
-### [Phone Number Redaction](#phone-number-redaction)
+### Phone Number Redaction
 
 All phone numbers are automatically redacted in logs:
 
 - `+15551234567` → `+155****4567`
 - This applies to both Hermes gateway logs and the global redaction system
 
-### [Note to Self (Single-Number Setup)](#note-to-self-single-number-setup)
+### Note to Self (Single-Number Setup)
 
 If you run signal-cli as a **linked secondary device** on your own phone number (rather than a separate bot number), you can interact with Hermes through Signal's "Note to Self" feature.
 
@@ -215,7 +215,7 @@ Just send a message to yourself from your phone — signal-cli picks it up and H
 
 **No extra configuration needed.** This works automatically as long as `SIGNAL_ACCOUNT` matches your phone number.
 
-### [Health Monitoring](#health-monitoring)
+### Health Monitoring
 
 The adapter monitors the SSE connection and automatically reconnects if:
 
@@ -224,7 +224,7 @@ The adapter monitors the SSE connection and automatically reconnects if:
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
@@ -238,7 +238,7 @@ The adapter monitors the SSE connection and automatically reconnects if:
 
 ---
 
-## [Security](#security)
+## Security
 
 warning
 
@@ -252,7 +252,7 @@ warning
 
 ---
 
-## [Environment Variables Reference](#environment-variables-reference)
+## Environment Variables Reference
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |

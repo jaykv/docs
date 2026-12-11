@@ -2,9 +2,9 @@
 
 Developer GuidePackaging & Releases
 
-# [Source update completion ownership](#source-update-completion-ownership)
+# Source update completion ownership
 
-## [Phase seam](#phase-seam)
+## Phase seam
 
 The command process owns admission, the update lock and output lifetime, pre-update
 inventory, all-agent snapshots, gateway pause, Git selection/stash/restore and
@@ -24,7 +24,7 @@ every prompt takes its documented non-interactive path. Gateway mode retains its
 non-interactive behavior. Child output stays visible and is mirrored by the
 parent's update output stream.
 
-## [New-code owner](#new-code-owner)
+## New-code owner
 
 A stdlib-only entrypoint starts using the available Python with `-I -S`, so no
 old site-packages or executable `.pth` files initialize. A private bytecode-cache
@@ -45,7 +45,7 @@ the purge/reload workaround and independent retry/ZIP tail compositions disappea
 Gateway exit status is written before a restart can terminate the updater's cgroup.
 Verification publishes the final receipt.
 
-## [After the commit point nothing fails the update](#after-the-commit-point-nothing-fails-the-update)
+## After the commit point nothing fails the update
 
 Once the tree has moved, `hermes update` exits 0 unless the code itself was rolled back.
 Every completion step is independent: a failed launcher publish, product build (each of
@@ -112,7 +112,7 @@ store that refuses the terminal write prints `⚠ Update receipt not written` an
 child answers its parent with the correlated terminal record it finalized in memory, so the exit
 status stays 0; only a user action (local changes left in the stash) still exits 1.
 
-## [Parent lifecycle and failures](#parent-lifecycle-and-failures)
+## Parent lifecycle and failures
 
 The parent waits and propagates the child's exact nonzero result (a signal is
 mapped to shell-style 128+signal); post-commit step failures never produce one. A child cannot succeed by merely exiting zero:
@@ -132,7 +132,7 @@ lifecycle obligation when the child cannot execute or is killed. A failed child
 never clears the pending fleet obligation. No automatic code rollback after
 maintenance has begun (SQLite snapshots remain file-loss recovery, not rollback).
 
-### [Damaged recovery code](#damaged-recovery-code)
+### Damaged recovery code
 
 Launch-time checkout repair requires both the checkout lock and the child-custody
 runner to be importable. If either module is torn, launch stops with
@@ -162,7 +162,7 @@ during the first update onto this code (run under the old launcher) is not
 covered; a `pre` whose tree lacks the checkout lock or custody runner is not
 used.
 
-### [Behaviour changes on the git path](#behaviour-changes-on-the-git-path)
+### Behaviour changes on the git path
 
 Intended differences from the pre-transactional updater, for release notes:
 
@@ -191,7 +191,7 @@ Intended differences from the pre-transactional updater, for release notes:
 - A recovery marker whose target commit is gone (gc, re-clone) is retired only
   over a clean tracked tree at `pre`. Until then each launch warns.
 
-## [Historical surface](#historical-surface)
+## Historical surface
 
 All names frozen from the complete reachable shipped updater history stay
 resolvable. Historical dependency hooks retain the stdlib-only takeover bridge:
@@ -205,7 +205,7 @@ publication uses the launcher owner's `expose_cli`; the historical ACP entry is
 only an adapter, never a second writer. The frozen set is never trimmed or replaced
 with tag-only coverage. New current-path imports are unioned with that history.
 
-## [Verification](#verification)
+## Verification
 
 Use isolated homes, disposable Git repositories and fake dependency/build/service
 adapters only. Exercise an old process with cached incompatible modules across a
@@ -216,7 +216,7 @@ reconciliation, supervisor timing and historical imports. Native service restart
 and Windows/macOS acceptance remain separate required lanes; no live user service
 or user state is touched by this implementation's test runs.
 
-## [Crash-cell matrix](#crash-cell-matrix)
+## Crash-cell matrix
 
 Each cell kills a real `hermes update` (or the Desktop hand-off script) at one point
 of the update, then asserts what the user is owed: the next `hermes` launch is

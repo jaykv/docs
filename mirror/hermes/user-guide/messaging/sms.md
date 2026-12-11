@@ -2,7 +2,7 @@
 
 Messaging PlatformsPopular
 
-# [SMS Setup (Twilio)](#sms-setup-twilio)
+# SMS Setup (Twilio)
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -16,7 +16,7 @@ The SMS gateway shares credentials with the optional [telephony skill](/docs/ref
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **Twilio account** — [Sign up at twilio.com](https://www.twilio.com/try-twilio) (free trial available)
 - **A Twilio phone number** with SMS capability
@@ -25,7 +25,7 @@ The SMS gateway shares credentials with the optional [telephony skill](/docs/ref
 
 ---
 
-## [Step 1: Get Your Twilio Credentials](#step-1-get-your-twilio-credentials)
+## Step 1: Get Your Twilio Credentials
 
 1. Go to the [Twilio Console](https://console.twilio.com/)
 2. Copy your **Account SID** and **Auth Token** from the dashboard
@@ -33,9 +33,9 @@ The SMS gateway shares credentials with the optional [telephony skill](/docs/ref
 
 ---
 
-## [Step 2: Configure Hermes](#step-2-configure-hermes)
+## Step 2: Configure Hermes
 
-### [Interactive setup (recommended)](#interactive-setup-recommended)
+### Interactive setup (recommended)
 
 ```
 hermes gateway setup
@@ -43,7 +43,7 @@ hermes gateway setup
 
 Select **SMS (Twilio)** from the platform list. The wizard will prompt for your credentials.
 
-### [Manual setup](#manual-setup)
+### Manual setup
 
 Add to `~/.hermes/.env`:
 
@@ -61,7 +61,7 @@ SMS_HOME_CHANNEL=+15559876543
 
 ---
 
-## [Step 3: Configure Twilio Webhook](#step-3-configure-twilio-webhook)
+## Step 3: Configure Twilio Webhook
 
 Twilio needs to know where to send incoming messages. In the [Twilio Console](https://console.twilio.com/):
 
@@ -100,7 +100,7 @@ SMS_WEBHOOK_PORT=3000
 
 ---
 
-## [Step 4: Start the Gateway](#step-4-start-the-gateway)
+## Step 4: Start the Gateway
 
 ```
 hermes gateway
@@ -118,7 +118,7 @@ Text your Twilio number — Hermes will respond via SMS.
 
 ---
 
-## [Environment Variables](#environment-variables)
+## Environment Variables
 
 | Variable | Required | Description |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ Text your Twilio number — Hermes will respond via SMS.
 
 ---
 
-## [SMS-Specific Behavior](#sms-specific-behavior)
+## SMS-Specific Behavior
 
 - **Plain text only** — Markdown is automatically stripped since SMS renders it as literal characters
 - **1600 character limit** — Longer responses are split across multiple messages at natural boundaries (newlines, then spaces)
@@ -145,9 +145,9 @@ Text your Twilio number — Hermes will respond via SMS.
 
 ---
 
-## [Security](#security)
+## Security
 
-### [Webhook signature validation](#webhook-signature-validation)
+### Webhook signature validation
 
 Hermes validates that inbound webhooks genuinely originate from Twilio by verifying the `X-Twilio-Signature` header (HMAC-SHA1). This prevents attackers from injecting forged messages.
 
@@ -160,7 +160,7 @@ For local development without a public URL, you can disable validation:
 SMS_INSECURE_NO_SIGNATURE=true
 ```
 
-### [User allowlists](#user-allowlists)
+### User allowlists
 
 **The gateway denies all users by default.** Configure an allowlist:
 
@@ -178,22 +178,22 @@ SMS has no built-in encryption. Don't use SMS for sensitive operations unless yo
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### [Messages not arriving](#messages-not-arriving)
+### Messages not arriving
 
 1. Check your Twilio webhook URL is correct and publicly accessible
 2. Verify `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` are correct
 3. Check the Twilio Console → **Monitor → Logs → Messaging** for delivery errors
 4. Ensure your phone number is in `SMS_ALLOWED_USERS` (or `SMS_ALLOW_ALL_USERS=true`)
 
-### [Replies not sending](#replies-not-sending)
+### Replies not sending
 
 1. Check `TWILIO_PHONE_NUMBER` is set correctly (E.164 format with `+`)
 2. Verify your Twilio account has SMS-capable numbers
 3. Check Hermes gateway logs for Twilio API errors
 
-### [Webhook port conflicts](#webhook-port-conflicts)
+### Webhook port conflicts
 
 If port 8080 is already in use, change it:
 

@@ -1,6 +1,6 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/desktop-native-signin -->
 
-# [Desktop Native Sign-In (RFC 8252)](#desktop-native-sign-in-rfc-8252)
+# Desktop Native Sign-In (RFC 8252)
 
 When the Hermes Desktop app connects to a **gated machine** (a hosted or
 self-hosted dashboard that sits behind an OAuth provider), it can sign in two
@@ -19,7 +19,7 @@ ways:
 You don't choose between these — the app detects what the machine supports and
 picks the best one. This page explains what happens and why.
 
-## [Why native sign-in](#why-native-sign-in)
+## Why native sign-in
 
 Embedding a browser inside a native app for OAuth has well-known downsides:
 the login page can't see your existing browser session (so you re-type
@@ -40,7 +40,7 @@ For Hermes specifically, native sign-in means:
   Settings → Machines is on. REST calls and WebSocket tickets are authenticated
   with an `Authorization: Bearer` header, not a cookie jar.
 
-## [How it works](#how-it-works)
+## How it works
 
 ```
 Desktop app                Gateway (/auth/native/*)          Nous Portal (IDP)
@@ -66,7 +66,7 @@ experience: its own PKCE pair, its own loopback redirect, and tokens it owns.
 useless without the code verifier, which never leaves the app. The code is
 single-use and short-lived.
 
-## [Capability detection & fallback](#capability-detection--fallback)
+## Capability detection & fallback
 
 The desktop reads the machine's public `/api/status` endpoint, which advertises
 an `auth_flows` array:
@@ -82,7 +82,7 @@ tool blocks the loopback listener, or you close the browser tab — the app
 reports the error instead of opening a second, embedded sign-in window; one
 sign-in click opens at most one window.
 
-## [Token lifecycle](#token-lifecycle)
+## Token lifecycle
 
 - **Access token**: short-lived (minutes). Sent as `Authorization: Bearer` on
   every REST call and when minting a WebSocket ticket.
@@ -95,7 +95,7 @@ sign-in click opens at most one window.
 - **Sign out**: clears both the stored native tokens and any legacy session
   cookie for that machine.
 
-## [Hermes Cloud](#hermes-cloud)
+## Hermes Cloud
 
 Hermes Cloud machines live on **Settings → Machines → Hermes Cloud**. That page
 looks and works the same in the Desktop app and in the
@@ -109,7 +109,7 @@ held by **Hermes itself**, not by the app window:
   says so.
 - In the Webapp, it is the Nous sign-in of the Hermes serving the page.
 
-### [Your account](#your-account)
+### Your account
 
 - **This Hermes's own Nous sign-in.** When Hermes is signed in to Nous in any
   way (`hermes auth add nous`, the setup wizard, or the Providers page), every
@@ -126,7 +126,7 @@ held by **Hermes itself**, not by the app window:
   you saved by hand stay, and a machine the next account can see is linked to
   it again.
 
-### [Machines](#machines)
+### Machines
 
 - **Saved automatically.** Every machine on the account that has a dashboard is
   saved as a connection, so its agents appear in the sidebar. A machine that is
@@ -147,7 +147,7 @@ held by **Hermes itself**, not by the app window:
   for a short-lived pass scoped to that one machine and renews it as needed, so
   the machine never shows its own login page.
 
-## [For machine operators](#for-gateway-operators)
+## For machine operators
 
 Native sign-in is available automatically on any gated machine with an
 interactive session provider registered. No configuration is required — the
@@ -176,7 +176,7 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing
 - `POST /auth/native/token` — exchanges the loopback code + verifier for tokens
 - `POST /auth/native/refresh` — rotates tokens from the app's refresh token
 
-## [See also](#see-also)
+## See also
 
 - [OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh) — the loopback-callback
   pattern for provider/MCP OAuth on remote machines.

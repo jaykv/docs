@@ -2,11 +2,11 @@
 
 Developer Guide
 
-# [Contributing](#contributing)
+# Contributing
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.
 
-## [Contribution Priorities](#contribution-priorities)
+## Contribution Priorities
 
 We value contributions in this order:
 
@@ -18,7 +18,7 @@ We value contributions in this order:
 6. **New tools** — rarely needed; most capabilities should be skills
 7. **Documentation** — fixes, clarifications, new examples
 
-## [Contribution rubric](#contribution-rubric)
+## Contribution rubric
 
 The project's intent layer, summarised in the root `AGENTS.md`; this is the long form with the
 examples. Hermes ships a lot: most merges are bug fixes and the product surface (platforms,
@@ -26,7 +26,7 @@ providers, models, desktop/TUI features) expands on purpose. The restraint targe
 and the model tool schema, where every addition is paid for on every API call: expansive at the
 edges, conservative at the waist.
 
-### [What we want](#what-we-want)
+### What we want
 
 - **Fix real bugs, well.** Reproduce the symptom on current `main`, point to the exact line
   where it manifests, and fix the whole bug class — sibling call paths included.
@@ -55,7 +55,7 @@ edges, conservative at the waist.
 - **Contributor credit preserved.** Salvage external work by cherry-picking (rebase-merge) so
   authorship survives; build on top rather than reimplementing.
 
-### [What we don't want (rejected even when well-built)](#what-we-dont-want-rejected-even-when-well-built)
+### What we don't want (rejected even when well-built)
 
 - **Speculative infrastructure.** Hooks/callbacks/extension points with no concrete consumer.
   Adding a hook is easy; removing one after plugins depend on it is hard. A hook with a real,
@@ -84,7 +84,7 @@ edges, conservative at the waist.
   entry point), promoted in the Nous Research Discord `#plugins-skills-and-skins`. This is a
   coupling decision, not a quality bar; such PRs are closed with a pointer to publish.
 
-### [Before you call it a bug — verify the premise (and when NOT to close)](#before-you-call-it-a-bug--verify-the-premise-and-when-not-to-close)
+### Before you call it a bug — verify the premise (and when NOT to close)
 
 The most common reason a well-written PR is closed is a **wrong premise** or treating an
 **intentional design as a gap**. These patterns tell a reviewer what to scrutinize and tell
@@ -113,7 +113,7 @@ a fix.** A reproduction on current `main` plus a line-level account beats a plau
 rationale. When unsure about intent, asking is cheaper than shipping a fix that fights the
 design.
 
-### [The Footprint Ladder (new capability decision)](#the-footprint-ladder-new-capability-decision)
+### The Footprint Ladder (new capability decision)
 
 Choose the highest (least-footprint) rung that correctly solves the problem:
 
@@ -132,16 +132,16 @@ Choose the highest (least-footprint) rung that correctly solves the problem:
    unreachable via terminal + file or an MCP server (terminal, read\_file, web\_search,
    browser\_exec).
 
-## [Common contribution paths](#common-contribution-paths)
+## Common contribution paths
 
 - Building a custom/local tool without modifying Hermes core? Start with [Build a Hermes Plugin](/docs/developer-guide/plugins)
 - Building a new built-in core tool for Hermes itself? Start with [Adding Tools](/docs/developer-guide/adding-tools)
 - Building a new skill? Start with [Creating Skills](/docs/developer-guide/creating-skills)
 - Building a new inference provider? Start with [Adding Providers](/docs/developer-guide/adding-providers)
 
-## [Development Setup](#development-setup)
+## Development Setup
 
-### [Prerequisites](#prerequisites)
+### Prerequisites
 
 | Requirement | Notes |
 | --- | --- |
@@ -150,7 +150,7 @@ Choose the highest (least-footprint) rung that correctly solves the problem:
 | **Node.js** | Use the PM pin or a version accepted by root `package.json` engines |
 | **pnpm** | Exactly the `pm/lock.json` pin; `source ./activate` provides it |
 
-### [PM developer environment](#pm-developer-environment)
+### PM developer environment
 
 Use the [PM developer workflow](/docs/reference/package-management#developer-workflow) for preparation, activation, everyday commands,
 dependency changes, and test environments. Select your development
@@ -178,7 +178,7 @@ worktree, so it hides a global `hermes` alias and refuses outside the worktree.
 PM activation syncs tools and Python dependencies before adding them to the shell. It does
 not install JS workspaces or rewrite launchers and shell configuration. `deactivate` restores the prior shell environment and removes the function.
 
-### [Developer commands (`just`)](#developer-commands)
+### Developer commands (`just`)
 
 `just` with no arguments lists every developer command. Each recipe calls one
 script or tool in this repository, so the commands below also work without
@@ -216,7 +216,7 @@ the runs holding them. A run keeps its slots until it exits, so slots freed
 mid-run do not grow it. The pool is skipped in CI (`CI` set), for watch mode,
 and when `VITEST_MAX_WORKERS` or `--maxWorkers` chooses the size.
 
-### [Manual development and test environment](#manual-development-and-test-environment)
+### Manual development and test environment
 
 Use the [PM developer workflow](/docs/reference/package-management#developer-workflow) to prepare Python 3.14 first.
 Run these commands from that checkout with its prepared Python. Keep the same
@@ -255,7 +255,7 @@ For an isolated development instance, select a disposable `HERMES_HOME` before
 starting the source command. Use `hermes setup` to configure it rather
 than copying production credentials into the checkout.
 
-### [JavaScript workspaces and website](#javascript-workspaces-and-website)
+### JavaScript workspaces and website
 
 From the repository root, run `pnpm install --frozen-lockfile` (`just js-install`) for the desktop,
 TUI, dashboard, and shared JS workspaces. `pm/lock.json` pins pnpm
@@ -297,7 +297,7 @@ Logos and icons are generated from `assets/nous-girl-*.svg` and
 Hermes runtime Python (`HERMES_PYTHON`, else `python` on PATH): Pillow and
 resvg-py are core dependencies. Do not commit generated PNG/ICO/ICNS outputs.
 
-### [Run tests](#run-tests)
+### Run tests
 
 Use the canonical runner on every host:
 
@@ -338,7 +338,7 @@ Run the relevant JS workspace checks for JS changes. Native install/update
 E2E runs on disposable CI hosts, never against the developer's live app.
 See [Package management](/docs/reference/package-management) for PM commands and runtime ownership.
 
-## [Code Style](#code-style)
+## Code Style
 
 - **PEP 8** with practical exceptions (no strict line length enforcement)
 - **Comments**: Only when explaining non-obvious intent, trade-offs, or API quirks
@@ -346,7 +346,7 @@ See [Package management](/docs/reference/package-management) for PM commands and
 - **Cross-platform**: Never assume Unix (see below)
 - **Agent-safe paths**: Never hardcode `~/.hermes` — use `get_hermes_home()` from `hermes_constants` for code paths and `display_hermes_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
 
-## [Cross-Platform Compatibility](#cross-platform-compatibility)
+## Cross-Platform Compatibility
 
 See **[Platform Support](/docs/getting-started/platform-support)**. Native Windows uses Git Bash (from [Git for Windows](https://git-scm.com/download/win)) for shell commands. The dashboard uses POSIX PTYs on Unix and the `pywinpty`/ConPTY bridge on Windows. Availability depends on that host's native dependency support. If you're doing Windows-heavy dev, run the Windows-footgun lint (`scripts/check-windows-footguns.py`) before pushing.
 
@@ -360,7 +360,7 @@ When contributing code, keep these rules in mind:
 
 Key patterns:
 
-### [1. File encoding](#1-file-encoding)
+### 1. File encoding
 
 Some environments may save `.env` files in non-UTF-8 encodings:
 
@@ -371,7 +371,7 @@ except UnicodeDecodeError:
     load_dotenv(env_path, encoding="latin-1")
 ```
 
-### [2. Process management](#2-process-management)
+### 2. Process management
 
 `os.setsid()`, `os.killpg()`, and signal handling differ across platforms:
 
@@ -381,15 +381,15 @@ if platform.system() != "Windows":
     kwargs["preexec_fn"] = os.setsid
 ```
 
-### [3. Path separators](#3-path-separators)
+### 3. Path separators
 
 Use `pathlib.Path` instead of string concatenation with `/`.
 
-## [Security Considerations](#security-considerations)
+## Security Considerations
 
 Hermes has terminal access. Security matters.
 
-### [Existing Protections](#existing-protections)
+### Existing Protections
 
 | Layer | Implementation |
 | --- | --- |
@@ -401,7 +401,7 @@ Hermes has terminal access. Security matters.
 | **Code execution sandbox** | Child process runs with API keys stripped |
 | **Container hardening** | Docker: all capabilities dropped, no privilege escalation, PID limits |
 
-### [Contributing Security-Sensitive Code](#contributing-security-sensitive-code)
+### Contributing Security-Sensitive Code
 
 - Always use `shlex.quote()` when interpolating user input into shell commands
 - Resolve symlinks with `os.path.realpath()` before access control checks
@@ -409,9 +409,9 @@ Hermes has terminal access. Security matters.
 - Catch broad exceptions around tool execution
 - Test on all platforms if your change touches file paths or processes
 
-## [Pull Request Process](#pull-request-process)
+## Pull Request Process
 
-### [Branch Naming](#branch-naming)
+### Branch Naming
 
 ```
 fix/description        # Bug fixes
@@ -421,7 +421,7 @@ test/description       # Tests
 refactor/description   # Code restructuring
 ```
 
-### [Before Submitting](#before-submitting)
+### Before Submitting
 
 1. **Run tests**: `scripts/run_tests.sh` for CI-parity. Use direct `python -m pytest ...` only when the wrapper is unavailable or you are intentionally debugging outside the wrapper.
 2. **Test manually**: Run `hermes` and exercise the code path you changed
@@ -430,7 +430,7 @@ refactor/description   # Code restructuring
 5. **Prompt or tool-schema changes**: if `tests/ci/test_prompt_surface.py` fails, your change alters the system prompt or a tool schema that every session sends. Regenerate with `scripts/run-in-hermes-env python scripts/ci/prompt_surface.py render` and commit the snapshot. Changes there need a maintainer approval (see [Prompt Assembly](/docs/developer-guide/prompt-assembly#reviewing-changes-to-the-prompt-surface)).
 6. **New config keys or slash commands**: if `tests/ci/test_docs_drift.py` fails, a `DEFAULT_CONFIG` key or slash command you added has no docs. Mention the dotted key (`agent.max_turns`) or show it in a YAML example under `apps/docs/content/en/` (usually `user-guide/configuration.mdx`), and add slash commands to `reference/slash-commands.md`. If a key really should stay undocumented, `python scripts/ci/check_docs_drift.py --update` adds it to `scripts/ci/docs_drift_baseline.json` where reviewers see it. Keys that were undocumented when the check landed are already baselined; documenting one never fails.
 
-### [PR Description](#pr-description)
+### PR Description
 
 Include:
 
@@ -439,7 +439,7 @@ Include:
 - **What platforms** you tested on
 - Reference any related issues
 
-### [Commit Messages](#commit-messages)
+### Commit Messages
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):
 
@@ -466,7 +466,7 @@ feat(gateway): add WhatsApp multi-user session isolation
 fix(security): prevent shell injection in sudo password piping
 ```
 
-### [Repo-local review checklists: `.agents/checks/*.md`](#repo-local-review-checklists-agentschecksmd)
+### Repo-local review checklists: `.agents/checks/*.md`
 
 Projects built on (or reviewed by) Hermes can keep reviewer checklists inside the repository under `.agents/checks/`. Each file is a focused, plain-markdown checklist that an agent loads before reviewing a change touching the matching area:
 
@@ -487,7 +487,7 @@ Conventions that make these work well:
 
 When you ask Hermes to review a PR in a repository that has `.agents/checks/`, tell it (or teach it via a skill) to read the relevant checklists first and report against them. This gives review agents the project-specific bar that generic review prompts miss.
 
-## [Reporting Issues](#reporting-issues)
+## Reporting Issues
 
 - Use [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
 - Include: OS, Python version, Hermes version (`hermes --version`), full error traceback
@@ -495,13 +495,13 @@ When you ask Hermes to review a PR in a repository that has `.agents/checks/`, t
 - Check existing issues before creating duplicates
 - For security vulnerabilities, please report privately
 
-## [Community](#community)
+## Community
 
 - **Discord**: [discord.gg/NousResearch](https://discord.gg/NousResearch)
 - **GitHub Discussions**: For design proposals and architecture discussions
 - **Skills Hub**: Upload specialized skills and share with the community
 
-## [License](#license)
+## License
 
 By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE).
 

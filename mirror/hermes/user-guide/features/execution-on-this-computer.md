@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Execution on This Computer](#execution-on-this-computer)
+# Execution on This Computer
 
 When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an
 SSH connection or Hermes Cloud; see [Desktop connections](/docs/user-guide/multi-connection-desktop)), that agent's tools normally act on the machine it runs on. With
@@ -12,7 +12,7 @@ from: run commands, read, write, edit and search files, all in the same chat.
 The agent keeps its own machine as the default. It acts on your computer only when you ask about
 or want something done there, or when the task needs your local machine.
 
-## [Turning it on or off](#turning-it-on-or-off)
+## Turning it on or off
 
 Each agent has its own setting. In the Desktop app open the agent (**Agents**, then the agent), go to
 **Settings → Safety → Your computer** and set **Execution on this computer**:
@@ -51,7 +51,7 @@ Deleting an agent from the Desktop app removes its setting, so a new agent creat
 name starts on **Ask every time**; renaming it keeps the setting. Removing a connection, or pointing it at
 another machine, removes the settings of every agent on it.
 
-## [What the agent sees](#what-the-agent-sees)
+## What the agent sees
 
 The agent's `terminal`, `read_file`, `write_file`, `patch` and `search_files` tools gain an optional
 `device` parameter:
@@ -72,7 +72,7 @@ not a kill switch: a background command you already approved keeps running on yo
 a server started with `nohup` would, and the agent can no longer poll or stop it. Stop it yourself
 (or ask the agent to before turning the setting off) if it should not outlive your approval.
 
-## [The shell on your computer](#the-shell-on-your-computer)
+## The shell on your computer
 
 Commands run with a POSIX shell, so the agent's file tools work the same everywhere:
 
@@ -85,7 +85,7 @@ Commands run as you, with your environment, in your home folder by default. Each
 capped (the latest part is kept) and its timeout is enforced by the app, which kills the whole
 process tree on a timeout or when the agent's turn is interrupted.
 
-## [Security](#security)
+## Security
 
 - The Desktop app is the authority. Every action carries a grant the app itself issued for this chat
   and this agent; the app refuses anything else, and turning the agent **Off** revokes its grants at once.
@@ -99,7 +99,7 @@ process tree on a timeout or when the agent's turn is interrupted.
 - Hermes's dangerous-command approvals are judged on the command text before it is sent, exactly as
   for the agent's own machine.
 
-## [Computer use on your computer](#computer-use-on-your-computer)
+## Computer use on your computer
 
 When the Desktop app finds [cua-driver](/docs/user-guide/features/computer-use) on your computer, `computer_use` gains the
 same `device` parameter: `computer_use(action="capture", device="user")` takes a screenshot of your
@@ -116,7 +116,7 @@ your setting (one card with **Ask every time**).
   still offered, for `device="user"` only.
 - Tested on Linux (X11). The same commands run on macOS and Windows where cua-driver supports them.
 
-## [For developers](#for-developers)
+## For developers
 
 The wire contract is `client.capabilities {device}` (`UserDeviceDescriptor`, whose `off_profiles`
 names the agents on that backend set to Off; sent only when the answer says `device_bridge_profiles`),

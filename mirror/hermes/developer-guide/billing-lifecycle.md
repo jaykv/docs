@@ -2,7 +2,7 @@
 
 Developer GuideInternals
 
-# [Billing lifecycle: client-side state, errors, and recovery](#billing-lifecycle-client-side-state-errors-and-recovery)
+# Billing lifecycle: client-side state, errors, and recovery
 
 This is the map from every `billing.*`/`subscription.*` state shape the gateway
 serves (from NAS) to what the terminal actually renders, and from every typed
@@ -15,7 +15,7 @@ degrades gracefully: it hits the `default` branch (a generic-but-real message
 pulled from the server payload, never a blank toast) rather than crashing or
 silently dropping the refusal.
 
-## [1. `billing.state` shapes → render](#1-billingstate-shapes--render)
+## 1. `billing.state` shapes → render
 
 Source: `ui-tui/src/components/billingOverlay.tsx` (`OverviewScreen`,
 `BuyScreen`, `AutoReloadScreen`), `ui-tui/src/app/slash/commands/topup.ts` (`/billing topup` run).
@@ -41,7 +41,7 @@ switch, not the per-terminal `billing:manage` scope — that's discovered
 reactively (a charge 403s `insufficient_scope`) and routes to the resumable
 step-up screen instead of a preflight check.
 
-## [2. Refusal codes (`renderBillingError`, in code order)](#2-refusal-codes-renderbillingerror-in-code-order)
+## 2. Refusal codes (`renderBillingError`, in code order)
 
 Source: `renderBillingError` in `ui-tui/src/app/slash/commands/topup.ts:37-149`.
 "Portal" row = `sys('Portal: {portal_url}')` is appended whenever `portal_url` is present, for every code (including default).
@@ -64,7 +64,7 @@ Source: `renderBillingError` in `ui-tui/src/app/slash/commands/topup.ts:37-149`.
 | `stripe_unavailable` | `🟡 Stripe is having trouble right now — try again shortly{ (try again in ~N min)}.` | if present | **yes** (same formula) |
 | *default (unknown/other)* | `🔴 {message || error || 'Billing request failed.'}` — still surfaces whatever the server said, never a blank toast. | if present | — |
 
-## [3. Charge settlement outcomes (`pollCharge` / `renderChargeFailed`)](#3-charge-settlement-outcomes-pollcharge--renderchargefailed)
+## 3. Charge settlement outcomes (`pollCharge` / `renderChargeFailed`)
 
 Source: `pollCharge` (`ui-tui/src/app/slash/commands/topup.ts:170-258`) and
 `renderChargeFailed` (`:260-290`). Poll cadence: 2s interval, 5-minute cap
@@ -86,7 +86,7 @@ keep the poll alive forever.
 | Other `!ok` status-check error | `🔴 Could not check the charge: {message || error || 'error'}` |  |
 | Transport loss (poll RPC throws/rejects) | `🟡 Your last charge's outcome is unconfirmed — check your balance/history before retrying.` (`UNCONFIRMED_CHARGE_MESSAGE`) | Same "unconfirmed, check balance" framing as revocation mid-poll — a dropped connection can never be read as "failed". |
 
-## [4. Subscription preview / pending-change / upgrade outcomes](#4-subscription-preview--pending-change--upgrade-outcomes)
+## 4. Subscription preview / pending-change / upgrade outcomes
 
 Source: `previewAndRoute`, `applyPendingAndRoute`, `upgradeResult`,
 `stepUpDenialResult` in `ui-tui/src/components/subscriptionOverlay.tsx`.
@@ -146,7 +146,7 @@ A **repeat** scope denial during a post-grant replay never re-enters the
 step-up screen (it's already mounted there — re-patching would freeze it);
 `allowStepUp=false` instead surfaces a terminal result: `Remote Spending still isn’t active for this terminal — the authorization didn’t take. Retry, or make this change on the portal.`
 
-## [Text-mode (CLI) parity](#text-mode-cli-parity)
+## Text-mode (CLI) parity
 
 `cli.py`'s `_show_billing` / `_billing_overview` and `_show_subscription` /
 `_subscription_overview` render the same state shapes (balance title, two-bar
@@ -167,7 +167,7 @@ never prompting.
 | **Downgrades** in the CLI | Stay **native / in-app** for normal changes (chargeless scheduling via `put_subscription_pending_change`). A blocked downgrade may still print the generic manage URL, but it never carries `plan=<tier_id>` — selected-tier deep-links are reserved for new subscriptions and upgrades. |
 | `/billing topup` overview action copy | Splits one-time top-up from automatic refill, the distinction stated up front in each first sentence: `Add funds now — a single charge, added to your balance today.` vs `Refill when low — charges $X automatically when your balance falls below $Y.` ("credits" stays out of the dollars-only `/topup` surface — "Add funds now" carries the one-time meaning without it). When auto-reload is off, the automatic line omits concrete amounts. |
 
-## [Forward compatibility](#forward-compatibility)
+## Forward compatibility
 
 Any `error`/`status`/`reason` code not in the tables above lands on the
 `default` branch in `renderBillingError` (§2) or `errorResult`/`upgradeResult`'s

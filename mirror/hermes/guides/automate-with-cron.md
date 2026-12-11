@@ -2,7 +2,7 @@
 
 Guides & Tutorials
 
-# [Automate Anything with Cron](#automate-anything-with-cron)
+# Automate Anything with Cron
 
 The [daily briefing bot tutorial](/docs/guides/daily-briefing-bot) covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
 
@@ -19,7 +19,7 @@ Don't need the LLM? You have two zero-token options.
 
 ---
 
-## [Pattern 1: Website Change Monitor](#pattern-1-website-change-monitor)
+## Pattern 1: Website Change Monitor
 
 Watch a URL for changes and get notified only when something is different.
 
@@ -80,7 +80,7 @@ Keeping failure notices out of shared channels
 
 ---
 
-## [Pattern 2: Weekly Report](#pattern-2-weekly-report)
+## Pattern 2: Weekly Report
 
 Compile information from multiple sources into a formatted summary. This runs once a week and delivers to your home channel.
 
@@ -108,7 +108,7 @@ The `0 9 * * 1` is a standard cron expression: 9:00 AM every Monday.
 
 ---
 
-## [Pattern 3: GitHub Repository Watcher](#pattern-3-github-repository-watcher)
+## Pattern 3: GitHub Repository Watcher
 
 Monitor a repository for new issues, PRs, or releases.
 
@@ -132,7 +132,7 @@ Notice how the prompt includes the exact `gh` commands. The cron agent has no co
 
 ---
 
-## [Pattern 4: Data Collection Pipeline](#pattern-4-data-collection-pipeline)
+## Pattern 4: Data Collection Pipeline
 
 Scrape data at regular intervals, save to files, and detect trends over time. This pattern combines a script (for collection) with the agent (for analysis).
 
@@ -184,7 +184,7 @@ The script does the mechanical collection; the agent adds the reasoning layer.
 
 ---
 
-## [Pattern 5: Multi-Skill Workflow](#pattern-5-multi-skill-workflow)
+## Pattern 5: Multi-Skill Workflow
 
 Chain skills together for complex scheduled tasks. Skills are loaded in order before the prompt executes.
 
@@ -213,7 +213,7 @@ Skills are loaded in order — `arxiv` first (teaches the agent how to search pa
 
 ---
 
-## [Managing Your Jobs](#managing-your-jobs)
+## Managing Your Jobs
 
 ```
 # List all active jobs
@@ -239,7 +239,7 @@ Skills are loaded in order — `arxiv` first (teaches the agent how to search pa
 
 ---
 
-## [Delivery Targets](#delivery-targets)
+## Delivery Targets
 
 The `--deliver` flag controls where results go:
 
@@ -255,7 +255,7 @@ The `--deliver` flag controls where results go:
 | Bot Chat | `--deliver bot-chat` | Inject output into this agent's canonical Bot Chat — the bot reads it and responds |
 | Bot Chat (named) | `--deliver bot-chat:research` | Another local agent's Bot Chat |
 
-### [Bot Chat delivery](#bot-chat-delivery)
+### Bot Chat delivery
 
 `bot-chat` targets deliver the job's output **into an agent's canonical "Bot
 Chat" session as a real message** — the bot receives it like any other message,
@@ -277,7 +277,7 @@ Things to know:
 
 ---
 
-## [Tips](#tips)
+## Tips
 
 **Make prompts self-contained.** The agent in a cron job has no memory of your conversations. Include URLs, repo names, format preferences, and delivery instructions directly in the prompt.
 

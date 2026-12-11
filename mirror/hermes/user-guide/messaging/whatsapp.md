@@ -2,7 +2,7 @@
 
 Messaging PlatformsPopular
 
-# [WhatsApp Setup](#whatsapp-setup)
+# WhatsApp Setup
 
 Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This works by emulating a WhatsApp Web session — **not** through the official WhatsApp Business API. No Meta developer account or Business verification is required.
 
@@ -32,7 +32,7 @@ bot stops working after a WhatsApp update, pull the latest Hermes version first.
 loop means WhatsApp refused the WhatsApp Web build, not that the account logged out: see
 [WhatsApp Web version](#whatsapp-web-version) before re-pairing.
 
-## [Multiple agents](#multiple-profiles)
+## Multiple agents
 
 The host multiplexer can serve a separate paired WhatsApp session for each agent.
 Run `hermes -p work whatsapp` to pair a secondary agent, then enable WhatsApp
@@ -88,7 +88,7 @@ plus the bridge's `package.json`. Otherwise it is restarted, without
 re-pairing. A bridge with no such record (one started by an older Hermes) is
 restarted once.
 
-### [Bridge API authentication](#bridge-api-authentication)
+### Bridge API authentication
 
 The bridge listens on loopback only, but loopback does not identify the caller:
 any process on the same machine could otherwise read every inbound message
@@ -107,7 +107,7 @@ file; they never create it, and a session that has not yet been started by the
 gateway reports `No WhatsApp bridge token`. A bridge launched by hand without
 `HERMES_WHATSAPP_BRIDGE_TOKEN` refuses to serve.
 
-## [Two Modes](#two-modes)
+## Two Modes
 
 | Mode | How it works | Best for |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ gateway reports `No WhatsApp bridge token`. A bridge launched by hand without
 
 ---
 
-## [Prerequisites](#prerequisites)
+## Prerequisites
 
 - **Node.js v20+** and **npm** — the WhatsApp bridge runs as a Node.js process
 - **A phone with WhatsApp** installed (for scanning the QR code)
@@ -126,7 +126,7 @@ also need an installed Chrome or Edge browser with access to that account's pass
 
 ---
 
-## [Step 1: Run the Setup Wizard](#step-1-run-the-setup-wizard)
+## Step 1: Run the Setup Wizard
 
 ```
 hermes whatsapp
@@ -148,7 +148,7 @@ The wizard will:
 
 Once paired, the wizard confirms the connection and exits. Your session is saved automatically.
 
-### [Accounts requiring a passkey](#accounts-requiring-a-passkey)
+### Accounts requiring a passkey
 
 If WhatsApp requests a passkey after the QR scan, run the interactive setup with
 the path to your installed Chrome or Edge executable:
@@ -181,7 +181,7 @@ Unicode. You can also try a different terminal emulator.
 
 ---
 
-## [Step 2: Getting a Second Phone Number (Bot Mode)](#step-2-getting-a-second-phone-number-bot-mode)
+## Step 2: Getting a Second Phone Number (Bot Mode)
 
 For bot mode, you need a phone number that isn't already registered with WhatsApp. Three options:
 
@@ -199,7 +199,7 @@ After getting the number:
 
 ---
 
-## [Step 3: Configure Hermes](#step-3-configure-hermes)
+## Step 3: Configure Hermes
 
 Add the following to your `~/.hermes/.env` file:
 
@@ -233,7 +233,7 @@ whatsapp:
 - `unauthorized_dm_behavior: pair` is the global default. Unknown DM senders get a pairing code.
 - `whatsapp.unauthorized_dm_behavior: ignore` makes WhatsApp stay silent for unauthorized DMs, which is usually the better choice for a private number.
 
-### [Group chats (bot mode)](#group-chats-bot-mode)
+### Group chats (bot mode)
 
 Groups are gated by **group policy**, not by the DM allowlist. `WHATSAPP_GROUP_POLICY` / `whatsapp.group_policy`
 defaults to `pairing`, which forwards nothing from groups. `allowlist` plus `WHATSAPP_GROUP_ALLOWED_USERS` /
@@ -262,7 +262,7 @@ The gateway starts the WhatsApp bridge automatically using the saved session.
 
 ---
 
-## [Session Persistence](#session-persistence)
+## Session Persistence
 
 The Baileys bridge saves its session under `~/.hermes/platforms/whatsapp/session`. This means:
 
@@ -273,7 +273,7 @@ The Baileys bridge saves its session under `~/.hermes/platforms/whatsapp/session
 
 ---
 
-## [Re-pairing](#re-pairing)
+## Re-pairing
 
 If the session breaks (phone reset, WhatsApp update, manually unlinked), you'll see connection
 errors in the gateway logs. To fix it:
@@ -288,7 +288,7 @@ with reconnection logic.
 
 ---
 
-## [WhatsApp Web version](#whatsapp-web-version)
+## WhatsApp Web version
 
 The bridge connects as a WhatsApp Web client and has to present a WhatsApp Web build that WhatsApp
 still accepts. By default it looks the build up on every connect: it asks both Baileys' published
@@ -333,7 +333,7 @@ whatsapp:
 
 ---
 
-## [Voice Messages](#voice-messages)
+## Voice Messages
 
 Hermes supports voice on WhatsApp:
 
@@ -359,15 +359,15 @@ Delivery and read status of the messages Hermes sends is logged to `gateway.log`
 
 ---
 
-## [Message Formatting & Delivery](#message-formatting--delivery)
+## Message Formatting & Delivery
 
 WhatsApp supports **streaming (progressive) responses** — the bot edits its message in real-time as the AI generates text, just like Discord and Telegram. Internally, WhatsApp is classified as a TIER\_MEDIUM platform for delivery capabilities.
 
-### [Chunking](#chunking)
+### Chunking
 
 Long responses are automatically split into multiple messages at **4,096 characters** per chunk (WhatsApp's practical display limit). You don't need to configure anything — the gateway handles splitting and sends chunks sequentially.
 
-### [WhatsApp-Compatible Markdown](#whatsapp-compatible-markdown)
+### WhatsApp-Compatible Markdown
 
 Standard Markdown in AI responses is automatically converted to WhatsApp's native formatting:
 
@@ -380,11 +380,11 @@ Standard Markdown in AI responses is automatically converted to WhatsApp's nativ
 
 Code blocks and inline code are preserved as-is since WhatsApp supports triple-backtick formatting natively.
 
-### [Tool Progress](#tool-progress)
+### Tool Progress
 
 When the agent calls tools (web search, file operations, etc.), WhatsApp displays real-time progress indicators showing which tool is running. This is enabled by default — no configuration needed.
 
-### [Native Polls, Clarify-as-Poll, and Locations](#native-polls-clarify-as-poll-and-locations)
+### Native Polls, Clarify-as-Poll, and Locations
 
 The Baileys-bridge adapter (bot mode) supports several native WhatsApp message types:
 
@@ -394,7 +394,7 @@ The Baileys-bridge adapter (bot mode) supports several native WhatsApp message t
 
 All of this works out of the box in bot (Baileys) mode; no configuration needed.
 
-### [Message Batching (Debounce)](#message-batching-debounce)
+### Message Batching (Debounce)
 
 WhatsApp delivers each message individually, so a rapid burst (forwarded batches, paste-splits, multi-line text) would otherwise trigger a separate agent invocation per fragment — wasting tokens and producing several disjointed replies. The adapter buffers successive text messages from the same sender in the same chat and dispatches them as one combined request after a short quiet period (default **0.3s**, extended to **1s** for very long fragments; capped at 2s / 4s). Tune via `config.yaml`:
 
@@ -410,13 +410,13 @@ gateway:
 
 Set `text_batch_delay_seconds: 0` to dispatch each message immediately (disables batching).
 
-### [Quoted Replies](#quoted-replies)
+### Quoted Replies
 
 Replying to (quoting) an earlier message gives the agent the quoted text as context. Quoting an image, voice note, video or document also attaches that file to the turn, so "what is this?" under a quoted image works — whether the attachment came from another person or from the bot itself (a cron-delivered chart, a generated image). WhatsApp only ships a thumbnail stub with a quote, so the file is resolved from the bridge's download cache (inbound media, in-memory for the bridge's lifetime) or from a local index of the bot's own sends (last 1000 messages); quotes of anything older arrive without the attachment.
 
 ---
 
-## [Customer-facing bot](#customer-facing-bot)
+## Customer-facing bot
 
 Defaults assume the people on the allowlist are you and your team. If the bot number answers
 customers (`WHATSAPP_ALLOWED_USERS=*`, `WHATSAPP_ALLOW_ALL_USERS=true`, or a list of customer
@@ -459,7 +459,7 @@ platforms:
 
 ---
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
@@ -478,7 +478,7 @@ platforms:
 
 ---
 
-## [Security](#security)
+## Security
 
 warning
 

@@ -2,7 +2,7 @@
 
 Developer GuidePackaging & Releases
 
-# [Stable release admission and promotion](#stable-release-admission-and-promotion)
+# Stable release admission and promotion
 
 `Stable Release` is the release gate. A successful builder alone is not a
 stable release. Stable releases use attempt refs as locks and final tags as
@@ -13,7 +13,7 @@ The committed project version is always `0.0.0`. Release jobs derive the payload
 version from the admitted ref and stamp isolated build trees. Do not bump version
 files on `main`.
 
-## [Order](#order)
+## Order
 
 1. Refresh `origin/main` and the remote attempt and marker refs (`rc.*` and
    `abandoned-rc.*`). Derive the next SemVer from the published release family
@@ -90,7 +90,7 @@ page also changes when `complete` renders a full-desktop release, which can put
 it ahead of an older advance still pending; that promotion then leaves the
 newer page as it is.
 
-## [Run, publish, or abandon a stable release](#run-publish-or-abandon-a-stable-release)
+## Run, publish, or abandon a stable release
 
 Start from an exact commit already on remote `main`:
 
@@ -127,7 +127,7 @@ Add `--autopublish` to publish immediately when the claim becomes the oldest
 green release. Without it, the release stays a draft until an explicit publish
 or a later green claim forces ordered resolution.
 
-### [Lanes](#lanes)
+### Lanes
 
 A stable release is a set of lanes. A build lane produces something users get;
 a test lane is a suite that gates the release. `release` starts from the
@@ -244,7 +244,7 @@ Do not manually dispatch `Stable Release` with a final tag. Recovery keeps the
 original claim ref, object SHA, commit, draft database ID, autopublish policy,
 and skip flags.
 
-## [Failure and recovery](#failure-and-recovery)
+## Failure and recovery
 
 When a stable run fails, its completion event starts `Stable Release Publication`, which at once reruns only the failed jobs in the same GitHub
 Actions run. There is no backoff and no schedule. The pass applies only the
@@ -265,7 +265,7 @@ summary. Any other failure fails at once, its log saying why it was not retried:
 a retry of a deterministic red only doubles the time to it. A known failure
 (`tests/install/KNOWN_FAILURES.md`) is never retried.
 
-### [Waive a flaky test](#waive-a-flaky-test)
+### Waive a flaky test
 
 A red test job blocks `publish` even after every build passed, and nothing after
 `All release acceptance checks pass` runs on a red attempt (staging, the Store
@@ -450,7 +450,7 @@ not in the per-arch calls: assembly starts as soon as both arches are built
 instead of waiting for the slower arch's smoke, and the bundle call (so
 `candidate-manifest`) still fails when either smoke fails.
 
-## [CDN cache purge](#cdn-cache-purge)
+## CDN cache purge
 
 The public download origin is CDN77 in front of the R2 bucket, so an object a
 release overwrites (feeds, channel heads and aliases, downloads pages, APT
@@ -478,7 +478,7 @@ a failed purge shows as a failed step inside a green job.
 Purges are batched at CDN77's 2000 paths per request (20 requests per 5
 minutes per account).
 
-## [Tag namespaces and receipts](#tag-namespaces-and-receipts)
+## Tag namespaces and receipts
 
 Before relying on attempt refs as locks, apply a repository ruleset for
 `refs/tags/v*`, `refs/tags/rc.*`, `refs/tags/abandoned-rc.*` and
@@ -541,7 +541,7 @@ pass, and `stable-release.yml`'s `track-canary-red` job keeps one
 `install-e2e-red` issue open while the latest canary run is red (`install-e2e-red.yml`
 remains available for manual dry-run preview/replay).
 
-## [Canary and one-off desktop identities](#canary-and-one-off-desktop-identities)
+## Canary and one-off desktop identities
 
 `release.py --canary` builds the separate canary application. Its package
 identity and CLI command (`hermes-canary`) differ from stable; the existing
@@ -563,7 +563,7 @@ build. Source checkouts are separate: an official-repository checkout follows
 `stable` and a fork or mirror follows `main`, until
 `hermes update --set-channel` picks another channel.
 
-### [Commit builds](#commit-builds)
+### Commit builds
 
 `release.py --build-commit REV --remote REMOTE` claims an exact pushed commit
 with an annotated tag `commit.<YYYYMMDDTHHMMSSZ>-v<version>` (the pyproject
@@ -632,7 +632,7 @@ or pass the release-success gate.
 Store submission retains its fixed official stable identity. Nonstable
 packages must not be submitted under that identity.
 
-## [Dynamic channels in R2](#dynamic-channels-in-r2)
+## Dynamic channels in R2
 
 Channel names are R2 objects, not a repository registry. A preview channel owns
 one native application identity across exact-commit builds. The immutable build
@@ -711,7 +711,7 @@ manifest for `main`. Production seeding, CDN cache/CAS verification and native
 signed-package qualification are release operations, not implied by a passing
 local helper suite. Never store the bootstrap output as a repo channel list.
 
-## [Signed-package baseline](#signed-package-baseline)
+## Signed-package baseline
 
 The last successful stable release that shipped bundles records
 `releases/stable/release-candidates.json` on the configured R2 public origin.
@@ -737,7 +737,7 @@ Missing baseline
 artifacts are a blocker, not permission to fabricate or skip acceptance.
 See [the bundled update contract](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/BUNDLED_UPDATES.md).
 
-## [Explicit exclusions and policy](#explicit-exclusions-and-policy)
+## Explicit exclusions and policy
 
 - Desktop core E2E (`e2e-desktop-core.yml`) and Desktop update E2E
   (`e2e-desktop-update.yml`) are required on release runs.
@@ -754,7 +754,7 @@ See [the bundled update contract](https://github.com/NousResearch/hermes-agent/b
 - Housekeeping, autofix, comment and skills-index/deploy workflows are not
   release acceptance suites.
 
-## [Implementation ownership](#implementation-ownership)
+## Implementation ownership
 
 Actions owns job ordering, runner selection, permissions and environments.
 Python owns shared release admission, manifests, artifact hashes, publication

@@ -2,7 +2,7 @@
 
 Messaging PlatformsChinese platforms
 
-# [WeCom (Enterprise WeChat)](#wecom-enterprise-wechat)
+# WeCom (Enterprise WeChat)
 
 Hermes Labs plugin
 
@@ -10,7 +10,7 @@ WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and li
 
 The [WeCom](https://work.weixin.qq.com/) (Enterprise WeChat) gateway platform is no longer part of Hermes core. It ships as the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), which carries the full setup guide. The same plugin serves both WeCom modes: the AI Bot WebSocket gateway (this page) and the [self-built app callback](/docs/user-guide/messaging/wecom-callback).
 
-## [Install](#install)
+## Install
 
 ```
 hermes plugins install wecom

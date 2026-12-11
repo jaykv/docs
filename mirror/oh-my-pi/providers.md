@@ -1,462 +1,392 @@
 # Providers
 
-Providers are the model backends `omp` can route requests to: Anthropic, OpenAI, Google Gemini, Groq, OpenRouter, Mistral, xAI, local engines like Ollama, hosted gateways, custom `models.yml` providers, and providers registered by extensions.
+> Connect an account, API key, local engine, or custom endpoint so omp can run models on it.
 
-A **provider** is the account or backend namespace, such as `anthropic`, `openai`, `google`, or `ollama`. A **model** is a concrete model under that provider, selected as `provider/model-id`, such as `anthropic/claude-opus-4-6`. Disabling a provider removes every model under it from selection; if you only want to narrow individual models, use model settings instead.
+A **provider** is the account or backend that serves requests, such as `anthropic`, `openai-codex`, or `ollama`. A **model** is selected as `provider/model-id`, such as `anthropic/claude-opus-5-5`.
 
-This page covers how providers become available, how credentials are resolved, the provider/environment-variable map, local engines, disabling providers, and custom providers. For native Kiro authentication, model discovery, and streaming, see [Kiro](./kiro.md). For endpoint-specific request, reasoning, tool, stream, usage, and retry constraints, see [Provider endpoint constraints](./provider-endpoint-constraints.md). For model selection and the full `models.yml` schema, see [Model and Provider Configuration](./models.md). For config-file locations and merge precedence, see [Settings](./settings.md). For credential storage and login flows in depth, see [Secrets and credentials](./secrets.md). For the complete environment-variable reference, see [Environment variables](./environment-variables.md). For local engine setup, see [Local models](./local-models.md). For context-file discovery providers, see [Context files](./context-files.md).
+For most people, the fastest way to connect a provider is inside a session:
 
-## How `omp` decides a provider is available
+1. Start `omp`.
+2. Run `/model`.
+3. Select a provider marked **not configured** and press `Enter` to start its login flow when available.
+4. Pick a model once sign-in finishes.
 
-The model registry composes these sources:
+You can also sign in from your shell before starting a session:
 
-1. The bundled model catalog.
-2. Custom provider and model entries from the active agent directory's `models.yml` (default: `~/.omp/agent/models.yml`).
-3. Cached and runtime-discovered models for local engines and discovery-enabled hosted providers.
-4. Providers and models registered by extensions, including extension-owned discovery.
+```sh
+omp login
+omp models
+```
 
-Startup loads configuration and cached discovery metadata without waiting for every endpoint. Online refresh fills discovery-backed catalogs afterward. Successful authoritative discovery can replace bundled provider rows; explicit custom models and overrides are reapplied to the discovered catalog. Broker-backed gateway mode ignores local `models.yml` routing, credentials, and custom models.
+## Choose the route that fits
 
-The registry can hold a model even when it is not currently selectable. A model becomes **available** only when both conditions hold:
+| Route | Best for | First action |
+|---|---|---|
+| OAuth or coding subscription | ChatGPT Plus/Pro, Claude Pro/Max, Google AI Ultra, GitHub Copilot, Kiro, Kimi Code, and similar plans | Run `/login` (or `/login <provider>`) using the plan's provider ID, not the API provider ID |
+| API key | Usage-based APIs, CI, and non-interactive shells | Export the provider's environment variable, or run `/login <provider>` if guided key entry is available |
+| Local engine | Private or offline inference with Ollama, llama.cpp, LM Studio, or Apple Foundation Models | Start the engine; omp discovers it automatically without a login |
+| Custom endpoint | Team gateways, self-hosted APIs, and providers not built in | Add the endpoint to `~/.omp/agent/models.yml` |
 
-1. its provider ID is **not** in the effective `disabledProviders` list; **and**
-2. the provider is either **keyless** (an implicit local provider, a custom provider with `auth: none`, or an optional-key login saved in keyless mode) **or** has configured authentication.
+Account subscriptions and developer APIs are often separate products with separate provider IDs. Google, OpenAI, and Anthropic each have a dedicated section below.
 
-Availability is a fast configuration check, not a credential validation request: it does not execute command-backed keys or refresh OAuth tokens. An invalid configured key can therefore appear available and fail at inference.
+## Google
 
-`disabledProviders` is checked _before_ credentials. If a provider ID is disabled, no stored key, OAuth session, environment variable, `.env` entry, or `models.yml` `apiKey` will make it selectable — the provider's models are dropped from availability regardless of credentials. Removing the ID from the effective list restores them.
+Google has four routes. Each has its own provider ID, so a model's prefix decides which one serves it.
 
-Implicit `ollama` and `lm-studio` discovery is keyless by default; implicit `llama.cpp` is keyless when no authentication is configured. Apple Foundation Models is also keyless on supported Apple Silicon systems. See [Built-in local engines](#built-in-local-engines).
+| Route | Provider ID | Set up | Default model |
+|---|---|---|---|
+| Google AI Ultra plan | `google-ai-ultra` | `/login google-ai-ultra` | `gemini-4-neon` |
+| Gemini API key | `google` | `GEMINI_API_KEY`, or `/login google` | `gemini-4-neon` |
+| Antigravity CLI | `antigravity-cli` | `/login antigravity-cli` | `gemini-4-carbon` |
+| Vertex AI | `google-vertex` | Google Cloud credentials, project, and location | `gemini-4-neon` |
 
-## Credentials and precedence
+In `/login`, the plan and the API key share one entry: **Google (Google AI Ultra plan or Gemini API key)**.
 
-When a provider needs an API key, `omp` resolves it in this order (first match wins):
+### Google AI Ultra plan
 
-1. **Runtime override**: a key supplied for the current process, for example CLI `--api-key`. Never persisted.
-2. **`models.yml` config key**: an `apiKey` pinned on a custom provider, registered as a config-sourced bearer. This deliberately beats stored OAuth, so a key supplied for a custom `baseUrl` or gateway is honored instead of forwarding an upstream OAuth token the proxy would reject.
-3. **Stored OAuth credential**: refreshed when needed; multiple accounts are ranked and rotated automatically. For Anthropic and ChatGPT (Codex), each organization or workspace counts as its own account: one email holding both a Team or Enterprise seat and a personal plan can log in once per subscription (pick the workspace on the browser consent page), and rotation treats them as two accounts.
-4. **Login-sourced stored API key**: an API-key credential saved by a successful `/login`.
-5. **Extension config fallback**: an extension provider registered with both an `apiKey` reference and an OAuth/login flow ranks that reference below stored OAuth and login keys.
-6. **Provider environment variable**: including values loaded from `.env` files (see [the env-var table](#environment-variables-and-env-files)).
-7. **Other stored API key**: for example, a broker-migrated key. This is a last resort so an explicit environment variable wins.
+Sign in with your Google Account to run Gemini models from Google on your Google AI Ultra plan. The plan includes a separate monthly allowance for third-party apps such as omp, which all four plan models share. It is separate from your Google AI Ultra limits in AI Studio and Antigravity. You need an active Google AI Ultra subscription on the account you sign in with; [upgrade at ai.dev/ultra](https://ai.dev/ultra). Google's guide to the plan in other apps is at [ai.dev/connect](https://ai.dev/connect).
 
-Local credentials live in the active auth store (default: `~/.omp/agent/agent.db`); broker mode uses the configured shared auth broker. Named profiles and Linux XDG layouts can relocate the store. In the default profile, `PI_CODING_AGENT_DIR` overrides the agent directory. See [Settings](./settings.md) and [Secrets and credentials](./secrets.md) for path resolution.
+**Sign in**
 
-### Credential storage
+1. Run `/login`, choose **Google (Google AI Ultra plan or Gemini API key)**, then **Sign in with Google (AI Ultra)**. `/login google-ai-ultra` goes there directly; from a shell, run `omp login google-ai-ultra`.
+2. In the browser, pick the Google Account with the plan and approve access. If the account doesn't have Google AI Ultra, the same page lets you upgrade.
+3. omp waits up to 10 minutes, which leaves time to upgrade your plan at Google. Once signed in, it notes that requests follow the Gemini API Unpaid Services Terms.
+4. Select a plan model with `/model google-ai-ultra/gemini-4-neon`, or start with `omp --model google-ai-ultra/gemini-4-neon`.
 
-Credentials in `agent.db` can be encrypted (AES-256-GCM, a fresh salt per credential) under a master key kept in the OS credential vault: macOS Keychain, Windows Credential Manager, or a Secret Service keyring on Linux. By default a store keeps its mode: an existing unencrypted store stays unencrypted, an encrypted one keeps encrypting, and a fresh store encrypts when the vault answers without prompting. Headless hosts (SSH sessions, CI, Linux without a display) never use the vault on their own. Set `auth.encrypt: true` in `config.yml` (or `OMP_AUTH_ENCRYPT=1`) to encrypt new credentials, or `false` to stop: the next start decrypts the credentials already encrypted (one last vault read), after which omp no longer touches the vault. Copying `agent.db` to another machine leaves its encrypted credentials unreadable there unless that machine gets the same key: `omp auth key` prints it, and `omp auth key -` reads one from stdin, stores it in the vault, and re-encrypts the machine's credentials under it (`omp auth key | ssh host omp auth key -`). In broker mode, the broker host encrypts its own store.
+After sign-in, omp lists the account as **Google AI Ultra plan** and shows **Using your Google AI Ultra plan** while a plan model serves the session.
 
-### OAuth vs API key, and provider-scoped logins
+**Models**
 
-Logins are **provider-scoped**: authenticating `anthropic` does not authenticate `openai`, and each provider tracks its own credentials. A disabled provider stays disabled even with valid stored auth.
+| Model | Selector | Thinking levels | Default level |
+|---|---|---|---|
+| Gemini 4 Neon | `google-ai-ultra/gemini-4-neon` | `low`, `medium`, `high`, `xhigh` | `high` |
+| Gemini 4 Hydrogen | `google-ai-ultra/gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` | `high` |
+| Gemini 4 Carbon | `google-ai-ultra/gemini-4-carbon` | `low`, `medium`, `high` | `medium` |
+| Gemini 3.5 Flash-Lite | `google-ai-ultra/gemini-3.5-flash-lite` | `minimal`, `low`, `medium`, `high` | `low` |
 
-Use the interactive slash commands inside a session:
+Each model takes text and images, with a 1,048,576-token context window and up to 65,536 output tokens. Flash-Lite cannot turn thinking off. The plan serves only these four models; use a Gemini API key for any other.
 
-- `/login` — opens the OAuth/key selector. A vendor's sign-in methods, regions and plans share one entry (for example **Kimi** holds Kimi Code Global, Kimi Code China and the Moonshot API); choose it to pick one. `/login <provider>` jumps straight to one provider (e.g. `/login anthropic`); for an OAuth flow that needs a pasted callback, run `/login <redirect-url>` to complete it.
-- `/logout` — opens the provider selector to remove stored credentials.
+When no earlier `smol` default is available, background work runs on the plan's Flash-Lite, which uses the shared allowance more slowly than the Gemini 4 models.
 
-Outside a session, `omp login [<provider>]` runs the same login from the terminal, including extension-registered providers: it prints the auth URL (and opens it in your browser), reads any prompts from stdin, and saves to the same store sessions use — local `agent.db`, or the configured auth broker. Without a provider it shows a numbered picker. Successful login refreshes that provider's model catalog online so newly unlocked models are visible.
+Costs omp shows for plan requests are what the same tokens would cost with a Gemini API key; the plan's allowance covers them.
 
-For headless or remote setups backed by a shared auth broker, the CLI exposes `omp auth-broker login <provider>` / `omp auth-broker logout` (and `status`, `list`, `import`, `migrate`). See [Secrets and credentials](./secrets.md) for the broker model.
+**Monthly allowance**
 
-When a model has no credentials, `omp` tells you to run `/login` or set the provider's environment variable.
+The allowance renews on a rolling monthly cycle. Input, output, and thinking tokens count against it, cached input at a lower rate, so larger reasoning models use it faster than Flash-Lite. Short per-minute limits also apply; omp waits those out and retries on its own.
 
-For Google, open `/login` and choose **Google (Google AI Ultra plan or Gemini API key)**. Choose **Sign in with Google (AI Ultra)** to use your plan, or **Gemini API key** to use a separate key from [Google AI Studio](https://aistudio.google.com/apikey). After you link the plan, the menu calls it **Google AI Ultra plan**. The plan includes Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon, and Gemini 3.5 Flash-Lite. These models share one monthly allowance for third-party apps such as omp. It is separate from your Google AI Ultra limits in AI Studio and Antigravity. Cached input uses the allowance at a lower rate, and larger reasoning models use it up faster than smaller ones. When the allowance runs out, omp pauses every plan model on that account until it resets; until then, use a Gemini API key or continue in [Antigravity](https://antigravity.google/). If Google refuses an account without an eligible plan, omp links to [ai.dev/ultra](https://ai.dev/ultra) to upgrade. Plan requests follow the [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services). Learn more at [ai.dev/connect](https://ai.dev/connect).
+When the allowance runs out, omp stops sending requests to every plan model on that account and says:
 
-For ClinePass, set `CLINE_API_KEY` or run `/login cline-pass` to open the Cline dashboard and validate a newly created API key against `/users/me`, without a completion probe or subscription-quota charge. OMP refreshes membership from Cline's public recommended-models endpoint and bundles reviewed Cline metadata for offline startup. New live IDs are enriched from upstream references or use conservative metadata without invented reasoning controls. `omp usage` reports five-hour, weekly, and monthly quota windows. Free-tier models are marked `(free)` and use the same key; subscription models show API-equivalent reference pricing, while streamed gateway cost is authoritative for the actual charge. Requests mirror Cline CLI client headers and a stable per-session task ID; reasoning controls remain model-specific.
+> You've reached your monthly Google AI Ultra allowance in third-party apps; it resets in `<time>`. Every Gemini model on the plan shares it: use a Gemini API key (GEMINI_API_KEY), or keep working in Antigravity (https://antigravity.google/) on your weekly Google AI Ultra limits.
 
-For Command Code, set `COMMAND_CODE_API_KEY` or run `/login commandcode`; login checks the key against Command Code's `/alpha/whoami` endpoint and rejects it only on a 401, as the Command Code CLI does, so a 403 or an unreachable check keeps the key. Claude models use the Anthropic Messages endpoint, the ten GPT models use the OpenAI Responses endpoint, and every other model uses Chat Completions, the same split the Command Code CLI uses. Thinking levels, image input, output limits, and prices follow the Command Code CLI's model registry; Claude Sonnet 5.5, whose thinking levels and image input that registry does not list yet, takes those two from Anthropic's catalog. The GPT models can run hosted web search, but not hosted image generation, which Command Code does not serve. TypeSafe's `typesafe/jev` decision model is available to the `judge` role. `omp usage`, `/usage`, and the status line show the credit balance, plus the five-hour and weekly windows on plans that have them. These figures come from the account endpoints the Command Code CLI uses; the Provider API docs do not document them.
+Switching to another plan model does not help, since they all share the allowance. Use a Gemini API key, continue in [Antigravity](https://antigravity.google/), or wait for the reset. The reset time appears when Google reports it.
 
-### Pinning a key in `models.yml`
+**Plan and API key together**
 
-A custom provider's `apiKey` is resolved as **environment-variable-name-or-literal**: if the value names an exact-case environment variable with a non-empty value, that value is used; otherwise the string itself is the key. Prefixing the value with `!` runs it as a shell command and uses the trimmed stdout (see [Model and Provider Configuration](./models.md) for the full value syntax).
+`google-ai-ultra/*` models run on the plan and `google/*` models on your API key. omp never moves a plan request to your key on its own. To allow it, add a [retry fallback chain](https://omp.sh/docs/roles#configure-retry-fallback-chains):
 
 ```yaml
-# ~/.omp/agent/models.yml
-providers:
-   my-gateway:
-      baseUrl: https://gateway.example.com/v1
-      api: openai-completions
-      apiKey: MY_GATEWAY_API_KEY # reads this env var if set, else literal text
-      models:
-         - id: claude-sonnet
-           name: Claude Sonnet via Gateway
-           contextWindow: 200000
-           maxTokens: 8192
+retry:
+  fallbackChains:
+    "google-ai-ultra/*":
+      - google/*
 ```
 
-If `authHeader: true` is set on a custom provider, the resolved key is injected as an `Authorization: Bearer <key>` header on every request to that provider.
+**Signing in from another computer**
 
-## Environment variables and `.env` files
+Google sends the browser back to `127.0.0.1` on the computer that runs the browser. When omp runs elsewhere, for example over SSH, that page can't load; that is expected. Copy the page's full address and paste it at the prompt, **Paste the address from your browser (or the code it shows)**. The prompt also accepts just the code.
 
-The variables below supply credentials after runtime/config overrides and stored OAuth/login credentials. Providers authenticated only through login may have no key variable. Ordinary fallback names come from catalog provider KDL; auth policies can override them with ordered names or computed resolvers.
+Google binds each sign-in to a key created on the computer that signed in. The sign-in therefore stays in that computer's `agent.db`, even when you use an auth broker, and a copied sign-in does not work. Sign in on each computer.
 
-### Core providers
+**Staying signed in**
 
-| Provider ID      | Environment variable(s)                                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `anthropic`      | `ANTHROPIC_OAUTH_TOKEN`, then `ANTHROPIC_API_KEY` (Foundry mode prefers `ANTHROPIC_FOUNDRY_API_KEY` when `CLAUDE_CODE_USE_FOUNDRY=true`)                |
-| `openai`         | `OPENAI_API_KEY`                                                                                                                                        |
-| `openai-codex`   | `OPENAI_CODEX_OAUTH_TOKEN`                                                                                                                              |
-| `google`         | `GEMINI_API_KEY`                                                                                                                                        |
-| `google-vertex`  | `GOOGLE_CLOUD_API_KEY`, or ADC (explicit `GOOGLE_APPLICATION_CREDENTIALS` or gcloud's default ADC file, plus project and location variables; see below) |
-| `groq`           | `GROQ_API_KEY`                                                                                                                                          |
-| `openrouter`     | `OPENROUTER_API_KEY`                                                                                                                                    |
-| `mistral`        | `MISTRAL_API_KEY`                                                                                                                                       |
-| `xai`            | `XAI_API_KEY`                                                                                                                                           |
-| `xai-oauth`      | `XAI_OAUTH_TOKEN`, then `XAI_API_KEY`                                                                                                                   |
-| `github-copilot` | `COPILOT_GITHUB_TOKEN`                                                                                                                                  |
-| `cursor`         | `CURSOR_ACCESS_TOKEN`                                                                                                                                   |
-| `azure`          | `AZURE_OPENAI_API_KEY`                                                                                                                                  |
-| `amazon-bedrock` | `AWS_BEARER_TOKEN_BEDROCK`, AWS profiles, `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY`, or an ECS/IRSA/EC2 credential chain                            |
+When Google ends a sign-in, omp signs that account out and asks you to sign in again:
 
-### Additional hosted providers
+> Sign in with Google (AI Ultra) account `<email>` was signed out automatically. Run /login to sign in again.
 
-| Provider ID                      | Environment variable(s)                                                             |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| `abliteration`                   | `ABLITERATION_API_KEY`, then `ABLIT_KEY`                                            |
-| `arkanecloud`                    | `ARKANECLOUD_API_KEY`                                                               |
-| `aiand`                          | `AIAND_API_KEY`                                                                     |
-| `cerebras`                       | `CEREBRAS_API_KEY`                                                                  |
-| `alibaba-token-plan`             | `ALIBABA_TOKEN_PLAN_API_KEY`, then `BAILIAN_TOKEN_PLAN_API_KEY`                     |
-| `baseten`                        | `BASETEN_API_KEY`                                                                   |
-| `bedrock-mantle`                 | `AWS_BEARER_TOKEN_BEDROCK` or the AWS credential chain (SigV4)                      |
-| `chutes`                         | `CHUTES_API_KEY`                                                                    |
-| `commandcode`                    | `COMMAND_CODE_API_KEY`, then `COMMANDCODE_API_KEY`                                  |
-| `coralbricks`                    | `CORAL_API_KEY`, then `CORALBRICKS_API_KEY`                                         |
-| `deepinfra`                      | `DEEPINFRA_API_KEY`                                                                 |
-| `deepseek`                       | `DEEPSEEK_API_KEY`                                                                  |
-| `siliconflow`                    | `SILICONFLOW_API_KEY`                                                               |
-| `siliconflow-cn`                 | `SILICONFLOW_CN_API_KEY`                                                            |
-| `fireworks`                      | `FIREWORKS_API_KEY`                                                                 |
-| `together`                       | `TOGETHER_API_KEY`                                                                  |
-| `modular`                        | `MODULAR_API_KEY`                                                                   |
-| `typesafe`                       | `TYPESAFE_API_KEY`                                                                  |
-| `coreweave`                      | `COREWEAVE_API_KEY`, then `WANDB_API_KEY`                                           |
-| `nvidia`                         | `NVIDIA_API_KEY`                                                                    |
-| `devin`                          | `DEVIN_API_KEY`                                                                     |
-| `gmi-cloud`                      | `GMI_API_KEY`                                                                       |
-| `huggingface`                    | `HUGGINGFACE_HUB_TOKEN`, then `HF_TOKEN`                                            |
-| `inception`                      | `INCEPTION_API_KEY`                                                                 |
-| `kiro`                           | `KIRO_API_KEY` (`ksk_…`); `KIRO_API_REGION` pins its region                         |
-| `moonshot`                       | `MOONSHOT_API_KEY`                                                                  |
-| `stepfun`                        | `STEPFUN_API_KEY`                                                                   |
-| `helmcode`                       | `HELMCODE_API_KEY`                                                                  |
-| `meta`                           | `MODEL_API_KEY`, then `META_API_KEY`                                                |
-| `nanogpt`                        | `NANO_GPT_API_KEY`                                                                  |
-| `novita`                         | `NOVITA_API_KEY`                                                                    |
-| `venice`                         | `VENICE_API_KEY`                                                                    |
-| `vercel-ai-gateway`              | `AI_GATEWAY_API_KEY` (also `VERCEL_AI_GATEWAY_API_KEY` for catalog discovery)       |
-| `cloudflare-ai-gateway`          | `CLOUDFLARE_AI_GATEWAY_API_KEY` + `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_GATEWAY_ID` |
-| `cloudflare-workers-ai`          | `CLOUDFLARE_API_TOKEN`, then `CLOUDFLARE_AUTH_TOKEN`, + `CLOUDFLARE_ACCOUNT_ID`     |
-| `liquid`                         | `LIQUID_API_KEY`                                                                    |
-| `nace`                           | `NACE_API_KEY`                                                                      |
-| `snowflake`                      | `SNOWFLAKE_PAT` + `SNOWFLAKE_ACCOUNT`                                               |
-| `litellm`                        | `LITELLM_API_KEY`; optional `LITELLM_BASE_URL` for the proxy endpoint               |
-| `bifrost`                        | `BIFROST_API_KEY`; optional `BIFROST_BASE_URL` for the gateway endpoint             |
-| `modal`                          | `MODAL_PROXY_TOKEN`; optional `MODAL_BASE_URL` for dedicated endpoints              |
-| `kilo`                           | `KILO_API_KEY`                                                                      |
-| `zai`                            | `ZAI_API_KEY`                                                                       |
-| `zenmux`                         | `ZENMUX_API_KEY`                                                                    |
-| `zhipu-coding-plan`              | `ZHIPU_API_KEY`                                                                     |
-| `umans`                          | `UMANS_AI_CODING_PLAN_API_KEY`                                                      |
-| `qianfan`                        | `QIANFAN_API_KEY`                                                                   |
-| `qwen-portal`                    | `QWEN_OAUTH_TOKEN`, then `QWEN_PORTAL_API_KEY`                                      |
-| `refuseless`                     | `REFUSELESS_API_KEY`                                                                |
-| `synthetic`                      | `SYNTHETIC_API_KEY`                                                                 |
-| `minimax-code`                   | `MINIMAX_CODE_API_KEY`                                                              |
-| `minimax-code-cn`                | `MINIMAX_CODE_CN_API_KEY`                                                           |
-| `minimax`                        | `MINIMAX_API_KEY`                                                                   |
-| `minimax-cn`                     | `MINIMAX_CN_API_KEY`                                                                |
-| `alibaba-coding-plan`            | `ALIBABA_CODING_PLAN_API_KEY`                                                       |
-| `sakana`                         | `SAKANA_API_KEY`, then `FUGU_API_KEY`                                               |
-| `sambanova`                      | `SAMBANOVA_API_KEY`                                                                 |
-| `scaleway`                       | `SCW_SECRET_KEY`, then `SCW_API_KEY`                                                |
-| `otari`                          | `OTARI_API_KEY`                                                                     |
-| `verda`                          | `VERDA_INFERENCE_API_KEY`                                                           |
-| `aimlapi`                        | `AIMLAPI_API_KEY`                                                                   |
-| `gitlab-duo`, `gitlab-duo-agent` | `GITLAB_TOKEN`                                                                      |
-| `opencode-zen`, `opencode-go`    | `OPENCODE_API_KEY`                                                                  |
-| `cline-pass`                     | `CLINE_API_KEY`                                                                     |
-| `factory-droid`                  | none — use `/login factory-droid`                                                   |
-| `firepass`                       | `FIREPASS_API_KEY`                                                                  |
-| `wafer-serverless`               | `WAFER_SERVERLESS_API_KEY`                                                          |
-| `xiaomi`                         | `XIAOMI_API_KEY`                                                                    |
-| `xiaomi-token-plan-ams`          | `XIAOMI_TOKEN_PLAN_AMS_API_KEY`                                                     |
-| `xiaomi-token-plan-cn`           | `XIAOMI_TOKEN_PLAN_CN_API_KEY`                                                      |
-| `xiaomi-token-plan-sgp`          | `XIAOMI_TOKEN_PLAN_SGP_API_KEY`                                                     |
-| `ollama-cloud`                   | `OLLAMA_CLOUD_API_KEY`                                                              |
-| `ollama`                         | `OLLAMA_API_KEY` (optional; local discovery is keyless by default)                  |
-| `lm-studio`                      | `LM_STUDIO_API_KEY` (optional; keyless by default)                                  |
-| `llama.cpp`                      | `LLAMA_CPP_API_KEY` (only when the server requires auth)                            |
-| `vllm`                           | `VLLM_API_KEY` (optional for an unauthenticated local server)                       |
-| `yolo-auto`                      | `YOLO_AUTO_API_KEY`                                                                 |
-| `charm-hyper`                    | `CHARM_HYPER_API_KEY`, then `HYPER_API_KEY`                                         |
-| `singularityapi-dev`             | `SINGULARITYAPI_DEV_API_KEY`                                                        |
-| `singularityapi-tech`            | `SINGULARITYAPI_TECH_API_KEY`                                                       |
+**Sign out or disconnect**
 
-Vertex ADC availability accepts project aliases `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT`, or `GCLOUD_PROJECT`, and location aliases `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION`, or `VERTEX_LOCATION`.
+Run `/logout google-ai-ultra` and pick the account:
 
-For `xai-oauth`, `XAI_API_KEY` is accepted for an explicit request but does not automatically make SuperGrok models available or preferred; automatic availability requires its dedicated `XAI_OAUTH_TOKEN` or stored/configured auth.
+- **Sign out on this device** (`Enter`) removes the sign-in from this computer only.
+- **Disconnect Google Account** (`F5`) also revokes omp's access at Google, for every device.
+- **Google Account Connections** (`F6`) opens Google's page, where you can also remove omp.
 
-`/login cloudflare-ai-gateway` prompts for the gateway token, Cloudflare account ID, and gateway ID, then stores all three together. To use environment variables, set all three values listed above. OMP selects the Anthropic, OpenAI, or Workers AI gateway route for each model; you do not need a `models.yml` base URL override.
+If Google can't revoke access right then, omp still removes the sign-in and points you to Google Account Connections.
 
-`cloudflare-workers-ai` serves Cloudflare's Clef decision models (`cloudflare-workers-ai/@cf/cloudflare/clef` and `cloudflare-workers-ai/@cf/cloudflare/clef-flash`) as `judge` models; assign one to the `judge` role to use it. `/login cloudflare-workers-ai` prompts for a Cloudflare API token with Workers AI Read and Edit permissions (create one at `https://dash.cloudflare.com/profile/api-tokens`) and your account ID, then stores both together. To use environment variables, set `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_AUTH_TOKEN`) and `CLOUDFLARE_ACCOUNT_ID`.
+**Errors**
 
-`liquid` serves Liquid AI's decision models (`liquid/d1.2`, `liquid/d1.2-ultra`, and the deprecated `liquid/d1.1` and `liquid/d1-ultra`) as `judge` models; assign one to the `judge` role to use it. `/login liquid` prompts for an API key from `https://console.liquid.ai/` (Dashboard > API Keys); to use an environment variable, set `LIQUID_API_KEY`. Images sent to Liquid are resized to fit its 10,000 patches of 32×32 pixels per request.
+| omp says | What to do |
+|---|---|
+| Using your Google AI Ultra plan in omp requires an active Google AI Ultra subscription. | Check that you signed in with the right account, [upgrade at ai.dev/ultra](https://ai.dev/ultra), or use a Gemini API key. A plan that lapses during a sign-in shows this too. |
+| Your Google AI Ultra plan is off for this Google account | The Gemini permission was declined at sign-in or removed at Google Account Connections. Run `/login google-ai-ultra` and approve it. |
+| Model `<model>` is not supported for per-user quota requests | The plan does not cover that model or a feature the request used. Pick another plan model or use a Gemini API key. |
+| Google has turned off Gemini access for omp's sign-in right now | Signing in again will not help. Try later, or use a Gemini API key. |
 
-`nace` serves Nace's Drex decision models (`nace/drex-max-v1.1`, `nace/drex-max-finance` and the text-only `nace/drex-v2.0`) as `judge` models; assign one to the `judge` role to use it. `/login nace` prompts for an API key from `https://console.nace.ai/dashboard/api-keys`; to use an environment variable, set `NACE_API_KEY`. The Drex Max models take up to 8 PNG, JPEG, or WebP images per request. Drex rejects any text that holds a base64 image, audio, video, or PDF data URL, so OMP replaces each one in the state, instructions, and criteria with a description such as `[image/png base64 data URL]`.
+**Privacy**
 
-`/login snowflake` prompts for your Snowflake account identifier or account URL, then signs in through the browser with Snowflake's built-in local-application OAuth integration and stores the account with the token. To use environment variables instead, set both `SNOWFLAKE_PAT` and `SNOWFLAKE_ACCOUNT`.
+The sign-in stays on your computer, sealed in `agent.db` with your OS keychain key where one exists, and omp sends plan requests straight to Google. Plan requests follow Google's [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services); for paid-services data terms, use a Gemini API key. The [Privacy Policy](https://stencil.so/legal/privacy) covers how omp handles Google user data.
 
-`charm-hyper` is Charm's OpenAI-compatible inference gateway for coding agents. Issue or manage a key at `https://hyper.charm.land/`; the model list is discovered live from the provider's public `/v1/models` endpoint, and `HYPER_API_KEY` is accepted as a fallback alias for `CHARM_HYPER_API_KEY`.
+### Gemini API key
 
-`inception` is Inception's native Mercury API. Set `INCEPTION_API_KEY` or run `/login inception` with a key from `https://platform.inceptionlabs.ai/dashboard/api-keys`, then select `inception/mercury-3`. OMP discovers chat models from `/v1/models`, including Mercury 3, Mercury 2.5, and Mercury 2; FIM/edit and Decisions-only models are excluded. Mercury 3 supports a 1,000,000-token context and up to 131,072 output tokens. Thinking levels are `minimal`, `low`, `medium`, and `high`; `minimal` maps to Inception's `instant`, and `off` requests that lowest effort rather than disabling reasoning entirely. Mercury does not stream its reasoning, so no thinking text appears and a `high` turn can be silent for minutes before its first output; OMP waits up to 10 minutes for Mercury 3's first chunk (`providers.streamFirstEventTimeoutSeconds` overrides this). While `/v1/models` reports Mercury 3 at $0, OMP prices it at the published launch rate ($0.10 input / $0.35 output per million tokens); a tariff reported by `/v1/models` takes precedence.
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Export `GEMINI_API_KEY`, or run `/login`, choose **Google (Google AI Ultra plan or Gemini API key)**, then **Gemini API key**, and paste the key. `/login google` goes there directly.
+3. Check the route with `omp models google`.
 
-SingularityAPI sells two unrelated products behind one brand, so OMP models them as two providers: they share no key, no billing model, and no effort ladder, and neither key is accepted by the other host.
+omp saves a pasted key without a test request, so a mistyped key surfaces on the first request. With a key, omp fetches Google's current model list, so new Gemini models appear without an omp update.
 
-`singularityapi-dev` is the pay-as-you-go universal inference gateway (300+ models: DeepSeek, Kimi, GLM, frontier flagships). Create a key at `https://app.singularityapi.dev` (or run `/login singularityapi-dev`) and set `SINGULARITYAPI_DEV_API_KEY`; the roster, limits, and tariffs are discovered live from `https://api.singularityapi.dev/v1/models`.
+### Antigravity CLI
 
-`singularityapi-tech` is the reserved DeepSeek lanes gateway. Usage bills against a booked reservation slot rather than prepaid credit, so a valid key with no active slot answers 403 until you book one at `https://app.singularityapi.tech`. Create an `sk-...` key there (or run `/login singularityapi-tech`), set `SINGULARITYAPI_TECH_API_KEY`, and the lane roster is discovered live from `https://api.singularityapi.tech/v1/models`.
+`antigravity-cli` runs Google's Antigravity CLI (`agy`) over the Agent Client Protocol with your Antigravity login, so it serves the Gemini, Claude, and GPT-OSS models your Antigravity account offers. List them with `omp models antigravity-cli`.
 
-For Mistral, set `MISTRAL_API_KEY` to a key created on the Mistral console, or run `/login mistral` to sign in through the browser the way the Mistral Vibe CLI does. The browser sign-in mints a regular API key tied to your Mistral plan: its usage counts against the plan's Vibe Code quota instead of pay-as-you-go API credits. OMP stores it as a plain API key; there is nothing to refresh.
+- `/login antigravity-cli` first shows a notice about Google's guidance for third-party agents. Accept it, sign in with Google, and paste the code or callback URL.
+- omp downloads `agy` from Google and keeps it current; set `PI_AGY_PATH` to use your own binary. `nc` (netcat) must be on `PATH`.
+- omp keeps its own `agy` login, separate from the one your Antigravity install uses.
 
-OAuth-backed providers such as `anthropic`, `openai-codex`, `github-copilot`, `cursor`, `muse-code`, `ollama-cloud`, `qwen-portal`, `kimi-code-global` (Kimi Code, kimi.ai), `kimi-code` (Kimi Code mainland China, kimi.com), `xai-oauth`, `wafer-serverless`, `devin`, and the GitLab providers (`gitlab-duo`, `gitlab-duo-agent`) are normally reached through `/login` rather than an environment variable; the two Kimi Code providers additionally accept API-key auth via `KIMI_API_KEY` (`kimi-code`) or `KIMI_CODE_GLOBAL_API_KEY` (`kimi-code-global`). Interactive API-key logins exist too: `/login baseten`, `/login coreweave`, `/login modal`, `/login sakana`, `/login singularityapi-dev`, and `/login singularityapi-tech` prompt for a dashboard/API key (`coreweave` additionally requires `COREWEAVE_PROJECT` for the `OpenAI-Project` header). See [Environment variables](./environment-variables.md) for search-tool and configuration variables not listed here.
+### Vertex AI
 
-`/login kiro` signs in with AWS IAM Identity Center, a Builder ID, a `ksk_…` API key, or a Google or GitHub account. Google and GitHub use Kiro's device sign-in, which shows a link to `app.kiro.dev` and a one-time code, so it also works over SSH. See [Kiro](./kiro.md) for details.
+`google-vertex` bills your Google Cloud project. It needs credentials, a project, and a location:
 
-### `.env` discovery and precedence
+- Credentials: `GOOGLE_APPLICATION_CREDENTIALS`, `gcloud auth application-default login`, or a GCE or Cloud Run service account. `GOOGLE_CLOUD_API_KEY` replaces all three.
+- Project: `GOOGLE_CLOUD_PROJECT`. Location: `GOOGLE_CLOUD_LOCATION`.
 
-`omp` eagerly loads four `.env` files into the process environment before provider lookup. For each variable, the first **non-empty** source wins. Effective precedence, high to low:
+The catalog can list Vertex models before your credentials work, so verify with `omp models google-vertex`. Vertex also serves Claude models. Every accepted variable name is in [Environment variables](https://omp.sh/docs/env).
 
-1. Non-empty values already in the process environment.
-2. `<project>/.env`
-3. The active agent directory's `.env` (default: `~/.omp/agent/.env`).
-4. The active config root's `.env` (default: `~/.omp/.env`).
-5. `~/.env`
+## OpenAI
 
-Existing non-empty process values are not overwritten; empty values can be filled by a later file. A non-empty project value beats the agent, config-root, and home files. Named profiles use their own config root and agent directory. Bun may also preload project dotenv variants before this loader; values already present are treated as process values.
+| Route | Provider ID | Set up | Default model |
+|---|---|---|---|
+| ChatGPT subscription | `openai-codex` | `/login openai-codex` | `gpt-5.5` |
+| ChatGPT, headless sign-in | `openai-codex-device`, stored as `openai-codex` | `/login openai-codex-device` | `gpt-5.5` |
+| API key | `openai` | `OPENAI_API_KEY` | `gpt-5.5` |
+| Azure OpenAI | `azure` | `AZURE_OPENAI_API_KEY` and an endpoint | `gpt-5.5` |
 
-Project-local `.env` is the simplest way to make one repository use a project-specific gateway, key, or local endpoint:
+### ChatGPT subscription
 
-```dotenv
-# <project>/.env
-OPENROUTER_API_KEY=sk-or-...
-OLLAMA_BASE_URL=http://127.0.0.1:11434
+1. Run `/login` and choose **ChatGPT Plus/Pro (Codex Subscription)**, or run `/login openai-codex`.
+2. Sign in in the browser and pick the workspace.
+3. The browser returns to `localhost:1455`. OpenAI accepts only that address, so the port must be free; if it is taken, omp stops before opening the browser.
+
+On a remote machine, or when the browser callback fails, use the device sign-in: choose **ChatGPT Plus/Pro (Codex, headless/device)** or run `/login openai-codex-device`, open `https://auth.openai.com/codex/device`, and enter the code omp shows. It stores the same `openai-codex` account.
+
+Some models need a paid plan (not Free or Go), and `-spark` models need Pro. With several accounts, omp sends each model to an account whose plan allows it.
+
+**Several workspaces.** Each ChatGPT workspace is its own account. Run `/login openai-codex` again and pick another workspace; omp rotates to the next account when one reaches its limit. Spark models have their own meter, so using it up does not block other models.
+
+**Usage and limits**
+
+- When a plan limit is reached, omp says: **You have hit your ChatGPT usage limit (plus plan). Try again in ~N min.**
+- `/usage` and `omp usage` show the 5-hour and weekly windows, the Spark meter, and the spend cap where your workspace has one.
+- `omp usage reset` lists saved rate-limit resets for each account; `omp usage reset codex/<id>` spends one.
+- `/fast` and `/ultrafast` request OpenAI's faster service tiers where the model offers them; they use your plan allowance faster. If the account serving a turn refuses the tier, omp retries the turn at standard speed.
+
+`/logout openai-codex` removes the sign-in from this machine.
+
+### API key
+
+Export `OPENAI_API_KEY`; `openai` has no `/login` entry. `OPENAI_BASE_URL` overrides the base URL.
+
+### Azure OpenAI
+
+Set `AZURE_OPENAI_API_KEY` and an endpoint:
+
+- `AZURE_OPENAI_BASE_URL`, or `AZURE_OPENAI_RESOURCE_NAME`, which builds `https://<resource>.openai.azure.com/openai/v1`.
+- `AZURE_OPENAI_DEPLOYMENT_NAME_MAP`, such as `gpt-5.5=my-deployment`, when deployment names differ from model IDs.
+- `AZURE_OPENAI_API_VERSION` when you need a version other than `v1`.
+
+Without an endpoint, omp stops with **Azure OpenAI base URL is required.** Check the route with `omp models azure`.
+
+## Anthropic
+
+| Route | Provider ID | Set up |
+|---|---|---|
+| Claude subscription | `anthropic` | `/login anthropic` |
+| Claude subscription, 1-year token | `anthropic-long-lived`, stored as `anthropic` | `/login anthropic-long-lived` |
+| API key | `anthropic` | `ANTHROPIC_API_KEY` |
+| Microsoft Foundry | `anthropic` | `CLAUDE_CODE_USE_FOUNDRY=1`, `ANTHROPIC_FOUNDRY_API_KEY`, and `FOUNDRY_BASE_URL` |
+| Amazon Bedrock | `amazon-bedrock` | AWS credentials and region |
+| Vertex AI | `google-vertex` | Google Cloud credentials, as in the Google section |
+
+The default model on `anthropic` is `claude-opus-5-5`.
+
+### Claude subscription
+
+Use a Claude Pro, Max, Team, or Enterprise plan.
+
+1. Run `/login` and choose **Anthropic (Claude Pro/Max)**, or run `/login anthropic`.
+2. Approve access in the browser. If you belong to several organizations, pick one on the consent page.
+3. If the browser cannot reach this machine, paste the final redirect URL or the authorization code when omp asks.
+
+The browser returns to port 54545 on this machine; `PI_ANTHROPIC_OAUTH_CALLBACK_PORT` changes it.
+
+**Staying signed in.** Anthropic ends a subscription sign-in 30 days after you sign in, and refreshing does not extend it. `omp usage` warns during the last 7 days; then run `/login anthropic` again. For a sign-in that lasts a year, choose **Anthropic (Claude Pro/Max, 1-year token)** instead. It never refreshes, and it cannot upload files through Anthropic's Files API. Either login replaces the other.
+
+**Several accounts.** Each organization is its own account, so a Team seat and a personal Max plan on one email count as two. Run `/login anthropic` again and pick the other organization. omp spreads work across accounts by remaining allowance, and `/logout` lists each with its organization name.
+
+**Usage and limits**
+
+- `/usage` and `omp usage` show your plan, such as Max 20x, with the 5-hour, weekly, per-model weekly, and extra-usage meters.
+- `omp usage reset` lists saved rate-limit resets for each account; `omp usage reset <provider>/<id>` spends one.
+- `/slow on` keeps you working at low priority when your subscription hits its session limit and Anthropic offers it. Your weekly limit still applies, and responses may pause while waiting for spare capacity.
+- `/fast` turns on Anthropic's fast mode for supported Claude models. It does not apply on Bedrock or Vertex.
+
+`/logout anthropic` removes the sign-in from this machine.
+
+### API key
+
+Export `ANTHROPIC_API_KEY`. `/login anthropic` only does the subscription sign-in; it has no key prompt. `ANTHROPIC_OAUTH_TOKEN` takes a subscription token instead and wins over the API key. A stored subscription sign-in wins over both variables, and a key pinned in `models.yml` wins over the sign-in; see [Credentials & secrets](https://omp.sh/docs/secrets#which-credential-wins).
+
+### Microsoft Foundry
+
+Set `CLAUDE_CODE_USE_FOUNDRY=1`, put your Foundry key in `ANTHROPIC_FOUNDRY_API_KEY`, and point `FOUNDRY_BASE_URL` at your Foundry endpoint. For mutual TLS, set both `CLAUDE_CODE_CLIENT_CERT` and `CLAUDE_CODE_CLIENT_KEY`; `NODE_EXTRA_CA_CERTS` adds a CA. See [Environment variables](https://omp.sh/docs/env).
+
+## Connect other providers
+
+### Sign in with OAuth or a coding plan
+
+In a session, run `/login` to browse every login-capable provider. Vendors with multiple plans or regions share one menu entry (for example, **Kimi** holds Kimi Code Global, Kimi Code China, and Moonshot API). Or jump straight to one provider:
+
+```text
+/login kiro
 ```
 
-`.env` files use Node's `parseEnv` grammar, including comments, quoted/multiline values, and `export` prefixes. After parsing:
+From a shell, run `omp login` (or `omp login <provider>`). If a browser callback cannot reach a remote host, omp prompts you to paste the final redirect URL or code back as `/login <value>`. Run `/login <provider>` again to add additional accounts or workspaces; omp rotates across them automatically.
 
-- keys must match `[A-Za-z_][A-Za-z0-9_]*` — other names are dropped;
-- values containing a NUL byte are dropped;
-- an `OMP_`-prefixed key is mirrored to the matching `PI_` name, overriding a same-file `PI_` entry.
+Verify and select a model after signing in:
 
-## Built-in local engines
-
-Ollama, llama.cpp, and LM Studio are discovered automatically without needing a `models.yml` entry. Each uses a base URL that can be overridden by an environment variable:
-
-| Provider ID | Base URL (env override → default)                                                 | Notes                                        |
-| ----------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
-| `ollama`    | `OLLAMA_BASE_URL`, then `OLLAMA_HOST` (normalized), else `http://127.0.0.1:11434` | Keyless by default.                          |
-| `llama.cpp` | `LLAMA_CPP_BASE_URL`, else `http://127.0.0.1:8080`                                | Keyless unless authentication is configured. |
-| `lm-studio` | `LM_STUDIO_BASE_URL`, else `http://127.0.0.1:1234/v1`                             | Keyless by default.                          |
-
-Implicit Ollama and llama.cpp models use `openai-responses`; LM Studio uses `openai-completions`. On macOS arm64, `apple` also probes the in-process Apple Foundation Models bridge (`local://apple-foundation-models`). It offers `apple/on-device` only when the bridge reports the model usable; an ineligible device, disabled Apple Intelligence, or build without the bridge yields no models. Its on-device context can be too small for the standard prompt plus project instructions, so OMP does not auto-select it; use `--model apple/on-device` or `/model` to opt in.
-
-These implicit engines are **skipped** when:
-
-- a provider with the same ID is already configured in `models.yml` (your explicit config wins); or
-- the provider ID appears in the effective `disabledProviders` list.
-
-For installing and running these engines, see [Local models](./local-models.md).
-
-## Disabling model providers
-
-Use the `disabledProviders` setting to remove a provider's models from selection:
-
-```yaml
-# ~/.omp/agent/config.yml or <project>/.omp/config.yml
-disabledProviders:
-   - anthropic
-   - openai
-   - google
-   - groq
+```sh
+omp models kiro
+omp --model kiro/auto
 ```
 
-Provider IDs are matched exactly. Disable `ollama`, `llama.cpp`, or `lm-studio` to stop local discovery for that engine.
+Use `/logout` or `/logout <provider>` to remove a stored credential.
 
-`disabledProviders` applies uniformly to:
+### Use an API key
 
-- bundled catalog providers;
-- custom `models.yml` providers;
-- runtime-discovered provider models;
-- extension-registered providers;
-- implicit local engines.
+Export the provider's key before starting omp:
 
-Disabling a provider does not delete its stored credentials — re-enable it by removing its ID from the effective list.
-
-## Project-specific provider control
-
-Project settings live in `<project>/.omp/config.yml`. Use them when one repository must allow or hide a different provider set than your global default:
-
-```yaml
-# <project>/.omp/config.yml
-disabledProviders:
-   - openai
-   - openrouter
+```sh
+OPENROUTER_API_KEY=sk-or-... omp --model openrouter/openai/gpt-5.5
 ```
 
-Settings arrays are **replaced** wholesale by the higher-precedence layer, not merged or appended. If the global file disables three providers and the project file disables one, the project sees only the project list:
+Many key-based providers also appear in `/login` for guided key entry and validation. To avoid editing shell startup files, put keys in a `.env` file (`<project>/.env`, `~/.omp/agent/.env`, `~/.omp/.env`, or `~/.env`). Never commit a `.env` file with secrets.
 
-```yaml
-# ~/.omp/agent/config.yml
-disabledProviders:
-   - anthropic
-   - openai
-   - google
+When you have more than one credential for the same provider (for example both a `/login` session and an environment variable), omp follows a fixed precedence order. See [Credentials & secrets](https://omp.sh/docs/secrets#which-credential-wins) for the full precedence rules, `.env` loading order, and credential storage.
 
-# <project>/.omp/config.yml
-disabledProviders:
-   - groq
+### Use a local engine
+
+omp probes these local runtimes automatically with no login or config file:
+
+| Provider ID | Default endpoint | Override | Notes |
+|---|---|---|---|
+| `ollama` | `http://127.0.0.1:11434` | `OLLAMA_BASE_URL`, then `OLLAMA_HOST` | Keyless by default |
+| `llama.cpp` | `http://127.0.0.1:8080` | `LLAMA_CPP_BASE_URL` | Keyless unless the server requires auth |
+| `lm-studio` | `http://127.0.0.1:1234/v1` | `LM_STUDIO_BASE_URL` | Keyless by default |
+| `apple` | In-process on macOS arm64 | — | Offers `apple/on-device` when Apple Intelligence is enabled; opt in with `--model apple/on-device` or `/model` |
+
+Start the local engine and load a model first, then check what omp discovered:
+
+```sh
+omp models ollama
+omp --model ollama/<model-id>
 ```
 
-Effective result inside the project:
+`vllm` is also built in; configure or authenticate it if your server is not exposed as an unauthenticated local endpoint. Adding a provider with the same ID in `models.yml` replaces automatic discovery.
 
-```json
-["groq"]
-```
+### Add a custom endpoint
 
-The project array re-enables `anthropic`, `openai`, and `google` for sessions launched from that project. If you want a project to _add_ to the global set, repeat the global IDs in the project file. See [Settings](./settings.md) for the full precedence chain, including `--config` overlays and runtime overrides.
-
-## Path-scoped `disabledProviders`
-
-`disabledProviders` can mix plain string entries (apply everywhere) with path-scoped entries (apply only when the current working directory matches a configured path):
-
-```yaml
-disabledProviders:
-   - ollama
-   - path: ~/projects/sensitive
-     providers:
-        - anthropic
-        - openai
-   - paths:
-        - ~/work/client-a
-        - ~/work/client-b
-     values:
-        - openrouter
-```
-
-- Bare string entries always apply.
-- A scoped entry applies when the current working directory **is** the configured path or sits **under** it. `~` expands to the home directory.
-- Accepted path keys: `path`, `paths`, `pathPrefix`, `pathPrefixes`.
-- Accepted value keys: `providers`, `values`, `items`.
-
-For the example above:
-
-- `ollama` is disabled everywhere.
-- `anthropic` and `openai` are additionally disabled under `~/projects/sensitive`.
-- `openrouter` is additionally disabled under `~/work/client-a` and `~/work/client-b`.
-
-Path scopes are resolved **after** the settings merge. Because a higher-precedence layer replaces the whole array, a project-level `disabledProviders` array drops any scoped entries that only existed in the global array. `enabledModels` also supports this form. See [Settings](./settings.md) for details.
-
-## Provider IDs vs discovery provider IDs
-
-`disabledProviders` uses a **single shared ID namespace** that gates two different subsystems:
-
-- **Model providers** — the backends on this page (`anthropic`, `openai`, `ollama`, a custom `models.yml` ID, …). Disabling one removes its models from selection.
-- **Discovery providers** — sources of context files, MCP servers, commands, skills, hooks, tools, prompts, and settings. Disabling one stops that source from contributing capability items.
-
-| Entry type            | Examples                                                                      | Effect                                                          |
-| --------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Model provider ID     | `anthropic`, `openai`, `google`, `groq`, `openrouter`, `ollama`, `my-gateway` | Removes that provider's models from availability.               |
-| Discovery provider ID | `native`, `claude`, `codex`, `agents`, `opencode`                           | Stops that discovery source from contributing capability items. |
-
-Watch the related names. The Google Gemini **API** models use the model provider ID `google`; discovery provider IDs such as `claude` or `codex` name config sources, not model providers. Use discovery IDs only when you intend to disable an entire config source. See [Context files](./context-files.md) for the discovery-provider side.
-
-## Custom providers in `models.yml`
-
-Custom providers live in `~/.omp/agent/models.yml` under `providers:`. A provider ID defined there participates in the same selection, credential resolution, and `disabledProviders` rules as built-in providers.
-
-Minimal OpenAI-compatible provider:
+Add OpenAI-compatible, Anthropic-compatible, or self-hosted endpoints to `~/.omp/agent/models.yml`:
 
 ```yaml
 providers:
-   my-openai-compatible:
-      baseUrl: https://api.example.com/v1
-      api: openai-completions
-      apiKey: MY_OPENAI_COMPATIBLE_KEY # env-var-name or literal
-      models:
-         - id: fast-chat
-           name: Fast Chat
-           contextWindow: 128000
-           maxTokens: 8192
+  my-gateway:
+    baseUrl: https://gateway.example.com/v1
+    api: openai-completions
+    apiKey: MY_GATEWAY_API_KEY
+    models:
+      - id: fast-chat
+        name: Fast Chat
+        contextWindow: 128000
+        maxTokens: 8192
 ```
 
-### Zhipu BigModel account-balance keys
+`apiKey` reads an environment variable of that name first, falling back to literal text; prefix with `!` to run a shell command. Use `auth: none` for a keyless endpoint. See [Custom & local models](https://omp.sh/docs/custom-models) for wire APIs, dynamic discovery, headers, and model overrides.
 
-`/login zai` targets the global Z.AI Coding Plan endpoint, and `/login zhipu-coding-plan` targets the domestic Zhipu Coding Plan endpoint. Neither flow configures the general pay-as-you-go BigModel endpoint at `https://open.bigmodel.cn/api/paas/v4`.
+## Hide or restrict providers
 
-Use a custom provider for an API key issued from a standard BigModel account balance:
-
-```yaml
-providers:
-   bigmodel:
-      baseUrl: https://open.bigmodel.cn/api/paas/v4
-      api: openai-completions
-      apiKey: BIGMODEL_API_KEY
-      models:
-         - id: glm-4.6
-           name: GLM-4.6 (BigModel)
-```
-
-Set `BIGMODEL_API_KEY` to the `<id>.<secret>` key before starting `omp`, then select `bigmodel/glm-4.6`. The key does not use an `sk-` prefix.
-
-Keyless local provider (no credentials required):
-
-```yaml
-providers:
-   local-proxy:
-      baseUrl: http://127.0.0.1:4000/v1
-      api: openai-completions
-      auth: none
-      models:
-         - id: local-model
-           name: Local Model
-           contextWindow: 32768
-           maxTokens: 4096
-```
-
-Discovery-enabled provider (models fetched from the endpoint at runtime):
-
-```yaml
-providers:
-   team-proxy:
-      baseUrl: https://models.example.com/v1
-      apiKey: TEAM_PROXY_API_KEY
-      authHeader: true # send Authorization: Bearer <resolved key>
-      disableStrictTools: true
-      discovery:
-         type: proxy
-```
-
-For the full schema, all allowed `api` values, discovery `type`s, model overrides, and equivalence settings, see [Model and Provider Configuration](./models.md).
-
-To disable a custom provider, list its ID exactly:
+List provider IDs in `disabledProviders` in `~/.omp/agent/config.yml` or `<project>/.omp/config.yml` to hide all models from those providers without deleting their credentials:
 
 ```yaml
 disabledProviders:
-   - my-openai-compatible
-   - team-proxy
+  - ollama
+  - path: ~/work/client-a
+    providers:
+      - openrouter
 ```
+
+A project `disabledProviders` array replaces the global array wholesale rather than appending to it; repeat global entries in the project file if you want both.
+
+> **Note:** `disabledProviders` shares its ID list with config-discovery sources (`native`, `claude`, `codex`, `agents`, `opencode`). Disabling `claude` stops discovery of `.claude/` files rather than disabling Anthropic models (`anthropic`).
+
+Useful checks when inspecting available models:
+
+```sh
+omp models                 # all currently selectable models
+omp models find sonnet     # search by provider, model ID, or name
+omp models refresh         # force fresh online discovery
+```
+
+## Supported providers
+
+Run `omp models` after signing in for the live roster on your machine. Every built-in model provider ID is grouped below:
+
+| Category | Provider IDs | Typical setup |
+|---|---|---|
+| Major APIs | `anthropic`, `openai`, `google`, `deepseek`, `groq`, `mistral`, `openrouter`, `xai` | API key; `anthropic`, `google`, `mistral`, `openrouter`, `deepseek`, and `xai` also have `/login` flows |
+| Subscriptions and OAuth | `openai-codex`, `google-ai-ultra`, `antigravity-cli`, `github-copilot`, `cursor`, `kiro`, `devin`, `factory-droid`, `cline-pass`, `commandcode`, `firepass`, `kimi-code-global`, `kimi-code`, `muse-code`, `ollama-cloud`, `qwen-portal`, `xai-oauth` | `/login <provider>` (several also accept API keys; see caveats below) |
+| Coding and token plans | `aiand`, `alibaba-coding-plan`, `alibaba-token-plan`, `minimax-code`, `minimax-code-cn`, `umans`, `xiaomi`, `xiaomi-token-plan-ams`, `xiaomi-token-plan-cn`, `xiaomi-token-plan-sgp`, `zai`, `zhipu-coding-plan` | `/login <provider>` or the plan's environment variable |
+| Git-hosted assistants | `gitlab-duo`, `gitlab-duo-agent` | `/login <provider>` or `GITLAB_TOKEN` |
+| Hosted inference APIs | `abliteration`, `aimlapi`, `arkanecloud`, `baseten`, `cerebras`, `charm-hyper`, `chutes`, `coralbricks`, `coreweave`, `deepinfra`, `fireworks`, `gmi-cloud`, `helmcode`, `huggingface`, `inception`, `meta`, `minimax`, `modal`, `modular`, `moonshot`, `nanogpt`, `novita`, `nvidia`, `otari`, `qianfan`, `refuseless`, `sakana`, `sambanova`, `scaleway`, `siliconflow`, `siliconflow-cn`, `singularityapi-dev`, `singularityapi-tech`, `snowflake`, `stepfun`, `synthetic`, `together`, `venice`, `verda`, `wafer-serverless`, `yolo-auto` | Provider API key; most also support guided `/login <provider>` |
+| Decision (judge) providers | `cloudflare-workers-ai`, `liquid`, `nace`, `typesafe` | `/login <provider>` or API key; assign a model to the `judge` role |
+| Gateways and aggregators | `bifrost`, `cloudflare-ai-gateway`, `kilo`, `litellm`, `opencode-go`, `opencode-zen`, `vercel-ai-gateway`, `zenmux` | Gateway key plus any required base URL or account/gateway ID |
+| Cloud identity routes | `amazon-bedrock`, `bedrock-mantle`, `azure`, `google-vertex` | Cloud credentials plus region, project, or endpoint variables |
+| Local and on-device | `apple`, `llama.cpp`, `lm-studio`, `ollama`, `vllm` | Start the local runtime (or opt in to `apple/on-device` on macOS arm64) |
+
+Exact environment-variable names for every provider are listed in [Environment variables](https://omp.sh/docs/env).
+
+## Provider caveats
+
+| Provider or family | What to know |
+|---|---|
+| Kimi / Moonshot | Three separate routes with separate keys: `kimi-code-global` (Kimi Code global, `KIMI_CODE_GLOBAL_API_KEY` or device login), `kimi-code` (mainland China, `KIMI_API_KEY` or device login), and `moonshot` (Moonshot API, `MOONSHOT_API_KEY`). All three appear under **Kimi** in `/login`. |
+| Kiro | `/login kiro` supports AWS IAM Identity Center (including GovCloud), AWS Builder ID, Google/GitHub device sign-in (works over SSH), and `ksk_…` API keys (`KIRO_API_KEY`). Set `KIRO_API_REGION` if an API key cannot auto-resolve to one region. Models are discovered per account; default selector is `kiro/auto`. |
+| Devin | `/login` groups browser sign-in (`devin`), CLI credentials (`devin-cli`), and Windsurf Enterprise (`devin-windsurf`). Each organization counts as a separate account. |
+| Mistral | `MISTRAL_API_KEY` uses pay-as-you-go console credits. `/login mistral` runs browser sign-in and mints a key tied to your Mistral Vibe Code plan quota. |
+| xAI | `xai` is the paid API-key route (`XAI_API_KEY`). `xai-oauth` is the SuperGrok / X Premium+ account route (`XAI_OAUTH_TOKEN` or `/login xai-oauth`). |
+| GitHub Copilot | Uses GitHub's device flow. Enterprise users must authenticate against their Enterprise host; omp stores that host with the credential. |
+| GitLab Duo | `gitlab-duo` is the non-agentic route; `gitlab-duo-agent` is the Duo Agent route. Both accept `GITLAB_TOKEN`, with different catalogs and request paths. |
+| Z.AI / Zhipu | `/login zai` validates a global coding-plan key; `zai-coding-plan` stores its minted credential under `zai` (`zai/<model>`). `zhipu-coding-plan` is the domestic coding plan. For standard BigModel account-balance keys (`https://open.bigmodel.cn/api/paas/v4`), define a custom provider in `models.yml`. |
+| SingularityAPI | `singularityapi-dev` is the pay-as-you-go gateway (`SINGULARITYAPI_DEV_API_KEY`). `singularityapi-tech` is the reserved DeepSeek lanes gateway (`SINGULARITYAPI_TECH_API_KEY`) and returns `403` without an active reservation slot. Keys are not interchangeable. |
+| Amazon Bedrock | `amazon-bedrock` uses the AWS credential chain and region (or `AWS_BEARER_TOKEN_BEDROCK`). `bedrock-mantle` is a separate route accepting `AWS_BEARER_TOKEN_BEDROCK` or SigV4 credentials. |
+| Snowflake | `/login snowflake` uses browser OAuth with your account identifier. For environment auth, set both `SNOWFLAKE_PAT` and `SNOWFLAKE_ACCOUNT`. |
+| Cloudflare | `cloudflare-ai-gateway` requires gateway token, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_GATEWAY_ID` (`/login cloudflare-ai-gateway` stores all three). `cloudflare-workers-ai` serves Clef `judge` models and requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`. |
+| Factory Droid | Device-code sign-in only (`/login factory-droid`); no environment API key. |
+| ClinePass & Command Code | `/login cline-pass` (`CLINE_API_KEY`) discovers free and subscription models and reports quota windows in `/usage`. `/login commandcode` (`COMMAND_CODE_API_KEY`) routes Claude, GPT, and other models to their matching wire endpoints automatically. |
+| Local engines | Automatic discovery is skipped if the same provider ID is configured in `models.yml` or listed in `disabledProviders`. `apple/on-device` is never auto-selected because its context window is smaller than the full default prompt. |
 
 ## Troubleshooting
 
-**A provider's models are not selectable.** Confirm the provider has credentials (`/login <provider>`, an exported environment variable, or a `models.yml` `apiKey`) and that its ID is not in the effective `disabledProviders` list. Remember the rule: not disabled **and** (keyless **or** has credentials). A local engine must respond to populate discovery initially; cached catalog rows may remain visible later, but inference still needs the engine. Apple availability is checked through its in-process bridge.
+| Symptom | Fix |
+|---|---|
+| Provider is locked or missing from `omp models` | Verify credentials in `/login` and check `omp config get disabledProviders`. A disabled provider stays hidden even with valid auth. |
+| Sign-in succeeded but models are missing or stale | Run `omp models refresh`, then run `omp models <provider>`. Dynamic catalogs vary by plan, workspace, and region. |
+| The wrong key or account is used | Check [credential precedence](https://omp.sh/docs/secrets#which-credential-wins): a `models.yml` key or stored `/login` account beats an environment variable. Use `/logout <provider>` to remove stored accounts. |
+| `Kiro API key did not resolve to one region` | Export `KIRO_API_REGION` (for example `us-east-1`), then run `/login kiro` and pick **API key**. |
+| Local engine returns no models | Confirm the server is listening on the expected URL (`OLLAMA_BASE_URL`, `LLAMA_CPP_BASE_URL`, or `LM_STUDIO_BASE_URL`), load at least one model, and run `omp models refresh`. |
+| Custom provider in `models.yml` does not load | Run `omp models` to see validation errors. A custom provider with `models` needs `baseUrl`, an `api` value, and `apiKey` (or `auth: none`). |
 
-**The wrong key is being used (a stale key from `.env`).** Resolution favors runtime `--api-key`, then a `models.yml` config key, stored OAuth, a key saved by `/login`, extension config fallbacks, environment or `.env`, and other stored API keys. A non-empty process environment variable also beats every `.env` file, and a non-empty `<project>/.env` value beats `~/.env`. If an unexpected key wins, check for an exported shell variable and the four `.env` files in precedence order, and clear the one that should not apply.
+## Related
 
-**A provider still appears even though I disabled it.** `disabledProviders` arrays are replaced, not merged: a project `<project>/.omp/config.yml` array fully overrides the global one. Verify the _effective_ list for the directory you are in (path-scoped entries only apply at or under their configured path), and confirm the ID is spelled exactly. Use `omp config get disabledProviders` to inspect the merged value (see [Settings](./settings.md)).
-
-**A discovery provider name had no effect on models (or vice-versa).** The ID namespace is shared. `codex`, `claude`, `native`, and `agents` are discovery-source IDs; the Google model backend is `google`. Make sure you are disabling the right kind of provider.
-
-**A custom `models.yml` provider does not load.** A YAML or schema error makes the registry skip the custom file. Validate the file with `omp models` (use `omp models find <substr>` to scope it to one provider). A provider with custom `models` needs `baseUrl`, authentication (`apiKey`, unless `auth: none` or `auth: oauth`), and `api` at provider level or on every model. A provider with no models is also valid when it defines at least one supported override (`baseUrl`, `headers`, `apiKey`, `auth: none`, `compat`, `disableStrictTools`, `guardrailIdentifier`, `requestMetadata`, `remoteCompaction`, `modelOverrides`, or `discovery`). Discovery providers may omit `models`, but need provider-level `api` unless `discovery.type` is `proxy`. An explicit `ollama`, `lm-studio`, or `llama.cpp` entry intentionally replaces built-in discovery for that ID. See [Model and Provider Configuration](./models.md).
+- [Models & roles](https://omp.sh/docs/roles): assign models to roles, set thinking effort, save presets, and configure fallback chains.
+- [Credentials & secrets](https://omp.sh/docs/secrets): credential precedence, `.env` loading, encrypted storage, and auth brokers.
+- [Custom & local models](https://omp.sh/docs/custom-models): configure `models.yml` providers, wire APIs, and local engines.
+- [Environment variables](https://omp.sh/docs/env): complete list of provider API-key and endpoint environment variables.

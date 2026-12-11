@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Hermes Middleware](#hermes-middleware)
+# Hermes Middleware
 
 Hermes middleware is the behavior-changing companion to observer hooks.
 Observer hooks report what happened. Middleware can change what happens by
@@ -24,7 +24,7 @@ With middleware enabled, plugins can:
 - Wrap the actual tool execution callback while preserving Hermes guardrails,
   approval, post-tool hooks, and tool-result transformation.
 
-## [Contract](#contract)
+## Contract
 
 Plugins register middleware from `register(ctx)`:
 
@@ -87,9 +87,9 @@ WARNING — the message lists the fields it does provide — and identical repea
 to DEBUG, so a mis-declared middleware cannot flood the log; a plugin reload
 resets the report.
 
-## [Execution Order](#execution-order)
+## Execution Order
 
-### [LLM Calls](#llm-calls)
+### LLM Calls
 
 For each provider request, Hermes applies middleware in this order:
 
@@ -104,7 +104,7 @@ Responses API `input`, model settings, tool definitions, stream options, and
 provider-specific options. Execution middleware receives the same effective
 request plus `next_call`.
 
-### [Tool Calls](#tool-calls)
+### Tool Calls
 
 For each tool call, Hermes applies middleware in this order:
 
@@ -121,7 +121,7 @@ For each tool call, Hermes applies middleware in this order:
 Tool request middleware runs before approval checks. Use it carefully: a
 rewritten path, command, or URL is the value downstream policy will evaluate.
 
-## [Enablement](#enablement)
+## Enablement
 
 Middleware only runs for enabled plugins. For a bundled plugin:
 
@@ -151,12 +151,12 @@ python hermes plugins enable <plugin-name>
 python hermes chat --query 'Reply exactly ok'
 ```
 
-## [Generic Plugin Examples](#generic-plugin-examples)
+## Generic Plugin Examples
 
 The examples below are intentionally small. They show the middleware contract
 shape without depending on NeMo Relay.
 
-### [LLM Request Middleware](#llm-request-middleware)
+### LLM Request Middleware
 
 This plugin tags provider requests and records a middleware trace entry:
 
@@ -179,7 +179,7 @@ def tag_llm_request(**kwargs):
 The effective request is passed to `pre_api_request`, provider execution, and
 `post_api_request`.
 
-### [Tool Request Middleware](#tool-request-middleware)
+### Tool Request Middleware
 
 This plugin constrains `terminal` calls to a known working directory:
 
@@ -204,7 +204,7 @@ def normalize_terminal_workdir(**kwargs):
 Because this runs before hooks and approvals, downstream telemetry and policy
 observe the rewritten `workdir`.
 
-### [LLM Execution Middleware](#llm-execution-middleware)
+### LLM Execution Middleware
 
 This plugin wraps the provider call and preserves the raw provider response:
 
@@ -226,7 +226,7 @@ Return the same response shape Hermes expects from the provider adapter. Do not
 wrap the response in a plugin-specific envelope unless the rest of the runtime
 expects that envelope.
 
-### [Tool Execution Middleware](#tool-execution-middleware)
+### Tool Execution Middleware
 
 This plugin wraps tool execution while preserving the tool result:
 
@@ -249,7 +249,7 @@ and system configuration, or through an explicit `plugins.toml` selected with
 `HERMES_NEMO_RELAY_PLUGINS_TOML`; see
 [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
 
-## [Safety Notes](#safety-notes)
+## Safety Notes
 
 - Middleware should be deterministic for the same input unless it is explicitly
   routing to a dynamic external system.

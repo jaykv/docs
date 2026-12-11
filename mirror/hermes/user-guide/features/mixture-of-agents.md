@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Mixture of Agents](#mixture-of-agents)
+# Mixture of Agents
 
 Mixture of Agents is a virtual model provider. Each named MoA preset appears as a selectable model under the `moa` provider.
 
@@ -14,7 +14,7 @@ The **aggregator is billed for the whole run**: it runs every step of the tool l
 
 Use MoA when a hard task benefits from multiple model perspectives but still needs Hermes' normal agent loop: tool calls, follow-up iterations, interrupts, transcript persistence, and the same session context as any other message.
 
-## [Select a MoA preset as your model](#select-a-moa-preset-as-your-model)
+## Select a MoA preset as your model
 
 You can select a preset through the normal model picker surfaces:
 
@@ -31,7 +31,7 @@ MoA presets are selectable on **every Hermes surface**, because MoA is a normal 
 
 Configured presets therefore show up wherever you would pick any other model.
 
-## [Slash command shortcut](#slash-command-shortcut)
+## Slash command shortcut
 
 `/moa` is one-shot convenience sugar. It runs a single prompt through the **default** MoA preset, then restores whatever model you were on:
 
@@ -49,7 +49,7 @@ Bare `/moa` (no prompt) just prints usage.
 
 To **switch** to a MoA preset for the rest of the session, select it from the model picker — MoA presets appear under a `Mixture of Agents` provider in every model-selection surface (see above). `/moa` is deliberately not a model switch, so a normal prompt can never accidentally change your model.
 
-## [How it works in the agent loop](#how-it-works-in-the-agent-loop)
+## How it works in the agent loop
 
 For each main model call when provider `moa` is selected, Hermes:
 
@@ -63,7 +63,7 @@ For each main model call when provider `moa` is selected, Hermes:
 
 Because MoA is selected through the normal model system, it composes automatically with `/goal`, gateway sessions, TUI sessions, and Desktop chat.
 
-## [Configure presets](#configure-presets)
+## Configure presets
 
 You can configure named MoA presets from:
 
@@ -106,14 +106,14 @@ The Codex advisor was `gpt-5.5` until Codex with ChatGPT sign-in retired it. A s
 naming `openai-codex:gpt-5.5` moves to `gpt-6.1-sol` on the next config migration (`hermes update`
 or `hermes config migrate`); other slots are left as they are.
 
-### [Advisor output](#advisor-output)
+### Advisor output
 
 MoA uses provider-owned output limits. Preset and per-slot output-token cap
 settings are no longer supported. Provider defaults vary; omission does not
 always mean the model maximum. Native protocols that require an output limit
 receive an internal value from Hermes.
 
-### [Advisor cadence with `fanout`](#advisor-cadence-with-fanout)
+### Advisor cadence with `fanout`
 
 By default the advisors run **once per user turn** (`fanout: user_turn`) —
 they synthesize plan-level advice on the first message of the turn, then the
@@ -156,7 +156,7 @@ now `user_turn` — the cheapest, lowest-impact cadence — until per-mode
 benchmarks justify a costlier default. Presets that want per-step advising
 back set `fanout: per_iteration` explicitly.
 
-### [Privacy filter for advisor outputs](#privacy-filter-for-advisor-outputs)
+### Privacy filter for advisor outputs
 
 Advisor outputs can echo sensitive data from the conversation — emails,
 formatted phone numbers, API keys, JWTs — into the reference blocks shown in
@@ -182,7 +182,7 @@ deliberately conservative for code-review-style advice: bare digit runs, line
 numbers, timestamps, git SHAs, and IP addresses are never touched — only
 delimited phone formats like `(555) 123-4567` or `555-123-4567` match.
 
-### [Per-slot reasoning effort](#per-slot-reasoning-effort)
+### Per-slot reasoning effort
 
 Reference and aggregator slots may also set `reasoning_effort`. Use this when
 you want the same model to contribute at different depths, or when the
@@ -211,7 +211,7 @@ moa:
 
 Omit `reasoning_effort` to use the provider/Hermes default for that slot.
 
-## [Terminal preset management](#terminal-preset-management)
+## Terminal preset management
 
 ```
 hermes moa list
@@ -226,7 +226,7 @@ hermes moa delete review
 Aggregator is on nous; the whole tool loop will be billed there, not to openai-codex.
 ```
 
-## [Benchmarks](#benchmarks)
+## Benchmarks
 
 On HermesBench, a two-model MoA preset — `claude-opus-4.8` aggregating over a `gpt-5.5` reference — outscores either model run on its own:
 
@@ -238,7 +238,7 @@ On HermesBench, a two-model MoA preset — `claude-opus-4.8` aggregating over a 
 
 The MoA configuration beats its strongest component (opus-4.8) by ~6 points, confirming that aggregating a second perspective lifts quality on hard tasks rather than just averaging the two.
 
-## [Prompt caching](#prompt-caching)
+## Prompt caching
 
 MoA is built so the **main conversation's prompt cache is never broken**. Selecting a MoA preset is a normal model selection: it does not mutate past context, swap toolsets, or rebuild the system prompt mid-conversation. Your conversation history, system prompt, and tool schema stay byte-stable, so the cached prefix every other model relies on is preserved exactly as it would be for a plain model. Switching to or away from a MoA preset costs the same cache invalidation as any other `/model` switch — no more.
 
@@ -251,7 +251,7 @@ Both internal call types cache normally:
 
 So MoA does not sacrifice prompt caching on either call type. Its only real cost is the extra reference calls (once per user turn with the default `fanout`) — you pay for multiple model perspectives, not for broken caches. The long-lived conversation prefix shared with the rest of Hermes is fully intact.
 
-## [Notes](#notes)
+## Notes
 
 - MoA is no longer listed under `hermes tools`; there is no `moa` toolset to enable.
 - Setting `enabled: false` on a preset disables the reference fan-out for that preset: the aggregator acts alone, exactly as if you selected it as a plain model. This is the per-preset off switch surfaced in the dashboard and desktop settings.

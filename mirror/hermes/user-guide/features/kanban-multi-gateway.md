@@ -2,7 +2,7 @@
 
 FeaturesAutomation
 
-# [Multi-gateway deployment](#multi-gateway-deployment)
+# Multi-gateway deployment
 
 Hermes supports multiple gateway processes running concurrently — one per agent
 (default, writer, admin, coder, researcher). Each gateway opens its own connection
@@ -15,7 +15,7 @@ so the controller inspects the existing card and current run; `notify` remains
 passive-only and `wake` remains wake-only. Review feedback never creates,
 unblocks, requeues, or otherwise mutates a task.
 
-## [Single-dispatcher posture](#single-dispatcher-posture)
+## Single-dispatcher posture
 
 Only one gateway owns the kanban dispatcher. The owning gateway keeps
 `kanban.dispatch_in_gateway: true` (the default); every other gateway sets it
@@ -27,7 +27,7 @@ each gateway polls only subscriptions for agents whose platform adapters it
 hosts. The atomic event claim prevents duplicate delivery across watcher
 processes.
 
-## [Configuration](#configuration)
+## Configuration
 
 On the dispatch-owning gateway (typically the `default` agent), no change is
 needed. On every other agent's gateway, add to `~/.hermes/config.yaml`:
@@ -39,7 +39,7 @@ kanban:
 
 Or set the env var: `HERMES_KANBAN_DISPATCH_IN_GATEWAY=false`
 
-## [What each gateway does](#what-each-gateway-does)
+## What each gateway does
 
 | Gateway role | dispatch\_in\_gateway | Opens subscribed board DBs? | Dispatcher | Notifier |
 | --- | --- | --- | --- | --- |

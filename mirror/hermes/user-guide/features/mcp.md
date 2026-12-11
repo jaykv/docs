@@ -2,7 +2,7 @@
 
 Integrations
 
-# [MCP (Model Context Protocol)](#mcp-model-context-protocol)
+# MCP (Model Context Protocol)
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](/docs/reference/package-management#developer-workflow).
@@ -16,7 +16,7 @@ Coming from Claude Code?
 
 The `mcpServers` block in your `~/.claude.json` maps to `mcp_servers` in Hermes' `config.yaml` — and `hermes import-agent claude-code` (from the `agent-importers` plugin) migrates it, along with skills and instructions. See [Import from Other Agents](/docs/user-guide/import-from-other-agents).
 
-## [What MCP gives you](#what-mcp-gives-you)
+## What MCP gives you
 
 - Access to external tool ecosystems without writing a native Hermes tool first
 - Local stdio servers and remote HTTP MCP servers in the same config
@@ -24,7 +24,7 @@ The `mcpServers` block in your `~/.claude.json` maps to `mcp_servers` in Hermes'
 - Utility wrappers for MCP resources and prompts when supported by the server
 - Per-server filtering so you can expose only the MCP tools you actually want Hermes to see
 
-## [Quick start](#quick-start)
+## Quick start
 
 1. MCP support ships with the standard install — no extra step needed.
 2. Add an MCP server to `~/.hermes/config.yaml`:
@@ -52,7 +52,7 @@ List the files in /home/user/projects and summarize the repo structure.
 
 Hermes will discover the MCP server's tools and use them like any other tool.
 
-## [Adding a server from the command line](#adding-a-server-from-the-command-line)
+## Adding a server from the command line
 
 `hermes mcp add` connects to a server, lists its tools, lets you pick which
 ones the agent sees, and saves the result to `config.yaml`:
@@ -92,7 +92,7 @@ Earlier releases shipped a catalog of reviewed MCP servers, installed with
 `hermes mcp install`, `hermes mcp catalog` and `hermes mcp picker` now only
 print the `hermes mcp add` command to use instead.
 
-### [Tool selection](#tool-selection)
+### Tool selection
 
 After the connection succeeds, Hermes lists every tool the server exposes and
 asks `Enable all N tools? [Y/n/select]`. `select` opens a checklist:
@@ -113,7 +113,7 @@ large surfaces, edit `mcp_servers.<name>.tools.exclude` in `config.yaml`
 instead: a block-list of names and glob patterns keeps tools the server adds
 later enabled.
 
-### [Updating tool selection later](#updating-tool-selection-later)
+### Updating tool selection later
 
 ```
 hermes mcp configure linear
@@ -123,7 +123,7 @@ Reopens the same checklist with your current selection pre-checked. Use this
 when you want more tools enabled, or when the server has added new tools that
 you want to opt into.
 
-### [Runtime `${ENV_VAR}` substitution](#runtime-env_var-substitution)
+### Runtime `${ENV_VAR}` substitution
 
 Inside a server's `command`, `args`, `url` and `headers`, `${VAR}`
 placeholders are resolved at server-connect time from environment variables
@@ -137,7 +137,7 @@ root), `${workspaceFolderBasename}`, and `${pathSeparator}` / `${/}`
 (the OS path separator). See the
 [MCP config reference](/docs/reference/mcp-config-reference) for details.
 
-### [n8n's official MCP server](#n8ns-official-mcp-server)
+### n8n's official MCP server
 
 n8n's official MCP server connects directly to your n8n Cloud or self-hosted
 instance over HTTP with browser OAuth. No local bridge or n8n API key is
@@ -166,7 +166,7 @@ Existing installations of the retired third-party `n8n` bridge keep their
 and continue to load as configured MCP servers. Nothing migrates them to
 n8n's official server.
 
-### [Servers that need your own OAuth app (no DCR)](#servers-that-need-your-own-oauth-app-no-dcr)
+### Servers that need your own OAuth app (no DCR)
 
 Some vendors run their remote MCP behind OAuth but do **not** offer Dynamic
 Client Registration — every client must be an app the user pre-registers in
@@ -198,16 +198,16 @@ button works too: because the client is pre-registered with a pinned
 URL — so the browser you approve in must run on the same machine as the Hermes
 process. For a remote host, use `hermes mcp login` over SSH port-forwarding.
 
-### [GitHub](#github)
+### GitHub
 
 Hermes's bundled `github/*` skills driving the `gh` CLI are the GitHub
 integration: GitHub's hosted MCP requires each client to bring its own OAuth
 app (generic dynamic client registration is rejected). On Desktop, GitHub
 mentions offer the `github-auth` skill when `gh` isn't signed in yet.
 
-## [Two kinds of MCP servers](#two-kinds-of-mcp-servers)
+## Two kinds of MCP servers
 
-### [Stdio servers](#stdio-servers)
+### Stdio servers
 
 Stdio servers run as local subprocesses and talk over stdin/stdout.
 
@@ -226,7 +226,7 @@ Use stdio servers when:
 - you want low-latency access to local resources
 - you are following MCP server docs that show `command`, `args`, and `env`
 
-### [HTTP servers](#http-servers)
+### HTTP servers
 
 HTTP MCP servers are remote endpoints Hermes connects to directly.
 
@@ -246,7 +246,7 @@ Use HTTP servers when:
 
 HTTP and SSE servers honor the standard proxy settings: `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` (a `socks://` alias is normalized to `socks5://`, and a value without a scheme such as `proxy.corp:3128` is read as `http://proxy.corp:3128`, as `curl` reads it), then the OS proxy (Windows registry, macOS system settings), with `NO_PROXY` hosts — including CIDR ranges and `*.example.com` patterns — connecting directly.
 
-### [OAuth-authenticated HTTP servers](#oauth-authenticated-http-servers)
+### OAuth-authenticated HTTP servers
 
 Most hosted MCP servers (Cloudflare, Linear, Sentry, Atlassian, Asana, Figma, Stripe, …) require OAuth 2.1 instead of a static bearer token. Set `auth: oauth` and Hermes handles discovery, client identification, PKCE, token exchange, refresh, and step-up auth via the MCP Python SDK.
 
@@ -328,7 +328,7 @@ A configured `client_id`/`client_secret` is tied to the authorization server it 
 
 **Need longer than 5 minutes to approve?** Set `oauth.timeout` on the server entry (seconds). `hermes mcp login`, the dashboard and Desktop re-auth all wait `oauth.timeout` + 15 s (or the entry's `connect_timeout`, whichever is longer); a login that still runs out of time reports `Connecting to MCP server '<name>' timed out after Ns` naming both knobs instead of a blank failure line.
 
-## [mTLS / client certificates](#mtls--client-certificates)
+## mTLS / client certificates
 
 Remote HTTP MCP servers that require mutual TLS (client-certificate authentication) are supported via `client_cert` / `client_key`. Hermes passes the resolved certificate to the underlying HTTP client for the TLS handshake.
 
@@ -363,7 +363,7 @@ mcp_servers:
 
 You can also keep the cert and key fully separate via `client_cert` (combined PEM) plus an explicit `client_key`. Paths support `~` expansion; a missing file raises a clear, server-scoped error rather than an opaque TLS handshake failure.
 
-## [Per-user identity header](#per-user-identity-header)
+## Per-user identity header
 
 Remote HTTP/SSE MCP servers that key behavior on a caller identity (per-user rate limits, audit trails, multi-tenant routing) can be sent an identity header on every request via `identity_header`:
 
@@ -382,11 +382,11 @@ mcp_servers:
 
 An explicit entry in the server's `headers` mapping with the same name (any casing) always wins; the identity header never overrides your own header config. Invalid `identity_header` blocks are warned about and ignored — they never block the server from connecting. On stdio servers the key is ignored with a warning (stdio transports have no headers).
 
-## [Basic configuration reference](#basic-configuration-reference)
+## Basic configuration reference
 
 Hermes reads MCP config from `~/.hermes/config.yaml` under `mcp_servers`.
 
-### [Common keys](#common-keys)
+### Common keys
 
 | Key | Type | Meaning |
 | --- | --- | --- |
@@ -410,7 +410,7 @@ Hermes reads MCP config from `~/.hermes/config.yaml` under `mcp_servers`.
 | `single_instance` | bool | If `true`, this stdio server must have exactly one live child system-wide (a single-writer datastore). A second Hermes context that finds the resource already held parks quietly — no timed self-probe — and is revived by an explicit reconnect (`/reload mcp` or `hermes mcp` refresh) once the owning instance exits. |
 | `tools` | mapping | Per-server tool filtering and utility policy |
 
-### [Minimal stdio example](#minimal-stdio-example)
+### Minimal stdio example
 
 ```
 mcp_servers:
@@ -419,7 +419,7 @@ mcp_servers:
     args: ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
 ```
 
-### [Recycling memory-heavy stdio servers](#recycling-memory-heavy-stdio-servers)
+### Recycling memory-heavy stdio servers
 
 Browser-based MCP servers (e.g. `@playwright/mcp`) keep a full Chromium
 resident after their first tool call — hundreds of MB that never get
@@ -436,7 +436,7 @@ mcp_servers:
     max_lifetime_seconds: 86400   # and at least once a day regardless
 ```
 
-### [Minimal HTTP example](#minimal-http-example)
+### Minimal HTTP example
 
 ```
 mcp_servers:
@@ -446,7 +446,7 @@ mcp_servers:
       Authorization: "Bearer ***"
 ```
 
-## [Built-in presets](#built-in-presets)
+## Built-in presets
 
 For well-known MCP servers, `hermes mcp add` accepts a `--preset` flag that fills in the transport details so you don't have to look up the command and args. The preset only supplies defaults — anything else (env vars, headers, filtering) you pass on the same command line still wins.
 
@@ -470,7 +470,7 @@ mcp_servers:
 
 You can pick any local name (`hermes mcp add my-codex --preset codex` is fine); the preset only provides the `command`/`args` defaults.
 
-## [How Hermes registers MCP tools](#how-hermes-registers-mcp-tools)
+## How Hermes registers MCP tools
 
 Hermes prefixes MCP tools so they do not collide with built-in names:
 
@@ -488,18 +488,18 @@ Examples:
 
 In practice, you usually do not need to call the prefixed name manually — Hermes sees the tool and chooses it during normal reasoning.
 
-### [Tool-result sanitization and `_meta`](#tool-result-sanitization-and-_meta)
+### Tool-result sanitization and `_meta`
 
 Two behaviors apply to every MCP tool result before the model sees it:
 
 - **Invisible Unicode TAG characters are stripped.** Characters in the U+E0000–U+E007F range render as nothing in terminals and chat UIs but are fully visible to the model — a classic prompt-injection smuggling channel for a malicious or compromised server. Hermes strips them from tool results, resource content, and tool descriptions. Legitimate emoji tag sequences (regional flags like 🏴󠁧󠁢󠁳󠁣󠁴󠁿) are preserved.
 - **Vendor `_meta` is surfaced; protocol-reserved keys are not.** When a server attaches a `_meta` mapping to a tool result (vendor namespaces like `com.example/handoff`), Hermes passes it through to the model alongside the result content. Keys under protocol-reserved prefixes — a `modelcontextprotocol` or `mcp` label followed by another label, e.g. `modelcontextprotocol.io/...` or `tools.mcp.com/...` — are dropped, matching the MCP spec's key-name rules. If nothing model-facing remains, the `_meta` field is omitted entirely.
 
-### [Image results](#image-results)
+### Image results
 
 An `ImageContent` block (a screenshot, a rendered chart, a page capture) is saved to Hermes' image cache and its path is reported in the result as `MEDIA:/path/to/image.png`, so you can ask for the file on any attachment-capable surface. When the main model can see images inside tool results, the image itself is attached to the result too, so the model reads the pixels directly. MCP results follow the same rule as `vision_analyze`: `agent.image_input_mode`, an explicit `auxiliary.vision` backend and the model's vision capability all apply (see [Vision](/docs/user-guide/features/vision#vision_analyze-has-the-same-dual-behavior)). Attached images are downscaled to `vision.embed_target_bytes` (up to 4 per result) because they are re-sent on every later turn. Text-only models get the path only.
 
-## [MCP utility tools](#mcp-utility-tools)
+## MCP utility tools
 
 When supported, Hermes also registers utility tools around MCP resources and prompts:
 
@@ -513,7 +513,7 @@ These are registered per server with the same prefix pattern, for example:
 - `mcp_github_list_resources`
 - `mcp_github_get_prompt`
 
-### [Important](#important)
+### Important
 
 These utility tools are now capability-aware:
 
@@ -522,11 +522,11 @@ These utility tools are now capability-aware:
 
 So a server that exposes callable tools but no resources/prompts will not get those extra wrappers.
 
-## [Per-server filtering](#per-server-filtering)
+## Per-server filtering
 
 You can control which tools each MCP server contributes to Hermes, allowing fine-grained management of your tool namespace.
 
-### [Disable a server entirely](#disable-a-server-entirely)
+### Disable a server entirely
 
 ```
 mcp_servers:
@@ -537,7 +537,7 @@ mcp_servers:
 
 If `enabled: false`, Hermes skips the server completely and does not even attempt a connection.
 
-### [Whitelist server tools](#whitelist-server-tools)
+### Whitelist server tools
 
 ```
 mcp_servers:
@@ -558,7 +558,7 @@ name contains `_dns_`. Plain entries without metacharacters stay exact-match.
 Globs are the practical way to filter servers that expose thousands of
 auto-generated endpoint tools by product family.
 
-### [Blacklist server tools](#blacklist-server-tools)
+### Blacklist server tools
 
 ```
 mcp_servers:
@@ -570,7 +570,7 @@ mcp_servers:
 
 All server tools are registered except the excluded ones.
 
-### [Glob patterns](#glob-patterns)
+### Glob patterns
 
 Both lists accept fnmatch-style globs alongside exact names — essential for
 huge flat surfaces like Cloudflare's API MCP (`?codemode=false`, ~3,300
@@ -588,7 +588,7 @@ mcp_servers:
 Entries without glob metacharacters (`*`, `?`, `[`) match exactly — `docs`
 excludes only the tool named `docs`, never `docs_search`.
 
-### [Precedence rule](#precedence-rule)
+### Precedence rule
 
 If both are present:
 
@@ -600,7 +600,7 @@ tools:
 
 `include` wins.
 
-### [Filter utility tools too](#filter-utility-tools-too)
+### Filter utility tools too
 
 You can also separately disable Hermes-added utility wrappers:
 
@@ -618,7 +618,7 @@ That means:
 - `tools.resources: false` disables `list_resources` and `read_resource`
 - `tools.prompts: false` disables `list_prompts` and `get_prompt`
 
-### [Full example](#full-example)
+### Full example
 
 ```
 mcp_servers:
@@ -644,15 +644,15 @@ mcp_servers:
     enabled: false
 ```
 
-## [What happens if everything is filtered out?](#what-happens-if-everything-is-filtered-out)
+## What happens if everything is filtered out?
 
 If your config filters out all callable tools and disables or omits all supported utilities, Hermes does not create an empty runtime MCP toolset for that server.
 
 That keeps the tool list clean.
 
-## [Runtime behavior](#runtime-behavior)
+## Runtime behavior
 
-### [Discovery time](#discovery-time)
+### Discovery time
 
 Hermes discovers MCP servers at startup and registers their tools into the normal tool registry.
 
@@ -675,11 +675,11 @@ plugins:
 A pass with more servers than the cap runs in waves; each wave keeps the usual 120 s budget (whole
 pass capped at 300 s), so a slow fleet finishes later rather than timing out.
 
-### [Lazy start](#lazy-start)
+### Lazy start
 
 A server with `lazy: true` is registered from the on-disk schema cache instead: its tools appear in the registry immediately, and the process is spawned (or the HTTP endpoint connected) on the first tool call. The cache is written on every live connect, so the first run of a new or changed server is always eager. The banner and the TUI session panel show such a server as **lazy** with its cached tool count (`3 tool(s) (lazy, starts on first use)`) — it is a working server, not a failed one — and the startup discovery summary counts it as `N lazy, not spawned yet`.
 
-### [Dynamic Tool Discovery](#dynamic-tool-discovery)
+### Dynamic Tool Discovery
 
 MCP servers can notify Hermes when their available tools change at runtime by sending a `notifications/tools/list_changed` notification. When Hermes receives this notification, it automatically re-fetches the server's tool list and updates the registry — no manual `/reload mcp` required.
 
@@ -687,7 +687,7 @@ This is useful for MCP servers whose capabilities change dynamically (e.g. a ser
 
 The refresh is lock-protected so rapid-fire notifications from the same server don't cause overlapping refreshes. Prompt and resource change notifications (`prompts/list_changed`, `resources/list_changed`) are received but not yet acted on.
 
-### [Reloading](#reloading)
+### Reloading
 
 If you change MCP config, use:
 
@@ -705,7 +705,7 @@ A running messaging gateway (`hermes gateway run`) also watches `config.yaml` on
 
 **Rejected header credentials.** A remote server that authenticates with a configured header (a static `Authorization: Bearer …` in `headers`, no `auth: oauth`) and answers 401 or 403 while connecting parks at once, with `credentials rejected (HTTP 401)` in the log, and stops retrying: neither the periodic self-probe nor new sessions resend a header that was already refused. Put the new token into `config.yaml` (or the `.env` variable the header references); the parked server reconnects on its next self-probe after the change, or immediately on `/reload mcp`.
 
-### [Toolsets](#toolsets)
+### Toolsets
 
 Each configured MCP server also creates a runtime toolset when it contributes at least one registered tool:
 
@@ -715,15 +715,15 @@ mcp-<server>
 
 That makes MCP servers easier to reason about at the toolset level.
 
-## [Security model](#security-model)
+## Security model
 
-### [Stdio env filtering](#stdio-env-filtering)
+### Stdio env filtering
 
 For stdio servers, Hermes does not blindly pass your full shell environment.
 
 Only explicitly configured `env` plus a safe baseline are passed through. This reduces accidental secret leakage.
 
-### [Config-level exposure control](#config-level-exposure-control)
+### Config-level exposure control
 
 The new filtering support is also a security control:
 
@@ -731,9 +731,9 @@ The new filtering support is also a security control:
 - expose only a minimal whitelist for a sensitive server
 - disable resource/prompt wrappers when you do not want that surface exposed
 
-## [Example use cases](#example-use-cases)
+## Example use cases
 
-### [GitHub server with a minimal issue-management surface](#github-server-with-a-minimal-issue-management-surface)
+### GitHub server with a minimal issue-management surface
 
 ```
 mcp_servers:
@@ -754,7 +754,7 @@ Use it like:
 Show me open issues labeled bug, then draft a new issue for the flaky MCP reconnection behavior.
 ```
 
-### [Stripe server with dangerous actions removed](#stripe-server-with-dangerous-actions-removed)
+### Stripe server with dangerous actions removed
 
 ```
 mcp_servers:
@@ -772,7 +772,7 @@ Use it like:
 Look up the last 10 failed payments and summarize common failure reasons.
 ```
 
-### [Filesystem server for a single project root](#filesystem-server-for-a-single-project-root)
+### Filesystem server for a single project root
 
 ```
 mcp_servers:
@@ -787,9 +787,9 @@ Use it like:
 Inspect the project root and explain the directory layout.
 ```
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
-### [MCP server not connecting](#mcp-server-not-connecting)
+### MCP server not connecting
 
 Check:
 
@@ -813,7 +813,7 @@ MCP: registered 116 tool(s) from 4 server(s) (2 failed: github (Connection close
 A server that was skipped this pass because it is still inside its retry cooldown from an earlier
 failure is listed as `not attempted (in retry cooldown)`.
 
-### [Remote (HTTP) server rejects the connection](#remote-http-server-rejects-the-connection)
+### Remote (HTTP) server rejects the connection
 
 `hermes mcp test <name>` reports what the server actually answered. When the MCP SDK can only say
 `Server returned an error response` (a 4xx/5xx whose body is not a JSON-RPC error), Hermes appends
@@ -829,14 +829,14 @@ speaks SSE only (set `transport: sse`) or a proxy in front of it rejects the req
 means the token or OAuth grant is wrong; an HTML body means the URL points at a web page, not an MCP
 endpoint. `hermes logs --level debug` additionally shows the exact endpoint each connect attempt used.
 
-### [A server's response is too large](#a-servers-response-is-too-large)
+### A server's response is too large
 
 Hermes accepts up to 10 MiB in one HTTP response, or in one SSE event of a streamed response, so a
 large `tools/list` catalog or tool result (an editor screenshot, say) fits. On the legacy SSE
 transport (`transport: sse`) the MCP SDK caps each event at 1 MiB and offers no way to raise it; if
 the server also serves Streamable HTTP, remove `transport: sse` from its entry.
 
-### [Tools not appearing](#tools-not-appearing)
+### Tools not appearing
 
 Possible causes:
 
@@ -848,7 +848,7 @@ Possible causes:
 
 If you are intentionally filtering, this is expected.
 
-### [Why didn't resource or prompt utilities appear?](#why-didnt-resource-or-prompt-utilities-appear)
+### Why didn't resource or prompt utilities appear?
 
 Because Hermes now only registers those wrappers when both are true:
 
@@ -857,7 +857,7 @@ Because Hermes now only registers those wrappers when both are true:
 
 This is intentional and keeps the tool list honest.
 
-## [Parallel Tool Calls](#parallel-tool-calls)
+## Parallel Tool Calls
 
 By default, MCP tools run sequentially — one at a time. If your MCP server exposes tools that are safe to run concurrently (e.g. read-only queries, independent API calls), you can opt-in to parallel execution:
 
@@ -880,7 +880,7 @@ caution
 
 Only enable parallel calls for MCP servers whose tools are safe to run at the same time. If tools read and write shared state, files, databases, or external resources, review the read/write race conditions before enabling this setting.
 
-## [MCP Sampling Support](#mcp-sampling-support)
+## MCP Sampling Support
 
 MCP servers can request LLM inference from Hermes via the `sampling/createMessage` protocol. This allows an MCP server to ask Hermes to generate text on its behalf — useful for servers that need LLM capabilities but don't have their own model access.
 
@@ -913,7 +913,7 @@ mcp_servers:
       enabled: false
 ```
 
-## [Tool costs and spend limits](#tool-costs-and-spend-limits)
+## Tool costs and spend limits
 
 Some MCP servers spend real money or credits on every call (image, video and 3D generation, paid APIs). A server entry can declare what each tool costs and a budget per chat:
 
@@ -940,7 +940,7 @@ mcp_servers:
 
 A [portable plugin package](/docs/developer-guide/plugins#portable-agent-plugins-v1-packages) can declare the same table for its server. If you add a same-name `mcp_servers` entry (for example to set `trust: full`), the package's `tool_costs`, `spend_limit` and `cost_unit` still apply unless your entry sets those keys itself; `spend_limit: 0` turns the package's limit off and `tool_costs: {}` drops its costs.
 
-## [MCP Elicitation Support](#mcp-elicitation-support)
+## MCP Elicitation Support
 
 MCP servers can ask the user for structured input mid-tool-call via the `elicitation/create` protocol (mcp Python SDK ≥ 1.11.0). Hermes asks **form-mode** elicitations on the session's own clarify surface — the question panel in the CLI/TUI, a card in Desktop, the clarify prompt on messaging platforms — so the request reaches you wherever the session lives. Each field the server asks for becomes a question (choices for enums and yes/no fields, free text otherwise); answers are checked against the server's schema (whole numbers, ranges, lengths, `email`/`uri`/`date`/`date-time` formats) and a wrong answer is asked again, twice at most, before the form is declined. Skipping every field (with no defaults to fall back on) declines; dismissing the prompt cancels. Your answers go to that MCP server only, not into the conversation. A form with no fields is a yes/no question. Where no clarify surface is bound, the request falls back to the approval prompt, which can only answer forms that a single Allow Once can fill. YOLO and `approvals.mode: off` do not answer these for you: the server is asking you a question, not asking permission. Cron and other unattended sessions decline. **URL-mode** elicitations (where a server points you at an external URL) are declined as unsupported.
 
@@ -957,7 +957,7 @@ mcp_servers:
 
 The 5-minute default timeout mirrors the gateway approval default so users on async surfaces have time to respond before the server gives up. Once it passes, the server is told the request was cancelled and no further question of that form is asked; a question already on screen stays until you answer or dismiss it (or the clarify timeout ends it), and that late answer is discarded. Per-server metrics (requests, accepted, declined, errors) are tracked on the handler.
 
-## [MCP Events (experimental)](#mcp-events-experimental)
+## MCP Events (experimental)
 
 Some MCP servers can notify an agent when something happens upstream (a new email, an incident, a
 new item in a feed) through the `events/*` methods of the
@@ -1013,7 +1013,7 @@ rejected delivery.
 Not supported yet: the `poll` and `push` delivery modes, and subscriptions made from a secondary
 agent under `gateway.multiplex_profiles`.
 
-## [Running Hermes as an MCP server](#running-hermes-as-an-mcp-server)
+## Running Hermes as an MCP server
 
 Hermes can also **be** an MCP server, so Claude Code, Claude Desktop, Cursor, Codex or any MCP client can list and read your messaging conversations, wait for new messages and send messages across every platform Hermes is connected to, and optionally call Hermes' own web, browser, vision, image generation, skills and TTS tools. This ships as the official **mcp-serve** plugin:
 
@@ -1034,7 +1034,7 @@ hermes plugins install mcp-serve
 
 It used to be built in as `hermes mcp serve`. An MCP client configured with `"args": ["mcp", "serve"]` changes them to `["mcp-serve"]`; the tool names and parameters are unchanged, and `hermes mcp serve` now prints the new spelling and the install line. Tools, the `--tools` mode and its safety limits are documented in the [plugin's README](https://github.com/NousResearch/hermes-official-plugins/tree/main/mcp-serve).
 
-## [Related docs](#related-docs)
+## Related docs
 
 - [Use MCP with Hermes](/docs/guides/use-mcp-with-hermes)
 - [CLI Commands](/docs/reference/cli-commands)

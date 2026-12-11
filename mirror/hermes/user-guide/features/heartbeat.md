@@ -2,7 +2,7 @@
 
 FeaturesAutomation
 
-# [Session Heartbeats (now `/loop`)](#session-heartbeats-now-loop)
+# Session Heartbeats (now `/loop`)
 
 `/heartbeat` (alias `/hb`) retired into [`/loop`](/docs/user-guide/features/loops). Typing it runs nothing and answers:
 
@@ -21,7 +21,7 @@ A heartbeat is a loop whose first run waits one interval and that has no run lim
 
 The interval spellings `/heartbeat` accepted (`90s`, `10min`, `1.5h`, `2hours`, `1d`) work in `/loop` too. A fixed-interval `/loop` tick that comes due while a reply is running waits its turn behind that reply, as a heartbeat did.
 
-## [Heartbeats you already set](#heartbeats-you-already-set)
+## Heartbeats you already set
 
 A heartbeat saved before the change keeps firing, uncapped, on its old schedule. `/loop status` shows it as a loop:
 

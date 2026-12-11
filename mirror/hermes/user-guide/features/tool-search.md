@@ -2,7 +2,7 @@
 
 FeaturesCore
 
-# [Tool Search](#tool-search)
+# Tool Search
 
 When you have many MCP servers or non-core plugin tools attached to a
 session, their JSON schemas can consume a substantial fraction of the
@@ -26,7 +26,7 @@ desktop helpers. MCP and non-core plugin tools remain eligible automatically.
 An explicit `defer` list replaces the curated list, and `defer: []` keeps every
 tool eager.
 
-## [How it works](#how-it-works)
+## How it works
 
 When Tool Search activates for a turn, the model sees three new tools in
 place of the deferred ones:
@@ -82,7 +82,7 @@ see the underlying tool, not the bridge. A deferred tool the model calls by
 its real name is rewritten into a `tool_call` first, so it runs through the
 same checks instead of failing as an unknown tool.
 
-## [When does it activate?](#when-does-it-activate)
+## When does it activate?
 
 Tool Search uses **tiered disclosure**: the presence of *any* deferred
 tool (MCP/plugin or explicitly named built-in) activates the bridge; what
@@ -100,7 +100,7 @@ The decision is re-evaluated every time the tools array is built, so
 adding or removing MCP servers mid-session moves the session between
 tiers on the next assembly.
 
-## [Configuration](#configuration)
+## Configuration
 
 ```
 tools:
@@ -140,7 +140,7 @@ shipped curated set; the runtime fallback uses the same value.
 Per-call array caps are internal safety bounds, not configuration. Over-cap
 calls return an error so the model can retry with a smaller batch.
 
-### [Why the listing exists](#why-the-listing-exists)
+### Why the listing exists
 
 Without it, deferred capabilities are *invisible* — live benchmarking showed
 models substituting visible core tools (running `gh` in the terminal instead
@@ -158,7 +158,7 @@ tools:
   tool_search: true   # equivalent to {enabled: auto}
 ```
 
-## [Connectors (remote tools)](#connectors-remote-tools)
+## Connectors (remote tools)
 
 The bridge also reaches **connectors**: remote tools served by the managed tool
 gateway. They are
@@ -239,7 +239,7 @@ parsed like the array form. Approvals settle per entry before
 dispatch, and a `/stop` between entries leaves the unstarted ones unsent
 (their slots report `INTERRUPTED`).
 
-## [When NOT to use it](#when-not-to-use-it)
+## When NOT to use it
 
 Tool Search trades a fixed per-turn token cost (the three bridge tool
 schemas plus the catalog listing) and at least one extra round trip on
@@ -252,7 +252,7 @@ eager loading's task success while costing less than the bare bridge.
 If you want the old always-eager behavior for a small toolset, set
 `enabled: off`.
 
-## [Trade-offs that don't go away](#trade-offs-that-dont-go-away)
+## Trade-offs that don't go away
 
 These come from the prompt-cache integrity invariant — they are inherent
 to any progressive-disclosure design, not specific to this implementation:
@@ -285,7 +285,7 @@ to any progressive-disclosure design, not specific to this implementation:
   count of deferred tools) and the catalog, so the prompt cache is
   invalidated. This is the same trade-off as any toolset edit.
 
-## [Implementation details](#implementation-details)
+## Implementation details
 
 - **Retrieval:** BM25 over tokenized tool name, source name (the MCP
   server or plugin toolset the tool belongs to, so searching `"linear"`
@@ -329,7 +329,7 @@ to any progressive-disclosure design, not specific to this implementation:
   mode" some other implementations offer is a large surface area; we
   skip it.
 
-## [See also](#see-also)
+## See also
 
 - `tools/deferral.py` — the implementation
 - `tests/tools/test_tool_search.py` — the regression suite

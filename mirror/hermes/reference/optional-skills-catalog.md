@@ -2,7 +2,7 @@
 
 FeaturesSkills
 
-# [Optional Skills Catalog](#optional-skills-catalog)
+# Optional Skills Catalog
 
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:
 
@@ -25,7 +25,7 @@ To uninstall:
 hermes skills uninstall <skill-name>
 ```
 
-## [autonomous-ai-agents](#autonomous-ai-agents)
+## autonomous-ai-agents
 
 | Skill | Description |
 | --- | --- |
@@ -37,7 +37,7 @@ hermes skills uninstall <skill-name>
 | [**opencode**](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode) | Delegate coding to OpenCode CLI (features, PR review). |
 | [**openhands**](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands) | Delegate coding to OpenHands CLI (model-agnostic, LiteLLM). |
 
-## [blockchain](#blockchain)
+## blockchain
 
 | Skill | Description |
 | --- | --- |
@@ -45,13 +45,13 @@ hermes skills uninstall <skill-name>
 | [**hyperliquid**](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid) | Hyperliquid market data, account history, trade review. |
 | [**solana**](/docs/user-guide/skills/optional/blockchain/blockchain-solana) | Query Solana wallets, tokens, txs, and NFTs in USD. |
 
-## [communication](#communication)
+## communication
 
 | Skill | Description |
 | --- | --- |
 | [**one-three-one-rule**](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule) | 1-3-1 decision briefs: problem, three options, one pick. |
 
-## [creative](#creative)
+## creative
 
 | Skill | Description |
 | --- | --- |
@@ -87,13 +87,13 @@ hermes skills uninstall <skill-name>
 | [**tldraw-offline**](/docs/user-guide/skills/optional/creative/creative-tldraw-offline) | Drive and script tldraw offline canvases with an agent. |
 | [**unreal-mcp**](/docs/user-guide/skills/optional/creative/creative-unreal-mcp) | Automate Unreal Engine editor scenes, actors, and renders. |
 
-## [data-science](#data-science)
+## data-science
 
 | Skill | Description |
 | --- | --- |
 | [**jupyter-notebook**](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook) | Iterative Python via live Jupyter kernel (hamelnb). |
 
-## [devops](#devops)
+## devops
 
 | Skill | Description |
 | --- | --- |
@@ -105,19 +105,19 @@ hermes skills uninstall <skill-name>
 | [**setup-wizard-generator**](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator) | Generate a bash wizard guiding a human through manual setup. |
 | [**watchers**](/docs/user-guide/skills/optional/devops/devops-watchers) | Poll RSS, JSON APIs, and GitHub with watermark dedup. |
 
-## [dogfood](#dogfood)
+## dogfood
 
 | Skill | Description |
 | --- | --- |
 | [**adversarial-ux-test**](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test) | Roleplay a hostile user to find and triage UX pain points. |
 
-## [email](#email)
+## email
 
 | Skill | Description |
 | --- | --- |
 | [**agentmail**](/docs/user-guide/skills/optional/email/email-agentmail) | Use when an agent needs AgentMail CLI email inboxes. |
 
-## [finance](#finance)
+## finance
 
 | Skill | Description |
 | --- | --- |
@@ -131,21 +131,21 @@ hermes skills uninstall <skill-name>
 | [**pptx-author**](/docs/user-guide/skills/optional/finance/finance-pptx-author) | Build PowerPoint decks headless with python-pptx. |
 | [**stocks**](/docs/user-guide/skills/optional/finance/finance-stocks) | Stock quotes, history, search, compare, crypto via Yahoo. |
 
-## [gaming](#gaming)
+## gaming
 
 | Skill | Description |
 | --- | --- |
 | [**minecraft-modpack-server**](/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server) | Host modded Minecraft servers (CurseForge, Modrinth). |
 | [**pokemon-player**](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player) | Play Pokemon via headless emulator + RAM reads. |
 
-## [health](#health)
+## health
 
 | Skill | Description |
 | --- | --- |
 | [**fitness-nutrition**](/docs/user-guide/skills/optional/health/health-fitness-nutrition) | Workout planning, macros, and body metrics via wger/USDA. |
 | [**neuroskill-bci**](/docs/user-guide/skills/optional/health/health-neuroskill-bci) | Use live BCI cognitive and mood state from NeuroSkill. |
 
-## [mcp](#mcp)
+## mcp
 
 | Skill | Description |
 | --- | --- |
@@ -153,14 +153,14 @@ hermes skills uninstall <skill-name>
 | [**mcp-oauth-remote-gateway**](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway) | Manual OAuth for remote MCP servers on headless gateways. |
 | [**mcporter**](/docs/user-guide/skills/optional/mcp/mcp-mcporter) | List, auth, and call MCP servers/tools from the terminal. |
 
-## [media](#media)
+## media
 
 | Skill | Description |
 | --- | --- |
 | [**gif-search**](/docs/user-guide/skills/optional/media/media-gif-search) | Search/download GIFs from Tenor via curl + jq. |
 | [**songsee**](/docs/user-guide/skills/optional/media/media-songsee) | Audio spectrograms/features (mel, chroma, MFCC) via CLI. |
 
-## [mlops](#mlops)
+## mlops
 
 | Skill | Description |
 | --- | --- |
@@ -188,14 +188,14 @@ hermes skills uninstall <skill-name>
 | [**torchtitan**](/docs/user-guide/skills/optional/mlops/mlops-torchtitan) | Pretrain LLMs at scale with PyTorch 4D parallelism. |
 | [**unsloth**](/docs/user-guide/skills/optional/mlops/mlops-training-unsloth) | Unsloth: 2-5x faster LoRA/QLoRA fine-tuning, less VRAM. |
 
-## [payments](#payments)
+## payments
 
 | Skill | Description |
 | --- | --- |
 | [**stripe-link-cli**](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli) | Agent payments via Stripe Link — cards, SPT, approvals. |
 | [**stripe-projects**](/docs/user-guide/skills/optional/payments/payments-stripe-projects) | Provision SaaS services + sync creds via Stripe Projects. |
 
-## [productivity](#productivity)
+## productivity
 
 | Skill | Description |
 | --- | --- |
@@ -210,7 +210,7 @@ hermes skills uninstall <skill-name>
 | [**siyuan**](/docs/user-guide/skills/optional/productivity/productivity-siyuan) | Query and edit a SiYuan knowledge base via its API. |
 | [**telephony**](/docs/user-guide/skills/optional/productivity/productivity-telephony) | Provision Twilio numbers, SMS/MMS, and AI outbound calls. |
 
-## [research](#research)
+## research
 
 | Skill | Description |
 | --- | --- |
@@ -228,7 +228,7 @@ hermes skills uninstall <skill-name>
 | [**rss-feeds**](/docs/user-guide/skills/optional/research/research-rss-feeds) | Read RSS, Atom, JSON feeds; discover feeds behind a page. |
 | [**scrapling**](/docs/user-guide/skills/optional/research/research-scrapling) | Scrape sites with stealth browsing and Cloudflare bypass. |
 
-## [security](#security)
+## security
 
 | Skill | Description |
 | --- | --- |
@@ -239,19 +239,19 @@ hermes skills uninstall <skill-name>
 | [**unbroker**](/docs/user-guide/skills/optional/security/security-unbroker) | Remove your info from data-broker sites, by name or phone. |
 | [**web-pentest**](/docs/user-guide/skills/optional/security/security-web-pentest) | Authorized web pentest: recon, proof-based exploits, report. |
 
-## [smart-home](#smart-home)
+## smart-home
 
 | Skill | Description |
 | --- | --- |
 | [**openhue**](/docs/user-guide/skills/optional/smart-home/smart-home-openhue) | Control Philips Hue lights, scenes, rooms via OpenHue CLI. |
 
-## [social-media](#social-media)
+## social-media
 
 | Skill | Description |
 | --- | --- |
 | [**reddit-reading**](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading) | Read Reddit: subreddits, search, threads, users. No browser. |
 
-## [software-development](#software-development)
+## software-development
 
 | Skill | Description |
 | --- | --- |
@@ -266,7 +266,7 @@ hermes skills uninstall <skill-name>
 | [**rest-graphql-debug**](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug) | Debug REST/GraphQL APIs: status codes, auth, schemas, repro. |
 | [**subagent-driven-development**](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development) | Execute plans via delegate\_task subagents (2-stage review). |
 
-## [web-development](#web-development)
+## web-development
 
 | Skill | Description |
 | --- | --- |
@@ -278,7 +278,7 @@ hermes skills uninstall <skill-name>
 
 ---
 
-## [Contributing Optional Skills](#contributing-optional-skills)
+## Contributing Optional Skills
 
 To add a new optional skill to the repository:
 

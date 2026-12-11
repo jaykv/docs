@@ -2,7 +2,7 @@
 
 Messaging PlatformsOther
 
-# [Hermes Relay (Connector)](#hermes-relay-connector)
+# Hermes Relay (Connector)
 
 Experimental
 
@@ -33,7 +33,7 @@ Key properties:
 The formal gateway ⇄ connector interface lives in the repository at
 `docs/relay-connector-contract.md`.
 
-## [When to use Relay](#when-to-use-relay)
+## When to use Relay
 
 Relay is for deployments where a hosted or shared connector service manages
 the platform side — for example multi-tenant hosting where one shared bot
@@ -42,7 +42,7 @@ gateway machine. If you run your own bots directly, use the native platform
 adapters ([Telegram](/docs/user-guide/messaging/telegram),
 [Discord](/docs/user-guide/messaging/discord), etc.) instead.
 
-## [Enrollment](#enrollment)
+## Enrollment
 
 A self-hosted gateway authenticates to the connector with a per-gateway
 secret. `hermes gateway enroll` redeems a **single-use enrollment token**
@@ -92,7 +92,7 @@ Managed installs
 hosting platform provisions the relay secret directly into the container
 environment.
 
-## [Configuration](#configuration)
+## Configuration
 
 Relay activates when a connector relay URL is configured. To keep an agent off
 the relay even when the deployment injects a URL, disable the platform in
@@ -139,7 +139,7 @@ unencrypted. A connector redirect to such a plaintext URL is refused the same wa
 | `GATEWAY_RELAY_BOT_IDS` | env | JSON map of per-platform bot identities, e.g. `{"discord": {"botId": "…"}}`. Paired with `GATEWAY_RELAY_PLATFORMS`. |
 | `gateway.idp.token_url` | `config.yaml` | When set, enrollment/provisioning authenticates against your own IdP instead of Nous Portal: OAuth2 client-credentials when `gateway.idp.client_id`/`client_secret` are also set; otherwise an ambient token endpoint (plain GET returning the token, raw or `{"access_token": …}`). |
 
-## [Supported capabilities](#supported-capabilities)
+## Supported capabilities
 
 What actually works over a relay connection is negotiated at handshake: the
 connector advertises a `supported_ops` list, and the gateway only uses an
@@ -186,7 +186,7 @@ Multi-platform fronting is supported: one gateway can front several platforms
 (e.g. Discord *and* Telegram) over a single relay connection, with each
 outbound message tagged for the platform it targets.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 **Enrollment fails with 401** — the connector could not verify your identity
 token. Re-login with `hermes auth add nous` (or `hermes setup`) and retry.

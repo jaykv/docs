@@ -2,7 +2,7 @@
 
 FeaturesMedia & Web
 
-# [Deliverable Mode](#deliverable-mode)
+# Deliverable Mode
 
 When Hermes Agent runs inside a messaging gateway (Slack, Discord, Telegram,
 WhatsApp, Signal, etc.), it can deliver generated files directly into the
@@ -15,7 +15,7 @@ and mentions its absolute path in the response. The gateway picks the path
 out of the text, removes it from the visible message, and uploads the
 file natively.
 
-## [How it works](#how-it-works)
+## How it works
 
 Three pieces fit together:
 
@@ -31,7 +31,7 @@ Three pieces fit together:
    platform supports it; videos embed inline; audio routes to voice/audio
    attachments; everything else uploads as a file attachment.
 
-## [Supported file extensions](#supported-file-extensions)
+## Supported file extensions
 
 | Category | Extensions | Delivery |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Three pieces fit together:
 the agent doesn't auto-ship arbitrary source files; if you want to send code
 to the user, use a code block.
 
-## [Encouraging the agent to produce artifacts](#encouraging-the-agent-to-produce-artifacts)
+## Encouraging the agent to produce artifacts
 
 The agent doesn't reach for artifacts by default — it has to know to.
 Two ways to nudge it:
@@ -71,7 +71,7 @@ plain text in the reply. The gateway does the rest. Paths inside
 fenced code blocks or backticks are ignored so code samples are never
 mutilated.
 
-## [Kanban: artifacts ride completion notifications](#kanban-artifacts-ride-completion-notifications)
+## Kanban: artifacts ride completion notifications
 
 If you use Hermes' kanban multi-agent workflow, workers can attach
 deliverable files to their `kanban_complete` call:
@@ -93,7 +93,7 @@ summary in one place.
 
 Files that don't exist on disk when the notifier runs are silently skipped.
 
-## [Connecting more services with MCP](#connecting-more-services-with-mcp)
+## Connecting more services with MCP
 
 Beyond the artifact-delivery pipeline, the agent can reach into other
 services via MCP (Model Context Protocol). The MCP ecosystem ships
@@ -113,7 +113,7 @@ community servers for most popular tools — install whichever you need:
 Install MCP servers via `~/.hermes/config.yaml` under the `mcp_servers`
 section. See [MCP integration](/docs/user-guide/features/mcp) for the full setup guide.
 
-## [Comparison to Perplexity Computer in Slack](#comparison-to-perplexity-computer-in-slack)
+## Comparison to Perplexity Computer in Slack
 
 Perplexity Computer's Slack integration is built around the same idea:
 the agent generates a deliverable (chart, PDF, slide deck) and posts it

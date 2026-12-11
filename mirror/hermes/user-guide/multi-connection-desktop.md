@@ -2,7 +2,7 @@
 
 Using Hermes
 
-# [Connecting Desktop to Many Hermes Instances](#connecting-desktop-to-many-hermes-instances)
+# Connecting Desktop to Many Hermes Instances
 
 Register every Hermes backend you own — the local runtime, remote machines on
 your LAN or VPS, SSH hosts, and Hermes Cloud instances — in one desktop app,
@@ -16,7 +16,7 @@ This is the desktop-side complement to
 about hosting several gateways on one machine; this one is about one desktop
 app talking to several machines.
 
-## [Where to find it](#where-to-find-it)
+## Where to find it
 
 Everything lives on the unified **Settings → Machines** page (older builds had
 separate **Gateway** and **Connections** pages; legacy Connections deep links
@@ -32,7 +32,7 @@ redirect there). Three doors lead to it:
 - **The command palette** — **Cmd/Ctrl+K**, then type *Machines* (also
   matches *connections*, *add gateway*, *remote*, *ssh*, *instances*).
 
-## [The machine registry](#the-gateway-registry)
+## The machine registry
 
 The **Saved connections** page of **Settings → Machines** manages a named
 list of machines running Hermes. Its intro says it plainly: *"Manage this device and
@@ -88,7 +88,7 @@ own machine; the app-managed window backend is still chosen by the
 connection-mode controls above. **Primary** is the registry fallback and does
 not change the current workspace.
 
-## [Organizing session groups](#organizing-session-groups)
+## Organizing session groups
 
 In the Sessions sidebar's view menu, choose **Machine & agent** while viewing
 all agents. Each machine gets its own collapsible section, with agent
@@ -113,7 +113,7 @@ one. Adding a new instance uses its friendly Cloud name, while existing custom
 connection names are preserved. Saved connections still need valid machine
 authentication; manage sign-in from the registered connection controls.
 
-## [Adding a connection, step by step](#adding-a-connection-step-by-step)
+## Adding a connection, step by step
 
 1. Open **Settings → Machines → Saved connections** (or click the plug in the
    agent rail).
@@ -191,7 +191,7 @@ when Desktop launches, since every machine stays connected). See
 for backend-side setup — auth providers, binding to a non-loopback address,
 and Tailscale guidance.
 
-### [Migrating from the single-connection settings](#migrating-from-the-single-connection-settings)
+### Migrating from the single-connection settings
 
 The first launch of a registry-capable build imports your existing settings
 automatically: the global connection mode and any legacy per-agent
@@ -203,7 +203,7 @@ The legacy settings file is left untouched, so older builds on the same
 machine keep working. If a migrated name collided, it was suffixed
 (`Homelab 2`).
 
-## [Agents across machines](#agents-across-gateways)
+## Agents across machines
 
 Every [agent](/docs/user-guide/profiles) on every registered connection shows up here.
 The union roster is what multi-machine surfaces (and the built-in
@@ -241,7 +241,7 @@ missing. Saved session ownership still takes precedence, and deleting or
 renaming that local agent clears this temporary route rather than reconnecting
 an obsolete backend.
 
-### [Machines, agents and scope](#gateways-profiles-and-scope)
+### Machines, agents and scope
 
 The sidebar foot follows one hierarchy: **machine → agent → sessions**.
 Machines are computers or hosted backends; each agent is isolated from the
@@ -319,7 +319,7 @@ Add, test, rename, or remove machines in **Settings → Machines**. The plug
 button beside the agent actions is a shortcut to that single management
 home, not a second add flow.
 
-### [Sessions and the Agents pane](#sessions-and-bot-mode)
+### Sessions and the Agents pane
 
 With **All agents** selected, the Sessions list shows the sessions of every
 registered machine at once; group it by **Machine & agent** to give each
@@ -335,7 +335,7 @@ backend boundary changes filesystem, credentials, tools, and trust context, so
 cross-machine execution should be an explicit bridge rather than an accidental
 side effect of sharing one Desktop window.
 
-## [Updating every instance at once](#updating-every-instance-at-once)
+## Updating every instance at once
 
 **Settings → Machines → Update all instances** (shown once more than one
 connection is registered) dispatches `hermes update` to every eligible
@@ -362,7 +362,7 @@ automatically — active backend first, then every other eligible machine, then
 the desktop app itself last. See
 [Updating](/docs/user-guide/desktop#updating) in the desktop guide.
 
-## [Security notes](#security-notes)
+## Security notes
 
 - **Where connections and tokens live.** The saved list is
   `gateway-connections.json` in your Hermes home (beside `ui-preferences.json`):
@@ -386,7 +386,7 @@ the desktop app itself last. See
 - The plugin SDK's `host.connections()` deliberately returns labels, kinds,
   and the primary id — never token material.
 
-## [For plugin authors](#for-plugin-authors)
+## For plugin authors
 
 The Desktop [plugin SDK](/docs/developer-guide/desktop-plugin-sdk) exposes the
 multi-machine surface directly:
@@ -404,7 +404,7 @@ All four are feature-detected: on an older Desktop build they're absent and a
 plugin should fall back to the single-machine `profiles.list` flow. The Agents
 plugin's multi-machine roster is the reference consumer.
 
-## [Troubleshooting](#troubleshooting)
+## Troubleshooting
 
 - **"Connection test failed"** — the backend isn't reachable at that URL from
   this machine. Check that `hermes serve` is running on the remote host, the

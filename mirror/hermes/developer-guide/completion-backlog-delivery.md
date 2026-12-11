@@ -2,7 +2,7 @@
 
 Developer GuideArchitecture
 
-# [Background completion backlogs](#background-completion-backlogs)
+# Background completion backlogs
 
 Interactive surfaces coalesce consecutive background-process completions that are
 already ready for one conversation into a single notification turn. This does not
@@ -15,7 +15,7 @@ has left the process registry and entered the input queue. An entirely consumed
 batch starts no turn. Watching output and async-delegation results remain separate
 notifications, in their original order; they are not folded into completion batches.
 
-## [Consumers and ownership](#consumers-and-ownership)
+## Consumers and ownership
 
 - **Classic CLI:** `hermes_cli/cli_process_notifications.py` owns the idle/post-turn
   drain, compression-aware ownership and final input unwrapping.
@@ -36,7 +36,7 @@ Addressed events still require a provable owner; another live session cannot ado
 them. Delegation delivery continues through its existing durable claim/complete
 ledger, once per delegation rather than once per process batch.
 
-## [Local validation and its limits](#local-validation-and-its-limits)
+## Local validation and its limits
 
 `evals/completion_backlog_probe.py REPO OUTPUT.json` starts real local shell children
 in temporary directories, reads their real completion events, and drives the

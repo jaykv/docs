@@ -2,7 +2,7 @@
 
 Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
-# [Building a Memory Provider Plugin](#building-a-memory-provider-plugin)
+# Building a Memory Provider Plugin
 
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
@@ -10,7 +10,7 @@ tip
 
 Memory providers are one of two **provider plugin** types. The other is [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), which replace the built-in context compressor. Both follow the same pattern: single-select, config-driven, managed via `hermes plugins`.
 
-## [Installation Layouts](#installation-layouts)
+## Installation Layouts
 
 Hermes discovers memory providers from four sources, in this precedence order:
 
@@ -47,7 +47,7 @@ anything. A successful preparation may require restarting Hermes before the
 running process can use the selected dependency generation. External sidecar
 checks and setup commands remain separate from the Python union.
 
-### [Directory Provider](#directory-provider)
+### Directory Provider
 
 A directory provider lives in `plugins/memory/<name>/` when bundled with
 Hermes, in `$HERMES_HOME/plugins/<name>/` when installed by a user, or in
@@ -60,7 +60,7 @@ plugins/memory/my-provider/
 └── README.md        # Setup instructions, config reference, tools
 ```
 
-### [Packaged Provider](#packaged-provider)
+### Packaged Provider
 
 A pip-installed provider publishes an entry point in the
 `hermes_agent.memory_providers` group. The entry-point name is the provider
@@ -84,7 +84,7 @@ two files Hermes reads from disk rather than importing — `config_schema.py`
 subcommands). Both are found next to your package's `__init__.py`, so point the
 entry point at a package rather than a single module if you ship either.
 
-## [The MemoryProvider ABC](#the-memoryprovider-abc)
+## The MemoryProvider ABC
 
 Your plugin implements the `MemoryProvider` abstract base class from `agent/memory_provider.py`:
 
@@ -113,7 +113,7 @@ class MyMemoryProvider(MemoryProvider):
     # ... implement remaining methods
 ```
 
-### [Initialization context](#initialization-context)
+### Initialization context
 
 `AIAgent` passes session context through `MemoryManager.initialize_all()` to
 `initialize(session_id, **kwargs)`. Accept `**kwargs` and tolerate missing optional
@@ -173,9 +173,9 @@ providers, change an existing Honcho session identity, or invalidate the cached
 system prompt. Provider initialization still receives the construction-time
 workspace; absent or empty cwd remains unpinned.
 
-## [Required Methods](#required-methods)
+## Required Methods
 
-### [Core Lifecycle](#core-lifecycle)
+### Core Lifecycle
 
 | Method | When Called | Must Implement? |
 | --- | --- | --- |
@@ -185,14 +185,14 @@ workspace; absent or empty cwd remains unpinned.
 | `get_tool_schemas()` | After init, for tool injection | **Yes** |
 | `handle_tool_call(tool_name, args, **kwargs)` | When agent uses your tools | **Yes** (if you have tools) |
 
-### [Config](#config)
+### Config
 
 | Method | Purpose | Must Implement? |
 | --- | --- | --- |
 | `get_config_schema()` | Declare config fields for `hermes memory setup` | **Yes** |
 | `save_config(values, hermes_home)` | Write non-secret config to native location | **Yes** (unless env-var-only) |
 
-### [Optional Hooks](#optional-hooks)
+### Optional Hooks
 
 | Method | When Called | Use Case |
 | --- | --- | --- |
@@ -222,7 +222,7 @@ each operation's previous content reflects earlier operations in that batch.
 Older Hermes versions can omit `previous_content`. Providers that require exact
 identity should skip destructive mirroring when it is absent.
 
-### [Oversized prefetch results](#oversized-prefetch-results)
+### Oversized prefetch results
 
 External `prefetch()` results are returned in full by default, preserving the
 provider's relevance-ranked recall, up to a safety ceiling of 10×
@@ -248,7 +248,7 @@ Hermes to apply changes to existing sessions. Built-in memory and normal
 plugin-hook spilling are unaffected. See
 [Plugins — oversized-context spill](/docs/developer-guide/plugins#oversized-context-spill).
 
-## [Pre-Compress Checkpoints (fail-closed)](#pre-compress-checkpoints-fail-closed)
+## Pre-Compress Checkpoints (fail-closed)
 
 `on_pre_compress()` is best-effort by default: if your provider raises, the
 host logs the failure and compression proceeds. That is the right default for
@@ -308,7 +308,7 @@ removes or rewrites host-transcript messages outside `compress()` (from
 `on_turn_complete()`, say). The host cannot checkpoint that path and does not
 refuse such an engine yet.
 
-### [Forks under an armed gate](#forks-under-an-armed-gate)
+### Forks under an armed gate
 
 Hermes runs a second agent without a provider in four places (delegated
 subagents, the curator pass, the batch runner, the Feishu comment responder). With the gate off they stay provider-less. With
@@ -358,7 +358,7 @@ accumulating duplicate archives.
 
 Contract tests: `tests/agent/test_pre_compress_checkpoint_contract.py`.
 
-## [Setup UX — what a standalone provider keeps](#setup-ux--what-a-standalone-provider-keeps)
+## Setup UX — what a standalone provider keeps
 
 Every setup surface Hermes gives a bundled provider is driven by files in the provider's
 own directory, so a provider installed from the plugin catalog keeps all of them:
@@ -375,7 +375,7 @@ contract with existing users. A provider that moves out of core keeps all four; 
 installs the catalog plugin automatically for anyone whose `memory.provider` still names it
 (on `hermes update`, and once at agent start when `security.allow_lazy_installs` is on).
 
-## [Config Schema](#config-schema)
+## Config Schema
 
 `get_config_schema()` returns a list of field descriptors used by `hermes memory setup`:
 
@@ -410,7 +410,7 @@ Minimal vs Full Schema
 
 Every field in `get_config_schema()` is prompted during `hermes memory setup`. Providers with many options should keep the schema minimal — only include fields the user **must** configure (API key, required credentials). Document optional settings in a config file reference (e.g. `$HERMES_HOME/myprovider.json`) rather than prompting for them all during setup. This keeps the setup wizard fast while still supporting advanced configuration. See the [Supermemory provider](https://github.com/supermemoryai/hermes-supermemory) (a plugin catalog entry) for an example — it only prompts for the API key; all other options live in `supermemory.json`.
 
-### [Provider-owned storage](#provider-owned-storage)
+### Provider-owned storage
 
 `config_schema.py` imports its types (`ProviderConfigSchema`, `ProviderField`, the `KIND_*` and
 `STORAGE_*` constants) from `plugins.memory.config_schema`, the one Hermes module it may import.
@@ -434,7 +434,7 @@ def write_config_fields(self, values: dict, hermes_home: str) -> None:
 Declaring `storage=STORAGE_PROVIDER` without `write_config_fields` makes a save return 501; a
 provider that fails to load returns 503; an unknown `storage` value shows no panel and refuses saves.
 
-## [Save Config](#save-config)
+## Save Config
 
 ```
 def save_config(self, values: dict, hermes_home: str) -> None:
@@ -447,7 +447,7 @@ def save_config(self, values: dict, hermes_home: str) -> None:
 
 For env-var-only providers, leave the default no-op.
 
-## [Plugin Entry Point](#plugin-entry-point)
+## Plugin Entry Point
 
 ```
 def register(ctx) -> None:
@@ -476,7 +476,7 @@ def register(ctx) -> None:
 With the `my-provider` entry point active, the skill is available as
 `my-provider:maintenance` through `skill_view()`.
 
-## [plugin.yaml](#pluginyaml)
+## plugin.yaml
 
 ```
 name: my-provider
@@ -486,7 +486,7 @@ hooks:
   - on_session_end    # list hooks you implement
 ```
 
-## [Threading Contract](#threading-contract)
+## Threading Contract
 
 **`sync_turn()` MUST be non-blocking.** If your backend has latency (API calls, LLM processing), run the work in a daemon thread — spawned with `agent.memory_provider.spawn_context_thread`, never a bare `threading.Thread`. Agent isolation (the active `HERMES_HOME`, the per-turn secret scope) lives in `contextvars`, and a plain thread starts with an empty context: under multiplexed agents it would silently write into the *default* agent's store, and `get_secret()` fails closed there.
 
@@ -518,7 +518,7 @@ Cloud providers should document what parts of `messages` are sent off-device.
 Tool calls and tool results may contain file paths, command output, or other
 workspace data.
 
-## [Agent Isolation](#profile-isolation)
+## Agent Isolation
 
 All storage paths **must** use the `hermes_home` kwarg from `initialize()`, not hardcoded `~/.hermes`:
 
@@ -531,7 +531,7 @@ def initialize(self, session_id, **kwargs):
 data_dir = Path("~/.hermes/my-provider").expanduser()
 ```
 
-### [Multiplexed gateways](#multiplexed-gateways)
+### Multiplexed gateways
 
 One gateway process can serve several agents at once, and their turns run concurrently on different threads. Each agent gets its own `MemoryManager` and its own provider instance, initialized for one agent. Your provider must:
 
@@ -543,7 +543,7 @@ The manager enforces the other half. It runs tool calls and every lifecycle hook
 
 Hermes can't verify a provider's internals. A provider that keeps a process-wide binding still mixes agents' memories, even with these checks in place.
 
-## [Testing](#testing)
+## Testing
 
 See `tests/agent/test_memory_provider.py` and adjacent memory tests (`tests/agent/test_memory_session_switch.py`, `tests/agent/test_memory_user_id.py`, `tests/agent/test_memory_provider_init.py`) for end-to-end patterns.
 
@@ -563,11 +563,11 @@ mgr.on_session_end([])
 mgr.shutdown_all()
 ```
 
-## [Adding CLI Commands](#adding-cli-commands)
+## Adding CLI Commands
 
 Memory provider plugins can register their own CLI subcommand tree (e.g. `hermes my-provider status`, `hermes my-provider config`). This uses a convention-based discovery system — no changes to core files needed.
 
-### [How it works](#how-it-works)
+### How it works
 
 1. Add a `cli.py` file to your plugin directory
 2. Define a `register_cli(subparser)` function that builds the argparse tree
@@ -576,7 +576,7 @@ Memory provider plugins can register their own CLI subcommand tree (e.g. `hermes
 
 **Active-provider gating:** Your CLI commands only appear when your provider is the active `memory.provider` in config. If a user hasn't configured your provider, your commands won't show in `hermes --help`.
 
-### [Example](#example)
+### Example
 
 ```
 # plugins/memory/my-provider/cli.py
@@ -602,11 +602,11 @@ def register_cli(subparser) -> None:
     subparser.set_defaults(func=my_command)
 ```
 
-### [Reference implementation](#reference-implementation)
+### Reference implementation
 
 See the Honcho plugin's [`cli.py`](https://github.com/plastic-labs/honcho/blob/main/hermes-plugin-honcho/cli.py) for a full example with 13 subcommands, cross-agent management (`--target-profile`), and config read/write.
 
-### [Directory structure with CLI](#directory-structure-with-cli)
+### Directory structure with CLI
 
 ```
 plugins/memory/my-provider/
@@ -616,11 +616,11 @@ plugins/memory/my-provider/
 └── README.md        # Setup instructions
 ```
 
-## [Single Provider Rule](#single-provider-rule)
+## Single Provider Rule
 
 Only **one** external memory provider can be active at a time. If a user tries to register a second, the MemoryManager rejects it with a warning. This prevents tool schema bloat and conflicting backends.
 
-## [`HERMES_HOME` survival contract (what wrappers can rely on)](#hermes_home-survival-contract-what-wrappers-can-rely-on)
+## `HERMES_HOME` survival contract (what wrappers can rely on)
 
 For wrapper-style providers that keep their runtime in a sidecar venv outside Hermes-managed Python (no dependency surface — no `pyproject.toml`, `pip_dependencies`, or `python_dependencies` — at the scanned plugin root; a `pyproject.toml` belonging solely to an external or nested sidecar is not scanned):
 
