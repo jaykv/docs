@@ -1,10 +1,10 @@
 {
  "slug": "opencode",
  "start": "https://opencode.ai/docs/",
- "scraped": "2026-12-11T03:15:04.540Z",
+ "scraped": "2026-12-11T03:22:30.562Z",
  "tabs": [
   {
-   "title": "OpenCode",
+   "title": "Overview",
    "href": "https://opencode.ai/docs/",
    "items": [
     {
@@ -120,7 +120,24 @@
          "href": "https://opencode.ai/docs/warming/"
         }
        ]
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CLI",
+   "href": "https://opencode.ai/docs/cli/",
+   "items": [
+    {
+     "title": "DOCS",
+     "href": "https://opencode.ai/docs/",
+     "children": []
+    },
+    {
+     "title": "",
+     "href": "https://opencode.ai/",
+     "children": [
       {
        "title": "Intro",
        "href": "https://opencode.ai/docs/cli/"
@@ -160,7 +177,24 @@
       {
        "title": "Keybinds",
        "href": "https://opencode.ai/docs/cli/keybinds/"
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build",
+   "href": "https://opencode.ai/docs/build/",
+   "items": [
+    {
+     "title": "DOCS",
+     "href": "https://opencode.ai/docs/",
+     "children": []
+    },
+    {
+     "title": "",
+     "href": "https://opencode.ai/",
+     "children": [
       {
        "title": "Intro",
        "href": "https://opencode.ai/docs/build/"
@@ -245,7 +279,24 @@
          "href": "https://opencode.ai/docs/build/api"
         }
        ]
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Console",
+   "href": "https://opencode.ai/docs/console/",
+   "items": [
+    {
+     "title": "DOCS",
+     "href": "https://opencode.ai/docs/",
+     "children": []
+    },
+    {
+     "title": "",
+     "href": "https://opencode.ai/",
+     "children": [
       {
        "title": "Intro",
        "href": "https://opencode.ai/docs/console/"

@@ -1,8 +1,38 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-11T03:14:12.699Z",
+ "scraped": "2026-12-11T03:21:38.930Z",
  "tabs": [
+  {
+   "title": "ChatGPT",
+   "href": "https://learn.chatgpt.com/docs/administration",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://learn.chatgpt.com/docs"
+    },
+    {
+     "title": "Features",
+     "href": "https://learn.chatgpt.com/docs/features"
+    },
+    {
+     "title": "Configuration",
+     "href": "https://learn.chatgpt.com/docs/configuration"
+    },
+    {
+     "title": "Developers",
+     "href": "https://learn.chatgpt.com/docs/developers"
+    },
+    {
+     "title": "Security",
+     "href": "https://learn.chatgpt.com/docs/security-administration"
+    },
+    {
+     "title": "Administration",
+     "href": "https://learn.chatgpt.com/docs/administration"
+    }
+   ]
+  },
   {
    "title": "Overview",
    "href": "https://learn.chatgpt.com/docs/app",
@@ -1041,36 +1071,6 @@
        "href": "https://learn.chatgpt.com/docs/enterprise/compliance-api"
       }
      ]
-    }
-   ]
-  },
-  {
-   "title": "Codex",
-   "href": "https://learn.chatgpt.com/docs/administration",
-   "items": [
-    {
-     "title": "Overview",
-     "href": "https://learn.chatgpt.com/docs"
-    },
-    {
-     "title": "Features",
-     "href": "https://learn.chatgpt.com/docs/features"
-    },
-    {
-     "title": "Configuration",
-     "href": "https://learn.chatgpt.com/docs/configuration"
-    },
-    {
-     "title": "Developers",
-     "href": "https://learn.chatgpt.com/docs/developers"
-    },
-    {
-     "title": "Security",
-     "href": "https://learn.chatgpt.com/docs/security-administration"
-    },
-    {
-     "title": "Administration",
-     "href": "https://learn.chatgpt.com/docs/administration"
     }
    ]
   }
