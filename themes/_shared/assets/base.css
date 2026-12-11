@@ -230,3 +230,7 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .hd-inline-toc li > p { margin: 0; }
 .toc a code { font-size: .92em; overflow-wrap: anywhere; padding: 1px 4px; border-radius: 4px; background: var(--code-bg, rgba(127,127,127,.12)); }
 .tabbed-block > .highlight:last-child, .tabbed-block > .highlight:last-child pre, .tabbed-block > :last-child { margin-bottom: 0; }
+.hd-usecase { border: 1px solid var(--border, rgba(127,127,127,.25)); border-radius: 12px; padding: 4px 18px 6px; margin: 0 0 1.6em; }
+.hd-usecase h4 { margin: 1em 0 .4em; font-size: .8em; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.hd-usecase .uc-summary { margin: .9em 0 .2em; }
+.hd-usecase pre code { white-space: pre-wrap; }

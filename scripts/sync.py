@@ -130,7 +130,9 @@ def listing_to_llms(page: str, base: str) -> str:
     for el in root.find_all(["h1", "h2", "h3", "a"]):
         if el.name == "a":
             href = el.get("href")
-            title = (el.find(["h2", "h3", "h4", "strong"]) or el).get_text(" ", strip=True)
+            head = el.find(["h2", "h3", "h4", "strong"])
+            # a card's heading, else its first line (not the blurb under it)
+            title = head.get_text(" ", strip=True) if head else next(el.stripped_strings, "")
             if href and title and not href.startswith("#"):
                 lines.append(f"- [{title[:120]}]({urljoin(base, href)})")
         elif not el.find_parent("a"):
@@ -189,7 +191,7 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
 
 # bump when html_to_markdown changes: pages converted by an older version are
 # fetched again in full (no 304 shortcut) so they pick up the new conversion
-CONVERTER = 5
+CONVERTER = 6
 
 
 def html_to_markdown(html: str, url: str) -> str:
@@ -238,14 +240,6 @@ def html_to_markdown(html: str, url: str) -> str:
             kind = "tip"
         kind = {"danger": "caution", "error": "caution", "success": "tip", "info": "note"}.get(kind, kind)
         c["data-hd-callout"] = "1"
-        # a short first line on its own is the callout's title (Fumadocs, Mintlify)
-        paras = [x for x in c.find_all(["p", "div"], recursive=True)
-                 if x.get_text(strip=True) and not x.find(["p", "div", "ul", "ol", "pre"])]
-        if len(paras) >= 2:
-            t = paras[0].get_text(" ", strip=True)
-            if len(t) <= 60 and not t.endswith((".", ":", "!", "?")):
-                b = soup.new_tag("strong"); b.string = t
-                paras[0].clear(); paras[0].append(b)
         start = soup.new_tag("p")
         start.string = f"HDCALLOUTSTART{kind.upper()}"
         end = soup.new_tag("p")
@@ -271,7 +265,8 @@ def html_to_markdown(html: str, url: str) -> str:
         code_language_callback=lambda el: el.get("data-lang") or None,
     )
     def quote(m):
-        body = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", m.group(2)).strip()
+        body = re.sub(r"^[ \t]*(\*\*|__)\s*(\*\*|__)[ \t]*$", "", m.group(2), flags=re.M)   # empty <strong>
+        body = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", body).strip()
         # a short first line on its own is the callout's title (Fumadocs, Mintlify)
         first, sep, rest = body.partition("\n\n")
         if sep and rest.strip() and len(first) <= 60 and "\n" not in first \

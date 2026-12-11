@@ -459,6 +459,9 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         gone = set(re.findall(r'data-hd-tabbed-id="([^"]+)"', content))
         toc = [t for t in toc if t["id"] not in gone]
         desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
+        if not desc and isinstance(fm.get("tagline"), str):
+            desc = fm["tagline"]
+        content = usecase_panel(fm, md) + content
         ti = page_tab.get(rel, 0)
         tab = tabs[ti] if tabs else {"items": []}
         flat = [n for n in walk_nodes(tab["items"]) if n.get("rel")]
@@ -724,6 +727,37 @@ def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
             if rel:
                 out.append({"title": title, "rel": rel})
     return out
+
+
+def usecase_panel(fm: dict, md) -> str:
+    """Use-case pages (learn.chatgpt.com) keep their substance in front matter:
+    what it's best for, the plugins it uses and a starter prompt. The original
+    page shows them, so we do too, as written."""
+    if not any(k in fm for k in ("starterPrompt", "bestFor", "skills")):
+        return ""
+    esc = html.escape
+    out = ['<div class="hd-usecase">']
+    if isinstance(fm.get("summary"), str):
+        out.append(f'<p class="uc-summary">{esc(fm["summary"])}</p>')
+    best = fm.get("bestFor")
+    if isinstance(best, list) and best:
+        out.append('<h4>Best for</h4><ul>' + "".join(f"<li>{esc(str(b))}</li>" for b in best) + "</ul>")
+    sk = fm.get("skills")
+    if isinstance(sk, list) and sk:
+        lis = []
+        for k in sk:
+            if isinstance(k, dict):
+                name = esc(str(k.get("token", "")))
+                name = f'<a href="{esc(k["url"])}">{name}</a>' if k.get("url") else name
+                lis.append(f"<li><code>{name}</code>" + (f" — {esc(str(k['description']))}" if k.get("description") else "") + "</li>")
+        if lis:
+            out.append("<h4>Plugins</h4><ul>" + "".join(lis) + "</ul>")
+    sp = fm.get("starterPrompt")
+    if isinstance(sp, dict) and sp.get("body"):
+        title = esc(str(sp.get("title") or "Starter prompt"))
+        out.append(f'<h4>Starter prompt</h4><div class="highlight" data-title="{title}"><pre><code>{esc(str(sp["body"]).strip())}</code></pre></div>')
+    out.append("</div>")
+    return "".join(out)
 
 
 def trail_to(nodes, rel, path=()):
