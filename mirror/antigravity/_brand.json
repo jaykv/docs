@@ -1,0 +1,22 @@
+{
+ "page": "https://antigravity.google/docs/getting-started",
+ "config": {
+  "logo": "img[src*='lockup_full_color']",
+  "logo_dark": "img[src*='lockup_dark']"
+ },
+ "favicon": {
+  "file": "favicon.svg",
+  "from": "https://antigravity.google/favicon.svg"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": false,
+  "from": "https://antigravity.google/_astro/antigravity_product_lockup_full_color.BQCNkq_8.svg"
+ },
+ "logo_dark": {
+  "file": "logo-dark.svg",
+  "inline": false,
+  "from": "https://antigravity.google/_astro/antigravity_product_lockup_dark.DBLQzmXt.svg"
+ },
+ "fetched": "2026-12-11T15:42:35+00:00"
+}

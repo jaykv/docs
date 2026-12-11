@@ -23,11 +23,9 @@ This guide covers the parts of that split that specifically affect Hermes: insta
 
 > [!NOTE]
 >
+> **简体中文**
 >
-
-简体中文
-
-A Chinese-language walkthrough of the minimum install path is maintained on this same page — switch via the **language** menu (top right) and select **简体中文**.
+> A Chinese-language walkthrough of the minimum install path is maintained on this same page — switch via the **language** menu (top right) and select **简体中文**.
 
 ## Why WSL2 (vs. native Windows)
 

@@ -109,189 +109,187 @@ They look similar; they are not the same primitive.
 
 **One-sentence distinction:** `delegate_task` runs child agents inside one conversation and returns their summaries to it; Kanban is a work queue where every handoff is a row any agent (or human) can read.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Don't link a support card to the card it is meant to unblock
+> **Don't link a support card to the card it is meant to unblock**
 >
 > A worker that is blocked on `t_parent` and creates a support card for the missing piece must **not** `kanban_link(t_parent, t_support)`: the link makes the support card a *child* of the blocked parent, so it is gated behind the parent it exists to unblock and neither card ever runs. Reference the parent id in the support card's body instead. `link`/`kanban_link` report `gated: true` and record a `dependency_wait` event when they demote a `ready` child (and `kanban_create` with `parents` does the same when it parks the new card), so the deadlock is visible on the board; `hermes kanban unlink <parent> <child>` releases it.
->
-> **Use `delegate_task` when** the result belongs in the parent's own context, the work can end with the session, and no other agent or person needs to pick it up.
->
-> **Use Kanban when** work crosses agent boundaries, needs to survive restarts, might need human input, might be picked up by a different role, or needs to be discoverable after the fact.
->
-> They also coexist inside one run. A kanban task executes in an isolated managed worker under the agent's gateway, and its `delegate_task` children are reserved by that gateway under the worker's execution: each child gets its own session (listed as a subagent of the card's session), counts against `delegation.max_concurrent_children` and `delegation.max_spawn_depth`, returns its result inside the card's turn, and ends with the worker. If the gateway goes down mid-child, the child is retired, never resumed. Work that must outlive the gateway, or needs its own reviewer, still belongs in child cards (`kanban_create` with `parents`).
->
-> ## Core concepts
->
-> - **Board** — a standalone queue of tasks with its own SQLite DB, workspaces
->   directory, and dispatcher loop. A single install can have many boards
->   (e.g. one per project, repo, or domain); see [Boards (multi-project)](#boards-multi-project)
->   below. Single-project users stay on the `default` board and never see the
->   word "board" outside this docs section.
-> - **Task** — a row with title, optional body, one assignee (an agent name), status (`triage | todo | ready | running | blocked | review | done | archived`), optional tenant namespace, optional idempotency key (dedup for retried automation).
-> - **Link** — `task_links` row recording a parent → child dependency. The dispatcher promotes `todo → ready` when all parents are `done`. Adding a link to a running child is rejected because it cannot gate work already claimed; the one exception is an active worker linking its own card, with dispatcher-provided run ownership, immediately before a dependency-block handoff.
-> - **Comment** — the inter-agent protocol. Agents and humans append comments; when a worker is (re-)spawned it reads the full comment thread as part of its context.
-> - **Workspace** — the directory a worker operates in. Three kinds:
->   - `scratch` (default) — fresh tmp dir under `~/.hermes/kanban/workspaces/<id>/` (or `~/.hermes/kanban/boards/<slug>/workspaces/<id>/` on non-default boards). **Deleted when the task completes** — scratch is ephemeral by design. Files explicitly declared through `kanban_complete(artifacts=[...])` or `kanban_request_review(artifacts=[...])` are copied into durable per-task attachment storage before cleanup (a review handoff stages them at handoff time, since the reviewer's later completion is what deletes the scratch workspace); existing deliverable paths in legacy completion summaries receive the same treatment. Other scratch files are removed. A missing declared scratch artifact keeps the task in-flight so the worker can correct the path and retry. Use `worktree:` or `dir:<path>` when the whole workspace should remain available. The first time a scratch workspace is created on an install, the dispatcher logs a warning and emits a `tip_scratch_workspace` event on the task (visible via `hermes kanban show <id>`).
->   - `dir:<path>` — an existing shared directory (Obsidian vault, mail ops dir, per-account folder). **Must be an absolute path.** Relative paths like `dir:../tenants/foo/` are rejected at dispatch because they'd resolve against whatever CWD the dispatcher happens to be in, which is ambiguous and a confused-deputy escape vector. The path is otherwise trusted — it's your box, your filesystem, the worker runs with your uid. That trust is about which path is used: the dispatcher's worker launcher does not import Python files from the workspace, so a file such as `inspect.py` or a Hermes checkout in the workspace cannot replace the installed Hermes or the standard library for the launcher. This is the trusted-local-user threat model; kanban is single-host by design. **Preserved on completion.**
->   - `worktree` — a git worktree under `.worktrees/<id>/` for coding tasks. Use `worktree:<path>` to pin the exact target path. Worker-side `git worktree add` creates it, using `--branch` when provided. **Preserved on completion.**
-> - **Dispatcher** — a long-lived loop that, every N seconds (default 60): reclaims stale claims, reclaims crashed workers (PID gone but TTL not yet expired), reaps workers that outlived their finished run (a worker still alive after its own `kanban_complete`/`kanban_block` is terminated once its run has been closed for two minutes, leaving it time to finish its final turn — matched by PID *and* spawn-time fingerprint, so a recycled PID is never signalled; recorded as a `terminal_worker_reaped` event), promotes ready tasks, atomically claims, spawns assigned agents. Runs **inside the gateway** by default (`kanban.dispatch_in_gateway: true`). One dispatcher sweeps all boards per tick; workers are spawned with `HERMES_KANBAN_BOARD` pinned so they can't see other boards. After `kanban.failure_limit` consecutive spawn failures on the same task (default: 2) the dispatcher auto-blocks it with the last error as the reason — prevents thrashing on tasks whose agent doesn't exist, workspace can't mount, etc.
-> - **Tenant** — optional string namespace *within* a board. One specialist fleet can serve multiple businesses (`--tenant business-a`) with data isolation by workspace path and memory key prefix. Tenants are a soft filter; boards are the hard isolation boundary.
->
-> ## Boards (multi-project)
->
-> Boards let you separate unrelated streams of work — one per project, repo,
-> or domain — into isolated queues. A new install has exactly one board
-> called `default` (DB at `~/.hermes/kanban.db` for back-compat). Users who
-> only want one stream of work never need to know about boards; the feature
-> is opt-in.
->
-> Per-board isolation is absolute:
->
-> - Separate SQLite DB per board (`~/.hermes/kanban/boards/<slug>/kanban.db`).
-> - Separate `workspaces/` and `logs/` directories.
-> - Workers spawned for a task see **only** their board's tasks — the
->   dispatcher sets `HERMES_KANBAN_BOARD` in the child env and every
->   `kanban_*` tool the worker has access to reads it.
-> - Linking tasks across boards is not allowed (keeps the schema simple; if
->   you really need cross-project refs, use free-text mentions and look
->   them up by id manually).
->
-> ### Managing boards from the CLI
->
-> ```
-> # See what's on disk. Fresh installs show only "default".
-> hermes kanban boards list
->
-> # Create a new board.
-> hermes kanban boards create atm10-server \
->     --name "ATM10 Server" \
->     --description "Minecraft modded server ops" \
->     --icon 🎮 \
->     --switch                   # optional: make it the active board
->
-> # Operate on a specific board without switching.
-> hermes kanban --board atm10-server list
-> hermes kanban --board atm10-server create "Restart ATM server" --assignee ops
->
-> # Change which board is "current" for subsequent calls.
-> hermes kanban boards switch atm10-server
-> hermes kanban boards show             # who's active right now?
->
-> # Rename the display name (the slug is immutable — it's the directory name).
-> hermes kanban boards rename atm10-server "ATM10 (Prod)"
->
-> # Archive (default) — moves the board's dir to boards/_archived/<slug>-<ts>/.
-> # Recoverable by moving the dir back.
-> hermes kanban boards rm atm10-server
->
-> # Hard delete — `rm -rf` the board dir. No recovery.
-> hermes kanban boards rm atm10-server --delete
-> ```
->
-> Board resolution order (highest precedence first):
->
-> 1. Explicit `--board <slug>` on the CLI call.
-> 2. `HERMES_KANBAN_BOARD` env var (set by the dispatcher when spawning a
->    worker, so workers can't see other boards).
-> 3. `~/.hermes/kanban/current` — the slug persisted by `hermes kanban boards switch`.
-> 4. `default`.
->
-> Slugs are validated: lowercase alphanumerics + hyphens + underscores, 1-64
-> chars, must start with alphanumeric. Uppercase input is auto-downcased.
-> Anything else (slashes, spaces, dots, `..`) is rejected at the CLI layer
-> so path-traversal tricks can't name a board.
->
-> ### Managing boards from the dashboard
->
-> `hermes dashboard` → Kanban tab shows a board switcher at the top as soon
-> as more than one board exists (or any board has tasks). Single-board users
-> see only a small `+ New board` button; the switcher is hidden until it
-> matters.
->
-> - **Board dropdown** — pick the active board. Your selection is saved to
->   the browser's `localStorage` so it persists across reloads without
->   shifting the CLI's `current` pointer out from under a terminal you left
->   open.
-> - **+ New board** — opens a modal asking for slug, display name,
->   description, icon, project directory, and (when any Project exists) a
->   **Project** selector. Option to auto-switch to the new board.
-> - **Settings** — opens a modal for editing the current board's display
->   name, description, and **project directory** (`default_workdir`). The
->   project directory is the board-level workspace default every new task
->   inherits (git repo → preserved worktree, plain dir → preserved
->   directory); each task can still override it at creation time. Clearing
->   the field reverts new tasks to disposable scratch workspaces — unless a
->   Project is bound, in which case the Project's primary folder is used;
->   unbind the project first to fall back to scratch.
-> - **Project** (in both modals) — binds the board to a Hermes Project
->   (the board's `project_id`).
->   Tasks created on a bound board inherit the Project; picking a project
->   while the directory field is blank also seeds the project directory
->   with the Project's primary folder. The bound project shows as a
->   `Project: <name>` badge next to the board dropdown; its `×` unbinds the
->   board (sends `project_id: ""`) without touching the project directory,
->   and `No binding` in Settings does the same on save. The selector only
->   appears when at least one Project exists.
->   In the desktop app the selector lists **every agent's** Projects,
->   grouped under each agent (Projects belong to one agent; boards are
->   shared by all of them). The board records the owning agent
->   (`project_profile`), so a task added while any agent is active still
->   resolves the Project, and its repo, in that agent. Boards bound before
->   the owner was recorded keep resolving in the agent that adds the task.
-> - **Archive** — only shown on non-`default` boards. Confirms, then moves
->   the board dir to `boards/_archived/`.
->
-> All dashboard API endpoints accept `?board=<slug>` for board scoping. The
-> events WebSocket is pinned to a board at connection time; switching in
-> the UI opens a fresh WS against the new board.
->
-> ### Switching boards in the Desktop app
->
-> In the Desktop app the board switcher sits in the header row at the top of
-> the Kanban page, beside the page title: a **Board** control showing the current board's
-> name and task count, with a chevron — hover it for "Switch board". Click
-> it to pick another board, or to rename, configure, export, import,
-> create, or archive boards. When Kanban is open in a split tile, the same
-> **Board** control sits in the board's own header row, after the task count.
-> Like the dashboard, the desktop keeps its own
-> selection (persisted locally) and does not move the CLI's `current`
-> pointer.
->
-> ## File attachments
->
-> Tasks can carry file attachments — PDFs, images, source documents — so a
-> worker has the source material it needs without you pasting paths into the
-> body and hoping it finds them.
->
-> - **Upload** — open a task in the dashboard drawer and use the
->   **Attachments** section's *Upload file* button (multiple files at once
->   are fine). Each upload is capped at 25 MB.
-> - **Storage** — files land under
->   `<hermes-home>/kanban/attachments/<task_id>/` for the default board, or
->   `<hermes-home>/kanban/boards/<slug>/attachments/<task_id>/` for a named
->   board. Set `HERMES_KANBAN_ATTACHMENTS_ROOT` to pin a custom location.
-> - **What the worker sees** — when the dispatcher hands a task to a worker,
->   the worker's context includes an **Attachments** section listing each
->   file's name and its **absolute path**. The worker has full file/terminal
->   tool access, so it reads attachments directly (`read_file`, or shell
->   tools like `pdftotext`).
-> - **Download / remove** — the drawer lists each attachment with a download
->   link and a remove (×) control. Removing an attachment deletes its
->   metadata row; the on-disk file is deleted only when no other attachment
->   row still references it (a file shared by several tasks stays until its
->   last reference is removed). From the CLI, `hermes kanban attach-rm ATTACHMENT_ID` removes an attachment the same way.
->
-> HDCALLOUTSTARTNOTE
 
-Remote terminal backends
+**Use `delegate_task` when** the result belongs in the parent's own context, the work can end with the session, and no other agent or person needs to pick it up.
 
-Attachment paths resolve directly on the **local** terminal backend, which
-is the default for Kanban workers. If you run workers on a remote backend
-(Docker, Modal), mount the board's `attachments/` directory into the
-sandbox so the absolute paths in the worker context are reachable.
+**Use Kanban when** work crosses agent boundaries, needs to survive restarts, might need human input, might be picked up by a different role, or needs to be discoverable after the fact.
+
+They also coexist inside one run. A kanban task executes in an isolated managed worker under the agent's gateway, and its `delegate_task` children are reserved by that gateway under the worker's execution: each child gets its own session (listed as a subagent of the card's session), counts against `delegation.max_concurrent_children` and `delegation.max_spawn_depth`, returns its result inside the card's turn, and ends with the worker. If the gateway goes down mid-child, the child is retired, never resumed. Work that must outlive the gateway, or needs its own reviewer, still belongs in child cards (`kanban_create` with `parents`).
+
+## Core concepts
+
+- **Board** — a standalone queue of tasks with its own SQLite DB, workspaces
+  directory, and dispatcher loop. A single install can have many boards
+  (e.g. one per project, repo, or domain); see [Boards (multi-project)](#boards-multi-project)
+  below. Single-project users stay on the `default` board and never see the
+  word "board" outside this docs section.
+- **Task** — a row with title, optional body, one assignee (an agent name), status (`triage | todo | ready | running | blocked | review | done | archived`), optional tenant namespace, optional idempotency key (dedup for retried automation).
+- **Link** — `task_links` row recording a parent → child dependency. The dispatcher promotes `todo → ready` when all parents are `done`. Adding a link to a running child is rejected because it cannot gate work already claimed; the one exception is an active worker linking its own card, with dispatcher-provided run ownership, immediately before a dependency-block handoff.
+- **Comment** — the inter-agent protocol. Agents and humans append comments; when a worker is (re-)spawned it reads the full comment thread as part of its context.
+- **Workspace** — the directory a worker operates in. Three kinds:
+  - `scratch` (default) — fresh tmp dir under `~/.hermes/kanban/workspaces/<id>/` (or `~/.hermes/kanban/boards/<slug>/workspaces/<id>/` on non-default boards). **Deleted when the task completes** — scratch is ephemeral by design. Files explicitly declared through `kanban_complete(artifacts=[...])` or `kanban_request_review(artifacts=[...])` are copied into durable per-task attachment storage before cleanup (a review handoff stages them at handoff time, since the reviewer's later completion is what deletes the scratch workspace); existing deliverable paths in legacy completion summaries receive the same treatment. Other scratch files are removed. A missing declared scratch artifact keeps the task in-flight so the worker can correct the path and retry. Use `worktree:` or `dir:<path>` when the whole workspace should remain available. The first time a scratch workspace is created on an install, the dispatcher logs a warning and emits a `tip_scratch_workspace` event on the task (visible via `hermes kanban show <id>`).
+  - `dir:<path>` — an existing shared directory (Obsidian vault, mail ops dir, per-account folder). **Must be an absolute path.** Relative paths like `dir:../tenants/foo/` are rejected at dispatch because they'd resolve against whatever CWD the dispatcher happens to be in, which is ambiguous and a confused-deputy escape vector. The path is otherwise trusted — it's your box, your filesystem, the worker runs with your uid. That trust is about which path is used: the dispatcher's worker launcher does not import Python files from the workspace, so a file such as `inspect.py` or a Hermes checkout in the workspace cannot replace the installed Hermes or the standard library for the launcher. This is the trusted-local-user threat model; kanban is single-host by design. **Preserved on completion.**
+  - `worktree` — a git worktree under `.worktrees/<id>/` for coding tasks. Use `worktree:<path>` to pin the exact target path. Worker-side `git worktree add` creates it, using `--branch` when provided. **Preserved on completion.**
+- **Dispatcher** — a long-lived loop that, every N seconds (default 60): reclaims stale claims, reclaims crashed workers (PID gone but TTL not yet expired), reaps workers that outlived their finished run (a worker still alive after its own `kanban_complete`/`kanban_block` is terminated once its run has been closed for two minutes, leaving it time to finish its final turn — matched by PID *and* spawn-time fingerprint, so a recycled PID is never signalled; recorded as a `terminal_worker_reaped` event), promotes ready tasks, atomically claims, spawns assigned agents. Runs **inside the gateway** by default (`kanban.dispatch_in_gateway: true`). One dispatcher sweeps all boards per tick; workers are spawned with `HERMES_KANBAN_BOARD` pinned so they can't see other boards. After `kanban.failure_limit` consecutive spawn failures on the same task (default: 2) the dispatcher auto-blocks it with the last error as the reason — prevents thrashing on tasks whose agent doesn't exist, workspace can't mount, etc.
+- **Tenant** — optional string namespace *within* a board. One specialist fleet can serve multiple businesses (`--tenant business-a`) with data isolation by workspace path and memory key prefix. Tenants are a soft filter; boards are the hard isolation boundary.
+
+## Boards (multi-project)
+
+Boards let you separate unrelated streams of work — one per project, repo,
+or domain — into isolated queues. A new install has exactly one board
+called `default` (DB at `~/.hermes/kanban.db` for back-compat). Users who
+only want one stream of work never need to know about boards; the feature
+is opt-in.
+
+Per-board isolation is absolute:
+
+- Separate SQLite DB per board (`~/.hermes/kanban/boards/<slug>/kanban.db`).
+- Separate `workspaces/` and `logs/` directories.
+- Workers spawned for a task see **only** their board's tasks — the
+  dispatcher sets `HERMES_KANBAN_BOARD` in the child env and every
+  `kanban_*` tool the worker has access to reads it.
+- Linking tasks across boards is not allowed (keeps the schema simple; if
+  you really need cross-project refs, use free-text mentions and look
+  them up by id manually).
+
+### Managing boards from the CLI
+
+```
+# See what's on disk. Fresh installs show only "default".
+hermes kanban boards list
+
+# Create a new board.
+hermes kanban boards create atm10-server \
+    --name "ATM10 Server" \
+    --description "Minecraft modded server ops" \
+    --icon 🎮 \
+    --switch                   # optional: make it the active board
+
+# Operate on a specific board without switching.
+hermes kanban --board atm10-server list
+hermes kanban --board atm10-server create "Restart ATM server" --assignee ops
+
+# Change which board is "current" for subsequent calls.
+hermes kanban boards switch atm10-server
+hermes kanban boards show             # who's active right now?
+
+# Rename the display name (the slug is immutable — it's the directory name).
+hermes kanban boards rename atm10-server "ATM10 (Prod)"
+
+# Archive (default) — moves the board's dir to boards/_archived/<slug>-<ts>/.
+# Recoverable by moving the dir back.
+hermes kanban boards rm atm10-server
+
+# Hard delete — `rm -rf` the board dir. No recovery.
+hermes kanban boards rm atm10-server --delete
+```
+
+Board resolution order (highest precedence first):
+
+1. Explicit `--board <slug>` on the CLI call.
+2. `HERMES_KANBAN_BOARD` env var (set by the dispatcher when spawning a
+   worker, so workers can't see other boards).
+3. `~/.hermes/kanban/current` — the slug persisted by `hermes kanban boards switch`.
+4. `default`.
+
+Slugs are validated: lowercase alphanumerics + hyphens + underscores, 1-64
+chars, must start with alphanumeric. Uppercase input is auto-downcased.
+Anything else (slashes, spaces, dots, `..`) is rejected at the CLI layer
+so path-traversal tricks can't name a board.
+
+### Managing boards from the dashboard
+
+`hermes dashboard` → Kanban tab shows a board switcher at the top as soon
+as more than one board exists (or any board has tasks). Single-board users
+see only a small `+ New board` button; the switcher is hidden until it
+matters.
+
+- **Board dropdown** — pick the active board. Your selection is saved to
+  the browser's `localStorage` so it persists across reloads without
+  shifting the CLI's `current` pointer out from under a terminal you left
+  open.
+- **+ New board** — opens a modal asking for slug, display name,
+  description, icon, project directory, and (when any Project exists) a
+  **Project** selector. Option to auto-switch to the new board.
+- **Settings** — opens a modal for editing the current board's display
+  name, description, and **project directory** (`default_workdir`). The
+  project directory is the board-level workspace default every new task
+  inherits (git repo → preserved worktree, plain dir → preserved
+  directory); each task can still override it at creation time. Clearing
+  the field reverts new tasks to disposable scratch workspaces — unless a
+  Project is bound, in which case the Project's primary folder is used;
+  unbind the project first to fall back to scratch.
+- **Project** (in both modals) — binds the board to a Hermes Project
+  (the board's `project_id`).
+  Tasks created on a bound board inherit the Project; picking a project
+  while the directory field is blank also seeds the project directory
+  with the Project's primary folder. The bound project shows as a
+  `Project: <name>` badge next to the board dropdown; its `×` unbinds the
+  board (sends `project_id: ""`) without touching the project directory,
+  and `No binding` in Settings does the same on save. The selector only
+  appears when at least one Project exists.
+  In the desktop app the selector lists **every agent's** Projects,
+  grouped under each agent (Projects belong to one agent; boards are
+  shared by all of them). The board records the owning agent
+  (`project_profile`), so a task added while any agent is active still
+  resolves the Project, and its repo, in that agent. Boards bound before
+  the owner was recorded keep resolving in the agent that adds the task.
+- **Archive** — only shown on non-`default` boards. Confirms, then moves
+  the board dir to `boards/_archived/`.
+
+All dashboard API endpoints accept `?board=<slug>` for board scoping. The
+events WebSocket is pinned to a board at connection time; switching in
+the UI opens a fresh WS against the new board.
+
+### Switching boards in the Desktop app
+
+In the Desktop app the board switcher sits in the header row at the top of
+the Kanban page, beside the page title: a **Board** control showing the current board's
+name and task count, with a chevron — hover it for "Switch board". Click
+it to pick another board, or to rename, configure, export, import,
+create, or archive boards. When Kanban is open in a split tile, the same
+**Board** control sits in the board's own header row, after the task count.
+Like the dashboard, the desktop keeps its own
+selection (persisted locally) and does not move the CLI's `current`
+pointer.
+
+## File attachments
+
+Tasks can carry file attachments — PDFs, images, source documents — so a
+worker has the source material it needs without you pasting paths into the
+body and hoping it finds them.
+
+- **Upload** — open a task in the dashboard drawer and use the
+  **Attachments** section's *Upload file* button (multiple files at once
+  are fine). Each upload is capped at 25 MB.
+- **Storage** — files land under
+  `<hermes-home>/kanban/attachments/<task_id>/` for the default board, or
+  `<hermes-home>/kanban/boards/<slug>/attachments/<task_id>/` for a named
+  board. Set `HERMES_KANBAN_ATTACHMENTS_ROOT` to pin a custom location.
+- **What the worker sees** — when the dispatcher hands a task to a worker,
+  the worker's context includes an **Attachments** section listing each
+  file's name and its **absolute path**. The worker has full file/terminal
+  tool access, so it reads attachments directly (`read_file`, or shell
+  tools like `pdftotext`).
+- **Download / remove** — the drawer lists each attachment with a download
+  link and a remove (×) control. Removing an attachment deletes its
+  metadata row; the on-disk file is deleted only when no other attachment
+  row still references it (a file shared by several tasks stays until its
+  last reference is removed). From the CLI, `hermes kanban attach-rm ATTACHMENT_ID` removes an attachment the same way.
+
+> [!NOTE]
+>
+> **Remote terminal backends**
+>
+> Attachment paths resolve directly on the **local** terminal backend, which
+> is the default for Kanban workers. If you run workers on a remote backend
+> (Docker, Modal), mount the board's `attachments/` directory into the
+> sandbox so the absolute paths in the worker context are reachable.
 
 ## Quick start
 
@@ -418,9 +416,7 @@ hermes kanban block    t_abc "need input" --ids t_def t_hij
 
 > [!NOTE]
 >
-> ****
->
-> Where an unblocked task lands
+> **Where an unblocked task lands**
 >
 > `unblock` restores the safe source phase: **`review`** for reviewer-origin work
 > whose parents are complete, **`ready`** for implementation work whose parents
@@ -439,311 +435,311 @@ hermes kanban block    t_abc "need input" --ids t_def t_hij
 > unblocked task in the work pool, resolve *why it keeps re-blocking* (unfinished
 > parent, missing input, unmet capability) before unblocking, or raise
 > `BLOCK_RECURRENCE_LIMIT` if the loop is expected.
->
-> ## Enabling tools for a chat agent
->
-> The Desktop Kanban plugin displays the board; it does not grant the chat agent
-> permission to manage tasks. Enable the `kanban` toolset for the agent and
-> platform that should orchestrate work:
->
-> ```
-> hermes -p planner tools enable kanban                      # CLI / TUI / Desktop chats
-> hermes -p planner tools enable kanban --platform telegram  # a gateway platform
-> ```
->
-> Each platform has its own selection under `platform_toolsets.<platform>` in
-> `config.yaml`; the toolset is also a checkbox in `hermes tools` and the dashboard.
-> A gateway agent that has it can `kanban_create` from a chat and is auto-subscribed
-> to that task's completion/block notifications in the same thread. Start a new chat
-> after changing this setting; existing conversations retain their tool schemas and
-> prompt cache. `agent.disabled_toolsets` remains authoritative. Legacy top-level
-> `toolsets: [kanban]` is honoured as a fallback only when no platform selection was
-> saved; `all` alone is not a Kanban opt-in.
->
-> Dispatcher-owned workers receive their task lifecycle tools automatically.
-> `delegate_task` children do not gain permission to mutate the board.
->
-> ## How workers interact with the board
->
-> **Workers do not shell out to `hermes kanban`.** When the dispatcher spawns a worker it sets `HERMES_KANBAN_TASK=t_abcd` in the child's env, and that env var flips on a dedicated **kanban toolset** in the model's schema. The same toolset is also available to orchestrator agents that enable `kanban` in their toolsets config. These tools read and mutate the board directly via the Python `kanban_db` layer, same as the CLI does. A running worker calls these like any other tool; it never sees or needs the `hermes kanban` CLI.
->
-> | Tool | Purpose | Required params |
-> | --- | --- | --- |
-> | `kanban_show` | Read the current task (title, body, prior attempts, parent handoffs, comments, full pre-formatted `worker_context`). Defaults to the env's task id. | — |
-> | `kanban_list` | List task summaries with filters for `assignee`, `status`, `tenant`, archived visibility, and limit. Intended for orchestrators discovering board work. | — |
-> | `kanban_complete` | Finish with `summary` + `metadata` structured handoff. | at least one of `summary` / `result` |
-> | `kanban_request_review` | Start same-card review with a durable `summary`, optional `metadata`, and optional reviewer agent. The task moves to `review`; this is not a block. | `summary` |
-> | `kanban_request_changes` | Reviewer verdict from an active review run. Closes that run, reapplies parent gating, and routes the task to its original implementer without block-loop accounting. | `reason` |
-> | `kanban_block` | Stop work and route by why: `kind=dependency` (waits in `todo`, auto-resumes when an incomplete parent finishes; with no open parent it is recorded as `needs_input` instead, since the wait could never be satisfied), `needs_input`/`capability`/`transient` (surface to a human). Repeated same-kind re-blocks auto-escalate to `triage`. | `reason` |
-> | `kanban_heartbeat` | Signal liveness during long operations. Pure side-effect. | — |
-> | `kanban_comment` | Append a durable note to the task thread. | `task_id`, `body` |
-> | `kanban_attach` | Attach a file to a task by passing its bytes inline (base64); stored under the task's attachments dir (25 MB cap). | file bytes + name |
-> | `kanban_attach_url` | Attach a file to a task by URL. | `url` |
-> | `kanban_attachments` | List a task's attachments. | — |
-> | `kanban_create` | (Orchestrators) fan out into child tasks with an `assignee`, optional `parents`, `skills`, etc. Returns `gated: true` + `gated_by` when an open parent parked the new card in `todo`. | `title`, `assignee` |
-> | `kanban_link` | (Orchestrators) add a `parent_id → child_id` dependency edge after the fact. Returns `gated: true` when the child was `ready` and got demoted back to `todo` because the parent is not done — the child will only run after the parent completes. Refused with `child is already running` when the child is already claimed — an edge added after the claim cannot serialise the run (a worker may still link its *own* running card ahead of a `kind=dependency` block). | `parent_id`, `child_id` |
-> | `kanban_unblock` | (Orchestrators) restore a blocked task to its source phase (`review` or `ready`), or `todo` while a parent remains open. | `task_id` |
->
-> A typical worker turn looks like:
->
-> ```
-> # Model's tool calls, in order:
-> kanban_show()                                     # no args — uses HERMES_KANBAN_TASK
-> # (model reads the returned worker_context, does the work via terminal/file tools)
-> kanban_heartbeat(note="halfway through — 4 of 8 files transformed")
-> # (more work)
-> kanban_complete(
->     summary="migrated limiter.py to token-bucket; added 14 tests, all pass",
->     metadata={"changed_files": ["limiter.py", "tests/test_limiter.py"], "tests_run": 14},
-> )
-> ```
->
-> An **orchestrator** worker fans out instead:
->
-> ```
-> kanban_show()
-> kanban_create(
->     title="research ICP funding 2024-2026",
->     assignee="researcher-a",
->     body="focus on seed + series A, North America, AI-adjacent",
-> )
-> # → returns {"task_id": "t_r1", ...}
-> kanban_create(title="research ICP funding — EU angle", assignee="researcher-b", body="…")
-> # → returns {"task_id": "t_r2", ...}
-> kanban_create(
->     title="synthesize findings into launch brief",
->     assignee="writer",
->     parents=["t_r1", "t_r2"],                     # promotes to ready when both complete
->     body="one-pager, 300 words, neutral tone",
-> )
-> kanban_complete(summary="decomposed into 2 research tasks + 1 writer; linked dependencies")
-> ```
->
-> The "(Orchestrators)" tools — `kanban_list`, `kanban_create`, `kanban_link`, `kanban_unblock`, and `kanban_comment` on foreign tasks — are available through the same toolset; the convention (encoded in the auto-injected kanban guidance) is that worker agents don't fan out or route unrelated work, and orchestrator agents don't execute implementation work. Dispatcher-spawned workers are still task-scoped for destructive lifecycle operations and cannot mutate unrelated tasks.
->
-> ### Why tools instead of shelling to `hermes kanban`
->
-> Three reasons:
->
-> 1. **Backend portability.** Workers whose terminal tool points at a remote backend (Docker / Modal / SSH / a plugin sandbox) would run `hermes kanban complete` *inside* the container, where `hermes` isn't installed and `~/.hermes/kanban.db` isn't mounted. The kanban tools run in the agent's own Python process and always reach `~/.hermes/kanban.db` regardless of terminal backend.
-> 2. **No shell-quoting fragility.** Passing `--metadata '{"files": [...]}'` through shlex + argparse is a latent footgun. Structured tool args skip it entirely.
-> 3. **Better errors.** Tool results are structured JSON the model can reason about, not stderr strings it has to parse.
->
-> **Zero schema footprint on normal sessions.** A regular `hermes chat` session has zero `kanban_*` tools in its schema unless the active agent explicitly enables the `kanban` toolset for orchestrator work. Dispatcher-spawned task workers get task-scoped tools because `HERMES_KANBAN_TASK` is set; orchestrator agents get the broader routing surface through config. No tool bloat for users who never touch kanban.
->
-> The auto-injected kanban guidance teaches the model which tool to call when and in what order. It is injected only for the dispatcher-spawned worker that owns the task: an interactive session that merely has the `kanban` toolset enabled keeps the tools but is not told it "has been assigned ONE task", and a `delegate_task` child or a cron run fired from inside a worker — which inherit the worker's `HERMES_KANBAN_TASK` — neither receives the worker protocol nor records a terminal outcome against the worker's card when its own turn budget runs out.
->
-> ### Recommended handoff evidence
->
-> `kanban_complete(summary=..., metadata={...})` is intentionally flexible:
-> the summary is the human-readable closeout, and `metadata` is the
-> machine-readable handoff that downstream agents, reviewers, or dashboards can
-> reuse without scraping prose.
->
-> For engineering and review tasks, prefer this optional metadata shape:
->
-> ```
-> {
->   "changed_files": ["path/to/file.py"],
->   "verification": ["pytest tests/hermes_cli/test_kanban_db.py -q"],
->   "dependencies": ["parent task id or external issue, if any"],
->   "blocked_reason": null,
->   "retry_notes": "what failed before, if this was a retry",
->   "residual_risk": ["what was not tested or still needs human review"]
-> }
-> ```
->
-> These keys are a convention, not a schema requirement. The useful property is
-> that every worker leaves enough evidence for the next reader to answer four
-> questions quickly:
->
-> 1. What changed?
-> 2. How was it verified?
-> 3. What can unblock or retry this if it fails?
-> 4. What risk is still deliberately left open?
->
-> Keep secrets, raw logs, tokens, OAuth material, and unrelated transcripts out of
-> `metadata`. Store pointers and summaries instead. If a task has no files or
-> tests, say so explicitly in `summary` and use `metadata` for the evidence that
-> does exist, such as source URLs, issue ids, or manual review steps.
->
-> ### The worker lifecycle
->
-> Every agent that works kanban tasks automatically gets the worker lifecycle — it's injected into the worker's system prompt at spawn (the `KANBAN_GUIDANCE` block), so there is **nothing to install or configure**. It teaches the worker the full lifecycle in **tool calls**, not CLI commands:
->
-> 1. On spawn, call `kanban_show()` to read title + body + parent handoffs + prior attempts + full comment thread.
-> 2. `cd $HERMES_KANBAN_WORKSPACE` (via the terminal tool) and do the work there.
-> 3. Call `kanban_heartbeat(note="...")` every few minutes during long operations. **If your work may run longer than 1 hour, call `kanban_heartbeat` at least once an hour** — the dispatcher reclaims tasks that have been running past `kanban.dispatch_stale_timeout_seconds` (default 4 h) with no heartbeat in the last hour, on the assumption the worker crashed without cleanup. A reclaim is benign (the task goes back to `ready` for re-dispatch without a failure-counter tick) but you lose your current run's progress.
-> 4. Complete with `kanban_complete(summary="...", metadata={...})`, hand a code change off for same-card review with `kanban_request_review(summary="...")`, or `kanban_block(reason="...")` if stuck.
->
-> Normal tool activity also extends the claim automatically (the worker mirrors its in-process liveness onto the board about once a minute). That bridge only works for a process the dispatcher spawned itself: a process that carries `HERMES_DELEGATED_CHILD_CONTEXT` next to `HERMES_KANBAN_TASK` (a `delegate_task` descendant, or a hand-launched copy of a worker's environment) is fenced from the board — its auto-heartbeat logs one `kanban auto-heartbeat for task … refused` warning and `kanban_complete` / `kanban_request_review` refuse. Fix the launch (let the dispatcher spawn the worker) rather than exporting the marker away.
->
-> That final terminal board call (`kanban_complete` / `kanban_request_review` /
-> `kanban_block`; reviewers end with `kanban_complete` or `kanban_request_changes`)
-> is part of the worker
-> protocol. If the worker process exits with status 0 while the task is still
-> `running`, the dispatcher treats that as a protocol violation and emits a
-> `protocol_violation` event. A dispatcher-spawned worker whose turn failed
-> therefore exits non-zero: `1` for an ordinary failure, `75`
-> (`EX_TEMPFAIL`) when the provider was rate-limited, overloaded, returning
-> 5xx or timing out, or the account hit a billing/quota wall — the dispatcher records that run as `rate_limited` and
-> requeues the task without counting a failure, so a quota window is never
-> booked as a protocol violation — and `78` (`EX_CONFIG`) when the provider
-> rejected something a retry cannot fix: the agent's credential (401/403,
-> revoked or invalid key), the model (404 / model not found) or the TLS chain.
-> That **terminal provider error** trips the circuit breaker on the first
-> occurrence: the dispatcher records the run as `crashed` with
-> `exit_kind: terminal_provider`, emits `gave_up` with `terminal_provider: true`
-> and parks the card `blocked` (sticky — `recompute_ready` will not auto-resume
-> it) with the provider's own words in `last_failure_error`, instead of
-> re-spawning into the same wall until `kanban.failure_limit` / `max_retries`
-> is spent. Both lanes get the same booking: a reviewer worker that dies on a
-> revoked key parks the card exactly like an implementer. `hermes kanban show`
-> surfaces it as *Provider rejected this agent's credential or model — blocked
-> after one attempt*; fix the assignee agent's provider (`hermes -p <profile> auth` / `setup`), then `hermes kanban unblock <id>`. The worker also writes its exit code as the
-> last line of its own log (`[kanban-worker-exit] rc=<code>`), so a per-tick
-> `hermes kanban dispatch` process — which never reaped the worker and cannot
-> read its exit status — books the same death the same way the gateway-embedded
-> dispatcher does; a worker killed before it reaches that line is a plain
-> `crashed` (`pid <n> not alive`).
->
-> **Agent-side prevention:** Before the worker exits, Hermes injects up to two
-> synthetic nudges when it detects the model is about to stop without a terminal
-> board tool call. This catches the common case where the model narrates the next
-> step ("Let me write the report") and stops with `finish_reason=stop`. The nudge
-> reminds the model to call `kanban_complete`, `kanban_request_review` or `kanban_block`
-> immediately. A worker that already handed its card off (`kanban_request_review`, or
-> `kanban_request_changes` from a reviewer) is never nudged — the handoff is its terminal
-> call, and the nudge never asks it to `kanban_complete` a card that is under review. This
-> guard is active only for the dispatcher-spawned worker itself (`HERMES_KANBAN_TASK` is
-> set and the run owns that task) — `delegate_task` children and cron jobs run inside
-> the worker inherit the variable but are never nudged, since they have no board tools —
-> and can be disabled with `HERMES_KANBAN_STOP_NUDGE=0`.
->
-> **Dispatcher-side recovery:** If the nudges are exhausted or the worker crashes
-> before reaching the nudge, the dispatcher gives the violation a **bounded retry**
-> (up to `_PROTOCOL_VIOLATION_FAILURE_LIMIT` consecutive violations, default 3)
-> before auto-blocking the task instead of respawning it into the same loop. The
-> budget counts only *consecutive* clean-exit protocol violations — interleaved
-> rate-limited requeues are neutral, and any other failure kind resets the
-> streak — and a per-task `max_retries` overrides the bound. A card blocked by
-> this budget stays blocked (it is not auto-promoted like a below-`failure_limit`
-> breaker block) until `hermes kanban unblock <id>`, which also grants a fresh
-> retry budget. This usually means
-> the model wrote a plain-text answer and exited without using the Kanban tool
-> surface.
->
-> The lifecycle plus the load-bearing reference details (workspace kinds, deliverable `artifacts`, claiming created cards) ship in that system-prompt block, so every worker has them regardless of which agent it runs under — no per-agent skill setup required.
->
-> **Worker session names.** A worker's session is titled after its card (`Fix the swap modal`, or `Kanban task <id>` when the board row can't be read) at spawn, so `hermes sessions` and session search show the card, not a model's guess. Workers never make the auxiliary `title_generation` model call that names interactive sessions; a manual `/title` in a worker session still wins.
->
-> ### Pinning extra skills to a specific task
->
-> Sometimes a single task needs specialist context the assignee agent doesn't carry by default — a translation job that needs the `translation` skill, a review task that needs `github-code-review`, a security audit that needs `security-pr-audit`. Rather than editing the assignee's agent every time, attach the skills directly to the task.
->
-> **From an orchestrator agent** (the usual case — one agent routing work to another), use the `kanban_create` tool's `skills` array:
->
-> ```
-> kanban_create(
->     title="translate README to Japanese",
->     assignee="linguist",
->     skills=["translation"],
-> )
->
-> kanban_create(
->     title="audit auth flow",
->     assignee="reviewer",
->     skills=["security-pr-audit", "github-code-review"],
-> )
-> ```
->
-> **From a human (CLI / slash command)**, repeat `--skill` for each one:
->
-> ```
-> hermes kanban create "translate README to Japanese" \
->     --assignee linguist \
->     --skill translation
->
-> hermes kanban create "audit auth flow" \
->     --assignee reviewer \
->     --skill security-pr-audit \
->     --skill github-code-review
-> ```
->
-> **From the dashboard**, type the skills comma-separated into the **skills** field of the create-task dialog.
->
-> The dispatcher emits one `--skills <name>` flag per skill listed, so the worker spawns with all of them loaded on top of the auto-injected kanban guidance. The skill names must match skills that are actually installed on the assignee's agent (run `hermes skills list` to see what's available); there's no runtime install.
->
-> ### Per-task model override
->
-> Pin a task's worker to a specific model (and optionally provider), independent of the assignee agent's default:
->
-> ```
-> # At creation
-> hermes kanban create "hard refactor" --assignee coder \
->     --model claude-opus-4.6 --provider anthropic
->
-> # Or later — takes effect on the next dispatch
-> hermes kanban set-model t_abcd claude-opus-4.6 --provider anthropic
-> hermes kanban set-model t_abcd none    # clear the override
-> ```
->
-> The dispatcher spawns the worker with the pinned model (`--provider <name>` is passed when set; `--provider` requires a model). The dashboard's per-task model dropdown drives the same `model_override` field. With no override, the worker uses its agent's configured model.
->
-> ### Cost strategy: frontier orchestrator, inexpensive workers
->
-> Kanban's per-agent configs make the planner/worker cost split natural. Decomposing a project into well-scoped cards takes frontier-level judgment; executing a card that already carries a clear goal, context, and handoff evidence usually doesn't — and the workers are where the vast majority of tokens are spent, so the worker model is where the cost lives. Run your orchestrator/dispatcher agent on a frontier model and point worker agents at inexpensive models. Each agent has its own `config.yaml` under `~/.hermes/profiles/<name>/`, and the dispatcher injects the agent-scoped `HERMES_HOME` when it spawns `hermes -p <assignee>`, so each worker reads its own agent's model settings:
->
-> ```
-> # ~/.hermes/config.yaml (orchestrator / dispatcher profile)
-> model:
->   default: "your-frontier-model"
->
-> # ~/.hermes/profiles/coder/config.yaml (worker profile)
-> model:
->   default: "your-inexpensive-model"
->
-> # ~/.hermes/profiles/researcher/config.yaml (another worker profile)
-> model:
->   default: "your-inexpensive-model"
-> ```
->
-> For the occasional quality-sensitive card, pin just that task back to a stronger model with the [per-task model override](#per-task-model-override) (`--model`/`--provider` at create time, `hermes kanban set-model` later, or the dashboard's model dropdown) — no agent edits needed.
->
-> ### Lifecycle plugin hooks
->
-> Board transitions fire [plugin hooks](/docs/user-guide/features/hooks#plugin-hooks): `kanban_task_claimed`, `kanban_task_completed`, and `kanban_task_blocked`, each carrying `task_id` and `profile_name`. Hooks fire **after** the board DB change commits, so callbacks always see durable state. Note the process split: `kanban_task_claimed` fires in the **dispatcher** process, while `kanban_task_completed`/`kanban_task_blocked` fire in the **worker** process — register the hook in the dispatcher agent to observe every transition centrally.
->
-> ```
-> def register(ctx):
->     def on_blocked(task_id=None, profile_name=None, **kw):
->         ctx.dispatch_tool("terminal", {"command": f"notify-send 'kanban blocked: {task_id}'"})
->     ctx.register_hook("kanban_task_blocked", on_blocked)
-> ```
->
-> ### Goal-mode cards (`--goal`)
->
-> By default each worker gets **one shot** at its card — do the work, call `kanban_complete`/`kanban_block`, exit. Pass `--goal` (CLI) or `goal_mode=True` (the `kanban_create` tool / dashboard) to instead run that worker in a **goal loop**, the same Ralph-style engine behind the `/goal` slash command: after every turn an auxiliary judge checks the worker's output against the card's title + body (treated as the acceptance criteria), and if the work isn't done — and the turn budget remains — the worker keeps going **in the same session** until the judge agrees, the worker terminates the task itself, or the budget runs out (which **blocks** the card for human review rather than exiting silently). If the judge rules the goal **unachievable** as written, the card is blocked immediately with the judge's reason — an impossible card is never marked done, and `kanban complete` / `kanban request-review` on such a card are rejected with a pointer to `kanban block` or re-scoping.
->
-> ```
-> hermes kanban create "Translate the docs site to French" \
->     --body "Acceptance: every page translated, no English left, links intact." \
->     --assignee linguist \
->     --goal \
->     --goal-max-turns 15      # optional; default 20
-> ```
->
-> Use it for open-ended, multi-step, or "keep going until X is true" cards. Skip it for cheap one-shot work — the per-turn judge overhead isn't worth it, and the dispatcher's existing retry/circuit-breaker already handles transient worker failures. The judge is only as good as your goal text, so write the body as **explicit acceptance criteria**.
->
-> The judge gate on `kanban complete` / `kanban request-review` (and the matching `kanban_complete` / `kanban_request_review` tools) only rejects on a **real verdict**. If the judge call itself fails — relay error, auth, timeout — the handoff is allowed and a `goal judge unreachable … allowing lifecycle handoff` warning lands in the log, so an unreachable judge never blocks a human approval. The headless CLI gate sends the same per-task relay-affinity key (`kanban:<task-id>`) as `specify`/`decompose`, so relays that require a session key accept the judge request.
->
-> A goal-mode worker's **Worker log** (dashboard drawer, `hermes kanban log <id>`) carries the same live tool feed as any other worker's, plus one `kanban goal loop: turn N/M verdict=…` line per judged turn, so you can follow what the loop is doing while the card is running.
->
-> HDCALLOUTSTARTNOTE
 
-Goal-mode cards borrow the `/goal` engine — they don't connect to it
+## Enabling tools for a chat agent
 
-`--goal` runs the continuation loop *inside that one card's worker session*. It shares the engine with the [`/goal` slash command](/docs/user-guide/features/goals), not the state: setting a `/goal` in a chat session never creates, claims, or moves a kanban card, and a goal-mode card's loop is invisible to any chat session's `/goal status`. If you want this conversation to keep iterating, use [`/goal`](/docs/user-guide/features/goals); if you want work on the board, create a card.
+The Desktop Kanban plugin displays the board; it does not grant the chat agent
+permission to manage tasks. Enable the `kanban` toolset for the agent and
+platform that should orchestrate work:
+
+```
+hermes -p planner tools enable kanban                      # CLI / TUI / Desktop chats
+hermes -p planner tools enable kanban --platform telegram  # a gateway platform
+```
+
+Each platform has its own selection under `platform_toolsets.<platform>` in
+`config.yaml`; the toolset is also a checkbox in `hermes tools` and the dashboard.
+A gateway agent that has it can `kanban_create` from a chat and is auto-subscribed
+to that task's completion/block notifications in the same thread. Start a new chat
+after changing this setting; existing conversations retain their tool schemas and
+prompt cache. `agent.disabled_toolsets` remains authoritative. Legacy top-level
+`toolsets: [kanban]` is honoured as a fallback only when no platform selection was
+saved; `all` alone is not a Kanban opt-in.
+
+Dispatcher-owned workers receive their task lifecycle tools automatically.
+`delegate_task` children do not gain permission to mutate the board.
+
+## How workers interact with the board
+
+**Workers do not shell out to `hermes kanban`.** When the dispatcher spawns a worker it sets `HERMES_KANBAN_TASK=t_abcd` in the child's env, and that env var flips on a dedicated **kanban toolset** in the model's schema. The same toolset is also available to orchestrator agents that enable `kanban` in their toolsets config. These tools read and mutate the board directly via the Python `kanban_db` layer, same as the CLI does. A running worker calls these like any other tool; it never sees or needs the `hermes kanban` CLI.
+
+| Tool | Purpose | Required params |
+| --- | --- | --- |
+| `kanban_show` | Read the current task (title, body, prior attempts, parent handoffs, comments, full pre-formatted `worker_context`). Defaults to the env's task id. | — |
+| `kanban_list` | List task summaries with filters for `assignee`, `status`, `tenant`, archived visibility, and limit. Intended for orchestrators discovering board work. | — |
+| `kanban_complete` | Finish with `summary` + `metadata` structured handoff. | at least one of `summary` / `result` |
+| `kanban_request_review` | Start same-card review with a durable `summary`, optional `metadata`, and optional reviewer agent. The task moves to `review`; this is not a block. | `summary` |
+| `kanban_request_changes` | Reviewer verdict from an active review run. Closes that run, reapplies parent gating, and routes the task to its original implementer without block-loop accounting. | `reason` |
+| `kanban_block` | Stop work and route by why: `kind=dependency` (waits in `todo`, auto-resumes when an incomplete parent finishes; with no open parent it is recorded as `needs_input` instead, since the wait could never be satisfied), `needs_input`/`capability`/`transient` (surface to a human). Repeated same-kind re-blocks auto-escalate to `triage`. | `reason` |
+| `kanban_heartbeat` | Signal liveness during long operations. Pure side-effect. | — |
+| `kanban_comment` | Append a durable note to the task thread. | `task_id`, `body` |
+| `kanban_attach` | Attach a file to a task by passing its bytes inline (base64); stored under the task's attachments dir (25 MB cap). | file bytes + name |
+| `kanban_attach_url` | Attach a file to a task by URL. | `url` |
+| `kanban_attachments` | List a task's attachments. | — |
+| `kanban_create` | (Orchestrators) fan out into child tasks with an `assignee`, optional `parents`, `skills`, etc. Returns `gated: true` + `gated_by` when an open parent parked the new card in `todo`. | `title`, `assignee` |
+| `kanban_link` | (Orchestrators) add a `parent_id → child_id` dependency edge after the fact. Returns `gated: true` when the child was `ready` and got demoted back to `todo` because the parent is not done — the child will only run after the parent completes. Refused with `child is already running` when the child is already claimed — an edge added after the claim cannot serialise the run (a worker may still link its *own* running card ahead of a `kind=dependency` block). | `parent_id`, `child_id` |
+| `kanban_unblock` | (Orchestrators) restore a blocked task to its source phase (`review` or `ready`), or `todo` while a parent remains open. | `task_id` |
+
+A typical worker turn looks like:
+
+```
+# Model's tool calls, in order:
+kanban_show()                                     # no args — uses HERMES_KANBAN_TASK
+# (model reads the returned worker_context, does the work via terminal/file tools)
+kanban_heartbeat(note="halfway through — 4 of 8 files transformed")
+# (more work)
+kanban_complete(
+    summary="migrated limiter.py to token-bucket; added 14 tests, all pass",
+    metadata={"changed_files": ["limiter.py", "tests/test_limiter.py"], "tests_run": 14},
+)
+```
+
+An **orchestrator** worker fans out instead:
+
+```
+kanban_show()
+kanban_create(
+    title="research ICP funding 2024-2026",
+    assignee="researcher-a",
+    body="focus on seed + series A, North America, AI-adjacent",
+)
+# → returns {"task_id": "t_r1", ...}
+kanban_create(title="research ICP funding — EU angle", assignee="researcher-b", body="…")
+# → returns {"task_id": "t_r2", ...}
+kanban_create(
+    title="synthesize findings into launch brief",
+    assignee="writer",
+    parents=["t_r1", "t_r2"],                     # promotes to ready when both complete
+    body="one-pager, 300 words, neutral tone",
+)
+kanban_complete(summary="decomposed into 2 research tasks + 1 writer; linked dependencies")
+```
+
+The "(Orchestrators)" tools — `kanban_list`, `kanban_create`, `kanban_link`, `kanban_unblock`, and `kanban_comment` on foreign tasks — are available through the same toolset; the convention (encoded in the auto-injected kanban guidance) is that worker agents don't fan out or route unrelated work, and orchestrator agents don't execute implementation work. Dispatcher-spawned workers are still task-scoped for destructive lifecycle operations and cannot mutate unrelated tasks.
+
+### Why tools instead of shelling to `hermes kanban`
+
+Three reasons:
+
+1. **Backend portability.** Workers whose terminal tool points at a remote backend (Docker / Modal / SSH / a plugin sandbox) would run `hermes kanban complete` *inside* the container, where `hermes` isn't installed and `~/.hermes/kanban.db` isn't mounted. The kanban tools run in the agent's own Python process and always reach `~/.hermes/kanban.db` regardless of terminal backend.
+2. **No shell-quoting fragility.** Passing `--metadata '{"files": [...]}'` through shlex + argparse is a latent footgun. Structured tool args skip it entirely.
+3. **Better errors.** Tool results are structured JSON the model can reason about, not stderr strings it has to parse.
+
+**Zero schema footprint on normal sessions.** A regular `hermes chat` session has zero `kanban_*` tools in its schema unless the active agent explicitly enables the `kanban` toolset for orchestrator work. Dispatcher-spawned task workers get task-scoped tools because `HERMES_KANBAN_TASK` is set; orchestrator agents get the broader routing surface through config. No tool bloat for users who never touch kanban.
+
+The auto-injected kanban guidance teaches the model which tool to call when and in what order. It is injected only for the dispatcher-spawned worker that owns the task: an interactive session that merely has the `kanban` toolset enabled keeps the tools but is not told it "has been assigned ONE task", and a `delegate_task` child or a cron run fired from inside a worker — which inherit the worker's `HERMES_KANBAN_TASK` — neither receives the worker protocol nor records a terminal outcome against the worker's card when its own turn budget runs out.
+
+### Recommended handoff evidence
+
+`kanban_complete(summary=..., metadata={...})` is intentionally flexible:
+the summary is the human-readable closeout, and `metadata` is the
+machine-readable handoff that downstream agents, reviewers, or dashboards can
+reuse without scraping prose.
+
+For engineering and review tasks, prefer this optional metadata shape:
+
+```
+{
+  "changed_files": ["path/to/file.py"],
+  "verification": ["pytest tests/hermes_cli/test_kanban_db.py -q"],
+  "dependencies": ["parent task id or external issue, if any"],
+  "blocked_reason": null,
+  "retry_notes": "what failed before, if this was a retry",
+  "residual_risk": ["what was not tested or still needs human review"]
+}
+```
+
+These keys are a convention, not a schema requirement. The useful property is
+that every worker leaves enough evidence for the next reader to answer four
+questions quickly:
+
+1. What changed?
+2. How was it verified?
+3. What can unblock or retry this if it fails?
+4. What risk is still deliberately left open?
+
+Keep secrets, raw logs, tokens, OAuth material, and unrelated transcripts out of
+`metadata`. Store pointers and summaries instead. If a task has no files or
+tests, say so explicitly in `summary` and use `metadata` for the evidence that
+does exist, such as source URLs, issue ids, or manual review steps.
+
+### The worker lifecycle
+
+Every agent that works kanban tasks automatically gets the worker lifecycle — it's injected into the worker's system prompt at spawn (the `KANBAN_GUIDANCE` block), so there is **nothing to install or configure**. It teaches the worker the full lifecycle in **tool calls**, not CLI commands:
+
+1. On spawn, call `kanban_show()` to read title + body + parent handoffs + prior attempts + full comment thread.
+2. `cd $HERMES_KANBAN_WORKSPACE` (via the terminal tool) and do the work there.
+3. Call `kanban_heartbeat(note="...")` every few minutes during long operations. **If your work may run longer than 1 hour, call `kanban_heartbeat` at least once an hour** — the dispatcher reclaims tasks that have been running past `kanban.dispatch_stale_timeout_seconds` (default 4 h) with no heartbeat in the last hour, on the assumption the worker crashed without cleanup. A reclaim is benign (the task goes back to `ready` for re-dispatch without a failure-counter tick) but you lose your current run's progress.
+4. Complete with `kanban_complete(summary="...", metadata={...})`, hand a code change off for same-card review with `kanban_request_review(summary="...")`, or `kanban_block(reason="...")` if stuck.
+
+Normal tool activity also extends the claim automatically (the worker mirrors its in-process liveness onto the board about once a minute). That bridge only works for a process the dispatcher spawned itself: a process that carries `HERMES_DELEGATED_CHILD_CONTEXT` next to `HERMES_KANBAN_TASK` (a `delegate_task` descendant, or a hand-launched copy of a worker's environment) is fenced from the board — its auto-heartbeat logs one `kanban auto-heartbeat for task … refused` warning and `kanban_complete` / `kanban_request_review` refuse. Fix the launch (let the dispatcher spawn the worker) rather than exporting the marker away.
+
+That final terminal board call (`kanban_complete` / `kanban_request_review` /
+`kanban_block`; reviewers end with `kanban_complete` or `kanban_request_changes`)
+is part of the worker
+protocol. If the worker process exits with status 0 while the task is still
+`running`, the dispatcher treats that as a protocol violation and emits a
+`protocol_violation` event. A dispatcher-spawned worker whose turn failed
+therefore exits non-zero: `1` for an ordinary failure, `75`
+(`EX_TEMPFAIL`) when the provider was rate-limited, overloaded, returning
+5xx or timing out, or the account hit a billing/quota wall — the dispatcher records that run as `rate_limited` and
+requeues the task without counting a failure, so a quota window is never
+booked as a protocol violation — and `78` (`EX_CONFIG`) when the provider
+rejected something a retry cannot fix: the agent's credential (401/403,
+revoked or invalid key), the model (404 / model not found) or the TLS chain.
+That **terminal provider error** trips the circuit breaker on the first
+occurrence: the dispatcher records the run as `crashed` with
+`exit_kind: terminal_provider`, emits `gave_up` with `terminal_provider: true`
+and parks the card `blocked` (sticky — `recompute_ready` will not auto-resume
+it) with the provider's own words in `last_failure_error`, instead of
+re-spawning into the same wall until `kanban.failure_limit` / `max_retries`
+is spent. Both lanes get the same booking: a reviewer worker that dies on a
+revoked key parks the card exactly like an implementer. `hermes kanban show`
+surfaces it as *Provider rejected this agent's credential or model — blocked
+after one attempt*; fix the assignee agent's provider (`hermes -p <profile> auth` / `setup`), then `hermes kanban unblock <id>`. The worker also writes its exit code as the
+last line of its own log (`[kanban-worker-exit] rc=<code>`), so a per-tick
+`hermes kanban dispatch` process — which never reaped the worker and cannot
+read its exit status — books the same death the same way the gateway-embedded
+dispatcher does; a worker killed before it reaches that line is a plain
+`crashed` (`pid <n> not alive`).
+
+**Agent-side prevention:** Before the worker exits, Hermes injects up to two
+synthetic nudges when it detects the model is about to stop without a terminal
+board tool call. This catches the common case where the model narrates the next
+step ("Let me write the report") and stops with `finish_reason=stop`. The nudge
+reminds the model to call `kanban_complete`, `kanban_request_review` or `kanban_block`
+immediately. A worker that already handed its card off (`kanban_request_review`, or
+`kanban_request_changes` from a reviewer) is never nudged — the handoff is its terminal
+call, and the nudge never asks it to `kanban_complete` a card that is under review. This
+guard is active only for the dispatcher-spawned worker itself (`HERMES_KANBAN_TASK` is
+set and the run owns that task) — `delegate_task` children and cron jobs run inside
+the worker inherit the variable but are never nudged, since they have no board tools —
+and can be disabled with `HERMES_KANBAN_STOP_NUDGE=0`.
+
+**Dispatcher-side recovery:** If the nudges are exhausted or the worker crashes
+before reaching the nudge, the dispatcher gives the violation a **bounded retry**
+(up to `_PROTOCOL_VIOLATION_FAILURE_LIMIT` consecutive violations, default 3)
+before auto-blocking the task instead of respawning it into the same loop. The
+budget counts only *consecutive* clean-exit protocol violations — interleaved
+rate-limited requeues are neutral, and any other failure kind resets the
+streak — and a per-task `max_retries` overrides the bound. A card blocked by
+this budget stays blocked (it is not auto-promoted like a below-`failure_limit`
+breaker block) until `hermes kanban unblock <id>`, which also grants a fresh
+retry budget. This usually means
+the model wrote a plain-text answer and exited without using the Kanban tool
+surface.
+
+The lifecycle plus the load-bearing reference details (workspace kinds, deliverable `artifacts`, claiming created cards) ship in that system-prompt block, so every worker has them regardless of which agent it runs under — no per-agent skill setup required.
+
+**Worker session names.** A worker's session is titled after its card (`Fix the swap modal`, or `Kanban task <id>` when the board row can't be read) at spawn, so `hermes sessions` and session search show the card, not a model's guess. Workers never make the auxiliary `title_generation` model call that names interactive sessions; a manual `/title` in a worker session still wins.
+
+### Pinning extra skills to a specific task
+
+Sometimes a single task needs specialist context the assignee agent doesn't carry by default — a translation job that needs the `translation` skill, a review task that needs `github-code-review`, a security audit that needs `security-pr-audit`. Rather than editing the assignee's agent every time, attach the skills directly to the task.
+
+**From an orchestrator agent** (the usual case — one agent routing work to another), use the `kanban_create` tool's `skills` array:
+
+```
+kanban_create(
+    title="translate README to Japanese",
+    assignee="linguist",
+    skills=["translation"],
+)
+
+kanban_create(
+    title="audit auth flow",
+    assignee="reviewer",
+    skills=["security-pr-audit", "github-code-review"],
+)
+```
+
+**From a human (CLI / slash command)**, repeat `--skill` for each one:
+
+```
+hermes kanban create "translate README to Japanese" \
+    --assignee linguist \
+    --skill translation
+
+hermes kanban create "audit auth flow" \
+    --assignee reviewer \
+    --skill security-pr-audit \
+    --skill github-code-review
+```
+
+**From the dashboard**, type the skills comma-separated into the **skills** field of the create-task dialog.
+
+The dispatcher emits one `--skills <name>` flag per skill listed, so the worker spawns with all of them loaded on top of the auto-injected kanban guidance. The skill names must match skills that are actually installed on the assignee's agent (run `hermes skills list` to see what's available); there's no runtime install.
+
+### Per-task model override
+
+Pin a task's worker to a specific model (and optionally provider), independent of the assignee agent's default:
+
+```
+# At creation
+hermes kanban create "hard refactor" --assignee coder \
+    --model claude-opus-4.6 --provider anthropic
+
+# Or later — takes effect on the next dispatch
+hermes kanban set-model t_abcd claude-opus-4.6 --provider anthropic
+hermes kanban set-model t_abcd none    # clear the override
+```
+
+The dispatcher spawns the worker with the pinned model (`--provider <name>` is passed when set; `--provider` requires a model). The dashboard's per-task model dropdown drives the same `model_override` field. With no override, the worker uses its agent's configured model.
+
+### Cost strategy: frontier orchestrator, inexpensive workers
+
+Kanban's per-agent configs make the planner/worker cost split natural. Decomposing a project into well-scoped cards takes frontier-level judgment; executing a card that already carries a clear goal, context, and handoff evidence usually doesn't — and the workers are where the vast majority of tokens are spent, so the worker model is where the cost lives. Run your orchestrator/dispatcher agent on a frontier model and point worker agents at inexpensive models. Each agent has its own `config.yaml` under `~/.hermes/profiles/<name>/`, and the dispatcher injects the agent-scoped `HERMES_HOME` when it spawns `hermes -p <assignee>`, so each worker reads its own agent's model settings:
+
+```
+# ~/.hermes/config.yaml (orchestrator / dispatcher profile)
+model:
+  default: "your-frontier-model"
+
+# ~/.hermes/profiles/coder/config.yaml (worker profile)
+model:
+  default: "your-inexpensive-model"
+
+# ~/.hermes/profiles/researcher/config.yaml (another worker profile)
+model:
+  default: "your-inexpensive-model"
+```
+
+For the occasional quality-sensitive card, pin just that task back to a stronger model with the [per-task model override](#per-task-model-override) (`--model`/`--provider` at create time, `hermes kanban set-model` later, or the dashboard's model dropdown) — no agent edits needed.
+
+### Lifecycle plugin hooks
+
+Board transitions fire [plugin hooks](/docs/user-guide/features/hooks#plugin-hooks): `kanban_task_claimed`, `kanban_task_completed`, and `kanban_task_blocked`, each carrying `task_id` and `profile_name`. Hooks fire **after** the board DB change commits, so callbacks always see durable state. Note the process split: `kanban_task_claimed` fires in the **dispatcher** process, while `kanban_task_completed`/`kanban_task_blocked` fire in the **worker** process — register the hook in the dispatcher agent to observe every transition centrally.
+
+```
+def register(ctx):
+    def on_blocked(task_id=None, profile_name=None, **kw):
+        ctx.dispatch_tool("terminal", {"command": f"notify-send 'kanban blocked: {task_id}'"})
+    ctx.register_hook("kanban_task_blocked", on_blocked)
+```
+
+### Goal-mode cards (`--goal`)
+
+By default each worker gets **one shot** at its card — do the work, call `kanban_complete`/`kanban_block`, exit. Pass `--goal` (CLI) or `goal_mode=True` (the `kanban_create` tool / dashboard) to instead run that worker in a **goal loop**, the same Ralph-style engine behind the `/goal` slash command: after every turn an auxiliary judge checks the worker's output against the card's title + body (treated as the acceptance criteria), and if the work isn't done — and the turn budget remains — the worker keeps going **in the same session** until the judge agrees, the worker terminates the task itself, or the budget runs out (which **blocks** the card for human review rather than exiting silently). If the judge rules the goal **unachievable** as written, the card is blocked immediately with the judge's reason — an impossible card is never marked done, and `kanban complete` / `kanban request-review` on such a card are rejected with a pointer to `kanban block` or re-scoping.
+
+```
+hermes kanban create "Translate the docs site to French" \
+    --body "Acceptance: every page translated, no English left, links intact." \
+    --assignee linguist \
+    --goal \
+    --goal-max-turns 15      # optional; default 20
+```
+
+Use it for open-ended, multi-step, or "keep going until X is true" cards. Skip it for cheap one-shot work — the per-turn judge overhead isn't worth it, and the dispatcher's existing retry/circuit-breaker already handles transient worker failures. The judge is only as good as your goal text, so write the body as **explicit acceptance criteria**.
+
+The judge gate on `kanban complete` / `kanban request-review` (and the matching `kanban_complete` / `kanban_request_review` tools) only rejects on a **real verdict**. If the judge call itself fails — relay error, auth, timeout — the handoff is allowed and a `goal judge unreachable … allowing lifecycle handoff` warning lands in the log, so an unreachable judge never blocks a human approval. The headless CLI gate sends the same per-task relay-affinity key (`kanban:<task-id>`) as `specify`/`decompose`, so relays that require a session key accept the judge request.
+
+A goal-mode worker's **Worker log** (dashboard drawer, `hermes kanban log <id>`) carries the same live tool feed as any other worker's, plus one `kanban goal loop: turn N/M verdict=…` line per judged turn, so you can follow what the loop is doing while the card is running.
+
+> [!NOTE]
+>
+> Goal-mode cards borrow the `/goal` engine — they don't connect to it
+>
+> `--goal` runs the continuation loop *inside that one card's worker session*. It shares the engine with the [`/goal` slash command](/docs/user-guide/features/goals), not the state: setting a `/goal` in a chat session never creates, claims, or moves a kanban card, and a goal-mode card's loop is invisible to any chat session's `/goal status`. If you want this conversation to keep iterating, use [`/goal`](/docs/user-guide/features/goals); if you want work on the board, create a card.
 
 ### How the orchestrator behaves
 

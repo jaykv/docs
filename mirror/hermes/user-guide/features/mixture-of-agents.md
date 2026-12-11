@@ -10,157 +10,155 @@ When you select a MoA preset, the preset's aggregator is the acting model. It is
 
 > [!NOTE]
 >
-> ****
->
-> Who pays for a MoA run
+> **Who pays for a MoA run**
 >
 > The **aggregator is billed for the whole run**: it runs every step of the tool loop, so almost all of a preset's cost lands on the aggregator's provider. References only advise once per user turn (with the default `fanout`). If your main model is on a subscription provider but the aggregator sits elsewhere, the run is billed to the aggregator's provider, not to your subscription — `hermes moa configure` and `hermes moa list` print a one-line notice whenever the aggregator's provider differs from `model.provider`, and the Desktop editor, `hermes model`, and `/model` mark the aggregator slot as the acting, billed model.
->
-> Use MoA when a hard task benefits from multiple model perspectives but still needs Hermes' normal agent loop: tool calls, follow-up iterations, interrupts, transcript persistence, and the same session context as any other message.
->
-> ## Select a MoA preset as your model
->
-> You can select a preset through the normal model picker surfaces:
->
-> ```
-> /model default --provider moa
-> /model review --provider moa
-> ```
->
-> MoA presets are selectable on **every Hermes surface**, because MoA is a normal provider in the model system:
->
-> - **CLI / gateway / TUI `/model`** — `/model <preset> --provider moa`, or `/model --provider moa` for the default preset. A bare `/model <preset>` also works when the name exactly matches a configured preset.
-> - **`hermes model`** and the **Dashboard model picker** — a `Mixture of Agents` provider row appears with your preset names as its models.
-> - **Desktop GUI app** — the model dropdown shows an `MoA presets` section; selecting one (`MoA: <preset>`) switches the active model to that preset. The Desktop settings panel also creates and edits presets.
->
-> Configured presets therefore show up wherever you would pick any other model.
->
-> ## Slash command shortcut
->
-> `/moa` is one-shot convenience sugar. It runs a single prompt through the **default** MoA preset, then restores whatever model you were on:
->
-> ```
-> /moa design and implement a migration plan for this flaky test cluster
-> ```
->
-> Hermes temporarily switches to the default MoA preset for that one turn, sends the prompt, then restores your previous model afterward. The whole argument is the prompt — `/moa` no longer interprets it as a preset name.
->
-> ```
-> /moa
-> ```
->
-> Bare `/moa` (no prompt) just prints usage.
->
-> To **switch** to a MoA preset for the rest of the session, select it from the model picker — MoA presets appear under a `Mixture of Agents` provider in every model-selection surface (see above). `/moa` is deliberately not a model switch, so a normal prompt can never accidentally change your model.
->
-> ## How it works in the agent loop
->
-> For each main model call when provider `moa` is selected, Hermes:
->
-> 1. resolves the selected preset by name;
-> 2. runs the configured reference models without tool schemas (they receive only the conversation's user/assistant text — not the Hermes system prompt or tool-call transcript — so reference calls stay cheap and avoid strict-provider rejections);
-> 3. appends the reference outputs as private context for the aggregator;
-> 4. calls the configured aggregator with the normal Hermes tool schema;
-> 5. treats the aggregator response as the real model response;
-> 6. if the aggregator calls tools, Hermes executes those tools normally;
-> 7. on the next model iteration, the same MoA process runs again over the updated conversation, including tool results.
->
-> Because MoA is selected through the normal model system, it composes automatically with `/goal`, gateway sessions, TUI sessions, and Desktop chat.
->
-> ## Configure presets
->
-> You can configure named MoA presets from:
->
-> - Dashboard → Models → Model Settings → Mixture of Agents
-> - Desktop app → Settings → Model → Mixture of Agents
-> - `hermes moa configure [name]`
-> - `config.yaml`
->
-> The config stores explicit provider/model pairs, so you can mix providers and use multiple models from the same provider:
->
-> ```
-> moa:
->   default_preset: default
->   presets:
->     default:
->       reference_models:
->         - provider: openai-codex
->           model: gpt-6.1-sol
->         - provider: openrouter
->           model: deepseek/deepseek-v4-pro
->       aggregator:
->         provider: openrouter
->         model: anthropic/claude-opus-4.8
->       # Optional: pin sampling temperatures. When omitted (the default),
->       # temperature is NOT sent and each model uses its provider default —
->       # the same behavior as a single-model Hermes agent.
->       # reference_temperature: 0.6
->       # aggregator_temperature: 0.4
->
->       enabled: true
-> ```
->
-> Default preset:
->
-> - reference: `openai-codex:gpt-6.1-sol` (`gpt-6-luna` on ChatGPT Free/Go plans)
-> - reference: `openrouter:deepseek/deepseek-v4-pro`
-> - aggregator / acting model: `openrouter:anthropic/claude-opus-4.8`
->
-> The Codex advisor was `gpt-5.5` until Codex with ChatGPT sign-in retired it. A saved preset still
-> naming `openai-codex:gpt-5.5` moves to `gpt-6.1-sol` on the next config migration (`hermes update`
-> or `hermes config migrate`); other slots are left as they are.
->
-> ### Advisor output
->
-> MoA uses provider-owned output limits. Preset and per-slot output-token cap
-> settings are no longer supported. Provider defaults vary; omission does not
-> always mean the model maximum. Native protocols that require an output limit
-> receive an internal value from Hermes.
->
-> ### Advisor cadence with `fanout`
->
-> By default the advisors run **once per user turn** (`fanout: user_turn`) —
-> they synthesize plan-level advice on the first message of the turn, then the
-> acting aggregator works through the rest of the tool loop alone. This is the
-> cheapest cadence: advisor cost does not multiply with the number of tool
-> calls in a turn. Two alternative cadences trade cost for advice freshness:
->
-> - `fanout: per_iteration` — advisors re-run on **every tool iteration**, so
->   their advice always tracks the latest tool results — at the cost of
->   multiplying advisor latency and spend by the number of tool calls in a
->   turn.
-> - `fanout: every_n:3` — the middle ground: advisors run on the **first**
->   iteration of each user turn and then every **3rd** tool iteration (any
->   `N >= 2` works). Iterations in between reuse the cached guidance from the
->   last advisor run, so the aggregator still gets advice on every step — it is
->   just refreshed every N steps instead of every step. The counter resets on
->   each new user message, so every turn starts with fresh advice. The mapping
->   form `fanout: {mode: every_n, n: 3}` is also accepted and normalized to
->   the string form.
->
-> ```
-> moa:
->   presets:
->     fresh:
->       reference_models:
->         - provider: openrouter
->           model: anthropic/claude-opus-4.8
->       aggregator:
->         provider: openrouter
->         model: openai/gpt-5.5
->       fanout: per_iteration   # advisors refresh on every tool iteration
-> ```
->
-> Unknown or malformed values fall back to `user_turn`.
->
-> HDCALLOUTSTARTNOTE
 
-Default change
+Use MoA when a hard task benefits from multiple model perspectives but still needs Hermes' normal agent loop: tool calls, follow-up iterations, interrupts, transcript persistence, and the same session context as any other message.
 
-Prior to July 2026 the default cadence was `per_iteration`. The default is
-now `user_turn` — the cheapest, lowest-impact cadence — until per-mode
-benchmarks justify a costlier default. Presets that want per-step advising
-back set `fanout: per_iteration` explicitly.
+## Select a MoA preset as your model
+
+You can select a preset through the normal model picker surfaces:
+
+```
+/model default --provider moa
+/model review --provider moa
+```
+
+MoA presets are selectable on **every Hermes surface**, because MoA is a normal provider in the model system:
+
+- **CLI / gateway / TUI `/model`** — `/model <preset> --provider moa`, or `/model --provider moa` for the default preset. A bare `/model <preset>` also works when the name exactly matches a configured preset.
+- **`hermes model`** and the **Dashboard model picker** — a `Mixture of Agents` provider row appears with your preset names as its models.
+- **Desktop GUI app** — the model dropdown shows an `MoA presets` section; selecting one (`MoA: <preset>`) switches the active model to that preset. The Desktop settings panel also creates and edits presets.
+
+Configured presets therefore show up wherever you would pick any other model.
+
+## Slash command shortcut
+
+`/moa` is one-shot convenience sugar. It runs a single prompt through the **default** MoA preset, then restores whatever model you were on:
+
+```
+/moa design and implement a migration plan for this flaky test cluster
+```
+
+Hermes temporarily switches to the default MoA preset for that one turn, sends the prompt, then restores your previous model afterward. The whole argument is the prompt — `/moa` no longer interprets it as a preset name.
+
+```
+/moa
+```
+
+Bare `/moa` (no prompt) just prints usage.
+
+To **switch** to a MoA preset for the rest of the session, select it from the model picker — MoA presets appear under a `Mixture of Agents` provider in every model-selection surface (see above). `/moa` is deliberately not a model switch, so a normal prompt can never accidentally change your model.
+
+## How it works in the agent loop
+
+For each main model call when provider `moa` is selected, Hermes:
+
+1. resolves the selected preset by name;
+2. runs the configured reference models without tool schemas (they receive only the conversation's user/assistant text — not the Hermes system prompt or tool-call transcript — so reference calls stay cheap and avoid strict-provider rejections);
+3. appends the reference outputs as private context for the aggregator;
+4. calls the configured aggregator with the normal Hermes tool schema;
+5. treats the aggregator response as the real model response;
+6. if the aggregator calls tools, Hermes executes those tools normally;
+7. on the next model iteration, the same MoA process runs again over the updated conversation, including tool results.
+
+Because MoA is selected through the normal model system, it composes automatically with `/goal`, gateway sessions, TUI sessions, and Desktop chat.
+
+## Configure presets
+
+You can configure named MoA presets from:
+
+- Dashboard → Models → Model Settings → Mixture of Agents
+- Desktop app → Settings → Model → Mixture of Agents
+- `hermes moa configure [name]`
+- `config.yaml`
+
+The config stores explicit provider/model pairs, so you can mix providers and use multiple models from the same provider:
+
+```
+moa:
+  default_preset: default
+  presets:
+    default:
+      reference_models:
+        - provider: openai-codex
+          model: gpt-6.1-sol
+        - provider: openrouter
+          model: deepseek/deepseek-v4-pro
+      aggregator:
+        provider: openrouter
+        model: anthropic/claude-opus-4.8
+      # Optional: pin sampling temperatures. When omitted (the default),
+      # temperature is NOT sent and each model uses its provider default —
+      # the same behavior as a single-model Hermes agent.
+      # reference_temperature: 0.6
+      # aggregator_temperature: 0.4
+
+      enabled: true
+```
+
+Default preset:
+
+- reference: `openai-codex:gpt-6.1-sol` (`gpt-6-luna` on ChatGPT Free/Go plans)
+- reference: `openrouter:deepseek/deepseek-v4-pro`
+- aggregator / acting model: `openrouter:anthropic/claude-opus-4.8`
+
+The Codex advisor was `gpt-5.5` until Codex with ChatGPT sign-in retired it. A saved preset still
+naming `openai-codex:gpt-5.5` moves to `gpt-6.1-sol` on the next config migration (`hermes update`
+or `hermes config migrate`); other slots are left as they are.
+
+### Advisor output
+
+MoA uses provider-owned output limits. Preset and per-slot output-token cap
+settings are no longer supported. Provider defaults vary; omission does not
+always mean the model maximum. Native protocols that require an output limit
+receive an internal value from Hermes.
+
+### Advisor cadence with `fanout`
+
+By default the advisors run **once per user turn** (`fanout: user_turn`) —
+they synthesize plan-level advice on the first message of the turn, then the
+acting aggregator works through the rest of the tool loop alone. This is the
+cheapest cadence: advisor cost does not multiply with the number of tool
+calls in a turn. Two alternative cadences trade cost for advice freshness:
+
+- `fanout: per_iteration` — advisors re-run on **every tool iteration**, so
+  their advice always tracks the latest tool results — at the cost of
+  multiplying advisor latency and spend by the number of tool calls in a
+  turn.
+- `fanout: every_n:3` — the middle ground: advisors run on the **first**
+  iteration of each user turn and then every **3rd** tool iteration (any
+  `N >= 2` works). Iterations in between reuse the cached guidance from the
+  last advisor run, so the aggregator still gets advice on every step — it is
+  just refreshed every N steps instead of every step. The counter resets on
+  each new user message, so every turn starts with fresh advice. The mapping
+  form `fanout: {mode: every_n, n: 3}` is also accepted and normalized to
+  the string form.
+
+```
+moa:
+  presets:
+    fresh:
+      reference_models:
+        - provider: openrouter
+          model: anthropic/claude-opus-4.8
+      aggregator:
+        provider: openrouter
+        model: openai/gpt-5.5
+      fanout: per_iteration   # advisors refresh on every tool iteration
+```
+
+Unknown or malformed values fall back to `user_turn`.
+
+> [!NOTE]
+>
+> **Default change**
+>
+> Prior to July 2026 the default cadence was `per_iteration`. The default is
+> now `user_turn` — the cheapest, lowest-impact cadence — until per-mode
+> benchmarks justify a costlier default. Presets that want per-step advising
+> back set `fanout: per_iteration` explicitly.
 
 ### Privacy filter for advisor outputs
 

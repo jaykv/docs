@@ -104,152 +104,150 @@ What happens:
 2. It appears in your `skills_list` output
 3. It becomes available as a slash command
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Installed skills take effect in new sessions. If you want it available in the current session, use `/reset` to start fresh, or add `--now` to invalidate the prompt cache immediately (costs more tokens on the next turn).
->
-> ### Verifying Installation
->
-> ```
-> # Check it's there
-> hermes skills list | grep arxiv
->
-> # Or in chat
-> /skills search arxiv
-> ```
->
-> ---
->
-> ## Plugin-Provided Skills
->
-> Plugins can bundle their own skills using namespaced names (`plugin:skill`). This prevents name collisions with built-in skills.
->
-> ```
-> # Load a plugin skill by its qualified name
-> skill_view("superpowers:writing-plans")
->
-> # Built-in skill with the same base name is unaffected
-> skill_view("writing-plans")
-> ```
->
-> Plugin skills are **not** listed in the system prompt and don't appear in `skills_list`. They're opt-in — load them explicitly when you know a plugin provides one. When loaded, the agent sees a banner listing sibling skills from the same plugin.
->
-> For how to ship skills in your own plugin, see [Build a Hermes Plugin → Bundle skills](/docs/developer-guide/plugins#bundle-skills).
->
-> ---
->
-> ## Configuring Skill Settings
->
-> Some skills declare configuration they need in their frontmatter:
->
-> ```
-> metadata:
->   hermes:
->     config:
->       - key: tenor.api_key
->         description: "Tenor API key for GIF search"
->         prompt: "Enter your Tenor API key"
->         url: "https://developers.google.com/tenor/guides/quickstart"
-> ```
->
-> When a skill with config is first loaded, Hermes prompts you for the values. They're stored in `config.yaml` under `skills.config.*`.
->
-> Manage skill config from the CLI:
->
-> ```
-> # Interactive config for a specific skill
-> hermes skills config gif-search
->
-> # View all skill config
-> hermes config get skills.config --json
-> ```
->
-> ---
->
-> ## Creating Your Own Skill
->
-> Skills are just markdown files with YAML frontmatter. Creating one takes under five minutes.
->
-> ### 1. Create the Directory
->
-> ```
-> mkdir -p ~/.hermes/skills/my-category/my-skill
-> ```
->
-> ### 2. Write SKILL.md
->
-> ~/.hermes/skills/my-category/my-skill/SKILL.md
->
-> ```
-> ---
-> name: my-skill
-> description: Brief description of what this skill does
-> version: 1.0.0
-> metadata:
->   hermes:
->     tags: [my-tag, automation]
->     category: my-category
-> ---
->
-> # My Skill
->
-> ## When to Use
-> Use this skill when the user asks about [specific topic] or needs to [specific task].
->
-> ## Procedure
-> 1. First, check if [prerequisite] is available
-> 2. Run `command --with-flags`
-> 3. Parse the output and present results
->
-> ## Pitfalls
-> - Common failure: [description]. Fix: [solution]
-> - Watch out for [edge case]
->
-> ## Verification
-> Run `check-command` to confirm the result is correct.
-> ```
->
-> ### 3. Add Reference Files (Optional)
->
-> Skills can include supporting files the agent loads on demand:
->
-> ```
-> my-skill/
-> ├── SKILL.md                    # Main skill document
-> ├── references/
-> │   ├── api-docs.md             # API reference the agent can consult
-> │   └── examples.md             # Example inputs/outputs
-> ├── templates/
-> │   └── config.yaml             # Template files the agent can use
-> └── scripts/
->     └── setup.sh                # Scripts the agent can execute
-> ```
->
-> Reference these in your SKILL.md:
->
-> ```
-> For API details, load the reference: `skill_view("my-skill", "references/api-docs.md")`
-> ```
->
-> ### 4. Test It
->
-> Start a new session and try your skill:
->
-> ```
-> hermes chat -q "/my-skill help me with the thing"
-> ```
->
-> The skill appears automatically — no registration needed. Drop it in `~/.hermes/skills/` and it's live.
->
-> HDCALLOUTSTARTNOTE
 
-info
+### Verifying Installation
 
-The agent can also create and update skills itself using `skill_manage`. After solving a complex problem, Hermes may offer to save the approach as a skill for next time.
+```
+# Check it's there
+hermes skills list | grep arxiv
+
+# Or in chat
+/skills search arxiv
+```
+
+---
+
+## Plugin-Provided Skills
+
+Plugins can bundle their own skills using namespaced names (`plugin:skill`). This prevents name collisions with built-in skills.
+
+```
+# Load a plugin skill by its qualified name
+skill_view("superpowers:writing-plans")
+
+# Built-in skill with the same base name is unaffected
+skill_view("writing-plans")
+```
+
+Plugin skills are **not** listed in the system prompt and don't appear in `skills_list`. They're opt-in — load them explicitly when you know a plugin provides one. When loaded, the agent sees a banner listing sibling skills from the same plugin.
+
+For how to ship skills in your own plugin, see [Build a Hermes Plugin → Bundle skills](/docs/developer-guide/plugins#bundle-skills).
+
+---
+
+## Configuring Skill Settings
+
+Some skills declare configuration they need in their frontmatter:
+
+```
+metadata:
+  hermes:
+    config:
+      - key: tenor.api_key
+        description: "Tenor API key for GIF search"
+        prompt: "Enter your Tenor API key"
+        url: "https://developers.google.com/tenor/guides/quickstart"
+```
+
+When a skill with config is first loaded, Hermes prompts you for the values. They're stored in `config.yaml` under `skills.config.*`.
+
+Manage skill config from the CLI:
+
+```
+# Interactive config for a specific skill
+hermes skills config gif-search
+
+# View all skill config
+hermes config get skills.config --json
+```
+
+---
+
+## Creating Your Own Skill
+
+Skills are just markdown files with YAML frontmatter. Creating one takes under five minutes.
+
+### 1. Create the Directory
+
+```
+mkdir -p ~/.hermes/skills/my-category/my-skill
+```
+
+### 2. Write SKILL.md
+
+~/.hermes/skills/my-category/my-skill/SKILL.md
+
+```
+---
+name: my-skill
+description: Brief description of what this skill does
+version: 1.0.0
+metadata:
+  hermes:
+    tags: [my-tag, automation]
+    category: my-category
+---
+
+# My Skill
+
+## When to Use
+Use this skill when the user asks about [specific topic] or needs to [specific task].
+
+## Procedure
+1. First, check if [prerequisite] is available
+2. Run `command --with-flags`
+3. Parse the output and present results
+
+## Pitfalls
+- Common failure: [description]. Fix: [solution]
+- Watch out for [edge case]
+
+## Verification
+Run `check-command` to confirm the result is correct.
+```
+
+### 3. Add Reference Files (Optional)
+
+Skills can include supporting files the agent loads on demand:
+
+```
+my-skill/
+├── SKILL.md                    # Main skill document
+├── references/
+│   ├── api-docs.md             # API reference the agent can consult
+│   └── examples.md             # Example inputs/outputs
+├── templates/
+│   └── config.yaml             # Template files the agent can use
+└── scripts/
+    └── setup.sh                # Scripts the agent can execute
+```
+
+Reference these in your SKILL.md:
+
+```
+For API details, load the reference: `skill_view("my-skill", "references/api-docs.md")`
+```
+
+### 4. Test It
+
+Start a new session and try your skill:
+
+```
+hermes chat -q "/my-skill help me with the thing"
+```
+
+The skill appears automatically — no registration needed. Drop it in `~/.hermes/skills/` and it's live.
+
+> [!NOTE]
+>
+> **info**
+>
+> The agent can also create and update skills itself using `skill_manage`. After solving a complex problem, Hermes may offer to save the approach as a skill for next time.
 
 ---
 

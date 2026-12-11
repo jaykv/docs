@@ -1,0 +1,15 @@
+{
+ "page": "https://opencode.ai/docs/",
+ "config": {
+  "logo": "svg[data-slot='icon']"
+ },
+ "favicon": {
+  "file": "favicon.svg",
+  "from": "https://opencode.ai/docs/favicon.svg"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-11T15:42:35+00:00"
+}

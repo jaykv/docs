@@ -23,11 +23,9 @@ Parallel 4-agent cleanup of recent code changes.
 
 > [!NOTE]
 >
+> **info**
 >
-
-info
-
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+> The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
 # Simplify Code — Parallel Review & Cleanup
 

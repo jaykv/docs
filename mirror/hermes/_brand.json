@@ -1,0 +1,22 @@
+{
+ "page": "https://hermesagent.com/docs/getting-started/installation",
+ "config": {
+  "logo": "img[src$='/logo.png']",
+  "logo_dark": "img[src$='/logo-dark.png']"
+ },
+ "favicon": {
+  "file": "favicon.ico",
+  "from": "https://hermesagent.com/docs/img/favicon.ico"
+ },
+ "logo": {
+  "file": "logo.png",
+  "inline": false,
+  "from": "https://hermesagent.com/docs/img/logo.png"
+ },
+ "logo_dark": {
+  "file": "logo-dark.png",
+  "inline": false,
+  "from": "https://hermesagent.com/docs/img/logo-dark.png"
+ },
+ "fetched": "2026-12-11T15:42:36+00:00"
+}

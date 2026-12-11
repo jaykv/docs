@@ -8,11 +8,9 @@ Nous Research has been inducted into the **Nemotron Coalition** of leading AI la
 
 > [!NOTE]
 >
+> **Limited-time offer**
 >
-
-Limited-time offer
-
-The `nvidia/nemotron-3-ultra:free` tier is available from **June 4th to June 18th**. The `:free` tag is what keeps it on the no-cost plan — pick that exact variant.
+> The `nvidia/nemotron-3-ultra:free` tier is available from **June 4th to June 18th**. The `:free` tag is what keeps it on the no-cost plan — pick that exact variant.
 
 Pick whichever install fits you. The **desktop app** is the easiest — no terminal required. If you live in a terminal, the **command-line** install is right below it.
 

@@ -8,19 +8,17 @@ Credential pools let you register multiple API keys or OAuth tokens for the same
 
 This is different from [fallback providers](/docs/user-guide/features/fallback-providers), which switch to a *different* provider entirely. Credential pools are same-provider rotation; fallback providers are cross-provider failover. Pools are tried first — if all pool keys are exhausted, *then* the fallback provider activates.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Key rotation resets the prompt cache
+> **Key rotation resets the prompt cache**
 >
 > Provider-side prompt caches (Anthropic, OpenAI, OpenRouter) are scoped to the account/API key that made the request. When the pool rotates to a different key mid-session, the new key has no cached prefix for your conversation — the next request re-reads the full history at undiscounted input price, and rotating back later is another full re-read unless the earlier key's cache TTL is still alive. Rotation keeps your session running, which is the point, but on long conversations each rotation costs one full-price pass over the context.
+
+> [!TIP]
 >
-> HDCALLOUTSTARTNOTE
-
-tip
-
-Credential pools are mainly for API-key providers (OpenRouter, Anthropic). A single [Nous Portal](/docs/integrations/nous-portal) OAuth covers 300+ models, so most users don't need a pool when on Portal.
+> **tip**
+>
+> Credential pools are mainly for API-key providers (OpenRouter, Anthropic). A single [Nous Portal](/docs/integrations/nous-portal) OAuth covers 300+ models, so most users don't need a pool when on Portal.
 
 ## How It Works
 

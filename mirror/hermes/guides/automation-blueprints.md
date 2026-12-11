@@ -10,19 +10,17 @@ Every blueprint works with **any model** — not locked to a single provider.
 
 For parameterized blueprints with forms instead of cron syntax, see the [Automation Blueprints Catalog](/docs/reference/automation-blueprints-catalog).
 
-> [!NOTE]
+> [!TIP]
 >
+> **Three Trigger Types**
 >
-
-Three Trigger Types
-
-| Trigger | How | Tool |
-| --- | --- | --- |
-| **Schedule** | Runs on a cadence (hourly, nightly, weekly) | `cronjob_manage` tool or `/cron` slash command |
-| **GitHub Event** | Fires on PR opens, pushes, issues, CI results | Webhook platform (`hermes webhook subscribe`) |
-| **API Call** | External service POSTs JSON to your endpoint | Webhook platform (config.yaml routes or `hermes webhook subscribe`) |
-
-All three support delivery to Telegram, Discord, Slack, SMS, email, GitHub comments, or local files.
+> | Trigger | How | Tool |
+> | --- | --- | --- |
+> | **Schedule** | Runs on a cadence (hourly, nightly, weekly) | `cronjob_manage` tool or `/cron` slash command |
+> | **GitHub Event** | Fires on PR opens, pushes, issues, CI results | Webhook platform (`hermes webhook subscribe`) |
+> | **API Call** | External service POSTs JSON to your endpoint | Webhook platform (config.yaml routes or `hermes webhook subscribe`) |
+>
+> All three support delivery to Telegram, Discord, Slack, SMS, email, GitHub comments, or local files.
 
 ---
 

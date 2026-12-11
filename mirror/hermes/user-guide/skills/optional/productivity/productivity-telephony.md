@@ -23,11 +23,9 @@ Provision Twilio numbers, SMS/MMS, and AI outbound calls.
 
 > [!NOTE]
 >
+> **info**
 >
-
-info
-
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+> The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
 # Telephony — Numbers, Calls, and Texts without Core Tool Changes
 

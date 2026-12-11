@@ -19,113 +19,111 @@ In exchange:
 
 If those constraints don't work for your use case, the [Baileys bridge integration](/docs/user-guide/messaging/whatsapp) is the alternative — personal account, no public URL needed, but unofficial and ban-prone.
 
-> [!NOTE]
->
-> ****
+> [!TIP]
 >
 > Which one should I use?
 >
 > - **Cloud API (this guide)** — running a real business bot, want stability, fine with the Meta verification + template paperwork
 > - **[Baileys bridge](/docs/user-guide/messaging/whatsapp)** — personal projects, quick demos, single-user setups, willing to risk the bot phone number's account
->
-> ---
->
-> ## Quick start
->
-> ```
-> hermes whatsapp-cloud
-> ```
->
-> The wizard walks you through every credential, validates each one as you paste it (catches the #1 setup trap — pasting a phone number into the Phone Number ID field), and prints exact follow-up instructions for the parts that need to happen outside the wizard (starting cloudflared, configuring Meta's webhook dashboard).
->
-> The rest of this page is the manual reference.
->
-> ---
->
-> ## Prerequisites
->
-> 1. **A Meta Business account**. Create one at [business.facebook.com](https://business.facebook.com/).
-> 2. **A Meta app with WhatsApp enabled**. See "Creating the Meta app" below.
-> 3. **A way to expose a local port to the public internet** with HTTPS. Cloudflare Tunnel (`cloudflared`) is recommended — free, no port forwarding, no domain required. ngrok, your own domain with a reverse proxy + TLS, or a VPS with the gateway directly bound to a public IP all work too.
-> 4. **Optional but recommended**: ffmpeg on `PATH` so outbound voice messages render as native WhatsApp voice-note bubbles (green waveform) instead of MP3 audio attachments. Hermes degrades gracefully if absent.
->
-> ---
->
-> ## Creating the Meta app
->
-> 1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) → **Create App**.
-> 2. Choose use case: **"Connect with customers through WhatsApp"** → **Next**.
-> 3. Pick or create a business portfolio. Review the publishing requirements. Confirm → **Create app**.
-> 4. After creation you'll land on **Customize use case → Connect on WhatsApp → Quickstart**. Click **Start using the API** → you're now on the **API Setup** page.
-> 5. Make sure a WhatsApp Business Account (WABA) is linked. If you created a new portfolio in step 3, one was auto-created. Verify in the API Setup page.
->
-> You'll need these values from the dashboard — the wizard prompts for them in this order:
->
-> | Value | Where in dashboard | Field shape | Notes |
-> | --- | --- | --- | --- |
-> | **Phone Number ID** | App Dashboard → WhatsApp → API Setup → below the "From" dropdown | Numeric, 15-17 digits | **NOT** the phone number itself. The #1 setup mistake is pasting the actual phone number here. |
-> | **Access Token** | App Dashboard → WhatsApp → API Setup → "Generate access token" | Starts with `EAA`, 100+ chars | Temp tokens last 24h — see "Permanent token" below for production. |
-> | **App Secret** | App Dashboard → Settings → Basic → click "Show" next to App secret | 32-character lowercase hex | Used to verify incoming webhook signatures. Without it, inbound delivery is refused with 503. |
-> | **App ID** (optional) | App Dashboard → Settings → Basic | Numeric, 15-16 digits | Not required for messaging, useful for analytics. |
-> | **WABA ID** (optional) | App Dashboard → WhatsApp → API Setup → near the top | Numeric, 15+ digits | When set, inbound webhooks must match this business account. |
->
-> ---
->
-> ## Permanent token (production)
->
-> Temporary access tokens expire after **24 hours**, which means a token generated today stops working tomorrow. For production deployments use a **System User permanent token**:
->
-> 1. Go to [business.facebook.com/latest/settings](https://business.facebook.com/latest/settings) → **System users** (left sidebar).
-> 2. **Add** → name (e.g. `hermes-bot`) → role: **Admin**.
-> 3. Select the new user → **Assign Assets**:
->    - Select your app → toggle **Manage app** under Full control.
->    - Select your WhatsApp account → toggle **Manage WhatsApp Business Accounts** under Full control.
->    - Click **Assign assets**.
-> 4. **Generate token** with these permissions:
->    - `business_management`
->    - `whatsapp_business_messaging`
->    - `whatsapp_business_management`
-> 5. Set **token expiration: Never**.
-> 6. Copy the token → update `WHATSAPP_CLOUD_ACCESS_TOKEN` in `~/.hermes/.env` → restart the gateway.
->
-> System User tokens don't expire unless you explicitly revoke them.
->
-> ---
->
-> ## Exposing Hermes to the internet
->
-> The Cloud API delivers inbound messages by HTTPS POST to your webhook URL — that means the Hermes gateway has to be reachable from Meta's servers. Three common ways:
->
-> ### Cloudflare Tunnel (recommended)
->
-> Free, no port forwarding, works on Windows / macOS / Linux. Runs as a separate process alongside the gateway.
->
-> **Install:**
->
-> ```
-> # Windows
-> winget install Cloudflare.cloudflared
->
-> # macOS
-> brew install cloudflared
->
-> # Linux
-> # Download the binary from https://github.com/cloudflare/cloudflared/releases
-> ```
->
-> **Run a quick tunnel** (no Cloudflare account needed — gives you a `https://<random>.trycloudflare.com` URL):
->
-> ```
-> cloudflared tunnel --url http://localhost:8090
-> ```
->
-> Note the printed URL — that's what you'll give Meta.
->
-> HDCALLOUTSTARTNOTE
 
-Quick tunnels rotate
+---
 
-The free quick-tunnel URL changes every time you restart `cloudflared`. For a stable URL, log in with `cloudflared tunnel login` and create a named tunnel. Free Cloudflare accounts get unlimited named tunnels — see [Cloudflare's docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) for the named-tunnel workflow.
+## Quick start
+
+```
+hermes whatsapp-cloud
+```
+
+The wizard walks you through every credential, validates each one as you paste it (catches the #1 setup trap — pasting a phone number into the Phone Number ID field), and prints exact follow-up instructions for the parts that need to happen outside the wizard (starting cloudflared, configuring Meta's webhook dashboard).
+
+The rest of this page is the manual reference.
+
+---
+
+## Prerequisites
+
+1. **A Meta Business account**. Create one at [business.facebook.com](https://business.facebook.com/).
+2. **A Meta app with WhatsApp enabled**. See "Creating the Meta app" below.
+3. **A way to expose a local port to the public internet** with HTTPS. Cloudflare Tunnel (`cloudflared`) is recommended — free, no port forwarding, no domain required. ngrok, your own domain with a reverse proxy + TLS, or a VPS with the gateway directly bound to a public IP all work too.
+4. **Optional but recommended**: ffmpeg on `PATH` so outbound voice messages render as native WhatsApp voice-note bubbles (green waveform) instead of MP3 audio attachments. Hermes degrades gracefully if absent.
+
+---
+
+## Creating the Meta app
+
+1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) → **Create App**.
+2. Choose use case: **"Connect with customers through WhatsApp"** → **Next**.
+3. Pick or create a business portfolio. Review the publishing requirements. Confirm → **Create app**.
+4. After creation you'll land on **Customize use case → Connect on WhatsApp → Quickstart**. Click **Start using the API** → you're now on the **API Setup** page.
+5. Make sure a WhatsApp Business Account (WABA) is linked. If you created a new portfolio in step 3, one was auto-created. Verify in the API Setup page.
+
+You'll need these values from the dashboard — the wizard prompts for them in this order:
+
+| Value | Where in dashboard | Field shape | Notes |
+| --- | --- | --- | --- |
+| **Phone Number ID** | App Dashboard → WhatsApp → API Setup → below the "From" dropdown | Numeric, 15-17 digits | **NOT** the phone number itself. The #1 setup mistake is pasting the actual phone number here. |
+| **Access Token** | App Dashboard → WhatsApp → API Setup → "Generate access token" | Starts with `EAA`, 100+ chars | Temp tokens last 24h — see "Permanent token" below for production. |
+| **App Secret** | App Dashboard → Settings → Basic → click "Show" next to App secret | 32-character lowercase hex | Used to verify incoming webhook signatures. Without it, inbound delivery is refused with 503. |
+| **App ID** (optional) | App Dashboard → Settings → Basic | Numeric, 15-16 digits | Not required for messaging, useful for analytics. |
+| **WABA ID** (optional) | App Dashboard → WhatsApp → API Setup → near the top | Numeric, 15+ digits | When set, inbound webhooks must match this business account. |
+
+---
+
+## Permanent token (production)
+
+Temporary access tokens expire after **24 hours**, which means a token generated today stops working tomorrow. For production deployments use a **System User permanent token**:
+
+1. Go to [business.facebook.com/latest/settings](https://business.facebook.com/latest/settings) → **System users** (left sidebar).
+2. **Add** → name (e.g. `hermes-bot`) → role: **Admin**.
+3. Select the new user → **Assign Assets**:
+   - Select your app → toggle **Manage app** under Full control.
+   - Select your WhatsApp account → toggle **Manage WhatsApp Business Accounts** under Full control.
+   - Click **Assign assets**.
+4. **Generate token** with these permissions:
+   - `business_management`
+   - `whatsapp_business_messaging`
+   - `whatsapp_business_management`
+5. Set **token expiration: Never**.
+6. Copy the token → update `WHATSAPP_CLOUD_ACCESS_TOKEN` in `~/.hermes/.env` → restart the gateway.
+
+System User tokens don't expire unless you explicitly revoke them.
+
+---
+
+## Exposing Hermes to the internet
+
+The Cloud API delivers inbound messages by HTTPS POST to your webhook URL — that means the Hermes gateway has to be reachable from Meta's servers. Three common ways:
+
+### Cloudflare Tunnel (recommended)
+
+Free, no port forwarding, works on Windows / macOS / Linux. Runs as a separate process alongside the gateway.
+
+**Install:**
+
+```
+# Windows
+winget install Cloudflare.cloudflared
+
+# macOS
+brew install cloudflared
+
+# Linux
+# Download the binary from https://github.com/cloudflare/cloudflared/releases
+```
+
+**Run a quick tunnel** (no Cloudflare account needed — gives you a `https://<random>.trycloudflare.com` URL):
+
+```
+cloudflared tunnel --url http://localhost:8090
+```
+
+Note the printed URL — that's what you'll give Meta.
+
+> [!WARNING]
+>
+> **Quick tunnels rotate**
+>
+> The free quick-tunnel URL changes every time you restart `cloudflared`. For a stable URL, log in with `cloudflared tunnel login` and create a named tunnel. Free Cloudflare accounts get unlimited named tunnels — see [Cloudflare's docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) for the named-tunnel workflow.
 
 ### ngrok
 

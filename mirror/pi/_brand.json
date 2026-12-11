@@ -1,0 +1,15 @@
+{
+ "page": "https://docs.pi.dev/latest",
+ "config": {
+  "logo": "svg.docs-header-logo"
+ },
+ "favicon": {
+  "file": "favicon.svg",
+  "from": "https://docs.pi.dev/favicon.svg?v=e63c5e98-778f-4ef1-8416-0655c789da0e"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-11T15:42:36+00:00"
+}

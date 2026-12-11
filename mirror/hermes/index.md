@@ -40,13 +40,11 @@ iex (irm https://hermesagent.com/install.ps1)
 
 See the full **[Installation Guide](/docs/getting-started/installation)** for what the installer does, installation ownership and data locations, and Windows-specific notes. For the complete platform support matrix, see **[Platform Support](/docs/getting-started/platform-support)**.
 
-> [!NOTE]
+> [!TIP]
 >
+> **Fastest path to a working agent**
 >
-
-Fastest path to a working agent
-
-After installing, run `hermes setup --portal` — one OAuth covers a model plus all four Tool Gateway tools (web search, image generation, TTS, browser). See [Nous Portal](/docs/integrations/nous-portal).
+> After installing, run `hermes setup --portal` — one OAuth covers a model plus all four Tool Gateway tools (web search, image generation, TTS, browser). See [Nous Portal](/docs/integrations/nous-portal).
 
 ## What is Hermes Agent?
 

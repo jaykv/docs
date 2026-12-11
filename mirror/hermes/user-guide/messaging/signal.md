@@ -10,39 +10,37 @@ Signal is the most privacy-focused mainstream messenger — end-to-end encrypted
 
 > [!NOTE]
 >
-> ****
->
-> No New Python Dependencies
+> **No New Python Dependencies**
 >
 > The Signal adapter uses `httpx` (already a core Hermes dependency) for all communication. No additional Python packages are required. You just need signal-cli installed externally.
->
-> ---
->
-> ## Prerequisites
->
-> - **signal-cli** — Java-based Signal client ([GitHub](https://github.com/AsamK/signal-cli))
-> - **Java 17+** runtime — required by signal-cli
-> - **A phone number** with Signal installed (for linking as a secondary device)
->
-> ### Installing signal-cli
->
-> ```
-> # macOS
-> brew install signal-cli
->
-> # Linux (download latest release)
-> VERSION=$(curl -Ls -o /dev/null -w %{url_effective} \
->   https://github.com/AsamK/signal-cli/releases/latest | sed 's/^.*\/v//')
-> curl -L -O "https://github.com/AsamK/signal-cli/releases/download/v${VERSION}/signal-cli-${VERSION}.tar.gz"
-> sudo tar xf "signal-cli-${VERSION}.tar.gz" -C /opt
-> sudo ln -sf "/opt/signal-cli-${VERSION}/bin/signal-cli" /usr/local/bin/
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-caution
+---
 
-signal-cli is **not** in apt or snap repositories. The Linux install above downloads directly from [GitHub releases](https://github.com/AsamK/signal-cli/releases).
+## Prerequisites
+
+- **signal-cli** — Java-based Signal client ([GitHub](https://github.com/AsamK/signal-cli))
+- **Java 17+** runtime — required by signal-cli
+- **A phone number** with Signal installed (for linking as a secondary device)
+
+### Installing signal-cli
+
+```
+# macOS
+brew install signal-cli
+
+# Linux (download latest release)
+VERSION=$(curl -Ls -o /dev/null -w %{url_effective} \
+  https://github.com/AsamK/signal-cli/releases/latest | sed 's/^.*\/v//')
+curl -L -O "https://github.com/AsamK/signal-cli/releases/download/v${VERSION}/signal-cli-${VERSION}.tar.gz"
+sudo tar xf "signal-cli-${VERSION}.tar.gz" -C /opt
+sudo ln -sf "/opt/signal-cli-${VERSION}/bin/signal-cli" /usr/local/bin/
+```
+
+> [!WARNING]
+>
+> **caution**
+>
+> signal-cli is **not** in apt or snap repositories. The Linux install above downloads directly from [GitHub releases](https://github.com/AsamK/signal-cli/releases).
 
 ---
 
@@ -69,118 +67,116 @@ signal-cli link -n "HermesAgent"
 signal-cli --account +1234567890 daemon --http 127.0.0.1:8080
 ```
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Keep this running in the background. You can use `systemd`, `tmux`, `screen`, or run it as a service.
->
-> Verify it's running:
->
-> ```
-> curl http://127.0.0.1:8080/api/v1/check
-> # Should return: {"versions":{"signal-cli":...}}
-> ```
->
-> ---
->
-> ## Step 3: Configure Hermes
->
-> The easiest way:
->
-> ```
-> hermes gateway setup
-> ```
->
-> Select **Signal** from the platform menu. The wizard will:
->
-> 1. Check if signal-cli is installed
-> 2. Prompt for the HTTP URL (default: `http://127.0.0.1:8080`)
-> 3. Test connectivity to the daemon
-> 4. Ask for your account phone number
-> 5. Configure allowed users and access policies
->
-> ### Manual Configuration
->
-> Add to `~/.hermes/.env`:
->
-> ```
-> # Required
-> SIGNAL_HTTP_URL=http://127.0.0.1:8080
-> SIGNAL_ACCOUNT=+1234567890
->
-> # Security (recommended)
-> SIGNAL_ALLOWED_USERS=+1234567890,+0987654321    # Comma-separated E.164 numbers or UUIDs
->
-> # Optional
-> SIGNAL_GROUP_ALLOWED_USERS=groupId1,groupId2     # Enable groups (omit to disable, * for all)
-> SIGNAL_HOME_CHANNEL=+1234567890                  # Default delivery target for cron jobs
-> ```
->
-> Then start the gateway:
->
-> ```
-> hermes gateway              # Foreground
-> hermes gateway install      # Install as a user service
-> sudo hermes gateway install --system   # Linux only: boot-time system service
-> ```
->
-> ---
->
-> ## Access Control
->
-> ### DM Access
->
-> DM access follows the same pattern as all other Hermes platforms:
->
-> 1. **`SIGNAL_ALLOWED_USERS` set** → only those users can message
-> 2. **No allowlist set** → unknown users get a DM pairing code (approve via `hermes pairing approve signal CODE`)
-> 3. **`SIGNAL_ALLOW_ALL_USERS=true`** → anyone can message (use with caution)
->
-> ### Group Access
->
-> Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
->
-> | Configuration | Behavior |
-> | --- | --- |
-> | Not set (default) | All group messages are ignored. The bot only responds to DMs. |
-> | Set with group IDs | Only listed groups are monitored (e.g., `groupId1,groupId2`). |
-> | Set to `*` | The bot responds in any group it's a member of. |
->
-> ---
->
-> ## Features
->
-> ### Attachments
->
-> The adapter supports sending and receiving media in both directions.
->
-> **Incoming** (user → agent):
->
-> - **Images** — PNG, JPEG, GIF, WebP (auto-detected via magic bytes)
-> - **Audio** — MP3, OGG, WAV, M4A (voice messages transcribed if Whisper is configured)
-> - **Documents** — PDF, ZIP, and other file types
->
-> **Outgoing** (agent → user):
->
-> The agent can send media files via `MEDIA:` tags in responses. The following delivery methods are supported:
->
-> - **Images** — `send_multiple_images` and `send_image_file` send PNG, JPEG, GIF, WebP as native Signal attachments
-> - **Voice** — `send_voice` sends audio files (OGG, MP3, WAV, M4A, AAC) as attachments
-> - **Video** — `send_video` sends MP4 video files
-> - **Documents** — `send_document` sends any file type (PDF, ZIP, etc.)
->
-> All outgoing media goes through Signal's standard attachment API. Unlike some platforms, Signal does not distinguish between voice messages and file attachments at the protocol level.
->
-> Attachment size limit: **100 MB** (both directions).
->
-> HDCALLOUTSTARTNOTE
 
-warning
+Verify it's running:
 
-**Signal servers will rate-limit attachment uploads**, the adapter uses a scheduler for multiple image sending that batches images in groups of 32 and throttles uploads to match the Signal server policy.
+```
+curl http://127.0.0.1:8080/api/v1/check
+# Should return: {"versions":{"signal-cli":...}}
+```
+
+---
+
+## Step 3: Configure Hermes
+
+The easiest way:
+
+```
+hermes gateway setup
+```
+
+Select **Signal** from the platform menu. The wizard will:
+
+1. Check if signal-cli is installed
+2. Prompt for the HTTP URL (default: `http://127.0.0.1:8080`)
+3. Test connectivity to the daemon
+4. Ask for your account phone number
+5. Configure allowed users and access policies
+
+### Manual Configuration
+
+Add to `~/.hermes/.env`:
+
+```
+# Required
+SIGNAL_HTTP_URL=http://127.0.0.1:8080
+SIGNAL_ACCOUNT=+1234567890
+
+# Security (recommended)
+SIGNAL_ALLOWED_USERS=+1234567890,+0987654321    # Comma-separated E.164 numbers or UUIDs
+
+# Optional
+SIGNAL_GROUP_ALLOWED_USERS=groupId1,groupId2     # Enable groups (omit to disable, * for all)
+SIGNAL_HOME_CHANNEL=+1234567890                  # Default delivery target for cron jobs
+```
+
+Then start the gateway:
+
+```
+hermes gateway              # Foreground
+hermes gateway install      # Install as a user service
+sudo hermes gateway install --system   # Linux only: boot-time system service
+```
+
+---
+
+## Access Control
+
+### DM Access
+
+DM access follows the same pattern as all other Hermes platforms:
+
+1. **`SIGNAL_ALLOWED_USERS` set** → only those users can message
+2. **No allowlist set** → unknown users get a DM pairing code (approve via `hermes pairing approve signal CODE`)
+3. **`SIGNAL_ALLOW_ALL_USERS=true`** → anyone can message (use with caution)
+
+### Group Access
+
+Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
+
+| Configuration | Behavior |
+| --- | --- |
+| Not set (default) | All group messages are ignored. The bot only responds to DMs. |
+| Set with group IDs | Only listed groups are monitored (e.g., `groupId1,groupId2`). |
+| Set to `*` | The bot responds in any group it's a member of. |
+
+---
+
+## Features
+
+### Attachments
+
+The adapter supports sending and receiving media in both directions.
+
+**Incoming** (user → agent):
+
+- **Images** — PNG, JPEG, GIF, WebP (auto-detected via magic bytes)
+- **Audio** — MP3, OGG, WAV, M4A (voice messages transcribed if Whisper is configured)
+- **Documents** — PDF, ZIP, and other file types
+
+**Outgoing** (agent → user):
+
+The agent can send media files via `MEDIA:` tags in responses. The following delivery methods are supported:
+
+- **Images** — `send_multiple_images` and `send_image_file` send PNG, JPEG, GIF, WebP as native Signal attachments
+- **Voice** — `send_voice` sends audio files (OGG, MP3, WAV, M4A, AAC) as attachments
+- **Video** — `send_video` sends MP4 video files
+- **Documents** — `send_document` sends any file type (PDF, ZIP, etc.)
+
+All outgoing media goes through Signal's standard attachment API. Unlike some platforms, Signal does not distinguish between voice messages and file attachments at the protocol level.
+
+Attachment size limit: **100 MB** (both directions).
+
+> [!WARNING]
+>
+> **warning**
+>
+> **Signal servers will rate-limit attachment uploads**, the adapter uses a scheduler for multiple image sending that batches images in groups of 32 and throttles uploads to match the Signal server policy.
 
 ### Native Formatting, Reply Quotes, and Reactions
 
@@ -252,13 +248,11 @@ The adapter monitors the SSE connection and automatically reconnects if:
 
 ## Security
 
-> [!NOTE]
+> [!WARNING]
 >
+> **warning**
 >
-
-warning
-
-**Always configure access controls.** The bot has terminal access by default. Without `SIGNAL_ALLOWED_USERS` or DM pairing, the gateway denies all incoming messages as a safety measure.
+> **Always configure access controls.** The bot has terminal access by default. Without `SIGNAL_ALLOWED_USERS` or DM pairing, the gateway denies all incoming messages as a safety measure.
 
 - Phone numbers are redacted in all log output
 - Use DM pairing or explicit allowlists for safe onboarding of new users

@@ -162,223 +162,221 @@ hermes profile delete mybot
 hermes profile delete mybot --yes
 ```
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> warning
+> **warning**
 >
 > This permanently deletes the agent's entire directory including all config, memories, sessions, and skills. The `default` agent (`~/.hermes`) cannot be deleted — use `hermes uninstall` to remove everything.
->
-> ## `hermes profile show`
->
-> ```
-> hermes profile show <name>
-> ```
->
-> Displays details about an agent including its home directory, configured model, gateway status, skills count, and configuration file status.
->
-> The skills count here (and in `hermes profile list`) is counted on the spot. The Desktop and dashboard agent lists are polled every few seconds, so they show the last known count instead and refresh it in the background — a freshly started backend may briefly show `0` skills for an agent until the first background count lands, and a skill you just installed appears in those lists within about a minute.
->
-> This shows the agent's Hermes home directory, not the terminal working directory. Terminal commands start from `terminal.cwd` (or the launch directory on the local backend when `cwd: "."`).
->
-> | Argument | Description |
-> | --- | --- |
-> | `<name>` | Agent to inspect. |
->
-> **Example:**
->
-> ```
-> $ hermes profile show work
-> Profile: work
-> Path:    ~/.hermes/profiles/work
-> Model:   anthropic/claude-sonnet-4 (anthropic)
-> Gateway: stopped
-> Skills:  12
-> .env:    exists
-> SOUL.md: exists
-> Alias:   ~/.local/bin/work
-> ```
->
-> ## `hermes profile alias`
->
-> ```
-> hermes profile alias <name> [options]
-> ```
->
-> Regenerates the shell alias script at `~/.local/bin/<name>` (`<name>.bat` on Windows). Useful if the alias was accidentally deleted or if you need to update it after moving your Hermes installation.
->
-> | Argument / Option | Description |
-> | --- | --- |
-> | `<name>` | Agent to create/update the alias for. |
-> | `--remove` | Remove the wrapper script instead of creating it. Also removes an orphan alias whose agent was deleted: pass the alias name (`hermes doctor` lists them). |
-> | `--name <alias>` | Custom alias name (default: agent name). |
->
-> **Example:**
->
-> ```
-> hermes profile alias work
-> # Creates/updates ~/.local/bin/work
->
-> hermes profile alias work --name mywork
-> # Creates ~/.local/bin/mywork
->
-> hermes profile alias work --remove
-> # Removes the wrapper script
-> ```
->
-> ## `hermes profile rename`
->
-> ```
-> hermes profile rename <old-name> <new-name>
-> ```
->
-> Renames an agent. Updates the directory and shell alias. A gateway service installed under the
-> old name (`hermes -p <old-name> gateway install`) is removed, whether or not the gateway is
-> running, because it would start the old name at the next login; reinstall it with
-> `hermes -p <new-name> gateway install`. Inside the Docker image the s6 gateway slot moves to the
-> new name.
->
-> | Argument | Description |
-> | --- | --- |
-> | `<old-name>` | Current agent name. |
-> | `<new-name>` | New agent name. |
->
-> **Example:**
->
-> ```
-> hermes profile rename mybot assistant
-> # ~/.hermes/profiles/mybot → ~/.hermes/profiles/assistant
-> # ~/.local/bin/mybot → ~/.local/bin/assistant
-> ```
->
-> The rename also migrates the agent's persisted session/routing identity — session keys
-> (`agent:<old>:*`), `sessions.profile_name`, heartbeats, and routing/delivery rows — to the new
-> name. A live multiplexed gateway owns that migration (it holds the routing index in memory), so
-> when it is running the CLI delegates to it. Checkpoint (`/rollback`) history of workspaces that
-> live inside the agent directory is rekeyed to their new path as well, so it stays reachable
-> after the rename; `hermes profile migrate-identity` retries that step too if it was reported as
-> failed.
->
-> ## `hermes profile migrate-identity`
->
-> ```
-> hermes profile migrate-identity <old-name> <new-name>
-> ```
->
-> Retries the identity migration of a rename that already completed. Run it if `hermes profile rename` warned that the live gateway could not migrate session identity: restart the gateway
-> (it reloads the routing index from the database, so the migration lands), or stop it — with no
-> gateway holding the store the command performs the durable rewrite itself.
->
-> The migration is driven by the rows that still name `<old>`, so `profiles/<old>` does not have
-> to exist; only `<new>` is checked. Idempotent — re-running a completed migration succeeds with
-> nothing left to rekey. Exits non-zero when a live gateway refuses the migration, when a
-> database rejects the rewrite (a routing collision, a lock, or one of the two databases failing
-> while the other succeeds), naming the database and error.
->
-> **Example:**
->
-> ```
-> hermes profile rename mybot assistant
-> # ⚠ Profile was renamed, but the live gateway could not migrate session identity (…).
-> #   Restart the gateway, then run:
-> #     hermes profile migrate-identity mybot assistant
->
-> hermes profile migrate-identity mybot assistant
-> # ✓ Session/routing identity migrated: mybot → assistant
-> ```
->
-> ## `hermes profile purge-identity`
->
-> ```
-> hermes profile purge-identity <name>
-> ```
->
-> Retries the identity purge of a delete that already completed. Run it if `hermes profile delete`
-> reported that its session/routing identity settlement is still pending: restart the gateway (it
-> reloads the routing index from the database, so the purge lands), or stop it — with no gateway
-> holding the store the command performs the durable delete itself.
->
-> The purge keys off `<name>` alone, so the agent directory does not have to exist — but an agent
-> that is live again under that name is refused: identity is settled by name, so purging it would take
-> the new agent's routing with it. Routing keys (`agent:<name>:*`), heartbeat rows and the agent's
-> Telegram topic bindings/mode rows are deleted; `delivery_obligations` rows are marked `abandoned`
-> rather than dropped, so pending delivery state is not lost silently. Session rows are not deleted by
-> the purge itself — it settles identity, not history; whether a conversation record outlives a delete
-> is decided by `hermes profile delete`, which removes the agent's own `profiles/<name>/`, its
-> `state.db` included. Idempotent — re-running a completed purge succeeds with nothing left to purge.
-> Exits non-zero when the name is a live agent again, when a live gateway refuses the purge, or when
-> a database rejects the delete (a lock, or a partial failure).
->
-> **Example:**
->
-> ```
-> hermes profile delete mybot
-> # ⚠ Profile was deleted, but the live gateway could not purge its session identity (…).
-> #   Restart the gateway, then run:
-> #     hermes profile purge-identity mybot
->
-> hermes profile purge-identity mybot
-> # ✓ Session/routing identity purged: mybot
-> ```
->
-> ## `hermes profile export`
->
-> ```
-> hermes profile export <name> [options]
-> ```
->
-> Exports an agent as a compressed tar.gz archive — a portable snapshot you can back up, move to another machine, or hand to someone else. `auth.json`, `.env` and the other credential stores are always excluded; see [what an export file contains](/docs/user-guide/profile-distributions#what-an-export-file-contains).
->
-> Also available in chat as [`/export`](/docs/reference/slash-commands), and in the desktop app via **⌘K → Export agent…** or an agent square's right-click menu. A desktop export additionally stages `desktop.json` (skin, light/dark mode, custom themes, rail color, window layout) into the archive.
->
-> | Argument / Option | Description |
-> | --- | --- |
-> | `<name>` | Agent to export. |
-> | `-o`, `--output <path>` | Output file path (default: `<name>.tar.gz`). |
->
-> **Example:**
->
-> ```
-> hermes profile export work
-> # Creates work.tar.gz in the current directory
->
-> hermes profile export work -o ./work-2026-03-29.tar.gz
-> ```
->
-> See [Export and import an agent file](/docs/user-guide/profile-distributions#export-and-import-a-profile-file) for exactly what lands in the archive and what to check before sending one to someone else.
->
-> ## `hermes profile import`
->
-> ```
-> hermes profile import <archive> [options]
-> ```
->
-> Imports an agent from a tar.gz archive, as a new agent. Refuses to overwrite an existing agent, and cannot import as `default` (the built-in root agent) — pass `--name` in either case. A shell wrapper is created when the name doesn't collide with an existing command.
->
-> Also available in chat as [`/import`](/docs/reference/slash-commands), and in the desktop app via **⌘K → Import agent…** or the import button beside the agent rail's **+**. A desktop import also applies any bundled `desktop.json` overlay (theme, layout) and switches you into the new agent.
->
-> | Argument / Option | Description |
-> | --- | --- |
-> | `<archive>` | Path to the tar.gz archive to import. |
-> | `--name <name>` | Name for the imported agent (default: inferred from archive). |
->
-> **Example:**
->
-> ```
-> hermes profile import ./work-2026-03-29.tar.gz
-> # Infers profile name from the archive
->
-> hermes profile import ./work-2026-03-29.tar.gz --name work-restored
-> ```
->
-> ## Distribution commands
->
-> HDCALLOUTSTARTNOTE
 
-tip
+## `hermes profile show`
 
-**New to distributions?** Start with the [Agent Distributions user guide](/docs/user-guide/profile-distributions) — it covers the why, when, and how with full examples. The sections below are a dry CLI reference for when you know what you want.
+```
+hermes profile show <name>
+```
+
+Displays details about an agent including its home directory, configured model, gateway status, skills count, and configuration file status.
+
+The skills count here (and in `hermes profile list`) is counted on the spot. The Desktop and dashboard agent lists are polled every few seconds, so they show the last known count instead and refresh it in the background — a freshly started backend may briefly show `0` skills for an agent until the first background count lands, and a skill you just installed appears in those lists within about a minute.
+
+This shows the agent's Hermes home directory, not the terminal working directory. Terminal commands start from `terminal.cwd` (or the launch directory on the local backend when `cwd: "."`).
+
+| Argument | Description |
+| --- | --- |
+| `<name>` | Agent to inspect. |
+
+**Example:**
+
+```
+$ hermes profile show work
+Profile: work
+Path:    ~/.hermes/profiles/work
+Model:   anthropic/claude-sonnet-4 (anthropic)
+Gateway: stopped
+Skills:  12
+.env:    exists
+SOUL.md: exists
+Alias:   ~/.local/bin/work
+```
+
+## `hermes profile alias`
+
+```
+hermes profile alias <name> [options]
+```
+
+Regenerates the shell alias script at `~/.local/bin/<name>` (`<name>.bat` on Windows). Useful if the alias was accidentally deleted or if you need to update it after moving your Hermes installation.
+
+| Argument / Option | Description |
+| --- | --- |
+| `<name>` | Agent to create/update the alias for. |
+| `--remove` | Remove the wrapper script instead of creating it. Also removes an orphan alias whose agent was deleted: pass the alias name (`hermes doctor` lists them). |
+| `--name <alias>` | Custom alias name (default: agent name). |
+
+**Example:**
+
+```
+hermes profile alias work
+# Creates/updates ~/.local/bin/work
+
+hermes profile alias work --name mywork
+# Creates ~/.local/bin/mywork
+
+hermes profile alias work --remove
+# Removes the wrapper script
+```
+
+## `hermes profile rename`
+
+```
+hermes profile rename <old-name> <new-name>
+```
+
+Renames an agent. Updates the directory and shell alias. A gateway service installed under the
+old name (`hermes -p <old-name> gateway install`) is removed, whether or not the gateway is
+running, because it would start the old name at the next login; reinstall it with
+`hermes -p <new-name> gateway install`. Inside the Docker image the s6 gateway slot moves to the
+new name.
+
+| Argument | Description |
+| --- | --- |
+| `<old-name>` | Current agent name. |
+| `<new-name>` | New agent name. |
+
+**Example:**
+
+```
+hermes profile rename mybot assistant
+# ~/.hermes/profiles/mybot → ~/.hermes/profiles/assistant
+# ~/.local/bin/mybot → ~/.local/bin/assistant
+```
+
+The rename also migrates the agent's persisted session/routing identity — session keys
+(`agent:<old>:*`), `sessions.profile_name`, heartbeats, and routing/delivery rows — to the new
+name. A live multiplexed gateway owns that migration (it holds the routing index in memory), so
+when it is running the CLI delegates to it. Checkpoint (`/rollback`) history of workspaces that
+live inside the agent directory is rekeyed to their new path as well, so it stays reachable
+after the rename; `hermes profile migrate-identity` retries that step too if it was reported as
+failed.
+
+## `hermes profile migrate-identity`
+
+```
+hermes profile migrate-identity <old-name> <new-name>
+```
+
+Retries the identity migration of a rename that already completed. Run it if `hermes profile rename` warned that the live gateway could not migrate session identity: restart the gateway
+(it reloads the routing index from the database, so the migration lands), or stop it — with no
+gateway holding the store the command performs the durable rewrite itself.
+
+The migration is driven by the rows that still name `<old>`, so `profiles/<old>` does not have
+to exist; only `<new>` is checked. Idempotent — re-running a completed migration succeeds with
+nothing left to rekey. Exits non-zero when a live gateway refuses the migration, when a
+database rejects the rewrite (a routing collision, a lock, or one of the two databases failing
+while the other succeeds), naming the database and error.
+
+**Example:**
+
+```
+hermes profile rename mybot assistant
+# ⚠ Profile was renamed, but the live gateway could not migrate session identity (…).
+#   Restart the gateway, then run:
+#     hermes profile migrate-identity mybot assistant
+
+hermes profile migrate-identity mybot assistant
+# ✓ Session/routing identity migrated: mybot → assistant
+```
+
+## `hermes profile purge-identity`
+
+```
+hermes profile purge-identity <name>
+```
+
+Retries the identity purge of a delete that already completed. Run it if `hermes profile delete`
+reported that its session/routing identity settlement is still pending: restart the gateway (it
+reloads the routing index from the database, so the purge lands), or stop it — with no gateway
+holding the store the command performs the durable delete itself.
+
+The purge keys off `<name>` alone, so the agent directory does not have to exist — but an agent
+that is live again under that name is refused: identity is settled by name, so purging it would take
+the new agent's routing with it. Routing keys (`agent:<name>:*`), heartbeat rows and the agent's
+Telegram topic bindings/mode rows are deleted; `delivery_obligations` rows are marked `abandoned`
+rather than dropped, so pending delivery state is not lost silently. Session rows are not deleted by
+the purge itself — it settles identity, not history; whether a conversation record outlives a delete
+is decided by `hermes profile delete`, which removes the agent's own `profiles/<name>/`, its
+`state.db` included. Idempotent — re-running a completed purge succeeds with nothing left to purge.
+Exits non-zero when the name is a live agent again, when a live gateway refuses the purge, or when
+a database rejects the delete (a lock, or a partial failure).
+
+**Example:**
+
+```
+hermes profile delete mybot
+# ⚠ Profile was deleted, but the live gateway could not purge its session identity (…).
+#   Restart the gateway, then run:
+#     hermes profile purge-identity mybot
+
+hermes profile purge-identity mybot
+# ✓ Session/routing identity purged: mybot
+```
+
+## `hermes profile export`
+
+```
+hermes profile export <name> [options]
+```
+
+Exports an agent as a compressed tar.gz archive — a portable snapshot you can back up, move to another machine, or hand to someone else. `auth.json`, `.env` and the other credential stores are always excluded; see [what an export file contains](/docs/user-guide/profile-distributions#what-an-export-file-contains).
+
+Also available in chat as [`/export`](/docs/reference/slash-commands), and in the desktop app via **⌘K → Export agent…** or an agent square's right-click menu. A desktop export additionally stages `desktop.json` (skin, light/dark mode, custom themes, rail color, window layout) into the archive.
+
+| Argument / Option | Description |
+| --- | --- |
+| `<name>` | Agent to export. |
+| `-o`, `--output <path>` | Output file path (default: `<name>.tar.gz`). |
+
+**Example:**
+
+```
+hermes profile export work
+# Creates work.tar.gz in the current directory
+
+hermes profile export work -o ./work-2026-03-29.tar.gz
+```
+
+See [Export and import an agent file](/docs/user-guide/profile-distributions#export-and-import-a-profile-file) for exactly what lands in the archive and what to check before sending one to someone else.
+
+## `hermes profile import`
+
+```
+hermes profile import <archive> [options]
+```
+
+Imports an agent from a tar.gz archive, as a new agent. Refuses to overwrite an existing agent, and cannot import as `default` (the built-in root agent) — pass `--name` in either case. A shell wrapper is created when the name doesn't collide with an existing command.
+
+Also available in chat as [`/import`](/docs/reference/slash-commands), and in the desktop app via **⌘K → Import agent…** or the import button beside the agent rail's **+**. A desktop import also applies any bundled `desktop.json` overlay (theme, layout) and switches you into the new agent.
+
+| Argument / Option | Description |
+| --- | --- |
+| `<archive>` | Path to the tar.gz archive to import. |
+| `--name <name>` | Name for the imported agent (default: inferred from archive). |
+
+**Example:**
+
+```
+hermes profile import ./work-2026-03-29.tar.gz
+# Infers profile name from the archive
+
+hermes profile import ./work-2026-03-29.tar.gz --name work-restored
+```
+
+## Distribution commands
+
+> [!TIP]
+>
+> **tip**
+>
+> **New to distributions?** Start with the [Agent Distributions user guide](/docs/user-guide/profile-distributions) — it covers the why, when, and how with full examples. The sections below are a dry CLI reference for when you know what you want.
 
 Distributions turn an agent into a shareable, versioned artifact published
 as a **git repository**. A recipient installs the distribution with a single
@@ -394,11 +392,9 @@ updates.
 
 > [!NOTE]
 >
+> **info**
 >
-
-info
-
-Two ways to share an agent, and they complement each other. `hermes profile export` / `import` (also `/export` and `/import` in chat) produce a **single file** — no repo, no manifest, and a desktop export carries your theme and layout too. Distribution (`install` / `update` / `info`) publishes an agent as a **git repo** so recipients can pull versioned updates later. Backup and restore is the export file's other job. See [Two ways to share an agent](/docs/user-guide/profile-distributions#two-ways-to-share-a-profile).
+> Two ways to share an agent, and they complement each other. `hermes profile export` / `import` (also `/export` and `/import` in chat) produce a **single file** — no repo, no manifest, and a desktop export carries your theme and layout too. Distribution (`install` / `update` / `info`) publishes an agent as a **git repo** so recipients can pull versioned updates later. Backup and restore is the export file's other job. See [Two ways to share an agent](/docs/user-guide/profile-distributions#two-ways-to-share-a-profile).
 
 ### `hermes profile install`
 

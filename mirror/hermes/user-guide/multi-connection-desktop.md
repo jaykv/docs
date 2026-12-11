@@ -182,18 +182,16 @@ instance itself is not touched — you can add it again any time."*
 
 > [!NOTE]
 >
+> **The remote backend is a running `hermes serve` process**
 >
-
-The remote backend is a running `hermes serve` process
-
-Nothing here works unless the backend is actually up and reachable on the
-other machine. The desktop app attaches to it; it does not start it for you
-(except for SSH connections, where the app opens the tunnel and attaches to
-the host's gateway, or starts a private dashboard on hosts that cannot attach,
-when Desktop launches, since every machine stays connected). See
-[Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend)
-for backend-side setup — auth providers, binding to a non-loopback address,
-and Tailscale guidance.
+> Nothing here works unless the backend is actually up and reachable on the
+> other machine. The desktop app attaches to it; it does not start it for you
+> (except for SSH connections, where the app opens the tunnel and attaches to
+> the host's gateway, or starts a private dashboard on hosts that cannot attach,
+> when Desktop launches, since every machine stays connected). See
+> [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend)
+> for backend-side setup — auth providers, binding to a non-loopback address,
+> and Tailscale guidance.
 
 ### Migrating from the single-connection settings
 

@@ -1,0 +1,11 @@
+{
+ "page": "https://aider.chat/docs/",
+ "config": {
+  "logo": "img[alt='Aider Logo']"
+ },
+ "favicon": {
+  "file": "favicon.png",
+  "from": "https://aider.chat/assets/icons/favicon-32x32.png"
+ },
+ "fetched": "2026-12-11T15:42:37+00:00"
+}

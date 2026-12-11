@@ -23,38 +23,36 @@ For PowerShell preparation or an independent interpreter, see the
 [PM developer workflow](/docs/reference/package-management#developer-workflow).
 Hermes does not publish a supported wheel or source distribution for `requirements.txt` installs.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > The same environment variables used by the CLI are required when using Hermes as a library. At minimum, set `OPENROUTER_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` if using direct provider access).
->
-> ---
->
-> ## Basic Usage
->
-> The simplest way to use Hermes is the `chat()` method — pass a message, get a string back:
->
-> ```
-> from run_agent import AIAgent
->
-> agent = AIAgent(
->     model="anthropic/claude-sonnet-4.6",
->     quiet_mode=True,
-> )
-> response = agent.chat("What is the capital of France?")
-> print(response)
-> ```
->
-> `chat()` handles the full conversation loop internally — tool calls, retries, everything — and returns just the final text response.
->
-> HDCALLOUTSTARTNOTE
 
-warning
+---
 
-Always set `quiet_mode=True` when embedding Hermes in your own code. Without it, the agent prints CLI spinners, progress indicators, and other terminal output that will clutter your application's output.
+## Basic Usage
+
+The simplest way to use Hermes is the `chat()` method — pass a message, get a string back:
+
+```
+from run_agent import AIAgent
+
+agent = AIAgent(
+    model="anthropic/claude-sonnet-4.6",
+    quiet_mode=True,
+)
+response = agent.chat("What is the capital of France?")
+print(response)
+```
+
+`chat()` handles the full conversation loop internally — tool calls, retries, everything — and returns just the final text response.
+
+> [!WARNING]
+>
+> **warning**
+>
+> Always set `quiet_mode=True` when embedding Hermes in your own code. Without it, the agent prints CLI spinners, progress indicators, and other terminal output that will clutter your application's output.
 
 ---
 
@@ -115,121 +113,119 @@ agent = AIAgent(
 )
 ```
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Use `enabled_toolsets` when you want a minimal, locked-down agent (e.g., only web search for a research bot). Use `disabled_toolsets` when you want most capabilities but need to restrict specific ones (e.g., no terminal access in a shared environment).
->
-> ---
->
-> ## Multi-turn Conversations
->
-> Maintain conversation state across multiple turns by passing the message history back in:
->
-> ```
-> agent = AIAgent(
->     model="anthropic/claude-sonnet-4.6",
->     quiet_mode=True,
-> )
->
-> # First turn
-> result1 = agent.run_conversation("My name is Alice")
-> history = result1["messages"]
->
-> # Second turn — agent remembers the context
-> result2 = agent.run_conversation(
->     "What's my name?",
->     conversation_history=history,
-> )
-> print(result2["final_response"])  # "Your name is Alice."
-> ```
->
-> The `conversation_history` parameter accepts the `messages` list from a previous result. The agent copies it internally, so your original list is never mutated.
->
-> ---
->
-> ## Saving Trajectories
->
-> Enable trajectory saving to capture conversations in ShareGPT format — useful for generating training data or debugging:
->
-> ```
-> agent = AIAgent(
->     model="anthropic/claude-sonnet-4.6",
->     save_trajectories=True,
->     quiet_mode=True,
-> )
->
-> agent.chat("Write a Python function to sort a list")
-> # Saves to trajectory_samples.jsonl in ShareGPT format
-> ```
->
-> Each conversation is appended as a single JSONL line, making it easy to collect datasets from automated runs.
->
-> ---
->
-> ## Custom System Prompts
->
-> Use `ephemeral_system_prompt` to set a custom system prompt that guides the agent's behavior but is **not** saved to trajectory files (keeping your training data clean):
->
-> ```
-> agent = AIAgent(
->     model="anthropic/claude-sonnet-4",
->     ephemeral_system_prompt="You are a SQL expert. Only answer database questions.",
->     quiet_mode=True,
-> )
->
-> response = agent.chat("How do I write a JOIN query?")
-> print(response)
-> ```
->
-> This is ideal for building specialized agents — a code reviewer, a documentation writer, a SQL assistant — all using the same underlying tooling.
->
-> ---
->
-> ## Batch Processing
->
-> For running many prompts in parallel, Hermes includes `batch_runner.py`. It manages concurrent `AIAgent` instances with proper resource isolation:
->
-> ```
-> python batch_runner.py --input prompts.jsonl --output results.jsonl
-> ```
->
-> Each prompt gets its own `task_id` and isolated environment. If you need custom batch logic, you can build your own using `AIAgent` directly:
->
-> ```
-> import concurrent.futures
-> from run_agent import AIAgent
->
-> prompts = [
->     "Explain recursion",
->     "What is a hash table?",
->     "How does garbage collection work?",
-> ]
->
-> def process_prompt(prompt):
->     # Create a fresh agent per task for thread safety
->     agent = AIAgent(
->         model="anthropic/claude-sonnet-4",
->         quiet_mode=True,
->         skip_memory=True,
->     )
->     return agent.chat(prompt)
->
-> with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
->     results = list(executor.map(process_prompt, prompts))
->
-> for prompt, result in zip(prompts, results):
->     print(f"Q: {prompt}\nA: {result}\n")
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-warning
+---
 
-Always create a **new `AIAgent` instance per thread or task**. The agent maintains internal state (conversation history, tool sessions, iteration counters) that is not thread-safe to share.
+## Multi-turn Conversations
+
+Maintain conversation state across multiple turns by passing the message history back in:
+
+```
+agent = AIAgent(
+    model="anthropic/claude-sonnet-4.6",
+    quiet_mode=True,
+)
+
+# First turn
+result1 = agent.run_conversation("My name is Alice")
+history = result1["messages"]
+
+# Second turn — agent remembers the context
+result2 = agent.run_conversation(
+    "What's my name?",
+    conversation_history=history,
+)
+print(result2["final_response"])  # "Your name is Alice."
+```
+
+The `conversation_history` parameter accepts the `messages` list from a previous result. The agent copies it internally, so your original list is never mutated.
+
+---
+
+## Saving Trajectories
+
+Enable trajectory saving to capture conversations in ShareGPT format — useful for generating training data or debugging:
+
+```
+agent = AIAgent(
+    model="anthropic/claude-sonnet-4.6",
+    save_trajectories=True,
+    quiet_mode=True,
+)
+
+agent.chat("Write a Python function to sort a list")
+# Saves to trajectory_samples.jsonl in ShareGPT format
+```
+
+Each conversation is appended as a single JSONL line, making it easy to collect datasets from automated runs.
+
+---
+
+## Custom System Prompts
+
+Use `ephemeral_system_prompt` to set a custom system prompt that guides the agent's behavior but is **not** saved to trajectory files (keeping your training data clean):
+
+```
+agent = AIAgent(
+    model="anthropic/claude-sonnet-4",
+    ephemeral_system_prompt="You are a SQL expert. Only answer database questions.",
+    quiet_mode=True,
+)
+
+response = agent.chat("How do I write a JOIN query?")
+print(response)
+```
+
+This is ideal for building specialized agents — a code reviewer, a documentation writer, a SQL assistant — all using the same underlying tooling.
+
+---
+
+## Batch Processing
+
+For running many prompts in parallel, Hermes includes `batch_runner.py`. It manages concurrent `AIAgent` instances with proper resource isolation:
+
+```
+python batch_runner.py --input prompts.jsonl --output results.jsonl
+```
+
+Each prompt gets its own `task_id` and isolated environment. If you need custom batch logic, you can build your own using `AIAgent` directly:
+
+```
+import concurrent.futures
+from run_agent import AIAgent
+
+prompts = [
+    "Explain recursion",
+    "What is a hash table?",
+    "How does garbage collection work?",
+]
+
+def process_prompt(prompt):
+    # Create a fresh agent per task for thread safety
+    agent = AIAgent(
+        model="anthropic/claude-sonnet-4",
+        quiet_mode=True,
+        skip_memory=True,
+    )
+    return agent.chat(prompt)
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    results = list(executor.map(process_prompt, prompts))
+
+for prompt, result in zip(prompts, results):
+    print(f"Q: {prompt}\nA: {result}\n")
+```
+
+> [!WARNING]
+>
+> **warning**
+>
+> Always create a **new `AIAgent` instance per thread or task**. The agent maintains internal state (conversation history, tool sessions, iteration counters) that is not thread-safe to share.
 
 ---
 
@@ -334,20 +330,18 @@ print(review)
 
 ## Important Notes
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > - Set **`skip_context_files=True`** if you don't want `AGENTS.md` files from the working directory loaded into the system prompt.
 > - Set **`skip_memory=True`** to prevent the agent from reading or writing persistent memory — recommended for stateless API endpoints.
 > - The `platform` parameter (e.g., `"discord"`, `"telegram"`) injects platform-specific formatting hints so the agent adapts its output style.
+
+> [!WARNING]
 >
-> HDCALLOUTSTARTNOTE
-
-warning
-
-- **Thread safety**: Create one `AIAgent` per thread or task. Never share an instance across concurrent calls.
-- **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
-- **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.
+> **warning**
+>
+> - **Thread safety**: Create one `AIAgent` per thread or task. Never share an instance across concurrent calls.
+> - **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
+> - **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.

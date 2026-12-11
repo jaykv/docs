@@ -6,35 +6,33 @@ Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Memory providers are one of two **provider plugin** types. The other is [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), which replace the built-in context compressor. Both follow the same pattern: single-select, config-driven, managed via `hermes plugins`.
->
-> ## Installation Layouts
->
-> Hermes discovers memory providers from four sources, in this precedence order:
->
-> | Source | Location | Notes |
-> | --- | --- | --- |
-> | Bundled | `plugins/memory/<name>/` | Ships with Hermes. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md). |
-> | User | `$HERMES_HOME/plugins/<name>/` | Dropped in by the user, per agent. |
-> | Project | `./.hermes/plugins/<name>/` | Opt-in via `HERMES_ENABLE_PROJECT_PLUGINS=1`. |
-> | Package | `hermes_agent.memory_providers` entry point | Distribution supplied by the installation owner; nothing to copy. |
->
-> Earlier sources win on a name collision, so a directory dropped into a working
-> tree can never shadow a shipped provider.
->
-> HDCALLOUTSTARTNOTE
 
-note
+## Installation Layouts
 
-This is the reverse of the general plugin system's later-wins order. A memory
-provider is activated by *name* (`memory.provider`), so shadowing would
-silently redirect the agent's memory rather than merely override a tool.
+Hermes discovers memory providers from four sources, in this precedence order:
+
+| Source | Location | Notes |
+| --- | --- | --- |
+| Bundled | `plugins/memory/<name>/` | Ships with Hermes. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md). |
+| User | `$HERMES_HOME/plugins/<name>/` | Dropped in by the user, per agent. |
+| Project | `./.hermes/plugins/<name>/` | Opt-in via `HERMES_ENABLE_PROJECT_PLUGINS=1`. |
+| Package | `hermes_agent.memory_providers` entry point | Distribution supplied by the installation owner; nothing to copy. |
+
+Earlier sources win on a name collision, so a directory dropped into a working
+tree can never shadow a shipped provider.
+
+> [!NOTE]
+>
+> **note**
+>
+> This is the reverse of the general plugin system's later-wins order. A memory
+> provider is activated by *name* (`memory.provider`), so shadowing would
+> silently redirect the agent's memory rather than merely override a tool.
 
 Discovery only *enumerates* — it never imports a provider. Nothing runs until
 `memory.provider` names it.
@@ -412,13 +410,11 @@ def get_config_schema(self):
 
 Fields with `secret: True` and `env_var` go to `.env`. Non-secret fields are passed to `save_config()`.
 
-> [!NOTE]
+> [!TIP]
 >
+> **Minimal vs Full Schema**
 >
-
-Minimal vs Full Schema
-
-Every field in `get_config_schema()` is prompted during `hermes memory setup`. Providers with many options should keep the schema minimal — only include fields the user **must** configure (API key, required credentials). Document optional settings in a config file reference (e.g. `$HERMES_HOME/myprovider.json`) rather than prompting for them all during setup. This keeps the setup wizard fast while still supporting advanced configuration. See the [Supermemory provider](https://github.com/supermemoryai/hermes-supermemory) (a plugin catalog entry) for an example — it only prompts for the API key; all other options live in `supermemory.json`.
+> Every field in `get_config_schema()` is prompted during `hermes memory setup`. Providers with many options should keep the schema minimal — only include fields the user **must** configure (API key, required credentials). Document optional settings in a config file reference (e.g. `$HERMES_HOME/myprovider.json`) rather than prompting for them all during setup. This keeps the setup wizard fast while still supporting advanced configuration. See the [Supermemory provider](https://github.com/supermemoryai/hermes-supermemory) (a plugin catalog entry) for an example — it only prompts for the API key; all other options live in `supermemory.json`.
 
 ### Provider-owned storage
 

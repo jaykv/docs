@@ -4,99 +4,97 @@ Messaging PlatformsOther
 
 # Hermes Relay (Connector)
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Experimental
+> **Experimental**
 >
 > Relay is **experimental**. The wire contract, auth scheme, and configuration
 > may change without a deprecation cycle while the system is being validated.
->
-> Hermes Relay is not a chat platform itself — it is a **connector system** that
-> lets your gateway front one or more real messaging platforms (Discord,
-> Telegram, Slack, WhatsApp, …) **without holding any platform credentials**. A
-> separate service, the *connector*, owns the platform bot tokens and sockets.
-> Your gateway dials **out** to the connector over a single authenticated
-> WebSocket, receives a capability descriptor at handshake, and then exchanges
-> normalized message events (inbound) and actions (outbound) over that socket.
->
-> Key properties:
->
-> - **Outbound-only networking.** The gateway never opens an inbound port.
->   Inbound messages ride back down the same WebSocket the gateway dialed, so
->   relay works behind NAT and on hosts with no public IP.
-> - **No platform secrets on the gateway.** Bot tokens live on the connector.
->   Auth-gated platform media URLs are re-hosted connector-side, so platform
->   credentials never cross the wire.
-> - **Platform-agnostic.** The gateway learns what the fronted platform can do
->   (message length limits, markdown dialect, edit/thread/streaming support, and
->   the exact set of supported operations) from the handshake descriptor, not
->   from hardcoded platform logic.
->
-> The formal gateway ⇄ connector interface lives in the repository at
-> `docs/relay-connector-contract.md`.
->
-> ## When to use Relay
->
-> Relay is for deployments where a hosted or shared connector service manages
-> the platform side — for example multi-tenant hosting where one shared bot
-> fronts many users' agents, or setups where you don't want bot tokens on the
-> gateway machine. If you run your own bots directly, use the native platform
-> adapters ([Telegram](/docs/user-guide/messaging/telegram),
-> [Discord](/docs/user-guide/messaging/discord), etc.) instead.
->
-> ## Enrollment
->
-> A self-hosted gateway authenticates to the connector with a per-gateway
-> secret. `hermes gateway enroll` redeems a **single-use enrollment token**
-> (minted by the connector when your tenant's route is provisioned and delivered
-> with your gateway config) for that secret:
->
-> ```
-> hermes gateway enroll \
->   --token <enrollment-token> \
->   --connector-url wss://connector.example.com/relay
-> ```
->
-> What it does:
->
-> 1. Resolves a fresh Nous Portal access token from your existing login
->    (`~/.hermes/auth.json`) — this proves which Nous org (tenant) you own. If
->    `gateway.idp.token_url` is configured, your own IdP is used instead (the
->    air-gapped / self-hosted-IdP path, no Nous Portal involved): with
->    `client_id`/`client_secret` configured it performs a generic OAuth2
->    client-credentials grant; with neither configured the URL is treated as an
->    ambient token endpoint (plain GET whose response body is the token — the
->    metadata-server pattern, e.g. Domino's `$DOMINO_API_PROXY/access-token`).
->    Configuring only one of the two credentials is an error.
-> 2. POSTs the enrollment token and a gateway id to the connector's
->    `/relay/enroll` endpoint over TLS.
-> 3. The connector verifies the token (signature, single-use, tenant match),
->    mints a per-gateway secret plus a per-tenant delivery key, and returns them
->    once.
-> 4. Persists the credentials into `~/.hermes/.env`:
->    `GATEWAY_RELAY_ID`, `GATEWAY_RELAY_SECRET`, `GATEWAY_RELAY_DELIVERY_KEY`
->    (plus `GATEWAY_RELAY_URL` / `GATEWAY_RELAY_WAKE_URL` when supplied).
->
-> Restart the gateway afterwards to pick up the new environment.
->
-> Flags:
->
-> | Flag | Description |
-> | --- | --- |
-> | `--token` | The single-use enrollment token. Also settable via `GATEWAY_RELAY_ENROLL_TOKEN`. |
-> | `--connector-url` | Connector base or relay URL (`wss://…/relay` or `https://…`). Also settable via `GATEWAY_RELAY_URL` or `gateway.relay_url` in `config.yaml`. |
-> | `--gateway-id` | Stable id for this gateway instance (used for kill-switch granularity). Defaults to `gw-<hostname>`. |
-> | `--wake-url` | Optional reachable URL the connector pokes (payload-free GET) to wake this gateway when buffered work arrives while it is idle. Persisted as `GATEWAY_RELAY_WAKE_URL`. Without it the gateway still drains buffered messages whenever it next reconnects. |
->
-> HDCALLOUTSTARTNOTE
 
-Managed installs
+Hermes Relay is not a chat platform itself — it is a **connector system** that
+lets your gateway front one or more real messaging platforms (Discord,
+Telegram, Slack, WhatsApp, …) **without holding any platform credentials**. A
+separate service, the *connector*, owns the platform bot tokens and sockets.
+Your gateway dials **out** to the connector over a single authenticated
+WebSocket, receives a capability descriptor at handshake, and then exchanges
+normalized message events (inbound) and actions (outbound) over that socket.
 
-`hermes gateway enroll` refuses to run in managed/hosted installs — there the
-hosting platform provisions the relay secret directly into the container
-environment.
+Key properties:
+
+- **Outbound-only networking.** The gateway never opens an inbound port.
+  Inbound messages ride back down the same WebSocket the gateway dialed, so
+  relay works behind NAT and on hosts with no public IP.
+- **No platform secrets on the gateway.** Bot tokens live on the connector.
+  Auth-gated platform media URLs are re-hosted connector-side, so platform
+  credentials never cross the wire.
+- **Platform-agnostic.** The gateway learns what the fronted platform can do
+  (message length limits, markdown dialect, edit/thread/streaming support, and
+  the exact set of supported operations) from the handshake descriptor, not
+  from hardcoded platform logic.
+
+The formal gateway ⇄ connector interface lives in the repository at
+`docs/relay-connector-contract.md`.
+
+## When to use Relay
+
+Relay is for deployments where a hosted or shared connector service manages
+the platform side — for example multi-tenant hosting where one shared bot
+fronts many users' agents, or setups where you don't want bot tokens on the
+gateway machine. If you run your own bots directly, use the native platform
+adapters ([Telegram](/docs/user-guide/messaging/telegram),
+[Discord](/docs/user-guide/messaging/discord), etc.) instead.
+
+## Enrollment
+
+A self-hosted gateway authenticates to the connector with a per-gateway
+secret. `hermes gateway enroll` redeems a **single-use enrollment token**
+(minted by the connector when your tenant's route is provisioned and delivered
+with your gateway config) for that secret:
+
+```
+hermes gateway enroll \
+  --token <enrollment-token> \
+  --connector-url wss://connector.example.com/relay
+```
+
+What it does:
+
+1. Resolves a fresh Nous Portal access token from your existing login
+   (`~/.hermes/auth.json`) — this proves which Nous org (tenant) you own. If
+   `gateway.idp.token_url` is configured, your own IdP is used instead (the
+   air-gapped / self-hosted-IdP path, no Nous Portal involved): with
+   `client_id`/`client_secret` configured it performs a generic OAuth2
+   client-credentials grant; with neither configured the URL is treated as an
+   ambient token endpoint (plain GET whose response body is the token — the
+   metadata-server pattern, e.g. Domino's `$DOMINO_API_PROXY/access-token`).
+   Configuring only one of the two credentials is an error.
+2. POSTs the enrollment token and a gateway id to the connector's
+   `/relay/enroll` endpoint over TLS.
+3. The connector verifies the token (signature, single-use, tenant match),
+   mints a per-gateway secret plus a per-tenant delivery key, and returns them
+   once.
+4. Persists the credentials into `~/.hermes/.env`:
+   `GATEWAY_RELAY_ID`, `GATEWAY_RELAY_SECRET`, `GATEWAY_RELAY_DELIVERY_KEY`
+   (plus `GATEWAY_RELAY_URL` / `GATEWAY_RELAY_WAKE_URL` when supplied).
+
+Restart the gateway afterwards to pick up the new environment.
+
+Flags:
+
+| Flag | Description |
+| --- | --- |
+| `--token` | The single-use enrollment token. Also settable via `GATEWAY_RELAY_ENROLL_TOKEN`. |
+| `--connector-url` | Connector base or relay URL (`wss://…/relay` or `https://…`). Also settable via `GATEWAY_RELAY_URL` or `gateway.relay_url` in `config.yaml`. |
+| `--gateway-id` | Stable id for this gateway instance (used for kill-switch granularity). Defaults to `gw-<hostname>`. |
+| `--wake-url` | Optional reachable URL the connector pokes (payload-free GET) to wake this gateway when buffered work arrives while it is idle. Persisted as `GATEWAY_RELAY_WAKE_URL`. Without it the gateway still drains buffered messages whenever it next reconnects. |
+
+> [!NOTE]
+>
+> **Managed installs**
+>
+> `hermes gateway enroll` refuses to run in managed/hosted installs — there the
+> hosting platform provisions the relay secret directly into the container
+> environment.
 
 ## Configuration
 

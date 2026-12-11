@@ -100,275 +100,273 @@ async def handle(event_type: str, context: dict):
 
 Handlers registered for `command:*` fire for any `command:` event (`command:model`, `command:reset`, etc.). Monitor all slash commands with a single subscription.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Threaded replies
+> **Threaded replies**
 >
 > A handler posting a follow-up message into the same Telegram forum topic should include `message_thread_id=int(thread_id)` when `chat_type == "forum"` and `thread_id` is non-empty.
->
-> ### Examples
->
-> #### Telegram Alert on Long Tasks
->
-> Send yourself a message when the agent takes more than 10 steps:
->
-> ```
-> # ~/.hermes/hooks/long-task-alert/HOOK.yaml
-> name: long-task-alert
-> description: Alert when agent is taking many steps
-> events:
->   - agent:step
-> ```
->
-> ```
-> # ~/.hermes/hooks/long-task-alert/handler.py
-> import os
-> import httpx
->
-> THRESHOLD = 10
-> BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-> CHAT_ID = os.getenv("TELEGRAM_HOME_CHANNEL")
->
-> async def handle(event_type: str, context: dict):
->     iteration = context.get("iteration", 0)
->     if iteration == THRESHOLD and BOT_TOKEN and CHAT_ID:
->         tools = ", ".join(context.get("tool_names", []))
->         text = f"⚠️ Agent has been running for {iteration} steps. Last tools: {tools}"
->         async with httpx.AsyncClient() as client:
->             await client.post(
->                 f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
->                 json={"chat_id": CHAT_ID, "text": text},
->             )
-> ```
->
-> #### Command Usage Logger
->
-> Track which slash commands are used:
->
-> ```
-> # ~/.hermes/hooks/command-logger/HOOK.yaml
-> name: command-logger
-> description: Log slash command usage
-> events:
->   - command:*
-> ```
->
-> ```
-> # ~/.hermes/hooks/command-logger/handler.py
-> import json
-> from datetime import datetime
-> from pathlib import Path
->
-> LOG = Path.home() / ".hermes" / "logs" / "command_usage.jsonl"
->
-> def handle(event_type: str, context: dict):
->     LOG.parent.mkdir(parents=True, exist_ok=True)
->     entry = {
->         "ts": datetime.now().isoformat(),
->         "command": context.get("command"),
->         "args": context.get("args"),
->         "platform": context.get("platform"),
->         "user": context.get("user_id"),
->     }
->     with open(LOG, "a") as f:
->         f.write(json.dumps(entry) + "\n")
-> ```
->
-> #### Session Start Webhook
->
-> POST to an external service on new sessions:
->
-> ```
-> # ~/.hermes/hooks/session-webhook/HOOK.yaml
-> name: session-webhook
-> description: Notify external service on new sessions
-> events:
->   - session:start
->   - session:reset
-> ```
->
-> ```
-> # ~/.hermes/hooks/session-webhook/handler.py
-> import httpx
->
-> WEBHOOK_URL = "https://your-service.example.com/hermes-events"
->
-> async def handle(event_type: str, context: dict):
->     async with httpx.AsyncClient() as client:
->         await client.post(WEBHOOK_URL, json={
->             "event": event_type,
->             **context,
->         }, timeout=5)
-> ```
->
-> ### Tutorial: BOOT.md — Run a Startup Checklist on Every Gateway Boot
->
-> A popular pattern from the community: drop a Markdown checklist at `~/.hermes/BOOT.md`, and have the agent run it once every time the gateway starts. Useful for "on every boot, check overnight cron failures and ping me on Discord if anything failed," or "summarize the last 24h of deploy.log and post it to Slack #ops."
->
-> This tutorial shows how to build it yourself as a user-defined hook. Hermes does not ship a built-in BOOT.md hook — you wire up exactly the behavior you want.
->
-> #### What we're building
->
-> 1. A file at `~/.hermes/BOOT.md` with natural-language startup instructions.
-> 2. A gateway hook that fires on `gateway:startup`, spawns a one-shot agent with your gateway's resolved model/credentials, and runs the BOOT.md instructions.
-> 3. A `[SILENT]` convention so the agent can opt out of sending a message when there's nothing to report.
->
-> #### Step 1: Write your checklist
->
-> Create `~/.hermes/BOOT.md`. Write it as if you were giving instructions to a human assistant:
->
-> ```
-> # Startup Checklist
->
-> 1. Run `hermes cron list` and check if any scheduled jobs failed overnight.
-> 2. If any failed, summarize them for Discord #ops (the hook delivers your final response to its configured target).
-> 3. Check if `/opt/app/deploy.log` has any ERROR lines from the last 24 hours. If yes, summarize them and include in the same report.
-> 4. If nothing went wrong, reply with only `[SILENT]` so no message is sent.
-> ```
->
-> The agent sees this as part of its prompt, so anything you can describe in plain language works — tool calls, shell commands, sending messages, summarizing files.
->
-> #### Step 2: Create the hook
->
-> ```
-> ~/.hermes/hooks/boot-md/
-> ├── HOOK.yaml
-> └── handler.py
-> ```
->
-> **`~/.hermes/hooks/boot-md/HOOK.yaml`**
->
-> ```
-> name: boot-md
-> description: Run ~/.hermes/BOOT.md on gateway startup
-> events:
->   - gateway:startup
-> ```
->
-> **`~/.hermes/hooks/boot-md/handler.py`**
->
-> ```
-> """Run ~/.hermes/BOOT.md on every gateway startup."""
->
-> import logging
-> import threading
-> from pathlib import Path
->
-> logger = logging.getLogger("hooks.boot-md")
->
-> BOOT_FILE = Path.home() / ".hermes" / "BOOT.md"
->
-> def _build_prompt(content: str) -> str:
->     return (
->         "You are running a startup boot checklist. Follow the instructions "
->         "below exactly.\n\n"
->         "---\n"
->         f"{content}\n"
->         "---\n\n"
->         "Execute each instruction. Put any user-facing summary in your "
->         "final response — the hook delivers it to the configured channel "
->         "(e.g. Discord or Slack); you do not send messages yourself.\n"
->         "If nothing needs attention and there is nothing to report, reply "
->         "with ONLY: [SILENT]"
->     )
->
-> def _run_boot_agent(content: str) -> None:
->     """Spawn a one-shot agent and execute the checklist.
->
->     Uses the gateway's resolved model and runtime credentials so this works
->     against custom endpoints, aggregators, and OAuth-based providers alike.
->     """
->     try:
->         from gateway.run import _resolve_gateway_model, _resolve_runtime_agent_kwargs
->         from run_agent import AIAgent
->
->         agent = AIAgent(
->             model=_resolve_gateway_model(),
->             **_resolve_runtime_agent_kwargs(),
->             platform="gateway",
->             quiet_mode=True,
->             skip_context_files=True,
->             skip_memory=True,
->             max_iterations=20,
->         )
->         result = agent.run_conversation(_build_prompt(content))
->         response = (result.get("final_response", "") or "").strip()
->         if response.upper() not in {"[SILENT]", "SILENT", "NO_REPLY", "NO REPLY"}:
->             logger.info("boot-md completed: %s", response[:200])
->         else:
->             logger.info("boot-md completed (nothing to report)")
->     except Exception as e:
->         logger.error("boot-md agent failed: %s", e)
->
-> async def handle(event_type: str, context: dict) -> None:
->     if not BOOT_FILE.exists():
->         return
->     content = BOOT_FILE.read_text(encoding="utf-8").strip()
->     if not content:
->         return
->
->     logger.info("Running BOOT.md (%d chars)", len(content))
->
->     # Background thread so gateway startup isn't blocked on a full agent turn.
->     thread = threading.Thread(
->         target=_run_boot_agent,
->         args=(content,),
->         name="boot-md",
->         daemon=True,
->     )
->     thread.start()
-> ```
->
-> The two key lines:
->
-> - `_resolve_gateway_model()` reads the gateway's currently-configured model.
-> - `_resolve_runtime_agent_kwargs()` resolves provider credentials the same way a normal gateway turn does — including API keys, base URLs, OAuth tokens, and credential pools.
->
-> Without these, a bare `AIAgent()` falls back to built-in defaults and will 401 against any non-default endpoint.
->
-> #### Step 3: Test it
->
-> Restart the gateway:
->
-> ```
-> hermes gateway restart
-> ```
->
-> Watch the logs:
->
-> ```
-> hermes logs --follow --level INFO | grep boot-md
-> ```
->
-> You should see `Running BOOT.md (N chars)` followed by either `boot-md completed: ...` (summary of what the agent did) or `boot-md completed (nothing to report)` when the agent replied with an exact silence token such as `[SILENT]`.
->
-> Delete `~/.hermes/BOOT.md` to disable the checklist — the hook stays loaded but silently skips when the file isn't there.
->
-> #### Extending the pattern
->
-> - **Schedule-aware checklists:** key off `datetime.now().weekday()` inside BOOT.md's instructions ("if it's Monday, also check the weekly deploy log"). The instructions are free-form text, so anything the agent can reason about is fair game.
-> - **Multiple checklists:** point the hook at a different file (`STARTUP.md`, `MORNING.md`, etc.) and register separate hook directories for each.
-> - **Non-agent variant:** if you don't need a full agent loop, skip `AIAgent` entirely and have the handler post a fixed notification directly via `httpx`. Cheaper, faster, and has no provider dependency.
->
-> #### Why this isn't a built-in
->
-> An earlier version of Hermes shipped this as a built-in hook and silently spawned an agent with bare defaults on every gateway boot. That surprised users with custom endpoints and made the feature invisible to users who didn't know it was running. Keeping it as a documented pattern — built by you, in your hooks directory — means you see exactly what it does and opt in by writing the files.
->
-> ### How It Works
->
-> 1. On gateway startup, `HookRegistry.discover_and_load()` scans `~/.hermes/hooks/`
-> 2. Each subdirectory with `HOOK.yaml` + `handler.py` is imported in-process — no enable list is consulted (see [Trust model](#gateway-hook-trust))
-> 3. Handlers are registered for their declared events
-> 4. At each lifecycle point, `hooks.emit()` fires all matching handlers
-> 5. Errors in any handler are caught and logged — a broken hook never crashes the agent
->
-> HDCALLOUTSTARTNOTE
 
-info
+### Examples
 
-Gateway hooks only fire in the **gateway** (Telegram, Discord, Slack, WhatsApp, Teams). The CLI does not load gateway hooks. For hooks that work everywhere, use [plugin hooks](#plugin-hooks).
+#### Telegram Alert on Long Tasks
+
+Send yourself a message when the agent takes more than 10 steps:
+
+```
+# ~/.hermes/hooks/long-task-alert/HOOK.yaml
+name: long-task-alert
+description: Alert when agent is taking many steps
+events:
+  - agent:step
+```
+
+```
+# ~/.hermes/hooks/long-task-alert/handler.py
+import os
+import httpx
+
+THRESHOLD = 10
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_HOME_CHANNEL")
+
+async def handle(event_type: str, context: dict):
+    iteration = context.get("iteration", 0)
+    if iteration == THRESHOLD and BOT_TOKEN and CHAT_ID:
+        tools = ", ".join(context.get("tool_names", []))
+        text = f"⚠️ Agent has been running for {iteration} steps. Last tools: {tools}"
+        async with httpx.AsyncClient() as client:
+            await client.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                json={"chat_id": CHAT_ID, "text": text},
+            )
+```
+
+#### Command Usage Logger
+
+Track which slash commands are used:
+
+```
+# ~/.hermes/hooks/command-logger/HOOK.yaml
+name: command-logger
+description: Log slash command usage
+events:
+  - command:*
+```
+
+```
+# ~/.hermes/hooks/command-logger/handler.py
+import json
+from datetime import datetime
+from pathlib import Path
+
+LOG = Path.home() / ".hermes" / "logs" / "command_usage.jsonl"
+
+def handle(event_type: str, context: dict):
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "ts": datetime.now().isoformat(),
+        "command": context.get("command"),
+        "args": context.get("args"),
+        "platform": context.get("platform"),
+        "user": context.get("user_id"),
+    }
+    with open(LOG, "a") as f:
+        f.write(json.dumps(entry) + "\n")
+```
+
+#### Session Start Webhook
+
+POST to an external service on new sessions:
+
+```
+# ~/.hermes/hooks/session-webhook/HOOK.yaml
+name: session-webhook
+description: Notify external service on new sessions
+events:
+  - session:start
+  - session:reset
+```
+
+```
+# ~/.hermes/hooks/session-webhook/handler.py
+import httpx
+
+WEBHOOK_URL = "https://your-service.example.com/hermes-events"
+
+async def handle(event_type: str, context: dict):
+    async with httpx.AsyncClient() as client:
+        await client.post(WEBHOOK_URL, json={
+            "event": event_type,
+            **context,
+        }, timeout=5)
+```
+
+### Tutorial: BOOT.md — Run a Startup Checklist on Every Gateway Boot
+
+A popular pattern from the community: drop a Markdown checklist at `~/.hermes/BOOT.md`, and have the agent run it once every time the gateway starts. Useful for "on every boot, check overnight cron failures and ping me on Discord if anything failed," or "summarize the last 24h of deploy.log and post it to Slack #ops."
+
+This tutorial shows how to build it yourself as a user-defined hook. Hermes does not ship a built-in BOOT.md hook — you wire up exactly the behavior you want.
+
+#### What we're building
+
+1. A file at `~/.hermes/BOOT.md` with natural-language startup instructions.
+2. A gateway hook that fires on `gateway:startup`, spawns a one-shot agent with your gateway's resolved model/credentials, and runs the BOOT.md instructions.
+3. A `[SILENT]` convention so the agent can opt out of sending a message when there's nothing to report.
+
+#### Step 1: Write your checklist
+
+Create `~/.hermes/BOOT.md`. Write it as if you were giving instructions to a human assistant:
+
+```
+# Startup Checklist
+
+1. Run `hermes cron list` and check if any scheduled jobs failed overnight.
+2. If any failed, summarize them for Discord #ops (the hook delivers your final response to its configured target).
+3. Check if `/opt/app/deploy.log` has any ERROR lines from the last 24 hours. If yes, summarize them and include in the same report.
+4. If nothing went wrong, reply with only `[SILENT]` so no message is sent.
+```
+
+The agent sees this as part of its prompt, so anything you can describe in plain language works — tool calls, shell commands, sending messages, summarizing files.
+
+#### Step 2: Create the hook
+
+```
+~/.hermes/hooks/boot-md/
+├── HOOK.yaml
+└── handler.py
+```
+
+**`~/.hermes/hooks/boot-md/HOOK.yaml`**
+
+```
+name: boot-md
+description: Run ~/.hermes/BOOT.md on gateway startup
+events:
+  - gateway:startup
+```
+
+**`~/.hermes/hooks/boot-md/handler.py`**
+
+```
+"""Run ~/.hermes/BOOT.md on every gateway startup."""
+
+import logging
+import threading
+from pathlib import Path
+
+logger = logging.getLogger("hooks.boot-md")
+
+BOOT_FILE = Path.home() / ".hermes" / "BOOT.md"
+
+def _build_prompt(content: str) -> str:
+    return (
+        "You are running a startup boot checklist. Follow the instructions "
+        "below exactly.\n\n"
+        "---\n"
+        f"{content}\n"
+        "---\n\n"
+        "Execute each instruction. Put any user-facing summary in your "
+        "final response — the hook delivers it to the configured channel "
+        "(e.g. Discord or Slack); you do not send messages yourself.\n"
+        "If nothing needs attention and there is nothing to report, reply "
+        "with ONLY: [SILENT]"
+    )
+
+def _run_boot_agent(content: str) -> None:
+    """Spawn a one-shot agent and execute the checklist.
+
+    Uses the gateway's resolved model and runtime credentials so this works
+    against custom endpoints, aggregators, and OAuth-based providers alike.
+    """
+    try:
+        from gateway.run import _resolve_gateway_model, _resolve_runtime_agent_kwargs
+        from run_agent import AIAgent
+
+        agent = AIAgent(
+            model=_resolve_gateway_model(),
+            **_resolve_runtime_agent_kwargs(),
+            platform="gateway",
+            quiet_mode=True,
+            skip_context_files=True,
+            skip_memory=True,
+            max_iterations=20,
+        )
+        result = agent.run_conversation(_build_prompt(content))
+        response = (result.get("final_response", "") or "").strip()
+        if response.upper() not in {"[SILENT]", "SILENT", "NO_REPLY", "NO REPLY"}:
+            logger.info("boot-md completed: %s", response[:200])
+        else:
+            logger.info("boot-md completed (nothing to report)")
+    except Exception as e:
+        logger.error("boot-md agent failed: %s", e)
+
+async def handle(event_type: str, context: dict) -> None:
+    if not BOOT_FILE.exists():
+        return
+    content = BOOT_FILE.read_text(encoding="utf-8").strip()
+    if not content:
+        return
+
+    logger.info("Running BOOT.md (%d chars)", len(content))
+
+    # Background thread so gateway startup isn't blocked on a full agent turn.
+    thread = threading.Thread(
+        target=_run_boot_agent,
+        args=(content,),
+        name="boot-md",
+        daemon=True,
+    )
+    thread.start()
+```
+
+The two key lines:
+
+- `_resolve_gateway_model()` reads the gateway's currently-configured model.
+- `_resolve_runtime_agent_kwargs()` resolves provider credentials the same way a normal gateway turn does — including API keys, base URLs, OAuth tokens, and credential pools.
+
+Without these, a bare `AIAgent()` falls back to built-in defaults and will 401 against any non-default endpoint.
+
+#### Step 3: Test it
+
+Restart the gateway:
+
+```
+hermes gateway restart
+```
+
+Watch the logs:
+
+```
+hermes logs --follow --level INFO | grep boot-md
+```
+
+You should see `Running BOOT.md (N chars)` followed by either `boot-md completed: ...` (summary of what the agent did) or `boot-md completed (nothing to report)` when the agent replied with an exact silence token such as `[SILENT]`.
+
+Delete `~/.hermes/BOOT.md` to disable the checklist — the hook stays loaded but silently skips when the file isn't there.
+
+#### Extending the pattern
+
+- **Schedule-aware checklists:** key off `datetime.now().weekday()` inside BOOT.md's instructions ("if it's Monday, also check the weekly deploy log"). The instructions are free-form text, so anything the agent can reason about is fair game.
+- **Multiple checklists:** point the hook at a different file (`STARTUP.md`, `MORNING.md`, etc.) and register separate hook directories for each.
+- **Non-agent variant:** if you don't need a full agent loop, skip `AIAgent` entirely and have the handler post a fixed notification directly via `httpx`. Cheaper, faster, and has no provider dependency.
+
+#### Why this isn't a built-in
+
+An earlier version of Hermes shipped this as a built-in hook and silently spawned an agent with bare defaults on every gateway boot. That surprised users with custom endpoints and made the feature invisible to users who didn't know it was running. Keeping it as a documented pattern — built by you, in your hooks directory — means you see exactly what it does and opt in by writing the files.
+
+### How It Works
+
+1. On gateway startup, `HookRegistry.discover_and_load()` scans `~/.hermes/hooks/`
+2. Each subdirectory with `HOOK.yaml` + `handler.py` is imported in-process — no enable list is consulted (see [Trust model](#gateway-hook-trust))
+3. Handlers are registered for their declared events
+4. At each lifecycle point, `hooks.emit()` fires all matching handlers
+5. Errors in any handler are caught and logged — a broken hook never crashes the agent
+
+> [!NOTE]
+>
+> **info**
+>
+> Gateway hooks only fire in the **gateway** (Telegram, Discord, Slack, WhatsApp, Teams). The CLI does not load gateway hooks. For hooks that work everywhere, use [plugin hooks](#plugin-hooks).
 
 ## Plugin Hooks
 
@@ -1345,62 +1343,60 @@ def register(ctx):
 
 > [!NOTE]
 >
-> ****
->
-> info
+> **info**
 >
 > `subagent_start` is useful for delegation observability, but it is not a blocking policy hook. To block delegation before a child is built, use [`pre_tool_call`](#pre_tool_call) to block the `delegate_task` tool call.
->
-> ---
->
-> ### `subagent_stop`
->
-> Fires **once per child agent** after `delegate_task` finishes. Whether you delegated a single task or a batch of three, this hook fires once for each child. Dispatch is serialised on the parent thread after child futures drain, and each Python callback body runs on that same caller thread (not on a timeout worker).
->
-> **Callback signature:**
->
-> ```
-> def my_callback(parent_session_id: str, child_role: str | None,
->                 child_summary: str | None, child_status: str,
->                 tool_call_history: list[dict], duration_ms: int, **kwargs):
-> ```
->
-> | Parameter | Type | Description |
-> | --- | --- | --- |
-> | `parent_session_id` | `str` | Session ID of the delegating parent agent |
-> | `child_role` | `str | None` | Orchestrator role tag set on the child (`None` if the feature isn't enabled) |
-> | `child_summary` | `str | None` | The final response the child returned to the parent |
-> | `child_status` | `str` | `"completed"`, `"failed"`, `"interrupted"`, or `"error"` |
-> | `tool_call_history` | `list[dict]` | Ordered metadata-only tool calls: `tool_name`, bounded `tool_input`, `input_bytes`, `output_bytes`, and `status`; raw inputs and outputs are excluded |
-> | `duration_ms` | `int` | Wall-clock time spent running the child, in milliseconds |
->
-> **Fires:** In `agent/subagents/spawn.py`, after `ThreadPoolExecutor.as_completed()` drains all child futures. `invoke_hook("subagent_stop", ...)` is marshalled to the parent thread so authors don't see child-pool re-entrancy, and callbacks stay on that caller thread.
->
-> **Return value:** Ignored.
->
-> **Use cases:** Logging orchestration activity, accumulating child durations for billing, writing post-delegation audit records.
->
-> **Example — log orchestrator activity:**
->
-> ```
-> import logging
-> logger = logging.getLogger(__name__)
->
-> def log_subagent(parent_session_id, child_role, child_status, duration_ms, **kwargs):
->     logger.info(
->         "SUBAGENT parent=%s role=%s status=%s duration_ms=%d",
->         parent_session_id, child_role, child_status, duration_ms,
->     )
->
-> def register(ctx):
->     ctx.register_hook("subagent_stop", log_subagent)
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-info
+---
 
-With heavy delegation (e.g. orchestrator roles × 5 leaves × nested depth), `subagent_stop` fires many times per turn. Keep your callback fast; push expensive work to a background queue.
+### `subagent_stop`
+
+Fires **once per child agent** after `delegate_task` finishes. Whether you delegated a single task or a batch of three, this hook fires once for each child. Dispatch is serialised on the parent thread after child futures drain, and each Python callback body runs on that same caller thread (not on a timeout worker).
+
+**Callback signature:**
+
+```
+def my_callback(parent_session_id: str, child_role: str | None,
+                child_summary: str | None, child_status: str,
+                tool_call_history: list[dict], duration_ms: int, **kwargs):
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `parent_session_id` | `str` | Session ID of the delegating parent agent |
+| `child_role` | `str | None` | Orchestrator role tag set on the child (`None` if the feature isn't enabled) |
+| `child_summary` | `str | None` | The final response the child returned to the parent |
+| `child_status` | `str` | `"completed"`, `"failed"`, `"interrupted"`, or `"error"` |
+| `tool_call_history` | `list[dict]` | Ordered metadata-only tool calls: `tool_name`, bounded `tool_input`, `input_bytes`, `output_bytes`, and `status`; raw inputs and outputs are excluded |
+| `duration_ms` | `int` | Wall-clock time spent running the child, in milliseconds |
+
+**Fires:** In `agent/subagents/spawn.py`, after `ThreadPoolExecutor.as_completed()` drains all child futures. `invoke_hook("subagent_stop", ...)` is marshalled to the parent thread so authors don't see child-pool re-entrancy, and callbacks stay on that caller thread.
+
+**Return value:** Ignored.
+
+**Use cases:** Logging orchestration activity, accumulating child durations for billing, writing post-delegation audit records.
+
+**Example — log orchestrator activity:**
+
+```
+import logging
+logger = logging.getLogger(__name__)
+
+def log_subagent(parent_session_id, child_role, child_status, duration_ms, **kwargs):
+    logger.info(
+        "SUBAGENT parent=%s role=%s status=%s duration_ms=%d",
+        parent_session_id, child_role, child_status, duration_ms,
+    )
+
+def register(ctx):
+    ctx.register_hook("subagent_stop", log_subagent)
+```
+
+> [!NOTE]
+>
+> **info**
+>
+> With heavy delegation (e.g. orchestrator roles × 5 leaves × nested depth), `subagent_stop` fires many times per turn. Keep your callback fast; push expensive work to a background queue.
 
 ---
 

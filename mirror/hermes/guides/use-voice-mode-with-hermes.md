@@ -12,13 +12,11 @@ This guide is the practical companion to the [Voice Mode feature reference](/doc
 
 If the feature page explains what voice mode can do, this guide shows how to actually use it well.
 
-> [!NOTE]
+> [!TIP]
 >
+> **tip**
 >
-
-tip
-
-[Nous Portal](/docs/integrations/nous-portal) bundles both the LLM and TTS through one OAuth — voice mode works end-to-end with no extra credentials.
+> [Nous Portal](/docs/integrations/nous-portal) bundles both the LLM and TTS through one OAuth — voice mode works end-to-end with no extra credentials.
 
 ## What voice mode is good for
 

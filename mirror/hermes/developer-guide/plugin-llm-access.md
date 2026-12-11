@@ -708,21 +708,19 @@ plugin, and the turn-scoped `pre_api_request` /
 
 ## Forking the session's own agent (`ctx.fork_session`)
 
-> [!NOTE]
+> [!WARNING]
 >
+> **Experimental**
 >
-
-Experimental
-
-`ctx.fork_session` and [`ctx.register_idle_task`](#idle-tasks-ctxregister_idle_task) are
-experimental. Their signatures and the fork handle's shape may change in a later release; keep
-the handle inside one small function of your plugin that returns plain data, and do not store it
-past the turn. Treat `fork_session` as optional: it returns `None` when the request is refused
-(no `llm.session_fork` grant, a bad, expired or spent token, a tool outside the allowlist), and it
-is not available everywhere. Under `plugins.isolation: host` a third-party plugin's
-`ctx.fork_session` exists but raises `PluginHostUnsupported` (a `RuntimeError`), because the handle
-tracks a thread of the live session agent inside the Hermes process. A plugin that degrades to
-"no fork" on `None` or an exception keeps working in both places.
+> `ctx.fork_session` and [`ctx.register_idle_task`](#idle-tasks-ctxregister_idle_task) are
+> experimental. Their signatures and the fork handle's shape may change in a later release; keep
+> the handle inside one small function of your plugin that returns plain data, and do not store it
+> past the turn. Treat `fork_session` as optional: it returns `None` when the request is refused
+> (no `llm.session_fork` grant, a bad, expired or spent token, a tool outside the allowlist), and it
+> is not available everywhere. Under `plugins.isolation: host` a third-party plugin's
+> `ctx.fork_session` exists but raises `PluginHostUnsupported` (a `RuntimeError`), because the handle
+> tracks a thread of the live session agent inside the Hermes process. A plugin that degrades to
+> "no fork" on `None` or an exception keeps working in both places.
 
 `ctx.side_question` gets one text reply. `ctx.fork_session` runs a
 bounded background copy of the session's agent instead: the same

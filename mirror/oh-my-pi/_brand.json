@@ -1,0 +1,15 @@
+{
+ "page": "https://omp.sh/docs",
+ "config": {
+  "logo": "header svg:has(linearGradient)"
+ },
+ "favicon": {
+  "file": "favicon.svg",
+  "from": "https://omp.sh/favicon.svg"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-11T15:42:36+00:00"
+}

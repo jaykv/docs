@@ -16,13 +16,11 @@ recommended starting point.
 
 > [!NOTE]
 >
+> **Free to start**
 >
-
-Free to start
-
-Photon's shared-line pool is free. No subscription is required to send
-your first iMessage from Hermes — just a phone number we can bind to
-your account.
+> Photon's shared-line pool is free. No subscription is required to send
+> your first iMessage from Hermes — just a phone number we can bind to
+> your account.
 
 ## Architecture
 

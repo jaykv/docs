@@ -8,11 +8,9 @@ The Hermes terminal interfaces speak a compact visual language: dots, chevrons, 
 
 > [!NOTE]
 >
+> **Skins can restyle some of these**
 >
-
-Skins can restyle some of these
-
-Glyphs marked *themeable* below are brand defaults — a [skin](/docs/user-guide/features/skins) can override them (for example `tool_prefix` and the prompt symbol). Everything else is fixed in the renderer.
+> Glyphs marked *themeable* below are brand defaults — a [skin](/docs/user-guide/features/skins) can override them (for example `tool_prefix` and the prompt symbol). Everything else is fixed in the renderer.
 
 ## Transcript symbols
 

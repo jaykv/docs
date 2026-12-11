@@ -10,227 +10,225 @@ After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent supports both text-to-speech output and voice message transcription across all messaging platforms.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Nous Subscribers
+> **Nous Subscribers**
 >
 > If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, OpenAI TTS is available through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without a separate OpenAI API key. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** for just TTS via `hermes model` or `hermes tools`.
->
-> ## Text-to-Speech
->
-> Convert text to speech with eleven providers:
->
-> | Provider | Quality | Cost | API Key |
-> | --- | --- | --- | --- |
-> | **Edge TTS** (default) | Good | Free | None needed |
-> | **ElevenLabs** | Excellent | Paid | `ELEVENLABS_API_KEY` |
-> | **OpenAI TTS** | Good | Paid | `VOICE_TOOLS_OPENAI_KEY` |
-> | **MiniMax TTS** | Excellent | Paid | `MINIMAX_API_KEY` or `MINIMAX_CN_API_KEY` |
-> | **Mistral (Voxtral TTS)** | Excellent | Paid | `MISTRAL_API_KEY` |
-> | **Google Gemini TTS** | Excellent | Free tier | `GEMINI_API_KEY` |
-> | **xAI TTS** | Excellent | Paid | `XAI_API_KEY` |
-> | **DeepInfra TTS** | Good | Paid | `DEEPINFRA_API_KEY` |
-> | **NeuTTS** | Good | Free (local) | None needed |
-> | **KittenTTS** | Good | Free (local) | None needed |
-> | **Piper** | Good | Free (local) | None needed |
->
-> ### Platform Delivery
->
-> | Platform | Delivery | Format |
-> | --- | --- | --- |
-> | Telegram | Voice bubble (plays inline) | Opus `.ogg` |
-> | Discord | Voice bubble (Opus/OGG), falls back to file attachment | Opus/MP3 |
-> | WhatsApp | Audio file attachment | MP3 |
-> | CLI | Saved to `~/.hermes/audio_cache/` | MP3 |
->
-> ### Configuration
->
-> ```
-> # In ~/.hermes/config.yaml
-> tts:
->   provider: "edge"              # "edge" | "elevenlabs" | "openai" | "minimax" | "mistral" | "gemini" | "xai" | "deepinfra" | "neutts" | "kittentts" | "piper" — or "nous" for the managed Tool Gateway (written when you pick Nous Subscription in `hermes tools`)
->   speed: 1.0                    # Global speed multiplier (provider-specific settings override this)
->   edge:
->     voice: "en-US-AriaNeural"   # 322 voices, 74 languages
->     speed: 1.0                  # Converted to rate percentage (+/-%)
->   elevenlabs:
->     voice_id: "pNInz6obpgDQGcFmaJgB"  # Adam
->     model_id: "eleven_multilingual_v2"
->   openai:
->     model: "gpt-4o-mini-tts"
->     voice: "alloy"              # alloy, echo, fable, onyx, nova, shimmer
->     base_url: "https://api.openai.com/v1"  # Override for OpenAI-compatible TTS endpoints
->     pcm_sample_rate: 24000      # Streaming PCM rate expected from the endpoint (auto-overridden by X-Audio-Sample-Rate)
->     speed: 1.0                  # 0.25 - 4.0
->     # language: "es"            # Sent as lang_code — only for OpenAI-compatible endpoints that support it (e.g. Kokoro)
->     # consent_attestation: "I have the speaker's consent"  # Required by some OpenAI-compatible servers for cloned voices
->   streaming:
->     min_len: 20                 # Streaming TTS: shortest first sentence (chars) spoken on its own; CJK setups use ~6
->   minimax:
->     region: "global"           # "global" or "cn"; see selection rules below
->     model: "speech-02-hd"     # speech-02-hd (default), speech-02-turbo
->     voice_id: "English_expressive_narrator"  # See https://platform.minimax.io/faq/system-voice-id
->     speed: 1                    # 0.5 - 2.0
->     vol: 1                      # 0 - 10
->     pitch: 0                    # -12 - 12
->     # base_url: "https://tts.example/v1/t2a_v2"  # Optional endpoint override for the selected region
->   mistral:
->     model: "voxtral-mini-tts-2603"
->     voice_id: "c69964a6-ab8b-4f8a-9465-ec0925096ec8"  # Paul - Neutral (default)
->   gemini:
->     model: "gemini-2.5-flash-preview-tts"  # or gemini-3.1-flash-tts-preview
->     voice: "Kore"               # 30 prebuilt voices: Zephyr, Puck, Kore, Enceladus, Gacrux, etc.
->     audio_tags: false           # Enable hidden Gemini 3.1 TTS audio-tag insertion
->     persona_prompt_file: ""      # Optional Markdown/text file with Gemini voice direction
->   xai:
->     voice_id: "eve"             # or a custom voice ID — see docs below
->     language: "en"              # BCP-47 code (e.g. "en", "pt-BR") or "auto" for detection
->     speed: 1.0                  # 0.7–1.5, playback speed (default: 1.0)
->     auto_speech_tags: false     # insert expressive audio tags via LLM rewrite
->     text_normalization: false   # normalize numbers/abbreviations/symbols to spoken form
->     optimize_streaming_latency: 0  # 0–2, trades quality for lower latency (default: 0)
->     sample_rate: 24000          # 22050 / 24000 (default) / 44100 / 48000
->     bit_rate: 128000            # MP3 bitrate; only applies when codec=mp3
->     # base_url: "https://api.x.ai/v1"   # Override via XAI_BASE_URL env var
->   neutts:
->     ref_audio: ''
->     ref_text: ''
->     model: neuphonic/neutts-air-q4-gguf
->     device: cpu
->   kittentts:
->     model: KittenML/kitten-tts-nano-0.8-int8   # 25MB int8; also: kitten-tts-micro-0.8 (41MB), kitten-tts-mini-0.8 (80MB)
->     voice: Jasper                               # Jasper, Bella, Luna, Bruno, Rosie, Hugo, Kiki, Leo
->     speed: 1.0                                  # 0.5 - 2.0
->     clean_text: true                            # Expand numbers, currencies, units
->   piper:
->     voice: en_US-lessac-medium                  # voice name (auto-downloaded) OR absolute path to .onnx
->     # voices_dir: ''                            # default: ~/.hermes/cache/piper-voices/
->     # use_cuda: false                           # requires onnxruntime-gpu
->     # length_scale: 1.0                         # 2.0 = twice as slow
->     # noise_scale: 0.667
->     # noise_w_scale: 0.8
->     # volume: 1.0                               # 0.5 = half as loud
->     # normalize_audio: true
-> ```
->
-> KittenTTS is not available on Intel macOS or Windows ARM64: its dependencies publish no `onnxruntime` or PyTorch wheels for those platforms. Selecting it there reports the provider unavailable.
->
-> MiniMax TTS selects its region, endpoint, and credential together:
->
-> - `region: "global"` uses `https://api.minimax.io/v1/t2a_v2` with `MINIMAX_API_KEY`.
-> - `region: "cn"` uses `https://api.minimaxi.com/v1/t2a_v2` with `MINIMAX_CN_API_KEY`.
-> - If `region` is omitted, `MINIMAX_API_KEY` keeps precedence for backward compatibility. If only `MINIMAX_CN_API_KEY` is configured, Hermes selects `cn`.
-> - An explicitly selected region must have its matching credential. Hermes never borrows the other region's key. A `base_url` override does not change the selected credential, and an override pointing at the other region's official endpoint is rejected.
->
-> **Speed control**: The global `tts.speed` value applies to all providers by default. Each provider can override it with its own `speed` setting (e.g., `tts.openai.speed: 1.5`). Provider-specific speed takes precedence over the global value. Default is `1.0` (normal speed).
->
-> ### Gemini Persona Prompts
->
-> Gemini TTS can follow natural-language performance direction. Set `tts.gemini.persona_prompt_file` to a local Markdown or text file that describes the voice persona. The file can include Gemini-style sections such as `AUDIO PROFILE`, `SCENE`, `DIRECTOR'S NOTES`, `SAMPLE CONTEXT`, and `TRANSCRIPT`.
->
-> If the file contains `{transcript}` or `{{ transcript }}`, Hermes replaces that placeholder with the live TTS text. Otherwise, Hermes appends a labeled `TRANSCRIPT` section automatically. The persona prompt stays local and is not shown in the chat reply.
->
-> ```
-> tts:
->   provider: gemini
->   gemini:
->     voice: Algieba
->     persona_prompt_file: ~/.hermes/tts/butler-voice.md
-> ```
->
-> ### Audio Tags (Gemini, xAI)
->
-> Google's Gemini 3.1 Flash TTS and xAI's Grok TTS support freeform square-bracket audio tags such as `[whispers]`, `[excitedly]`, `[very slow]`, `[laughs]`, and other expressive delivery notes. Enable `tts.gemini.audio_tags` or `tts.xai.auto_speech_tags` to have Hermes run a hidden rewrite pass before TTS. The rewrite inserts inline tags into the TTS script only; the visible chat reply stays unchanged.
->
-> ```
-> tts:
->   provider: gemini
->   gemini:
->     model: gemini-3.1-flash-tts-preview
->     audio_tags: true
->   xai: 
->     auto_speech_tags: true
-> ```
->
-> The rewrite uses `auxiliary.tts_audio_tags` and defaults to your main chat model. Override that auxiliary task if you want tag insertion handled by a cheaper or faster model.
->
-> **Streaming sample rate (OpenAI-compatible endpoints)**: streaming playback receives headerless raw PCM, so Hermes must know its sample rate. The official OpenAI API emits 24 kHz. A compatible server that reports its rate — the `X-Audio-Sample-Rate` response header, or `rate=` in the `Content-Type` (`audio/pcm; rate=44100`) — is honored automatically: the speaker, the temp-WAV player and the gateway audio stream all open at the reported rate once the response arrives. For servers that report nothing, set `tts.openai.pcm_sample_rate` to the endpoint's output rate (e.g. `22050` for Piper-backed servers); otherwise speech plays at the wrong speed and pitch. Invalid values log a warning and fall back to `24000`.
->
-> **Language (OpenAI-compatible endpoints)**: `tts.openai.language` is forwarded to the endpoint as a `lang_code` request parameter. It is intended for OpenAI-compatible TTS servers that support `lang_code` — for example [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI), where `language: "es"` selects the Spanish phonemizer instead of the English default. Leave it unset when using the official OpenAI API, which does not accept this parameter. When unset, nothing extra is sent.
->
-> **Cloned-voice consent (OpenAI-compatible endpoints)**: some self-hosted OpenAI-compatible TTS servers reject a cloned voice with `400 consent_required` unless the request carries a `consent_attestation` field. Set `tts.openai.consent_attestation` to the attestation text your server expects; Hermes forwards it verbatim in the request body on every OpenAI-compatible path (whole-file synthesis, streaming, and the desktop's client-direct voice). Leave it unset for the official OpenAI API — when unset, the field is not sent.
->
-> ### Input length limits
->
-> Each provider has a documented per-request input-character cap. Hermes splits longer replies into ordered, sentence-aware chunks before calling the provider, so the full normalized text is preserved instead of silently truncated:
->
-> | Provider | Default cap (chars) |
-> | --- | --- |
-> | Edge TTS | 5000 |
-> | OpenAI | 4096 |
-> | xAI | 15000 |
-> | MiniMax | 10000 |
-> | Mistral | 4000 |
-> | Google Gemini | 32000 |
-> | ElevenLabs | Model-aware (see below) |
-> | NeuTTS | 2000 |
-> | KittenTTS | 2000 |
-> | Piper | 5000 |
->
-> **ElevenLabs** picks a cap from the configured `model_id`:
->
-> | `model_id` | Cap (chars) |
-> | --- | --- |
-> | `eleven_flash_v2_5` | 40000 |
-> | `eleven_flash_v2` | 30000 |
-> | `eleven_multilingual_v2` (default), `eleven_multilingual_v1`, `eleven_english_sts_v2`, `eleven_english_sts_v1` | 10000 |
-> | `eleven_v3`, `eleven_ttv_v3` | 5000 |
-> | Unknown model | Falls back to provider default (10000) |
->
-> **Override per provider** with `max_text_length:` under the provider section of your TTS config:
->
-> ```
-> tts:
->   openai:
->     max_text_length: 8192   # raise or lower the provider cap
-> ```
->
-> Only positive integers are honored. Zero, negative, non-numeric, or boolean values fall through to the provider default, so a broken config can't accidentally bypass the provider request limit.
->
-> ### Telegram Voice Bubbles & ffmpeg
->
-> Telegram voice bubbles require Opus/OGG audio format:
->
-> - **OpenAI, ElevenLabs, and Mistral** produce Opus natively — no extra setup
-> - **OpenAI-compatible servers without Opus** (Speaches/Kokoro, OpenRouter's speech route): when the server rejects `response_format: opus` with a 400/422, Hermes asks once more for MP3 and converts it with **ffmpeg**
-> - **Edge TTS** (default) outputs MP3 and needs **ffmpeg** to convert:
-> - **MiniMax TTS** outputs MP3 and needs **ffmpeg** to convert for Telegram voice bubbles
-> - **Google Gemini TTS** outputs raw PCM and uses **ffmpeg** to encode Opus directly for Telegram voice bubbles
-> - **xAI TTS** outputs MP3 and needs **ffmpeg** to convert for Telegram voice bubbles
-> - **NeuTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
-> - **KittenTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
-> - **Piper** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
->
-> ```
-> # Ubuntu/Debian
-> sudo apt install ffmpeg
->
-> # macOS
-> brew install ffmpeg
->
-> # Fedora
-> sudo dnf install ffmpeg
-> ```
->
-> Without ffmpeg, Edge TTS, MiniMax TTS, NeuTTS, KittenTTS, and Piper audio are sent as regular audio files (playable, but shown as a rectangular player instead of a voice bubble).
->
-> HDCALLOUTSTARTNOTE
 
-tip
+## Text-to-Speech
 
-If you want voice bubbles without installing ffmpeg, switch to the OpenAI, ElevenLabs, or Mistral provider.
+Convert text to speech with eleven providers:
+
+| Provider | Quality | Cost | API Key |
+| --- | --- | --- | --- |
+| **Edge TTS** (default) | Good | Free | None needed |
+| **ElevenLabs** | Excellent | Paid | `ELEVENLABS_API_KEY` |
+| **OpenAI TTS** | Good | Paid | `VOICE_TOOLS_OPENAI_KEY` |
+| **MiniMax TTS** | Excellent | Paid | `MINIMAX_API_KEY` or `MINIMAX_CN_API_KEY` |
+| **Mistral (Voxtral TTS)** | Excellent | Paid | `MISTRAL_API_KEY` |
+| **Google Gemini TTS** | Excellent | Free tier | `GEMINI_API_KEY` |
+| **xAI TTS** | Excellent | Paid | `XAI_API_KEY` |
+| **DeepInfra TTS** | Good | Paid | `DEEPINFRA_API_KEY` |
+| **NeuTTS** | Good | Free (local) | None needed |
+| **KittenTTS** | Good | Free (local) | None needed |
+| **Piper** | Good | Free (local) | None needed |
+
+### Platform Delivery
+
+| Platform | Delivery | Format |
+| --- | --- | --- |
+| Telegram | Voice bubble (plays inline) | Opus `.ogg` |
+| Discord | Voice bubble (Opus/OGG), falls back to file attachment | Opus/MP3 |
+| WhatsApp | Audio file attachment | MP3 |
+| CLI | Saved to `~/.hermes/audio_cache/` | MP3 |
+
+### Configuration
+
+```
+# In ~/.hermes/config.yaml
+tts:
+  provider: "edge"              # "edge" | "elevenlabs" | "openai" | "minimax" | "mistral" | "gemini" | "xai" | "deepinfra" | "neutts" | "kittentts" | "piper" — or "nous" for the managed Tool Gateway (written when you pick Nous Subscription in `hermes tools`)
+  speed: 1.0                    # Global speed multiplier (provider-specific settings override this)
+  edge:
+    voice: "en-US-AriaNeural"   # 322 voices, 74 languages
+    speed: 1.0                  # Converted to rate percentage (+/-%)
+  elevenlabs:
+    voice_id: "pNInz6obpgDQGcFmaJgB"  # Adam
+    model_id: "eleven_multilingual_v2"
+  openai:
+    model: "gpt-4o-mini-tts"
+    voice: "alloy"              # alloy, echo, fable, onyx, nova, shimmer
+    base_url: "https://api.openai.com/v1"  # Override for OpenAI-compatible TTS endpoints
+    pcm_sample_rate: 24000      # Streaming PCM rate expected from the endpoint (auto-overridden by X-Audio-Sample-Rate)
+    speed: 1.0                  # 0.25 - 4.0
+    # language: "es"            # Sent as lang_code — only for OpenAI-compatible endpoints that support it (e.g. Kokoro)
+    # consent_attestation: "I have the speaker's consent"  # Required by some OpenAI-compatible servers for cloned voices
+  streaming:
+    min_len: 20                 # Streaming TTS: shortest first sentence (chars) spoken on its own; CJK setups use ~6
+  minimax:
+    region: "global"           # "global" or "cn"; see selection rules below
+    model: "speech-02-hd"     # speech-02-hd (default), speech-02-turbo
+    voice_id: "English_expressive_narrator"  # See https://platform.minimax.io/faq/system-voice-id
+    speed: 1                    # 0.5 - 2.0
+    vol: 1                      # 0 - 10
+    pitch: 0                    # -12 - 12
+    # base_url: "https://tts.example/v1/t2a_v2"  # Optional endpoint override for the selected region
+  mistral:
+    model: "voxtral-mini-tts-2603"
+    voice_id: "c69964a6-ab8b-4f8a-9465-ec0925096ec8"  # Paul - Neutral (default)
+  gemini:
+    model: "gemini-2.5-flash-preview-tts"  # or gemini-3.1-flash-tts-preview
+    voice: "Kore"               # 30 prebuilt voices: Zephyr, Puck, Kore, Enceladus, Gacrux, etc.
+    audio_tags: false           # Enable hidden Gemini 3.1 TTS audio-tag insertion
+    persona_prompt_file: ""      # Optional Markdown/text file with Gemini voice direction
+  xai:
+    voice_id: "eve"             # or a custom voice ID — see docs below
+    language: "en"              # BCP-47 code (e.g. "en", "pt-BR") or "auto" for detection
+    speed: 1.0                  # 0.7–1.5, playback speed (default: 1.0)
+    auto_speech_tags: false     # insert expressive audio tags via LLM rewrite
+    text_normalization: false   # normalize numbers/abbreviations/symbols to spoken form
+    optimize_streaming_latency: 0  # 0–2, trades quality for lower latency (default: 0)
+    sample_rate: 24000          # 22050 / 24000 (default) / 44100 / 48000
+    bit_rate: 128000            # MP3 bitrate; only applies when codec=mp3
+    # base_url: "https://api.x.ai/v1"   # Override via XAI_BASE_URL env var
+  neutts:
+    ref_audio: ''
+    ref_text: ''
+    model: neuphonic/neutts-air-q4-gguf
+    device: cpu
+  kittentts:
+    model: KittenML/kitten-tts-nano-0.8-int8   # 25MB int8; also: kitten-tts-micro-0.8 (41MB), kitten-tts-mini-0.8 (80MB)
+    voice: Jasper                               # Jasper, Bella, Luna, Bruno, Rosie, Hugo, Kiki, Leo
+    speed: 1.0                                  # 0.5 - 2.0
+    clean_text: true                            # Expand numbers, currencies, units
+  piper:
+    voice: en_US-lessac-medium                  # voice name (auto-downloaded) OR absolute path to .onnx
+    # voices_dir: ''                            # default: ~/.hermes/cache/piper-voices/
+    # use_cuda: false                           # requires onnxruntime-gpu
+    # length_scale: 1.0                         # 2.0 = twice as slow
+    # noise_scale: 0.667
+    # noise_w_scale: 0.8
+    # volume: 1.0                               # 0.5 = half as loud
+    # normalize_audio: true
+```
+
+KittenTTS is not available on Intel macOS or Windows ARM64: its dependencies publish no `onnxruntime` or PyTorch wheels for those platforms. Selecting it there reports the provider unavailable.
+
+MiniMax TTS selects its region, endpoint, and credential together:
+
+- `region: "global"` uses `https://api.minimax.io/v1/t2a_v2` with `MINIMAX_API_KEY`.
+- `region: "cn"` uses `https://api.minimaxi.com/v1/t2a_v2` with `MINIMAX_CN_API_KEY`.
+- If `region` is omitted, `MINIMAX_API_KEY` keeps precedence for backward compatibility. If only `MINIMAX_CN_API_KEY` is configured, Hermes selects `cn`.
+- An explicitly selected region must have its matching credential. Hermes never borrows the other region's key. A `base_url` override does not change the selected credential, and an override pointing at the other region's official endpoint is rejected.
+
+**Speed control**: The global `tts.speed` value applies to all providers by default. Each provider can override it with its own `speed` setting (e.g., `tts.openai.speed: 1.5`). Provider-specific speed takes precedence over the global value. Default is `1.0` (normal speed).
+
+### Gemini Persona Prompts
+
+Gemini TTS can follow natural-language performance direction. Set `tts.gemini.persona_prompt_file` to a local Markdown or text file that describes the voice persona. The file can include Gemini-style sections such as `AUDIO PROFILE`, `SCENE`, `DIRECTOR'S NOTES`, `SAMPLE CONTEXT`, and `TRANSCRIPT`.
+
+If the file contains `{transcript}` or `{{ transcript }}`, Hermes replaces that placeholder with the live TTS text. Otherwise, Hermes appends a labeled `TRANSCRIPT` section automatically. The persona prompt stays local and is not shown in the chat reply.
+
+```
+tts:
+  provider: gemini
+  gemini:
+    voice: Algieba
+    persona_prompt_file: ~/.hermes/tts/butler-voice.md
+```
+
+### Audio Tags (Gemini, xAI)
+
+Google's Gemini 3.1 Flash TTS and xAI's Grok TTS support freeform square-bracket audio tags such as `[whispers]`, `[excitedly]`, `[very slow]`, `[laughs]`, and other expressive delivery notes. Enable `tts.gemini.audio_tags` or `tts.xai.auto_speech_tags` to have Hermes run a hidden rewrite pass before TTS. The rewrite inserts inline tags into the TTS script only; the visible chat reply stays unchanged.
+
+```
+tts:
+  provider: gemini
+  gemini:
+    model: gemini-3.1-flash-tts-preview
+    audio_tags: true
+  xai: 
+    auto_speech_tags: true
+```
+
+The rewrite uses `auxiliary.tts_audio_tags` and defaults to your main chat model. Override that auxiliary task if you want tag insertion handled by a cheaper or faster model.
+
+**Streaming sample rate (OpenAI-compatible endpoints)**: streaming playback receives headerless raw PCM, so Hermes must know its sample rate. The official OpenAI API emits 24 kHz. A compatible server that reports its rate — the `X-Audio-Sample-Rate` response header, or `rate=` in the `Content-Type` (`audio/pcm; rate=44100`) — is honored automatically: the speaker, the temp-WAV player and the gateway audio stream all open at the reported rate once the response arrives. For servers that report nothing, set `tts.openai.pcm_sample_rate` to the endpoint's output rate (e.g. `22050` for Piper-backed servers); otherwise speech plays at the wrong speed and pitch. Invalid values log a warning and fall back to `24000`.
+
+**Language (OpenAI-compatible endpoints)**: `tts.openai.language` is forwarded to the endpoint as a `lang_code` request parameter. It is intended for OpenAI-compatible TTS servers that support `lang_code` — for example [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI), where `language: "es"` selects the Spanish phonemizer instead of the English default. Leave it unset when using the official OpenAI API, which does not accept this parameter. When unset, nothing extra is sent.
+
+**Cloned-voice consent (OpenAI-compatible endpoints)**: some self-hosted OpenAI-compatible TTS servers reject a cloned voice with `400 consent_required` unless the request carries a `consent_attestation` field. Set `tts.openai.consent_attestation` to the attestation text your server expects; Hermes forwards it verbatim in the request body on every OpenAI-compatible path (whole-file synthesis, streaming, and the desktop's client-direct voice). Leave it unset for the official OpenAI API — when unset, the field is not sent.
+
+### Input length limits
+
+Each provider has a documented per-request input-character cap. Hermes splits longer replies into ordered, sentence-aware chunks before calling the provider, so the full normalized text is preserved instead of silently truncated:
+
+| Provider | Default cap (chars) |
+| --- | --- |
+| Edge TTS | 5000 |
+| OpenAI | 4096 |
+| xAI | 15000 |
+| MiniMax | 10000 |
+| Mistral | 4000 |
+| Google Gemini | 32000 |
+| ElevenLabs | Model-aware (see below) |
+| NeuTTS | 2000 |
+| KittenTTS | 2000 |
+| Piper | 5000 |
+
+**ElevenLabs** picks a cap from the configured `model_id`:
+
+| `model_id` | Cap (chars) |
+| --- | --- |
+| `eleven_flash_v2_5` | 40000 |
+| `eleven_flash_v2` | 30000 |
+| `eleven_multilingual_v2` (default), `eleven_multilingual_v1`, `eleven_english_sts_v2`, `eleven_english_sts_v1` | 10000 |
+| `eleven_v3`, `eleven_ttv_v3` | 5000 |
+| Unknown model | Falls back to provider default (10000) |
+
+**Override per provider** with `max_text_length:` under the provider section of your TTS config:
+
+```
+tts:
+  openai:
+    max_text_length: 8192   # raise or lower the provider cap
+```
+
+Only positive integers are honored. Zero, negative, non-numeric, or boolean values fall through to the provider default, so a broken config can't accidentally bypass the provider request limit.
+
+### Telegram Voice Bubbles & ffmpeg
+
+Telegram voice bubbles require Opus/OGG audio format:
+
+- **OpenAI, ElevenLabs, and Mistral** produce Opus natively — no extra setup
+- **OpenAI-compatible servers without Opus** (Speaches/Kokoro, OpenRouter's speech route): when the server rejects `response_format: opus` with a 400/422, Hermes asks once more for MP3 and converts it with **ffmpeg**
+- **Edge TTS** (default) outputs MP3 and needs **ffmpeg** to convert:
+- **MiniMax TTS** outputs MP3 and needs **ffmpeg** to convert for Telegram voice bubbles
+- **Google Gemini TTS** outputs raw PCM and uses **ffmpeg** to encode Opus directly for Telegram voice bubbles
+- **xAI TTS** outputs MP3 and needs **ffmpeg** to convert for Telegram voice bubbles
+- **NeuTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
+- **KittenTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
+- **Piper** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
+
+```
+# Ubuntu/Debian
+sudo apt install ffmpeg
+
+# macOS
+brew install ffmpeg
+
+# Fedora
+sudo dnf install ffmpeg
+```
+
+Without ffmpeg, Edge TTS, MiniMax TTS, NeuTTS, KittenTTS, and Piper audio are sent as regular audio files (playable, but shown as a rectangular player instead of a voice bubble).
+
+> [!TIP]
+>
+> **tip**
+>
+> If you want voice bubbles without installing ffmpeg, switch to the OpenAI, ElevenLabs, or Mistral provider.
 
 ### ElevenLabs: agent-selected voices
 
@@ -506,11 +504,9 @@ Voice messages sent on Telegram, Discord, WhatsApp, Slack, or Signal are automat
 
 > [!NOTE]
 >
+> **Zero Config**
 >
-
-Zero Config
-
-Local transcription works out of the box when `faster-whisper` is installed. If that's unavailable, Hermes can also use a local `whisper` CLI from common install locations (like `/opt/homebrew/bin`) or a custom command via `HERMES_LOCAL_STT_COMMAND`.
+> Local transcription works out of the box when `faster-whisper` is installed. If that's unavailable, Hermes can also use a local `whisper` CLI from common install locations (like `/opt/homebrew/bin`) or a custom command via `HERMES_LOCAL_STT_COMMAND`.
 
 ### Configuration
 

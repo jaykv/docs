@@ -113,16 +113,14 @@ The catalog is designed so you know exactly what you're installing:
   any plugin it must still be enabled before it loads. See
   [Plugins → Enabling and disabling](/docs/user-guide/features/plugins).
 
-> [!NOTE]
+> [!WARNING]
 >
+> **Catalog review is a point-in-time review**
 >
-
-Catalog review is a point-in-time review
-
-A catalog entry means the pinned commit was looked at by a human, capability
-declarations were checked, and the repo met the submission bar. It is not a
-security audit, and it says nothing about other commits in the same
-repository. Review the code of anything you give credentials to.
+> A catalog entry means the pinned commit was looked at by a human, capability
+> declarations were checked, and the repo met the submission bar. It is not a
+> security audit, and it says nothing about other commits in the same
+> repository. Review the code of anything you give credentials to.
 
 ## Installing from the catalog
 

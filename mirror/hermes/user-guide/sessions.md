@@ -90,11 +90,9 @@ repeated status reports, and detailed proof dumps. Prefer summaries, file
 paths, focused excerpts, and tool-backed lookups over copying large artifacts
 into chat.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Use `/compress` when a session gets long, `/new` for a fresh thread, and
 > `hermes sessions prune` only when you want to delete old ended sessions from
@@ -108,100 +106,100 @@ into chat.
 > Pass a name to `/new` (e.g. `/new payments-refactor`) to set the new session's
 > initial title up front — useful for finding it later with `/resume <name>` or
 > in the bare `/resume` list.
->
-> ### Session Sources
->
-> Each session is tagged with its source platform:
->
-> | Source | Description |
-> | --- | --- |
-> | `cli` | Interactive CLI (`hermes` or `hermes chat`) |
-> | `oneshot` | Finite non-interactive runs: `hermes chat --oneshot -q`, `-Q`, `hermes -z`, and `-q` on non-TTY stdio. Hidden from the TUI, Desktop and dashboard session pickers (like `kanban` and `tool`), even when launched from inside a TUI or Desktop session — the run inherits that transport's environment but is not that conversation. Still counts as CLI history: `hermes -c` / `--resume latest` continue the last one-shot, and `hermes sessions list --all` (or `--source oneshot`) shows it. An explicit `--source <tag>` always wins (`hermes chat -q --source tui` is stored as `tui`). |
-> | `telegram` | Telegram messenger |
-> | `discord` | Discord server/DM |
-> | `slack` | Slack workspace |
-> | `whatsapp` | WhatsApp messenger |
-> | `signal` | Signal messenger |
-> | `matrix` | Matrix rooms and DMs |
-> | `mattermost` | Mattermost channels |
-> | `email` | Email (IMAP/SMTP) |
-> | `sms` | SMS via Twilio |
-> | `dingtalk` | DingTalk messenger |
-> | `feishu` | Feishu/Lark messenger |
-> | `wecom` | WeCom (WeChat Work) |
-> | `weixin` | Weixin (personal WeChat) |
-> | `bluebubbles` | Apple iMessage via BlueBubbles macOS server |
-> | `qqbot` | QQ Bot (Tencent QQ) via Official API v2 (official plugin) |
-> | `homeassistant` | Home Assistant events (plugin) |
-> | `webhook` | Incoming webhooks |
-> | `api-server` | API server requests |
-> | `acp` | ACP editor integration |
-> | `cron` | Scheduled cron jobs |
-> | `batch` | Batch processing runs |
-> | `kanban` | Kanban dispatcher workers (read on the board, hidden from session pickers) |
-> | `tool` | Third-party integrations (`--source tool`), hidden from session pickers |
->
-> A session compressed mid-conversation continues under the same source: the compression child of a `--source tool` or `oneshot` run is tagged the same way, so it inherits the same picker visibility.
->
-> ## CLI Session Resume
->
-> Resume previous conversations from the CLI using `--continue` or `--resume`:
->
-> ### Continue Last Session
->
-> ```
-> # Resume the most recent CLI session
-> hermes --continue
-> hermes -c
->
-> # Or with the chat subcommand
-> hermes chat --continue
-> hermes chat -c
-> ```
->
-> This looks up the most recent `cli` session from the SQLite database and loads its full conversation history.
->
-> #### Per-Terminal Continue
->
-> A bare `-c` is terminal-aware: each CLI session drops a small breadcrumb file under `~/.hermes/terminal-sessions/` keyed by the terminal it runs in (tty device, tmux pane, kitty window, wezterm pane, Zellij pane, Windows Terminal session, ...). When you run `hermes -c` again in the *same* terminal, Hermes resumes that terminal's own session — so two panes side by side each continue their own conversation instead of both grabbing the globally most-recent one. If there's no breadcrumb for the terminal (first use, deleted session, or a stale breadcrumb older than 30 days), `-c` falls back to the most-recent-session behavior. `-c "name"` and `--resume` are unaffected. Disable with `session.terminal_continue: false` in `config.yaml`.
->
-> ### Resume by Name
->
-> If you've given a session a title (see [Session Naming](#session-naming) below), you can resume it by name:
->
-> ```
-> # Resume a named session
-> hermes -c "my project"
->
-> # If there are lineage variants (my project, my project #2, my project #3),
-> # this automatically resumes the most recent one
-> hermes -c "my project"   # → resumes "my project #3"
-> ```
->
-> ### Resume Specific Session
->
-> ```
-> # Resume a specific session by ID
-> hermes --resume 20250305_091523_a1b2c3d4
-> hermes -r 20250305_091523_a1b2c3d4
->
-> # Resume by title
-> hermes --resume "refactoring auth"
->
-> # Resume the most recent session — same lookup as -c
-> hermes --resume latest
->
-> # Or with the chat subcommand
-> hermes chat --resume 20250305_091523_a1b2c3d4
-> ```
->
-> Session IDs are shown when you exit a CLI session, and can be found with `hermes sessions list`.
->
-> HDCALLOUTSTARTNOTE
 
-note
+### Session Sources
 
-`latest` is a reserved keyword for `--resume`. A session literally titled "latest" is still reachable by its ID or via `-c latest` (title match).
+Each session is tagged with its source platform:
+
+| Source | Description |
+| --- | --- |
+| `cli` | Interactive CLI (`hermes` or `hermes chat`) |
+| `oneshot` | Finite non-interactive runs: `hermes chat --oneshot -q`, `-Q`, `hermes -z`, and `-q` on non-TTY stdio. Hidden from the TUI, Desktop and dashboard session pickers (like `kanban` and `tool`), even when launched from inside a TUI or Desktop session — the run inherits that transport's environment but is not that conversation. Still counts as CLI history: `hermes -c` / `--resume latest` continue the last one-shot, and `hermes sessions list --all` (or `--source oneshot`) shows it. An explicit `--source <tag>` always wins (`hermes chat -q --source tui` is stored as `tui`). |
+| `telegram` | Telegram messenger |
+| `discord` | Discord server/DM |
+| `slack` | Slack workspace |
+| `whatsapp` | WhatsApp messenger |
+| `signal` | Signal messenger |
+| `matrix` | Matrix rooms and DMs |
+| `mattermost` | Mattermost channels |
+| `email` | Email (IMAP/SMTP) |
+| `sms` | SMS via Twilio |
+| `dingtalk` | DingTalk messenger |
+| `feishu` | Feishu/Lark messenger |
+| `wecom` | WeCom (WeChat Work) |
+| `weixin` | Weixin (personal WeChat) |
+| `bluebubbles` | Apple iMessage via BlueBubbles macOS server |
+| `qqbot` | QQ Bot (Tencent QQ) via Official API v2 (official plugin) |
+| `homeassistant` | Home Assistant events (plugin) |
+| `webhook` | Incoming webhooks |
+| `api-server` | API server requests |
+| `acp` | ACP editor integration |
+| `cron` | Scheduled cron jobs |
+| `batch` | Batch processing runs |
+| `kanban` | Kanban dispatcher workers (read on the board, hidden from session pickers) |
+| `tool` | Third-party integrations (`--source tool`), hidden from session pickers |
+
+A session compressed mid-conversation continues under the same source: the compression child of a `--source tool` or `oneshot` run is tagged the same way, so it inherits the same picker visibility.
+
+## CLI Session Resume
+
+Resume previous conversations from the CLI using `--continue` or `--resume`:
+
+### Continue Last Session
+
+```
+# Resume the most recent CLI session
+hermes --continue
+hermes -c
+
+# Or with the chat subcommand
+hermes chat --continue
+hermes chat -c
+```
+
+This looks up the most recent `cli` session from the SQLite database and loads its full conversation history.
+
+#### Per-Terminal Continue
+
+A bare `-c` is terminal-aware: each CLI session drops a small breadcrumb file under `~/.hermes/terminal-sessions/` keyed by the terminal it runs in (tty device, tmux pane, kitty window, wezterm pane, Zellij pane, Windows Terminal session, ...). When you run `hermes -c` again in the *same* terminal, Hermes resumes that terminal's own session — so two panes side by side each continue their own conversation instead of both grabbing the globally most-recent one. If there's no breadcrumb for the terminal (first use, deleted session, or a stale breadcrumb older than 30 days), `-c` falls back to the most-recent-session behavior. `-c "name"` and `--resume` are unaffected. Disable with `session.terminal_continue: false` in `config.yaml`.
+
+### Resume by Name
+
+If you've given a session a title (see [Session Naming](#session-naming) below), you can resume it by name:
+
+```
+# Resume a named session
+hermes -c "my project"
+
+# If there are lineage variants (my project, my project #2, my project #3),
+# this automatically resumes the most recent one
+hermes -c "my project"   # → resumes "my project #3"
+```
+
+### Resume Specific Session
+
+```
+# Resume a specific session by ID
+hermes --resume 20250305_091523_a1b2c3d4
+hermes -r 20250305_091523_a1b2c3d4
+
+# Resume by title
+hermes --resume "refactoring auth"
+
+# Resume the most recent session — same lookup as -c
+hermes --resume latest
+
+# Or with the chat subcommand
+hermes chat --resume 20250305_091523_a1b2c3d4
+```
+
+Session IDs are shown when you exit a CLI session, and can be found with `hermes sessions list`.
+
+> [!NOTE]
+>
+> **note**
+>
+> `latest` is a reserved keyword for `--resume`. A session literally titled "latest" is still reachable by its ID or via `-c latest` (title match).
 
 ### Resume in a Specific Directory
 
@@ -262,414 +260,412 @@ display:
   resume_display: minimal   # default: full
 ```
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Session IDs follow the format `YYYYMMDD_HHMMSS_<hex>` — CLI/TUI sessions use a 6-char hex suffix (e.g. `20250305_091523_a1b2c3`), gateway sessions use an 8-char suffix (e.g. `20250305_091523_a1b2c3d4`). You can resume by ID (full or unique prefix) or by title — both work with `-c` and `-r`.
->
-> ## One Session on Several Surfaces
->
-> The gateway owns a session, so the same conversation can be open in a classic `hermes` terminal, the TUI and Desktop at once, and a turn sent from any of them joins one history. A classic terminal shows the turns another surface sends while it is open: under a dim `── continued on Desktop ──` line (the surface the sender's app announced; `── continued elsewhere ──` when it named none) it prints that turn's prompt, its tool calls and its reply, whether the terminal sits at its prompt or is waiting for its own message to run after that turn. Turns the gateway runs for an automation (a background-process result, for example) keep their own notice line instead. A turn that was already running when the terminal attached is not shown as it finishes; resuming the session again shows it in the recap.
->
-> ## Cross-Platform Handoff
->
-> Use `/handoff <platform>` from a CLI session to transfer the live conversation to a messaging platform's home channel. The agent picks up exactly where the CLI left off — same session id, full role-aware transcript, tool calls and all.
->
-> ```
-> # Inside a CLI session
-> /handoff telegram
-> ```
->
-> What happens:
->
-> 1. The CLI validates that `<platform>` is enabled and has a home channel set (run `/sethome` from the destination chat once to configure it).
-> 2. The CLI marks the session pending and **block-polls the gateway**. It refuses if the agent is mid-turn — wait for the current response to finish first.
-> 3. The gateway watcher claims the handoff and asks the destination adapter for a fresh thread:
->
->    - **Telegram** — opens a new forum topic (DM topics if the bot owner has enabled Threaded Mode via BotFather, or a forum supergroup topic).
->    - **Discord** — creates a 1440-min auto-archive thread under the home text channel.
->    - **Slack** — posts a seed message and uses its `ts` as the thread anchor.
->    - **Matrix** — posts a seed message and uses its event id as the thread root (`m.thread` relation).
->    - **WhatsApp / Signal / SMS** — no native threads, falls back to the home channel directly.
-> 4. The gateway re-binds the destination key to your existing CLI session id, then forges a synthetic user turn asking the agent to confirm and summarize. The reply lands in the new thread.
-> 5. When the gateway acknowledges success, the CLI prints a `/resume` hint and exits cleanly:
->
->    ```
->    ↻ Handoff complete. The session is now active on telegram.
->      Resume it on this CLI later with: /resume my-session-title
->    ```
-> 6. From that point, the conversation lives on the platform. Reply in the new thread — anyone authorized in that channel shares the same session, and any later real user message in the thread joins seamlessly because thread sessions key without `user_id`.
->
-> **Resume back to CLI:** when you want to come back to a desktop, just run `/resume <title>` (or `hermes -r "<title>"` from the shell) and pick up where the platform left off. Handing off again moves the conversation to the new Telegram topic; the earlier topic starts a fresh conversation at its next message.
->
-> **Failure modes:**
->
-> - No home channel configured → CLI refuses with a `/sethome` hint.
-> - Gateway not running (nothing ever claims the request) → CLI times out at 60s with a clear message and your CLI session stays intact.
-> - Slow transfer: once the gateway claims the handoff it replays your full session through a real agent turn, which can take a few minutes on long sessions. The CLI shows "Still transferring..." heartbeats and waits up to 15 minutes — it never misreports a slow transfer as "gateway not running".
-> - Thread creation fails (permissions, topics-mode off) → falls back to the home channel directly and still completes; no thread isolation but the handoff itself works.
-> - `adapter.send` fails (rate limit, transient API error) → handoff marked failed with the reason; the row clears so you can retry.
->
-> **Limitation worth knowing:** for non-thread-capable platforms with multi-user group home channels, the synthetic turn keys as a DM-style session. This works for self-DM home channels (the typical setup) but isn't ideal for genuinely shared group chats. Threading covers Telegram / Discord / Slack / Matrix — by far the common case — so most setups never hit this.
->
-> ## Session Naming
->
-> Give sessions human-readable titles so you can find and resume them easily.
->
-> ### Auto-Generated Titles
->
-> Hermes automatically generates a short descriptive title (3–7 words) for each session after the first exchange. This runs in a background thread using a fast auxiliary model, so it adds no latency. You'll see auto-generated titles when browsing sessions with `hermes sessions list` or `hermes sessions browse`.
->
-> Auto-titling only fires once per session and is skipped if you've already set a title manually.
->
-> ### Setting a Title Manually
->
-> Use the `/title` slash command inside any chat session (CLI or gateway):
->
-> ```
-> /title my research project
-> ```
->
-> The title is applied immediately. If the session hasn't been created in the database yet (e.g., you run `/title` before sending your first message), it's queued and applied once the session starts.
->
-> You can also rename existing sessions from the command line:
->
-> ```
-> hermes sessions rename 20250305_091523_a1b2c3d4 "refactoring auth module"
-> ```
->
-> ### Title Rules
->
-> - **Unique** — no two sessions can share the same title
-> - **Max 100 characters** — keeps listing output clean
-> - **Sanitized** — control characters, zero-width chars, and RTL overrides are stripped automatically
-> - **Normal Unicode is fine** — emoji, CJK, accented characters all work
->
-> ### Auto-Lineage on Compression
->
-> When a session's context is compressed (manually via `/compress` or automatically), Hermes creates a new continuation session. If the original had a title, the new session automatically gets a numbered title:
->
-> ```
-> "my project" → "my project #2" → "my project #3"
-> ```
->
-> When you resume by name (`hermes -c "my project"`), it automatically picks the most recent session in the lineage.
->
-> ### /title in Messaging Platforms
->
-> The `/title` command works in all gateway platforms (Telegram, Discord, Slack, WhatsApp):
->
-> - `/title My Research` — set the session title
-> - `/title` — show the current title
->
-> ## Session Management Commands
->
-> Hermes provides a full set of session management commands via `hermes sessions`:
->
-> ### List Sessions
->
-> ```
-> # Pick a recent conversation with the arrow keys and resume it (prints the list when not on a terminal)
-> hermes sessions
->
-> # List recent sessions (default: last 20)
-> hermes sessions list
->
-> # Filter by platform
-> hermes sessions list --source telegram
->
-> # Show more sessions
-> hermes sessions list --limit 50
->
-> # Show every source (cron, webhook, push, kanban, tool, one-shot) and sessions with no messages
-> hermes sessions list --all
-> ```
->
-> The list holds the conversations you resume: one row per thread, ranked by its last message. A thread that was compressed shows once, under the id of its live continuation (the one `hermes --resume` continues) and the title of the most recent part of the thread that has one. Subagent runs never appear here. Cron, webhook, push, kanban, tool and one-shot runs and empty sessions stay out unless you pass `--all` (or name a `--source`).
->
-> When more sessions exist than `--limit` allows, the listing ends with a `… more not shown (use --limit N to see more)` footer, so a capped page is never mistaken for the full list.
->
-> When sessions have titles, the output shows titles, previews, and relative timestamps:
->
-> ```
-> Title                  Preview                                  Last Active   ID
-> ────────────────────────────────────────────────────────────────────────────────────────────────
-> refactoring auth       Help me refactor the auth module please   2h ago        20250305_091523_a
-> my project #3          Can you check the test failures?          yesterday     20250304_143022_e
-> —                      What's the weather in Las Vegas?          3d ago        20250303_101500_f
-> ```
->
-> When no sessions have titles, a simpler format is used:
->
-> ```
-> Preview                                            Last Active   Src    ID
-> ──────────────────────────────────────────────────────────────────────────────────────
-> Help me refactor the auth module please             2h ago        cli    20250305_091523_a
-> What's the weather in Las Vegas?                    3d ago        tele   20250303_101500_f
-> ```
->
-> ### Export Sessions
->
-> `hermes sessions export` is one surface for every export format, selected with `--format`:
->
-> | Format | Output | Use it for |
-> | --- | --- | --- |
-> | `jsonl` (default) | one JSON object per session | backups, machine round-trip |
-> | `md` / `qmd` | one Markdown/Quarto file per session + manifest | readable archives, notes |
-> | `html` | single self-contained page (sidebar for multi-session) | sharing, browsing |
-> | `trace` | Claude Code JSONL | HF Agent Trace Viewer, `--upload` |
->
-> Plus `--only user-prompts` for a prompts-only view (jsonl or md).
->
-> All formats share the same selection knobs: `--session-id` for one session, or the full `prune`/`archive` filter set for bulk — `--older-than` / `--newer-than` / `--before` / `--after` (durations like `5h`/`2d`/`1w`, bare days, or ISO timestamps), `--source`, `--title`, `--model`, `--provider`, `--cwd`, `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`, `--user`, `--chat-id`, `--chat-type`, `--branch`, `--end-reason`. `--dry-run` previews the match set without writing. `--redact` scrubs secrets (API keys, tokens, credentials) from exported content on any format — recommended for anything you plan to share. Note: bulk filters match *ended* sessions; unfiltered `export` dumps everything, including active ones.
->
-> #### JSONL (default)
->
-> ```
-> # Export all sessions to a JSONL file
-> hermes sessions export backup.jsonl
->
-> # Export sessions from a specific platform
-> hermes sessions export telegram-history.jsonl --source telegram
->
-> # Export a single session
-> hermes sessions export session.jsonl --session-id 20250305_091523_a1b2c3d4
->
-> # Point at a directory (existing, or ending in /) and the file is named for you:
-> # ~/exports/hermes_session_20250305_091523_a1b2c3d4.jsonl
-> hermes sessions export ~/exports/ --session-id 20250305_091523_a1b2c3d4
->
-> # Redact API keys/tokens/credentials from the exported content
-> hermes sessions export backup.jsonl --redact
-> ```
->
-> Exported files contain one JSON object per line with full session metadata and every stored message, each with its `active`/`compacted` flags. That includes turns archived by in-place compaction and messages removed by rewind or edit. Importing the file (the dashboard's session import) restores those rows as archived history, not as live model context. A `/save json` snapshot (CLI, messaging, TUI, or Desktop) holds the same rows. Treat a backup as holding everything the session ever contained. To share a conversation, export a display format (`--format md` or `html`, which holds only the history the session shows) with `--redact`. Each session's backup is built in memory, so a session with more stored rows than `sessions.max_export_messages` is refused (see [Oversized-Transcript Guards](#oversized-transcript-guards)).
->
-> Filtered exports include matching pinned and archived sessions. Pinning protects a session from pruning, rather than excluding it from a backup. If an explicit `--session-id` cannot be resolved, export exits with a non-zero status and creates no output file.
->
-> Each record also carries a `timings` block derived from the message timestamps, so a reader of an export attached to a bug report can tell a single long model gap from many small tool round-trips without reconstructing it by hand. It holds only ids, roles, counts and durations — `wall_clock_ms`, `largest_gap_ms`, `role_counts`, `tool_calls_emitted` and per-message `intervals` — never prompt text, tool arguments or results, so it survives `--redact` unchanged. Hermes does not persist a model/tool stopwatch, so `complete` is always `false`; when a session has no timestamped messages, `available` is `false` and `unavailable_reason` says why. The block is rebuilt on every export and ignored (and not counted toward size limits) on import.
->
-> #### HTML
->
-> `--format html` writes a single self-contained HTML file — no remote dependencies — with styled message bubbles, collapsible tool output, and (for multi-session exports) a sidebar to switch between sessions:
->
-> ```
-> # One session as a standalone HTML page
-> hermes sessions export --format html --session-id 20250305_091523_a1b2c3d4 transcript.html
->
-> # All Telegram sessions from the last week in one file, secrets redacted
-> hermes sessions export --format html --newer-than 1w --source telegram --redact archive.html
-> ```
->
-> #### Prompts Only
->
-> `--only user-prompts` exports just the prompts you wrote — no assistant replies, tool output, or system context. Useful for building prompt libraries or reviewing what you asked:
->
-> ```
-> # One JSONL record per prompt (session id, index, timestamp, text)
-> hermes sessions export prompts.jsonl --session-id 20250305_091523_a1b2c3d4 --only user-prompts
->
-> # Markdown, straight to stdout
-> hermes sessions export - --session-id 20250305_091523_a1b2c3d4 --only user-prompts --format md
-> ```
->
-> Works with `--format jsonl` (default) or `md`, honors the same filters for bulk export, and combines with `--redact`.
->
-> #### Traces (HF Agent Trace Viewer)
->
-> `--format trace` emits Claude Code JSONL — the transcript shape the Hugging Face Hub auto-detects for its [Agent Trace Viewer](https://huggingface.co/docs/hub/agent-traces). Write it locally, or add `--upload` to push it to your own private `hermes-traces` dataset (reads `HF_TOKEN`):
->
-> ```
-> # Trace of the most recent session, to stdout
-> hermes sessions export --format trace
->
-> # One session to a local trace file
-> hermes sessions export --format trace --session-id 20250305_091523_a1b2c3d4 trace.jsonl
->
-> # Upload straight to your private HF traces dataset
-> hermes sessions export --format trace --session-id 20250305_091523_a1b2c3d4 --upload
-> ```
->
-> Trace exports are secret-redacted by default (they're meant to leave the machine); `--no-redact` opts out after manual review. `--upload` is private unless `--public`. Bulk trace export with filters writes one `<id>.trace.jsonl` per session.
->
-> #### Markdown / QMD
->
-> Pass `--format md` or `--format qmd` when you want a readable, file-based archive before hiding or deleting old sessions. Markdown/QMD exports write one file per session into a directory (default: `~/.hermes/session-exports`).
->
-> ```
-> # Export one session to Markdown
-> hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4
->
-> # Export a compression lineage as one logical document
-> hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4 --lineage logical
->
-> # Preview ended sessions older than 90 days without writing files
-> hermes sessions export --format md --older-than 90 --dry-run
->
-> # Export ended Telegram sessions older than 2 weeks to QMD files
-> hermes sessions export --format qmd --older-than 2w --source telegram
->
-> # Export long Claude sessions, secrets redacted
-> hermes sessions export --format md --model sonnet --min-messages 50 --redact
->
-> # Only after verification, export and delete one explicitly named session
-> hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4 --delete-after-verified --yes
-> ```
->
-> Markdown/QMD export writes one `.md` or `.qmd` file per exported session plus a `manifest.jsonl` with the file path, message count, lineage ids, and SHA-256. Bulk export requires at least one filter; a bare bulk export is refused. `--delete-after-verified` is intentionally limited to `--session-id` and requires `--yes`. Because deleting a parent session also removes its delegate/subagent sessions, this mode exports and verifies each delegate in a separate file before deleting anything. Markdown/QMD files hold the full history shown by the session, including turns archived by in-place compaction. Deletion compares that exact display transcript and the delegate set again inside the same database transaction that performs the delete; any intervening append, rewrite, rewind, compaction, or delegate change refuses deletion. The same display-history rule applies to `--format html`, `--only user-prompts` (with either Markdown or JSONL output), and `/save md|html`. Full-session JSON/JSONL exports (`hermes sessions export` without `--only`) and `/save json` (CLI, messaging, TUI, Desktop) are backups of every stored row, archived rows included (see [Export Sessions](#export-sessions)). `--redact` scrubs secrets (API keys, tokens, credentials) from message content and tool output before writing — recommended for any export you plan to share.
->
-> ### Delete a Session
->
-> ```
-> # Delete a specific session (with confirmation)
-> hermes sessions delete 20250305_091523_a1b2c3d4
->
-> # Delete without confirmation
-> hermes sessions delete 20250305_091523_a1b2c3d4 --yes
-> ```
->
-> Deleting a session that is still open in a running chat does not stop that chat: its next save recreates the session under the same id with the full in-memory transcript. Close the chat first if you want the session gone.
->
-> Deleting a session while a turn is actively executing or compressing is refused (exits with code 1) to prevent transcript loss under the live agent. Wait for the active turn or compression to complete before deleting.
->
-> ### Rename a Session
->
-> ```
-> # Set or change a session's title
-> hermes sessions rename 20250305_091523_a1b2c3d4 "debugging auth flow"
->
-> # Multi-word titles don't need quotes in the CLI
-> hermes sessions rename 20250305_091523_a1b2c3d4 debugging auth flow
-> ```
->
-> If the title is already in use by another session, an error is shown.
->
-> ### Discard a Turn Lost in a Gateway Crash
->
-> If the gateway stops in the middle of a turn, that turn's outcome is unknown and it is never replayed. It blocks
-> the session until you acknowledge it. Interactive `hermes chat --resume <id>` lists it and accepts
-> `/discard <admission_id>`. A scripted `hermes chat --resume <id> -q` refuses with exit code 3 and submits nothing.
-> To clear it from a script:
->
-> ```
-> # Acknowledge every unknown (lost) turn on the session, then continue it
-> hermes sessions discard 20250305_091523_a1b2c3d4 --yes
-> hermes chat --resume 20250305_091523_a1b2c3d4 -q "next question"
->
-> # Only one specific admission (repeatable); the session may also be named by title
-> hermes sessions discard "debugging auth flow" --admission a9b59ad3ee914d75967def2a33435c88 --yes
-> ```
->
-> Without `--yes` the command asks for confirmation, and it refuses (exit code 2) when stdin is not a terminal.
-> The lost input stays in the transcript. Some of its actions may already have run, so check their effects before
-> you resend it. Inputs queued behind it run once it is discarded.
->
-> ### Pin a Session
->
-> Pinning sets a durable "keep" flag: pinned sessions are exempt from the
-> `sessions.auto_archive` stale sweep and always appear in listings. It is the
-> same flag the Desktop sidebar's Pinned section uses — pin from either surface
-> and both see it.
->
-> Restoring a session export (the dashboard import, or an agent adopting a
-> stranded session) keeps the pinned, archived and hidden flags, whether an
-> archive came from the `sessions.auto_archive` sweep, and the chat's project
-> filing. A restored pinned session stays exempt from retention cleanup, an
-> adopted agent chat stays hidden, and a restored sweep archive still comes
-> back when you resume it. A chat you detached from its folder's project stays
-> detached; a chat filed into a project stays there when this agent has that
-> project and it is not archived, and is otherwise filed by its folder again.
-> Exports that predate these flags restore as ordinary, unpinned, visible sessions.
->
-> ```
-> # Pin one or more sessions (unique ID prefixes work)
-> hermes sessions pin 20250305_091523_a1b2c3d4
-> hermes sessions pin 20250305 20250306
->
-> # Remove the pin
-> hermes sessions unpin 20250305_091523_a1b2c3d4
->
-> # List pinned sessions
-> hermes sessions pinned
->
-> # Machine-readable output, e.g. for a nightly backup of your pin set
-> hermes sessions pinned --json > pinned-sessions.json
-> ```
->
-> ### Prune Old Sessions
->
-> ```
-> # Delete ended sessions inactive for 90 days (default)
-> hermes sessions prune
->
-> # Custom age threshold — bare numbers are days
-> hermes sessions prune --older-than 30
->
-> # Durations work too: 5h, 30m, 2d, 1w
-> hermes sessions prune --older-than 12h
->
-> # Delete only a specific time window (e.g. a batch of test sessions
-> # created in the last 5 hours)
-> hermes sessions prune --newer-than 5h
->
-> # Explicit window with absolute timestamps
-> hermes sessions prune --after "2026-07-05 09:00" --before "2026-07-05 14:30"
->
-> # Only prune sessions from a specific platform (all ages — any filter
-> # disables the implicit 90-day default)
-> hermes sessions prune --source telegram
-> hermes sessions prune --source cron --older-than 60   # add a time flag to narrow
->
-> # More filters — all AND together
-> hermes sessions prune --newer-than 5h --title "smoke test"   # title substring
-> hermes sessions prune --older-than 30 --max-messages 3        # tiny sessions
-> hermes sessions prune --cwd ~/scratch --end-reason done       # by cwd / end reason
-> hermes sessions prune --model gpt-5 --older-than 1w           # by model (substring)
-> hermes sessions prune --provider openrouter --older-than 60   # by billing provider
-> hermes sessions prune --branch feature/old-experiment         # by git branch
-> hermes sessions prune --user 12345678 --chat-type group       # by messaging origin
-> hermes sessions prune --max-tokens 500 --older-than 7         # by token usage
-> hermes sessions prune --max-cost 0.01 --max-tool-calls 0      # cheap, tool-less runs
->
-> # Preview what would be deleted, without deleting anything
-> hermes sessions prune --newer-than 5h --dry-run
->
-> # Skip confirmation
-> hermes sessions prune --older-than 30 --yes
-> ```
->
-> Time values (`--older-than`, `--newer-than`, `--before`, `--after`) accept a
-> duration (`5h`, `30m`, `2d`, `1w`), a bare number of days, or an ISO
-> timestamp (`2026-07-05`, `2026-07-05 14:30`). `--older-than`/`--before` set
-> the upper bound; `--newer-than`/`--after` set the lower bound. The
-> `--older-than`/`--newer-than` pair uses last activity — the freshest of live
-> activity, latest message, or session start — while `--before`/`--after`
-> explicitly use session start time. Combine either pair for a window.
->
-> Attribute filters: `--source` (platform, exact), `--title` / `--model` /
-> `--branch` (case-insensitive substring), `--provider` (billing provider,
-> exact), `--end-reason`, `--user`, `--chat-id`, `--chat-type` (exact),
-> `--cwd` (path prefix), plus numeric bounds `--min/--max-messages`,
-> `--min/--max-tokens` (input+output), `--min/--max-cost` (USD, actual falling
-> back to estimated), and `--min/--max-tool-calls`. Using any filter disables
-> the implicit 90-day default, so `hermes sessions prune --source cron` or
-> `--model gpt-4o` matches all ages — add a time flag to narrow it. Only a
-> completely bare `hermes sessions prune` keeps the 90-day cutoff. Every
-> non-`--yes` run shows the match count plus the oldest and newest matching
-> session before asking for confirmation.
->
-> Archived sessions are skipped by default; pass `--include-archived` to
-> delete them too.
->
-> HDCALLOUTSTARTNOTE
 
-info
+## One Session on Several Surfaces
 
-Pruning only deletes **ended** sessions (sessions that have been explicitly ended or auto-reset). Active sessions are never pruned.
-A conversation that compression split into several sessions is pruned as a unit: its older segments stay while any later segment does.
+The gateway owns a session, so the same conversation can be open in a classic `hermes` terminal, the TUI and Desktop at once, and a turn sent from any of them joins one history. A classic terminal shows the turns another surface sends while it is open: under a dim `── continued on Desktop ──` line (the surface the sender's app announced; `── continued elsewhere ──` when it named none) it prints that turn's prompt, its tool calls and its reply, whether the terminal sits at its prompt or is waiting for its own message to run after that turn. Turns the gateway runs for an automation (a background-process result, for example) keep their own notice line instead. A turn that was already running when the terminal attached is not shown as it finishes; resuming the session again shows it in the recap.
+
+## Cross-Platform Handoff
+
+Use `/handoff <platform>` from a CLI session to transfer the live conversation to a messaging platform's home channel. The agent picks up exactly where the CLI left off — same session id, full role-aware transcript, tool calls and all.
+
+```
+# Inside a CLI session
+/handoff telegram
+```
+
+What happens:
+
+1. The CLI validates that `<platform>` is enabled and has a home channel set (run `/sethome` from the destination chat once to configure it).
+2. The CLI marks the session pending and **block-polls the gateway**. It refuses if the agent is mid-turn — wait for the current response to finish first.
+3. The gateway watcher claims the handoff and asks the destination adapter for a fresh thread:
+
+   - **Telegram** — opens a new forum topic (DM topics if the bot owner has enabled Threaded Mode via BotFather, or a forum supergroup topic).
+   - **Discord** — creates a 1440-min auto-archive thread under the home text channel.
+   - **Slack** — posts a seed message and uses its `ts` as the thread anchor.
+   - **Matrix** — posts a seed message and uses its event id as the thread root (`m.thread` relation).
+   - **WhatsApp / Signal / SMS** — no native threads, falls back to the home channel directly.
+4. The gateway re-binds the destination key to your existing CLI session id, then forges a synthetic user turn asking the agent to confirm and summarize. The reply lands in the new thread.
+5. When the gateway acknowledges success, the CLI prints a `/resume` hint and exits cleanly:
+
+   ```
+   ↻ Handoff complete. The session is now active on telegram.
+     Resume it on this CLI later with: /resume my-session-title
+   ```
+6. From that point, the conversation lives on the platform. Reply in the new thread — anyone authorized in that channel shares the same session, and any later real user message in the thread joins seamlessly because thread sessions key without `user_id`.
+
+**Resume back to CLI:** when you want to come back to a desktop, just run `/resume <title>` (or `hermes -r "<title>"` from the shell) and pick up where the platform left off. Handing off again moves the conversation to the new Telegram topic; the earlier topic starts a fresh conversation at its next message.
+
+**Failure modes:**
+
+- No home channel configured → CLI refuses with a `/sethome` hint.
+- Gateway not running (nothing ever claims the request) → CLI times out at 60s with a clear message and your CLI session stays intact.
+- Slow transfer: once the gateway claims the handoff it replays your full session through a real agent turn, which can take a few minutes on long sessions. The CLI shows "Still transferring..." heartbeats and waits up to 15 minutes — it never misreports a slow transfer as "gateway not running".
+- Thread creation fails (permissions, topics-mode off) → falls back to the home channel directly and still completes; no thread isolation but the handoff itself works.
+- `adapter.send` fails (rate limit, transient API error) → handoff marked failed with the reason; the row clears so you can retry.
+
+**Limitation worth knowing:** for non-thread-capable platforms with multi-user group home channels, the synthetic turn keys as a DM-style session. This works for self-DM home channels (the typical setup) but isn't ideal for genuinely shared group chats. Threading covers Telegram / Discord / Slack / Matrix — by far the common case — so most setups never hit this.
+
+## Session Naming
+
+Give sessions human-readable titles so you can find and resume them easily.
+
+### Auto-Generated Titles
+
+Hermes automatically generates a short descriptive title (3–7 words) for each session after the first exchange. This runs in a background thread using a fast auxiliary model, so it adds no latency. You'll see auto-generated titles when browsing sessions with `hermes sessions list` or `hermes sessions browse`.
+
+Auto-titling only fires once per session and is skipped if you've already set a title manually.
+
+### Setting a Title Manually
+
+Use the `/title` slash command inside any chat session (CLI or gateway):
+
+```
+/title my research project
+```
+
+The title is applied immediately. If the session hasn't been created in the database yet (e.g., you run `/title` before sending your first message), it's queued and applied once the session starts.
+
+You can also rename existing sessions from the command line:
+
+```
+hermes sessions rename 20250305_091523_a1b2c3d4 "refactoring auth module"
+```
+
+### Title Rules
+
+- **Unique** — no two sessions can share the same title
+- **Max 100 characters** — keeps listing output clean
+- **Sanitized** — control characters, zero-width chars, and RTL overrides are stripped automatically
+- **Normal Unicode is fine** — emoji, CJK, accented characters all work
+
+### Auto-Lineage on Compression
+
+When a session's context is compressed (manually via `/compress` or automatically), Hermes creates a new continuation session. If the original had a title, the new session automatically gets a numbered title:
+
+```
+"my project" → "my project #2" → "my project #3"
+```
+
+When you resume by name (`hermes -c "my project"`), it automatically picks the most recent session in the lineage.
+
+### /title in Messaging Platforms
+
+The `/title` command works in all gateway platforms (Telegram, Discord, Slack, WhatsApp):
+
+- `/title My Research` — set the session title
+- `/title` — show the current title
+
+## Session Management Commands
+
+Hermes provides a full set of session management commands via `hermes sessions`:
+
+### List Sessions
+
+```
+# Pick a recent conversation with the arrow keys and resume it (prints the list when not on a terminal)
+hermes sessions
+
+# List recent sessions (default: last 20)
+hermes sessions list
+
+# Filter by platform
+hermes sessions list --source telegram
+
+# Show more sessions
+hermes sessions list --limit 50
+
+# Show every source (cron, webhook, push, kanban, tool, one-shot) and sessions with no messages
+hermes sessions list --all
+```
+
+The list holds the conversations you resume: one row per thread, ranked by its last message. A thread that was compressed shows once, under the id of its live continuation (the one `hermes --resume` continues) and the title of the most recent part of the thread that has one. Subagent runs never appear here. Cron, webhook, push, kanban, tool and one-shot runs and empty sessions stay out unless you pass `--all` (or name a `--source`).
+
+When more sessions exist than `--limit` allows, the listing ends with a `… more not shown (use --limit N to see more)` footer, so a capped page is never mistaken for the full list.
+
+When sessions have titles, the output shows titles, previews, and relative timestamps:
+
+```
+Title                  Preview                                  Last Active   ID
+────────────────────────────────────────────────────────────────────────────────────────────────
+refactoring auth       Help me refactor the auth module please   2h ago        20250305_091523_a
+my project #3          Can you check the test failures?          yesterday     20250304_143022_e
+—                      What's the weather in Las Vegas?          3d ago        20250303_101500_f
+```
+
+When no sessions have titles, a simpler format is used:
+
+```
+Preview                                            Last Active   Src    ID
+──────────────────────────────────────────────────────────────────────────────────────
+Help me refactor the auth module please             2h ago        cli    20250305_091523_a
+What's the weather in Las Vegas?                    3d ago        tele   20250303_101500_f
+```
+
+### Export Sessions
+
+`hermes sessions export` is one surface for every export format, selected with `--format`:
+
+| Format | Output | Use it for |
+| --- | --- | --- |
+| `jsonl` (default) | one JSON object per session | backups, machine round-trip |
+| `md` / `qmd` | one Markdown/Quarto file per session + manifest | readable archives, notes |
+| `html` | single self-contained page (sidebar for multi-session) | sharing, browsing |
+| `trace` | Claude Code JSONL | HF Agent Trace Viewer, `--upload` |
+
+Plus `--only user-prompts` for a prompts-only view (jsonl or md).
+
+All formats share the same selection knobs: `--session-id` for one session, or the full `prune`/`archive` filter set for bulk — `--older-than` / `--newer-than` / `--before` / `--after` (durations like `5h`/`2d`/`1w`, bare days, or ISO timestamps), `--source`, `--title`, `--model`, `--provider`, `--cwd`, `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`, `--user`, `--chat-id`, `--chat-type`, `--branch`, `--end-reason`. `--dry-run` previews the match set without writing. `--redact` scrubs secrets (API keys, tokens, credentials) from exported content on any format — recommended for anything you plan to share. Note: bulk filters match *ended* sessions; unfiltered `export` dumps everything, including active ones.
+
+#### JSONL (default)
+
+```
+# Export all sessions to a JSONL file
+hermes sessions export backup.jsonl
+
+# Export sessions from a specific platform
+hermes sessions export telegram-history.jsonl --source telegram
+
+# Export a single session
+hermes sessions export session.jsonl --session-id 20250305_091523_a1b2c3d4
+
+# Point at a directory (existing, or ending in /) and the file is named for you:
+# ~/exports/hermes_session_20250305_091523_a1b2c3d4.jsonl
+hermes sessions export ~/exports/ --session-id 20250305_091523_a1b2c3d4
+
+# Redact API keys/tokens/credentials from the exported content
+hermes sessions export backup.jsonl --redact
+```
+
+Exported files contain one JSON object per line with full session metadata and every stored message, each with its `active`/`compacted` flags. That includes turns archived by in-place compaction and messages removed by rewind or edit. Importing the file (the dashboard's session import) restores those rows as archived history, not as live model context. A `/save json` snapshot (CLI, messaging, TUI, or Desktop) holds the same rows. Treat a backup as holding everything the session ever contained. To share a conversation, export a display format (`--format md` or `html`, which holds only the history the session shows) with `--redact`. Each session's backup is built in memory, so a session with more stored rows than `sessions.max_export_messages` is refused (see [Oversized-Transcript Guards](#oversized-transcript-guards)).
+
+Filtered exports include matching pinned and archived sessions. Pinning protects a session from pruning, rather than excluding it from a backup. If an explicit `--session-id` cannot be resolved, export exits with a non-zero status and creates no output file.
+
+Each record also carries a `timings` block derived from the message timestamps, so a reader of an export attached to a bug report can tell a single long model gap from many small tool round-trips without reconstructing it by hand. It holds only ids, roles, counts and durations — `wall_clock_ms`, `largest_gap_ms`, `role_counts`, `tool_calls_emitted` and per-message `intervals` — never prompt text, tool arguments or results, so it survives `--redact` unchanged. Hermes does not persist a model/tool stopwatch, so `complete` is always `false`; when a session has no timestamped messages, `available` is `false` and `unavailable_reason` says why. The block is rebuilt on every export and ignored (and not counted toward size limits) on import.
+
+#### HTML
+
+`--format html` writes a single self-contained HTML file — no remote dependencies — with styled message bubbles, collapsible tool output, and (for multi-session exports) a sidebar to switch between sessions:
+
+```
+# One session as a standalone HTML page
+hermes sessions export --format html --session-id 20250305_091523_a1b2c3d4 transcript.html
+
+# All Telegram sessions from the last week in one file, secrets redacted
+hermes sessions export --format html --newer-than 1w --source telegram --redact archive.html
+```
+
+#### Prompts Only
+
+`--only user-prompts` exports just the prompts you wrote — no assistant replies, tool output, or system context. Useful for building prompt libraries or reviewing what you asked:
+
+```
+# One JSONL record per prompt (session id, index, timestamp, text)
+hermes sessions export prompts.jsonl --session-id 20250305_091523_a1b2c3d4 --only user-prompts
+
+# Markdown, straight to stdout
+hermes sessions export - --session-id 20250305_091523_a1b2c3d4 --only user-prompts --format md
+```
+
+Works with `--format jsonl` (default) or `md`, honors the same filters for bulk export, and combines with `--redact`.
+
+#### Traces (HF Agent Trace Viewer)
+
+`--format trace` emits Claude Code JSONL — the transcript shape the Hugging Face Hub auto-detects for its [Agent Trace Viewer](https://huggingface.co/docs/hub/agent-traces). Write it locally, or add `--upload` to push it to your own private `hermes-traces` dataset (reads `HF_TOKEN`):
+
+```
+# Trace of the most recent session, to stdout
+hermes sessions export --format trace
+
+# One session to a local trace file
+hermes sessions export --format trace --session-id 20250305_091523_a1b2c3d4 trace.jsonl
+
+# Upload straight to your private HF traces dataset
+hermes sessions export --format trace --session-id 20250305_091523_a1b2c3d4 --upload
+```
+
+Trace exports are secret-redacted by default (they're meant to leave the machine); `--no-redact` opts out after manual review. `--upload` is private unless `--public`. Bulk trace export with filters writes one `<id>.trace.jsonl` per session.
+
+#### Markdown / QMD
+
+Pass `--format md` or `--format qmd` when you want a readable, file-based archive before hiding or deleting old sessions. Markdown/QMD exports write one file per session into a directory (default: `~/.hermes/session-exports`).
+
+```
+# Export one session to Markdown
+hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4
+
+# Export a compression lineage as one logical document
+hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4 --lineage logical
+
+# Preview ended sessions older than 90 days without writing files
+hermes sessions export --format md --older-than 90 --dry-run
+
+# Export ended Telegram sessions older than 2 weeks to QMD files
+hermes sessions export --format qmd --older-than 2w --source telegram
+
+# Export long Claude sessions, secrets redacted
+hermes sessions export --format md --model sonnet --min-messages 50 --redact
+
+# Only after verification, export and delete one explicitly named session
+hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4 --delete-after-verified --yes
+```
+
+Markdown/QMD export writes one `.md` or `.qmd` file per exported session plus a `manifest.jsonl` with the file path, message count, lineage ids, and SHA-256. Bulk export requires at least one filter; a bare bulk export is refused. `--delete-after-verified` is intentionally limited to `--session-id` and requires `--yes`. Because deleting a parent session also removes its delegate/subagent sessions, this mode exports and verifies each delegate in a separate file before deleting anything. Markdown/QMD files hold the full history shown by the session, including turns archived by in-place compaction. Deletion compares that exact display transcript and the delegate set again inside the same database transaction that performs the delete; any intervening append, rewrite, rewind, compaction, or delegate change refuses deletion. The same display-history rule applies to `--format html`, `--only user-prompts` (with either Markdown or JSONL output), and `/save md|html`. Full-session JSON/JSONL exports (`hermes sessions export` without `--only`) and `/save json` (CLI, messaging, TUI, Desktop) are backups of every stored row, archived rows included (see [Export Sessions](#export-sessions)). `--redact` scrubs secrets (API keys, tokens, credentials) from message content and tool output before writing — recommended for any export you plan to share.
+
+### Delete a Session
+
+```
+# Delete a specific session (with confirmation)
+hermes sessions delete 20250305_091523_a1b2c3d4
+
+# Delete without confirmation
+hermes sessions delete 20250305_091523_a1b2c3d4 --yes
+```
+
+Deleting a session that is still open in a running chat does not stop that chat: its next save recreates the session under the same id with the full in-memory transcript. Close the chat first if you want the session gone.
+
+Deleting a session while a turn is actively executing or compressing is refused (exits with code 1) to prevent transcript loss under the live agent. Wait for the active turn or compression to complete before deleting.
+
+### Rename a Session
+
+```
+# Set or change a session's title
+hermes sessions rename 20250305_091523_a1b2c3d4 "debugging auth flow"
+
+# Multi-word titles don't need quotes in the CLI
+hermes sessions rename 20250305_091523_a1b2c3d4 debugging auth flow
+```
+
+If the title is already in use by another session, an error is shown.
+
+### Discard a Turn Lost in a Gateway Crash
+
+If the gateway stops in the middle of a turn, that turn's outcome is unknown and it is never replayed. It blocks
+the session until you acknowledge it. Interactive `hermes chat --resume <id>` lists it and accepts
+`/discard <admission_id>`. A scripted `hermes chat --resume <id> -q` refuses with exit code 3 and submits nothing.
+To clear it from a script:
+
+```
+# Acknowledge every unknown (lost) turn on the session, then continue it
+hermes sessions discard 20250305_091523_a1b2c3d4 --yes
+hermes chat --resume 20250305_091523_a1b2c3d4 -q "next question"
+
+# Only one specific admission (repeatable); the session may also be named by title
+hermes sessions discard "debugging auth flow" --admission a9b59ad3ee914d75967def2a33435c88 --yes
+```
+
+Without `--yes` the command asks for confirmation, and it refuses (exit code 2) when stdin is not a terminal.
+The lost input stays in the transcript. Some of its actions may already have run, so check their effects before
+you resend it. Inputs queued behind it run once it is discarded.
+
+### Pin a Session
+
+Pinning sets a durable "keep" flag: pinned sessions are exempt from the
+`sessions.auto_archive` stale sweep and always appear in listings. It is the
+same flag the Desktop sidebar's Pinned section uses — pin from either surface
+and both see it.
+
+Restoring a session export (the dashboard import, or an agent adopting a
+stranded session) keeps the pinned, archived and hidden flags, whether an
+archive came from the `sessions.auto_archive` sweep, and the chat's project
+filing. A restored pinned session stays exempt from retention cleanup, an
+adopted agent chat stays hidden, and a restored sweep archive still comes
+back when you resume it. A chat you detached from its folder's project stays
+detached; a chat filed into a project stays there when this agent has that
+project and it is not archived, and is otherwise filed by its folder again.
+Exports that predate these flags restore as ordinary, unpinned, visible sessions.
+
+```
+# Pin one or more sessions (unique ID prefixes work)
+hermes sessions pin 20250305_091523_a1b2c3d4
+hermes sessions pin 20250305 20250306
+
+# Remove the pin
+hermes sessions unpin 20250305_091523_a1b2c3d4
+
+# List pinned sessions
+hermes sessions pinned
+
+# Machine-readable output, e.g. for a nightly backup of your pin set
+hermes sessions pinned --json > pinned-sessions.json
+```
+
+### Prune Old Sessions
+
+```
+# Delete ended sessions inactive for 90 days (default)
+hermes sessions prune
+
+# Custom age threshold — bare numbers are days
+hermes sessions prune --older-than 30
+
+# Durations work too: 5h, 30m, 2d, 1w
+hermes sessions prune --older-than 12h
+
+# Delete only a specific time window (e.g. a batch of test sessions
+# created in the last 5 hours)
+hermes sessions prune --newer-than 5h
+
+# Explicit window with absolute timestamps
+hermes sessions prune --after "2026-07-05 09:00" --before "2026-07-05 14:30"
+
+# Only prune sessions from a specific platform (all ages — any filter
+# disables the implicit 90-day default)
+hermes sessions prune --source telegram
+hermes sessions prune --source cron --older-than 60   # add a time flag to narrow
+
+# More filters — all AND together
+hermes sessions prune --newer-than 5h --title "smoke test"   # title substring
+hermes sessions prune --older-than 30 --max-messages 3        # tiny sessions
+hermes sessions prune --cwd ~/scratch --end-reason done       # by cwd / end reason
+hermes sessions prune --model gpt-5 --older-than 1w           # by model (substring)
+hermes sessions prune --provider openrouter --older-than 60   # by billing provider
+hermes sessions prune --branch feature/old-experiment         # by git branch
+hermes sessions prune --user 12345678 --chat-type group       # by messaging origin
+hermes sessions prune --max-tokens 500 --older-than 7         # by token usage
+hermes sessions prune --max-cost 0.01 --max-tool-calls 0      # cheap, tool-less runs
+
+# Preview what would be deleted, without deleting anything
+hermes sessions prune --newer-than 5h --dry-run
+
+# Skip confirmation
+hermes sessions prune --older-than 30 --yes
+```
+
+Time values (`--older-than`, `--newer-than`, `--before`, `--after`) accept a
+duration (`5h`, `30m`, `2d`, `1w`), a bare number of days, or an ISO
+timestamp (`2026-07-05`, `2026-07-05 14:30`). `--older-than`/`--before` set
+the upper bound; `--newer-than`/`--after` set the lower bound. The
+`--older-than`/`--newer-than` pair uses last activity — the freshest of live
+activity, latest message, or session start — while `--before`/`--after`
+explicitly use session start time. Combine either pair for a window.
+
+Attribute filters: `--source` (platform, exact), `--title` / `--model` /
+`--branch` (case-insensitive substring), `--provider` (billing provider,
+exact), `--end-reason`, `--user`, `--chat-id`, `--chat-type` (exact),
+`--cwd` (path prefix), plus numeric bounds `--min/--max-messages`,
+`--min/--max-tokens` (input+output), `--min/--max-cost` (USD, actual falling
+back to estimated), and `--min/--max-tool-calls`. Using any filter disables
+the implicit 90-day default, so `hermes sessions prune --source cron` or
+`--model gpt-4o` matches all ages — add a time flag to narrow it. Only a
+completely bare `hermes sessions prune` keeps the 90-day cutoff. Every
+non-`--yes` run shows the match count plus the oldest and newest matching
+session before asking for confirmation.
+
+Archived sessions are skipped by default; pass `--include-archived` to
+delete them too.
+
+> [!NOTE]
+>
+> **info**
+>
+> Pruning only deletes **ended** sessions (sessions that have been explicitly ended or auto-reset). Active sessions are never pruned.
+> A conversation that compression split into several sessions is pruned as a unit: its older segments stay while any later segment does.
 
 ### Bulk-Archive Sessions
 
@@ -1182,9 +1178,7 @@ holds across gateway crashes, restarts, and updates:
 
 The SQLite database uses WAL mode for concurrent readers and a single writer, which suits the gateway's multi-platform architecture well.
 
-> [!NOTE]
->
-> ****
+> [!WARNING]
 >
 > `sessions.json` is not the session list
 >
@@ -1205,20 +1199,20 @@ The SQLite database uses WAL mode for concurrent readers and a single writer, wh
 > `state.db` not receiving them — run `hermes sessions repair` and watch for a
 > `⚠ Session store unavailable` warning at CLI startup, which means SQLite
 > persistence failed for that run.
->
-> Routing entries idle longer than `gateway.session_store_max_age_days`
-> (default `90`, `0` disables) are dropped once an hour; the transcripts stay in
-> `state.db`. Headless cron and local runs each add one, so a busy install can
-> lower it (for example `3`) to keep the index small.
->
-> HDCALLOUTSTARTNOTE
 
-Legacy JSONL transcripts
+Routing entries idle longer than `gateway.session_store_max_age_days`
+(default `90`, `0` disables) are dropped once an hour; the transcripts stay in
+`state.db`. Headless cron and local runs each add one, so a busy install can
+lower it (for example `3`) to keep the index small.
 
-Sessions created before state.db became canonical may have leftover
-`*.jsonl` files in `~/.hermes/sessions/`. They are no longer written or
-read by Hermes. Safe to delete after verifying the corresponding session
-exists in state.db.
+> [!NOTE]
+>
+> **Legacy JSONL transcripts**
+>
+> Sessions created before state.db became canonical may have leftover
+> `*.jsonl` files in `~/.hermes/sessions/`. They are no longer written or
+> read by Hermes. Safe to delete after verifying the corresponding session
+> exists in state.db.
 
 ### Database Schema
 
@@ -1345,10 +1339,8 @@ hermes sessions export backup.jsonl
 hermes sessions prune --older-than 30 --yes
 ```
 
-> [!NOTE]
+> [!TIP]
 >
+> **tip**
 >
-
-tip
-
-Auto-prune is **off by default**, and Hermes asks you once when the disk holding `state.db` runs low (see [Automatic Cleanup](#automatic-cleanup) above). When on, ended sessions inactive for `sessions.retention_days` (default 90) are removed at startup and active sessions are never touched. Session history powers `session_search` recall across past conversations, so the choice is yours: `/autoprune on|off`, or `sessions.auto_prune` in `config.yaml`. With auto-prune off, `hermes sessions prune` remains available for one-off cleanup (observed failure mode without any pruning: a 384 MB `state.db` with ~1000 sessions slowing down FTS5 inserts and `/resume` listing).
+> Auto-prune is **off by default**, and Hermes asks you once when the disk holding `state.db` runs low (see [Automatic Cleanup](#automatic-cleanup) above). When on, ended sessions inactive for `sessions.retention_days` (default 90) are removed at startup and active sessions are never touched. Session history powers `session_search` recall across past conversations, so the choice is yours: `/autoprune on|off`, or `sessions.auto_prune` in `config.yaml`. With auto-prune off, `hermes sessions prune` remains available for one-off cleanup (observed failure mode without any pruning: a 384 MB `state.db` with ~1000 sessions slowing down FTS5 inserts and `/resume` listing).

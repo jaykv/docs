@@ -25,72 +25,70 @@ Where the browser comes from is a separate choice:
 - **Your own browser** — attach to a running Chrome, Brave, Chromium or Edge with `/browser connect`.
 - **Your real profile** — a managed copy of your everyday browser profile, logins included (opt-in).
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > For simple information retrieval, prefer `web_search` or `web_extract` — they are faster and cheaper. Use the browser when the agent needs to **interact** with a page (click buttons, fill forms, handle dynamic content).
->
-> ## How `browser_exec` works
->
-> Each call sends a block of Python (`code`) that runs with browser helpers
-> already imported; whatever the code prints comes back as the result. The
-> browser session persists across calls (open tabs, cookies, the current page),
-> Python variables do not — every call starts a fresh interpreter. A per-session
-> workspace directory (`$BH_AGENT_WORKSPACE`, also returned as `workspace`)
-> survives between calls, so long extractions can append batches to a file and
-> aggregate them at the end.
->
-> The helpers:
->
-> | Helper | Does |
-> | --- | --- |
-> | `new_tab(url)` | Open a URL (use for the first navigation). |
-> | `goto_url(url)` | Navigate the current tab (later navigations). |
-> | `wait_for_load()` | Wait for the page to finish loading. |
-> | `page_info()` | Summarize the current page state. |
-> | `js(expr)` | Evaluate JavaScript and return the value (wrap function bodies as `js('(() => {...})()')`). |
-> | `fill_input(selector, text)` | Type into an input. |
-> | `click_at_xy(x, y)` | Click viewport coordinates. |
-> | `capture_screenshot()` | Save a screenshot and print its path. |
-> | `cdp('Domain.method', **kwargs)` | Raw CDP — e.g. `cdp('Accessibility.getFullAXTree')` for the accessibility tree, `cdp('DOM.getBoxModel', backendNodeId=n)` for click coordinates. |
-> | `ensure_real_tab()` | Recover from a stale or internal tab. |
->
-> The model batches a whole sub-procedure (navigate, wait, extract, act) into one
-> call instead of spending a call per action:
->
-> ```
-> # Searching GitHub trending for Python repos
-> new_tab("https://github.com/trending/python")
-> wait_for_load()
-> print(js("[...document.querySelectorAll('article h2 a')].slice(0, 10).map(a => a.textContent.trim())"))
-> ```
->
-> **Screenshots.** On a model with native vision, an image saved by
-> `capture_screenshot()` is attached to the tool result and the model inspects it
-> directly. Text-only models are told to work text-first (`page_info()`, `js()`,
-> `fill_input()`); they can still hand a saved path to `vision_analyze`. On
-> messaging platforms you can ask the agent to send you a screenshot — it arrives
-> as a native photo attachment.
->
-> **Parameters.** Besides `code`, the tool takes `timeout_s` (default 300, max
-> 1800) and `session`. Each `session` name gets its own driver process and its
-> own browser (a separate Chromium locally, a separate cloud browser on cloud
-> providers), so parallel subagents or simultaneous chats don't clobber one
-> shared browser. Omitting `session` uses the shared default session, which is
-> fine for one-at-a-time browsing. When [real-profile browsing](#real-profile-browsing-use-your-own-logins)
-> is on, the tool also exposes a `local` flag (see that section).
->
-> HDCALLOUTSTARTNOTE
 
-note
+## How `browser_exec` works
 
-`browser_exec` executes model-written Python on your machine, so it is only
-offered to sessions that also have the `terminal` toolset. A platform
-configured without terminal access (for example a locked-down messaging
-surface) gets no browser.
+Each call sends a block of Python (`code`) that runs with browser helpers
+already imported; whatever the code prints comes back as the result. The
+browser session persists across calls (open tabs, cookies, the current page),
+Python variables do not — every call starts a fresh interpreter. A per-session
+workspace directory (`$BH_AGENT_WORKSPACE`, also returned as `workspace`)
+survives between calls, so long extractions can append batches to a file and
+aggregate them at the end.
+
+The helpers:
+
+| Helper | Does |
+| --- | --- |
+| `new_tab(url)` | Open a URL (use for the first navigation). |
+| `goto_url(url)` | Navigate the current tab (later navigations). |
+| `wait_for_load()` | Wait for the page to finish loading. |
+| `page_info()` | Summarize the current page state. |
+| `js(expr)` | Evaluate JavaScript and return the value (wrap function bodies as `js('(() => {...})()')`). |
+| `fill_input(selector, text)` | Type into an input. |
+| `click_at_xy(x, y)` | Click viewport coordinates. |
+| `capture_screenshot()` | Save a screenshot and print its path. |
+| `cdp('Domain.method', **kwargs)` | Raw CDP — e.g. `cdp('Accessibility.getFullAXTree')` for the accessibility tree, `cdp('DOM.getBoxModel', backendNodeId=n)` for click coordinates. |
+| `ensure_real_tab()` | Recover from a stale or internal tab. |
+
+The model batches a whole sub-procedure (navigate, wait, extract, act) into one
+call instead of spending a call per action:
+
+```
+# Searching GitHub trending for Python repos
+new_tab("https://github.com/trending/python")
+wait_for_load()
+print(js("[...document.querySelectorAll('article h2 a')].slice(0, 10).map(a => a.textContent.trim())"))
+```
+
+**Screenshots.** On a model with native vision, an image saved by
+`capture_screenshot()` is attached to the tool result and the model inspects it
+directly. Text-only models are told to work text-first (`page_info()`, `js()`,
+`fill_input()`); they can still hand a saved path to `vision_analyze`. On
+messaging platforms you can ask the agent to send you a screenshot — it arrives
+as a native photo attachment.
+
+**Parameters.** Besides `code`, the tool takes `timeout_s` (default 300, max
+1800) and `session`. Each `session` name gets its own driver process and its
+own browser (a separate Chromium locally, a separate cloud browser on cloud
+providers), so parallel subagents or simultaneous chats don't clobber one
+shared browser. Omitting `session` uses the shared default session, which is
+fine for one-at-a-time browsing. When [real-profile browsing](#real-profile-browsing-use-your-own-logins)
+is on, the tool also exposes a `local` flag (see that section).
+
+> [!NOTE]
+>
+> **note**
+>
+> `browser_exec` executes model-written Python on your machine, so it is only
+> offered to sessions that also have the `terminal` toolset. A platform
+> configured without terminal access (for example a locked-down messaging
+> surface) gets no browser.
 
 The driver is [browser-harness](https://github.com/browser-use/browser-use), the
 engine of the Browser Use CLI. It is a regular Python dependency of Hermes, so
@@ -186,81 +184,79 @@ unaffected.
 
 ## Cloud browsers
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Nous Subscribers
+> **Nous Subscribers**
 >
 > If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, you can use a cloud browser through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without any separate API keys. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the browser provider via `hermes model` or `hermes tools`.
->
-> Pick a provider in `hermes tools` → Browser Automation. `browser_exec` then
-> drives that provider's browser exactly as it drives local Chromium.
->
-> ### Browser Use cloud
->
-> ```
-> # Add to ~/.hermes/.env
-> BROWSER_USE_API_KEY=***
-> ```
->
-> Get your API key at [browser-use.com](https://browser-use.com). Browser Use Cloud runs managed Chromium with [stealth](https://docs.browser-use.com/cloud/browser/stealth) and [residential proxies](https://docs.browser-use.com/cloud/browser/proxies) enabled by default, includes CAPTCHA solving, and supports [persistent profiles](https://docs.browser-use.com/cloud/guides/authentication) for cookies, localStorage, and saved passwords.
->
-> ### Browserbase
->
-> ```
-> # Add to ~/.hermes/.env
-> BROWSERBASE_API_KEY=***
-> BROWSERBASE_PROJECT_ID=your-project-id-here
-> ```
->
-> Get your credentials at [browserbase.com](https://browserbase.com). Optional settings:
->
-> ```
-> # Residential proxies for better CAPTCHA solving (default: "true")
-> BROWSERBASE_PROXIES=true
->
-> # Advanced stealth with custom Chromium — requires Scale Plan (default: "false")
-> BROWSERBASE_ADVANCED_STEALTH=false
->
-> # Session reconnection after disconnects — requires paid plan (default: "true")
-> BROWSERBASE_KEEP_ALIVE=true
->
-> # Custom session timeout in seconds (max 21600 = 6 hours) (default: project default)
-> BROWSERBASE_SESSION_TIMEOUT=1800
-> ```
->
-> Browserbase stealth features:
->
-> | Feature | Default | Notes |
-> | --- | --- | --- |
-> | Basic Stealth | Always on | Random fingerprints, viewport randomization, CAPTCHA solving |
-> | Residential Proxies | On | Routes through residential IPs for better access |
-> | Advanced Stealth | Off | Custom Chromium build, requires Scale Plan |
-> | Keep Alive | On | Session reconnection after network hiccups |
->
-> If paid features aren't available on your plan, Hermes automatically falls back — first disabling `keepAlive`, then proxies — so browsing still works on free plans.
->
-> ### Firecrawl
->
-> ```
-> # Add to ~/.hermes/.env
-> FIRECRAWL_API_KEY=fc-***
->
-> # Optional: self-hosted Firecrawl instance (default: https://api.firecrawl.dev)
-> FIRECRAWL_API_URL=http://localhost:3002
->
-> # Optional: session TTL in seconds (default: 300)
-> FIRECRAWL_BROWSER_TTL=600
-> ```
->
-> Get your API key at [firecrawl.dev](https://firecrawl.dev), then select **Firecrawl** in `hermes tools` → Browser Automation.
->
-> HDCALLOUTSTARTNOTE
 
-Selecting the provider
+Pick a provider in `hermes tools` → Browser Automation. `browser_exec` then
+drives that provider's browser exactly as it drives local Chromium.
 
-The `.env` keys above supply **credentials only**. The active browser is chosen by the `browser.cloud_provider` selection written by `hermes tools` → Browser Automation (`local`, `browserbase`, `browser-use`, `firecrawl`, or `nous` for the Nous Subscription; provider plugins add their own names). Once a selection exists, adding or removing a key does not switch providers — and a selected provider with a missing key errors with guidance to run `hermes tools` instead of silently rerouting. Never-configured setups still autodetect from available credentials.
+### Browser Use cloud
+
+```
+# Add to ~/.hermes/.env
+BROWSER_USE_API_KEY=***
+```
+
+Get your API key at [browser-use.com](https://browser-use.com). Browser Use Cloud runs managed Chromium with [stealth](https://docs.browser-use.com/cloud/browser/stealth) and [residential proxies](https://docs.browser-use.com/cloud/browser/proxies) enabled by default, includes CAPTCHA solving, and supports [persistent profiles](https://docs.browser-use.com/cloud/guides/authentication) for cookies, localStorage, and saved passwords.
+
+### Browserbase
+
+```
+# Add to ~/.hermes/.env
+BROWSERBASE_API_KEY=***
+BROWSERBASE_PROJECT_ID=your-project-id-here
+```
+
+Get your credentials at [browserbase.com](https://browserbase.com). Optional settings:
+
+```
+# Residential proxies for better CAPTCHA solving (default: "true")
+BROWSERBASE_PROXIES=true
+
+# Advanced stealth with custom Chromium — requires Scale Plan (default: "false")
+BROWSERBASE_ADVANCED_STEALTH=false
+
+# Session reconnection after disconnects — requires paid plan (default: "true")
+BROWSERBASE_KEEP_ALIVE=true
+
+# Custom session timeout in seconds (max 21600 = 6 hours) (default: project default)
+BROWSERBASE_SESSION_TIMEOUT=1800
+```
+
+Browserbase stealth features:
+
+| Feature | Default | Notes |
+| --- | --- | --- |
+| Basic Stealth | Always on | Random fingerprints, viewport randomization, CAPTCHA solving |
+| Residential Proxies | On | Routes through residential IPs for better access |
+| Advanced Stealth | Off | Custom Chromium build, requires Scale Plan |
+| Keep Alive | On | Session reconnection after network hiccups |
+
+If paid features aren't available on your plan, Hermes automatically falls back — first disabling `keepAlive`, then proxies — so browsing still works on free plans.
+
+### Firecrawl
+
+```
+# Add to ~/.hermes/.env
+FIRECRAWL_API_KEY=fc-***
+
+# Optional: self-hosted Firecrawl instance (default: https://api.firecrawl.dev)
+FIRECRAWL_API_URL=http://localhost:3002
+
+# Optional: session TTL in seconds (default: 300)
+FIRECRAWL_BROWSER_TTL=600
+```
+
+Get your API key at [firecrawl.dev](https://firecrawl.dev), then select **Firecrawl** in `hermes tools` → Browser Automation.
+
+> [!NOTE]
+>
+> **Selecting the provider**
+>
+> The `.env` keys above supply **credentials only**. The active browser is chosen by the `browser.cloud_provider` selection written by `hermes tools` → Browser Automation (`local`, `browserbase`, `browser-use`, `firecrawl`, or `nous` for the Nous Subscription; provider plugins add their own names). Once a selection exists, adding or removing a key does not switch providers — and a selected provider with a missing key errors with guidance to run `hermes tools` instead of silently rerouting. Never-configured setups still autodetect from available credentials.
 
 Cloud sessions consume provider credits. Hermes releases them when the
 conversation ends, after `browser.inactivity_timeout`, and on process exit.
@@ -366,9 +362,7 @@ credentials don't linger after you revoke consent.
 
 > [!NOTE]
 >
-> ****
->
-> When your profile can't be copied, the browser still works
+> **When your profile can't be copied, the browser still works**
 >
 > Real-profile browsing never takes the browser away. If Hermes can't copy your
 > profile, the agent gets a fresh browser **without your logins** for that session,
@@ -406,84 +400,84 @@ credentials don't linger after you revoke consent.
 > your approval runs `hermes browser close-profile` (terminates the browser process
 > tree bound to that profile, losing unsaved tabs). A new browser session then picks
 > up your profile.
->
-> - **Supported browsers:** Chrome, Edge, Brave, Brave Origin, Chromium (whichever is your OS
->   default). A non-Chromium default (e.g. Firefox) gets a fresh browser and a clear
->   message rather than a guess at which profile to use.
-> - **Works with any browser source.** Locally it's automatic once the toggle
->   is on. Under a **cloud** browser provider, the agent can still open a
->   real-profile local session on demand via the `browser_exec` tool's `local`
->   argument (the tool only exposes that argument when this toggle is on) — the
->   cloud provider keeps serving everything else.
-> - **Security framing:** this is a consent-gated convenience, not an isolation
->   boundary. A page the agent visits runs with your real logins, so only enable
->   it when you want the agent acting as you. Off by default.
-> - **Desktop:** toggle it in **Capabilities → Tools → Browser → Use My Real
->   Browser Profile** (the switch sits above the backend options), or in
->   Settings → Config under the `browser` section.
->
-> ### Scheduled and unattended runs
->
-> A real-profile session lets a `cronjob` drive a site you're already signed into.
-> The snapshot runs headless by default, and the auth files (`Cookies`,
-> `Login Data`, …) are re-synced from your real profile on every fresh session —
-> an already-open session is reused as-is, so the sync happens when a new one is
-> launched. Without saved vault credentials, an expired session on that site
-> surfaces as a login page that the unattended tick reports rather than hanging on.
->
-> Three things to set up before scheduling one:
->
-> - **Turn the toggle on.** `browser.use_real_profile` defaults to `false`, and
->   without it the job gets a clean, unauthenticated profile — see above.
-> - **Give the job the browser toolset:**
->   `cronjob(action="create", enabled_toolsets=["browser", ...], ...)` — a per-job
->   list wins over the cron-platform config
->   ([details](/docs/user-guide/features/cron#toolsets-available-to-cron-jobs)).
-> - **Assume nothing can be prompted for.** A cron, webhook, API or
->   `hermes chat -q` session has nobody to answer a prompt, so a site that is not
->   usable on the synced cookies alone — a login form, a fresh 2FA challenge —
->   needs its credentials saved ahead of time, authenticator key included. That is
->   the [credential vault's](/docs/user-guide/features/credential-vault#headless-sessions) job, and it
->   is what carries a run after your own session has expired.
->
-> **Windows prerequisite:** the browser has to be fully quit for the first snapshot.
-> After that, a tick that runs while it is open reuses the last snapshot (logins as of
-> that copy); with no snapshot yet, the tick runs on a fresh, signed-out browser. Hermes never closes it without asking you first
-> (see the note above).
->
-> The bundled `product-price-monitor` skill is a worked example of the recurring
-> shape — a JSON watch contract written during setup, then one scheduled tick that
-> re-reads it, compares, and alerts on change — though it covers the scheduling
-> half, not logins.
->
-> ## Lightpanda local engine
->
-> [Lightpanda](https://lightpanda.io) is an open-source headless browser written from scratch. It starts instantly, runs 9x faster and uses 16x less memory than Chrome, which matters for agents that live on small VMs for long stretches.
->
-> Lightpanda is a **local engine** (a browser source, like local Chromium), not a cloud provider. Install the binary and put it on your `PATH` (see the [Lightpanda installation guide](https://lightpanda.io/docs/run-locally/installation/one-liner)), then pick **Lightpanda** in `hermes tools` → Browser Automation, or set:
->
-> ```
-> # Add to ~/.hermes/config.yaml
-> browser:
->   cloud_provider: local
->   engine: lightpanda   # auto (default, Chromium) | lightpanda
-> ```
->
-> Hermes launches `lightpanda serve --host 127.0.0.1 --port <free>` itself — one process per `browser_exec` session name (or per task) — and points `browser_exec` at it. No Chromium or Node.js is needed. The process is reaped after `browser.inactivity_timeout`, on exit, and by the orphan sweep if Hermes crashes. All of these processes share one on-disk HTTP cache at `$HERMES_HOME/cache/browser-use/lightpanda/http-cache`, so repeat visits skip re-downloading assets. Hermes passes the cache flag only when the installed Lightpanda supports it (0.3.x+); older binaries simply run without a cache. To clear it, stop your Lightpanda sessions first, then delete that directory.
->
-> Lightpanda has no graphical renderer, so `capture_screenshot()` is unavailable and the tool description tells the model to work text-first; it also holds one page per session, so the model is told to call `new_tab()` once and `goto_url()` afterwards (tracked upstream in [lightpanda-io/browser#1962](https://github.com/lightpanda-io/browser/issues/1962)).
->
-> **When the engine is ignored.** `browser.engine` is the lowest-precedence browser setting: a cloud provider (including the Nous subscription browser — and on never-configured setups, any `BROWSERBASE_API_KEY` / `BROWSER_USE_API_KEY` in `~/.hermes/.env` auto-selects one), a `browser.cdp_url` / `/browser connect` override, or `browser.use_real_profile` all take precedence. Picking Lightpanda in `hermes tools` writes `cloud_provider: local` for you; `/browser status` and `hermes doctor` report when the engine is configured but shadowed, and by what.
->
-> ## Your own browser via CDP (`/browser connect`)
->
-> Instead of the Chromium Hermes launches or a cloud provider, you can attach the browser tools to your own running Chrome, Brave, Chromium, or Edge instance via the Chrome DevTools Protocol (CDP). This is useful when you want to see what the agent is doing in real-time, interact with pages that require your own cookies/sessions, or avoid cloud browser costs.
->
-> HDCALLOUTSTARTNOTE
 
-note
+- **Supported browsers:** Chrome, Edge, Brave, Brave Origin, Chromium (whichever is your OS
+  default). A non-Chromium default (e.g. Firefox) gets a fresh browser and a clear
+  message rather than a guess at which profile to use.
+- **Works with any browser source.** Locally it's automatic once the toggle
+  is on. Under a **cloud** browser provider, the agent can still open a
+  real-profile local session on demand via the `browser_exec` tool's `local`
+  argument (the tool only exposes that argument when this toggle is on) — the
+  cloud provider keeps serving everything else.
+- **Security framing:** this is a consent-gated convenience, not an isolation
+  boundary. A page the agent visits runs with your real logins, so only enable
+  it when you want the agent acting as you. Off by default.
+- **Desktop:** toggle it in **Capabilities → Tools → Browser → Use My Real
+  Browser Profile** (the switch sits above the backend options), or in
+  Settings → Config under the `browser` section.
 
-`/browser connect` is an **interactive-CLI slash command** — it is not dispatched by the gateway. If you try to run it inside a WebUI, Telegram, Discord, or other gateway chat, the message will be sent to the agent as plain text and the command will not execute. Start Hermes from the terminal (`hermes` or `hermes chat`) and issue `/browser connect` there.
+### Scheduled and unattended runs
+
+A real-profile session lets a `cronjob` drive a site you're already signed into.
+The snapshot runs headless by default, and the auth files (`Cookies`,
+`Login Data`, …) are re-synced from your real profile on every fresh session —
+an already-open session is reused as-is, so the sync happens when a new one is
+launched. Without saved vault credentials, an expired session on that site
+surfaces as a login page that the unattended tick reports rather than hanging on.
+
+Three things to set up before scheduling one:
+
+- **Turn the toggle on.** `browser.use_real_profile` defaults to `false`, and
+  without it the job gets a clean, unauthenticated profile — see above.
+- **Give the job the browser toolset:**
+  `cronjob(action="create", enabled_toolsets=["browser", ...], ...)` — a per-job
+  list wins over the cron-platform config
+  ([details](/docs/user-guide/features/cron#toolsets-available-to-cron-jobs)).
+- **Assume nothing can be prompted for.** A cron, webhook, API or
+  `hermes chat -q` session has nobody to answer a prompt, so a site that is not
+  usable on the synced cookies alone — a login form, a fresh 2FA challenge —
+  needs its credentials saved ahead of time, authenticator key included. That is
+  the [credential vault's](/docs/user-guide/features/credential-vault#headless-sessions) job, and it
+  is what carries a run after your own session has expired.
+
+**Windows prerequisite:** the browser has to be fully quit for the first snapshot.
+After that, a tick that runs while it is open reuses the last snapshot (logins as of
+that copy); with no snapshot yet, the tick runs on a fresh, signed-out browser. Hermes never closes it without asking you first
+(see the note above).
+
+The bundled `product-price-monitor` skill is a worked example of the recurring
+shape — a JSON watch contract written during setup, then one scheduled tick that
+re-reads it, compares, and alerts on change — though it covers the scheduling
+half, not logins.
+
+## Lightpanda local engine
+
+[Lightpanda](https://lightpanda.io) is an open-source headless browser written from scratch. It starts instantly, runs 9x faster and uses 16x less memory than Chrome, which matters for agents that live on small VMs for long stretches.
+
+Lightpanda is a **local engine** (a browser source, like local Chromium), not a cloud provider. Install the binary and put it on your `PATH` (see the [Lightpanda installation guide](https://lightpanda.io/docs/run-locally/installation/one-liner)), then pick **Lightpanda** in `hermes tools` → Browser Automation, or set:
+
+```
+# Add to ~/.hermes/config.yaml
+browser:
+  cloud_provider: local
+  engine: lightpanda   # auto (default, Chromium) | lightpanda
+```
+
+Hermes launches `lightpanda serve --host 127.0.0.1 --port <free>` itself — one process per `browser_exec` session name (or per task) — and points `browser_exec` at it. No Chromium or Node.js is needed. The process is reaped after `browser.inactivity_timeout`, on exit, and by the orphan sweep if Hermes crashes. All of these processes share one on-disk HTTP cache at `$HERMES_HOME/cache/browser-use/lightpanda/http-cache`, so repeat visits skip re-downloading assets. Hermes passes the cache flag only when the installed Lightpanda supports it (0.3.x+); older binaries simply run without a cache. To clear it, stop your Lightpanda sessions first, then delete that directory.
+
+Lightpanda has no graphical renderer, so `capture_screenshot()` is unavailable and the tool description tells the model to work text-first; it also holds one page per session, so the model is told to call `new_tab()` once and `goto_url()` afterwards (tracked upstream in [lightpanda-io/browser#1962](https://github.com/lightpanda-io/browser/issues/1962)).
+
+**When the engine is ignored.** `browser.engine` is the lowest-precedence browser setting: a cloud provider (including the Nous subscription browser — and on never-configured setups, any `BROWSERBASE_API_KEY` / `BROWSER_USE_API_KEY` in `~/.hermes/.env` auto-selects one), a `browser.cdp_url` / `/browser connect` override, or `browser.use_real_profile` all take precedence. Picking Lightpanda in `hermes tools` writes `cloud_provider: local` for you; `/browser status` and `hermes doctor` report when the engine is configured but shadowed, and by what.
+
+## Your own browser via CDP (`/browser connect`)
+
+Instead of the Chromium Hermes launches or a cloud provider, you can attach the browser tools to your own running Chrome, Brave, Chromium, or Edge instance via the Chrome DevTools Protocol (CDP). This is useful when you want to see what the agent is doing in real-time, interact with pages that require your own cookies/sessions, or avoid cloud browser costs.
+
+> [!NOTE]
+>
+> **note**
+>
+> `/browser connect` is an **interactive-CLI slash command** — it is not dispatched by the gateway. If you try to run it inside a WebUI, Telegram, Discord, or other gateway chat, the message will be sent to the agent as plain text and the command will not execute. Start Hermes from the terminal (`hermes` or `hermes chat`) and issue `/browser connect` there.
 
 In the CLI, use:
 
@@ -496,51 +490,49 @@ In the CLI, use:
 
 If a browser isn't already running with remote debugging, Hermes will attempt to auto-launch a supported Chromium-family browser with `--remote-debugging-port=9222`. Detection includes Brave, Brave Origin/Nightly, Google Chrome, Chromium, and Microsoft Edge, with common Linux install paths and binary names such as `brave-origin`, `brave-origin-nightly`, `/opt/brave.com/brave-origin/brave-origin`, `/opt/brave.com/brave-origin-nightly/brave-origin`, `/opt/brave-bin/brave`, and `/snap/bin/brave`.
 
-> [!NOTE]
+> [!TIP]
 >
+> **tip**
 >
-
-tip
-
-To start a Chromium-family browser manually with CDP enabled, use a dedicated user-data-dir so the debug port actually comes up even if the browser is already running with your normal profile:
-
-```
-# Linux — Brave
-brave-browser \
-  --remote-debugging-port=9222 \
-  --user-data-dir=$HOME/.hermes/chrome-debug \
-  --no-first-run \
-  --no-default-browser-check &
-
-# Linux — Google Chrome
-google-chrome \
-  --remote-debugging-port=9222 \
-  --user-data-dir=$HOME/.hermes/chrome-debug \
-  --no-first-run \
-  --no-default-browser-check &
-
-# macOS — Brave
-"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
-  --remote-debugging-port=9222 \
-  --user-data-dir="$HOME/.hermes/chrome-debug" \
-  --no-first-run \
-  --no-default-browser-check &
-
-# macOS — Google Chrome
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --remote-debugging-port=9222 \
-  --user-data-dir="$HOME/.hermes/chrome-debug" \
-  --no-first-run \
-  --no-default-browser-check &
-```
-
-Then launch the Hermes CLI and run `/browser connect`.
-
-**Why `--user-data-dir`?** Without it, launching a Chromium-family browser while a regular instance is already running typically opens a new window on the existing process — and that existing process was not started with `--remote-debugging-port`, so port 9222 never opens. A dedicated user-data-dir forces a fresh browser process where the debug port actually listens. `--no-first-run --no-default-browser-check` skips the first-launch wizard for the fresh profile.
-
-**Chrome 136+ makes the dedicated profile mandatory.** Two separate mechanisms are in play, and neither applies once you pass a non-default `--user-data-dir`. First, since [Chrome 136](https://developer.chrome.com/blog/remote-debugging-port) `--remote-debugging-port` and `--remote-debugging-pipe` "will no longer be respected if attempting to debug the default Chrome data directory" — the flag is silently ignored, no dialog, and `/browser connect` (or `curl http://127.0.0.1:9222/json/version`) gets connection refused even from a cold start. Second, [Chrome 144+](https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session) adds an opt-in *approval* flow for debugging your real profile: you enable it under `chrome://inspect/#remote-debugging`, and Chrome then shows an **"Allow remote debugging?"** dialog for **every incoming connection** (not once per launch), with nothing listening until you press **Allow**. If you see that dialog, you are on the approval path, not the flag path. The fix is exactly the commands above: point `--user-data-dir` somewhere other than your default profile directory (e.g. `$HOME/.hermes/chrome-debug`), which needs neither the toggle nor the dialog. This applies to Chrome, Chromium, Edge, and Brave builds that have picked up the change.
-
-A dedicated profile starts out signed out of everything. If you want the agent to browse with your existing logins *and* no approval dialog, use [`browser.use_real_profile`](#real-profile-browsing-use-your-own-logins) instead: it snapshots your active profile into a copy and drives that, which is a non-default user-data-dir and so never triggers either mechanism.
+> To start a Chromium-family browser manually with CDP enabled, use a dedicated user-data-dir so the debug port actually comes up even if the browser is already running with your normal profile:
+>
+> ```
+> # Linux — Brave
+> brave-browser \
+>   --remote-debugging-port=9222 \
+>   --user-data-dir=$HOME/.hermes/chrome-debug \
+>   --no-first-run \
+>   --no-default-browser-check &
+>
+> # Linux — Google Chrome
+> google-chrome \
+>   --remote-debugging-port=9222 \
+>   --user-data-dir=$HOME/.hermes/chrome-debug \
+>   --no-first-run \
+>   --no-default-browser-check &
+>
+> # macOS — Brave
+> "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
+>   --remote-debugging-port=9222 \
+>   --user-data-dir="$HOME/.hermes/chrome-debug" \
+>   --no-first-run \
+>   --no-default-browser-check &
+>
+> # macOS — Google Chrome
+> "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+>   --remote-debugging-port=9222 \
+>   --user-data-dir="$HOME/.hermes/chrome-debug" \
+>   --no-first-run \
+>   --no-default-browser-check &
+> ```
+>
+> Then launch the Hermes CLI and run `/browser connect`.
+>
+> **Why `--user-data-dir`?** Without it, launching a Chromium-family browser while a regular instance is already running typically opens a new window on the existing process — and that existing process was not started with `--remote-debugging-port`, so port 9222 never opens. A dedicated user-data-dir forces a fresh browser process where the debug port actually listens. `--no-first-run --no-default-browser-check` skips the first-launch wizard for the fresh profile.
+>
+> **Chrome 136+ makes the dedicated profile mandatory.** Two separate mechanisms are in play, and neither applies once you pass a non-default `--user-data-dir`. First, since [Chrome 136](https://developer.chrome.com/blog/remote-debugging-port) `--remote-debugging-port` and `--remote-debugging-pipe` "will no longer be respected if attempting to debug the default Chrome data directory" — the flag is silently ignored, no dialog, and `/browser connect` (or `curl http://127.0.0.1:9222/json/version`) gets connection refused even from a cold start. Second, [Chrome 144+](https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session) adds an opt-in *approval* flow for debugging your real profile: you enable it under `chrome://inspect/#remote-debugging`, and Chrome then shows an **"Allow remote debugging?"** dialog for **every incoming connection** (not once per launch), with nothing listening until you press **Allow**. If you see that dialog, you are on the approval path, not the flag path. The fix is exactly the commands above: point `--user-data-dir` somewhere other than your default profile directory (e.g. `$HOME/.hermes/chrome-debug`), which needs neither the toggle nor the dialog. This applies to Chrome, Chromium, Edge, and Brave builds that have picked up the change.
+>
+> A dedicated profile starts out signed out of everything. If you want the agent to browse with your existing logins *and* no approval dialog, use [`browser.use_real_profile`](#real-profile-browsing-use-your-own-logins) instead: it snapshots your active profile into a copy and drives that, which is a non-default user-data-dir and so never triggers either mechanism.
 
 When connected, `browser_exec`, `browser_cdp`, `browser_dialog` and `browser_vault` all drive your live browser instead of launching their own. The endpoint can also be set persistently with `browser.cdp_url` in `config.yaml` or the `BROWSER_CDP_URL` environment variable.
 

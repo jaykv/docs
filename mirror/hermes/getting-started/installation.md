@@ -6,75 +6,73 @@ Getting Started
 
 Get Hermes Agent up and running in under two minutes!
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Platform Support
+> **Platform Support**
 >
 > For the full platform support matrix (which OSes, distribution methods, and
 > platform-gated features are supported), see **[Platform Support](/docs/getting-started/platform-support)**.
->
-> ## Quick Install
->
-> ### Desktop packages on macOS, Windows, and Linux
->
-> Download the macOS or Windows package from the
-> [Hermes website](https://hermesagent.com/). Linux AppImages are
-> built on canary and opt-in `--with linux` stable releases, but no download page
-> lists them yet. Until one does, install Hermes on Linux with
-> [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
-> `scripts/build-bundle.sh` (see the
-> [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
-> A local build is a one-off commit build: its CLI command is
-> `hermes-<short-sha>`, and it does not update itself.
->
-> - **Windows (Windows 11 22H2 / `10.0.22621.0` or later, x64 or ARM64):**
->   install from the Microsoft Store, or download the `.appinstaller` file and
->   open it with Windows App Installer to install the signed MSIX bundle and
->   register its update source. Microsoft Store packages have separate Store
->   ownership.
-> - **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG,
->   then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the
->   signed app used by the in-app updater.
-> - **Linux (AppImage, `x86_64` or `arm64`):** make the `.AppImage` executable
->   (`chmod +x HermesBundled-*.AppImage`) and run it. Requires **Ubuntu 22.04 /
->   Debian 12 (`glibc 2.35`)** or later on `x86_64` (optional CUDA/ROCm local
->   inference engines require `glibc 2.38`),
->   or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** or later on `arm64`. On the
->   first launch of each build from its FUSE mount, the AppImage unpacks its
->   bundled `agent-payload` into
->   `$XDG_DATA_HOME/hermes/bundles/<version>-<commit>-<build time>/`
->   (`~/.local/share/hermes/bundles/` when `XDG_DATA_HOME` is unset), so CLI
->   symlinks (`~/.local/bin/`) and the background gateway remain usable after the
->   AppImage exits. An extracted AppImage makes no copy and runs the payload in
->   place (see the note below). A daily canary updates the Linux in-app updater
->   feeds only when both AppImages pass its install smoke. A stable release cut
->   with `--with linux` moves them only after it publishes, and only when the
->   stable sequencer's reconcile finds the receipt recording that both passed;
->   otherwise the stable feeds stay where they were.
->
-> Bundled packages contain the agent, Python, supported dependencies, and prebuilt
-> interfaces. First launch does not build that base runtime. Provider access and
-> optional integrations can still require network access. See
-> [Bundled desktop updates](/docs/getting-started/updating#bundled-desktop-updates) for package
-> sizes and expected download versus local install/swap times.
->
-> A `Hermes-Setup` bootstrap installer is different: it downloads a source
-> installation and builds the desktop app. See [Hermes Desktop](/docs/user-guide/desktop).
->
-> There is no separate remote-only Desktop download. To use Desktop with a Hermes
-> backend on another machine, install one of the packages above and connect it
-> from **Settings → Machines**; see
-> [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
->
-> HDCALLOUTSTARTNOTE
 
-Desktop bundle OS requirements and fallbacks
+## Quick Install
 
-- **macOS Desktop Bundle:** requires **macOS 13 Ventura or later on Apple Silicon (`arm64`)**. Intel (x86\_64) Macs and macOS 12 Monterey or earlier are not supported by the desktop bundle — use the [CLI / source installer (`install.sh`)](#linux--macos--wsl2) below.
-- **Windows Desktop Bundle (Microsoft Store & `.appinstaller` MSIX):** requires **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64. On Windows 10 or Windows 11 earlier than 22H2, use the [Windows source installer (`install.ps1`)](#windows-native) below or [WSL2](/docs/user-guide/windows-wsl-quickstart).
-- **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
+### Desktop packages on macOS, Windows, and Linux
+
+Download the macOS or Windows package from the
+[Hermes website](https://hermesagent.com/). Linux AppImages are
+built on canary and opt-in `--with linux` stable releases, but no download page
+lists them yet. Until one does, install Hermes on Linux with
+[`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
+`scripts/build-bundle.sh` (see the
+[desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
+A local build is a one-off commit build: its CLI command is
+`hermes-<short-sha>`, and it does not update itself.
+
+- **Windows (Windows 11 22H2 / `10.0.22621.0` or later, x64 or ARM64):**
+  install from the Microsoft Store, or download the `.appinstaller` file and
+  open it with Windows App Installer to install the signed MSIX bundle and
+  register its update source. Microsoft Store packages have separate Store
+  ownership.
+- **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG,
+  then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the
+  signed app used by the in-app updater.
+- **Linux (AppImage, `x86_64` or `arm64`):** make the `.AppImage` executable
+  (`chmod +x HermesBundled-*.AppImage`) and run it. Requires **Ubuntu 22.04 /
+  Debian 12 (`glibc 2.35`)** or later on `x86_64` (optional CUDA/ROCm local
+  inference engines require `glibc 2.38`),
+  or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** or later on `arm64`. On the
+  first launch of each build from its FUSE mount, the AppImage unpacks its
+  bundled `agent-payload` into
+  `$XDG_DATA_HOME/hermes/bundles/<version>-<commit>-<build time>/`
+  (`~/.local/share/hermes/bundles/` when `XDG_DATA_HOME` is unset), so CLI
+  symlinks (`~/.local/bin/`) and the background gateway remain usable after the
+  AppImage exits. An extracted AppImage makes no copy and runs the payload in
+  place (see the note below). A daily canary updates the Linux in-app updater
+  feeds only when both AppImages pass its install smoke. A stable release cut
+  with `--with linux` moves them only after it publishes, and only when the
+  stable sequencer's reconcile finds the receipt recording that both passed;
+  otherwise the stable feeds stay where they were.
+
+Bundled packages contain the agent, Python, supported dependencies, and prebuilt
+interfaces. First launch does not build that base runtime. Provider access and
+optional integrations can still require network access. See
+[Bundled desktop updates](/docs/getting-started/updating#bundled-desktop-updates) for package
+sizes and expected download versus local install/swap times.
+
+A `Hermes-Setup` bootstrap installer is different: it downloads a source
+installation and builds the desktop app. See [Hermes Desktop](/docs/user-guide/desktop).
+
+There is no separate remote-only Desktop download. To use Desktop with a Hermes
+backend on another machine, install one of the packages above and connect it
+from **Settings → Machines**; see
+[Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
+
+> [!NOTE]
+>
+> **Desktop bundle OS requirements and fallbacks**
+>
+> - **macOS Desktop Bundle:** requires **macOS 13 Ventura or later on Apple Silicon (`arm64`)**. Intel (x86\_64) Macs and macOS 12 Monterey or earlier are not supported by the desktop bundle — use the [CLI / source installer (`install.sh`)](#linux--macos--wsl2) below.
+> - **Windows Desktop Bundle (Microsoft Store & `.appinstaller` MSIX):** requires **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64. On Windows 10 or Windows 11 earlier than 22H2, use the [Windows source installer (`install.ps1`)](#windows-native) below or [WSL2](/docs/user-guide/windows-wsl-quickstart).
+> - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 
 ### Without Hermes Desktop:
 
@@ -183,11 +181,9 @@ hermes config get     # Inspect individual config values
 hermes setup          # Or run the full setup wizard to configure everything at once
 ```
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Fastest path: Nous Portal
+> **Fastest path: Nous Portal**
 >
 > One subscription covers 300+ models plus the [Tool Gateway](/docs/user-guide/features/tool-gateway) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 >
@@ -196,12 +192,12 @@ hermes setup          # Or run the full setup wizard to configure everything at 
 > ```
 >
 > That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
+
+> [!TIP]
 >
-> HDCALLOUTSTARTNOTE
-
-Already running Hermes on another machine?
-
-You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single agent to another machine](/docs/reference/faq#moving-a-single-profile-to-another-machine)). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export) explains which to use.
+> Already running Hermes on another machine?
+>
+> You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single agent to another machine](/docs/reference/faq#moving-a-single-profile-to-another-machine)). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export) explains which to use.
 
 ---
 
@@ -233,13 +229,11 @@ before installing dependencies. `--non-interactive` runs never prompt. If
 the install cannot run, the error names the exact command for the package
 manager it found.
 
-> [!NOTE]
+> [!TIP]
 >
+> **Nix users**
 >
-
-Nix users
-
-Nix is **no longer an explicitly supported install path** (best-effort only). If you already use Nix (on NixOS, macOS, or Linux), there's a dedicated setup path with a Nix flake, declarative NixOS module, and optional container mode. See the **[Nix & NixOS Setup](/docs/getting-started/nix-setup)** guide.
+> Nix is **no longer an explicitly supported install path** (best-effort only). If you already use Nix (on NixOS, macOS, or Linux), there's a dedicated setup path with a Nix flake, declarative NixOS module, and optional container mode. See the **[Nix & NixOS Setup](/docs/getting-started/nix-setup)** guide.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+ "page": "https://learn.chatgpt.com/docs/agent-approvals-security",
+ "config": {
+  "logo": "header svg[viewbox='100 100 411 411']"
+ },
+ "favicon": {
+  "file": "favicon.png",
+  "from": "https://learn.chatgpt.com/favicon.png"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-11T15:42:35+00:00"
+}

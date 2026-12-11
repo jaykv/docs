@@ -44,11 +44,9 @@ Under the hood, the Portal routes each model to the backend best suited for it â
 
 > [!NOTE]
 >
+> **note**
 >
-
-note
-
-Because routing is per-model and not always through OpenRouter, OpenRouter-specific request extensions (such as `provider` routing preferences, `session_id` sticky routing, or top-level `cache_control`) are not part of the Portal's API contract and may be ignored depending on which backend serves the model.
+> Because routing is per-model and not always through OpenRouter, OpenRouter-specific request extensions (such as `provider` routing preferences, `session_id` sticky routing, or top-level `cache_control`) are not part of the Portal's API contract and may be ignored depending on which backend serves the model.
 
 ### The Nous Tool Gateway
 

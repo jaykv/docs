@@ -22,11 +22,9 @@ Knowledge comics (知识漫画): educational, biography, tutorial.
 
 > [!NOTE]
 >
+> **info**
 >
-
-info
-
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+> The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
 # Knowledge Comic Creator
 

@@ -28,120 +28,116 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 | **Shared rooms with multiple users** | By default, Hermes isolates session history per user inside the room. Two people talking in the same room do not share one transcript unless you explicitly disable that. |
 | **LaTeX math** | `$...$` (inline) and `$$...$$` (display) in replies are sent as Element `data-mx-maths` markup, so clients with **Settings → Labs → Render LaTeX maths in messages** typeset them with KaTeX. Unpaired dollars (`$5 or $10`) stay literal, and the plain-text `body` keeps the raw TeX for other clients. |
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > The bot automatically joins rooms when invited. Just invite the bot's Matrix user to any room and it will join and start responding.
->
-> ## Capability Matrix
->
-> This table is backed by the Matrix adapter capability declaration and Matrix test
-> coverage. E2EE is mode-based because deployments choose whether encrypted rooms
-> are disabled, opportunistic, or required.
->
-> | Capability | Matrix |
-> | --- | --- |
-> | text | yes |
-> | threads | yes |
-> | reactions | yes |
-> | approvals | yes |
-> | model picker | yes |
-> | thinking panes | yes |
-> | images | yes |
-> | multiple images | yes |
-> | files | yes |
-> | voice/audio | yes |
-> | video | yes |
-> | E2EE | off / optional / required |
-> | diagnostics | yes |
->
-> ### Session Model in Matrix
->
-> By default:
->
-> - each DM gets its own session
-> - each thread gets its own session namespace
-> - each user in a shared room gets their own session inside that room
->
-> This is controlled by `config.yaml`:
->
-> ```
-> group_sessions_per_user: true
-> ```
->
-> Set it to `false` only if you explicitly want one shared conversation for the entire room:
->
-> ```
-> group_sessions_per_user: false
-> ```
->
-> Shared sessions can be useful for a collaborative room, but they also mean:
->
-> - users share context growth and token costs
-> - one person's long tool-heavy task can bloat everyone else's context
-> - one person's in-flight run can interrupt another person's follow-up in the same room
->
-> ### Mention and Threading Configuration
->
-> You can configure mention and auto-threading behavior via environment variables or `config.yaml`:
->
-> ```
-> matrix:
->   require_mention: true           # Require @mention in rooms (default: true)
->   allowed_users:                  # Matrix users allowed to trigger agent turns
->     - "@alice:matrix.org"
->   allowed_rooms:                  # Matrix rooms allowed to trigger agent turns
->     - "!abc123:matrix.org"
->   free_response_rooms:            # Rooms exempt from mention requirement
->     - "!abc123:matrix.org"
->   ignore_user_patterns:           # Bridge/appservice ghost users to ignore
->     - "^@telegram_"
->     - "^@whatsapp_"
->   process_notices: false          # Ignore m.notice by default
->   session_scope: room             # auto|room|thread; room is recommended for project rooms
->   auto_thread: true               # Auto-create threads for responses (default: true)
->   dm_mention_threads: false       # Create thread when @mentioned in DM (default: false)
->   max_message_length: 15000       # Outbound chunk size in UTF-8 bytes (default and max: 15000)
-> ```
->
-> Or via environment variables:
->
-> ```
-> MATRIX_REQUIRE_MENTION=true
-> MATRIX_ALLOWED_USERS=@alice:matrix.org
-> MATRIX_ALLOWED_ROOMS=!abc123:matrix.org
-> MATRIX_FREE_RESPONSE_ROOMS=!abc123:matrix.org,!def456:matrix.org
-> MATRIX_IGNORE_USER_PATTERNS='^@telegram_,^@whatsapp_'
-> MATRIX_PROCESS_NOTICES=false
-> MATRIX_SESSION_SCOPE=room       # recommended for stable project-room context
-> MATRIX_AUTO_THREAD=true
-> MATRIX_DM_MENTION_THREADS=false
-> MATRIX_REACTIONS=true          # default: true — emoji reactions during processing
-> MATRIX_ALLOW_ROOM_MENTIONS=false
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-Disabling reactions
+## Capability Matrix
 
-`MATRIX_REACTIONS=false` turns off the processing-lifecycle emoji reactions (👀/✅/❌) the bot posts on inbound messages. Useful for rooms where reaction events are noisy or aren't supported by all participating clients.
+This table is backed by the Matrix adapter capability declaration and Matrix test
+coverage. E2EE is mode-based because deployments choose whether encrypted rooms
+are disabled, opportunistic, or required.
+
+| Capability | Matrix |
+| --- | --- |
+| text | yes |
+| threads | yes |
+| reactions | yes |
+| approvals | yes |
+| model picker | yes |
+| thinking panes | yes |
+| images | yes |
+| multiple images | yes |
+| files | yes |
+| voice/audio | yes |
+| video | yes |
+| E2EE | off / optional / required |
+| diagnostics | yes |
+
+### Session Model in Matrix
+
+By default:
+
+- each DM gets its own session
+- each thread gets its own session namespace
+- each user in a shared room gets their own session inside that room
+
+This is controlled by `config.yaml`:
+
+```
+group_sessions_per_user: true
+```
+
+Set it to `false` only if you explicitly want one shared conversation for the entire room:
+
+```
+group_sessions_per_user: false
+```
+
+Shared sessions can be useful for a collaborative room, but they also mean:
+
+- users share context growth and token costs
+- one person's long tool-heavy task can bloat everyone else's context
+- one person's in-flight run can interrupt another person's follow-up in the same room
+
+### Mention and Threading Configuration
+
+You can configure mention and auto-threading behavior via environment variables or `config.yaml`:
+
+```
+matrix:
+  require_mention: true           # Require @mention in rooms (default: true)
+  allowed_users:                  # Matrix users allowed to trigger agent turns
+    - "@alice:matrix.org"
+  allowed_rooms:                  # Matrix rooms allowed to trigger agent turns
+    - "!abc123:matrix.org"
+  free_response_rooms:            # Rooms exempt from mention requirement
+    - "!abc123:matrix.org"
+  ignore_user_patterns:           # Bridge/appservice ghost users to ignore
+    - "^@telegram_"
+    - "^@whatsapp_"
+  process_notices: false          # Ignore m.notice by default
+  session_scope: room             # auto|room|thread; room is recommended for project rooms
+  auto_thread: true               # Auto-create threads for responses (default: true)
+  dm_mention_threads: false       # Create thread when @mentioned in DM (default: false)
+  max_message_length: 15000       # Outbound chunk size in UTF-8 bytes (default and max: 15000)
+```
+
+Or via environment variables:
+
+```
+MATRIX_REQUIRE_MENTION=true
+MATRIX_ALLOWED_USERS=@alice:matrix.org
+MATRIX_ALLOWED_ROOMS=!abc123:matrix.org
+MATRIX_FREE_RESPONSE_ROOMS=!abc123:matrix.org,!def456:matrix.org
+MATRIX_IGNORE_USER_PATTERNS='^@telegram_,^@whatsapp_'
+MATRIX_PROCESS_NOTICES=false
+MATRIX_SESSION_SCOPE=room       # recommended for stable project-room context
+MATRIX_AUTO_THREAD=true
+MATRIX_DM_MENTION_THREADS=false
+MATRIX_REACTIONS=true          # default: true — emoji reactions during processing
+MATRIX_ALLOW_ROOM_MENTIONS=false
+```
+
+> [!TIP]
+>
+> **Disabling reactions**
+>
+> `MATRIX_REACTIONS=false` turns off the processing-lifecycle emoji reactions (👀/✅/❌) the bot posts on inbound messages. Useful for rooms where reaction events are noisy or aren't supported by all participating clients.
+
+> [!TIP]
+>
+> **Room-wide mentions**
+>
+> Hermes sends structured Matrix user mentions for explicit Matrix IDs such as `@alice:example.org`. Room-wide `@room` notifications are disabled by default; set `MATRIX_ALLOW_ROOM_MENTIONS=true` only in rooms where the bot is allowed to notify everyone.
 
 > [!NOTE]
 >
-> ****
+> **note**
 >
-> Room-wide mentions
->
-> Hermes sends structured Matrix user mentions for explicit Matrix IDs such as `@alice:example.org`. Room-wide `@room` notifications are disabled by default; set `MATRIX_ALLOW_ROOM_MENTIONS=true` only in rooms where the bot is allowed to notify everyone.
->
-> HDCALLOUTSTARTNOTE
-
-note
-
-If you are upgrading from a version that did not have `MATRIX_REQUIRE_MENTION`, the bot previously responded to all messages in rooms. To preserve that behavior, set `MATRIX_REQUIRE_MENTION=false`.
+> If you are upgrading from a version that did not have `MATRIX_REQUIRE_MENTION`, the bot previously responded to all messages in rooms. To preserve that behavior, set `MATRIX_REQUIRE_MENTION=false`.
 
 ### Project Room Isolation
 
@@ -230,38 +226,36 @@ curl -X POST https://your-server/_matrix/client/v3/login \
 
 The response includes an `access_token` field — copy it.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Keep your access token safe
+> **Keep your access token safe**
 >
 > The access token gives full access to the bot's Matrix account. Never share it publicly or commit it to Git. If compromised, revoke it by logging out all sessions for that user.
->
-> ### Option B: Password Login
->
-> Instead of providing an access token, you can give Hermes the bot's user ID and password. Hermes will log in automatically on startup. This is simpler but means the password is stored in your `.env` file.
->
-> ```
-> MATRIX_USER_ID=@hermes:your-server.org
-> MATRIX_PASSWORD=your-password
-> ```
->
-> ## Step 3: Find Your Matrix User ID
->
-> Hermes Agent uses your Matrix User ID to control who can interact with the bot. Matrix User IDs follow the format `@username:server`.
->
-> To find yours:
->
-> 1. Open [Element](https://app.element.io) (or your preferred Matrix client).
-> 2. Click your avatar → **Settings**.
-> 3. Your User ID is displayed at the top of the profile (e.g., `@alice:matrix.org`).
->
-> HDCALLOUTSTARTNOTE
 
-tip
+### Option B: Password Login
 
-Matrix User IDs always start with `@` and contain a `:` followed by the server name. For example: `@alice:matrix.org`, `@bob:your-server.com`.
+Instead of providing an access token, you can give Hermes the bot's user ID and password. Hermes will log in automatically on startup. This is simpler but means the password is stored in your `.env` file.
+
+```
+MATRIX_USER_ID=@hermes:your-server.org
+MATRIX_PASSWORD=your-password
+```
+
+## Step 3: Find Your Matrix User ID
+
+Hermes Agent uses your Matrix User ID to control who can interact with the bot. Matrix User IDs follow the format `@username:server`.
+
+To find yours:
+
+1. Open [Element](https://app.element.io) (or your preferred Matrix client).
+2. Click your avatar → **Settings**.
+3. Your User ID is displayed at the top of the profile (e.g., `@alice:matrix.org`).
+
+> [!TIP]
+>
+> **tip**
+>
+> Matrix User IDs always start with `@` and contain a `:` followed by the server name. For example: `@alice:matrix.org`, `@bob:your-server.com`.
 
 ## Step 4: Configure Hermes Agent
 
@@ -392,214 +386,210 @@ hermes gateway
 
 The bot should connect to your homeserver and start syncing within a few seconds. Send it a message — either a DM or in a room it has joined — to test.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > You can run `hermes gateway` in the background or as a systemd service for persistent operation. See the deployment docs for details.
->
-> ## End-to-End Encryption (E2EE)
->
-> Hermes supports Matrix end-to-end encryption, so you can chat with your bot in encrypted rooms.
->
-> ### Requirements
->
-> E2EE requires the `mautrix` library with encryption extras (the `[matrix-e2ee]` extra) and the `libolm` C library:
->
-> ```
-> # Request the E2EE closure (mautrix[encryption] → python-olm; Linux only)
-> hermes pm install --extra matrix-e2ee
-> ```
->
-> With E2EE set to `optional` or `required` (`MATRIX_E2EE_MODE`, or the agent's `platforms.matrix.e2ee_mode` in `config.yaml`), the gateway also installs it when the adapter connects, and `hermes update` adds it, both judged by the same E2EE mode the adapter connects with. The `[matrix]` extra on its own is the plain client: it never resolves `python-olm`, so an E2EE-off deployment installs no crypto dependency and needs no C++ toolchain. `python-olm` ships wheels only for Linux on Python 3.11/3.12; elsewhere it compiles the bundled libolm, which needs `cmake` and a C++ compiler.
->
-> You also need `libolm` installed on your system:
->
-> ```
-> # Debian/Ubuntu
-> sudo apt install libolm-dev
->
-> # macOS
-> brew install libolm
->
-> # Fedora
-> sudo dnf install libolm-devel
-> ```
->
-> ### Enable E2EE
->
-> Add to your `~/.hermes/.env`:
->
-> ```
-> MATRIX_E2EE_MODE=required
-> ```
->
-> `MATRIX_E2EE_MODE` accepts:
->
-> | Mode | Behavior |
-> | --- | --- |
-> | `off` | Do not initialize Matrix E2EE. |
-> | `optional` | Try E2EE when dependencies are available, but keep unencrypted rooms working if crypto cannot initialize. |
-> | `required` | Fail closed if E2EE dependencies or crypto setup are not available. |
->
-> Optional mode may fall back to non-E2EE operation when crypto setup is unavailable. Required mode fails closed instead of silently downgrading.
->
-> For backwards compatibility, `MATRIX_ENCRYPTION=true` still enables required E2EE behavior.
->
-> When E2EE is enabled, Hermes:
->
-> - Stores encryption keys in `~/.hermes/platforms/matrix/store/` (legacy installs: `~/.hermes/matrix/store/`)
-> - Uploads device keys on first connection
-> - Decrypts incoming messages and encrypts outgoing messages automatically
-> - Auto-joins encrypted rooms when invited
->
-> ### Matrix Tools and Controls
->
-> Hermes does not expose Matrix-specific agent tools (such as room creation, invites, or redaction) — the agent interacts with Matrix through normal message delivery. The adapter uses reactions and redactions internally to power approval prompts and pickers.
->
-> If `MATRIX_ALLOWED_ROOMS` is set, Hermes only responds in those rooms (DMs are exempt).
->
-> Reaction controls use:
->
-> - ✅ approve once
-> - ♾️ approve always
-> - ❌ deny
-> - number reactions for `/model` choices
->
-> Set `MATRIX_APPROVAL_REQUIRE_SENDER=false` if you intentionally want any authorized Matrix user in the room to operate an approval/model picker prompt. The default is requester-bound when Hermes knows who requested the action.
->
-> ### Media Limits
->
-> Hermes uploads and downloads Matrix images, files, audio, and video through Matrix media APIs. Multiple generated images are sent as one ordered logical batch, preserving captions and thread context across the batch.
->
-> By default, Matrix media over 100 MB is rejected before upload/download. Override with:
->
-> ```
-> MATRIX_MAX_MEDIA_BYTES=104857600
-> ```
->
-> Inbound media must use Matrix `mxc://` content URIs. Hermes rejects arbitrary
-> HTTP(S) media URLs in Matrix events to avoid turning a federated room into an
-> unrestricted downloader.
->
-> ### Cross-Signing Verification (Recommended)
->
-> If your Matrix account has cross-signing enabled (the default in Element), set the recovery key so the bot can self-sign its device on startup. Without this, other Matrix clients may refuse to share encryption sessions with the bot after a device key rotation.
->
-> ```
-> MATRIX_RECOVERY_KEY=EsT... your recovery key here
-> ```
->
-> **Where to find it:** In Element, go to **Settings** → **Security & Privacy** → **Encryption** → your recovery key (also called the "Security Key"). This is the key you were asked to save when you first set up cross-signing.
->
-> On each startup, if `MATRIX_RECOVERY_KEY` is set, Hermes imports cross-signing keys from the homeserver's secure secret storage and signs the current device. This is idempotent and safe to leave enabled permanently.
->
-> If Hermes bootstraps a new Matrix recovery key, it never logs the raw key. Set
-> `MATRIX_RECOVERY_KEY_OUTPUT_FILE=/secure/path/matrix-recovery-key.txt` before
-> startup to write a generated key once with file mode `0600`; the file is not
-> overwritten if it already exists.
->
-> HDCALLOUTSTARTNOTE
 
-Deleting the crypto store
+## End-to-End Encryption (E2EE)
 
-If you delete `~/.hermes/platforms/matrix/store/crypto.db`, the bot loses its encryption identity. Simply restarting with the same device ID will **not** fully recover — the homeserver still holds one-time keys signed with the old identity key, and peers cannot establish new Olm sessions.
+Hermes supports Matrix end-to-end encryption, so you can chat with your bot in encrypted rooms.
 
-Hermes detects this condition on startup and refuses to enable E2EE, logging: `device XXXX has stale one-time keys on the server signed with a previous identity key`.
+### Requirements
 
-**Easiest recovery: generate a new access token** (which gets a fresh device ID with no stale key history). See the "Upgrading from a previous version with E2EE" section below. This is the most reliable path and avoids touching the homeserver database.
+E2EE requires the `mautrix` library with encryption extras (the `[matrix-e2ee]` extra) and the `libolm` C library:
 
-**Manual recovery** (advanced — keeps the same device ID):
+```
+# Request the E2EE closure (mautrix[encryption] → python-olm; Linux only)
+hermes pm install --extra matrix-e2ee
+```
 
-1. Stop Synapse and delete the old device from its database:
+With E2EE set to `optional` or `required` (`MATRIX_E2EE_MODE`, or the agent's `platforms.matrix.e2ee_mode` in `config.yaml`), the gateway also installs it when the adapter connects, and `hermes update` adds it, both judged by the same E2EE mode the adapter connects with. The `[matrix]` extra on its own is the plain client: it never resolves `python-olm`, so an E2EE-off deployment installs no crypto dependency and needs no C++ toolchain. `python-olm` ships wheels only for Linux on Python 3.11/3.12; elsewhere it compiles the bundled libolm, which needs `cmake` and a C++ compiler.
 
-   ```
-   sudo systemctl stop matrix-synapse
-   sudo sqlite3 /var/lib/matrix-synapse/homeserver.db "
-     DELETE FROM e2e_device_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
-     DELETE FROM e2e_one_time_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
-     DELETE FROM e2e_fallback_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
-     DELETE FROM devices WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
-   "
-   sudo systemctl start matrix-synapse
-   ```
+You also need `libolm` installed on your system:
 
-   Or via the Synapse admin API (note the URL-encoded user ID):
+```
+# Debian/Ubuntu
+sudo apt install libolm-dev
 
-   ```
-   curl -X DELETE -H "Authorization: Bearer ADMIN_TOKEN" \
-     'https://your-server/_synapse/admin/v2/users/%40hermes%3Ayour-server/devices/DEVICE_ID'
-   ```
+# macOS
+brew install libolm
 
-   Note: deleting a device via the admin API may also invalidate the associated access token. You may need to generate a new token afterward.
-2. Delete the local crypto store and restart Hermes:
+# Fedora
+sudo dnf install libolm-devel
+```
 
-   ```
-   rm -f ~/.hermes/platforms/matrix/store/crypto.db*
-   # restart hermes
-   ```
+### Enable E2EE
 
-Other Matrix clients (Element, matrix-commander) may cache the old device keys. After recovery, type `/discardsession` in Element to force a new encryption session with the bot.
+Add to your `~/.hermes/.env`:
+
+```
+MATRIX_E2EE_MODE=required
+```
+
+`MATRIX_E2EE_MODE` accepts:
+
+| Mode | Behavior |
+| --- | --- |
+| `off` | Do not initialize Matrix E2EE. |
+| `optional` | Try E2EE when dependencies are available, but keep unencrypted rooms working if crypto cannot initialize. |
+| `required` | Fail closed if E2EE dependencies or crypto setup are not available. |
+
+Optional mode may fall back to non-E2EE operation when crypto setup is unavailable. Required mode fails closed instead of silently downgrading.
+
+For backwards compatibility, `MATRIX_ENCRYPTION=true` still enables required E2EE behavior.
+
+When E2EE is enabled, Hermes:
+
+- Stores encryption keys in `~/.hermes/platforms/matrix/store/` (legacy installs: `~/.hermes/matrix/store/`)
+- Uploads device keys on first connection
+- Decrypts incoming messages and encrypts outgoing messages automatically
+- Auto-joins encrypted rooms when invited
+
+### Matrix Tools and Controls
+
+Hermes does not expose Matrix-specific agent tools (such as room creation, invites, or redaction) — the agent interacts with Matrix through normal message delivery. The adapter uses reactions and redactions internally to power approval prompts and pickers.
+
+If `MATRIX_ALLOWED_ROOMS` is set, Hermes only responds in those rooms (DMs are exempt).
+
+Reaction controls use:
+
+- ✅ approve once
+- ♾️ approve always
+- ❌ deny
+- number reactions for `/model` choices
+
+Set `MATRIX_APPROVAL_REQUIRE_SENDER=false` if you intentionally want any authorized Matrix user in the room to operate an approval/model picker prompt. The default is requester-bound when Hermes knows who requested the action.
+
+### Media Limits
+
+Hermes uploads and downloads Matrix images, files, audio, and video through Matrix media APIs. Multiple generated images are sent as one ordered logical batch, preserving captions and thread context across the batch.
+
+By default, Matrix media over 100 MB is rejected before upload/download. Override with:
+
+```
+MATRIX_MAX_MEDIA_BYTES=104857600
+```
+
+Inbound media must use Matrix `mxc://` content URIs. Hermes rejects arbitrary
+HTTP(S) media URLs in Matrix events to avoid turning a federated room into an
+unrestricted downloader.
+
+### Cross-Signing Verification (Recommended)
+
+If your Matrix account has cross-signing enabled (the default in Element), set the recovery key so the bot can self-sign its device on startup. Without this, other Matrix clients may refuse to share encryption sessions with the bot after a device key rotation.
+
+```
+MATRIX_RECOVERY_KEY=EsT... your recovery key here
+```
+
+**Where to find it:** In Element, go to **Settings** → **Security & Privacy** → **Encryption** → your recovery key (also called the "Security Key"). This is the key you were asked to save when you first set up cross-signing.
+
+On each startup, if `MATRIX_RECOVERY_KEY` is set, Hermes imports cross-signing keys from the homeserver's secure secret storage and signs the current device. This is idempotent and safe to leave enabled permanently.
+
+If Hermes bootstraps a new Matrix recovery key, it never logs the raw key. Set
+`MATRIX_RECOVERY_KEY_OUTPUT_FILE=/secure/path/matrix-recovery-key.txt` before
+startup to write a generated key once with file mode `0600`; the file is not
+overwritten if it already exists.
+
+> [!WARNING]
+>
+> **Deleting the crypto store**
+>
+> If you delete `~/.hermes/platforms/matrix/store/crypto.db`, the bot loses its encryption identity. Simply restarting with the same device ID will **not** fully recover — the homeserver still holds one-time keys signed with the old identity key, and peers cannot establish new Olm sessions.
+>
+> Hermes detects this condition on startup and refuses to enable E2EE, logging: `device XXXX has stale one-time keys on the server signed with a previous identity key`.
+>
+> **Easiest recovery: generate a new access token** (which gets a fresh device ID with no stale key history). See the "Upgrading from a previous version with E2EE" section below. This is the most reliable path and avoids touching the homeserver database.
+>
+> **Manual recovery** (advanced — keeps the same device ID):
+>
+> 1. Stop Synapse and delete the old device from its database:
+>
+>    ```
+>    sudo systemctl stop matrix-synapse
+>    sudo sqlite3 /var/lib/matrix-synapse/homeserver.db "
+>      DELETE FROM e2e_device_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+>      DELETE FROM e2e_one_time_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+>      DELETE FROM e2e_fallback_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+>      DELETE FROM devices WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+>    "
+>    sudo systemctl start matrix-synapse
+>    ```
+>
+>    Or via the Synapse admin API (note the URL-encoded user ID):
+>
+>    ```
+>    curl -X DELETE -H "Authorization: Bearer ADMIN_TOKEN" \
+>      'https://your-server/_synapse/admin/v2/users/%40hermes%3Ayour-server/devices/DEVICE_ID'
+>    ```
+>
+>    Note: deleting a device via the admin API may also invalidate the associated access token. You may need to generate a new token afterward.
+> 2. Delete the local crypto store and restart Hermes:
+>
+>    ```
+>    rm -f ~/.hermes/platforms/matrix/store/crypto.db*
+>    # restart hermes
+>    ```
+>
+> Other Matrix clients (Element, matrix-commander) may cache the old device keys. After recovery, type `/discardsession` in Element to force a new encryption session with the bot.
 
 > [!NOTE]
 >
-> ****
->
-> info
+> **info**
 >
 > If `mautrix[encryption]` (the `[matrix-e2ee]` extra) cannot be installed or `libolm` is missing, `optional` mode falls back to a plain (unencrypted) client with a warning in the logs, and `required` mode refuses to start the Matrix adapter with an error. With `MATRIX_E2EE_MODE=off` (the default) nothing is installed and no warning is logged.
->
-> ## Home Room
->
-> You can designate a "home room" where the bot sends proactive messages (such as cron job output, reminders, and notifications). There are two ways to set it:
->
-> ### Using the Slash Command
->
-> Type `/sethome` in any Matrix room where the bot is present. That room becomes the home room.
-> If your Matrix client intercepts slash commands, type `!sethome` instead.
->
-> ### Manual Configuration
->
-> Add this to your `~/.hermes/.env`:
->
-> ```
-> MATRIX_HOME_ROOM=!abc123def456:matrix.example.org
-> ```
->
-> ## Room allowlist (`allowed_rooms`)
->
-> Restrict the bot to a fixed set of Matrix rooms. When set, the bot **only** responds in rooms whose ID appears in the list — messages from any other room are silently ignored, even if the bot is mentioned.
->
-> **DMs (direct chat rooms) are exempt** from this filter, so authorized users can always reach the bot one-on-one.
->
-> ```
-> matrix:
->   allowed_rooms:
->     - "!abc123def456:matrix.example.org"
->     - "!opsroom789:matrix.example.org"
-> ```
->
-> Or via env var (comma-separated):
->
-> ```
-> MATRIX_ALLOWED_ROOMS="!abc123def456:matrix.example.org,!opsroom789:matrix.example.org"
-> ```
->
-> Behavior:
->
-> - Empty / unset → no restriction (default).
-> - Non-empty → room ID must be on the list. The check runs **before** any other gating (mention requirement, sender allowlist, etc.).
-> - Use the room's **internal ID** (`!abc...:server`), not its alias (`#room:server`). You can find a room's internal ID in Element via Room → Settings → Advanced.
->
-> See also: [admin/user slash command split](/docs/reference/slash-commands#permissions-and-adminuser-split).
->
-> HDCALLOUTSTARTNOTE
 
-tip
+## Home Room
 
-To find a Room ID: in Element, go to the room → **Settings** → **Advanced** → the **Internal room ID** is shown there (starts with `!`).
+You can designate a "home room" where the bot sends proactive messages (such as cron job output, reminders, and notifications). There are two ways to set it:
+
+### Using the Slash Command
+
+Type `/sethome` in any Matrix room where the bot is present. That room becomes the home room.
+If your Matrix client intercepts slash commands, type `!sethome` instead.
+
+### Manual Configuration
+
+Add this to your `~/.hermes/.env`:
+
+```
+MATRIX_HOME_ROOM=!abc123def456:matrix.example.org
+```
+
+## Room allowlist (`allowed_rooms`)
+
+Restrict the bot to a fixed set of Matrix rooms. When set, the bot **only** responds in rooms whose ID appears in the list — messages from any other room are silently ignored, even if the bot is mentioned.
+
+**DMs (direct chat rooms) are exempt** from this filter, so authorized users can always reach the bot one-on-one.
+
+```
+matrix:
+  allowed_rooms:
+    - "!abc123def456:matrix.example.org"
+    - "!opsroom789:matrix.example.org"
+```
+
+Or via env var (comma-separated):
+
+```
+MATRIX_ALLOWED_ROOMS="!abc123def456:matrix.example.org,!opsroom789:matrix.example.org"
+```
+
+Behavior:
+
+- Empty / unset → no restriction (default).
+- Non-empty → room ID must be on the list. The check runs **before** any other gating (mention requirement, sender allowlist, etc.).
+- Use the room's **internal ID** (`!abc...:server`), not its alias (`#room:server`). You can find a room's internal ID in Element via Room → Settings → Advanced.
+
+See also: [admin/user slash command split](/docs/reference/slash-commands#permissions-and-adminuser-split).
+
+> [!TIP]
+>
+> **tip**
+>
+> To find a Room ID: in Element, go to the room → **Settings** → **Advanced** → the **Internal room ID** is shown there (starts with `!`).
 
 ## Commands in Matrix
 
@@ -693,83 +683,79 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['matrix'], expl
 
 ### Upgrading from a previous version with E2EE
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > If you also manually deleted `crypto.db`, see the "Deleting the crypto store" warning in the E2EE section above — there are additional steps to clear stale one-time keys from the homeserver.
->
-> If you previously used Hermes with `MATRIX_ENCRYPTION=true` and are upgrading to
-> a version that uses the new SQLite-based crypto store, the bot's encryption
-> identity has changed. Your Matrix client (Element) may cache the old device keys
-> and refuse to share encryption sessions with the bot.
->
-> **Symptoms**: The bot connects and shows "E2EE enabled" in the logs, but all
-> messages show "could not decrypt event" and the bot never responds.
->
-> **What's happening**: The old encryption state (from the previous `matrix-nio` or
-> serialization-based `mautrix` backend) is incompatible with the new SQLite crypto
-> store. The bot creates a fresh encryption identity, but your Matrix client still
-> has the old keys cached and won't share the room's encryption session with a
-> device whose keys changed. This is a Matrix security feature -- clients treat
-> changed identity keys for the same device as suspicious.
->
-> **Fix** (one-time migration):
->
-> 1. **Generate a new access token** to get a fresh device ID. The simplest way:
->
->    ```
->    curl -X POST https://your-server/_matrix/client/v3/login \
->      -H "Content-Type: application/json" \
->      -d '{
->        "type": "m.login.password",
->        "identifier": {"type": "m.id.user", "user": "@hermes:your-server.org"},
->        "password": "***",
->        "initial_device_display_name": "Hermes Agent"
->      }'
->    ```
->
->    Copy the new `access_token` and update `MATRIX_ACCESS_TOKEN` in `~/.hermes/.env`.
-> 2. **Delete old encryption state**:
->
->    ```
->    rm -f ~/.hermes/platforms/matrix/store/crypto.db
->    rm -f ~/.hermes/platforms/matrix/store/crypto_store.*
->    ```
-> 3. **Set your recovery key** (if you use cross-signing — most Element users do). Add to `~/.hermes/.env`:
->
->    ```
->    MATRIX_RECOVERY_KEY=EsT... your recovery key here
->    ```
->
->    This lets the bot self-sign with cross-signing keys on startup, so Element trusts the new device immediately. Without this, Element may see the new device as unverified and refuse to share encryption sessions. Find your recovery key in Element under **Settings** → **Security & Privacy** → **Encryption**.
-> 4. **Force your Matrix client to rotate the encryption session**. In Element,
->    open the DM room with the bot and type `/discardsession`. This forces Element
->    to create a new encryption session and share it with the bot's new device.
-> 5. **Restart the gateway**:
->
->    ```
->    hermes gateway run
->    ```
->
->    If `MATRIX_RECOVERY_KEY` is set, you should see `Matrix: cross-signing verified via recovery key` in the logs.
-> 6. **Send a new message**. The bot should decrypt and respond normally.
->
-> HDCALLOUTSTARTNOTE
 
-note
+If you previously used Hermes with `MATRIX_ENCRYPTION=true` and are upgrading to
+a version that uses the new SQLite-based crypto store, the bot's encryption
+identity has changed. Your Matrix client (Element) may cache the old device keys
+and refuse to share encryption sessions with the bot.
 
-After migration, messages sent *before* the upgrade cannot be decrypted -- the old
-encryption keys are gone. This only affects the transition; new messages work
-normally.
+**Symptoms**: The bot connects and shows "E2EE enabled" in the logs, but all
+messages show "could not decrypt event" and the bot never responds.
+
+**What's happening**: The old encryption state (from the previous `matrix-nio` or
+serialization-based `mautrix` backend) is incompatible with the new SQLite crypto
+store. The bot creates a fresh encryption identity, but your Matrix client still
+has the old keys cached and won't share the room's encryption session with a
+device whose keys changed. This is a Matrix security feature -- clients treat
+changed identity keys for the same device as suspicious.
+
+**Fix** (one-time migration):
+
+1. **Generate a new access token** to get a fresh device ID. The simplest way:
+
+   ```
+   curl -X POST https://your-server/_matrix/client/v3/login \
+     -H "Content-Type: application/json" \
+     -d '{
+       "type": "m.login.password",
+       "identifier": {"type": "m.id.user", "user": "@hermes:your-server.org"},
+       "password": "***",
+       "initial_device_display_name": "Hermes Agent"
+     }'
+   ```
+
+   Copy the new `access_token` and update `MATRIX_ACCESS_TOKEN` in `~/.hermes/.env`.
+2. **Delete old encryption state**:
+
+   ```
+   rm -f ~/.hermes/platforms/matrix/store/crypto.db
+   rm -f ~/.hermes/platforms/matrix/store/crypto_store.*
+   ```
+3. **Set your recovery key** (if you use cross-signing — most Element users do). Add to `~/.hermes/.env`:
+
+   ```
+   MATRIX_RECOVERY_KEY=EsT... your recovery key here
+   ```
+
+   This lets the bot self-sign with cross-signing keys on startup, so Element trusts the new device immediately. Without this, Element may see the new device as unverified and refuse to share encryption sessions. Find your recovery key in Element under **Settings** → **Security & Privacy** → **Encryption**.
+4. **Force your Matrix client to rotate the encryption session**. In Element,
+   open the DM room with the bot and type `/discardsession`. This forces Element
+   to create a new encryption session and share it with the bot's new device.
+5. **Restart the gateway**:
+
+   ```
+   hermes gateway run
+   ```
+
+   If `MATRIX_RECOVERY_KEY` is set, you should see `Matrix: cross-signing verified via recovery key` in the logs.
+6. **Send a new message**. The bot should decrypt and respond normally.
 
 > [!NOTE]
 >
-> ****
+> **note**
 >
-> tip
+> After migration, messages sent *before* the upgrade cannot be decrypted -- the old
+> encryption keys are gone. This only affects the transition; new messages work
+> normally.
+
+> [!TIP]
+>
+> **tip**
 >
 > **New installations are not affected.** This migration is only needed if you had
 > a working E2EE setup with a previous version of Hermes and are upgrading.
@@ -779,195 +765,193 @@ normally.
 > clients to distrust the device (they see changed identity keys as a potential
 > security breach). A new access token gets a new device ID with no stale key
 > history, so other clients trust it immediately.
->
-> ## Proxy Mode (E2EE on macOS)
->
-> The `matrix` extra is gated to Linux. On macOS or Windows, run the Matrix
-> adapter and encryption dependencies in a Linux container and forward requests
-> to the native agent. The example below uses a macOS host; the same separation
-> applies to Windows with the corresponding host address and authentication.
->
-> ### How It Works
->
-> ```
-> macOS (Host):
->   └─ hermes gateway
->        ├─ api_server adapter ← listens on 0.0.0.0:8642
->        ├─ AIAgent ← single source of truth
->        ├─ Sessions, memory, skills
->        └─ Local file access (Obsidian, projects, etc.)
->
-> Linux VM (Docker):
->   └─ hermes gateway (proxy mode)
->        ├─ Matrix adapter ← E2EE decryption/encryption
->        └─ HTTP forward → macOS:8642/v1/chat/completions
->            (no LLM API keys, no agent, no inference)
-> ```
->
-> The Docker container only handles Matrix protocol + E2EE. When a message arrives, it decrypts it and forwards the text to the host via a standard HTTP request. The host runs the agent, calls tools, generates a response, and streams it back. The container encrypts and sends the response to Matrix. All sessions are unified — CLI, Matrix, Telegram, and any other platform share the same memory and conversation history.
->
-> ### Step 1: Configure the Host (macOS)
->
-> Enable the API server so the host accepts incoming requests from the Docker container.
->
-> Add to `~/.hermes/.env`:
->
-> ```
-> API_SERVER_ENABLED=true
-> API_SERVER_KEY=your-secret-key-here
-> API_SERVER_HOST=0.0.0.0
-> ```
->
-> - `API_SERVER_HOST=0.0.0.0` binds to all interfaces so the Docker container can reach it.
-> - `API_SERVER_KEY` is required for non-loopback binding. Pick a strong random string.
-> - The API server runs on port 8642 by default (change with `API_SERVER_PORT` if needed).
->
-> Start the gateway:
->
-> ```
-> hermes gateway
-> ```
->
-> You should see the API server start alongside any other platforms you have configured. Verify it's reachable from the VM:
->
-> ```
-> # From the Linux VM
-> curl http://<mac-ip>:8642/health
-> ```
->
-> ### Step 2: Configure the Docker Container (Linux VM)
->
-> The container needs Matrix credentials and the proxy URL. It does NOT need LLM API keys.
->
-> **`docker-compose.yml`:**
->
-> ```
-> services:
->   hermes-matrix:
->     build: .
->     environment:
->       # Matrix credentials
->       MATRIX_HOMESERVER: "https://matrix.example.org"
->       MATRIX_ACCESS_TOKEN: "syt_..."
->       MATRIX_ALLOWED_USERS: "@you:matrix.example.org"
->       MATRIX_ENCRYPTION: "true"
->       MATRIX_DEVICE_ID: "HERMES_BOT"
->
->       # Proxy mode — forward to host agent
->       GATEWAY_PROXY_URL: "http://192.168.1.100:8642"
->       GATEWAY_PROXY_KEY: "your-secret-key-here"
->     volumes:
->       - ./matrix-store:/root/.hermes/platforms/matrix/store
-> ```
->
-> Use the repository's [Docker build](/docs/user-guide/docker), which includes the
-> Matrix extra on compatible Linux targets and the required native libraries.
-> Do not install dependencies into the sealed image at runtime. The container
-> needs Matrix credentials and proxy access, not inference-provider API keys.
->
-> ### Step 3: Start Both
->
-> 1. Start the host gateway first:
->
->    ```
->    hermes gateway
->    ```
-> 2. Start the Docker container:
->
->    ```
->    docker compose up -d
->    ```
-> 3. Send a message in an encrypted Matrix room. The container decrypts it, forwards it to the host, and streams the response back.
->
-> ### Configuration Reference
->
-> Proxy mode is configured on the **container side** (the thin gateway):
->
-> | Setting | Description |
-> | --- | --- |
-> | `GATEWAY_PROXY_URL` | URL of the remote Hermes API server (e.g., `http://192.168.1.100:8642`) |
-> | `GATEWAY_PROXY_KEY` | Bearer token for authentication (must match `API_SERVER_KEY` on the host) |
-> | `gateway.proxy_url` | Same as `GATEWAY_PROXY_URL` but in `config.yaml` |
->
-> The host side needs:
->
-> | Setting | Description |
-> | --- | --- |
-> | `API_SERVER_ENABLED` | Set to `true` |
-> | `API_SERVER_KEY` | Bearer token (shared with the container) |
-> | `API_SERVER_HOST` | Set to `0.0.0.0` for network access |
-> | `API_SERVER_PORT` | Port number (default: `8642`) |
->
-> ### Works for Any Platform
->
-> Proxy mode is not limited to Matrix. Any platform adapter can use it — set `GATEWAY_PROXY_URL` on any gateway instance and it will forward to the remote agent instead of running one locally. This is useful for any deployment where the platform adapter needs to run in a different environment from the agent (network isolation, E2EE requirements, resource constraints).
->
-> HDCALLOUTSTARTNOTE
 
-tip
+## Proxy Mode (E2EE on macOS)
 
-Session continuity is maintained via the `X-Hermes-Session-Id` header. The host's API server tracks sessions by this ID, so conversations persist across messages just like they would with a local agent.
+The `matrix` extra is gated to Linux. On macOS or Windows, run the Matrix
+adapter and encryption dependencies in a Linux container and forward requests
+to the native agent. The example below uses a macOS host; the same separation
+applies to Windows with the corresponding host address and authentication.
+
+### How It Works
+
+```
+macOS (Host):
+  └─ hermes gateway
+       ├─ api_server adapter ← listens on 0.0.0.0:8642
+       ├─ AIAgent ← single source of truth
+       ├─ Sessions, memory, skills
+       └─ Local file access (Obsidian, projects, etc.)
+
+Linux VM (Docker):
+  └─ hermes gateway (proxy mode)
+       ├─ Matrix adapter ← E2EE decryption/encryption
+       └─ HTTP forward → macOS:8642/v1/chat/completions
+           (no LLM API keys, no agent, no inference)
+```
+
+The Docker container only handles Matrix protocol + E2EE. When a message arrives, it decrypts it and forwards the text to the host via a standard HTTP request. The host runs the agent, calls tools, generates a response, and streams it back. The container encrypts and sends the response to Matrix. All sessions are unified — CLI, Matrix, Telegram, and any other platform share the same memory and conversation history.
+
+### Step 1: Configure the Host (macOS)
+
+Enable the API server so the host accepts incoming requests from the Docker container.
+
+Add to `~/.hermes/.env`:
+
+```
+API_SERVER_ENABLED=true
+API_SERVER_KEY=your-secret-key-here
+API_SERVER_HOST=0.0.0.0
+```
+
+- `API_SERVER_HOST=0.0.0.0` binds to all interfaces so the Docker container can reach it.
+- `API_SERVER_KEY` is required for non-loopback binding. Pick a strong random string.
+- The API server runs on port 8642 by default (change with `API_SERVER_PORT` if needed).
+
+Start the gateway:
+
+```
+hermes gateway
+```
+
+You should see the API server start alongside any other platforms you have configured. Verify it's reachable from the VM:
+
+```
+# From the Linux VM
+curl http://<mac-ip>:8642/health
+```
+
+### Step 2: Configure the Docker Container (Linux VM)
+
+The container needs Matrix credentials and the proxy URL. It does NOT need LLM API keys.
+
+**`docker-compose.yml`:**
+
+```
+services:
+  hermes-matrix:
+    build: .
+    environment:
+      # Matrix credentials
+      MATRIX_HOMESERVER: "https://matrix.example.org"
+      MATRIX_ACCESS_TOKEN: "syt_..."
+      MATRIX_ALLOWED_USERS: "@you:matrix.example.org"
+      MATRIX_ENCRYPTION: "true"
+      MATRIX_DEVICE_ID: "HERMES_BOT"
+
+      # Proxy mode — forward to host agent
+      GATEWAY_PROXY_URL: "http://192.168.1.100:8642"
+      GATEWAY_PROXY_KEY: "your-secret-key-here"
+    volumes:
+      - ./matrix-store:/root/.hermes/platforms/matrix/store
+```
+
+Use the repository's [Docker build](/docs/user-guide/docker), which includes the
+Matrix extra on compatible Linux targets and the required native libraries.
+Do not install dependencies into the sealed image at runtime. The container
+needs Matrix credentials and proxy access, not inference-provider API keys.
+
+### Step 3: Start Both
+
+1. Start the host gateway first:
+
+   ```
+   hermes gateway
+   ```
+2. Start the Docker container:
+
+   ```
+   docker compose up -d
+   ```
+3. Send a message in an encrypted Matrix room. The container decrypts it, forwards it to the host, and streams the response back.
+
+### Configuration Reference
+
+Proxy mode is configured on the **container side** (the thin gateway):
+
+| Setting | Description |
+| --- | --- |
+| `GATEWAY_PROXY_URL` | URL of the remote Hermes API server (e.g., `http://192.168.1.100:8642`) |
+| `GATEWAY_PROXY_KEY` | Bearer token for authentication (must match `API_SERVER_KEY` on the host) |
+| `gateway.proxy_url` | Same as `GATEWAY_PROXY_URL` but in `config.yaml` |
+
+The host side needs:
+
+| Setting | Description |
+| --- | --- |
+| `API_SERVER_ENABLED` | Set to `true` |
+| `API_SERVER_KEY` | Bearer token (shared with the container) |
+| `API_SERVER_HOST` | Set to `0.0.0.0` for network access |
+| `API_SERVER_PORT` | Port number (default: `8642`) |
+
+### Works for Any Platform
+
+Proxy mode is not limited to Matrix. Any platform adapter can use it — set `GATEWAY_PROXY_URL` on any gateway instance and it will forward to the remote agent instead of running one locally. This is useful for any deployment where the platform adapter needs to run in a different environment from the agent (network isolation, E2EE requirements, resource constraints).
+
+> [!TIP]
+>
+> **tip**
+>
+> Session continuity is maintained via the `X-Hermes-Session-Id` header. The host's API server tracks sessions by this ID, so conversations persist across messages just like they would with a local agent.
 
 > [!NOTE]
 >
-> ****
->
-> note
+> **note**
 >
 > **Limitations (v1):** Tool progress messages from the remote agent are not relayed back — the user sees the streamed final response only, not individual tool calls. Dangerous command approval prompts are handled on the host side, not relayed to the Matrix user. These can be addressed in future updates.
->
-> ### Bot connects and sends, but ignores inbound messages
->
-> **Cause**: Matrix event handlers only fire when sync payloads are dispatched through
-> mautrix's `handle_sync()` machinery. A raw `client.sync()` poll that never calls
-> `handle_sync()` can leave the adapter connected (send works) while inbound
-> messages never reach `_on_room_message`.
->
-> **Fix**: Hermes uses an explicit sync loop that calls `client.handle_sync()` on
-> both the initial sync and every incremental sync response. This matches the
-> diagnosis in upstream issue #7914 and closed PR #37807, but keeps Hermes's own
-> background maintenance tasks (joined-room tracking, invite handling, E2EE key
-> share) instead of delegating the full lifecycle to `client.start()`. If inbound
-> messages still fail after a gateway restart, verify handlers are registered before
-> the first sync and check logs for `sync event dispatch error`.
->
-> ### Sync issues / bot falls behind
->
-> **Cause**: Long-running tool executions can delay the sync loop, or the homeserver is slow.
->
-> **Fix**: The sync loop automatically retries every 5 seconds on error. Check the Hermes logs for sync-related warnings. If the bot consistently falls behind, ensure your homeserver has adequate resources.
->
-> ### Bot is offline
->
-> **Cause**: The Hermes gateway isn't running, or it failed to connect.
->
-> **Fix**: Check that `hermes gateway` is running. Look at the terminal output for error messages. Common issues: wrong homeserver URL, expired access token, homeserver unreachable.
->
-> ### "User not allowed" / Bot ignores you
->
-> **Cause**: Your User ID isn't in `MATRIX_ALLOWED_USERS`.
->
-> **Fix**: Add your User ID to `MATRIX_ALLOWED_USERS` in `~/.hermes/.env` and restart the gateway. Use the full `@user:server` format.
->
-> ### Bot ignores an entire room
->
-> **Cause**: `MATRIX_ALLOWED_ROOMS` is set and the current room ID is not listed, or the room requires a mention and the message did not mention the bot.
->
-> **Fix**: Add the room ID to `MATRIX_ALLOWED_ROOMS`, or remove the room allowlist if this is a personal deployment. To find a Room ID in Element, open room settings and check **Advanced**.
->
-> ### Bridge messages loop or echo
->
-> **Cause**: A bridge/appservice puppet is relaying bot output back as a new user message, or a bridge uses non-standard ghost user IDs.
->
-> **Fix**: Keep bridge ghosts out of `MATRIX_ALLOWED_USERS`, add a matching `MATRIX_IGNORE_USER_PATTERNS` entry, and leave `MATRIX_PROCESS_NOTICES=false` unless notices are part of a trusted workflow.
->
-> ## Security
->
-> HDCALLOUTSTARTNOTE
 
-warning
+### Bot connects and sends, but ignores inbound messages
 
-Always set `MATRIX_ALLOWED_USERS` and, for shared/private deployments, `MATRIX_ALLOWED_ROOMS`. Without them, anyone who can message the bot in a joined room may trigger the agent. Only authorize people and rooms you trust — authorized users have full access to the agent's capabilities, including tool use and system access.
+**Cause**: Matrix event handlers only fire when sync payloads are dispatched through
+mautrix's `handle_sync()` machinery. A raw `client.sync()` poll that never calls
+`handle_sync()` can leave the adapter connected (send works) while inbound
+messages never reach `_on_room_message`.
+
+**Fix**: Hermes uses an explicit sync loop that calls `client.handle_sync()` on
+both the initial sync and every incremental sync response. This matches the
+diagnosis in upstream issue #7914 and closed PR #37807, but keeps Hermes's own
+background maintenance tasks (joined-room tracking, invite handling, E2EE key
+share) instead of delegating the full lifecycle to `client.start()`. If inbound
+messages still fail after a gateway restart, verify handlers are registered before
+the first sync and check logs for `sync event dispatch error`.
+
+### Sync issues / bot falls behind
+
+**Cause**: Long-running tool executions can delay the sync loop, or the homeserver is slow.
+
+**Fix**: The sync loop automatically retries every 5 seconds on error. Check the Hermes logs for sync-related warnings. If the bot consistently falls behind, ensure your homeserver has adequate resources.
+
+### Bot is offline
+
+**Cause**: The Hermes gateway isn't running, or it failed to connect.
+
+**Fix**: Check that `hermes gateway` is running. Look at the terminal output for error messages. Common issues: wrong homeserver URL, expired access token, homeserver unreachable.
+
+### "User not allowed" / Bot ignores you
+
+**Cause**: Your User ID isn't in `MATRIX_ALLOWED_USERS`.
+
+**Fix**: Add your User ID to `MATRIX_ALLOWED_USERS` in `~/.hermes/.env` and restart the gateway. Use the full `@user:server` format.
+
+### Bot ignores an entire room
+
+**Cause**: `MATRIX_ALLOWED_ROOMS` is set and the current room ID is not listed, or the room requires a mention and the message did not mention the bot.
+
+**Fix**: Add the room ID to `MATRIX_ALLOWED_ROOMS`, or remove the room allowlist if this is a personal deployment. To find a Room ID in Element, open room settings and check **Advanced**.
+
+### Bridge messages loop or echo
+
+**Cause**: A bridge/appservice puppet is relaying bot output back as a new user message, or a bridge uses non-standard ghost user IDs.
+
+**Fix**: Keep bridge ghosts out of `MATRIX_ALLOWED_USERS`, add a matching `MATRIX_IGNORE_USER_PATTERNS` entry, and leave `MATRIX_PROCESS_NOTICES=false` unless notices are part of a trusted workflow.
+
+## Security
+
+> [!WARNING]
+>
+> **warning**
+>
+> Always set `MATRIX_ALLOWED_USERS` and, for shared/private deployments, `MATRIX_ALLOWED_ROOMS`. Without them, anyone who can message the bot in a joined room may trigger the agent. Only authorize people and rooms you trust — authorized users have full access to the agent's capabilities, including tool use and system access.
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
 

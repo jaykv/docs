@@ -123,16 +123,14 @@ Because `hermes send` reuses your Hermes config, the same script works on
 any host where Hermes is installed — no need to export bot tokens into
 each machine's environment manually.
 
-> [!NOTE]
+> [!TIP]
 >
+> **Don't alert the gateway about itself**
 >
-
-Don't alert the gateway about itself
-
-For watchdogs that might fire when the gateway itself is struggling (OOM
-alerts, disk-full alerts), keep using a minimal `curl` call instead of
-`hermes send`. If the Python interpreter can't load because the box is
-thrashing, you still want that alert to go out.
+> For watchdogs that might fire when the gateway itself is struggling (OOM
+> alerts, disk-full alerts), keep using a minimal `curl` call instead of
+> `hermes send`. If the Python interpreter can't load because the box is
+> thrashing, you still want that alert to go out.
 
 ### CI / CD: Build and Test Results
 

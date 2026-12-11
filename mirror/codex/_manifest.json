@@ -2286,7 +2286,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs",
       "converted_from_html": true,
-      "converter": 6,
+      "converter": 7,
       "sha256": "7495fb8430ffd06a9430ac50ce6cb620396980cbbcca77f089709234dd810607"
     },
     {
@@ -2299,7 +2299,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/changelog",
       "converted_from_html": true,
-      "converter": 6,
+      "converter": 7,
       "sha256": "43903ddbd30bbe552cb073810c6aa1d1254ccba024a9d75842bb35e4a10f0986"
     },
     {
@@ -2347,7 +2347,7 @@
       ],
       "source": "https://learn.chatgpt.com/use-cases/all",
       "converted_from_html": true,
-      "converter": 6,
+      "converter": 7,
       "tab": "Use cases",
       "sha256": "7122a6aa4042c2d269c1bb3271dd1a0102c88292715b62d7026855120c43569c"
     },

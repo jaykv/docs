@@ -23,11 +23,9 @@ Modify or debug s6 services in the Hermes Docker image.
 
 > [!NOTE]
 >
+> **info**
 >
-
-info
-
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+> The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
 # Hermes s6-overlay Container Supervision
 

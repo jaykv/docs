@@ -21,11 +21,9 @@ Cron jobs can:
 
 All of this is available to Hermes itself through the `cronjob_manage` tool, so you can create, pause, edit, and remove jobs by asking in plain language — no CLI required.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > **Which model does a cron job run on?** Resolution at fire time is: per-job pin → `cron.model` in `config.yaml` → the main agent model from `hermes model`.
 >
@@ -36,189 +34,187 @@ All of this is available to Hermes itself through the `cronjob_manage` tool, so 
 > Whichever provider a job resolves to, its provider-specific request settings (e.g. `request_overrides` such as `extra_body`/`extra_headers` for custom providers) carry into the scheduled run just like an interactive session.
 >
 > `hermes setup --portal` is the lowest-friction option for unattended runs since OAuth refresh is automatic. See [Nous Portal](/docs/integrations/nous-portal).
+
+> [!TIP]
 >
-> HDCALLOUTSTARTNOTE
+> **tip**
+>
+> **Per-job reasoning effort.** A job can pin its own thinking level, independent of the model pin: one of `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra`. When set, it overrides both the global `agent.reasoning_effort` and per-model `agent.reasoning_overrides` for that job's runs (`none` disables thinking). Set it via `hermes cron create/edit --reasoning-effort high`; pass an empty string on edit to clear the pin and follow config again. (It is deliberately not exposed on the agent's `cronjob_manage` tool — model configuration stays a user decision.) Levels a model doesn't support are clamped or omitted by the provider at request time — pinning `xhigh` on a model that caps at `high` runs at `high`. The pin has no effect on `no_agent` jobs (there is no LLM call to tune). Use it to run heavy scheduled analyses at `high` while cheap recurring jobs run at `minimal`, without touching your global default.
 
-tip
+> [!WARNING]
+>
+> **warning**
+>
+> Cron-run sessions cannot recursively create more cron jobs. Hermes disables cron management tools inside cron executions to prevent runaway scheduling loops.
 
-**Per-job reasoning effort.** A job can pin its own thinking level, independent of the model pin: one of `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra`. When set, it overrides both the global `agent.reasoning_effort` and per-model `agent.reasoning_overrides` for that job's runs (`none` disables thinking). Set it via `hermes cron create/edit --reasoning-effort high`; pass an empty string on edit to clear the pin and follow config again. (It is deliberately not exposed on the agent's `cronjob_manage` tool — model configuration stays a user decision.) Levels a model doesn't support are clamped or omitted by the provider at request time — pinning `xhigh` on a model that caps at `high` runs at `high`. The pin has no effect on `no_agent` jobs (there is no LLM call to tune). Use it to run heavy scheduled analyses at `high` while cheap recurring jobs run at `minimal`, without touching your global default.
+## Admission recovery
+
+Agent-backed runs retain their fire identity until output and a durable delivery handoff are recorded.
+The scheduler reconciles unfinished receipts on each tick, including after an owner restart. A known
+terminal result is handed to the delivery queue without running the agent again; duplicate handoffs
+and bookkeeping use the original fire identity. Delivery interrupted after a send claim stays
+unknown and is not retried automatically.
+
+An interrupted execution or a prepared fire that cannot be found stays paused for operator review.
+Recovery never creates another admission for it. Paused jobs are not automatically resumed, even
+when their completed result is recovered. `hermes cron run` exits nonzero for a known synchronous
+execution failure; background dispatch is not a terminal success/failure verdict.
+
+## Creating scheduled tasks
+
+### In chat with `/cron`
+
+```
+/cron add "in 30m" "Remind me to check the build"
+/cron add "every 2h" "Check server status"
+/cron add "every 1h" "Summarize new feed items" --skill blogwatcher
+/cron add "every 1h" "Use both skills and combine the result" --skill blogwatcher --skill maps
+```
+
+### From the standalone CLI
+
+```
+hermes cron create "every 2h" "Check server status"
+hermes cron create "every 1h" "Summarize new feed items" --skill blogwatcher
+hermes cron create "every 1h" "Use both skills and combine the result" \
+  --skill blogwatcher \
+  --skill maps \
+  --name "Skill combo"
+```
+
+### Through natural conversation
+
+Ask Hermes normally:
+
+```
+Every morning at 9am, check Hacker News for AI news and send me a summary on Telegram.
+```
+
+Hermes will use the unified `cronjob_manage` tool internally.
+
+## Pre-dispatch configuration validation
+
+Before constructing any agent machinery for a scheduled run, the scheduler
+validates that the job's configuration can actually produce a successful run:
+
+- the provider API key resolves (skipped for an unpinned job when a
+  `fallback_providers` chain is configured, since the fallback path may rescue a
+  missing primary key; a pinned job does not use that chain, so it is always
+  checked),
+- attached skills are ready (no missing required environment variables,
+  commands, or credential files),
+- delivery platform targets are known and have gateway credentials configured
+  (`local`/`origin` targets are never checked),
+- every MCP server the job names in its own `enabled_toolsets` resolved to at
+  least one tool for this agent. A server that connected earlier in this
+  gateway and is only reconnecting after a network blip (router reboot, DNS
+  failure) does **not** block: the job runs with the tools that did resolve and
+  the gateway log notes which servers were skipped (once per outage). A server
+  that never connected for this agent (wrong URL or credentials, or a server
+  another agent owns under a multiplexer), or one parked on a permanent error
+  such as revoked credentials, blocks the run.
+
+When validation fails, the job's `last_status` becomes `blocked_config`, ONE
+alert is delivered (it is not repeated every tick), and **no LLM call is
+made** — a misconfigured job never spends tokens. The next healthy run clears
+the blocked state so a future configuration break alerts again.
+
+A missing-credential verdict names the agent and `HERMES_HOME` the scheduler
+read, e.g. `provider credential missing: No Codex credentials stored … [profile 'default', HERMES_HOME /opt/data]`. When an interactive session with "the same"
+credential works, compare that path with the shell's `HERMES_HOME`: a gateway
+started without the shell's environment (Docker `HOME` vs `HERMES_HOME`, a
+service unit) or a multiplexed satellite agent reads a different `auth.json`
+and `.env` than the shell does.
+
+To disable the validation and restore the old behavior (the run proceeds and
+fails during execution):
+
+```
+cron:
+  preflight: false
+```
+
+Or: `hermes config set cron.preflight false`
+
+## Moving unpinned jobs to a new global default
+
+An unpinned job follows the main agent model, so `hermes model` moves your cron fleet with it.
+When you want a job to *stay* on a model:
+
+```
+hermes cron edit <job_id> --pin                                   # lock the current main model onto one job
+hermes cron edit <job_id> --provider <provider> --model <model>   # pin an explicit model
+hermes cron edit <job_id> --unpin                                 # follow the main model again
+hermes config set cron.model <model>                              # every unpinned job, without touching chat
+```
+
+`hermes cron list` and the `cronjob_manage` tool report `pinned` per job.
+
+## Skill-backed cron jobs
+
+A cron job can load one or more skills before it runs the prompt. Each skill loads exactly as it does from `/skill-name` in a chat session, including the `[Skill config ...]` block with its resolved `metadata.hermes.config` values from `config.yaml`.
+
+### Single skill
+
+```
+cronjob(
+    action="create",
+    skill="blogwatcher",
+    prompt="Check the configured feeds and summarize anything new.",
+    schedule="0 9 * * *",
+    name="Morning feeds",
+)
+```
+
+### Multiple skills
+
+Skills are loaded in order. The prompt becomes the task instruction layered on top of those skills.
+
+```
+cronjob(
+    action="create",
+    skills=["blogwatcher", "maps"],
+    prompt="Look for new local events and interesting nearby places, then combine them into one short brief.",
+    schedule="every 6h",
+    name="Local brief",
+)
+```
+
+This is useful when you want a scheduled agent to inherit reusable workflows without stuffing the full skill text into the cron prompt itself.
+
+## Running a job inside a project directory
+
+Cron jobs default to running detached from any repo — no `AGENTS.md`, `CLAUDE.md`, or `.cursorrules` is loaded, and the terminal / file / code-exec tools run from whatever working directory the gateway started in. Pass `--workdir` (CLI) or `workdir=` (tool call) to change that:
+
+```
+# Standalone CLI (schedule and prompt are positional)
+hermes cron create "every 1d at 09:00" \
+  "Audit open PRs, summarize CI health, and post to #eng" \
+  --workdir /home/me/projects/acme
+```
+
+```
+# From a chat, via the cronjob tool
+cronjob(
+    action="create",
+    schedule="every 1d at 09:00",
+    workdir="/home/me/projects/acme",
+    prompt="Audit open PRs, summarize CI health, and post to #eng",
+)
+```
+
+When `workdir` is set:
+
+- `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` from that directory are injected into the system prompt (same discovery order as the interactive CLI)
+- `terminal`, `read_file`, `write_file`, `patch`, `search_files`, and `execute_code` all use that directory as their working directory
+- The path must be an absolute directory that exists — relative paths and missing directories are rejected at create / update time
+- Pass `--workdir ""` (or `workdir=""` via the tool) on edit to clear it and restore the old behaviour
 
 > [!NOTE]
 >
-> ****
+> **Isolation**
 >
-> warning
->
-> Cron-run sessions cannot recursively create more cron jobs. Hermes disables cron management tools inside cron executions to prevent runaway scheduling loops.
->
-> ## Admission recovery
->
-> Agent-backed runs retain their fire identity until output and a durable delivery handoff are recorded.
-> The scheduler reconciles unfinished receipts on each tick, including after an owner restart. A known
-> terminal result is handed to the delivery queue without running the agent again; duplicate handoffs
-> and bookkeeping use the original fire identity. Delivery interrupted after a send claim stays
-> unknown and is not retried automatically.
->
-> An interrupted execution or a prepared fire that cannot be found stays paused for operator review.
-> Recovery never creates another admission for it. Paused jobs are not automatically resumed, even
-> when their completed result is recovered. `hermes cron run` exits nonzero for a known synchronous
-> execution failure; background dispatch is not a terminal success/failure verdict.
->
-> ## Creating scheduled tasks
->
-> ### In chat with `/cron`
->
-> ```
-> /cron add "in 30m" "Remind me to check the build"
-> /cron add "every 2h" "Check server status"
-> /cron add "every 1h" "Summarize new feed items" --skill blogwatcher
-> /cron add "every 1h" "Use both skills and combine the result" --skill blogwatcher --skill maps
-> ```
->
-> ### From the standalone CLI
->
-> ```
-> hermes cron create "every 2h" "Check server status"
-> hermes cron create "every 1h" "Summarize new feed items" --skill blogwatcher
-> hermes cron create "every 1h" "Use both skills and combine the result" \
->   --skill blogwatcher \
->   --skill maps \
->   --name "Skill combo"
-> ```
->
-> ### Through natural conversation
->
-> Ask Hermes normally:
->
-> ```
-> Every morning at 9am, check Hacker News for AI news and send me a summary on Telegram.
-> ```
->
-> Hermes will use the unified `cronjob_manage` tool internally.
->
-> ## Pre-dispatch configuration validation
->
-> Before constructing any agent machinery for a scheduled run, the scheduler
-> validates that the job's configuration can actually produce a successful run:
->
-> - the provider API key resolves (skipped for an unpinned job when a
->   `fallback_providers` chain is configured, since the fallback path may rescue a
->   missing primary key; a pinned job does not use that chain, so it is always
->   checked),
-> - attached skills are ready (no missing required environment variables,
->   commands, or credential files),
-> - delivery platform targets are known and have gateway credentials configured
->   (`local`/`origin` targets are never checked),
-> - every MCP server the job names in its own `enabled_toolsets` resolved to at
->   least one tool for this agent. A server that connected earlier in this
->   gateway and is only reconnecting after a network blip (router reboot, DNS
->   failure) does **not** block: the job runs with the tools that did resolve and
->   the gateway log notes which servers were skipped (once per outage). A server
->   that never connected for this agent (wrong URL or credentials, or a server
->   another agent owns under a multiplexer), or one parked on a permanent error
->   such as revoked credentials, blocks the run.
->
-> When validation fails, the job's `last_status` becomes `blocked_config`, ONE
-> alert is delivered (it is not repeated every tick), and **no LLM call is
-> made** — a misconfigured job never spends tokens. The next healthy run clears
-> the blocked state so a future configuration break alerts again.
->
-> A missing-credential verdict names the agent and `HERMES_HOME` the scheduler
-> read, e.g. `provider credential missing: No Codex credentials stored … [profile 'default', HERMES_HOME /opt/data]`. When an interactive session with "the same"
-> credential works, compare that path with the shell's `HERMES_HOME`: a gateway
-> started without the shell's environment (Docker `HOME` vs `HERMES_HOME`, a
-> service unit) or a multiplexed satellite agent reads a different `auth.json`
-> and `.env` than the shell does.
->
-> To disable the validation and restore the old behavior (the run proceeds and
-> fails during execution):
->
-> ```
-> cron:
->   preflight: false
-> ```
->
-> Or: `hermes config set cron.preflight false`
->
-> ## Moving unpinned jobs to a new global default
->
-> An unpinned job follows the main agent model, so `hermes model` moves your cron fleet with it.
-> When you want a job to *stay* on a model:
->
-> ```
-> hermes cron edit <job_id> --pin                                   # lock the current main model onto one job
-> hermes cron edit <job_id> --provider <provider> --model <model>   # pin an explicit model
-> hermes cron edit <job_id> --unpin                                 # follow the main model again
-> hermes config set cron.model <model>                              # every unpinned job, without touching chat
-> ```
->
-> `hermes cron list` and the `cronjob_manage` tool report `pinned` per job.
->
-> ## Skill-backed cron jobs
->
-> A cron job can load one or more skills before it runs the prompt. Each skill loads exactly as it does from `/skill-name` in a chat session, including the `[Skill config ...]` block with its resolved `metadata.hermes.config` values from `config.yaml`.
->
-> ### Single skill
->
-> ```
-> cronjob(
->     action="create",
->     skill="blogwatcher",
->     prompt="Check the configured feeds and summarize anything new.",
->     schedule="0 9 * * *",
->     name="Morning feeds",
-> )
-> ```
->
-> ### Multiple skills
->
-> Skills are loaded in order. The prompt becomes the task instruction layered on top of those skills.
->
-> ```
-> cronjob(
->     action="create",
->     skills=["blogwatcher", "maps"],
->     prompt="Look for new local events and interesting nearby places, then combine them into one short brief.",
->     schedule="every 6h",
->     name="Local brief",
-> )
-> ```
->
-> This is useful when you want a scheduled agent to inherit reusable workflows without stuffing the full skill text into the cron prompt itself.
->
-> ## Running a job inside a project directory
->
-> Cron jobs default to running detached from any repo — no `AGENTS.md`, `CLAUDE.md`, or `.cursorrules` is loaded, and the terminal / file / code-exec tools run from whatever working directory the gateway started in. Pass `--workdir` (CLI) or `workdir=` (tool call) to change that:
->
-> ```
-> # Standalone CLI (schedule and prompt are positional)
-> hermes cron create "every 1d at 09:00" \
->   "Audit open PRs, summarize CI health, and post to #eng" \
->   --workdir /home/me/projects/acme
-> ```
->
-> ```
-> # From a chat, via the cronjob tool
-> cronjob(
->     action="create",
->     schedule="every 1d at 09:00",
->     workdir="/home/me/projects/acme",
->     prompt="Audit open PRs, summarize CI health, and post to #eng",
-> )
-> ```
->
-> When `workdir` is set:
->
-> - `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` from that directory are injected into the system prompt (same discovery order as the interactive CLI)
-> - `terminal`, `read_file`, `write_file`, `patch`, `search_files`, and `execute_code` all use that directory as their working directory
-> - The path must be an absolute directory that exists — relative paths and missing directories are rejected at create / update time
-> - Pass `--workdir ""` (or `workdir=""` via the tool) on edit to clear it and restore the old behaviour
->
-> HDCALLOUTSTARTNOTE
-
-Isolation
-
-Each agent run binds its `workdir` to that run's unique task identity. Workdir jobs therefore use the normal parallel pool without mutating process-global terminal state or leaking paths between concurrent runs. Set `cron.max_parallel_jobs` if you want to limit total cron concurrency.
+> Each agent run binds its `workdir` to that run's unique task identity. Workdir jobs therefore use the normal parallel pool without mutating process-global terminal state or leaking paths between concurrent runs. Set `cron.max_parallel_jobs` if you want to limit total cron concurrency.
 
 ## Per-job timezone
 
@@ -268,774 +264,772 @@ hermes cron edit market-open --grace-minutes 180  # run up to 3h late
 
 You do not need to delete and recreate jobs just to change them.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Job reference
+> **Job reference**
 >
 > The `<job_id>` placeholder below (and in [Lifecycle actions](#lifecycle-actions)) also accepts the job's name (case-insensitive) — handy when you remember `morning-digest` but not the hex ID. An exact job ID takes precedence over name matches; if the reference is not an ID and a name matches more than one job, the command refuses and prints the candidate IDs so you can disambiguate.
->
-> ### Chat
->
-> ```
-> /cron edit <job_id> --schedule "every 4h"
-> /cron edit <job_id> --prompt "Use the revised task"
-> /cron edit <job_id> --skill blogwatcher --skill maps
-> /cron edit <job_id> --remove-skill blogwatcher
-> /cron edit <job_id> --clear-skills
-> ```
->
-> ### Standalone CLI
->
-> ```
-> hermes cron edit <job_id> --schedule "every 4h"
-> hermes cron edit <job_id> --prompt "Use the revised task"
-> hermes cron edit <job_id> --skill blogwatcher --skill maps
-> hermes cron edit <job_id> --add-skill maps
-> hermes cron edit <job_id> --remove-skill blogwatcher
-> hermes cron edit <job_id> --clear-skills
-> ```
->
-> Notes:
->
-> - repeated `--skill` replaces the job's attached skill list
-> - `--add-skill` appends to the existing list without replacing it
-> - `--remove-skill` removes specific attached skills
-> - `--clear-skills` removes all attached skills
->
-> ## Lifecycle actions
->
-> Cron jobs now have a fuller lifecycle than just create/remove.
->
-> ### Chat
->
-> ```
-> /cron list
-> /cron pause <job_id>
-> /cron resume <job_id>
-> /cron run <job_id>
-> /cron remove <job_id>
-> ```
->
-> ### Standalone CLI
->
-> ```
-> hermes cron list
-> hermes cron pause <job_id_or_name>
-> hermes cron resume <job_id_or_name>
-> hermes cron run <job_id_or_name>
-> hermes cron cancel <job_id_or_name>
-> hermes cron remove <job_id_or_name>
-> hermes cron edit <job_id_or_name> [...flags]
-> hermes cron status
-> hermes cron tick
-> ```
->
-> What they do:
->
-> - `pause` — keep the job but stop scheduling it
-> - `resume` — re-enable the job. A recurring job whose slot came due while it was paused keeps that slot due, so the next tick fires one catch-up run (or logs the skip when `cron.catch_up_missed: false`) instead of silently jumping to the next occurrence; otherwise the next future run is computed
-> - `run` — trigger the job on the next scheduler tick. A manual run is an extra fire: the scheduled run still happens and the `repeat` count is not spent, so test-firing an `in 30m` reminder keeps the real one (a run once the slot is already due is that scheduled run)
-> - `cancel` — stop the job's **current** run (see [Stopping a run in flight](#stopping-a-run-in-flight-hermes-cron-cancel))
-> - `remove` — delete it entirely
-> - `edit` — modify schedule, prompt, delivery, etc.
-> - `tick` — run one scheduler pass and exit (for a system crontab or other external
->   scheduler). **The gateway must be running:** agent jobs execute inside the gateway, and a
->   tick never starts one. With no gateway up, agent jobs are skipped with a logged reason
->   (`hermes cron list` shows it) and fire on the next tick after `hermes gateway start`; their
->   schedule is not advanced or penalised. `no_agent` script jobs still run from a bare tick.
->
-> **Name-based lookup.** The mutating verbs (`pause`, `resume`, `run`, `cancel`, `remove`, `edit`) plus the agent's `cronjob_manage` tool now accept a job **name** (case-insensitive) in place of the hex ID. The agent and CLI both prefer an exact ID match if one exists; ambiguous name matches (multiple jobs sharing the same name) are refused with the full list of candidate IDs so you can pick one explicitly. Names are not unique, so this guard is load-bearing — it prevents silently mutating the wrong job when two share a name.
->
-> ### Pausing everything: `hermes pause`
->
-> `hermes pause [--reason ...]` is the global emergency stop (`hermes resume` lifts it). While it is engaged no scheduled cron fire starts, whichever door it arrives through: the built-in ticker skips its dispatch, the managed-cron (hosted scheduler) fire webhook answers `503` with `Retry-After: 60` so the scheduler redelivers the fire after you resume, and the [misfire catch-up](#misfire-catch-up) sweep stays idle instead of force-firing everything that was held back. Runs already in flight are never killed, and nothing is lost: due work catches up on the first tick or sweep after `hermes resume`. Explicit manual runs (`hermes cron run`, the dashboard's Trigger button) are an operator override and still execute while paused.
->
-> ### Stopping a run in flight: `hermes cron cancel`
->
-> `pause` only suppresses future fires — a run that is already executing keeps going until it
-> finishes or hits a timeout. When a run is wedged (a script blocked on network I/O, an agent
-> turn that will not end), stop just that run:
->
-> ```
-> hermes cron cancel <job_id_or_name>
-> hermes cron cancel <job_id_or_name> --reason "wedged on the staging API"
-> ```
->
-> The schedule is untouched: the job stays enabled and its next fire happens as planned. What
-> changes is the current run.
->
-> - **Script jobs** (`--script`, including [no-agent mode](#no-agent-mode-script-only-jobs)) get the
->   whole process tree terminated — `SIGTERM` to the script's process group, escalating to
->   `SIGKILL` after a grace period, and backgrounded grandchildren included. This is the same
->   teardown a script timeout already performs, so nothing new is left running behind the job.
-> - **Agent jobs** have the in-flight turn interrupted at its next checkpoint.
->
-> The cancel is a *request*, not a kill: it is recorded against that run's execution id and picked
-> up at the run's next cancel check (well under a second for a script). The run then books a
-> `cancelled` row with its reason, so `hermes cron runs <job_id>` shows why it stopped instead of an
-> unexplained timeout or a bare failure. A cancelled run sends no failure notice and does not count
-> toward the job's failure streak. The same stop is available as `POST /api/cron/jobs/{id}/cancel`,
-> as the agent's `cronjob_manage` action `cancel`, and in the Desktop: a job with a run in flight
-> shows **Stop** in its header (it reads **Stopping…** until the run has booked its `cancelled`
-> row, then a *Run cancelled* toast confirms it).
->
-> **Removing a job stops its live run.** `hermes cron remove` (and the dashboard/Desktop delete or
-> the agent's `remove` action) cancels a run that is in flight, booked `cancelled` with the reason
-> "job removed while running", instead of letting it keep spending tokens on a result nothing
-> will keep.
->
-> Cancelling a job with nothing running is a safe no-op that says so, and a cancel that arrives
-> after the run has already finished changes nothing. A cancel cannot undo side effects the run
-> already performed — it stops the run, it does not roll it back.
->
-> ### Creating a job paused (safe canary)
->
-> Create a canary without a create-then-pause scheduling race:
->
-> ```
-> hermes cron create "every 1h" "Post the digest" --paused --paused-reason "Awaiting review"
-> hermes cron resume <job_id>
-> ```
->
-> `--paused` stores `enabled: false`, `state: paused`, `next_run_at: null`, a pause
-> timestamp and an auditable reason in the first locked write, without registering a
-> trigger. Omit the reason to store "Created paused; awaiting operator approval."
-> Omit `--paused` to retain normal enabled creation. `--paused-reason` requires
-> `--paused`; invalid values are rejected before persistence.
->
-> The same `paused` boolean and optional `paused_reason` string are accepted by
-> `cron.jobs.create_job`, the cron management tool's `create` action, the gateway
-> `POST /api/jobs`, and the dashboard `POST /api/cron/jobs`. Resume schedules the next
-> future run. Pausing prevents automatic fires, not operator overrides: existing
-> explicit **Run now** / force-run behavior remains available and can resume and run
-> the job. It is not a security boundary against an operator who can run jobs.
->
-> ## Agent-managed scheduling (cron jobs that manage cron jobs)
->
-> By default, agents launched *by* the scheduler cannot use the `cronjob_manage` tool —
-> a scheduled job cannot create, edit, or remove other jobs. Opt in via
-> `config.yaml`:
->
-> ```
-> cron:
->   allow_agent_scheduling: true   # default: false
-> ```
->
-> When enabled, a scheduled agent can manage the cron table like any chat
-> session: schedule follow-up one-shots from within scheduled work, tune its own
-> cadence, or run a "cron librarian" job that reconciles the whole table
-> (list, then update/remove/create as needed). Two properties keep this sane:
->
-> - **One flat, user-owned table.** Jobs created from a cron run land in the
->   same `jobs.json` as every other job with no special ownership — you can
->   list, edit, or remove them exactly as if you had created them yourself.
-> - **No dangling delivery.** A cron run is ephemeral, so `deliver: origin`
->   from inside one is resolved **at create time** to the creating job's own
->   concrete target (`platform:chat_id[:thread_id]`, or `local` if the creating
->   job delivers nowhere). A job created by a scheduled agent can never point
->   its output at a session that no longer exists. Explicit targets
->   (`local`, `all`, `telegram:<chat_id>`) are honored verbatim.
-> - **A job may remove itself and still report.** The "watch for X, tell me
->   once, then stop" pattern — a recurring job whose run calls
->   `cronjob(action="remove", job_id=<its own id>)` and then answers — delivers
->   that final response and records the run as `completed`; the job record and
->   its `cron/output/<job_id>/` directory are gone afterwards and the final run
->   is not written there. Deleting the record from *outside* the run (another
->   process, or a replacement job reusing the id) still discards the stale
->   run's output, as before.
->
-> Prefer prompts that update existing jobs (list first, then update by ID)
-> over ones that create new jobs each run.
->
-> ## How it works
->
-> **Cron execution is handled by the gateway daemon.** The gateway ticks the scheduler every 60 seconds, running any due jobs in isolated agent sessions.
->
-> ```
-> hermes gateway install     # Install as a user service
-> sudo hermes gateway install --system   # Linux: boot-time system service for servers
-> hermes gateway             # Or run in foreground
->
-> hermes cron list
-> hermes cron status
-> ```
->
-> `hermes cron status` reports whether the scheduler is alive (gateway process, ticker heartbeat, last successful tick) and the soonest scheduled run across your active jobs, ordered by actual instant even when jobs store different UTC offsets. A `next_run_at` that is already more than 15 minutes in the past is never shown as an upcoming "Next run": `cron status` prints `⚠ Next run <time> is OVERDUE — passed 7h ago but the job has not fired`, `cron list` and the in-chat `/cron list` label the row `Overdue:`, the dashboard and the Desktop cron panel (including a Bot's Routines card) show `Overdue since`, and when the scheduler has stopped ticking `status` (with the gateway down) and the dashboard Cron page also say when it last ticked. That is the signature of a scheduler that stopped ticking — restart the gateway (`hermes gateway restart`) so the next tick picks the overdue job up, or run it right away with `hermes cron run <id>`.
->
-> For a named agent served by the default-agent multiplexer, `hermes cron status` names that scheduler host and reports the named agent's own heartbeat health. Missing or stale heartbeats point to `hermes --profile default gateway restart`. `cron list` and `cron create` also warn when that heartbeat is missing or stale; `cron status` additionally checks the last successful tick and reports tick errors.
->
-> #### Cron store not writable (full disk, read-only mount, permissions)
->
-> When the cron store (`~/.hermes/cron/`, or the agent's own `cron/` directory) can't be written, for example because the disk is full (`ENOSPC`), the mount is read-only (`EROFS`) or the permissions are wrong (`EACCES`), the scheduler does not run a job whose run it can't record. That prevents double fires after recovery. The ticker keeps running. It stops attempting the doomed writes and re-checks the store about once a minute. The outage shows up in four places:
->
-> - `hermes cron status` probes the store itself and leads with `⚠ Cron store is NOT writable — scheduled jobs are being skipped`. Below that it shows the store path, the OS error, the last successful write and how many due runs have not fired. `hermes cron list` prints a one-line banner.
-> - `hermes doctor` warns when the store is not writable, or when its filesystem has less than 100 MB free.
-> - The gateway posts one notice to the agent's home channels when the store becomes unwritable and one when it has stayed writable for an hour (a store that fails again within that hour posts nothing more, so the last notice always matches its state). Both respect `display.suppress_warning_notifications` and use the agent's `display.language`.
-> - Monitoring exports `hermes.cron.store.writable` (0 while any agent's store served by this gateway is unwritable, else 1) and `hermes.cron.store.skipped_runs` (summed over those stores).
->
-> To fix it, free disk space on the filesystem holding the store, remount it read-write, or fix the ownership and permissions of the store directory so the gateway user can write it. You don't need to restart anything. On the next tick that can write, each job that stayed due fires **once** under the normal [misfire catch-up](#misfire-catch-up) rules, not once per missed tick. A one-shot that came due during the outage fires once instead of expiring (unless the gateway restarts while the store is unwritable).
->
-> ### Gateway scheduler behavior
->
-> On each tick Hermes:
->
-> 1. loads jobs from `~/.hermes/cron/jobs.json`
-> 2. checks `next_run_at` against the current time
-> 3. starts a fresh `AIAgent` session for each due job
-> 4. optionally injects one or more attached skills into that fresh session
-> 5. runs the prompt to completion
-> 6. delivers the final response
-> 7. updates run metadata and the next scheduled time
->
-> A file lock at `~/.hermes/cron/.tick.lock` prevents overlapping scheduler ticks from double-running the same job batch.
->
-> ### Restart-safe workers under systemd
->
-> When the gateway runs as a systemd service, each due job is handed to an external worker process launched in a transient user scope (`systemd-run --user --scope`), so restarting the gateway mid-job does not kill the job. Creating that scope needs a user systemd session; hosts without one (containers, minimal LXCs, a service user without linger) cannot provide it.
->
-> By default cron then **degrades**: the job still runs as a separate external process with the same execution handoff, but without cgroup isolation, so a gateway restart during the job kills it (the execution ledger records that). One warning is logged per gateway process. To fail closed instead — skip the job and record the error on the job row — set:
->
-> ```
-> cron:
->   require_restart_safe_scope: true
-> ```
->
-> The lasting fix is a user session for the gateway user: `sudo loginctl enable-linger <gateway-user>` (and `XDG_RUNTIME_DIR` / `DBUS_SESSION_BUS_ADDRESS` in the unit for system-level installs), then restart the gateway. Kanban workers always require a scope under the managed gateway regardless of this key: a spawn the host cannot scope is recorded on the card as an infrastructure failure and retried later, never charged to the card (see the [Kanban docs](/docs/user-guide/features/kanban#workers-and-systemd-cgroups)).
->
-> The worker is the gateway's own interpreter running `python -m cron.scheduler`, with the gateway's checkout pinned on its `PYTHONPATH` (plus any entries the gateway itself was started with), so it imports the same Hermes tree the gateway runs — regardless of the venv's editable-install mapping, the unit's `WorkingDirectory`, or `PYTHONSAFEPATH` on the host. A worker that dies before acknowledging the handoff records its own stderr tail in the job's last error and in the execution ledger, so the failing import (or whatever killed it) is named instead of a bare exit code.
->
-> A worker (or a gateway) that spans an in-place `hermes update` keeps the code it booted on: the whole bookkeeping path that runs after a job finishes (status, next run, execution ledger, incidents, failure notice) is loaded when the cron package is imported, never on first use minutes later against a tree that has since moved on. Delivery targets are resolved once before the job body too (agent jobs in preflight, script-only jobs right before their script), so `deliver: telegram:<chat>` and other platform targets do not first import plugin or send code after the run. The finished run is therefore always recorded, and its delivery handed off, on the generation that started it; from the restart-safe worker the platform send itself is made by the gateway through the delivery queue.
->
-> ### Execution history
->
-> Hermes records each claimed cron attempt in the agent-local
-> `~/.hermes/cron/executions.db` before executor or provider dispatch. Attempts
-> move through `claimed`, `running`, and one immutable terminal state:
-> `completed`, `failed`, or `unknown`. After restart — and before every manual
-> `hermes cron run` / `/cron run`, so a one-shot invocation with no scheduler
-> running heals the ledger too — Hermes marks an abandoned attempt `unknown` only
-> when the original PID and process-start fingerprint prove that its owner is
-> gone, or when a live owner has been **silent** for longer than the derived
-> stale bound (`max(3 × HERMES_CRON_TIMEOUT, script timeout, 2 h)`): the run
-> monitor stamps `progress_at` on the attempt while the agent is still calling
-> tools or streaming, so a healthy multi-hour job is never reclaimed mid-run, while
-> a worker deadlocked on a lock stops stamping and is released once the bound
-> passes. Unknown attempts are audit records and are never automatically rerun.
->
-> Inspect recent attempts with `hermes cron runs [job-id] --limit 20` (alias:
-> `history`); each row shows the run's status and what happened to its message
-> (`delivery=delivered`, `NOT delivered`, `nothing sent`, …). Terminal history is bounded; active attempts are never pruned. The
-> ledger is included in quick backups.
->
-> Scheduled attempts also record their exact scheduled instant, separately from
-> the time they were claimed. If an old `jobs.json` snapshot re-arms an occurrence
-> that the retained ledger records as completed, Hermes skips that replay and
-> re-anchors recurring jobs. This works even when the snapshot predates the
-> dispatch stamp or the original run started late. Explicit manual runs do not
-> consume a scheduled occurrence's identity.
->
-> This is not an exactly-once side-effect guarantee: legacy rows without an
-> identity, pruned history, unavailable ledgers, and interrupted attempts cannot
-> prove completion. Restoring the ledger itself to an older backup also removes
-> that evidence. External fire callbacks identify the currently accepted store
-> claim, not an upstream scheduled slot absent from the callback.
->
-> ### Repeated-failure review nudge
->
-> Each job tracks a `failure_streak` — consecutive failed runs (delivery
-> failures don't count). A run that fails before the agent is reached at all —
-> a bad import after a half-applied update, a provider client that cannot be
-> constructed — counts and alerts the same as one the agent itself failed. When
-> a *recurring* job's streak reaches the threshold, the failure message
-> delivered to chat gains a review nudge telling you the job has failed N runs
-> in a row and suggesting you fix, pause (`hermes cron pause <job>`), or remove
-> it. Any successful run resets the streak, and `hermes cron list` shows the
-> streak alongside a failing job's last run. One-shot jobs never nudge.
->
-> ```
-> cron:
->   failure_nudge_threshold: 3   # default; 0 disables the nudge
-> ```
->
-> ### Automatic re-runs when the model was unreachable
->
-> A recurring job whose run fails with a transient network or DNS error before
-> a single model call was made — the classic case is a fire right after the
-> computer wakes, while the VPN or Wi-Fi is still reconnecting — does not sit
-> out a whole period. The scheduler re-runs it automatically after **5, 15, and
-> 30 minutes** (inspired by Claude Cowork's scheduled-task re-runs), then falls
-> back to the normal schedule. Because zero API calls were made, the re-run is
-> spend-neutral and cannot duplicate any side effect. Re-runs also do not count
-> toward a job's `repeat` limit: the occurrence they repeat already counted once.
->
-> The same protection covers a narrower storage outage: if a turn fails closed
-> because the session store stayed locked **before any tool ran in that turn**,
-> it re-runs after **1 and 5 minutes**. A locked-store failure after a tool may
-> have run is never re-run automatically, because repeating it could duplicate
-> that tool's effects.
->
-> Jobs with a pre-run `script` are never re-run this way: the script already ran
-> before the failure and may have consumed its trigger (for example deleted a
-> readiness file), so a re-run could see `wakeAgent: false` and report a silent
-> success that did none of the work. The same goes for monitor jobs
-> (`monitor_script` / `monitor_url`), which record the changed output before the
-> agent runs, so a re-run would see "no change" and stay silent, and for manual
-> run-nows (`cronjob run`, dashboard Run), whose one-off prompt is used up by the
-> failed run and whose pending scheduled slot must stay in place. Their failure
-> alerts as usual.
->
-> While a re-run is pending, the interim failure notice is suppressed — you get
-> the real result when a re-run succeeds, or a normal failure alert once the
-> ladder is exhausted. Any run that gets past the transient gate (success or
-> failure) resets the ladder. One-shot jobs are excluded: their dispatch
-> accounting is at-most-times and a consumed dispatch is never resurrected.
-> Retries never fire past the schedule's own next occurrence when that comes
-> sooner.
->
-> ```
-> cron:
->   retry_unreachable: false   # default true; disables the automatic re-runs
-> ```
->
-> ### Holding a job through a closed provider usage window
->
-> The mirror case: the provider says exactly how long it will stay closed. When
-> the scheduler resolves a subscription provider (currently the OpenAI Codex
-> usage probe) and the provider reports its usage limit exhausted with a
-> `retry after <N>s` hint (often many hours), and the whole fallback chain is
-> unavailable, re-firing a sub-hourly job into that window is guaranteed to fail
-> identically on every tick — and to alert every time. A 429 the model API
-> returns mid-run is not held this way; it is retried on the normal cadence.
->
-> Instead, the scheduler **parks the job**: the one failure alert says the
-> window is closed and that the job is held. If the provider reopens well before
-> a **sparse** cron job's next natural occurrence (at least half a schedule
-> period early), a blocked scheduled occurrence retries once at that recovery
-> boundary; a second quota failure waits for the natural schedule. Dense
-> schedules, manual runs and interval jobs retain their natural next run.
-> Otherwise, missed occurrences are coalesced and
-> `next_run_at` moves to the first scheduled occurrence after the window. The
-> parked instant is stored as `quota_hold_until`; nothing fires or alerts before
-> it. Any run that reaches the model clears the hold. One-shot jobs are not held.
->
-> ### Failure incidents: alert once, remind on a cooldown, acknowledge
->
-> A recurring job that keeps failing with the *same* error alerts you **once**,
-> not on every run. Each failure is recorded as a durable **incident**, keyed by
-> the job plus a normalized signature of the error text (case, whitespace and
-> measured durations such as `idle for 603s` are ignored), in the same per-agent
-> ledger database as the execution history; the first failure of a signature is
-> always delivered, and repeats are then withheld while the incident is `alerted`
-> (the run is still recorded — `hermes cron runs` and the failure streak see it,
-> only the ping is held back).
->
-> ```
-> cron:
->   failure_repeat_alert_hours: 6   # still broken after this long → one reminder ping,
->                                   # then silent again; 0 = alert on every failing run
-> ```
->
-> Anything that changes the picture alerts immediately: a *different* error mints
-> its own incident and pings at once, and a successful run re-arms the signature
-> so the same error after a green run alerts again. If the incident ledger cannot
-> be read, the ping is delivered rather than swallowed.
->
-> ```
-> hermes cron incidents                 # list incidents (newest activity first)
-> hermes cron incidents --state alerted # filter: detected | alerted | resolved | closed
-> hermes cron incidents ack <id>        # acknowledge — silence this signature for good
-> ```
->
-> Acknowledging an incident silences the failure ping for that exact signature
-> only, reminders included. Nothing else changes: the run history still records
-> every failure, the failure streak keeps counting, and the moment the job starts
-> failing with a *different* error a new incident is minted and alerts fire
-> again.
->
-> A successful run marks every open incident for that job `resolved`, so the
-> list reflects current health rather than every failure the job ever had. If
-> the job later fails with the *same* error, the resolved incident re-opens as
-> `detected` and you are alerted again. Acknowledged (`closed`) incidents are
-> the exception: a success leaves them alone, and a repeat stays silent.
->
-> Incident lifecycle: `detected` (failure recorded) → `alerted` (at least one
-> failure ping reached delivery; `alerted_at` is the latest one and starts the
-> reminder cooldown) → `resolved` (the job ran OK afterwards; re-opens on a
-> repeat) or `closed` (acknowledged; terminal for that signature). Stored error
-> text is secret-redacted and truncated before it is written.
->
-> ### Fleet health check: `hermes cron doctor`
->
-> `hermes cron doctor` is a read-only health check over every active job. It prints grouped, per-job issues and exits `1` while any finding stands, including historical late or catch-up dispatches (`0` when no findings remain).
->
-> A successful catch-up does not clear the lateness warning; the next on-time dispatch does. A watchdog such as `hermes cron doctor || alert` can therefore keep alerting for a full schedule interval after the host wakes, even if the catch-up succeeds.
->
-> ```
-> hermes cron doctor
-> ```
->
-> Checks per active job:
->
-> - last run failed (`last_status` not ok, with the recorded error),
-> - last delivery failed (the output was produced but never reached you),
-> - last dispatch was late or caught up after a missed schedule (`last_dispatch`); this warning clears at the next on-time fire,
-> - a scheduled fire could not reach the runner (`last_fire_error`), with the recorded timestamp and a shortened reason; this warning clears after a successful run,
-> - `next_run_at` missing, or parked in the past beyond a 15-minute ticker
->   grace window — the "job is silently not firing" signal (scheduler dead,
->   gateway down, or a wedged fire-claim),
-> - script missing, not a file, or resolving outside `HERMES_HOME/scripts`,
-> - `no_agent` job with no script,
-> - configured `workdir` that no longer exists.
->
-> Doctor never mutates jobs or state — it only reports. Pair it with
-> `hermes cron incidents` (durable failure records) and `hermes cron runs`
-> (attempt ledger) when digging into a flagged job.
->
-> ## Delivery options
->
-> When scheduling jobs, you specify where the output goes:
->
-> | Option | Description | Example |
-> | --- | --- | --- |
-> | `"origin"` | Back to where the job was created | Default on messaging platforms |
-> | `"local"` | Save to local files only (`~/.hermes/cron/output/`) | Default on CLI |
-> | `"telegram"` | Telegram home channel | Uses `TELEGRAM_HOME_CHANNEL` |
-> | `"telegram:123456"` | Specific Telegram chat by ID | Direct delivery; on the job's own origin chat it keeps the topic the job was created in (Telegram and Slack only) |
-> | `"telegram:-100123:17585"` | Specific Telegram topic | `chat_id:thread_id` format |
-> | `"telegram:-100123:1"` | The forum's General topic | Posts top-level even when the job was created in a topic |
-> | `"discord"` | Discord home channel | Uses `DISCORD_HOME_CHANNEL` |
-> | `"discord:#engineering"` | Specific Discord channel | By channel name |
-> | `"slack"` | Slack home channel |  |
-> | `"whatsapp"` | WhatsApp home |  |
-> | `"signal"` | Signal |  |
-> | `"matrix"` | Matrix home room |  |
-> | `"mattermost"` | Mattermost home channel |  |
-> | `"email"` | Email |  |
-> | `"sms"` | SMS via Twilio |  |
-> | `"homeassistant"` | Home Assistant (plugin) | Uses `HASS_HOME_CHANNEL`; requires the [`homeassistant` plugin](/docs/user-guide/messaging/homeassistant) |
-> | `"dingtalk"` | DingTalk |  |
-> | `"feishu"` | Feishu/Lark |  |
-> | `"wecom"` | WeCom |  |
-> | `"weixin"` | Weixin (WeChat) |  |
-> | `"bluebubbles"` | BlueBubbles (iMessage) |  |
-> | `"qqbot"` | QQ Bot (Tencent QQ) (plugin) | Uses `QQBOT_HOME_CHANNEL`; requires the [`qqbot` plugin](/docs/user-guide/messaging/qqbot) |
-> | `"inbox"` | The Desktop/Web Inbox: the run's own session, unread, continuable | Default for jobs created in a Desktop/Web chat (not Bot Chat) |
-> | `"bot-chat"` | This agent's canonical Bot Chat — the bot reads the output and responds | Machine-local |
-> | `"bot-chat:research"` | Another local agent's Bot Chat | Validated at create time |
-> | `"all"` | Fan out to every connected home channel | Resolved at fire time |
-> | `"telegram,discord"` | Fan out to a specific set of channels | Comma-separated list |
-> | `"origin,all"` | Deliver to the origin **plus** every other connected channel | Combine any tokens |
->
-> The agent's final response is automatically delivered to the configured `deliver:` target — the agent does not send messages itself, so there is nothing to call in the cron prompt.
->
-> Delivered output is secret-redacted on the way out, on every lane: the platform message, the
-> session mirror (payload and the job name spliced around it), and a `bot-chat` turn. Credential
-> shapes (vendor-prefixed API keys, tokens, `KEY=value` assignments) are masked even when
-> `security.redact_secrets: false` — that setting governs your own logs, not what leaves the
-> machine — and a redactor failure replaces the payload rather than sending it unscanned.
-> Credential-named URL query parameters are not stripped (magic links and pre-signed URLs are
-> legitimate cron output), and user-chosen secrets with no recognisable shape are not detected.
-> The run document under `cron/output/<job_id>/` keeps the agent's response as written.
->
-> ### Delivery failures are a distinct status
->
-> Execution and delivery are tracked separately. When the agent run succeeds but
-> the output never reaches the target (platform 5xx, rate limit, stale session,
-> adapter returned no positive evidence of a send), the job records
-> `last_status: delivery_failed` — never a plain `ok` — with the reason in
-> `last_delivery_error`. `hermes cron list` shows it in yellow as
-> `delivery_failed: <reason>`, `hermes cron doctor` reports it as a delivery
-> issue, and a manual `cronjob run` reports `success: false` with the delivery
-> error. A delivery failure does not count toward the job's `failure_streak`
-> (the agent did its job); the next fully successful run returns the status to
-> `ok`.
->
-> A failed delivery stays visible after later runs:
->
-> - **An incident, and a notice when there is somewhere else to send it.** Each
->   failed send opens (or refreshes) one `delivery_failed` incident per job and
->   target, listed by `hermes cron incidents`. One `ran, but delivering its result failed: <reason>` notice goes to the job's `failure_deliver` when set.
->   Otherwise it goes to the home channel of the platform that refused, but only
->   when that home is a different destination: the target that refused is never
->   sent to again. With neither, nothing is sent and the failure stays in
->   `hermes cron runs` and `hermes cron incidents`. The notice follows the same
->   throttle as failure pings: a target that refuses every run sends one notice,
->   then a reminder only after `cron.failure_repeat_alert_hours`. Acking the
->   incident silences it. The next clean send resolves it. A notice that itself
->   fails never triggers another notice. A refusal seen before any notice
->   destination existed is notified on the next refusal after one is configured.
->   A send cut off by a gateway exit may have arrived, so its notice says the
->   result `may not have been delivered` instead.
-> - **`last_delivery_error` survives silent runs.** A `[SILENT]` or `no_change`
->   tick sends nothing, so it keeps the previous send's error. Only a later send
->   clears it.
-> - **`hermes cron runs` prints each run's delivery outcome**: `delivered`,
->   `NOT delivered`, `delivery pending`, `not delivered: no target`,
->   `nothing sent` (a silent run) or `notice withheld`.
-> - **Continuity says when the user never saw the last output.** With
->   `continuity=true`, if the previous run's message was refused, had no target,
->   or was never confirmed, the injected "previous output" block says so. The
->   next run then doesn't treat it as already reported.
->
-> ### Inbox delivery (`inbox`)
->
-> `inbox` files each run's own session (the transcript the scheduler already writes for that
-> fire) into the agent's **Inbox**, a sidebar entry in the Desktop app and the Web app with an
-> unread badge and a notification when a new result lands. Nothing is copied: the inbox item IS
-> the run session, and its read state is the session's normal unread watermark on the backend,
-> so every client sees the same unread items.
->
-> **A run that compressed is filed at its live tip.** Rotation gives the conversation a continuation
-> child and carries the inbox marker to it, so the item you open is the transcript that produced the
-> preview, not the truncated segment the fire started in. The listing reads the newest live marked
-> sessions under a cap, through an index on the marker, so its cost is the page rather than the
-> agent's history.
->
-> **Default.** A job created from a Desktop or Web chat that is not the canonical Bot Chat, with
-> `deliver` omitted or `origin`, delivers to `inbox`. Before this, such a job wrote its result
-> into the creating chat as a note. Jobs created in the Bot Chat keep Bot Chat delivery, and
-> CLI/TUI jobs keep the local-chat note. A script-only job (`no_agent`) writes no run session, so it
-> keeps its old default, and an explicit `inbox` target on one is refused when the job is created
-> or updated. A fire that fails before its run session exists has nothing to file, so its notice
-> goes to the chat that created the job, as `origin` did.
->
-> **Continuing.** Open an item and reply from the Desktop or the Web app. A run that finished becomes
-> an ordinary chat on the surface you reply from: on that first message the session's frozen cron
-> policy is rebuilt once as a fresh chat of that client (the Desktop gets its normal toolset,
-> `desktop_ui` included, and the Desktop platform hint), and the run's stored system prompt is
-> rebuilt for it. That one turn re-sends the prompt prefix uncached; afterwards the conversation is
-> cached like any other chat. A run that is still executing stays read-only until it finishes, and
-> a reply from the CLI or TUI keeps the run read-only.
->
-> ### Bot Chat delivery (`bot-chat`)
->
-> `bot-chat` delivers the output **into an agent's canonical "Bot Chat" session as a real message**. Unlike every other target — where the recipient is a human reading a channel — the recipient here is the bot itself: it receives the output as an incoming message, acts on anything that needs action, and responds in its chat. Use it when scheduled output should be *processed*, not just posted.
->
-> - `bot-chat` (bare) targets the job's own agent.
-> - `bot-chat:<profile>` targets another agent **on the same machine**. Names are validated against `hermes profile list` when the job is created; agents on other gateways or machines can never be targeted, so same-named agents across machines are unambiguous.
-> - Each delivery costs the target bot one full agent turn — mind the schedule frequency.
-> - Composes with other targets (`bot-chat,telegram`) but is never included in `all`.
-> - If the canonical chat is open in a mailbox-capable Desktop/TUI backend, delivery is **durably queued immediately**, whether the bot is idle or busy. Only that live owner runs the incoming turn; cron does not start a competing CLI writer. An agent that has no Bot Chat yet gets one created on first delivery. If the target agent's gateway is not running, or refuses the delivery for its own state (draining for a restart or update, compression busy, a full queue), nothing was handed over: the output is parked under its receipt ID in `cron/bot_chat_pending/` and a later tick hands it to the gateway once (parked outputs go oldest first). The run shows `delivery_queued` meanwhile. Cron never starts its own Bot Chat turn. A refusal about the delivery itself (for example a permission error) is recorded `delivery_failed` with the reason and is not retried.
-> - **Queued is not completed.** Cron records receipt IDs and `queued`/`claimed` statuses in `last_delivery_queued`, with delivery outcome `queued` (neither delivered nor failed). A successful job shows `delivery_queued`; genuine errors on other targets still take precedence as delivery failures. The bot may complete later. The durable receipt in the target agent's `runtime/bot_live_delivery/<receipt-id>.json` is authoritative for the turn itself. For an agent job the send rides the gateway delivery queue, and once the gateway has handed it to the bot the run settles to `ok` (accepted, not answered) while `last_delivery_queued` keeps the receipt; a refused hand-off settles to `delivery_failed`. Script-only (`no_agent`) Bot Chat deliveries stay `delivery_queued`: cron never rewrites that history when the bot's turn later completes.
-> - Rechecking the same execution inspects its existing receipt, even if the owner has disappeared. It never falls back to another writer after acceptance. `failed`, `cancelled`, or `ambiguous` receipts are not automatically replayed; inspect the chat and receipt before intentionally starting new work. Each new cron execution has a distinct delivery ID.
->
-> ### Routing intent (`all`)
->
-> `all` lets you ship one cron job to every messaging channel you have configured, without having to enumerate them by name. It is **resolved at fire time**, so a job created before you wired up Telegram will pick up Telegram on the next tick after you set `TELEGRAM_HOME_CHANNEL`.
->
-> Semantics: `all` expands to every platform with a configured home channel. Zero is fine; the job simply produces no delivery targets and is recorded as a delivery failure upstream.
->
-> A home channel saved in `config.yaml` for a platform whose plugin is not loaded in that agent (not installed, disabled, or a platform that moved out of core) cannot be reached by `all` or by the origin-less `origin` fallback. The run reports it in `last_delivery_error` and logs one warning naming the platform and the command that fixes it, instead of skipping it silently.
->
-> `all` composes with explicit targets. `origin,all` delivers to the origin chat *plus* every other connected home channel, de-duplicating by `(platform, chat_id, thread_id)`.
->
-> ### Telegram cron topic (`TELEGRAM_CRON_THREAD_ID`)
->
-> When Telegram topic mode is enabled, the root DM is reserved as a system lobby — replies sent there are rebuffed with a lobby reminder and `reply_to_message_id` is dropped, so you cannot reply to a cron message that landed in the main chat.
->
-> Point cron at a dedicated forum topic instead:
->
-> 1. In Telegram, open the bot DM and create a topic named e.g. `Cron`. Long-press the topic header → **Copy link**; the trailing integer is the topic's `message_thread_id`.
-> 2. Set `TELEGRAM_CRON_THREAD_ID=<that id>` in your `.env`.
->
-> This applies only to cron deliveries. `TELEGRAM_HOME_CHANNEL_THREAD_ID` (used elsewhere, e.g. restart notifications) is unchanged. Explicit `deliver="telegram:chat_id:thread_id"` targets continue to win over the env var. Replies to cron messages now arrive in the existing topic session, so you can act on them directly.
->
-> ### Response wrapping
->
-> By default, delivered cron output is wrapped with a header and footer so the recipient knows it came from a scheduled task:
->
-> ```
-> Cronjob Response: Morning feeds
-> (job_id: <id>)
-> -------------
->
-> <agent output here>
->
-> To stop or manage this job, send me a new message (e.g. "stop reminder Morning feeds").
-> ```
->
-> When you reply to a wrapped delivery, the agent receives the quoted report marked as a past
-> scheduled delivery for reference, so its action items are not treated as a new request unless
-> your reply asks for them. A long delivery split into several messages is marked on every part,
-> not only the first. Unwrapped deliveries (`wrap_response: false`) carry no marker and are
-> quoted like any other message.
->
-> To deliver the raw agent output without the wrapper, set `cron.wrap_response` to `false`:
->
-> ```
-> # ~/.hermes/config.yaml
-> cron:
->   wrap_response: false
-> ```
->
-> #### Per-job override
->
-> A single job can override the global setting, for example to get one briefing delivered clean while every other job keeps its header. An override set on the job always wins; a job without one follows `cron.wrap_response`.
->
-> From the CLI:
->
-> ```
-> hermes cron create "0 8 * * *" "Morning briefing" --no-wrap-response   # deliver raw
-> hermes cron edit <job_id> --wrap-response                               # force the wrapper on
-> hermes cron edit <job_id> --inherit-wrap-response                       # follow the global setting again
-> ```
->
-> Through the `cronjob` tool, set `wrap_response` to `on`, `off` or `inherit`. Leaving it out keeps the job's current setting, and a new job inherits. The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
->
-> ### Push notifications (`cron.delivery.notify`)
->
-> Cron output is a *final* delivery, not a progress message, so by default it is
-> sent with the platform's notification flag set — on Telegram this means the
-> brief triggers a push even when the adapter's notification mode is `important`
-> (which otherwise sends with `disable_notification=true`, and users report the
-> silent brief as "never delivered"). To restore silent deliveries:
->
-> ```
-> # ~/.hermes/config.yaml
-> cron:
->   delivery:
->     notify: false   # default: true
-> ```
->
-> The flag rides both the text send and any media attachments, so a run never
-> pushes for one and stays silent for the other.
->
-> ### Delivery confirmation and the `UNVERIFIED` state
->
-> A live-adapter delivery is logged as delivered only on positive evidence from
-> the adapter: an explicit `success` that is not a filtered drop
-> (`delivered: false`), plus a `message_id` or `raw_response`. A result carrying
-> `success` but neither piece of evidence — the shape Slack, Matrix and
-> Mattermost adapters return — is still accepted (it is not proof of failure),
-> but the run is recorded on the job as `last_delivery_unverified` and surfaces
-> in `hermes cron list`:
->
-> ```
-> ⚠ Delivery UNVERIFIED: adapter acked slack:C0123456 without message_id/raw_response
-> ```
->
-> and in `hermes cron doctor` as `last delivery unverified (...)`. The marker is
-> cleared by the next run that delivers with evidence. An empty payload (no text
-> and no media) is never handed to an adapter; it fails closed and is reported in
-> `last_delivery_error` instead of being logged as delivered.
->
-> ### Continuable jobs (reply to a cron delivery)
->
-> By default a cron delivery is fire-and-forget: the message is sent, but it does
-> not live in the chat's conversation history, so if you reply to it the agent
-> has no record of what it said. Set a job **continuable** and the delivered brief
-> becomes a conversation you can reply into — the agent has the brief in context
-> instead of asking "what is Task #2?".
->
-> Opt-in, **default off**. Enable globally in config, or per-job via the `cronjob`
-> tool's `attach_to_session` (which overrides the global setting for that one job):
->
-> ```
-> # ~/.hermes/config.yaml
-> cron:
->   mirror_delivery: false   # set true to make cron deliveries continuable
-> ```
->
-> Behaviour is **thread-preferred**, scoped to the job's own conversation:
->
-> - **Thread-capable platforms** (Telegram topics, Discord/Slack/Matrix threads): each
->   delivery opens its own dedicated thread and the brief is seeded into that
->   thread's session, so a reply in-thread continues with full context. A
->   recurring job (e.g. a daily brief) opens a fresh thread per run, keeping each
->   delivery's follow-up discussion isolated.
->   A job created *inside* a Telegram topic (or another thread) keeps delivering to
->   that topic instead, since its origin pins it. To give such jobs a fresh thread
->   per run too, set `platforms.telegram.extra.cron_fresh_thread_per_run: true`
->   (Telegram forum topics; Discord cannot nest a thread inside the job's thread,
->   so a Discord job created in a thread keeps delivering there). It only affects
->   deliveries back to the job's own topic; an explicit `chat_id:thread_id` target
->   is never overridden.
-> - **DM-only platforms** (WhatsApp, Signal, SMS): no threads exist, so the brief
->   is mirrored into the target DM session instead (the origin DM, or the home DM
->   for fallback and bare-platform jobs) — the DM itself is the continuation surface.
->
-> Only the job's **own conversation** is ever touched:
->
-> - the **origin chat** the job was created in;
-> - the **home-channel fallback** when `deliver: origin` captured no origin (jobs
->   created by scripts, or from a session on the request/response `api_server`
->   platform, which cannot receive a delivery) — the
->   user's primary conversation standing in for the origin;
-> - a job's **single explicit `platform:chat` target**, but only when the job
->   itself opts in with `attach_to_session: true` — the job author declares that
->   target a conversation. The global `mirror_delivery` flag alone never makes an
->   explicitly-addressed chat continuable.
->
-> Broadcast expansions (`all`) are never made continuable. A user-written bare
-> platform name (`deliver: slack`) addresses that platform's home channel
-> deliberately and follows the same rules as the home-channel fallback above.
-> After upgrading, existing `deliver: <platform>` jobs with `cron.mirror_delivery: true`
-> can open a new thread per run on thread-capable platforms. Set `attach_to_session: false`
-> on a job to opt out of this thread-per-run behaviour.
->
-> The mirror is written as a labelled user turn (`[Cron delivery: <task name>]`), which keeps
-> the conversation history alternation-safe across all model providers.
->
-> #### Flat, in-channel continuation (Slack)
->
-> The thread-preferred behaviour above mints a dedicated thread on every
-> delivery. If you'd rather have a continuable job land **flat in the channel
-> timeline** — no thread — set the Slack **continuable surface** to `in_channel`:
->
-> ```
-> # ~/.hermes/config.yaml
-> slack:
->   cron_continuable_surface: in_channel   # default: thread
->   reply_in_thread: false                 # required pairing (see below)
->   require_mention: false                 # so a plain reply continues the job
-> ```
->
-> In `in_channel` mode the brief is delivered as an ordinary top-level channel
-> message (no thread is opened), and your reply continues the job via the
-> channel's shared session. Three settings work together:
->
-> - **`cron_continuable_surface: in_channel`** — skips thread creation on delivery.
-> - **`reply_in_thread: false`** (required) — makes the bot answer your reply
->   *flat* in the channel and key it to the same whole-channel session the brief
->   was seeded into. Without it the continuation still works but arrives in a
->   thread (it falls back safely to thread-style continuation, never a dropped
->   reply — the gateway logs a warning at startup so you can spot the mismatch).
-> - **`require_mention: false`** (or add the channel to `free_response_channels`)
->   — so you can reply with a plain message; otherwise the bot only wakes when you
->   `@`-mention it on each reply.
->
-> Because the continuation is the **whole-channel** session, it is shared: other
-> chatter in the channel — and a second continuable in-channel job — join the same
-> rolling conversation. That is inherent to "flat in a channel" and is the same
-> tradeoff `reply_in_thread: false` users already accept; use the default
-> `thread` surface when you want each delivery's follow-up isolated.
->
-> This is a Slack capability today. Other platforms accept the key but fall back
-> to the `thread` surface (their continuation primitives differ); the choice is
-> per-platform, set under each platform's config. It's a gateway-side config flag
-> — a `/restart` picks it up; no Slack app reinstall is needed.
->
-> HDCALLOUTSTARTNOTE
 
-1:1 DMs
+### Chat
 
-`cron_continuable_surface` is a **channel** setting — a 1:1 DM has no
-thread-vs-timeline split to choose between (the DM is already flat), so the key
-has no effect there. What governs whether a DM cron delivery is continuable is
-the separate, pre-existing knob **`slack.dm_top_level_threads_as_sessions`**:
+```
+/cron edit <job_id> --schedule "every 4h"
+/cron edit <job_id> --prompt "Use the revised task"
+/cron edit <job_id> --skill blogwatcher --skill maps
+/cron edit <job_id> --remove-skill blogwatcher
+/cron edit <job_id> --clear-skills
+```
 
-- **`false`** — all top-level DMs share one rolling DM session, so a continuable
-  cron brief and your reply land in the **same** session and the job continues in
-  context. This is what you want for continuable cron in a DM.
-- **`true`** (default) — each top-level DM message is its own session, so a reply
-  to a delivered brief starts a *fresh* session that has no record of the brief.
-  Continuation does not work in this mode (for cron or any other flat delivery).
+### Standalone CLI
 
-So for a continuable cron job delivered to a 1:1 DM, set
-`slack.dm_top_level_threads_as_sessions: false`. `cron_continuable_surface` is
-not required (and is ignored) for DMs.
+```
+hermes cron edit <job_id> --schedule "every 4h"
+hermes cron edit <job_id> --prompt "Use the revised task"
+hermes cron edit <job_id> --skill blogwatcher --skill maps
+hermes cron edit <job_id> --add-skill maps
+hermes cron edit <job_id> --remove-skill blogwatcher
+hermes cron edit <job_id> --clear-skills
+```
+
+Notes:
+
+- repeated `--skill` replaces the job's attached skill list
+- `--add-skill` appends to the existing list without replacing it
+- `--remove-skill` removes specific attached skills
+- `--clear-skills` removes all attached skills
+
+## Lifecycle actions
+
+Cron jobs now have a fuller lifecycle than just create/remove.
+
+### Chat
+
+```
+/cron list
+/cron pause <job_id>
+/cron resume <job_id>
+/cron run <job_id>
+/cron remove <job_id>
+```
+
+### Standalone CLI
+
+```
+hermes cron list
+hermes cron pause <job_id_or_name>
+hermes cron resume <job_id_or_name>
+hermes cron run <job_id_or_name>
+hermes cron cancel <job_id_or_name>
+hermes cron remove <job_id_or_name>
+hermes cron edit <job_id_or_name> [...flags]
+hermes cron status
+hermes cron tick
+```
+
+What they do:
+
+- `pause` — keep the job but stop scheduling it
+- `resume` — re-enable the job. A recurring job whose slot came due while it was paused keeps that slot due, so the next tick fires one catch-up run (or logs the skip when `cron.catch_up_missed: false`) instead of silently jumping to the next occurrence; otherwise the next future run is computed
+- `run` — trigger the job on the next scheduler tick. A manual run is an extra fire: the scheduled run still happens and the `repeat` count is not spent, so test-firing an `in 30m` reminder keeps the real one (a run once the slot is already due is that scheduled run)
+- `cancel` — stop the job's **current** run (see [Stopping a run in flight](#stopping-a-run-in-flight-hermes-cron-cancel))
+- `remove` — delete it entirely
+- `edit` — modify schedule, prompt, delivery, etc.
+- `tick` — run one scheduler pass and exit (for a system crontab or other external
+  scheduler). **The gateway must be running:** agent jobs execute inside the gateway, and a
+  tick never starts one. With no gateway up, agent jobs are skipped with a logged reason
+  (`hermes cron list` shows it) and fire on the next tick after `hermes gateway start`; their
+  schedule is not advanced or penalised. `no_agent` script jobs still run from a bare tick.
+
+**Name-based lookup.** The mutating verbs (`pause`, `resume`, `run`, `cancel`, `remove`, `edit`) plus the agent's `cronjob_manage` tool now accept a job **name** (case-insensitive) in place of the hex ID. The agent and CLI both prefer an exact ID match if one exists; ambiguous name matches (multiple jobs sharing the same name) are refused with the full list of candidate IDs so you can pick one explicitly. Names are not unique, so this guard is load-bearing — it prevents silently mutating the wrong job when two share a name.
+
+### Pausing everything: `hermes pause`
+
+`hermes pause [--reason ...]` is the global emergency stop (`hermes resume` lifts it). While it is engaged no scheduled cron fire starts, whichever door it arrives through: the built-in ticker skips its dispatch, the managed-cron (hosted scheduler) fire webhook answers `503` with `Retry-After: 60` so the scheduler redelivers the fire after you resume, and the [misfire catch-up](#misfire-catch-up) sweep stays idle instead of force-firing everything that was held back. Runs already in flight are never killed, and nothing is lost: due work catches up on the first tick or sweep after `hermes resume`. Explicit manual runs (`hermes cron run`, the dashboard's Trigger button) are an operator override and still execute while paused.
+
+### Stopping a run in flight: `hermes cron cancel`
+
+`pause` only suppresses future fires — a run that is already executing keeps going until it
+finishes or hits a timeout. When a run is wedged (a script blocked on network I/O, an agent
+turn that will not end), stop just that run:
+
+```
+hermes cron cancel <job_id_or_name>
+hermes cron cancel <job_id_or_name> --reason "wedged on the staging API"
+```
+
+The schedule is untouched: the job stays enabled and its next fire happens as planned. What
+changes is the current run.
+
+- **Script jobs** (`--script`, including [no-agent mode](#no-agent-mode-script-only-jobs)) get the
+  whole process tree terminated — `SIGTERM` to the script's process group, escalating to
+  `SIGKILL` after a grace period, and backgrounded grandchildren included. This is the same
+  teardown a script timeout already performs, so nothing new is left running behind the job.
+- **Agent jobs** have the in-flight turn interrupted at its next checkpoint.
+
+The cancel is a *request*, not a kill: it is recorded against that run's execution id and picked
+up at the run's next cancel check (well under a second for a script). The run then books a
+`cancelled` row with its reason, so `hermes cron runs <job_id>` shows why it stopped instead of an
+unexplained timeout or a bare failure. A cancelled run sends no failure notice and does not count
+toward the job's failure streak. The same stop is available as `POST /api/cron/jobs/{id}/cancel`,
+as the agent's `cronjob_manage` action `cancel`, and in the Desktop: a job with a run in flight
+shows **Stop** in its header (it reads **Stopping…** until the run has booked its `cancelled`
+row, then a *Run cancelled* toast confirms it).
+
+**Removing a job stops its live run.** `hermes cron remove` (and the dashboard/Desktop delete or
+the agent's `remove` action) cancels a run that is in flight, booked `cancelled` with the reason
+"job removed while running", instead of letting it keep spending tokens on a result nothing
+will keep.
+
+Cancelling a job with nothing running is a safe no-op that says so, and a cancel that arrives
+after the run has already finished changes nothing. A cancel cannot undo side effects the run
+already performed — it stops the run, it does not roll it back.
+
+### Creating a job paused (safe canary)
+
+Create a canary without a create-then-pause scheduling race:
+
+```
+hermes cron create "every 1h" "Post the digest" --paused --paused-reason "Awaiting review"
+hermes cron resume <job_id>
+```
+
+`--paused` stores `enabled: false`, `state: paused`, `next_run_at: null`, a pause
+timestamp and an auditable reason in the first locked write, without registering a
+trigger. Omit the reason to store "Created paused; awaiting operator approval."
+Omit `--paused` to retain normal enabled creation. `--paused-reason` requires
+`--paused`; invalid values are rejected before persistence.
+
+The same `paused` boolean and optional `paused_reason` string are accepted by
+`cron.jobs.create_job`, the cron management tool's `create` action, the gateway
+`POST /api/jobs`, and the dashboard `POST /api/cron/jobs`. Resume schedules the next
+future run. Pausing prevents automatic fires, not operator overrides: existing
+explicit **Run now** / force-run behavior remains available and can resume and run
+the job. It is not a security boundary against an operator who can run jobs.
+
+## Agent-managed scheduling (cron jobs that manage cron jobs)
+
+By default, agents launched *by* the scheduler cannot use the `cronjob_manage` tool —
+a scheduled job cannot create, edit, or remove other jobs. Opt in via
+`config.yaml`:
+
+```
+cron:
+  allow_agent_scheduling: true   # default: false
+```
+
+When enabled, a scheduled agent can manage the cron table like any chat
+session: schedule follow-up one-shots from within scheduled work, tune its own
+cadence, or run a "cron librarian" job that reconciles the whole table
+(list, then update/remove/create as needed). Two properties keep this sane:
+
+- **One flat, user-owned table.** Jobs created from a cron run land in the
+  same `jobs.json` as every other job with no special ownership — you can
+  list, edit, or remove them exactly as if you had created them yourself.
+- **No dangling delivery.** A cron run is ephemeral, so `deliver: origin`
+  from inside one is resolved **at create time** to the creating job's own
+  concrete target (`platform:chat_id[:thread_id]`, or `local` if the creating
+  job delivers nowhere). A job created by a scheduled agent can never point
+  its output at a session that no longer exists. Explicit targets
+  (`local`, `all`, `telegram:<chat_id>`) are honored verbatim.
+- **A job may remove itself and still report.** The "watch for X, tell me
+  once, then stop" pattern — a recurring job whose run calls
+  `cronjob(action="remove", job_id=<its own id>)` and then answers — delivers
+  that final response and records the run as `completed`; the job record and
+  its `cron/output/<job_id>/` directory are gone afterwards and the final run
+  is not written there. Deleting the record from *outside* the run (another
+  process, or a replacement job reusing the id) still discards the stale
+  run's output, as before.
+
+Prefer prompts that update existing jobs (list first, then update by ID)
+over ones that create new jobs each run.
+
+## How it works
+
+**Cron execution is handled by the gateway daemon.** The gateway ticks the scheduler every 60 seconds, running any due jobs in isolated agent sessions.
+
+```
+hermes gateway install     # Install as a user service
+sudo hermes gateway install --system   # Linux: boot-time system service for servers
+hermes gateway             # Or run in foreground
+
+hermes cron list
+hermes cron status
+```
+
+`hermes cron status` reports whether the scheduler is alive (gateway process, ticker heartbeat, last successful tick) and the soonest scheduled run across your active jobs, ordered by actual instant even when jobs store different UTC offsets. A `next_run_at` that is already more than 15 minutes in the past is never shown as an upcoming "Next run": `cron status` prints `⚠ Next run <time> is OVERDUE — passed 7h ago but the job has not fired`, `cron list` and the in-chat `/cron list` label the row `Overdue:`, the dashboard and the Desktop cron panel (including a Bot's Routines card) show `Overdue since`, and when the scheduler has stopped ticking `status` (with the gateway down) and the dashboard Cron page also say when it last ticked. That is the signature of a scheduler that stopped ticking — restart the gateway (`hermes gateway restart`) so the next tick picks the overdue job up, or run it right away with `hermes cron run <id>`.
+
+For a named agent served by the default-agent multiplexer, `hermes cron status` names that scheduler host and reports the named agent's own heartbeat health. Missing or stale heartbeats point to `hermes --profile default gateway restart`. `cron list` and `cron create` also warn when that heartbeat is missing or stale; `cron status` additionally checks the last successful tick and reports tick errors.
+
+#### Cron store not writable (full disk, read-only mount, permissions)
+
+When the cron store (`~/.hermes/cron/`, or the agent's own `cron/` directory) can't be written, for example because the disk is full (`ENOSPC`), the mount is read-only (`EROFS`) or the permissions are wrong (`EACCES`), the scheduler does not run a job whose run it can't record. That prevents double fires after recovery. The ticker keeps running. It stops attempting the doomed writes and re-checks the store about once a minute. The outage shows up in four places:
+
+- `hermes cron status` probes the store itself and leads with `⚠ Cron store is NOT writable — scheduled jobs are being skipped`. Below that it shows the store path, the OS error, the last successful write and how many due runs have not fired. `hermes cron list` prints a one-line banner.
+- `hermes doctor` warns when the store is not writable, or when its filesystem has less than 100 MB free.
+- The gateway posts one notice to the agent's home channels when the store becomes unwritable and one when it has stayed writable for an hour (a store that fails again within that hour posts nothing more, so the last notice always matches its state). Both respect `display.suppress_warning_notifications` and use the agent's `display.language`.
+- Monitoring exports `hermes.cron.store.writable` (0 while any agent's store served by this gateway is unwritable, else 1) and `hermes.cron.store.skipped_runs` (summed over those stores).
+
+To fix it, free disk space on the filesystem holding the store, remount it read-write, or fix the ownership and permissions of the store directory so the gateway user can write it. You don't need to restart anything. On the next tick that can write, each job that stayed due fires **once** under the normal [misfire catch-up](#misfire-catch-up) rules, not once per missed tick. A one-shot that came due during the outage fires once instead of expiring (unless the gateway restarts while the store is unwritable).
+
+### Gateway scheduler behavior
+
+On each tick Hermes:
+
+1. loads jobs from `~/.hermes/cron/jobs.json`
+2. checks `next_run_at` against the current time
+3. starts a fresh `AIAgent` session for each due job
+4. optionally injects one or more attached skills into that fresh session
+5. runs the prompt to completion
+6. delivers the final response
+7. updates run metadata and the next scheduled time
+
+A file lock at `~/.hermes/cron/.tick.lock` prevents overlapping scheduler ticks from double-running the same job batch.
+
+### Restart-safe workers under systemd
+
+When the gateway runs as a systemd service, each due job is handed to an external worker process launched in a transient user scope (`systemd-run --user --scope`), so restarting the gateway mid-job does not kill the job. Creating that scope needs a user systemd session; hosts without one (containers, minimal LXCs, a service user without linger) cannot provide it.
+
+By default cron then **degrades**: the job still runs as a separate external process with the same execution handoff, but without cgroup isolation, so a gateway restart during the job kills it (the execution ledger records that). One warning is logged per gateway process. To fail closed instead — skip the job and record the error on the job row — set:
+
+```
+cron:
+  require_restart_safe_scope: true
+```
+
+The lasting fix is a user session for the gateway user: `sudo loginctl enable-linger <gateway-user>` (and `XDG_RUNTIME_DIR` / `DBUS_SESSION_BUS_ADDRESS` in the unit for system-level installs), then restart the gateway. Kanban workers always require a scope under the managed gateway regardless of this key: a spawn the host cannot scope is recorded on the card as an infrastructure failure and retried later, never charged to the card (see the [Kanban docs](/docs/user-guide/features/kanban#workers-and-systemd-cgroups)).
+
+The worker is the gateway's own interpreter running `python -m cron.scheduler`, with the gateway's checkout pinned on its `PYTHONPATH` (plus any entries the gateway itself was started with), so it imports the same Hermes tree the gateway runs — regardless of the venv's editable-install mapping, the unit's `WorkingDirectory`, or `PYTHONSAFEPATH` on the host. A worker that dies before acknowledging the handoff records its own stderr tail in the job's last error and in the execution ledger, so the failing import (or whatever killed it) is named instead of a bare exit code.
+
+A worker (or a gateway) that spans an in-place `hermes update` keeps the code it booted on: the whole bookkeeping path that runs after a job finishes (status, next run, execution ledger, incidents, failure notice) is loaded when the cron package is imported, never on first use minutes later against a tree that has since moved on. Delivery targets are resolved once before the job body too (agent jobs in preflight, script-only jobs right before their script), so `deliver: telegram:<chat>` and other platform targets do not first import plugin or send code after the run. The finished run is therefore always recorded, and its delivery handed off, on the generation that started it; from the restart-safe worker the platform send itself is made by the gateway through the delivery queue.
+
+### Execution history
+
+Hermes records each claimed cron attempt in the agent-local
+`~/.hermes/cron/executions.db` before executor or provider dispatch. Attempts
+move through `claimed`, `running`, and one immutable terminal state:
+`completed`, `failed`, or `unknown`. After restart — and before every manual
+`hermes cron run` / `/cron run`, so a one-shot invocation with no scheduler
+running heals the ledger too — Hermes marks an abandoned attempt `unknown` only
+when the original PID and process-start fingerprint prove that its owner is
+gone, or when a live owner has been **silent** for longer than the derived
+stale bound (`max(3 × HERMES_CRON_TIMEOUT, script timeout, 2 h)`): the run
+monitor stamps `progress_at` on the attempt while the agent is still calling
+tools or streaming, so a healthy multi-hour job is never reclaimed mid-run, while
+a worker deadlocked on a lock stops stamping and is released once the bound
+passes. Unknown attempts are audit records and are never automatically rerun.
+
+Inspect recent attempts with `hermes cron runs [job-id] --limit 20` (alias:
+`history`); each row shows the run's status and what happened to its message
+(`delivery=delivered`, `NOT delivered`, `nothing sent`, …). Terminal history is bounded; active attempts are never pruned. The
+ledger is included in quick backups.
+
+Scheduled attempts also record their exact scheduled instant, separately from
+the time they were claimed. If an old `jobs.json` snapshot re-arms an occurrence
+that the retained ledger records as completed, Hermes skips that replay and
+re-anchors recurring jobs. This works even when the snapshot predates the
+dispatch stamp or the original run started late. Explicit manual runs do not
+consume a scheduled occurrence's identity.
+
+This is not an exactly-once side-effect guarantee: legacy rows without an
+identity, pruned history, unavailable ledgers, and interrupted attempts cannot
+prove completion. Restoring the ledger itself to an older backup also removes
+that evidence. External fire callbacks identify the currently accepted store
+claim, not an upstream scheduled slot absent from the callback.
+
+### Repeated-failure review nudge
+
+Each job tracks a `failure_streak` — consecutive failed runs (delivery
+failures don't count). A run that fails before the agent is reached at all —
+a bad import after a half-applied update, a provider client that cannot be
+constructed — counts and alerts the same as one the agent itself failed. When
+a *recurring* job's streak reaches the threshold, the failure message
+delivered to chat gains a review nudge telling you the job has failed N runs
+in a row and suggesting you fix, pause (`hermes cron pause <job>`), or remove
+it. Any successful run resets the streak, and `hermes cron list` shows the
+streak alongside a failing job's last run. One-shot jobs never nudge.
+
+```
+cron:
+  failure_nudge_threshold: 3   # default; 0 disables the nudge
+```
+
+### Automatic re-runs when the model was unreachable
+
+A recurring job whose run fails with a transient network or DNS error before
+a single model call was made — the classic case is a fire right after the
+computer wakes, while the VPN or Wi-Fi is still reconnecting — does not sit
+out a whole period. The scheduler re-runs it automatically after **5, 15, and
+30 minutes** (inspired by Claude Cowork's scheduled-task re-runs), then falls
+back to the normal schedule. Because zero API calls were made, the re-run is
+spend-neutral and cannot duplicate any side effect. Re-runs also do not count
+toward a job's `repeat` limit: the occurrence they repeat already counted once.
+
+The same protection covers a narrower storage outage: if a turn fails closed
+because the session store stayed locked **before any tool ran in that turn**,
+it re-runs after **1 and 5 minutes**. A locked-store failure after a tool may
+have run is never re-run automatically, because repeating it could duplicate
+that tool's effects.
+
+Jobs with a pre-run `script` are never re-run this way: the script already ran
+before the failure and may have consumed its trigger (for example deleted a
+readiness file), so a re-run could see `wakeAgent: false` and report a silent
+success that did none of the work. The same goes for monitor jobs
+(`monitor_script` / `monitor_url`), which record the changed output before the
+agent runs, so a re-run would see "no change" and stay silent, and for manual
+run-nows (`cronjob run`, dashboard Run), whose one-off prompt is used up by the
+failed run and whose pending scheduled slot must stay in place. Their failure
+alerts as usual.
+
+While a re-run is pending, the interim failure notice is suppressed — you get
+the real result when a re-run succeeds, or a normal failure alert once the
+ladder is exhausted. Any run that gets past the transient gate (success or
+failure) resets the ladder. One-shot jobs are excluded: their dispatch
+accounting is at-most-times and a consumed dispatch is never resurrected.
+Retries never fire past the schedule's own next occurrence when that comes
+sooner.
+
+```
+cron:
+  retry_unreachable: false   # default true; disables the automatic re-runs
+```
+
+### Holding a job through a closed provider usage window
+
+The mirror case: the provider says exactly how long it will stay closed. When
+the scheduler resolves a subscription provider (currently the OpenAI Codex
+usage probe) and the provider reports its usage limit exhausted with a
+`retry after <N>s` hint (often many hours), and the whole fallback chain is
+unavailable, re-firing a sub-hourly job into that window is guaranteed to fail
+identically on every tick — and to alert every time. A 429 the model API
+returns mid-run is not held this way; it is retried on the normal cadence.
+
+Instead, the scheduler **parks the job**: the one failure alert says the
+window is closed and that the job is held. If the provider reopens well before
+a **sparse** cron job's next natural occurrence (at least half a schedule
+period early), a blocked scheduled occurrence retries once at that recovery
+boundary; a second quota failure waits for the natural schedule. Dense
+schedules, manual runs and interval jobs retain their natural next run.
+Otherwise, missed occurrences are coalesced and
+`next_run_at` moves to the first scheduled occurrence after the window. The
+parked instant is stored as `quota_hold_until`; nothing fires or alerts before
+it. Any run that reaches the model clears the hold. One-shot jobs are not held.
+
+### Failure incidents: alert once, remind on a cooldown, acknowledge
+
+A recurring job that keeps failing with the *same* error alerts you **once**,
+not on every run. Each failure is recorded as a durable **incident**, keyed by
+the job plus a normalized signature of the error text (case, whitespace and
+measured durations such as `idle for 603s` are ignored), in the same per-agent
+ledger database as the execution history; the first failure of a signature is
+always delivered, and repeats are then withheld while the incident is `alerted`
+(the run is still recorded — `hermes cron runs` and the failure streak see it,
+only the ping is held back).
+
+```
+cron:
+  failure_repeat_alert_hours: 6   # still broken after this long → one reminder ping,
+                                  # then silent again; 0 = alert on every failing run
+```
+
+Anything that changes the picture alerts immediately: a *different* error mints
+its own incident and pings at once, and a successful run re-arms the signature
+so the same error after a green run alerts again. If the incident ledger cannot
+be read, the ping is delivered rather than swallowed.
+
+```
+hermes cron incidents                 # list incidents (newest activity first)
+hermes cron incidents --state alerted # filter: detected | alerted | resolved | closed
+hermes cron incidents ack <id>        # acknowledge — silence this signature for good
+```
+
+Acknowledging an incident silences the failure ping for that exact signature
+only, reminders included. Nothing else changes: the run history still records
+every failure, the failure streak keeps counting, and the moment the job starts
+failing with a *different* error a new incident is minted and alerts fire
+again.
+
+A successful run marks every open incident for that job `resolved`, so the
+list reflects current health rather than every failure the job ever had. If
+the job later fails with the *same* error, the resolved incident re-opens as
+`detected` and you are alerted again. Acknowledged (`closed`) incidents are
+the exception: a success leaves them alone, and a repeat stays silent.
+
+Incident lifecycle: `detected` (failure recorded) → `alerted` (at least one
+failure ping reached delivery; `alerted_at` is the latest one and starts the
+reminder cooldown) → `resolved` (the job ran OK afterwards; re-opens on a
+repeat) or `closed` (acknowledged; terminal for that signature). Stored error
+text is secret-redacted and truncated before it is written.
+
+### Fleet health check: `hermes cron doctor`
+
+`hermes cron doctor` is a read-only health check over every active job. It prints grouped, per-job issues and exits `1` while any finding stands, including historical late or catch-up dispatches (`0` when no findings remain).
+
+A successful catch-up does not clear the lateness warning; the next on-time dispatch does. A watchdog such as `hermes cron doctor || alert` can therefore keep alerting for a full schedule interval after the host wakes, even if the catch-up succeeds.
+
+```
+hermes cron doctor
+```
+
+Checks per active job:
+
+- last run failed (`last_status` not ok, with the recorded error),
+- last delivery failed (the output was produced but never reached you),
+- last dispatch was late or caught up after a missed schedule (`last_dispatch`); this warning clears at the next on-time fire,
+- a scheduled fire could not reach the runner (`last_fire_error`), with the recorded timestamp and a shortened reason; this warning clears after a successful run,
+- `next_run_at` missing, or parked in the past beyond a 15-minute ticker
+  grace window — the "job is silently not firing" signal (scheduler dead,
+  gateway down, or a wedged fire-claim),
+- script missing, not a file, or resolving outside `HERMES_HOME/scripts`,
+- `no_agent` job with no script,
+- configured `workdir` that no longer exists.
+
+Doctor never mutates jobs or state — it only reports. Pair it with
+`hermes cron incidents` (durable failure records) and `hermes cron runs`
+(attempt ledger) when digging into a flagged job.
+
+## Delivery options
+
+When scheduling jobs, you specify where the output goes:
+
+| Option | Description | Example |
+| --- | --- | --- |
+| `"origin"` | Back to where the job was created | Default on messaging platforms |
+| `"local"` | Save to local files only (`~/.hermes/cron/output/`) | Default on CLI |
+| `"telegram"` | Telegram home channel | Uses `TELEGRAM_HOME_CHANNEL` |
+| `"telegram:123456"` | Specific Telegram chat by ID | Direct delivery; on the job's own origin chat it keeps the topic the job was created in (Telegram and Slack only) |
+| `"telegram:-100123:17585"` | Specific Telegram topic | `chat_id:thread_id` format |
+| `"telegram:-100123:1"` | The forum's General topic | Posts top-level even when the job was created in a topic |
+| `"discord"` | Discord home channel | Uses `DISCORD_HOME_CHANNEL` |
+| `"discord:#engineering"` | Specific Discord channel | By channel name |
+| `"slack"` | Slack home channel |  |
+| `"whatsapp"` | WhatsApp home |  |
+| `"signal"` | Signal |  |
+| `"matrix"` | Matrix home room |  |
+| `"mattermost"` | Mattermost home channel |  |
+| `"email"` | Email |  |
+| `"sms"` | SMS via Twilio |  |
+| `"homeassistant"` | Home Assistant (plugin) | Uses `HASS_HOME_CHANNEL`; requires the [`homeassistant` plugin](/docs/user-guide/messaging/homeassistant) |
+| `"dingtalk"` | DingTalk |  |
+| `"feishu"` | Feishu/Lark |  |
+| `"wecom"` | WeCom |  |
+| `"weixin"` | Weixin (WeChat) |  |
+| `"bluebubbles"` | BlueBubbles (iMessage) |  |
+| `"qqbot"` | QQ Bot (Tencent QQ) (plugin) | Uses `QQBOT_HOME_CHANNEL`; requires the [`qqbot` plugin](/docs/user-guide/messaging/qqbot) |
+| `"inbox"` | The Desktop/Web Inbox: the run's own session, unread, continuable | Default for jobs created in a Desktop/Web chat (not Bot Chat) |
+| `"bot-chat"` | This agent's canonical Bot Chat — the bot reads the output and responds | Machine-local |
+| `"bot-chat:research"` | Another local agent's Bot Chat | Validated at create time |
+| `"all"` | Fan out to every connected home channel | Resolved at fire time |
+| `"telegram,discord"` | Fan out to a specific set of channels | Comma-separated list |
+| `"origin,all"` | Deliver to the origin **plus** every other connected channel | Combine any tokens |
+
+The agent's final response is automatically delivered to the configured `deliver:` target — the agent does not send messages itself, so there is nothing to call in the cron prompt.
+
+Delivered output is secret-redacted on the way out, on every lane: the platform message, the
+session mirror (payload and the job name spliced around it), and a `bot-chat` turn. Credential
+shapes (vendor-prefixed API keys, tokens, `KEY=value` assignments) are masked even when
+`security.redact_secrets: false` — that setting governs your own logs, not what leaves the
+machine — and a redactor failure replaces the payload rather than sending it unscanned.
+Credential-named URL query parameters are not stripped (magic links and pre-signed URLs are
+legitimate cron output), and user-chosen secrets with no recognisable shape are not detected.
+The run document under `cron/output/<job_id>/` keeps the agent's response as written.
+
+### Delivery failures are a distinct status
+
+Execution and delivery are tracked separately. When the agent run succeeds but
+the output never reaches the target (platform 5xx, rate limit, stale session,
+adapter returned no positive evidence of a send), the job records
+`last_status: delivery_failed` — never a plain `ok` — with the reason in
+`last_delivery_error`. `hermes cron list` shows it in yellow as
+`delivery_failed: <reason>`, `hermes cron doctor` reports it as a delivery
+issue, and a manual `cronjob run` reports `success: false` with the delivery
+error. A delivery failure does not count toward the job's `failure_streak`
+(the agent did its job); the next fully successful run returns the status to
+`ok`.
+
+A failed delivery stays visible after later runs:
+
+- **An incident, and a notice when there is somewhere else to send it.** Each
+  failed send opens (or refreshes) one `delivery_failed` incident per job and
+  target, listed by `hermes cron incidents`. One `ran, but delivering its result failed: <reason>` notice goes to the job's `failure_deliver` when set.
+  Otherwise it goes to the home channel of the platform that refused, but only
+  when that home is a different destination: the target that refused is never
+  sent to again. With neither, nothing is sent and the failure stays in
+  `hermes cron runs` and `hermes cron incidents`. The notice follows the same
+  throttle as failure pings: a target that refuses every run sends one notice,
+  then a reminder only after `cron.failure_repeat_alert_hours`. Acking the
+  incident silences it. The next clean send resolves it. A notice that itself
+  fails never triggers another notice. A refusal seen before any notice
+  destination existed is notified on the next refusal after one is configured.
+  A send cut off by a gateway exit may have arrived, so its notice says the
+  result `may not have been delivered` instead.
+- **`last_delivery_error` survives silent runs.** A `[SILENT]` or `no_change`
+  tick sends nothing, so it keeps the previous send's error. Only a later send
+  clears it.
+- **`hermes cron runs` prints each run's delivery outcome**: `delivered`,
+  `NOT delivered`, `delivery pending`, `not delivered: no target`,
+  `nothing sent` (a silent run) or `notice withheld`.
+- **Continuity says when the user never saw the last output.** With
+  `continuity=true`, if the previous run's message was refused, had no target,
+  or was never confirmed, the injected "previous output" block says so. The
+  next run then doesn't treat it as already reported.
+
+### Inbox delivery (`inbox`)
+
+`inbox` files each run's own session (the transcript the scheduler already writes for that
+fire) into the agent's **Inbox**, a sidebar entry in the Desktop app and the Web app with an
+unread badge and a notification when a new result lands. Nothing is copied: the inbox item IS
+the run session, and its read state is the session's normal unread watermark on the backend,
+so every client sees the same unread items.
+
+**A run that compressed is filed at its live tip.** Rotation gives the conversation a continuation
+child and carries the inbox marker to it, so the item you open is the transcript that produced the
+preview, not the truncated segment the fire started in. The listing reads the newest live marked
+sessions under a cap, through an index on the marker, so its cost is the page rather than the
+agent's history.
+
+**Default.** A job created from a Desktop or Web chat that is not the canonical Bot Chat, with
+`deliver` omitted or `origin`, delivers to `inbox`. Before this, such a job wrote its result
+into the creating chat as a note. Jobs created in the Bot Chat keep Bot Chat delivery, and
+CLI/TUI jobs keep the local-chat note. A script-only job (`no_agent`) writes no run session, so it
+keeps its old default, and an explicit `inbox` target on one is refused when the job is created
+or updated. A fire that fails before its run session exists has nothing to file, so its notice
+goes to the chat that created the job, as `origin` did.
+
+**Continuing.** Open an item and reply from the Desktop or the Web app. A run that finished becomes
+an ordinary chat on the surface you reply from: on that first message the session's frozen cron
+policy is rebuilt once as a fresh chat of that client (the Desktop gets its normal toolset,
+`desktop_ui` included, and the Desktop platform hint), and the run's stored system prompt is
+rebuilt for it. That one turn re-sends the prompt prefix uncached; afterwards the conversation is
+cached like any other chat. A run that is still executing stays read-only until it finishes, and
+a reply from the CLI or TUI keeps the run read-only.
+
+### Bot Chat delivery (`bot-chat`)
+
+`bot-chat` delivers the output **into an agent's canonical "Bot Chat" session as a real message**. Unlike every other target — where the recipient is a human reading a channel — the recipient here is the bot itself: it receives the output as an incoming message, acts on anything that needs action, and responds in its chat. Use it when scheduled output should be *processed*, not just posted.
+
+- `bot-chat` (bare) targets the job's own agent.
+- `bot-chat:<profile>` targets another agent **on the same machine**. Names are validated against `hermes profile list` when the job is created; agents on other gateways or machines can never be targeted, so same-named agents across machines are unambiguous.
+- Each delivery costs the target bot one full agent turn — mind the schedule frequency.
+- Composes with other targets (`bot-chat,telegram`) but is never included in `all`.
+- If the canonical chat is open in a mailbox-capable Desktop/TUI backend, delivery is **durably queued immediately**, whether the bot is idle or busy. Only that live owner runs the incoming turn; cron does not start a competing CLI writer. An agent that has no Bot Chat yet gets one created on first delivery. If the target agent's gateway is not running, or refuses the delivery for its own state (draining for a restart or update, compression busy, a full queue), nothing was handed over: the output is parked under its receipt ID in `cron/bot_chat_pending/` and a later tick hands it to the gateway once (parked outputs go oldest first). The run shows `delivery_queued` meanwhile. Cron never starts its own Bot Chat turn. A refusal about the delivery itself (for example a permission error) is recorded `delivery_failed` with the reason and is not retried.
+- **Queued is not completed.** Cron records receipt IDs and `queued`/`claimed` statuses in `last_delivery_queued`, with delivery outcome `queued` (neither delivered nor failed). A successful job shows `delivery_queued`; genuine errors on other targets still take precedence as delivery failures. The bot may complete later. The durable receipt in the target agent's `runtime/bot_live_delivery/<receipt-id>.json` is authoritative for the turn itself. For an agent job the send rides the gateway delivery queue, and once the gateway has handed it to the bot the run settles to `ok` (accepted, not answered) while `last_delivery_queued` keeps the receipt; a refused hand-off settles to `delivery_failed`. Script-only (`no_agent`) Bot Chat deliveries stay `delivery_queued`: cron never rewrites that history when the bot's turn later completes.
+- Rechecking the same execution inspects its existing receipt, even if the owner has disappeared. It never falls back to another writer after acceptance. `failed`, `cancelled`, or `ambiguous` receipts are not automatically replayed; inspect the chat and receipt before intentionally starting new work. Each new cron execution has a distinct delivery ID.
+
+### Routing intent (`all`)
+
+`all` lets you ship one cron job to every messaging channel you have configured, without having to enumerate them by name. It is **resolved at fire time**, so a job created before you wired up Telegram will pick up Telegram on the next tick after you set `TELEGRAM_HOME_CHANNEL`.
+
+Semantics: `all` expands to every platform with a configured home channel. Zero is fine; the job simply produces no delivery targets and is recorded as a delivery failure upstream.
+
+A home channel saved in `config.yaml` for a platform whose plugin is not loaded in that agent (not installed, disabled, or a platform that moved out of core) cannot be reached by `all` or by the origin-less `origin` fallback. The run reports it in `last_delivery_error` and logs one warning naming the platform and the command that fixes it, instead of skipping it silently.
+
+`all` composes with explicit targets. `origin,all` delivers to the origin chat *plus* every other connected home channel, de-duplicating by `(platform, chat_id, thread_id)`.
+
+### Telegram cron topic (`TELEGRAM_CRON_THREAD_ID`)
+
+When Telegram topic mode is enabled, the root DM is reserved as a system lobby — replies sent there are rebuffed with a lobby reminder and `reply_to_message_id` is dropped, so you cannot reply to a cron message that landed in the main chat.
+
+Point cron at a dedicated forum topic instead:
+
+1. In Telegram, open the bot DM and create a topic named e.g. `Cron`. Long-press the topic header → **Copy link**; the trailing integer is the topic's `message_thread_id`.
+2. Set `TELEGRAM_CRON_THREAD_ID=<that id>` in your `.env`.
+
+This applies only to cron deliveries. `TELEGRAM_HOME_CHANNEL_THREAD_ID` (used elsewhere, e.g. restart notifications) is unchanged. Explicit `deliver="telegram:chat_id:thread_id"` targets continue to win over the env var. Replies to cron messages now arrive in the existing topic session, so you can act on them directly.
+
+### Response wrapping
+
+By default, delivered cron output is wrapped with a header and footer so the recipient knows it came from a scheduled task:
+
+```
+Cronjob Response: Morning feeds
+(job_id: <id>)
+-------------
+
+<agent output here>
+
+To stop or manage this job, send me a new message (e.g. "stop reminder Morning feeds").
+```
+
+When you reply to a wrapped delivery, the agent receives the quoted report marked as a past
+scheduled delivery for reference, so its action items are not treated as a new request unless
+your reply asks for them. A long delivery split into several messages is marked on every part,
+not only the first. Unwrapped deliveries (`wrap_response: false`) carry no marker and are
+quoted like any other message.
+
+To deliver the raw agent output without the wrapper, set `cron.wrap_response` to `false`:
+
+```
+# ~/.hermes/config.yaml
+cron:
+  wrap_response: false
+```
+
+#### Per-job override
+
+A single job can override the global setting, for example to get one briefing delivered clean while every other job keeps its header. An override set on the job always wins; a job without one follows `cron.wrap_response`.
+
+From the CLI:
+
+```
+hermes cron create "0 8 * * *" "Morning briefing" --no-wrap-response   # deliver raw
+hermes cron edit <job_id> --wrap-response                               # force the wrapper on
+hermes cron edit <job_id> --inherit-wrap-response                       # follow the global setting again
+```
+
+Through the `cronjob` tool, set `wrap_response` to `on`, `off` or `inherit`. Leaving it out keeps the job's current setting, and a new job inherits. The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
+
+### Push notifications (`cron.delivery.notify`)
+
+Cron output is a *final* delivery, not a progress message, so by default it is
+sent with the platform's notification flag set — on Telegram this means the
+brief triggers a push even when the adapter's notification mode is `important`
+(which otherwise sends with `disable_notification=true`, and users report the
+silent brief as "never delivered"). To restore silent deliveries:
+
+```
+# ~/.hermes/config.yaml
+cron:
+  delivery:
+    notify: false   # default: true
+```
+
+The flag rides both the text send and any media attachments, so a run never
+pushes for one and stays silent for the other.
+
+### Delivery confirmation and the `UNVERIFIED` state
+
+A live-adapter delivery is logged as delivered only on positive evidence from
+the adapter: an explicit `success` that is not a filtered drop
+(`delivered: false`), plus a `message_id` or `raw_response`. A result carrying
+`success` but neither piece of evidence — the shape Slack, Matrix and
+Mattermost adapters return — is still accepted (it is not proof of failure),
+but the run is recorded on the job as `last_delivery_unverified` and surfaces
+in `hermes cron list`:
+
+```
+⚠ Delivery UNVERIFIED: adapter acked slack:C0123456 without message_id/raw_response
+```
+
+and in `hermes cron doctor` as `last delivery unverified (...)`. The marker is
+cleared by the next run that delivers with evidence. An empty payload (no text
+and no media) is never handed to an adapter; it fails closed and is reported in
+`last_delivery_error` instead of being logged as delivered.
+
+### Continuable jobs (reply to a cron delivery)
+
+By default a cron delivery is fire-and-forget: the message is sent, but it does
+not live in the chat's conversation history, so if you reply to it the agent
+has no record of what it said. Set a job **continuable** and the delivered brief
+becomes a conversation you can reply into — the agent has the brief in context
+instead of asking "what is Task #2?".
+
+Opt-in, **default off**. Enable globally in config, or per-job via the `cronjob`
+tool's `attach_to_session` (which overrides the global setting for that one job):
+
+```
+# ~/.hermes/config.yaml
+cron:
+  mirror_delivery: false   # set true to make cron deliveries continuable
+```
+
+Behaviour is **thread-preferred**, scoped to the job's own conversation:
+
+- **Thread-capable platforms** (Telegram topics, Discord/Slack/Matrix threads): each
+  delivery opens its own dedicated thread and the brief is seeded into that
+  thread's session, so a reply in-thread continues with full context. A
+  recurring job (e.g. a daily brief) opens a fresh thread per run, keeping each
+  delivery's follow-up discussion isolated.
+  A job created *inside* a Telegram topic (or another thread) keeps delivering to
+  that topic instead, since its origin pins it. To give such jobs a fresh thread
+  per run too, set `platforms.telegram.extra.cron_fresh_thread_per_run: true`
+  (Telegram forum topics; Discord cannot nest a thread inside the job's thread,
+  so a Discord job created in a thread keeps delivering there). It only affects
+  deliveries back to the job's own topic; an explicit `chat_id:thread_id` target
+  is never overridden.
+- **DM-only platforms** (WhatsApp, Signal, SMS): no threads exist, so the brief
+  is mirrored into the target DM session instead (the origin DM, or the home DM
+  for fallback and bare-platform jobs) — the DM itself is the continuation surface.
+
+Only the job's **own conversation** is ever touched:
+
+- the **origin chat** the job was created in;
+- the **home-channel fallback** when `deliver: origin` captured no origin (jobs
+  created by scripts, or from a session on the request/response `api_server`
+  platform, which cannot receive a delivery) — the
+  user's primary conversation standing in for the origin;
+- a job's **single explicit `platform:chat` target**, but only when the job
+  itself opts in with `attach_to_session: true` — the job author declares that
+  target a conversation. The global `mirror_delivery` flag alone never makes an
+  explicitly-addressed chat continuable.
+
+Broadcast expansions (`all`) are never made continuable. A user-written bare
+platform name (`deliver: slack`) addresses that platform's home channel
+deliberately and follows the same rules as the home-channel fallback above.
+After upgrading, existing `deliver: <platform>` jobs with `cron.mirror_delivery: true`
+can open a new thread per run on thread-capable platforms. Set `attach_to_session: false`
+on a job to opt out of this thread-per-run behaviour.
+
+The mirror is written as a labelled user turn (`[Cron delivery: <task name>]`), which keeps
+the conversation history alternation-safe across all model providers.
+
+#### Flat, in-channel continuation (Slack)
+
+The thread-preferred behaviour above mints a dedicated thread on every
+delivery. If you'd rather have a continuable job land **flat in the channel
+timeline** — no thread — set the Slack **continuable surface** to `in_channel`:
+
+```
+# ~/.hermes/config.yaml
+slack:
+  cron_continuable_surface: in_channel   # default: thread
+  reply_in_thread: false                 # required pairing (see below)
+  require_mention: false                 # so a plain reply continues the job
+```
+
+In `in_channel` mode the brief is delivered as an ordinary top-level channel
+message (no thread is opened), and your reply continues the job via the
+channel's shared session. Three settings work together:
+
+- **`cron_continuable_surface: in_channel`** — skips thread creation on delivery.
+- **`reply_in_thread: false`** (required) — makes the bot answer your reply
+  *flat* in the channel and key it to the same whole-channel session the brief
+  was seeded into. Without it the continuation still works but arrives in a
+  thread (it falls back safely to thread-style continuation, never a dropped
+  reply — the gateway logs a warning at startup so you can spot the mismatch).
+- **`require_mention: false`** (or add the channel to `free_response_channels`)
+  — so you can reply with a plain message; otherwise the bot only wakes when you
+  `@`-mention it on each reply.
+
+Because the continuation is the **whole-channel** session, it is shared: other
+chatter in the channel — and a second continuable in-channel job — join the same
+rolling conversation. That is inherent to "flat in a channel" and is the same
+tradeoff `reply_in_thread: false` users already accept; use the default
+`thread` surface when you want each delivery's follow-up isolated.
+
+This is a Slack capability today. Other platforms accept the key but fall back
+to the `thread` surface (their continuation primitives differ); the choice is
+per-platform, set under each platform's config. It's a gateway-side config flag
+— a `/restart` picks it up; no Slack app reinstall is needed.
+
+> [!NOTE]
+>
+> **1:1 DMs**
+>
+> `cron_continuable_surface` is a **channel** setting — a 1:1 DM has no
+> thread-vs-timeline split to choose between (the DM is already flat), so the key
+> has no effect there. What governs whether a DM cron delivery is continuable is
+> the separate, pre-existing knob **`slack.dm_top_level_threads_as_sessions`**:
+>
+> - **`false`** — all top-level DMs share one rolling DM session, so a continuable
+>   cron brief and your reply land in the **same** session and the job continues in
+>   context. This is what you want for continuable cron in a DM.
+> - **`true`** (default) — each top-level DM message is its own session, so a reply
+>   to a delivered brief starts a *fresh* session that has no record of the brief.
+>   Continuation does not work in this mode (for cron or any other flat delivery).
+>
+> So for a continuable cron job delivered to a 1:1 DM, set
+> `slack.dm_top_level_threads_as_sessions: false`. `cron_continuable_surface` is
+> not required (and is ignored) for DMs.
 
 ### Silent suppression
 
@@ -1586,40 +1580,38 @@ cronjob(action="create", name="summarize-new-msgs",
 
 The same pattern works for any data source you can query from a script — Postgres, an HTTP API, your own state store — without baking a SQL evaluator into the cron subsystem.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Hermes's own `~/.hermes/state.db` is an internal schema that changes between releases. Don't query it from a pre-run gate — point at your own database or feed instead.
->
-> Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/NousResearch/hermes-agent/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three cases at $0, so the work landed as documentation instead.
->
-> ### Chaining jobs: `context_from`
->
-> A cron job can consume the most recent successful output of one or more other jobs by listing their names (or IDs) in `context_from`:
->
-> ```
-> cronjob(action="create", name="daily-digest",
->         schedule="every day 7am",
->         context_from=["ai-news-fetch", "github-prs-fetch"],
->         prompt="Write the daily digest using the outputs above.")
-> ```
->
-> The referenced jobs' most recent completed outputs are injected above the prompt as context for this run. Each upstream entry must be a valid job ID or name (see `cronjob action="list"`). Note: chaining reads the *most recent completed* output — it does not wait for upstream jobs that are running in the same tick.
->
-> ## Job storage
->
-> Jobs are stored in `~/.hermes/cron/jobs.json`. Output from job runs is saved to `~/.hermes/cron/output/{job_id}/{timestamp}.md`.
->
-> Job definitions are plain JSON on disk: they survive `hermes update`, gateway restarts, and machine reboots. A job that was mid-run during a restart is marked `unknown` in the execution ledger — it is not automatically retried, but the job's next scheduled tick fires normally. See [Execution history](#execution-history) for details.
->
-> HDCALLOUTSTARTNOTE
 
-tip
+Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/NousResearch/hermes-agent/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three cases at $0, so the work landed as documentation instead.
 
-Ask the agent to manage jobs through the `cronjob_manage` tool, `hermes cron edit`, or `/cron` — not by patching `jobs.json` directly. Direct edits can fail silently when [file write safety](/docs/user-guide/security#file-write-safety) blocks the path (for example when `HERMES_WRITE_SAFE_ROOT` is set), and the [file-mutation verifier](/docs/user-guide/configuration#file-mutation-verifier) footer is the authoritative signal that nothing was saved.
+### Chaining jobs: `context_from`
+
+A cron job can consume the most recent successful output of one or more other jobs by listing their names (or IDs) in `context_from`:
+
+```
+cronjob(action="create", name="daily-digest",
+        schedule="every day 7am",
+        context_from=["ai-news-fetch", "github-prs-fetch"],
+        prompt="Write the daily digest using the outputs above.")
+```
+
+The referenced jobs' most recent completed outputs are injected above the prompt as context for this run. Each upstream entry must be a valid job ID or name (see `cronjob action="list"`). Note: chaining reads the *most recent completed* output — it does not wait for upstream jobs that are running in the same tick.
+
+## Job storage
+
+Jobs are stored in `~/.hermes/cron/jobs.json`. Output from job runs is saved to `~/.hermes/cron/output/{job_id}/{timestamp}.md`.
+
+Job definitions are plain JSON on disk: they survive `hermes update`, gateway restarts, and machine reboots. A job that was mid-run during a restart is marked `unknown` in the execution ledger — it is not automatically retried, but the job's next scheduled tick fires normally. See [Execution history](#execution-history) for details.
+
+> [!TIP]
+>
+> **tip**
+>
+> Ask the agent to manage jobs through the `cronjob_manage` tool, `hermes cron edit`, or `/cron` — not by patching `jobs.json` directly. Direct edits can fail silently when [file write safety](/docs/user-guide/security#file-write-safety) blocks the path (for example when `HERMES_WRITE_SAFE_ROOT` is set), and the [file-mutation verifier](/docs/user-guide/configuration#file-mutation-verifier) footer is the authoritative signal that nothing was saved.
 
 If a hand edit leaves `jobs.json` malformed, the scheduler repairs it on the next load instead of stopping: entries in the `jobs` list that are not JSON objects are dropped, and a `repeat.completed` that is not a non-negative integer is reset to a valid count (0 when it can't be read). Each repair is logged as a warning (value types only, never contents).
 
@@ -1631,13 +1623,11 @@ The storage uses atomic file writes so interrupted writes do not leave a partial
 
 ## Self-contained prompts still matter
 
-> [!NOTE]
+> [!WARNING]
 >
+> **Important**
 >
-
-Important
-
-Cron jobs run in a completely fresh agent session. The prompt must contain everything the agent needs that is not already provided by attached skills.
+> Cron jobs run in a completely fresh agent session. The prompt must contain everything the agent needs that is not already provided by attached skills.
 
 **BAD:** `"Check on that server issue"`
 

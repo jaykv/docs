@@ -26,8 +26,6 @@ Every name stays the same: the `WEIXIN_*` environment variables (`WEIXIN_ACCOUNT
 
 > [!NOTE]
 >
+> **Upgrading from a release that bundled Weixin**
 >
-
-Upgrading from a release that bundled Weixin
-
-Nothing to do. `hermes update`, or the first start of each agent, installs the plugin from the catalog. Existing credentials, access policies and home channels keep working.
+> Nothing to do. `hermes update`, or the first start of each agent, installs the plugin from the catalog. Existing credentials, access policies and home channels keep working.

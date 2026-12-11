@@ -2,52 +2,50 @@
 
 # Run Hermes Locally with Ollama — Zero API Cost
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> Desktop users: there's a one-click path
+> **Desktop users: there's a one-click path**
 >
 > On the Hermes desktop app, **Settings → Providers → Local Models** installs
 > and manages a local llama.cpp server for you — model downloads, memory
 > fitting, and context sizing included. See [Local Models](/docs/user-guide/local-models).
 > This guide is for manual setup: Ollama specifically, CLI-first workflows,
 > or servers you want to run yourself.
->
-> ## The Problem
->
-> Cloud LLM APIs charge per token. A heavy coding session can cost $5–20. For personal projects, learning, or privacy-sensitive work, that adds up — and you're sending every conversation to a third party.
->
-> ## What This Guide Solves
->
-> You'll set up Hermes Agent running entirely on your own hardware, using [Ollama](https://ollama.com) as the model backend. No API keys, no subscriptions, no data leaving your machine. Once configured, Hermes works exactly like it does with OpenRouter or Anthropic — terminal commands, file editing, web browsing, delegation — but the model runs locally.
->
-> By the end, you'll have:
->
-> - Ollama serving one or more open-weight models
-> - Hermes connected to Ollama as a custom endpoint
-> - A working local agent that can edit files, run commands, and browse the web
-> - Optional: a Telegram/Discord bot powered entirely by your own hardware
->
-> ## What You Need
->
-> | Component | Minimum | Recommended |
-> | --- | --- | --- |
-> | **RAM** | 8 GB (for 3B models) | 32+ GB (for 27B+ models) |
-> | **Storage** | 5 GB free | 30+ GB (for multiple models) |
-> | **CPU** | 4 cores | 8+ cores (AMD EPYC, Ryzen, Intel Xeon) |
-> | **GPU** | Not required | NVIDIA GPU with 8+ GB VRAM speeds things up significantly |
->
-> HDCALLOUTSTARTNOTE
 
-CPU-only works, but expect slower responses
+## The Problem
 
-Ollama runs on CPU-only servers. A 9B model on a modern 8-core CPU gives ~10 tokens/sec. A 31B model on CPU is slower (~2–5 tokens/sec) — each response takes 30–120 seconds, but it works. A GPU dramatically improves this. For CPU-only setups, widen the API timeout via the env var (it's not a `config.yaml` key):
+Cloud LLM APIs charge per token. A heavy coding session can cost $5–20. For personal projects, learning, or privacy-sensitive work, that adds up — and you're sending every conversation to a third party.
 
-```
-# ~/.hermes/.env
-HERMES_API_TIMEOUT=1800   # 30 minutes — generous for slow local models
-```
+## What This Guide Solves
+
+You'll set up Hermes Agent running entirely on your own hardware, using [Ollama](https://ollama.com) as the model backend. No API keys, no subscriptions, no data leaving your machine. Once configured, Hermes works exactly like it does with OpenRouter or Anthropic — terminal commands, file editing, web browsing, delegation — but the model runs locally.
+
+By the end, you'll have:
+
+- Ollama serving one or more open-weight models
+- Hermes connected to Ollama as a custom endpoint
+- A working local agent that can edit files, run commands, and browse the web
+- Optional: a Telegram/Discord bot powered entirely by your own hardware
+
+## What You Need
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| **RAM** | 8 GB (for 3B models) | 32+ GB (for 27B+ models) |
+| **Storage** | 5 GB free | 30+ GB (for multiple models) |
+| **CPU** | 4 cores | 8+ cores (AMD EPYC, Ryzen, Intel Xeon) |
+| **GPU** | Not required | NVIDIA GPU with 8+ GB VRAM speeds things up significantly |
+
+> [!TIP]
+>
+> **CPU-only works, but expect slower responses**
+>
+> Ollama runs on CPU-only servers. A 9B model on a modern 8-core CPU gives ~10 tokens/sec. A 31B model on CPU is slower (~2–5 tokens/sec) — each response takes 30–120 seconds, but it works. A GPU dramatically improves this. For CPU-only setups, widen the API timeout via the env var (it's not a `config.yaml` key):
+>
+> ```
+> # ~/.hermes/.env
+> HERMES_API_TIMEOUT=1800   # 30 minutes — generous for slow local models
+> ```
 
 ## Step 1: Install Ollama
 
@@ -73,25 +71,23 @@ Choose based on your hardware:
 | `gemma2:9b` | ~5 GB | 8+ GB | No | Fast chat, Q&A — cannot call tools |
 | `llama3.2:3b` | ~2 GB | 4+ GB | No | Lightweight quick answers only |
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Tool calling matters
+> **Tool calling matters**
 >
 > Hermes is an **agentic** assistant — it edits files, runs commands, and browses the web through tool calls. Models without tool-call support can only chat; they can't take actions. For the full Hermes experience, use a model that supports tools (like `gemma4:31b`).
->
-> Pull your chosen model:
->
-> ```
-> ollama pull gemma4:31b
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-Multiple models
+Pull your chosen model:
 
-You can pull several models and switch between them inside Hermes with `/model`. Ollama loads the active model into memory on demand and unloads idle ones automatically.
+```
+ollama pull gemma4:31b
+```
+
+> [!NOTE]
+>
+> **Multiple models**
+>
+> You can pull several models and switch between them inside Hermes with `/model`. Ollama loads the active model into memory on demand and unloads idle ones automatically.
 
 Verify the model works:
 
@@ -160,11 +156,9 @@ Not every task needs the biggest model. Here's a practical guide:
 
 > [!NOTE]
 >
+> **note**
 >
-
-note
-
-For full agentic work (editing files, running commands, browsing), `gemma4:31b` is currently the best local option with tool-call support. Check [Ollama's model library](https://ollama.com/library) for newer models — tool-calling support is expanding rapidly.
+> For full agentic work (editing files, running commands, browsing), `gemma4:31b` is currently the best local option with tool-call support. Check [Ollama's model library](https://ollama.com/library) for newer models — tool-calling support is expanding rapidly.
 
 Switch models on the fly inside a session:
 

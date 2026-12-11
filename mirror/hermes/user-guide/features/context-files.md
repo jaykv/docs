@@ -20,60 +20,58 @@ Hermes Agent automatically discovers and loads context files that shape how it b
 
 > [!NOTE]
 >
-> ****
->
-> Priority system
+> **Priority system**
 >
 > Only **one** project context type is loaded per session (first match wins): `.hermes.md` → `AGENTS.override.md` → `AGENTS.md` → `CLAUDE.md` → `.cursorrules`. **SOUL.md** is always loaded independently as the agent identity (slot #1).
 >
 > If an `AGENTS.override.md` exists next to an `AGENTS.md`, the override is loaded **instead of** the committed file — keep a personal (usually gitignored) `AGENTS.override.md` when you want different instructions than the ones checked into the repo, without editing the tracked `AGENTS.md`.
->
-> ## AGENTS.md
->
-> `AGENTS.md` is the primary project context file. It tells the agent how your project is structured, what conventions to follow, and any special instructions.
->
-> ### Directory Chain (git root → working directory)
->
-> When your working directory sits inside a git repository, Hermes loads a **merged chain** of `AGENTS.md` files at session start: the git-root `AGENTS.md` first, then the `AGENTS.md` in every intermediate directory down to your working directory. Deeper files appear later in the prompt, so more specific guidance takes precedence. Each file gets its own provenance header (e.g. `## ../../AGENTS.md`), and identical copies along the chain are deduplicated.
->
-> ```
-> monorepo/                   (git root, cwd = packages/webapp/)
-> ├── AGENTS.md              ← Loaded first (repo-wide conventions)
-> └── packages/
->     ├── AGENTS.md          ← Loaded second
->     └── webapp/
->         └── AGENTS.md      ← Loaded last (most specific, takes precedence)
-> ```
->
-> Outside a git repository, only the working directory itself is checked — parents are never consulted, so an `AGENTS.md` planted in `/tmp` or `$HOME` can't leak into unrelated sessions.
->
-> ### Progressive Subdirectory Discovery
->
-> At session start, Hermes loads the `AGENTS.md` from your working directory into the system prompt. As the agent navigates into subdirectories during the session (via `read_file`, `terminal`, `search_files`, etc.), it **progressively discovers** context files in those directories and injects them into the conversation at the moment they become relevant.
->
-> ```
-> my-project/
-> ├── AGENTS.md              ← Loaded at startup (system prompt)
-> ├── frontend/
-> │   └── AGENTS.md          ← Discovered when agent reads frontend/ files
-> ├── backend/
-> │   └── AGENTS.md          ← Discovered when agent reads backend/ files
-> └── shared/
->     └── AGENTS.md          ← Discovered when agent reads shared/ files
-> ```
->
-> This approach has two advantages over loading everything at startup:
->
-> - **No system prompt bloat** — subdirectory hints only appear when needed
-> - **Prompt cache preservation** — the system prompt stays stable across turns
->
-> Each subdirectory is checked at most once per session. The discovery also walks up parent directories, so reading `backend/src/main.py` will discover `backend/AGENTS.md` even if `backend/src/` has no context file of its own.
->
-> HDCALLOUTSTARTNOTE
 
-info
+## AGENTS.md
 
-Subdirectory context files go through the same [security scan](#security-prompt-injection-protection) as startup context files. Malicious files are blocked.
+`AGENTS.md` is the primary project context file. It tells the agent how your project is structured, what conventions to follow, and any special instructions.
+
+### Directory Chain (git root → working directory)
+
+When your working directory sits inside a git repository, Hermes loads a **merged chain** of `AGENTS.md` files at session start: the git-root `AGENTS.md` first, then the `AGENTS.md` in every intermediate directory down to your working directory. Deeper files appear later in the prompt, so more specific guidance takes precedence. Each file gets its own provenance header (e.g. `## ../../AGENTS.md`), and identical copies along the chain are deduplicated.
+
+```
+monorepo/                   (git root, cwd = packages/webapp/)
+├── AGENTS.md              ← Loaded first (repo-wide conventions)
+└── packages/
+    ├── AGENTS.md          ← Loaded second
+    └── webapp/
+        └── AGENTS.md      ← Loaded last (most specific, takes precedence)
+```
+
+Outside a git repository, only the working directory itself is checked — parents are never consulted, so an `AGENTS.md` planted in `/tmp` or `$HOME` can't leak into unrelated sessions.
+
+### Progressive Subdirectory Discovery
+
+At session start, Hermes loads the `AGENTS.md` from your working directory into the system prompt. As the agent navigates into subdirectories during the session (via `read_file`, `terminal`, `search_files`, etc.), it **progressively discovers** context files in those directories and injects them into the conversation at the moment they become relevant.
+
+```
+my-project/
+├── AGENTS.md              ← Loaded at startup (system prompt)
+├── frontend/
+│   └── AGENTS.md          ← Discovered when agent reads frontend/ files
+├── backend/
+│   └── AGENTS.md          ← Discovered when agent reads backend/ files
+└── shared/
+    └── AGENTS.md          ← Discovered when agent reads shared/ files
+```
+
+This approach has two advantages over loading everything at startup:
+
+- **No system prompt bloat** — subdirectory hints only appear when needed
+- **Prompt cache preservation** — the system prompt stays stable across turns
+
+Each subdirectory is checked at most once per session. The discovery also walks up parent directories, so reading `backend/src/main.py` will discover `backend/AGENTS.md` even if `backend/src/` has no context file of its own.
+
+> [!NOTE]
+>
+> **info**
+>
+> Subdirectory context files go through the same [security scan](#security-prompt-injection-protection) as startup context files. Malicious files are blocked.
 
 ### Example AGENTS.md
 
@@ -196,42 +194,40 @@ keep working; if you did not write the flagged text, treat the warning as a sign
 the file. The exception does not extend to a `SOUL.md` shipped by an agent distribution: `hermes profile install <git-url>` and `hermes profile update` copy a third party's `SOUL.md` into the agent home without
 a scan or an approval prompt, so when `distribution.yaml` owns the file a scanner hit still blocks it.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> warning
+> **warning**
 >
 > This scanner protects against common injection patterns, but it's not a substitute for reviewing context files in shared repositories. Always validate AGENTS.md content in projects you didn't author.
->
-> ## Size Limits
->
-> | Limit | Value |
-> | --- | --- |
-> | Max chars per file | `context_file_max_chars` when set; otherwise dynamic (scales with model context window, floor 20,000, ceiling 500,000) |
-> | Read timeout per file | `context_file_read_timeout` (default 5 seconds); a file that takes longer to read — e.g. on iCloud Drive, OneDrive or NFS — is skipped with a warning |
-> | Head truncation ratio | 70% |
-> | Tail truncation ratio | 20% |
-> | Truncation marker | 10% (shows char counts and suggests using file tools) |
->
-> When a file exceeds the configured limit, the truncation message reads:
->
-> ```
-> [...truncated AGENTS.md: kept 14000+4000 of 25000 chars. Use file tools to read the full file.]
-> ```
->
-> ## Tips for Effective Context Files
->
-> HDCALLOUTSTARTNOTE
 
-Best practices for AGENTS.md
+## Size Limits
 
-1. **Keep it concise** — stay under your configured `context_file_max_chars`; the agent reads it every turn
-2. **Structure with headers** — use `##` sections for architecture, conventions, important notes
-3. **Include concrete examples** — show preferred code patterns, API shapes, naming conventions
-4. **Mention what NOT to do** — "never modify migration files directly"
-5. **List key paths and ports** — the agent uses these for terminal commands
-6. **Update as the project evolves** — stale context is worse than no context
+| Limit | Value |
+| --- | --- |
+| Max chars per file | `context_file_max_chars` when set; otherwise dynamic (scales with model context window, floor 20,000, ceiling 500,000) |
+| Read timeout per file | `context_file_read_timeout` (default 5 seconds); a file that takes longer to read — e.g. on iCloud Drive, OneDrive or NFS — is skipped with a warning |
+| Head truncation ratio | 70% |
+| Tail truncation ratio | 20% |
+| Truncation marker | 10% (shows char counts and suggests using file tools) |
+
+When a file exceeds the configured limit, the truncation message reads:
+
+```
+[...truncated AGENTS.md: kept 14000+4000 of 25000 chars. Use file tools to read the full file.]
+```
+
+## Tips for Effective Context Files
+
+> [!TIP]
+>
+> **Best practices for AGENTS.md**
+>
+> 1. **Keep it concise** — stay under your configured `context_file_max_chars`; the agent reads it every turn
+> 2. **Structure with headers** — use `##` sections for architecture, conventions, important notes
+> 3. **Include concrete examples** — show preferred code patterns, API shapes, naming conventions
+> 4. **Mention what NOT to do** — "never modify migration files directly"
+> 5. **List key paths and ports** — the agent uses these for terminal commands
+> 6. **Update as the project evolves** — stale context is worse than no context
 
 ### Per-Subdirectory Context
 

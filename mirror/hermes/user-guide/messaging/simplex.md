@@ -36,19 +36,17 @@ simplex-chat -p 5225 \
 
 The daemon listens on WebSocket at `ws://127.0.0.1:5225` by default.
 
-> [!NOTE]
+> [!WARNING]
 >
+> **warning**
 >
-
-warning
-
-Keep `--temp-folder` on the **same filesystem** as `--files-folder`. Without
-`--temp-folder`, the daemon stages downloads in the system temp dir; on
-distros where `/tmp` is tmpfs (Fedora and derivatives, among others) the 
-final cross-filesystem move of an XFTP download can fail, leaving the transfer
-stuck at 100% with an empty destination file. If you set
-`--files-folder`, also point `platforms.simplex.extra.files_folder` at the
-same path in `config.yaml` (see below).
+> Keep `--temp-folder` on the **same filesystem** as `--files-folder`. Without
+> `--temp-folder`, the daemon stages downloads in the system temp dir; on
+> distros where `/tmp` is tmpfs (Fedora and derivatives, among others) the 
+> final cross-filesystem move of an XFTP download can fail, leaving the transfer
+> stuck at 100% with an empty destination file. If you set
+> `--files-folder`, also point `platforms.simplex.extra.files_folder` at the
+> same path in `config.yaml` (see below).
 
 ## Configure Hermes
 

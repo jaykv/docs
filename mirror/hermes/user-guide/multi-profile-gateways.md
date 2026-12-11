@@ -359,11 +359,9 @@ The dashboard's **Start** button for a named agent returns the same refusal.
 
 ### Temporary: `gateway.standalone: true`
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Temporary backwards compatibility, not a topology we keep
+> **Temporary backwards compatibility, not a topology we keep**
 >
 > Multiplex-only is the direction: one gateway per host serves every agent. The
 > switch landed before every gap was closed — the WhatsApp bridge and relay on
@@ -377,677 +375,677 @@ The dashboard's **Start** button for a named agent returns the same refusal.
 > it: if you are starting fresh, run the host multiplexer. If a gap blocks you
 > today, set the key, and file or upvote the issue for the gap so we can remove
 > the shim sooner.
->
-> Set `gateway.standalone: true` in the agent's own `config.yaml`:
->
-> ```
-> # profiles/coder/config.yaml
-> gateway:
->   standalone: true
-> ```
->
-> The host gateway then does not serve the agent, and the boot log
-> records `profile 'coder' is standalone (gateway.standalone: true); not served by this gateway`. `hermes -p coder gateway install|start|run` works without
-> `--force`. If the running host still lists the agent in its served set,
-> the command refuses until it rescans: wait for the next rescan (at most 30
-> seconds under normal operation), or send the `rescan-profiles` control verb
-> to the host gateway. No host restart is required.
->
-> Removing the key makes the agent eligible for the host again. While the
-> agent's own gateway is live, the host skips adding it and logs that it must
-> be stopped first. Stop that gateway; the host takes the agent on its next
-> rescan.
->
-> A standalone agent's adapters, cron, webhook ingress and Kanban
-> notifications run only while its own gateway runs, not under the host
-> multiplexer or `hermes serve`. Point webhook clients at the standalone
-> gateway's own listener; the host's `/p/<profile>/` ingress no longer serves
-> it. That listener resolves its port from the agent's own `.env` or
-> `config.yaml`, so when both it and the host gateway enable the API server or
-> webhook ingress, give the agent its own `API_SERVER_PORT` / `WEBHOOK_PORT`;
-> two gateways left on the defaults both try to bind them. The cron destination picker still lists standalone agents as
-> `bot-chat:<name>` targets, but the host cannot deliver to those targets.
->
-> `hermes -p coder gateway status` prints `standalone by config (gateway.standalone: true)` before the agent's own gateway state, and
-> `hermes gateway status` (default) lists it as `standalone by config: coder`
-> after the served set. `hermes gateway migrate --multiplex` leaves the agent
-> alone and prints it as `Standalone by config (gateway.standalone: true), left alone`. The WhatsApp bridge and relay run in the agent's own gateway, as in
-> any standalone gateway.
->
-> `--force` is not the path for this shim; it remains the escape for the two
-> boundary cases the refusal names (a fleet split across UNIX users, a
-> `HERMES_HOME` outside `profiles/`): it installs a real per-agent service, and
-> that service (its `ExecStart` carries no `--force`) keeps starting normally
-> afterwards.
->
-> ### What changes when multiplexing is on
->
-> Multiplexing changes how a few things behave. None of these apply to an agent
-> that opts out with `gateway.standalone: true` or runs a separate `--force`
-> gateway on a blocked host.
->
-> #### 1. Secondary agents must not start their own gateway
->
-> With a multiplexer running, a named agent's `gateway run` attaches to it;
-> `gateway install` refuses to create another process (exit code 78). The CLI
-> refuses before touching a service manager, preventing a permanently failed
-> systemd unit or a launchd respawn loop. Use the per-agent `stop`, `start`, and
-> `restart` commands above to manage a satellite inside the host. `hermes gateway stop` on the default agent still takes every served agent offline.
-> The dashboard and Desktop app follow the CLI: for a served agent the "Stop" action
-> parks it and "Start" unparks it (see above); "Start" on an unparked named agent
-> answers `409` with the same explanation (rendered as an inline notice on the System
-> page). "Restart" restarts the multiplexer (the process that actually serves the
-> agent) instead of spawning a `-p coder gateway restart` that
-> could only fail. Because that restart reconnects every bot on the device, both apps
-> first ask *"Restart the shared gateway? All bots on this device reconnect: default,
-> coder, research"* (the list is the running gateway's `served_profiles`) and report
-> *"Shared gateway restarted (3 bots)"* when it completes. A standalone agent keeps
-> the plain restart. `/api/status?profile=coder` carries the same list as
-> `gateway_shared_with` (null for a standalone gateway).
-> "Served" is read from the running gateway's own record (`served_profiles` in the
-> default home's `gateway_state.json`), so it stays correct when the multiplexer was
-> enabled only through `GATEWAY_MULTIPLEX_PROFILES` in the default agent's
-> environment, or when agents were added after the gateway started.
->
-> The setup flows follow the same rule: `hermes -p coder setup gateway`, `hermes -p coder setup`,
-> `hermes -p coder gateway setup` and `hermes -p coder import` configure the agent's bots but
-> skip the "install the gateway background service" step for a served agent, printing
-> *"Agent 'coder' is already served by the default multiplexer"* instead of registering a
-> stray unit or plist that could only sit dead. Add the bot token and the running multiplexer
-> picks it up.
->
-> The multiplexer is the single inbound process; a second agent gateway would
-> double-bind that agent's platforms. An agent that deliberately wants a
-> separate process opts out with `gateway.standalone: true` (see
-> [No new per-agent gateways](#no-new-per-profile-gateways)); pass `--force`
-> (accepted by `run`, `start`, `install` and `restart`) only where a boundary
-> blocks the fold. The cross-agent
-> lifecycle wrapper script earlier on this page is therefore **not** used in
-> multiplex mode — manage the host or its named agents directly.
->
-> #### 2. HTTP-inbound platforms are reached via a `/p/<profile>/` URL prefix
->
-> HTTP-inbound traffic for a secondary agent arrives on the default agent's
-> **one** listener under an agent prefix, **not** a second port:
->
-> ```
-> # default profile
-> POST http://host:8644/webhooks/<route>
-> # the "coder" profile, same listener
-> POST http://host:8644/p/coder/webhooks/<route>
-> ```
->
-> An unknown or unconfigured agent in the prefix returns `404`. On the
-> `api_server` listener the body is
-> `{"error": "Unknown or unconfigured profile", "code": "profile_unknown"}`;
-> clients should key on `code` (gateways before it send the `error` sentence
-> alone). The shared
-> listener is the default agent's `api_server` port (or its `webhook` port when
-> no API server is enabled); it serves three kinds of agent-prefixed paths:
->
-> - **`api_server` and `webhook` are mirrored**, never duplicated. `/p/coder/v1/...`
->   and `/p/coder/webhooks/<route>` are answered by the default agent's own
->   adapter under coder's scope. A secondary must therefore **not** enable
->   `api_server` or `webhook` itself (the dashboard refuses with `409`; an
->   `API_SERVER_KEY` or `WEBHOOK_ENABLED` in the secondary's `.env` wires the
->   credential without starting a listener).
-> - **Every other inbound-port platform runs in shared-listener mode.** A
->   secondary that configures Twilio SMS, LINE, Teams, BlueBubbles, Microsoft
->   Graph, WhatsApp Cloud, WeCom callback or Feishu webhook mode gets its **own**
->   adapter instance built without a port; the default listener forwards
->   `/p/<profile>/<the adapter's usual path>` to it. See
->   [Inbound-port platforms under the multiplexer](#inbound-port-platforms-under-the-multiplexer).
-> - **WhatsApp (bridge) runs per paired agent.** Pair each secondary with
->   `hermes -p work whatsapp`. Each agent uses its own session and bridge port;
->   an unpaired agent is skipped with `whatsapp_unpaired` and a pairing remedy.
->   See [WhatsApp multi-agent setup](/docs/user-guide/messaging/whatsapp#multiple-profiles).
-> - **Relay remains shared ingress owned by the default agent.** Enable and
->   configure Relay on the default agent, then route inbound to agents via
->   `profile_routes`. A secondary-only Relay configuration is reported as not served.
->   An agent that opted out with `gateway.standalone: true` runs its own relay
->   in its own gateway, as any standalone gateway does.
->
-> Authentication follows the agent named in the URL. Unprefixed endpoints keep
-> using the default listener's existing credentials.
->
-> - `/p/coder/...` API-server requests must use `API_SERVER_KEY` from
->   `~/.hermes/profiles/coder/.env`; the default listener key is rejected. Under
->   the multiplexer that key only authenticates the prefix — it does not turn on a
->   second `api_server` listener in the secondary agent, so you do not need to
->   pin `platforms.api_server.enabled: false` in the secondary's `config.yaml`.
-> - A webhook route that targets `coder` must declare `profile: coder` beside
->   its existing route-specific `secret` in the default agent's
->   `config.yaml`. That secret is then accepted only at
->   `/p/coder/webhooks/<route>` and is rejected on every other agent prefix.
-> - Webhook routes without `profile` remain default-agent routes and are not
->   reachable through a named agent prefix. Dynamic subscriptions bind the same
->   way: `hermes webhook subscribe <name> --route-profile coder` writes
->   `profile: coder` into the default gateway's `webhook_subscriptions.json` and
->   prints the `/p/coder/webhooks/<name>` URL (`hermes webhook ls` shows the
->   binding). Use `--route-profile`, not the global `-p coder`: `-p` would write
->   the subscription into coder's own subscriptions file, which the default
->   gateway's webhook adapter never reads.
-> - Delivery follows the same binding. A `profile: coder` route's reply (or
->   `deliver_only` message) goes out through **coder's** adapter for the
->   `deliver` platform, falls back to **coder's** home channel when
->   `deliver_extra.chat_id` is unset, and a `github_comment` delivery runs `gh`
->   with `GH_TOKEN` / `GITHUB_TOKEN` from `profiles/coder/.env`. If coder has no
->   adapter for that platform the delivery fails (502) rather than posting as
->   another agent's bot; a default route likewise never borrows a platform that
->   is enabled only on a secondary agent. A shared-bot satellite (no bot of
->   its own, reached through `profile_routes`) delivers through the shared bot
->   only to a chat a route maps to it, the same rule as its cron jobs and its
->   `send_message` sends; any other target, including an unrouted
->   home channel, fails (502). On every platform except Telegram, Slack, Matrix
->   and Mattermost (whose thread ids are scoped to a chat), a `thread_id` target
->   needs a route that names that `thread_id`; a chat-only route does not cover
->   it.
-> - `/p/coder/api/platforms/<platform>/events` callbacks are verified and
->   dispatched by coder's adapter; when coder has none the callback is a 503.
->
-> Named API requests fail closed when the target agent has no
-> `API_SERVER_KEY`. Security configuration errors remain fatal: for example, an
-> `open` own-policy platform without `GATEWAY_ALLOW_ALL_USERS` or its
-> platform-specific allow-all opt-in still aborts gateway startup rather than
-> silently dropping the unsafe agent.
->
-> #### Inbound-port platforms under the multiplexer
->
-> A standalone `hermes -p coder gateway run` binds coder's Twilio, LINE, Teams,
-> … webhook servers on their own ports. Under the multiplexer those adapters are
-> still coder's — same credentials from `profiles/coder/.env`, same
-> `config.yaml`, replies sent through coder's channel — but they bind **no port**.
-> The default agent's shared listener forwards `/p/coder/<path>` to them, where
-> `<path>` is exactly the path the adapter would serve standalone. The request is
-> verified by **coder's** adapter with **coder's** secret (Twilio auth token, LINE
-> channel secret, Teams app credentials, BlueBubbles password, …) and runs under
-> coder's runtime scope; the default agent's own `/path` is untouched, and a
-> agent that has no adapter for a path gets `404`, never another agent's bot.
->
-> | Platform | Secondary agent's callback URL on the shared listener | Verified with the named agent's |
-> | --- | --- | --- |
-> | Twilio SMS (`sms`) | `https://<host>/p/<profile>/webhooks/twilio` | `TWILIO_AUTH_TOKEN` signature (`SMS_WEBHOOK_URL` must be this URL) |
-> | LINE (`line`) | `https://<host>/p/<profile>/line/webhook` (media: `/p/<profile>/line/media/...`) | `LINE_CHANNEL_SECRET` |
-> | Microsoft Teams (`teams`) | `https://<host>/p/<profile>/api/messages` | Bot Framework token for `TEAMS_CLIENT_ID` |
-> | BlueBubbles (`bluebubbles`) | `http://<host>/p/<profile>/bluebubbles-webhook` (registered with the server automatically) | `BLUEBUBBLES_PASSWORD` |
-> | Microsoft Graph (`msgraph_webhook`) | `https://<host>/p/<profile>/msgraph/webhook` | `extra.client_state` |
-> | WhatsApp Cloud (`whatsapp_cloud`) | `https://<host>/p/<profile>/whatsapp/webhook` | `WHATSAPP_CLOUD_APP_SECRET` / verify token |
-> | WeCom callback (`wecom_callback`) | `https://<host>/p/<profile>/wecom/callback` | the app's callback token / AES key |
-> | Feishu webhook mode (`feishu`) | `https://<host>/p/<profile>/feishu/webhook` | `FEISHU_VERIFICATION_TOKEN` / `FEISHU_ENCRYPT_KEY` |
->
-> `<host>` is the public hostname (tunnel, reverse proxy) in front of the default
-> agent's listener; a custom `webhook_path` in the agent's config moves the
-> path after `/p/<profile>` accordingly. The gateway logs the exact URL at
-> startup:
->
-> ```
-> [sms] profile 'coder' is served on the default profile's shared listener:
-> http://127.0.0.1:8642/p/coder/webhooks/twilio (point the vendor's callback URL at this path ...)
-> ```
->
-> and every status surface repeats it, so you know what to paste into the vendor
-> console:
->
-> ```
-> $ hermes -p coder gateway status
-> ✓ Gateway is running via the default-profile multiplexer
->   Manage it from the default profile: hermes gateway status
->
-> Inbound callback URLs on the shared listener:
->   line: http://127.0.0.1:8642/p/coder/line/webhook
->   sms: http://127.0.0.1:8642/p/coder/webhooks/twilio
-> ```
->
-> `hermes gateway status` and `hermes status` on the default agent list the same
-> URLs per served agent, and the dashboard's Channels page and the Desktop
-> Messaging page show them as each platform's `ingress_url` when viewing that
-> agent. The default's own `api_server` and `webhook` are reported the same way
-> for a served agent — as **connected** with `ingress_url`
-> `http://127.0.0.1:8642/p/coder/v1` (respectively `.../p/coder/webhooks/<route>`) —
-> since the agent has no adapter of its own for them; it is the default's listener
-> answering under the `/p/coder/` prefix. A per-agent
-> `SMS_WEBHOOK_PORT`, `LINE_PORT`, `TEAMS_PORT`, … in a secondary's `.env` is
-> ignored under the multiplexer (nothing binds); it applies again the moment that
-> agent runs its own standalone gateway.
->
-> #### 3. Per-credential platforms still need their own token per agent
->
-> Polling/connection platforms (Telegram, Discord, Slack, Matrix, Signal, …) work
-> fine multiplexed, but each agent that enables one must supply its **own** bot
-> token — the same token cannot be polled by two agents at once. If two agents
-> configure the same `(platform, token)`, the gateway logs an error naming both
-> agents and parks the **duplicate** adapter (it shows as `fatal / duplicate_credential` in runtime status) while the first claimant and every
-> other agent keep running — the gateway itself does not exit. The default
-> agent's adapters connect first and claim their credentials, so the parked
-> adapter is always the secondary's (see
-> [Token-conflict safety](#token-conflict-safety) — the rule is unchanged, it's
-> just enforced inside the one process now).
->
-> #### 4. Session keys are namespaced by agent
->
-> Each agent's sessions live under an `agent:<profile>:…` namespace so two
-> agents on the same platform/chat never collide in the shared session store.
-> The **default** agent keeps the historical `agent:main:…` namespace
-> byte-for-byte, so existing default-agent sessions are unaffected — no
-> migration, no orphaned history. Every gateway path that reads a key back —
-> delegation completions after a restart, shutdown notices, a per-user-thread
-> `/stop` of a sibling's run, `/undo`, QQ approval buttons — accepts the
-> `agent:<profile>:…` shape too, so secondary agents get the same behaviour
-> as the default one. The one agent name that would collide with the default's
-> namespace, an agent literally called `main`, is keyed `agent:main~:…` so it
-> keeps its own sessions and its own `profiles/main/state.db`.
->
-> Each agent's rows land in **its own** `state.db`: a named agent's under
-> `profiles/<name>/state.db`, the default agent's under the launch home — even
-> when the write happens inside another agent's routed turn or background tick.
-> The Desktop/TUI backend's own store is likewise pinned to the home it launched
-> under, and a Bot Chat's side agents (`prompt.background`) persist next to their
-> parent conversation.
->
-> #### 5. One PID/lock and one status surface
->
-> There is a single process-level PID and lock (the multiplexer, under the default home). `hermes status --full` on the default agent reports the multiplexer and lists the agents it serves (`Serves: coder, research`). `hermes -p coder status` and `hermes -p coder gateway status` report "running via the default-agent multiplexer" instead of "stopped". The dashboard's `/api/status?profile=coder` / Channels page report the multiplexer as coder's running gateway, with coder's own adapters as its platforms. The single `gateway_state.json` lives under the default home: secondary adapters appear there as `<profile>:<platform>` entries beside `served_profiles`; no per-agent gateway status file is written.
->
-> `hermes -p coder cron status` names the single host gateway and the agents it serves — `Scheduler host: the host gateway (PID 4211) serving profiles default, coder` — then checks coder's own ticker heartbeat and last successful tick. A missing or stale heartbeat produces a warning rather than an unconditional running verdict. `cron list` and `cron create` also warn when a served agent has no fresh heartbeat. `cron status` adds tick-failure details that those lightweight checks do not read.
->
-> When no gateway owns the host role, `cron status` tells you to start the **one** host gateway (`hermes --profile default gateway install` / `gateway run`) and to make sure it serves this agent. Installing a per-agent service is shown only under `LEGACY (pre-multiplex topology, not recommended)`: it would start a second gateway process on the host. `hermes doctor` follows the same rule — under s6 it reports `Host gateway: the host gateway (PID 4211) serving profiles default, coder` instead of a per-agent slot count, flags any still-supervised per-agent slot as LEGACY, and checks the host systemd unit's linger even when you run doctor from a served agent. The `state.db` holder lines name the shared host process too, so "3 process(es) holding the DB open" says which gateway and which agents stopping it would affect.
->
-> #### What does **not** change
->
-> Per-agent `.env` credential isolation is preserved and, if anything,
-> stricter: an agent's keys are resolved from its own scope and are never unioned
-> into a shared environment. Subprocesses like MCP servers and Kanban workers only
-> ever see their own agent's secrets — including credentials injected by an
-> external secret source (1Password, Bitwarden, …): a stdio MCP server started for
-> agent B receives B's value for such a name, or nothing if B has none, never the
-> default agent's. MCP servers are connected **per agent**: two agents that
-> both name a server `github` with their own token get two connections and each
-> sees only its own tools; agents whose `mcp_servers` entry is identical (same
-> route *and* credentials, including mTLS `client_cert`/`client_key`) share one
-> connection, and an owner's `/reload mcp`
-> re-registers the sharing agents' tools without them reloading. `auth: oauth`
-> servers are never shared across agents: each agent holds its own token under
-> its own `mcp-tokens/` and opens its own connection. Startup connects agents one
-> after another and, within an agent, at most `mcp.discovery_concurrency` servers at
-> once (default 4, `0` = unlimited), so a fleet of agents with many stdio servers
-> no longer spawns every helper process in the same instant. Trust policy stays per
-> agent: a `trust: untrusted` agent sharing a `trust: full` agent's
-> connection is still asked before every write-capable call, and
-> `supports_parallel_tool_calls` applies only to the agent that set it. Terminal settings
-> (`terminal.backend`, `terminal.cwd`, `terminal.docker_volumes`,
-> `terminal.docker_shared_container_key`, SSH targets, …) are likewise resolved
-> per agent on every routed turn: an agent that omits a terminal key gets the
-> documented default, never the launch agent's value, and an agent whose
-> `config.yaml`/`.env` cannot be parsed has terminal execution refused rather than
-> run under another agent's sandbox policy. The media-delivery credential
-> guard (the denylist behind `MEDIA:` attachments — `.env`, `auth.json`,
-> `config.yaml`, `state.db`, session transcripts, OAuth token stores) covers every
-> agent under `profiles/`, so no agent's turn can attach another agent's
-> secrets or chat history to a reply. Authorization is per agent too:
-> `GATEWAY_ALLOW_ALL_USERS`, `GATEWAY_ALLOWED_USERS` and every platform allowlist
-> or allow-all opt-in are read from the owning agent's `.env` — the default
-> agent opting into open access never opens a secondary agent's bot, and a
-> secondary that opts in only in its own `.env` is honored. The same holds for
-> per-bot behaviour written in an agent's `config.yaml` (`require_mention`,
-> `mention_patterns`, `allow_bots`, `reactions`, `auto_thread`, `free_response_auto_thread`, `dm_policy`,
-> `ignored_channels`, Matrix `session_scope`, …): a secondary agent's YAML never
-> lands in the shared process environment, so it cannot become the default
-> agent's policy, and the default agent's YAML never governs a secondary
-> bot. The `terminal.env_passthrough` allowlist, auto-designated
-> home channels, and the write guards protecting each agent's own `config.yaml`
-> are resolved per agent as well. Kanban, agent-scoped skills/memory/SOUL, and
-> model routing all behave per-agent exactly as they do with separate gateways.
->
-> Outbound identity is per agent too. A turn running for agent `P` that calls
-> the `send_message` tool (send, media) posts through `P`'s own bot;
-> so do the "Gateway shutting down/restarted" and `/update` notices for `P`'s
-> sessions, `/loop` wakeups set from `P`'s chats, and the Discord
-> unauthorized-slash operator alert of `P`'s Discord bot (to `P`'s home
-> channel). If `P` has no connected bot for that platform the send fails with a
-> clear error — it never falls back to the default agent's bot.
->
-> Tool and memory-provider credentials follow the same rule. Hosted OCR
-> (`FIRECRAWL_API_KEY`), Modal / Browser Use cloud gates, the mem0 OSS OpenAI
-> key, xAI video, and every memory-provider identity (`MEM0_USER_ID`,
-> `SUPERMEMORY_CONTAINER_TAG`, `OPENVIKING_ACCOUNT/USER`,
-> `HINDSIGHT_BANK_ID`, `HERMES_HONCHO_HOST`) are read from the routed agent's
-> `.env`, so a secondary agent's memories land in **its** account/bank/project
-> (or the provider's per-agent default), never the default agent's. Custom
-> endpoints travel with their keys — `OPENAI_BASE_URL`, `XAI_BASE_URL`,
-> `NOUS_INFERENCE_BASE_URL`, `GATEWAY_PROXY_URL`, Firecrawl / Browserbase /
-> Supermemory / Honcho / Hindsight URLs — so an agent's key is never
-> sent to another agent's proxy or self-hosted server. `WEIXIN_HOME_CHANNEL`,
-> `HERMES_LANGUAGE` and `display.language`, and `hooks.outbound[].secret_env` are
-> likewise per agent, and end-of-session memory extraction for an evicted
-> secondary session runs under that agent's scope.
->
-> Per-turn runtime settings follow the routed agent as well: `agent.max_turns`,
-> `fallback_providers`, `file_read_max_chars`, `tool_output.*`, `browser.*`
-> timeouts, `timezone` (including the `TZ` handed to `execute_code` sandboxes),
-> the media-delivery policy (`gateway.strict`, `media_delivery_allow_dirs`,
-> `trust_recent_files*`) and the Nous `auth.json` used for auxiliary calls are all
-> read from the agent serving the turn, never from the agent the gateway was
-> launched under. The same holds for per-agent state files (`processes.json`,
-> `checkpoints/`, sandbox snapshot stores, Feishu comment rules/pairing) and for
-> gateway hooks: each agent's `hooks/` directory is loaded on its own and fires
-> only for that agent's events. Shell hooks run with the routed agent's
-> `HERMES_HOME`, without the default agent's secrets in their environment, and
-> their stdin payload carries a `profile` field naming the agent that fired them.
->
-> #### What is isolated per agent
->
-> A quick reference for what a multiplexed turn resolves from **its own**
-> agent and never shares with the default or any sibling:
->
-> | Concern | Resolved from | Behaviour when the agent lacks it |
-> | --- | --- | --- |
-> | Provider keys, bot tokens, `${VAR}` refs in `config.yaml` | The agent's own `.env` (its secret scope) | Unresolved / no adapter — never the default agent's value |
-> | Authorization (`GATEWAY_ALLOW_ALL_USERS`, `GATEWAY_ALLOWED_USERS`, per-platform allowlists and allow-all opt-ins) | The owning agent's `.env` and `config.yaml` | Closed — a default-agent opt-in never opens a secondary's bot |
-> | Slash-command gating (`allow_admin_from`, `user_allowed_commands`, `group_allow_admin_from`; see [Slash commands](/docs/reference/slash-commands)) | The agent whose bot received the message — a secondary's own platform `extra` block governs its bots, not the default agent's | Fail closed: a served agent whose config the multiplexer has not loaded is gated with an **empty** admin list and no user-enabled commands, so only the always-allowed floor (`/help`, `/whoami`) runs — never the default agent's open policy |
-> | HTTP endpoints (`/p/<profile>/api/...`, `/p/<profile>/webhooks/...`, platform event callbacks) | The named agent's `API_SERVER_KEY`, `profile:`-bound webhook routes, and its own adapter | `401` (API server) or `404` (webhook routes, including a bad signature); delivery without an adapter is `502`/`503`, never another agent's bot |
-> | Inbound-port platforms (`/p/<profile>/webhooks/twilio`, `/p/<profile>/line/webhook`, `/p/<profile>/api/messages`, …) | The named agent's own adapter and its secret (Twilio auth token, LINE channel secret, Teams app, BlueBubbles password, …); replies leave through that adapter | `401`/`403` on a wrong secret, `404` when the agent has no such adapter — never the default agent's adapter |
-> | Adapter settings (`*_REQUIRE_MENTION`, `*_REACTIONS`, `*_ALLOW_BOTS`, `*_PROXY`, Discord `allow_mentions`, Matrix `allowed_users` / `ignore_user_patterns`, webhook host/port/URL, Matrix thread/session/E2EE policy, Discord backfill/attachment caps, Buzz reply mode, A2A agent card / public URL, WhatsApp bridge policy, Yuanbao home channel) | The owning agent, in this order: explicit `.env` value → its `config.yaml` → the adapter's default | The adapter's documented default — never the default agent's setting. Single-agent installs keep env-over-YAML exactly as each platform page documents |
-> | `MEDIA:` attachment denylist | Every home under `profiles/` plus the default home, enumerated at check time | A turn can never attach another agent's `.env`, `auth.json`, `state.db`, sessions or token stores |
-> | stdio MCP child environment | Safe baseline + the agent's scoped values for secret-source names (Hermes-managed credentials excluded) + the server's own `env:` | A name the agent lacks is absent from the child — no default-agent fallthrough |
-> | Outbound egress (`send_message`, shutdown/restart/`/update` notices, `/loop` wakeups, `profile:`-bound webhook delivery, `github_comment` tokens) | The agent's own connected adapter and `.env` | Clear failure; never posts through the default agent's bot |
-> | Session namespace | `agent:<profile>:…` (default keeps `agent:main:…`) | Two agents on the same chat never share history |
-> | Logs | `agent.log` / `errors.log` / `gateway.log` under the agent's own home | — |
-> | Terminal sandbox settings (`terminal.*`, SSH targets) | The agent's `config.yaml` | Documented default; unparsable config → execution refused |
-> | Working directory of a turn (unset `terminal.cwd`) | Same rule as a standalone gateway: `$HOME` for the local backend, sandbox default otherwise | Never the directory the multiplexer process was launched from |
-> | Command approvals (`command_allowlist`, "always" choices) | The agent's own `config.yaml` | A default-agent "always" never pre-approves a secondary's command; a secondary's choice is saved to its own config |
-> | Sandbox credential-file mounts (`terminal.credential_files`), `security.redact_secrets`, `browser.*` engine/headed flags, `lsp.*`, auxiliary-provider health marks, `logs/mcp-stderr.log` | The agent's own `config.yaml` / `.env` | Documented default — never the launch agent's cached value |
-> | Cloud-SDK credential clients (Bedrock boto3 clients + model discovery, Azure Entra credential), credential-fetched catalogs (DeepInfra, plugin-provider context limits, Nous reasoning caps, Ramp Router efforts, xAI / OpenRouter image models, custom-endpoint `/models`), computer-use aux-vision routing, remote-backend probe text, learned image token costs, `display.skin`, guest-mint back-off, banner skills, Yuanbao "active" adapter, Langfuse client | The agent's own `.env` / `config.yaml` / `<home>/cache` | Documented default — never the launch agent's cached value or its credentials |
-> | Session-search knob (`sessions.search_slow_ms`) | The agent's `config.yaml` | Documented default — never the default agent's bridged value |
-> | RoomLink capability catalog and the signed execution policy it advertises to a remote Bot (`approvals.mode`, `agent.max_turns`, `platform_toolsets.api_server`) | The served agent named by the request (`/p/<profile>/v1/room-members/...`, the RPC `profile` param); `target_profile` is **required** on every catalog — there is no `HERMES_PROFILE` fallback | Invitation/capabilities fail with the offending `target_profile` named; an agent that does not exist is refused, never resolved from the launch agent's config |
-> | Platform proxies (`TELEGRAM_PROXY`, `DISCORD_PROXY`, `HTTPS_PROXY`, …) | The agent's own `.env` | Direct connection — never the default agent's proxy |
-> | MCP discovery in the Desktop/dashboard backend | Once per served agent home | An agent selected after another has already started still discovers its own `mcp_servers` |
-> | Settings changed from a Desktop / TUI session (`/busy`, `/verbose`, `/approval`, `/cwd`, theme and display toggles) | The `config.yaml` of the agent that owns the session, even when the RPC carries only the session id | The session's own agent is written; the launch agent's `config.yaml` and its `TERMINAL_CWD` are never touched |
-> | MCP connections in the Desktop/dashboard backend and the per-agent cron ticker | Keyed per served agent even with `gateway.multiplex_profiles` off — same rule as the multiplexer | A same-named `mcp_servers` entry with other credentials is its own connection; a served agent never calls a server as another agent |
-> | Dashboard actions (`hermes -p <name> …` spawned by the Desktop/dashboard) | A scrubbed child env pinned to that agent's `HERMES_HOME` | The child loads its own `.env`; the dashboard agent's tokens and ports are not inherited |
-> | Every child that acts for a served agent (slash worker, Bot Chat delivery, A2A forward, `key_cmd` helper, browser driver) | That agent's own `.env` + secret sources over a credential-scrubbed base — with or without `gateway.multiplex_profiles` (the Desktop/dashboard `?profile=` route counts) | Absent from the child — a key that reached the launch process only through systemd / Compose / the shell is never inherited by another agent's child |
-> | Authorization gates in a child spawned for another agent (`*_ALLOWED_USERS` / `*_ALLOWED_CHANNELS` / `*_IGNORED_CHANNELS` / `*_ALLOW_ALL_USERS` / `*_ALLOW_BOTS`, `GATEWAY_ALLOW*`) — dashboard `hermes -p <name>` actions, kanban workers, Bot Chat delivery, the post-update per-agent `gateway restart` | The child's own `.env` / `config.yaml`, loaded by the child itself | Closed (the adapter's documented default) — a gate exported into the spawning process by a unit file or the shell is dropped before the child starts, so agent B never enforces agent A's channel or user list; a same-agent child keeps it |
-> | Routed-agent detection in an embedding host that mirrors the served agent into the live `HERMES_HOME` env var for legacy readers (Hermes WebUI) | The launch home the host pinned with `hermes_constants.pin_process_hermes_home()`; MCP connection keys, the launch-env strip for a served agent's children, the bridged allow-all seed and the `terminal.*` env-bridge guard all compare against it | Without a pin the live env var is the launch home, exactly as before — a host that never mutates `HERMES_HOME` needs nothing |
-> | The launch (default) agent's own credentials in a `hermes serve` / dashboard process that also serves another agent | Its `.env` + secret sources over the process env **frozen the moment the first other agent is served**; not re-read afterwards | A credential rotated only in the process env (`systemctl set-environment`, a refreshed `op run` wrapper that did not re-exec) is not picked up until the process restarts — put rotating keys in `.env` or a secret source, or restart after rotating |
-> | Cron `.env` tuning (`HERMES_CRON_TIMEOUT`, `HERMES_MODEL` fallback, `HERMES_CRON_MAX_PARALLEL`, prefill file), worker / Bot Chat child env | The agent's own `.env`; children never inherit the default agent's `.env` settings or bridged `TERMINAL_*` policy | Cron defaults / model refusal, exactly as a standalone `hermes -p <name> gateway run` |
-> | Kanban workers and notifications for an agent's tasks | The assignee's `.env` + `config.yaml` (toolset pin, terminal backend, media policy, display language) | — |
-> | `/loop` ticks, `background_process_notifications` gate, `notice_delivery`, background-process checkpoint recovery | The owning agent's `state.db` / `config.yaml` / `processes.json` | — |
-> | Reply streaming (`streaming:` block: `enabled`, `transport`, edit pacing, cursor; also the `gateway.streaming` spelling) | The served agent's own `config.yaml`, loaded once at gateway start | The streaming default (off) — an agent with no `streaming:` block does not stream because the default agent does; enable it with `hermes -p <name> config set streaming.enabled true` |
->
-> What is **shared** by design: the process, its PID/lock and `gateway_state.json`
-> (default home), the one HTTP listener, and the `profile_routes` table (declared
-> on the default agent).
->
-> ### Which agents are served
->
-> `gateway.multiplex_profiles: true` serves the default agent plus **every**
-> live named agent under `profiles/`, except the ones that opted out with
-> `gateway.standalone: true` in their own `config.yaml` — a standalone agent
-> runs its own gateway and is not enumerated by the host (see
-> [No new per-agent gateways](#no-new-per-profile-gateways)).
-> (The former `gateway.multiplex_profile_allowlist` key is retired; a config
-> migration removes it from `config.yaml`, and an agent you do not want served
-> but that has not opted out is archived or deleted instead —
-> `hermes profile delete <name>`, or move the
-> directory out of `profiles/`.) Deleted agents leave a tombstone and are never
-> enumerated; an agent whose directory is gone is never recreated by a served
-> turn, the cron ticker or log routing.
->
-> The served set controls `/p/<profile>/` API and webhook prefixes, runtime
-> status, agent-route eligibility, and which agents the in-process cron
-> scheduler ticks (the Desktop backend's ticker re-enumerates the same set on
-> every cycle — an agent created or deleted while Desktop runs joins or leaves
-> the ticked set without a restart — and stands down for any agent a running
-> multiplexer or its own gateway already serves). A
-> multiplexer started as `hermes -p <name> gateway run` always ticks its own
-> agent's cron store as well.
->
-> The served set is **live**. An agent created while the multiplexer is running
-> (`hermes profile create`, the dashboard, Desktop or the TUI) is served at once:
-> the creator pings the multiplexer over its control socket, and the multiplexer
-> also rescans `profiles/` every 30 seconds as a safety net. The new agent's
-> adapters are built the moment its `config.yaml`/`.env` carries a bot token
-> (creators usually create first, then add the token), `served_profiles` in the
-> default agent's `gateway_state.json` is updated, and `hermes -p <name> gateway status` reports it as served — no restart, and the other agents' adapters and
-> in-flight turns are untouched. Deleting an agent stops and unroutes its
-> adapters the same way, and `hermes profile rename` unroutes the old name before
-> the directory moves and hot-serves the new one (the old name is not resurrected
-> by the adapters or the cron ticker that were still bound to it). The
-> one-credential-one-poller rule still applies: a
-> hot-added agent that reuses another agent's token is parked with a
-> `duplicate_credential` error, never started as a second poller.
->
-> Hot-serving also grows the multiplexer's **agent reservation**: the new
-> agent's `gateway.lock` is taken and its own session authority is built, so
-> `hermes -p <name>` finds the multiplexer as its owner (no stray per-agent
-> daemon) and the next `hermes gateway restart` reserves the whole set cleanly.
-> An agent whose `state.db` cannot be opened is **parked** — logged as
-> `Profile '<name>' not served`, left out of `served_profiles` — and every other
-> agent keeps booting; fix the store and re-run `hermes profile create` or wait
-> for the periodic rescan.
->
-> ### Routing shared-bot chats to agents (`profile_routes`)
->
-> Multiplexing selects an agent per **credential** (each agent's own bot
-> token) or per **URL prefix** (`/p/<profile>/` for HTTP platforms). When several
-> communities share **one** bot token — for example one Discord bot serving many
-> guilds — you can additionally route specific users/guilds/channels/threads to
-> different agents with `gateway.profile_routes`:
->
-> ```
-> gateway:
->   multiplex_profiles: true
->   profile_routes:
->     # An entire Discord server → one profile
->     - name: acme-server
->       platform: discord
->       guild_id: "1234567890"
->       profile: acme
->
->     # One channel in that server → a different profile
->     - name: acme-support
->       platform: discord
->       guild_id: "1234567890"
->       chat_id: "9876543210"
->       profile: acme-support
->
->     # A Telegram group (no guild concept — chat_id only)
->     - name: tg-group
->       platform: telegram
->       chat_id: "-1001234567890"
->       profile: tg-profile
->
->     # A WhatsApp DM — write the phone number; JID and LID forms also match
->     - name: owner-whatsapp
->       platform: whatsapp
->       chat_id: "15551234567"
->       profile: owner
->
->     # One Teams user across DMs, groups, and channels (exact sender id)
->     - name: teams-owner
->       platform: teams
->       user_id: "00000000-0000-0000-0000-000000000000"
->       profile: owner
-> ```
->
-> Routes are matched by additive specificity: `user_id` = 16, `thread_id` = 8,
-> `chat_id` = 4, and `guild_id` = 2. Thus `user_id + chat_id` (20) outranks
-> `user_id` alone (16), which outranks every location-only route (at most 14).
-> All declared fields must hold (AND), equal scores keep declaration order, and a
-> route keyed on a channel also matches threads/forum posts whose parent is that
-> channel. Messages that match no route stay on the default/active agent. The
-> routed agent gets the full per-agent isolation described above (config,
-> skills, memory, credentials, session namespace). Routing works on every
-> platform adapter, not just Discord.
->
-> `user_id` is the **sender** of the inbound message, compared for exact equality. It is only
-> as trustworthy as the adapter that reports it, so treat it as an authorization input only on
-> platforms whose ingress authenticates the sender. Sender ids are also namespaced per tenant
-> on some platforms — a Slack user id is workspace-local — so on a gateway serving more than
-> one workspace or server, pair `user_id` with the `guild_id` of that scope (Discord guild,
-> Slack workspace, Matrix server) rather than relying on the id alone.
->
-> Omitting `user_id` keeps the route unconstrained by sender for backward compatibility.
-> Setting it to `null`, an empty string, or whitespace invalidates that route instead of
-> broadening it to every sender on the platform.
->
-> Sender routing selects an agent; it is not deny-by-default authorization. A sender that
-> matches no route falls through to the default/active agent, exactly like an unrouted
-> channel. To give one person a privileged agent and everyone else a restricted one, declare
-> the privileged sender route first, add a platform-wide catch-all route to the restricted
-> agent after it, and keep the platform's own ingress allowlist in place.
->
-> A route applies only to messages received by the **default agent's bot**
-> unless it names another bot with `bot_profile: <profile>`. Telegram DMs use the
-> same `chat_id` for every bot (the user's id), so without this a
-> `chat_id` route meant for the shared bot would also capture that user's DMs
-> with a secondary agent's dedicated bot. Messages arriving at a secondary
-> agent's own bot stay in that agent:
->
-> ```
->     # Pin one user's DM with team_b's OWN bot to a third profile
->     - name: teamb-owner-dm
->       platform: telegram
->       bot_profile: team_b
->       chat_id: "72719239"
->       profile: ops-for-team-b
-> ```
->
-> Authorization for a routed message is always decided by the **receiving bot's
-> agent** (its token and allowlist), including follow-ups sent while the agent
-> is busy and mid-turn checks such as `/topic` or `/stop`; the routed agent
-> itself needs no copy of the allowlist. A routed agent without a bot of its
-> own also receives background notifications (process completions, heartbeats,
-> async delegation results) through the shared bot after a gateway restart.
->
-> On WhatsApp and WhatsApp Cloud, a `chat_id` route matches across user-identity
-> forms: a bare phone number (`15551234567`), a JID
-> (`15551234567@s.whatsapp.net`), and a LID (`…@lid`) all refer to the same
-> person once the bridge has paired them (the same canonicalization session keys
-> and adapter allowlists already use). You can put the phone number in
-> `profile_routes` and inbound DMs still match whether WhatsApp delivers a JID or
-> a LID. Without a LID mapping yet, the number form still matches a JID (the
-> suffix is stripped) but cannot resolve an unknown LID — that inbound falls
-> through to the default agent until the mapping appears. Group chats
-> (`…@g.us`) are not sender identities and still match exactly. Telegram numeric
-> ids are unchanged.
->
-> `profile_routes` requires `gateway.multiplex_profiles: true`; with
-> multiplexing off the routes are ignored. If an explicit route matches but its
-> target agent is not installed (or was deleted), the gateway rejects that ingress and logs the route and target. It does not run
-> the default agent. Traffic that matches no route keeps the historical
-> default-agent behavior.
->
-> Cron jobs owned by a routed agent deliver through the shared bot too, but
-> only to targets an enabled route with a `chat_id`/`thread_id` maps to that
-> agent (a `guild_id + chat_id` route qualifies its channel) — a routed
-> agent's job targeting an unrouted chat (or a chat, topic or thread whose most
-> specific route names another agent) is never sent through the shared bot. Guild-only routes do not qualify a cron
-> target; add a `chat_id` route for the delivery channel. Routes declaring
-> `user_id` do not qualify either: cron has no authenticated inbound sender, so
-> they need a separate location-only route. Telegram DMs are the exception: a
-> Telegram DM's chat id is the user's id, so a `user_id` route qualifies cron
-> delivery to that user's DM without an extra route. The routed agent does not need its
-> own `platforms.<platform>` block for this: the shared bot's authorization comes
-> from the route, not from the satellite's config.
->
-> A routed agent's `send_message` sends, and plugin
-> `ctx.platform_actions`, follow the same target rule, with one addition: during a
-> turn, the conversation that turn came from also qualifies whenever the inbound
-> route matcher would hand it to that agent. That covers guild-only routes, a
-> thread under a routed channel, and `user_id` routes. The target is matched on
-> the thread the send actually reaches. A target without a thread is the chat's
-> top level (Telegram's General topic, a Slack/Matrix/Mattermost channel, a Feishu
-> or Google Chat group), so a route pinned to one topic or thread does not cover
-> the rest of the chat. On Discord, where a thread is its own channel, the thread's
-> channel id is that thread. A thread other than the turn's own qualifies only if
-> the most specific route matching it names the agent, the same route inbound
-> dispatch picks. A chat route therefore does not cover a topic or thread that a
-> more specific route pins to another agent. This holds for cron delivery too.
-> One known gap: a Discord thread addressed by its own channel id is matched as a
-> plain channel, so no route that names it as a thread (`thread_id`) or through
-> its parent channel or guild is consulted. A `chat_id` route on the thread's id
-> can therefore qualify it even when dispatch hands the thread to another agent.
-> Don't route a thread id to one agent while its parent channel, or a
-> `thread_id` route on it, names another.
-> If the primary's route table cannot be read, cron's own shared-bot view refuses
-> every target until it can. A routed agent that enables the platform in its own
-> config still falls back to the running gateway's check, which applies the same
-> rule to the routes the gateway has loaded.
-> A Google Chat send without a thread replies under the space's last inbound
-> thread, so once a route pins any thread of a space to another agent, a
-> routed agent's thread-less sends to that space are refused; name the thread
-> explicitly.
-> Webhook deliveries never qualify through the turn's conversation, because they
-> have no inbound conversation.
-> Reactions are checked against the chat and the thread named in the target, not
-> against the topic the reacted-to message is in. An agent routed to a chat can
-> therefore react to any message in it, including one in a topic routed to another
-> agent, and an agent routed to one topic names that topic in a `send_message`
-> reaction target (`telegram:<chat>:<topic>`). A plugin's
-> `ctx.platform_actions.add_reaction` names no thread; when it targets the turn's
-> own message, the turn's topic or thread is used.
->
-> ## Start, stop, or restart all gateways at once
->
-> The CLI ships with single-agent lifecycle commands. To act across every
-> agent, wrap them in a shell loop. Put the snippet below in
-> `~/.local/bin/hermes-gateways` and `chmod +x` it:
->
-> ```
-> #!/bin/sh
-> set -eu
->
-> # Add or remove profile names here as you create / delete profiles.
-> profiles="default coder personal-bot research"
->
-> usage() {
->   echo "Usage: hermes-gateways {start|stop|restart|status|list}"
-> }
->
-> run_for_profile() {
->   profile="$1"
->   action="$2"
->   if [ "$profile" = "default" ]; then
->     hermes gateway "$action"
->   else
->     hermes -p "$profile" gateway "$action"
->   fi
-> }
->
-> action="${1:-}"
-> case "$action" in
->   start|stop|restart|status)
->     for profile in $profiles; do
->       echo "==> $action $profile"
->       run_for_profile "$profile" "$action"
->     done
->     ;;
->   list)
->     hermes gateway list
->     ;;
->   *)
->     usage
->     exit 2
->     ;;
-> esac
-> ```
->
-> Then:
->
-> ```
-> hermes-gateways start      # start every configured profile
-> hermes-gateways stop       # stop every configured profile
-> hermes-gateways restart    # restart all
-> hermes-gateways status     # status across all
-> hermes-gateways list       # delegates to `hermes gateway list`
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-tip
+Set `gateway.standalone: true` in the agent's own `config.yaml`:
 
-The `default` agent is targeted with `hermes gateway <action>` (no `-p`),
-not `hermes -p default gateway <action>`. The wrapper above handles both forms.
+```
+# profiles/coder/config.yaml
+gateway:
+  standalone: true
+```
+
+The host gateway then does not serve the agent, and the boot log
+records `profile 'coder' is standalone (gateway.standalone: true); not served by this gateway`. `hermes -p coder gateway install|start|run` works without
+`--force`. If the running host still lists the agent in its served set,
+the command refuses until it rescans: wait for the next rescan (at most 30
+seconds under normal operation), or send the `rescan-profiles` control verb
+to the host gateway. No host restart is required.
+
+Removing the key makes the agent eligible for the host again. While the
+agent's own gateway is live, the host skips adding it and logs that it must
+be stopped first. Stop that gateway; the host takes the agent on its next
+rescan.
+
+A standalone agent's adapters, cron, webhook ingress and Kanban
+notifications run only while its own gateway runs, not under the host
+multiplexer or `hermes serve`. Point webhook clients at the standalone
+gateway's own listener; the host's `/p/<profile>/` ingress no longer serves
+it. That listener resolves its port from the agent's own `.env` or
+`config.yaml`, so when both it and the host gateway enable the API server or
+webhook ingress, give the agent its own `API_SERVER_PORT` / `WEBHOOK_PORT`;
+two gateways left on the defaults both try to bind them. The cron destination picker still lists standalone agents as
+`bot-chat:<name>` targets, but the host cannot deliver to those targets.
+
+`hermes -p coder gateway status` prints `standalone by config (gateway.standalone: true)` before the agent's own gateway state, and
+`hermes gateway status` (default) lists it as `standalone by config: coder`
+after the served set. `hermes gateway migrate --multiplex` leaves the agent
+alone and prints it as `Standalone by config (gateway.standalone: true), left alone`. The WhatsApp bridge and relay run in the agent's own gateway, as in
+any standalone gateway.
+
+`--force` is not the path for this shim; it remains the escape for the two
+boundary cases the refusal names (a fleet split across UNIX users, a
+`HERMES_HOME` outside `profiles/`): it installs a real per-agent service, and
+that service (its `ExecStart` carries no `--force`) keeps starting normally
+afterwards.
+
+### What changes when multiplexing is on
+
+Multiplexing changes how a few things behave. None of these apply to an agent
+that opts out with `gateway.standalone: true` or runs a separate `--force`
+gateway on a blocked host.
+
+#### 1. Secondary agents must not start their own gateway
+
+With a multiplexer running, a named agent's `gateway run` attaches to it;
+`gateway install` refuses to create another process (exit code 78). The CLI
+refuses before touching a service manager, preventing a permanently failed
+systemd unit or a launchd respawn loop. Use the per-agent `stop`, `start`, and
+`restart` commands above to manage a satellite inside the host. `hermes gateway stop` on the default agent still takes every served agent offline.
+The dashboard and Desktop app follow the CLI: for a served agent the "Stop" action
+parks it and "Start" unparks it (see above); "Start" on an unparked named agent
+answers `409` with the same explanation (rendered as an inline notice on the System
+page). "Restart" restarts the multiplexer (the process that actually serves the
+agent) instead of spawning a `-p coder gateway restart` that
+could only fail. Because that restart reconnects every bot on the device, both apps
+first ask *"Restart the shared gateway? All bots on this device reconnect: default,
+coder, research"* (the list is the running gateway's `served_profiles`) and report
+*"Shared gateway restarted (3 bots)"* when it completes. A standalone agent keeps
+the plain restart. `/api/status?profile=coder` carries the same list as
+`gateway_shared_with` (null for a standalone gateway).
+"Served" is read from the running gateway's own record (`served_profiles` in the
+default home's `gateway_state.json`), so it stays correct when the multiplexer was
+enabled only through `GATEWAY_MULTIPLEX_PROFILES` in the default agent's
+environment, or when agents were added after the gateway started.
+
+The setup flows follow the same rule: `hermes -p coder setup gateway`, `hermes -p coder setup`,
+`hermes -p coder gateway setup` and `hermes -p coder import` configure the agent's bots but
+skip the "install the gateway background service" step for a served agent, printing
+*"Agent 'coder' is already served by the default multiplexer"* instead of registering a
+stray unit or plist that could only sit dead. Add the bot token and the running multiplexer
+picks it up.
+
+The multiplexer is the single inbound process; a second agent gateway would
+double-bind that agent's platforms. An agent that deliberately wants a
+separate process opts out with `gateway.standalone: true` (see
+[No new per-agent gateways](#no-new-per-profile-gateways)); pass `--force`
+(accepted by `run`, `start`, `install` and `restart`) only where a boundary
+blocks the fold. The cross-agent
+lifecycle wrapper script earlier on this page is therefore **not** used in
+multiplex mode — manage the host or its named agents directly.
+
+#### 2. HTTP-inbound platforms are reached via a `/p/<profile>/` URL prefix
+
+HTTP-inbound traffic for a secondary agent arrives on the default agent's
+**one** listener under an agent prefix, **not** a second port:
+
+```
+# default profile
+POST http://host:8644/webhooks/<route>
+# the "coder" profile, same listener
+POST http://host:8644/p/coder/webhooks/<route>
+```
+
+An unknown or unconfigured agent in the prefix returns `404`. On the
+`api_server` listener the body is
+`{"error": "Unknown or unconfigured profile", "code": "profile_unknown"}`;
+clients should key on `code` (gateways before it send the `error` sentence
+alone). The shared
+listener is the default agent's `api_server` port (or its `webhook` port when
+no API server is enabled); it serves three kinds of agent-prefixed paths:
+
+- **`api_server` and `webhook` are mirrored**, never duplicated. `/p/coder/v1/...`
+  and `/p/coder/webhooks/<route>` are answered by the default agent's own
+  adapter under coder's scope. A secondary must therefore **not** enable
+  `api_server` or `webhook` itself (the dashboard refuses with `409`; an
+  `API_SERVER_KEY` or `WEBHOOK_ENABLED` in the secondary's `.env` wires the
+  credential without starting a listener).
+- **Every other inbound-port platform runs in shared-listener mode.** A
+  secondary that configures Twilio SMS, LINE, Teams, BlueBubbles, Microsoft
+  Graph, WhatsApp Cloud, WeCom callback or Feishu webhook mode gets its **own**
+  adapter instance built without a port; the default listener forwards
+  `/p/<profile>/<the adapter's usual path>` to it. See
+  [Inbound-port platforms under the multiplexer](#inbound-port-platforms-under-the-multiplexer).
+- **WhatsApp (bridge) runs per paired agent.** Pair each secondary with
+  `hermes -p work whatsapp`. Each agent uses its own session and bridge port;
+  an unpaired agent is skipped with `whatsapp_unpaired` and a pairing remedy.
+  See [WhatsApp multi-agent setup](/docs/user-guide/messaging/whatsapp#multiple-profiles).
+- **Relay remains shared ingress owned by the default agent.** Enable and
+  configure Relay on the default agent, then route inbound to agents via
+  `profile_routes`. A secondary-only Relay configuration is reported as not served.
+  An agent that opted out with `gateway.standalone: true` runs its own relay
+  in its own gateway, as any standalone gateway does.
+
+Authentication follows the agent named in the URL. Unprefixed endpoints keep
+using the default listener's existing credentials.
+
+- `/p/coder/...` API-server requests must use `API_SERVER_KEY` from
+  `~/.hermes/profiles/coder/.env`; the default listener key is rejected. Under
+  the multiplexer that key only authenticates the prefix — it does not turn on a
+  second `api_server` listener in the secondary agent, so you do not need to
+  pin `platforms.api_server.enabled: false` in the secondary's `config.yaml`.
+- A webhook route that targets `coder` must declare `profile: coder` beside
+  its existing route-specific `secret` in the default agent's
+  `config.yaml`. That secret is then accepted only at
+  `/p/coder/webhooks/<route>` and is rejected on every other agent prefix.
+- Webhook routes without `profile` remain default-agent routes and are not
+  reachable through a named agent prefix. Dynamic subscriptions bind the same
+  way: `hermes webhook subscribe <name> --route-profile coder` writes
+  `profile: coder` into the default gateway's `webhook_subscriptions.json` and
+  prints the `/p/coder/webhooks/<name>` URL (`hermes webhook ls` shows the
+  binding). Use `--route-profile`, not the global `-p coder`: `-p` would write
+  the subscription into coder's own subscriptions file, which the default
+  gateway's webhook adapter never reads.
+- Delivery follows the same binding. A `profile: coder` route's reply (or
+  `deliver_only` message) goes out through **coder's** adapter for the
+  `deliver` platform, falls back to **coder's** home channel when
+  `deliver_extra.chat_id` is unset, and a `github_comment` delivery runs `gh`
+  with `GH_TOKEN` / `GITHUB_TOKEN` from `profiles/coder/.env`. If coder has no
+  adapter for that platform the delivery fails (502) rather than posting as
+  another agent's bot; a default route likewise never borrows a platform that
+  is enabled only on a secondary agent. A shared-bot satellite (no bot of
+  its own, reached through `profile_routes`) delivers through the shared bot
+  only to a chat a route maps to it, the same rule as its cron jobs and its
+  `send_message` sends; any other target, including an unrouted
+  home channel, fails (502). On every platform except Telegram, Slack, Matrix
+  and Mattermost (whose thread ids are scoped to a chat), a `thread_id` target
+  needs a route that names that `thread_id`; a chat-only route does not cover
+  it.
+- `/p/coder/api/platforms/<platform>/events` callbacks are verified and
+  dispatched by coder's adapter; when coder has none the callback is a 503.
+
+Named API requests fail closed when the target agent has no
+`API_SERVER_KEY`. Security configuration errors remain fatal: for example, an
+`open` own-policy platform without `GATEWAY_ALLOW_ALL_USERS` or its
+platform-specific allow-all opt-in still aborts gateway startup rather than
+silently dropping the unsafe agent.
+
+#### Inbound-port platforms under the multiplexer
+
+A standalone `hermes -p coder gateway run` binds coder's Twilio, LINE, Teams,
+… webhook servers on their own ports. Under the multiplexer those adapters are
+still coder's — same credentials from `profiles/coder/.env`, same
+`config.yaml`, replies sent through coder's channel — but they bind **no port**.
+The default agent's shared listener forwards `/p/coder/<path>` to them, where
+`<path>` is exactly the path the adapter would serve standalone. The request is
+verified by **coder's** adapter with **coder's** secret (Twilio auth token, LINE
+channel secret, Teams app credentials, BlueBubbles password, …) and runs under
+coder's runtime scope; the default agent's own `/path` is untouched, and a
+agent that has no adapter for a path gets `404`, never another agent's bot.
+
+| Platform | Secondary agent's callback URL on the shared listener | Verified with the named agent's |
+| --- | --- | --- |
+| Twilio SMS (`sms`) | `https://<host>/p/<profile>/webhooks/twilio` | `TWILIO_AUTH_TOKEN` signature (`SMS_WEBHOOK_URL` must be this URL) |
+| LINE (`line`) | `https://<host>/p/<profile>/line/webhook` (media: `/p/<profile>/line/media/...`) | `LINE_CHANNEL_SECRET` |
+| Microsoft Teams (`teams`) | `https://<host>/p/<profile>/api/messages` | Bot Framework token for `TEAMS_CLIENT_ID` |
+| BlueBubbles (`bluebubbles`) | `http://<host>/p/<profile>/bluebubbles-webhook` (registered with the server automatically) | `BLUEBUBBLES_PASSWORD` |
+| Microsoft Graph (`msgraph_webhook`) | `https://<host>/p/<profile>/msgraph/webhook` | `extra.client_state` |
+| WhatsApp Cloud (`whatsapp_cloud`) | `https://<host>/p/<profile>/whatsapp/webhook` | `WHATSAPP_CLOUD_APP_SECRET` / verify token |
+| WeCom callback (`wecom_callback`) | `https://<host>/p/<profile>/wecom/callback` | the app's callback token / AES key |
+| Feishu webhook mode (`feishu`) | `https://<host>/p/<profile>/feishu/webhook` | `FEISHU_VERIFICATION_TOKEN` / `FEISHU_ENCRYPT_KEY` |
+
+`<host>` is the public hostname (tunnel, reverse proxy) in front of the default
+agent's listener; a custom `webhook_path` in the agent's config moves the
+path after `/p/<profile>` accordingly. The gateway logs the exact URL at
+startup:
+
+```
+[sms] profile 'coder' is served on the default profile's shared listener:
+http://127.0.0.1:8642/p/coder/webhooks/twilio (point the vendor's callback URL at this path ...)
+```
+
+and every status surface repeats it, so you know what to paste into the vendor
+console:
+
+```
+$ hermes -p coder gateway status
+✓ Gateway is running via the default-profile multiplexer
+  Manage it from the default profile: hermes gateway status
+
+Inbound callback URLs on the shared listener:
+  line: http://127.0.0.1:8642/p/coder/line/webhook
+  sms: http://127.0.0.1:8642/p/coder/webhooks/twilio
+```
+
+`hermes gateway status` and `hermes status` on the default agent list the same
+URLs per served agent, and the dashboard's Channels page and the Desktop
+Messaging page show them as each platform's `ingress_url` when viewing that
+agent. The default's own `api_server` and `webhook` are reported the same way
+for a served agent — as **connected** with `ingress_url`
+`http://127.0.0.1:8642/p/coder/v1` (respectively `.../p/coder/webhooks/<route>`) —
+since the agent has no adapter of its own for them; it is the default's listener
+answering under the `/p/coder/` prefix. A per-agent
+`SMS_WEBHOOK_PORT`, `LINE_PORT`, `TEAMS_PORT`, … in a secondary's `.env` is
+ignored under the multiplexer (nothing binds); it applies again the moment that
+agent runs its own standalone gateway.
+
+#### 3. Per-credential platforms still need their own token per agent
+
+Polling/connection platforms (Telegram, Discord, Slack, Matrix, Signal, …) work
+fine multiplexed, but each agent that enables one must supply its **own** bot
+token — the same token cannot be polled by two agents at once. If two agents
+configure the same `(platform, token)`, the gateway logs an error naming both
+agents and parks the **duplicate** adapter (it shows as `fatal / duplicate_credential` in runtime status) while the first claimant and every
+other agent keep running — the gateway itself does not exit. The default
+agent's adapters connect first and claim their credentials, so the parked
+adapter is always the secondary's (see
+[Token-conflict safety](#token-conflict-safety) — the rule is unchanged, it's
+just enforced inside the one process now).
+
+#### 4. Session keys are namespaced by agent
+
+Each agent's sessions live under an `agent:<profile>:…` namespace so two
+agents on the same platform/chat never collide in the shared session store.
+The **default** agent keeps the historical `agent:main:…` namespace
+byte-for-byte, so existing default-agent sessions are unaffected — no
+migration, no orphaned history. Every gateway path that reads a key back —
+delegation completions after a restart, shutdown notices, a per-user-thread
+`/stop` of a sibling's run, `/undo`, QQ approval buttons — accepts the
+`agent:<profile>:…` shape too, so secondary agents get the same behaviour
+as the default one. The one agent name that would collide with the default's
+namespace, an agent literally called `main`, is keyed `agent:main~:…` so it
+keeps its own sessions and its own `profiles/main/state.db`.
+
+Each agent's rows land in **its own** `state.db`: a named agent's under
+`profiles/<name>/state.db`, the default agent's under the launch home — even
+when the write happens inside another agent's routed turn or background tick.
+The Desktop/TUI backend's own store is likewise pinned to the home it launched
+under, and a Bot Chat's side agents (`prompt.background`) persist next to their
+parent conversation.
+
+#### 5. One PID/lock and one status surface
+
+There is a single process-level PID and lock (the multiplexer, under the default home). `hermes status --full` on the default agent reports the multiplexer and lists the agents it serves (`Serves: coder, research`). `hermes -p coder status` and `hermes -p coder gateway status` report "running via the default-agent multiplexer" instead of "stopped". The dashboard's `/api/status?profile=coder` / Channels page report the multiplexer as coder's running gateway, with coder's own adapters as its platforms. The single `gateway_state.json` lives under the default home: secondary adapters appear there as `<profile>:<platform>` entries beside `served_profiles`; no per-agent gateway status file is written.
+
+`hermes -p coder cron status` names the single host gateway and the agents it serves — `Scheduler host: the host gateway (PID 4211) serving profiles default, coder` — then checks coder's own ticker heartbeat and last successful tick. A missing or stale heartbeat produces a warning rather than an unconditional running verdict. `cron list` and `cron create` also warn when a served agent has no fresh heartbeat. `cron status` adds tick-failure details that those lightweight checks do not read.
+
+When no gateway owns the host role, `cron status` tells you to start the **one** host gateway (`hermes --profile default gateway install` / `gateway run`) and to make sure it serves this agent. Installing a per-agent service is shown only under `LEGACY (pre-multiplex topology, not recommended)`: it would start a second gateway process on the host. `hermes doctor` follows the same rule — under s6 it reports `Host gateway: the host gateway (PID 4211) serving profiles default, coder` instead of a per-agent slot count, flags any still-supervised per-agent slot as LEGACY, and checks the host systemd unit's linger even when you run doctor from a served agent. The `state.db` holder lines name the shared host process too, so "3 process(es) holding the DB open" says which gateway and which agents stopping it would affect.
+
+#### What does **not** change
+
+Per-agent `.env` credential isolation is preserved and, if anything,
+stricter: an agent's keys are resolved from its own scope and are never unioned
+into a shared environment. Subprocesses like MCP servers and Kanban workers only
+ever see their own agent's secrets — including credentials injected by an
+external secret source (1Password, Bitwarden, …): a stdio MCP server started for
+agent B receives B's value for such a name, or nothing if B has none, never the
+default agent's. MCP servers are connected **per agent**: two agents that
+both name a server `github` with their own token get two connections and each
+sees only its own tools; agents whose `mcp_servers` entry is identical (same
+route *and* credentials, including mTLS `client_cert`/`client_key`) share one
+connection, and an owner's `/reload mcp`
+re-registers the sharing agents' tools without them reloading. `auth: oauth`
+servers are never shared across agents: each agent holds its own token under
+its own `mcp-tokens/` and opens its own connection. Startup connects agents one
+after another and, within an agent, at most `mcp.discovery_concurrency` servers at
+once (default 4, `0` = unlimited), so a fleet of agents with many stdio servers
+no longer spawns every helper process in the same instant. Trust policy stays per
+agent: a `trust: untrusted` agent sharing a `trust: full` agent's
+connection is still asked before every write-capable call, and
+`supports_parallel_tool_calls` applies only to the agent that set it. Terminal settings
+(`terminal.backend`, `terminal.cwd`, `terminal.docker_volumes`,
+`terminal.docker_shared_container_key`, SSH targets, …) are likewise resolved
+per agent on every routed turn: an agent that omits a terminal key gets the
+documented default, never the launch agent's value, and an agent whose
+`config.yaml`/`.env` cannot be parsed has terminal execution refused rather than
+run under another agent's sandbox policy. The media-delivery credential
+guard (the denylist behind `MEDIA:` attachments — `.env`, `auth.json`,
+`config.yaml`, `state.db`, session transcripts, OAuth token stores) covers every
+agent under `profiles/`, so no agent's turn can attach another agent's
+secrets or chat history to a reply. Authorization is per agent too:
+`GATEWAY_ALLOW_ALL_USERS`, `GATEWAY_ALLOWED_USERS` and every platform allowlist
+or allow-all opt-in are read from the owning agent's `.env` — the default
+agent opting into open access never opens a secondary agent's bot, and a
+secondary that opts in only in its own `.env` is honored. The same holds for
+per-bot behaviour written in an agent's `config.yaml` (`require_mention`,
+`mention_patterns`, `allow_bots`, `reactions`, `auto_thread`, `free_response_auto_thread`, `dm_policy`,
+`ignored_channels`, Matrix `session_scope`, …): a secondary agent's YAML never
+lands in the shared process environment, so it cannot become the default
+agent's policy, and the default agent's YAML never governs a secondary
+bot. The `terminal.env_passthrough` allowlist, auto-designated
+home channels, and the write guards protecting each agent's own `config.yaml`
+are resolved per agent as well. Kanban, agent-scoped skills/memory/SOUL, and
+model routing all behave per-agent exactly as they do with separate gateways.
+
+Outbound identity is per agent too. A turn running for agent `P` that calls
+the `send_message` tool (send, media) posts through `P`'s own bot;
+so do the "Gateway shutting down/restarted" and `/update` notices for `P`'s
+sessions, `/loop` wakeups set from `P`'s chats, and the Discord
+unauthorized-slash operator alert of `P`'s Discord bot (to `P`'s home
+channel). If `P` has no connected bot for that platform the send fails with a
+clear error — it never falls back to the default agent's bot.
+
+Tool and memory-provider credentials follow the same rule. Hosted OCR
+(`FIRECRAWL_API_KEY`), Modal / Browser Use cloud gates, the mem0 OSS OpenAI
+key, xAI video, and every memory-provider identity (`MEM0_USER_ID`,
+`SUPERMEMORY_CONTAINER_TAG`, `OPENVIKING_ACCOUNT/USER`,
+`HINDSIGHT_BANK_ID`, `HERMES_HONCHO_HOST`) are read from the routed agent's
+`.env`, so a secondary agent's memories land in **its** account/bank/project
+(or the provider's per-agent default), never the default agent's. Custom
+endpoints travel with their keys — `OPENAI_BASE_URL`, `XAI_BASE_URL`,
+`NOUS_INFERENCE_BASE_URL`, `GATEWAY_PROXY_URL`, Firecrawl / Browserbase /
+Supermemory / Honcho / Hindsight URLs — so an agent's key is never
+sent to another agent's proxy or self-hosted server. `WEIXIN_HOME_CHANNEL`,
+`HERMES_LANGUAGE` and `display.language`, and `hooks.outbound[].secret_env` are
+likewise per agent, and end-of-session memory extraction for an evicted
+secondary session runs under that agent's scope.
+
+Per-turn runtime settings follow the routed agent as well: `agent.max_turns`,
+`fallback_providers`, `file_read_max_chars`, `tool_output.*`, `browser.*`
+timeouts, `timezone` (including the `TZ` handed to `execute_code` sandboxes),
+the media-delivery policy (`gateway.strict`, `media_delivery_allow_dirs`,
+`trust_recent_files*`) and the Nous `auth.json` used for auxiliary calls are all
+read from the agent serving the turn, never from the agent the gateway was
+launched under. The same holds for per-agent state files (`processes.json`,
+`checkpoints/`, sandbox snapshot stores, Feishu comment rules/pairing) and for
+gateway hooks: each agent's `hooks/` directory is loaded on its own and fires
+only for that agent's events. Shell hooks run with the routed agent's
+`HERMES_HOME`, without the default agent's secrets in their environment, and
+their stdin payload carries a `profile` field naming the agent that fired them.
+
+#### What is isolated per agent
+
+A quick reference for what a multiplexed turn resolves from **its own**
+agent and never shares with the default or any sibling:
+
+| Concern | Resolved from | Behaviour when the agent lacks it |
+| --- | --- | --- |
+| Provider keys, bot tokens, `${VAR}` refs in `config.yaml` | The agent's own `.env` (its secret scope) | Unresolved / no adapter — never the default agent's value |
+| Authorization (`GATEWAY_ALLOW_ALL_USERS`, `GATEWAY_ALLOWED_USERS`, per-platform allowlists and allow-all opt-ins) | The owning agent's `.env` and `config.yaml` | Closed — a default-agent opt-in never opens a secondary's bot |
+| Slash-command gating (`allow_admin_from`, `user_allowed_commands`, `group_allow_admin_from`; see [Slash commands](/docs/reference/slash-commands)) | The agent whose bot received the message — a secondary's own platform `extra` block governs its bots, not the default agent's | Fail closed: a served agent whose config the multiplexer has not loaded is gated with an **empty** admin list and no user-enabled commands, so only the always-allowed floor (`/help`, `/whoami`) runs — never the default agent's open policy |
+| HTTP endpoints (`/p/<profile>/api/...`, `/p/<profile>/webhooks/...`, platform event callbacks) | The named agent's `API_SERVER_KEY`, `profile:`-bound webhook routes, and its own adapter | `401` (API server) or `404` (webhook routes, including a bad signature); delivery without an adapter is `502`/`503`, never another agent's bot |
+| Inbound-port platforms (`/p/<profile>/webhooks/twilio`, `/p/<profile>/line/webhook`, `/p/<profile>/api/messages`, …) | The named agent's own adapter and its secret (Twilio auth token, LINE channel secret, Teams app, BlueBubbles password, …); replies leave through that adapter | `401`/`403` on a wrong secret, `404` when the agent has no such adapter — never the default agent's adapter |
+| Adapter settings (`*_REQUIRE_MENTION`, `*_REACTIONS`, `*_ALLOW_BOTS`, `*_PROXY`, Discord `allow_mentions`, Matrix `allowed_users` / `ignore_user_patterns`, webhook host/port/URL, Matrix thread/session/E2EE policy, Discord backfill/attachment caps, Buzz reply mode, A2A agent card / public URL, WhatsApp bridge policy, Yuanbao home channel) | The owning agent, in this order: explicit `.env` value → its `config.yaml` → the adapter's default | The adapter's documented default — never the default agent's setting. Single-agent installs keep env-over-YAML exactly as each platform page documents |
+| `MEDIA:` attachment denylist | Every home under `profiles/` plus the default home, enumerated at check time | A turn can never attach another agent's `.env`, `auth.json`, `state.db`, sessions or token stores |
+| stdio MCP child environment | Safe baseline + the agent's scoped values for secret-source names (Hermes-managed credentials excluded) + the server's own `env:` | A name the agent lacks is absent from the child — no default-agent fallthrough |
+| Outbound egress (`send_message`, shutdown/restart/`/update` notices, `/loop` wakeups, `profile:`-bound webhook delivery, `github_comment` tokens) | The agent's own connected adapter and `.env` | Clear failure; never posts through the default agent's bot |
+| Session namespace | `agent:<profile>:…` (default keeps `agent:main:…`) | Two agents on the same chat never share history |
+| Logs | `agent.log` / `errors.log` / `gateway.log` under the agent's own home | — |
+| Terminal sandbox settings (`terminal.*`, SSH targets) | The agent's `config.yaml` | Documented default; unparsable config → execution refused |
+| Working directory of a turn (unset `terminal.cwd`) | Same rule as a standalone gateway: `$HOME` for the local backend, sandbox default otherwise | Never the directory the multiplexer process was launched from |
+| Command approvals (`command_allowlist`, "always" choices) | The agent's own `config.yaml` | A default-agent "always" never pre-approves a secondary's command; a secondary's choice is saved to its own config |
+| Sandbox credential-file mounts (`terminal.credential_files`), `security.redact_secrets`, `browser.*` engine/headed flags, `lsp.*`, auxiliary-provider health marks, `logs/mcp-stderr.log` | The agent's own `config.yaml` / `.env` | Documented default — never the launch agent's cached value |
+| Cloud-SDK credential clients (Bedrock boto3 clients + model discovery, Azure Entra credential), credential-fetched catalogs (DeepInfra, plugin-provider context limits, Nous reasoning caps, Ramp Router efforts, xAI / OpenRouter image models, custom-endpoint `/models`), computer-use aux-vision routing, remote-backend probe text, learned image token costs, `display.skin`, guest-mint back-off, banner skills, Yuanbao "active" adapter, Langfuse client | The agent's own `.env` / `config.yaml` / `<home>/cache` | Documented default — never the launch agent's cached value or its credentials |
+| Session-search knob (`sessions.search_slow_ms`) | The agent's `config.yaml` | Documented default — never the default agent's bridged value |
+| RoomLink capability catalog and the signed execution policy it advertises to a remote Bot (`approvals.mode`, `agent.max_turns`, `platform_toolsets.api_server`) | The served agent named by the request (`/p/<profile>/v1/room-members/...`, the RPC `profile` param); `target_profile` is **required** on every catalog — there is no `HERMES_PROFILE` fallback | Invitation/capabilities fail with the offending `target_profile` named; an agent that does not exist is refused, never resolved from the launch agent's config |
+| Platform proxies (`TELEGRAM_PROXY`, `DISCORD_PROXY`, `HTTPS_PROXY`, …) | The agent's own `.env` | Direct connection — never the default agent's proxy |
+| MCP discovery in the Desktop/dashboard backend | Once per served agent home | An agent selected after another has already started still discovers its own `mcp_servers` |
+| Settings changed from a Desktop / TUI session (`/busy`, `/verbose`, `/approval`, `/cwd`, theme and display toggles) | The `config.yaml` of the agent that owns the session, even when the RPC carries only the session id | The session's own agent is written; the launch agent's `config.yaml` and its `TERMINAL_CWD` are never touched |
+| MCP connections in the Desktop/dashboard backend and the per-agent cron ticker | Keyed per served agent even with `gateway.multiplex_profiles` off — same rule as the multiplexer | A same-named `mcp_servers` entry with other credentials is its own connection; a served agent never calls a server as another agent |
+| Dashboard actions (`hermes -p <name> …` spawned by the Desktop/dashboard) | A scrubbed child env pinned to that agent's `HERMES_HOME` | The child loads its own `.env`; the dashboard agent's tokens and ports are not inherited |
+| Every child that acts for a served agent (slash worker, Bot Chat delivery, A2A forward, `key_cmd` helper, browser driver) | That agent's own `.env` + secret sources over a credential-scrubbed base — with or without `gateway.multiplex_profiles` (the Desktop/dashboard `?profile=` route counts) | Absent from the child — a key that reached the launch process only through systemd / Compose / the shell is never inherited by another agent's child |
+| Authorization gates in a child spawned for another agent (`*_ALLOWED_USERS` / `*_ALLOWED_CHANNELS` / `*_IGNORED_CHANNELS` / `*_ALLOW_ALL_USERS` / `*_ALLOW_BOTS`, `GATEWAY_ALLOW*`) — dashboard `hermes -p <name>` actions, kanban workers, Bot Chat delivery, the post-update per-agent `gateway restart` | The child's own `.env` / `config.yaml`, loaded by the child itself | Closed (the adapter's documented default) — a gate exported into the spawning process by a unit file or the shell is dropped before the child starts, so agent B never enforces agent A's channel or user list; a same-agent child keeps it |
+| Routed-agent detection in an embedding host that mirrors the served agent into the live `HERMES_HOME` env var for legacy readers (Hermes WebUI) | The launch home the host pinned with `hermes_constants.pin_process_hermes_home()`; MCP connection keys, the launch-env strip for a served agent's children, the bridged allow-all seed and the `terminal.*` env-bridge guard all compare against it | Without a pin the live env var is the launch home, exactly as before — a host that never mutates `HERMES_HOME` needs nothing |
+| The launch (default) agent's own credentials in a `hermes serve` / dashboard process that also serves another agent | Its `.env` + secret sources over the process env **frozen the moment the first other agent is served**; not re-read afterwards | A credential rotated only in the process env (`systemctl set-environment`, a refreshed `op run` wrapper that did not re-exec) is not picked up until the process restarts — put rotating keys in `.env` or a secret source, or restart after rotating |
+| Cron `.env` tuning (`HERMES_CRON_TIMEOUT`, `HERMES_MODEL` fallback, `HERMES_CRON_MAX_PARALLEL`, prefill file), worker / Bot Chat child env | The agent's own `.env`; children never inherit the default agent's `.env` settings or bridged `TERMINAL_*` policy | Cron defaults / model refusal, exactly as a standalone `hermes -p <name> gateway run` |
+| Kanban workers and notifications for an agent's tasks | The assignee's `.env` + `config.yaml` (toolset pin, terminal backend, media policy, display language) | — |
+| `/loop` ticks, `background_process_notifications` gate, `notice_delivery`, background-process checkpoint recovery | The owning agent's `state.db` / `config.yaml` / `processes.json` | — |
+| Reply streaming (`streaming:` block: `enabled`, `transport`, edit pacing, cursor; also the `gateway.streaming` spelling) | The served agent's own `config.yaml`, loaded once at gateway start | The streaming default (off) — an agent with no `streaming:` block does not stream because the default agent does; enable it with `hermes -p <name> config set streaming.enabled true` |
+
+What is **shared** by design: the process, its PID/lock and `gateway_state.json`
+(default home), the one HTTP listener, and the `profile_routes` table (declared
+on the default agent).
+
+### Which agents are served
+
+`gateway.multiplex_profiles: true` serves the default agent plus **every**
+live named agent under `profiles/`, except the ones that opted out with
+`gateway.standalone: true` in their own `config.yaml` — a standalone agent
+runs its own gateway and is not enumerated by the host (see
+[No new per-agent gateways](#no-new-per-profile-gateways)).
+(The former `gateway.multiplex_profile_allowlist` key is retired; a config
+migration removes it from `config.yaml`, and an agent you do not want served
+but that has not opted out is archived or deleted instead —
+`hermes profile delete <name>`, or move the
+directory out of `profiles/`.) Deleted agents leave a tombstone and are never
+enumerated; an agent whose directory is gone is never recreated by a served
+turn, the cron ticker or log routing.
+
+The served set controls `/p/<profile>/` API and webhook prefixes, runtime
+status, agent-route eligibility, and which agents the in-process cron
+scheduler ticks (the Desktop backend's ticker re-enumerates the same set on
+every cycle — an agent created or deleted while Desktop runs joins or leaves
+the ticked set without a restart — and stands down for any agent a running
+multiplexer or its own gateway already serves). A
+multiplexer started as `hermes -p <name> gateway run` always ticks its own
+agent's cron store as well.
+
+The served set is **live**. An agent created while the multiplexer is running
+(`hermes profile create`, the dashboard, Desktop or the TUI) is served at once:
+the creator pings the multiplexer over its control socket, and the multiplexer
+also rescans `profiles/` every 30 seconds as a safety net. The new agent's
+adapters are built the moment its `config.yaml`/`.env` carries a bot token
+(creators usually create first, then add the token), `served_profiles` in the
+default agent's `gateway_state.json` is updated, and `hermes -p <name> gateway status` reports it as served — no restart, and the other agents' adapters and
+in-flight turns are untouched. Deleting an agent stops and unroutes its
+adapters the same way, and `hermes profile rename` unroutes the old name before
+the directory moves and hot-serves the new one (the old name is not resurrected
+by the adapters or the cron ticker that were still bound to it). The
+one-credential-one-poller rule still applies: a
+hot-added agent that reuses another agent's token is parked with a
+`duplicate_credential` error, never started as a second poller.
+
+Hot-serving also grows the multiplexer's **agent reservation**: the new
+agent's `gateway.lock` is taken and its own session authority is built, so
+`hermes -p <name>` finds the multiplexer as its owner (no stray per-agent
+daemon) and the next `hermes gateway restart` reserves the whole set cleanly.
+An agent whose `state.db` cannot be opened is **parked** — logged as
+`Profile '<name>' not served`, left out of `served_profiles` — and every other
+agent keeps booting; fix the store and re-run `hermes profile create` or wait
+for the periodic rescan.
+
+### Routing shared-bot chats to agents (`profile_routes`)
+
+Multiplexing selects an agent per **credential** (each agent's own bot
+token) or per **URL prefix** (`/p/<profile>/` for HTTP platforms). When several
+communities share **one** bot token — for example one Discord bot serving many
+guilds — you can additionally route specific users/guilds/channels/threads to
+different agents with `gateway.profile_routes`:
+
+```
+gateway:
+  multiplex_profiles: true
+  profile_routes:
+    # An entire Discord server → one profile
+    - name: acme-server
+      platform: discord
+      guild_id: "1234567890"
+      profile: acme
+
+    # One channel in that server → a different profile
+    - name: acme-support
+      platform: discord
+      guild_id: "1234567890"
+      chat_id: "9876543210"
+      profile: acme-support
+
+    # A Telegram group (no guild concept — chat_id only)
+    - name: tg-group
+      platform: telegram
+      chat_id: "-1001234567890"
+      profile: tg-profile
+
+    # A WhatsApp DM — write the phone number; JID and LID forms also match
+    - name: owner-whatsapp
+      platform: whatsapp
+      chat_id: "15551234567"
+      profile: owner
+
+    # One Teams user across DMs, groups, and channels (exact sender id)
+    - name: teams-owner
+      platform: teams
+      user_id: "00000000-0000-0000-0000-000000000000"
+      profile: owner
+```
+
+Routes are matched by additive specificity: `user_id` = 16, `thread_id` = 8,
+`chat_id` = 4, and `guild_id` = 2. Thus `user_id + chat_id` (20) outranks
+`user_id` alone (16), which outranks every location-only route (at most 14).
+All declared fields must hold (AND), equal scores keep declaration order, and a
+route keyed on a channel also matches threads/forum posts whose parent is that
+channel. Messages that match no route stay on the default/active agent. The
+routed agent gets the full per-agent isolation described above (config,
+skills, memory, credentials, session namespace). Routing works on every
+platform adapter, not just Discord.
+
+`user_id` is the **sender** of the inbound message, compared for exact equality. It is only
+as trustworthy as the adapter that reports it, so treat it as an authorization input only on
+platforms whose ingress authenticates the sender. Sender ids are also namespaced per tenant
+on some platforms — a Slack user id is workspace-local — so on a gateway serving more than
+one workspace or server, pair `user_id` with the `guild_id` of that scope (Discord guild,
+Slack workspace, Matrix server) rather than relying on the id alone.
+
+Omitting `user_id` keeps the route unconstrained by sender for backward compatibility.
+Setting it to `null`, an empty string, or whitespace invalidates that route instead of
+broadening it to every sender on the platform.
+
+Sender routing selects an agent; it is not deny-by-default authorization. A sender that
+matches no route falls through to the default/active agent, exactly like an unrouted
+channel. To give one person a privileged agent and everyone else a restricted one, declare
+the privileged sender route first, add a platform-wide catch-all route to the restricted
+agent after it, and keep the platform's own ingress allowlist in place.
+
+A route applies only to messages received by the **default agent's bot**
+unless it names another bot with `bot_profile: <profile>`. Telegram DMs use the
+same `chat_id` for every bot (the user's id), so without this a
+`chat_id` route meant for the shared bot would also capture that user's DMs
+with a secondary agent's dedicated bot. Messages arriving at a secondary
+agent's own bot stay in that agent:
+
+```
+    # Pin one user's DM with team_b's OWN bot to a third profile
+    - name: teamb-owner-dm
+      platform: telegram
+      bot_profile: team_b
+      chat_id: "72719239"
+      profile: ops-for-team-b
+```
+
+Authorization for a routed message is always decided by the **receiving bot's
+agent** (its token and allowlist), including follow-ups sent while the agent
+is busy and mid-turn checks such as `/topic` or `/stop`; the routed agent
+itself needs no copy of the allowlist. A routed agent without a bot of its
+own also receives background notifications (process completions, heartbeats,
+async delegation results) through the shared bot after a gateway restart.
+
+On WhatsApp and WhatsApp Cloud, a `chat_id` route matches across user-identity
+forms: a bare phone number (`15551234567`), a JID
+(`15551234567@s.whatsapp.net`), and a LID (`…@lid`) all refer to the same
+person once the bridge has paired them (the same canonicalization session keys
+and adapter allowlists already use). You can put the phone number in
+`profile_routes` and inbound DMs still match whether WhatsApp delivers a JID or
+a LID. Without a LID mapping yet, the number form still matches a JID (the
+suffix is stripped) but cannot resolve an unknown LID — that inbound falls
+through to the default agent until the mapping appears. Group chats
+(`…@g.us`) are not sender identities and still match exactly. Telegram numeric
+ids are unchanged.
+
+`profile_routes` requires `gateway.multiplex_profiles: true`; with
+multiplexing off the routes are ignored. If an explicit route matches but its
+target agent is not installed (or was deleted), the gateway rejects that ingress and logs the route and target. It does not run
+the default agent. Traffic that matches no route keeps the historical
+default-agent behavior.
+
+Cron jobs owned by a routed agent deliver through the shared bot too, but
+only to targets an enabled route with a `chat_id`/`thread_id` maps to that
+agent (a `guild_id + chat_id` route qualifies its channel) — a routed
+agent's job targeting an unrouted chat (or a chat, topic or thread whose most
+specific route names another agent) is never sent through the shared bot. Guild-only routes do not qualify a cron
+target; add a `chat_id` route for the delivery channel. Routes declaring
+`user_id` do not qualify either: cron has no authenticated inbound sender, so
+they need a separate location-only route. Telegram DMs are the exception: a
+Telegram DM's chat id is the user's id, so a `user_id` route qualifies cron
+delivery to that user's DM without an extra route. The routed agent does not need its
+own `platforms.<platform>` block for this: the shared bot's authorization comes
+from the route, not from the satellite's config.
+
+A routed agent's `send_message` sends, and plugin
+`ctx.platform_actions`, follow the same target rule, with one addition: during a
+turn, the conversation that turn came from also qualifies whenever the inbound
+route matcher would hand it to that agent. That covers guild-only routes, a
+thread under a routed channel, and `user_id` routes. The target is matched on
+the thread the send actually reaches. A target without a thread is the chat's
+top level (Telegram's General topic, a Slack/Matrix/Mattermost channel, a Feishu
+or Google Chat group), so a route pinned to one topic or thread does not cover
+the rest of the chat. On Discord, where a thread is its own channel, the thread's
+channel id is that thread. A thread other than the turn's own qualifies only if
+the most specific route matching it names the agent, the same route inbound
+dispatch picks. A chat route therefore does not cover a topic or thread that a
+more specific route pins to another agent. This holds for cron delivery too.
+One known gap: a Discord thread addressed by its own channel id is matched as a
+plain channel, so no route that names it as a thread (`thread_id`) or through
+its parent channel or guild is consulted. A `chat_id` route on the thread's id
+can therefore qualify it even when dispatch hands the thread to another agent.
+Don't route a thread id to one agent while its parent channel, or a
+`thread_id` route on it, names another.
+If the primary's route table cannot be read, cron's own shared-bot view refuses
+every target until it can. A routed agent that enables the platform in its own
+config still falls back to the running gateway's check, which applies the same
+rule to the routes the gateway has loaded.
+A Google Chat send without a thread replies under the space's last inbound
+thread, so once a route pins any thread of a space to another agent, a
+routed agent's thread-less sends to that space are refused; name the thread
+explicitly.
+Webhook deliveries never qualify through the turn's conversation, because they
+have no inbound conversation.
+Reactions are checked against the chat and the thread named in the target, not
+against the topic the reacted-to message is in. An agent routed to a chat can
+therefore react to any message in it, including one in a topic routed to another
+agent, and an agent routed to one topic names that topic in a `send_message`
+reaction target (`telegram:<chat>:<topic>`). A plugin's
+`ctx.platform_actions.add_reaction` names no thread; when it targets the turn's
+own message, the turn's topic or thread is used.
+
+## Start, stop, or restart all gateways at once
+
+The CLI ships with single-agent lifecycle commands. To act across every
+agent, wrap them in a shell loop. Put the snippet below in
+`~/.local/bin/hermes-gateways` and `chmod +x` it:
+
+```
+#!/bin/sh
+set -eu
+
+# Add or remove profile names here as you create / delete profiles.
+profiles="default coder personal-bot research"
+
+usage() {
+  echo "Usage: hermes-gateways {start|stop|restart|status|list}"
+}
+
+run_for_profile() {
+  profile="$1"
+  action="$2"
+  if [ "$profile" = "default" ]; then
+    hermes gateway "$action"
+  else
+    hermes -p "$profile" gateway "$action"
+  fi
+}
+
+action="${1:-}"
+case "$action" in
+  start|stop|restart|status)
+    for profile in $profiles; do
+      echo "==> $action $profile"
+      run_for_profile "$profile" "$action"
+    done
+    ;;
+  list)
+    hermes gateway list
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac
+```
+
+Then:
+
+```
+hermes-gateways start      # start every configured profile
+hermes-gateways stop       # stop every configured profile
+hermes-gateways restart    # restart all
+hermes-gateways status     # status across all
+hermes-gateways list       # delegates to `hermes gateway list`
+```
+
+> [!TIP]
+>
+> **tip**
+>
+> The `default` agent is targeted with `hermes gateway <action>` (no `-p`),
+> not `hermes -p default gateway <action>`. The wrapper above handles both forms.
 
 ## Manage one agent
 
@@ -1178,164 +1176,162 @@ pkill caffeinate
 | `-t N` | auto-exit after `N` seconds |
 | `-w P` | exit when PID `P` exits |
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Lid-close still sleeps the Mac
+> **Lid-close still sleeps the Mac**
 >
 > `caffeinate` cannot override the hardware-driven lid-close sleep on MacBooks.
 > For lid-closed operation, change your Energy Saver / Battery preferences or
 > use a third-party tool.
->
-> ### Linux — `systemd-inhibit` or `loginctl`
->
-> ```
-> # Inhibit suspend while a command runs
-> systemd-inhibit --what=idle:sleep --who=hermes --why="gateways running" \
->   sleep infinity &
->
-> # Allow user services to keep running after logout (recommended)
-> sudo loginctl enable-linger "$USER"
-> ```
->
-> After enabling lingering, your systemd user units (including
-> `hermes-gateway-<profile>.service`) continue running across SSH disconnects
-> and reboots.
->
-> ## Token-conflict safety
->
-> Each agent must use unique bot tokens for each platform. If two agents
-> share a Telegram, Discord, Slack, WhatsApp, or Signal token, the second
-> gateway refuses to start with an error naming the conflicting agent. Under
-> [multiplexing](#alternative-one-gateway-for-all-profiles-multiplexing) the same
-> rule parks only the duplicate agent's adapter and the shared gateway keeps
-> running.
->
-> To audit:
->
-> ```
-> grep -H 'TELEGRAM_BOT_TOKEN\|DISCORD_BOT_TOKEN' \
->      ~/.hermes/.env ~/.hermes/profiles/*/.env
-> ```
->
-> ## Migrating from per-agent gateways
->
-> If your agents each run their own gateway today (one systemd unit or launchd
-> agent each, from a release before multiplex-only), the default gateway's
-> boot preflight keeps it standalone until they are folded (the unset default
-> never double-binds a running fleet). `hermes update` folds them for you unless a
-> real boundary blocks it (below); the same fold is one command, and re-running it
-> on a half-migrated host (flag on, a unit left behind, a crash between the two)
-> finishes the job instead of reporting "already multiplexed":
->
-> ```
-> hermes gateway migrate --multiplex --dry-run   # print the plan and any blockers; changes nothing
-> hermes gateway migrate --multiplex             # apply (asks for confirmation on a TTY; -y skips)
-> ```
->
-> There is no `--standalone` reverse command: a per-agent fleet is not a
-> supported target. A blocked fleet keeps running as it is, and each agent
-> keeps `hermes -p <name> gateway install --force` as its path — or opts out of
-> the host gateway with `gateway.standalone: true` (see
-> [No new per-agent gateways](#no-new-per-profile-gateways)), which
-> `hermes gateway migrate --multiplex` respects.
->
-> ### Docker / Hermes Cloud (s6-supervised container)
->
-> Inside the official image every agent has an s6 slot
-> (`/run/hermes-service/gateway-<profile>`). The container's boot registers every *named*
-> slot down and folds its autostart intent into the root slot, so a fresh boot
-> already multiplexes. An **in-place** update no longer needs a container restart
-> to converge either: `hermes gateway migrate --multiplex` (and the hook `hermes update` runs) parks any named slot that is still up (`s6-svc -d` plus a `down`
-> file so a supervisor restart does not revive it), folds its intent into the root
-> slot through the same rule the boot uses, and restarts the root slot. A
-> registered-down slot is never a blocker — only a slot that is actually up is.
-> The one thing the command still cannot do from inside is create a root slot the
-> boot never registered; that case names itself and asks for a container restart.
->
-> ### What `hermes update` does
->
-> After a successful update, when the install has two or more agents, at least
-> one secondary agent runs its own gateway (a live process or an installed
-> service) and `gateway.multiplex_profiles` is off, `hermes update` runs the same
-> preflight:
->
-> - **Nothing blocks it** → the migration runs automatically (the same code path
->   as `hermes gateway migrate --multiplex --yes`) and prints what it did. This
->   is deterministic and never prompts, so it also runs on headless/cron updates.
-> - **Something blocks it** → a warning block lists each blocker with its exact
->   fix and the one-liner to run later. Nothing is changed.
->
-> Single-agent installs are never migrated (there is nothing to gain), and an
-> install that is already multiplexing is left alone. `hermes update` also does
-> nothing when no secondary agent runs its own gateway — it never flips modes
-> on an install where nothing was running.
->
-> ### Boundaries `hermes update` never crosses on its own
->
-> The unattended hook only folds agents that share **one UNIX user, one service
-> domain and one `profiles/` tree** — the shape `hermes profile create` produces.
-> A standalone secondary behind any of these boundaries stops the automatic path:
->
-> | boundary | example |
-> | --- | --- |
-> | different service manager or scope | default on user systemd, a secondary on **system** systemd (or launchd), or the default detached with a service-managed secondary |
-> | more than one installed unit on an agent | a user **and** a system unit for the same agent (the explicit command removes both) |
-> | different UNIX user | a system unit with its own `User=`, or a live gateway owned by another uid; a system unit whose `User=` this host cannot resolve — on the secondary **or** on the default — counts as unknown, never as "same user" |
-> | `HERMES_HOME` outside `<default home>/profiles/` | a unit pinning `HERMES_HOME=/opt/hermes/profiles/emma` |
->
-> In that case `hermes update` prints the boundary it found plus
-> `hermes gateway migrate --multiplex`, and changes nothing — no unit is removed
-> and the per-agent gateways keep running (`--force` remains their path where
-> a boundary like these blocks the fold; an agent free of them opts out with
-> `gateway.standalone: true`). Collapsing such a fleet replaces a
-> kernel-enforced boundary (file ownership, `User=`) with in-process isolation,
-> which is an operator's decision. The explicit command still makes it: the same
-> findings appear as **notices** in `hermes gateway migrate --multiplex --dry-run`
-> so you can read them first, and `--multiplex` proceeds when you confirm.
->
-> ### Opting out of the automatic migration
->
-> Set `gateway.auto_multiplex_migration: false` on the **default** agent to keep
-> the automatic fold from ever running on this install:
->
-> ```
-> hermes config set gateway.auto_multiplex_migration false
-> ```
->
-> `hermes update` then leaves per-agent gateways exactly as they are, with no
-> output and no changes, however eligible the install looks. The setting lives in
-> config, so it survives updates — the decision is made once rather than
-> re-litigated on every release. It is read from the effective config like every
-> other setting, so a value pinned in the managed scope (`/etc/hermes/config.yaml`)
-> wins over the agent's own file. It governs the **automatic** path only:
-> `hermes gateway migrate --multiplex` is an explicit request and still migrates
-> (and is the supported way to opt back in). Absent or `true` keeps the default
-> behaviour described above.
->
-> The same setting covers a gateway that booted with only the default agent.
-> Normally, once you create a second agent (Desktop's New Agent or
-> `hermes profile create`), that gateway starts serving every agent in place,
-> with no restart. With `auto_multiplex_migration: false` it keeps serving only
-> its own agent, and the new agent is refused with that reason until you run
-> `hermes gateway migrate --multiplex` or set the key back to `true`. The key is
-> re-read on every agent rescan, so setting it back takes effect within about
-> 30 seconds, with no restart.
->
-> The explicit command is different: `hermes gateway migrate --multiplex` with
-> two or more agents and **no** standalone secondary gateway still applies the
-> one remaining step — it sets `gateway.multiplex_profiles: true` and (re)starts
-> the default gateway. You asked for multiplex; you get multiplex.
->
-> HDCALLOUTSTARTNOTE
 
-Clones do not carry channels
+### Linux — `systemd-inhibit` or `loginctl`
 
-`hermes profile create --clone` leaves the source's bot tokens and allowlists
-behind (see [Agents → messaging channels are never cloned](/docs/user-guide/profiles#messaging-channels-are-never-cloned---clone-channels-to-opt-in)),
-so a fleet of clones no longer trips the duplicate-credential blocker below.
-Older clones that still carry them are flagged by `hermes profile list`.
+```
+# Inhibit suspend while a command runs
+systemd-inhibit --what=idle:sleep --who=hermes --why="gateways running" \
+  sleep infinity &
+
+# Allow user services to keep running after logout (recommended)
+sudo loginctl enable-linger "$USER"
+```
+
+After enabling lingering, your systemd user units (including
+`hermes-gateway-<profile>.service`) continue running across SSH disconnects
+and reboots.
+
+## Token-conflict safety
+
+Each agent must use unique bot tokens for each platform. If two agents
+share a Telegram, Discord, Slack, WhatsApp, or Signal token, the second
+gateway refuses to start with an error naming the conflicting agent. Under
+[multiplexing](#alternative-one-gateway-for-all-profiles-multiplexing) the same
+rule parks only the duplicate agent's adapter and the shared gateway keeps
+running.
+
+To audit:
+
+```
+grep -H 'TELEGRAM_BOT_TOKEN\|DISCORD_BOT_TOKEN' \
+     ~/.hermes/.env ~/.hermes/profiles/*/.env
+```
+
+## Migrating from per-agent gateways
+
+If your agents each run their own gateway today (one systemd unit or launchd
+agent each, from a release before multiplex-only), the default gateway's
+boot preflight keeps it standalone until they are folded (the unset default
+never double-binds a running fleet). `hermes update` folds them for you unless a
+real boundary blocks it (below); the same fold is one command, and re-running it
+on a half-migrated host (flag on, a unit left behind, a crash between the two)
+finishes the job instead of reporting "already multiplexed":
+
+```
+hermes gateway migrate --multiplex --dry-run   # print the plan and any blockers; changes nothing
+hermes gateway migrate --multiplex             # apply (asks for confirmation on a TTY; -y skips)
+```
+
+There is no `--standalone` reverse command: a per-agent fleet is not a
+supported target. A blocked fleet keeps running as it is, and each agent
+keeps `hermes -p <name> gateway install --force` as its path — or opts out of
+the host gateway with `gateway.standalone: true` (see
+[No new per-agent gateways](#no-new-per-profile-gateways)), which
+`hermes gateway migrate --multiplex` respects.
+
+### Docker / Hermes Cloud (s6-supervised container)
+
+Inside the official image every agent has an s6 slot
+(`/run/hermes-service/gateway-<profile>`). The container's boot registers every *named*
+slot down and folds its autostart intent into the root slot, so a fresh boot
+already multiplexes. An **in-place** update no longer needs a container restart
+to converge either: `hermes gateway migrate --multiplex` (and the hook `hermes update` runs) parks any named slot that is still up (`s6-svc -d` plus a `down`
+file so a supervisor restart does not revive it), folds its intent into the root
+slot through the same rule the boot uses, and restarts the root slot. A
+registered-down slot is never a blocker — only a slot that is actually up is.
+The one thing the command still cannot do from inside is create a root slot the
+boot never registered; that case names itself and asks for a container restart.
+
+### What `hermes update` does
+
+After a successful update, when the install has two or more agents, at least
+one secondary agent runs its own gateway (a live process or an installed
+service) and `gateway.multiplex_profiles` is off, `hermes update` runs the same
+preflight:
+
+- **Nothing blocks it** → the migration runs automatically (the same code path
+  as `hermes gateway migrate --multiplex --yes`) and prints what it did. This
+  is deterministic and never prompts, so it also runs on headless/cron updates.
+- **Something blocks it** → a warning block lists each blocker with its exact
+  fix and the one-liner to run later. Nothing is changed.
+
+Single-agent installs are never migrated (there is nothing to gain), and an
+install that is already multiplexing is left alone. `hermes update` also does
+nothing when no secondary agent runs its own gateway — it never flips modes
+on an install where nothing was running.
+
+### Boundaries `hermes update` never crosses on its own
+
+The unattended hook only folds agents that share **one UNIX user, one service
+domain and one `profiles/` tree** — the shape `hermes profile create` produces.
+A standalone secondary behind any of these boundaries stops the automatic path:
+
+| boundary | example |
+| --- | --- |
+| different service manager or scope | default on user systemd, a secondary on **system** systemd (or launchd), or the default detached with a service-managed secondary |
+| more than one installed unit on an agent | a user **and** a system unit for the same agent (the explicit command removes both) |
+| different UNIX user | a system unit with its own `User=`, or a live gateway owned by another uid; a system unit whose `User=` this host cannot resolve — on the secondary **or** on the default — counts as unknown, never as "same user" |
+| `HERMES_HOME` outside `<default home>/profiles/` | a unit pinning `HERMES_HOME=/opt/hermes/profiles/emma` |
+
+In that case `hermes update` prints the boundary it found plus
+`hermes gateway migrate --multiplex`, and changes nothing — no unit is removed
+and the per-agent gateways keep running (`--force` remains their path where
+a boundary like these blocks the fold; an agent free of them opts out with
+`gateway.standalone: true`). Collapsing such a fleet replaces a
+kernel-enforced boundary (file ownership, `User=`) with in-process isolation,
+which is an operator's decision. The explicit command still makes it: the same
+findings appear as **notices** in `hermes gateway migrate --multiplex --dry-run`
+so you can read them first, and `--multiplex` proceeds when you confirm.
+
+### Opting out of the automatic migration
+
+Set `gateway.auto_multiplex_migration: false` on the **default** agent to keep
+the automatic fold from ever running on this install:
+
+```
+hermes config set gateway.auto_multiplex_migration false
+```
+
+`hermes update` then leaves per-agent gateways exactly as they are, with no
+output and no changes, however eligible the install looks. The setting lives in
+config, so it survives updates — the decision is made once rather than
+re-litigated on every release. It is read from the effective config like every
+other setting, so a value pinned in the managed scope (`/etc/hermes/config.yaml`)
+wins over the agent's own file. It governs the **automatic** path only:
+`hermes gateway migrate --multiplex` is an explicit request and still migrates
+(and is the supported way to opt back in). Absent or `true` keeps the default
+behaviour described above.
+
+The same setting covers a gateway that booted with only the default agent.
+Normally, once you create a second agent (Desktop's New Agent or
+`hermes profile create`), that gateway starts serving every agent in place,
+with no restart. With `auto_multiplex_migration: false` it keeps serving only
+its own agent, and the new agent is refused with that reason until you run
+`hermes gateway migrate --multiplex` or set the key back to `true`. The key is
+re-read on every agent rescan, so setting it back takes effect within about
+30 seconds, with no restart.
+
+The explicit command is different: `hermes gateway migrate --multiplex` with
+two or more agents and **no** standalone secondary gateway still applies the
+one remaining step — it sets `gateway.multiplex_profiles: true` and (re)starts
+the default gateway. You asked for multiplex; you get multiplex.
+
+> [!TIP]
+>
+> **Clones do not carry channels**
+>
+> `hermes profile create --clone` leaves the source's bot tokens and allowlists
+> behind (see [Agents → messaging channels are never cloned](/docs/user-guide/profiles#messaging-channels-are-never-cloned---clone-channels-to-opt-in)),
+> so a fleet of clones no longer trips the duplicate-credential blocker below.
+> Older clones that still carry them are flagged by `hermes profile list`.
 
 ### What the migration does
 

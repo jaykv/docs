@@ -38,57 +38,55 @@ If the model is wrong, `/model <name>` fixes it for this session; add `--global`
 
 `/compress` summarizes the conversation history, dramatically reducing token count while preserving key context. `/compress here [N]` keeps the most recent N exchanges verbatim and summarizes the rest, and a focus topic (`/compress focus <topic>`) narrows what a full summary preserves.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Use `/compress` regularly during long sessions rather than waiting for problems, and `/usage` periodically to see where you stand.
->
-> ## 3. Verify the detected context length
->
-> **Symptom:** Context problems appear surprisingly early — the first long conversation already hits limits, or compression fires far sooner than the model's advertised window should allow.
->
-> **Check:** Look at the CLI startup line — it shows the detected context length (e.g., `📊 Context limit: 128000 tokens`). You can also check with `/usage` during a session.
->
-> **What it means:** Hermes may have auto-detected the wrong context length for your model. Set it explicitly:
->
-> ```
-> # In ~/.hermes/config.yaml
-> model:
->   default: your-model-name
->   context_length: 131072  # your model's actual context window
-> ```
->
-> Or for custom endpoints, per-model on the provider entry:
->
-> ```
-> providers:
->   my-server:
->     api: "http://localhost:11434/v1"
->     models:
->       qwen3.5:27b:
->         context_length: 64000
-> ```
->
-> Ollama users: if you set a custom `num_ctx`, set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured. On a running gateway, edits to `model.context_length` or any `compression.*` key take effect on the next message — no restart needed.
->
-> See [Context Length Detection](/docs/integrations/providers#context-length-detection) for how auto-detection works and all override options.
->
-> ## 4. "I told it something and it forgot" — the frozen memory snapshot
->
-> **Symptom:** You asked Hermes to remember something during this session, it confirmed the save, but later in the *same* session it doesn't seem to know it.
->
-> **Check:** Nothing is broken — check the timing. Memory saved mid-session is written to disk immediately, but the system prompt won't reflect it until the next session.
->
-> **What it means:** This is documented, intentional behavior. Memory is injected into the system prompt as a **frozen snapshot at session start**, and that injection never changes mid-session — it preserves the LLM's prefix cache for performance. When the agent adds or removes memory entries during a session, the changes persist to disk right away but appear in the system prompt only when the next session starts. Tool responses always show the live state, so the save itself is confirmed and real.
->
-> HDCALLOUTSTARTNOTE
 
-info
+## 3. Verify the detected context length
 
-Frozen snapshot in practice: "remember X" during a session means X is guaranteed available **next** session. Within the current session, the fact still exists in the conversation history itself — the agent forgets it only if that part of the conversation has since been compressed away (see step 7).
+**Symptom:** Context problems appear surprisingly early — the first long conversation already hits limits, or compression fires far sooner than the model's advertised window should allow.
+
+**Check:** Look at the CLI startup line — it shows the detected context length (e.g., `📊 Context limit: 128000 tokens`). You can also check with `/usage` during a session.
+
+**What it means:** Hermes may have auto-detected the wrong context length for your model. Set it explicitly:
+
+```
+# In ~/.hermes/config.yaml
+model:
+  default: your-model-name
+  context_length: 131072  # your model's actual context window
+```
+
+Or for custom endpoints, per-model on the provider entry:
+
+```
+providers:
+  my-server:
+    api: "http://localhost:11434/v1"
+    models:
+      qwen3.5:27b:
+        context_length: 64000
+```
+
+Ollama users: if you set a custom `num_ctx`, set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured. On a running gateway, edits to `model.context_length` or any `compression.*` key take effect on the next message — no restart needed.
+
+See [Context Length Detection](/docs/integrations/providers#context-length-detection) for how auto-detection works and all override options.
+
+## 4. "I told it something and it forgot" — the frozen memory snapshot
+
+**Symptom:** You asked Hermes to remember something during this session, it confirmed the save, but later in the *same* session it doesn't seem to know it.
+
+**Check:** Nothing is broken — check the timing. Memory saved mid-session is written to disk immediately, but the system prompt won't reflect it until the next session.
+
+**What it means:** This is documented, intentional behavior. Memory is injected into the system prompt as a **frozen snapshot at session start**, and that injection never changes mid-session — it preserves the LLM's prefix cache for performance. When the agent adds or removes memory entries during a session, the changes persist to disk right away but appear in the system prompt only when the next session starts. Tool responses always show the live state, so the save itself is confirmed and real.
+
+> [!NOTE]
+>
+> **info**
+>
+> Frozen snapshot in practice: "remember X" during a session means X is guaranteed available **next** session. Within the current session, the fact still exists in the conversation history itself — the agent forgets it only if that part of the conversation has since been compressed away (see step 7).
 
 See [Persistent Memory](/docs/user-guide/features/memory#how-memory-appears-in-the-system-prompt) for the full mechanics.
 

@@ -10,31 +10,29 @@ OpenRouter routes requests to many providers (e.g., Anthropic, Google, AWS Bedro
 
 > [!NOTE]
 >
-> ****
->
-> note
+> **note**
 >
 > [Nous Portal](/docs/integrations/nous-portal) decides routing centrally per model and does not accept caller-supplied provider preferences; Hermes never sends the `provider` object to Portal, so `provider_routing` is simply ignored there.
->
-> ## Configuration
->
-> Add a `provider_routing` section to your `~/.hermes/config.yaml`:
->
-> ```
-> provider_routing:
->   sort: "price"           # How to rank providers
->   only: []                # Whitelist: only use these providers
->   ignore: []              # Blacklist: never use these providers
->   order: []               # Explicit provider priority order
->   require_parameters: false  # Only use providers that support all parameters
->   data_collection: null   # Control data collection ("allow" or "deny")
-> ```
->
-> HDCALLOUTSTARTNOTE
 
-info
+## Configuration
 
-Provider routing only applies when using OpenRouter. It has no effect on Nous Portal or direct provider connections (e.g., connecting directly to the Anthropic API).
+Add a `provider_routing` section to your `~/.hermes/config.yaml`:
+
+```
+provider_routing:
+  sort: "price"           # How to rank providers
+  only: []                # Whitelist: only use these providers
+  ignore: []              # Blacklist: never use these providers
+  order: []               # Explicit provider priority order
+  require_parameters: false  # Only use providers that support all parameters
+  data_collection: null   # Control data collection ("allow" or "deny")
+```
+
+> [!NOTE]
+>
+> **info**
+>
+> Provider routing only applies when using OpenRouter. It has no effect on Nous Portal or direct provider connections (e.g., connecting directly to the Anthropic API).
 
 ## Options
 
@@ -211,11 +209,9 @@ provider_require_parameters ← from provider_routing.require_parameters
 provider_data_collection    ← from provider_routing.data_collection
 ```
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > You can combine multiple options. For example, sort by price but exclude certain providers and require parameter support:
 >
@@ -226,13 +222,13 @@ provider_data_collection    ← from provider_routing.data_collection
 >   require_parameters: true
 >   data_collection: "deny"
 > ```
->
-> ## Default Behavior
->
-> When no `provider_routing` section is configured (the default), the aggregator uses its own default routing logic, which generally balances cost and availability automatically.
->
-> HDCALLOUTSTARTNOTE
 
-Provider Routing vs. Fallback Models
+## Default Behavior
 
-Provider routing controls which **sub-providers behind OpenRouter** handle your requests. For automatic failover to an entirely different provider when your primary model fails, see [Fallback Providers](/docs/user-guide/features/fallback-providers).
+When no `provider_routing` section is configured (the default), the aggregator uses its own default routing logic, which generally balances cost and availability automatically.
+
+> [!TIP]
+>
+> **Provider Routing vs. Fallback Models**
+>
+> Provider routing controls which **sub-providers behind OpenRouter** handle your requests. For automatic failover to an entirely different provider when your primary model fails, see [Fallback Providers](/docs/user-guide/features/fallback-providers).

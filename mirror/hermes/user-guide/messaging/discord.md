@@ -19,99 +19,97 @@ Before setup, here's the part most people want to know: how Hermes behaves once 
 | **Shared channels with multiple users** | By default, Hermes isolates session history per user inside the channel for safety and clarity. Two people talking in the same channel do not share one transcript unless you explicitly disable that. |
 | **Messages mentioning other users** | When `DISCORD_IGNORE_NO_MENTION` is `true` (the default), Hermes stays silent if a message @mentions other users but does **not** mention the bot. This prevents the bot from jumping into conversations directed at other people. Set to `false` if you want the bot to respond to all messages regardless of who is mentioned. This only applies in server channels, not DMs. |
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > If you want a normal bot-help channel where people can talk to Hermes without tagging it every time, add that channel to `DISCORD_FREE_RESPONSE_CHANNELS`.
->
-> ### Discord Gateway Model
->
-> Hermes on Discord is not a webhook that replies statelessly. It runs through the full messaging gateway, which means each incoming message goes through:
->
-> 1. authorization (`DISCORD_ALLOWED_USERS`)
-> 2. mention / free-response checks
-> 3. session lookup
-> 4. session transcript loading
-> 5. normal Hermes agent execution, including tools, memory, and slash commands
-> 6. response delivery back to Discord
->
-> That matters because behavior in a busy server depends on both Discord routing and Hermes session policy.
->
-> ### Session Model in Discord
->
-> By default:
->
-> - each DM gets its own session
-> - each server thread gets its own session namespace
-> - each user in a shared channel gets their own session inside that channel
->
-> So if Alice and Bob both talk to Hermes in `#research`, Hermes treats those as separate conversations by default even though they are using the same visible Discord channel.
->
-> This is controlled by `config.yaml`:
->
-> ```
-> group_sessions_per_user: true
-> ```
->
-> Set it to `false` only if you explicitly want one shared conversation for the entire room:
->
-> ```
-> group_sessions_per_user: false
-> ```
->
-> Shared sessions can be useful for a collaborative room, but they also mean:
->
-> - users share context growth and token costs
-> - one person's long tool-heavy task can bloat everyone else's context
-> - one person's in-flight run can interrupt another person's follow-up in the same room
->
-> ### Interrupts and Concurrency
->
-> Hermes tracks running agents by session key.
->
-> With the default `group_sessions_per_user: true`:
->
-> - Alice interrupting her own in-flight request only affects Alice's session in that channel
-> - Bob can keep talking in the same channel without inheriting Alice's history or interrupting Alice's run
->
-> With `group_sessions_per_user: false`:
->
-> - the whole room shares one running-agent slot for that channel/thread
-> - follow-up messages from different people can interrupt or queue behind each other
->
-> This guide walks you through the full setup process — from creating your bot on Discord's Developer Portal to sending your first message.
->
-> ### Gateway WebSocket health
->
-> Discord REST and the Gateway WebSocket are separate transports. A successful REST response (including `fetch_user()` returning HTTP 200) does not prove that the bot can still receive Gateway events. Hermes therefore combines the ready state, client/socket closure state, socket openness, heartbeat ACK age, finite heartbeat latency, and — since the dispatch-side dimension — how long it has been since the last parsed Gateway event.
->
-> After the configured number of consecutive unhealthy samples, the adapter emits one retryable fatal event. A closed transport (`socket_closed` / `client_closed`) is a confirmed death and forces the reconnect on the first unhealthy sample; the threshold applies to soft signals only (stale heartbeat ACK, latency, event silence) — see [#118487](https://github.com/NousResearch/hermes-agent/issues/118487). The existing gateway reconnect watcher creates a fresh adapter; the Discord adapter does not start a second unbounded reconnect loop.
->
-> Configure the non-secret thresholds in `config.yaml`:
->
-> ```
-> discord:
->   websocket_liveness_interval_seconds: 15
->   websocket_liveness_failure_threshold: 2
->   websocket_heartbeat_ack_max_age_seconds: 60
->   websocket_max_latency_seconds: 30
->   websocket_event_max_silence_seconds: 14400
-> ```
->
-> The old `liveness_interval_seconds` and `liveness_failure_threshold` names remain compatibility aliases only; they no longer mean REST probing.
->
-> Any knob at `0` disables the whole WebSocket liveness probe. Values that fail to parse as a positive number (e.g. `15s`, `nan`, `true`, `-1`) also disable it, and log a warning each time the adapter starts — check `gateway.log` if the probe seems inactive.
->
-> `websocket_event_max_silence_seconds` is the exception: it guards a single dimension (event dispatch), so `0` opts out of **that check only** — ready/ACK/latency keep guarding. A socket can stay ESTABLISHED and keep ACKing heartbeats while delivering zero Gateway events; heartbeat ACKs are frames without an event type, so no transport-side check can see that state. The default (4 hours) matches the outage window operators have observed in the field; a quiet guild can legitimately go hours without a single Gateway event, so keep this bound generous unless you know your traffic.
->
-> HDCALLOUTSTARTNOTE
 
-Shortcut: let the wizard do Steps 5–7
+### Discord Gateway Model
 
-Create the application and copy the bot token (Steps 1–4), then run `hermes gateway setup` and pick **Discord**. Hermes checks the token with Discord, tells you if **Message Content Intent** is off (with a link straight to the toggle), prints a ready-made invite link for your server, and allowlists you as the bot's owner — no Developer Mode needed.
+Hermes on Discord is not a webhook that replies statelessly. It runs through the full messaging gateway, which means each incoming message goes through:
+
+1. authorization (`DISCORD_ALLOWED_USERS`)
+2. mention / free-response checks
+3. session lookup
+4. session transcript loading
+5. normal Hermes agent execution, including tools, memory, and slash commands
+6. response delivery back to Discord
+
+That matters because behavior in a busy server depends on both Discord routing and Hermes session policy.
+
+### Session Model in Discord
+
+By default:
+
+- each DM gets its own session
+- each server thread gets its own session namespace
+- each user in a shared channel gets their own session inside that channel
+
+So if Alice and Bob both talk to Hermes in `#research`, Hermes treats those as separate conversations by default even though they are using the same visible Discord channel.
+
+This is controlled by `config.yaml`:
+
+```
+group_sessions_per_user: true
+```
+
+Set it to `false` only if you explicitly want one shared conversation for the entire room:
+
+```
+group_sessions_per_user: false
+```
+
+Shared sessions can be useful for a collaborative room, but they also mean:
+
+- users share context growth and token costs
+- one person's long tool-heavy task can bloat everyone else's context
+- one person's in-flight run can interrupt another person's follow-up in the same room
+
+### Interrupts and Concurrency
+
+Hermes tracks running agents by session key.
+
+With the default `group_sessions_per_user: true`:
+
+- Alice interrupting her own in-flight request only affects Alice's session in that channel
+- Bob can keep talking in the same channel without inheriting Alice's history or interrupting Alice's run
+
+With `group_sessions_per_user: false`:
+
+- the whole room shares one running-agent slot for that channel/thread
+- follow-up messages from different people can interrupt or queue behind each other
+
+This guide walks you through the full setup process — from creating your bot on Discord's Developer Portal to sending your first message.
+
+### Gateway WebSocket health
+
+Discord REST and the Gateway WebSocket are separate transports. A successful REST response (including `fetch_user()` returning HTTP 200) does not prove that the bot can still receive Gateway events. Hermes therefore combines the ready state, client/socket closure state, socket openness, heartbeat ACK age, finite heartbeat latency, and — since the dispatch-side dimension — how long it has been since the last parsed Gateway event.
+
+After the configured number of consecutive unhealthy samples, the adapter emits one retryable fatal event. A closed transport (`socket_closed` / `client_closed`) is a confirmed death and forces the reconnect on the first unhealthy sample; the threshold applies to soft signals only (stale heartbeat ACK, latency, event silence) — see [#118487](https://github.com/NousResearch/hermes-agent/issues/118487). The existing gateway reconnect watcher creates a fresh adapter; the Discord adapter does not start a second unbounded reconnect loop.
+
+Configure the non-secret thresholds in `config.yaml`:
+
+```
+discord:
+  websocket_liveness_interval_seconds: 15
+  websocket_liveness_failure_threshold: 2
+  websocket_heartbeat_ack_max_age_seconds: 60
+  websocket_max_latency_seconds: 30
+  websocket_event_max_silence_seconds: 14400
+```
+
+The old `liveness_interval_seconds` and `liveness_failure_threshold` names remain compatibility aliases only; they no longer mean REST probing.
+
+Any knob at `0` disables the whole WebSocket liveness probe. Values that fail to parse as a positive number (e.g. `15s`, `nan`, `true`, `-1`) also disable it, and log a warning each time the adapter starts — check `gateway.log` if the probe seems inactive.
+
+`websocket_event_max_silence_seconds` is the exception: it guards a single dimension (event dispatch), so `0` opts out of **that check only** — ready/ACK/latency keep guarding. A socket can stay ESTABLISHED and keep ACKing heartbeats while delivering zero Gateway events; heartbeat ACKs are frames without an event type, so no transport-side check can see that state. The default (4 hours) matches the outage window operators have observed in the field; a quiet guild can legitimately go hours without a single Gateway event, so keep this bound generous unless you know your traffic.
+
+> [!TIP]
+>
+> **Shortcut: let the wizard do Steps 5–7**
+>
+> Create the application and copy the bot token (Steps 1–4), then run `hermes gateway setup` and pick **Discord**. Hermes checks the token with Discord, tells you if **Message Content Intent** is off (with a link straight to the toggle), prints a ready-made invite link for your server, and allowlists you as the bot's owner — no Developer Mode needed.
 
 ## Step 1: Create a Discord Application
 
@@ -130,19 +128,17 @@ You'll land on the **General Information** page. Note the **Application ID** —
    - Set **Public Bot** to **ON** — required to use the Discord-provided invite link (recommended). This allows the Installation tab to generate a default authorization URL.
    - Leave **Require OAuth2 Code Grant** set to **OFF**.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > You can set a custom avatar and banner for your bot on this page. This is what users will see in Discord.
+
+> [!NOTE]
 >
-> HDCALLOUTSTARTNOTE
-
-Private Bot Alternative
-
-If you prefer to keep your bot private (Public Bot = OFF), you **must** use the **Manual URL** method in Step 5 instead of the Installation tab. The Discord-provided link requires Public Bot to be enabled.
+> **Private Bot Alternative**
+>
+> If you prefer to keep your bot private (Public Bot = OFF), you **must** use the **Manual URL** method in Step 5 instead of the Installation tab. The Discord-provided link requires Public Bot to be enabled.
 
 ## Step 3: Enable Privileged Gateway Intents
 
@@ -161,34 +157,32 @@ On the **Bot** page, scroll down to **Privileged Gateway Intents**. You'll see t
 - Without **Message Content Intent**, Discord rejects the connection; `gateway.log` shows "Discord rejected the connection because privileged Gateway Intents are not enabled".
 - Without **Server Members Intent**, the bot cannot resolve usernames for the allowed users list and may fail to identify who is messaging it.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> This is the #1 reason Discord bots don't work
+> **This is the #1 reason Discord bots don't work**
 >
 > If your bot stays offline and `gateway.log` mentions privileged Gateway Intents, the **Message Content Intent** is disabled. Go back to the [Developer Portal](https://discord.com/developers/applications), select your application → Bot → Privileged Gateway Intents, and make sure **Message Content Intent** is toggled ON. Click **Save Changes**.
->
-> **Regarding server count:**
->
-> - If your bot is in **fewer than 100 servers**, you can simply toggle intents on and off freely.
-> - If your bot is in **100 or more servers**, Discord requires you to submit a verification application to use privileged intents. For personal use, this is not a concern.
->
-> Click **Save Changes** at the bottom of the page.
->
-> ## Step 4: Get the Bot Token
->
-> The bot token is the credential Hermes Agent uses to log in as your bot. Still on the **Bot** page:
->
-> 1. Under the **Token** section, click **Reset Token**.
-> 2. If you have two-factor authentication enabled on your Discord account, enter your 2FA code.
-> 3. Discord will display your new token. **Copy it immediately.**
->
-> HDCALLOUTSTARTNOTE
 
-Token shown only once
+**Regarding server count:**
 
-The token is only displayed once. If you lose it, you'll need to reset it and generate a new one. Never share your token publicly or commit it to Git — anyone with this token has full control of your bot.
+- If your bot is in **fewer than 100 servers**, you can simply toggle intents on and off freely.
+- If your bot is in **100 or more servers**, Discord requires you to submit a verification application to use privileged intents. For personal use, this is not a concern.
+
+Click **Save Changes** at the bottom of the page.
+
+## Step 4: Get the Bot Token
+
+The bot token is the credential Hermes Agent uses to log in as your bot. Still on the **Bot** page:
+
+1. Under the **Token** section, click **Reset Token**.
+2. If you have two-factor authentication enabled on your Discord account, enter your 2FA code.
+3. Discord will display your new token. **Copy it immediately.**
+
+> [!WARNING]
+>
+> **Token shown only once**
+>
+> The token is only displayed once. If you lose it, you'll need to reset it and generate a new one. Never share your token publicly or commit it to Git — anyone with this token has full control of your bot.
 
 Store the token somewhere safe (a password manager, for example). You'll need it in Step 8.
 
@@ -200,69 +194,67 @@ You need an OAuth2 URL to invite the bot to your server. There are two ways to d
 
 > [!NOTE]
 >
-> ****
->
-> Requires Public Bot
+> **Requires Public Bot**
 >
 > This method requires **Public Bot** to be set to **ON** in Step 2. If you set Public Bot to OFF, use the Manual URL method below instead.
->
-> 1. In the left sidebar, click **Installation**.
-> 2. Under **Installation Contexts**, enable **Guild Install**.
-> 3. For **Install Link**, select **Discord Provided Link**.
-> 4. Under **Default Install Settings** for Guild Install:
->    - **Scopes**: select `bot` and `applications.commands`
->    - **Permissions**: select the permissions listed below.
->
-> ### Option B: Manual URL
->
-> You can construct the invite URL directly using this format:
->
-> ```
-> https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&scope=bot+applications.commands&permissions=309237763136
-> ```
->
-> Replace `YOUR_APP_ID` with the Application ID from Step 1.
->
-> ### Required Permissions
->
-> These are the minimum permissions your bot needs:
->
-> - **View Channels** — see the channels it has access to
-> - **Send Messages** — respond to your messages
-> - **Embed Links** — format rich responses
-> - **Attach Files** — send images, audio, and file outputs
-> - **Read Message History** — maintain conversation context
->
-> ### Recommended Additional Permissions
->
-> - **Create Public Threads** — create isolated conversations with `/thread` and auto-threading
-> - **Send Messages in Threads** — respond in thread conversations
-> - **Add Reactions** — react to messages for acknowledgment
->
-> ### Permission Integers
->
-> | Level | Permissions Integer | What's Included |
-> | --- | --- | --- |
-> | Minimal | `117760` | View Channels, Send Messages, Embed Links, Attach Files, Read Message History |
-> | Recommended | `309237763136` | All of the above plus Create Public Threads, Send Messages in Threads, Add Reactions |
-> | Full (what `hermes gateway setup` prints) | `309240908864` | Recommended plus Connect and Speak (voice channels) |
->
-> Existing installations do not gain newly requested permissions automatically.
-> If you used an older Recommended URL, re-invite the bot with the URL above to
-> grant **Create Public Threads**.
->
-> ## Step 6: Invite to Your Server
->
-> 1. Open the invite URL in your browser (from the Installation tab or the manual URL you constructed).
-> 2. In the **Add to Server** dropdown, select your server.
-> 3. Click **Continue**, then **Authorize**.
-> 4. Complete the CAPTCHA if prompted.
->
-> HDCALLOUTSTARTNOTE
 
-info
+1. In the left sidebar, click **Installation**.
+2. Under **Installation Contexts**, enable **Guild Install**.
+3. For **Install Link**, select **Discord Provided Link**.
+4. Under **Default Install Settings** for Guild Install:
+   - **Scopes**: select `bot` and `applications.commands`
+   - **Permissions**: select the permissions listed below.
 
-You need the **Manage Server** permission on the Discord server to invite a bot. If you don't see your server in the dropdown, ask a server admin to use the invite link instead.
+### Option B: Manual URL
+
+You can construct the invite URL directly using this format:
+
+```
+https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&scope=bot+applications.commands&permissions=309237763136
+```
+
+Replace `YOUR_APP_ID` with the Application ID from Step 1.
+
+### Required Permissions
+
+These are the minimum permissions your bot needs:
+
+- **View Channels** — see the channels it has access to
+- **Send Messages** — respond to your messages
+- **Embed Links** — format rich responses
+- **Attach Files** — send images, audio, and file outputs
+- **Read Message History** — maintain conversation context
+
+### Recommended Additional Permissions
+
+- **Create Public Threads** — create isolated conversations with `/thread` and auto-threading
+- **Send Messages in Threads** — respond in thread conversations
+- **Add Reactions** — react to messages for acknowledgment
+
+### Permission Integers
+
+| Level | Permissions Integer | What's Included |
+| --- | --- | --- |
+| Minimal | `117760` | View Channels, Send Messages, Embed Links, Attach Files, Read Message History |
+| Recommended | `309237763136` | All of the above plus Create Public Threads, Send Messages in Threads, Add Reactions |
+| Full (what `hermes gateway setup` prints) | `309240908864` | Recommended plus Connect and Speak (voice channels) |
+
+Existing installations do not gain newly requested permissions automatically.
+If you used an older Recommended URL, re-invite the bot with the URL above to
+grant **Create Public Threads**.
+
+## Step 6: Invite to Your Server
+
+1. Open the invite URL in your browser (from the Installation tab or the manual URL you constructed).
+2. In the **Add to Server** dropdown, select your server.
+3. Click **Continue**, then **Authorize**.
+4. Complete the CAPTCHA if prompted.
+
+> [!NOTE]
+>
+> **info**
+>
+> You need the **Manage Server** permission on the Discord server to invite a bot. If you don't see your server in the dropdown, ask a server admin to use the invite link instead.
 
 After authorizing, the bot will appear in your server's member list (it will show as offline until you start the Hermes gateway).
 
@@ -277,52 +269,50 @@ Hermes Agent uses your Discord User ID to control who can interact with the bot.
 
 Your User ID is a long number like `284102345871466496`.
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> tip
+> **tip**
 >
 > Developer Mode also lets you copy **Channel IDs** and **Server IDs** the same way — right-click the channel or server name and select Copy ID. You'll need a Channel ID if you want to set a home channel manually.
->
-> ## Step 8: Configure Hermes Agent
->
-> ### Option A: Interactive Setup (Recommended)
->
-> Run the guided setup command:
->
-> ```
-> hermes gateway setup
-> ```
->
-> Select **Discord** when prompted and paste your bot token. The wizard verifies it with Discord (a wrong or stale token is rejected before it is saved), checks the privileged intents, prints the invite link, and offers to allowlist the bot's owner — you. Extra users can be added by user ID or username.
->
-> ### Option B: Manual Configuration
->
-> Add the following to your `~/.hermes/.env` file:
->
-> ```
-> # Required
-> DISCORD_BOT_TOKEN=your-bot-token
-> DISCORD_ALLOWED_USERS=284102345871466496
->
-> # Multiple allowed users (comma-separated)
-> # DISCORD_ALLOWED_USERS=284102345871466496,198765432109876543
-> ```
->
-> Then start the gateway:
->
-> ```
-> hermes gateway
-> ```
->
-> The bot should come online in Discord within a few seconds. Send it a message — either a DM or in a channel it can see — to test.
->
-> HDCALLOUTSTARTNOTE
 
-tip
+## Step 8: Configure Hermes Agent
 
-You can run `hermes gateway` in the background or as a systemd service for persistent operation. See the deployment docs for details.
+### Option A: Interactive Setup (Recommended)
+
+Run the guided setup command:
+
+```
+hermes gateway setup
+```
+
+Select **Discord** when prompted and paste your bot token. The wizard verifies it with Discord (a wrong or stale token is rejected before it is saved), checks the privileged intents, prints the invite link, and offers to allowlist the bot's owner — you. Extra users can be added by user ID or username.
+
+### Option B: Manual Configuration
+
+Add the following to your `~/.hermes/.env` file:
+
+```
+# Required
+DISCORD_BOT_TOKEN=your-bot-token
+DISCORD_ALLOWED_USERS=284102345871466496
+
+# Multiple allowed users (comma-separated)
+# DISCORD_ALLOWED_USERS=284102345871466496,198765432109876543
+```
+
+Then start the gateway:
+
+```
+hermes gateway
+```
+
+The bot should come online in Discord within a few seconds. Send it a message — either a DM or in a channel it can see — to test.
+
+> [!TIP]
+>
+> **tip**
+>
+> You can run `hermes gateway` in the background or as a systemd service for persistent operation. See the deployment docs for details.
 
 ## Configuration Reference
 
@@ -804,219 +794,217 @@ doesn't reach the agent with nothing attached and no explanation.
 
 The legacy `discord.allow_any_attachment` flag is now a no-op — any file type is always accepted — and is kept only so existing configs don't error.
 
-> [!NOTE]
+> [!WARNING]
 >
-> ****
->
-> Memory cost of unlimited
+> **Memory cost of unlimited**
 >
 > Disabling the size cap (`max_attachment_bytes: 0`) means a user can drop a multi-GB file on the bot and the gateway will dutifully buffer it through memory while caching to disk. Only set this in trusted single-user installs. For shared bots, keep the default 32 MiB or raise it conservatively.
->
-> ## Interactive Prompts (clarify)
->
-> When the agent calls the `clarify` tool — to ask which approach you prefer, get post-task feedback, or check before a non-trivial decision — Discord renders the question with **one button per choice**:
->
-> > Which framework should I use for the dashboard?
-> >
-> > [1. Next.js] [2. Remix] [3. Astro] [Other (type answer)]
->
-> Click a numbered button to answer, or click **Other** to type a free-form response (the next message you send in that channel becomes the answer). Open-ended `clarify` calls (no preset choices) skip the buttons and just capture your next message.
->
-> The buttons disable themselves once a choice is made so duplicate clicks don't double-resolve the prompt. Configure the response timeout via `agent.clarify_timeout` in `~/.hermes/config.yaml` (default `90` seconds; `0` or less = unlimited). If you don't respond within the timeout, the agent unblocks with `"outcome": "timed_out"` and adapts rather than hanging. Reply `skip` to skip a question.
->
-> ### Prompt layout
->
-> Interactive prompts (command approvals, `clarify` questions, and slash-command confirmations) share one layout: the **plain message** carries the full payload — the command and why it was flagged plus the approval deadline, or the question and reply hint — the **embed card** underneath is a header only, and the buttons sit below the card. Everything you need to decide is in the plain text, so the prompt reads correctly on clients that hide or detach embeds, and nothing is shown twice on clients that render them.
->
-> `approvals.discord_prompt_timeout` controls Discord's interactive button views for
-> command approvals, clarification questions, update prompts, and slash-command
-> confirmations. It defaults to 300 seconds, with a minimum of 30 seconds and the same
-> platform-safe upper bound as `approvals.timeout`.
->
-> `approvals.timeout` separately controls how long a command waits for approval. To
-> allow one hour for both the command and its Discord buttons, set both in the owning
-> agent's `config.yaml`:
->
-> ```
-> approvals:
->   timeout: 3600
->   discord_prompt_timeout: 3600
-> ```
->
-> Each command-approval card answers its own request. Its controls retire when that
-> request is answered, cancelled, or expires, even if the Discord view timeout is
-> longer. A shorter Discord timeout retires the buttons without extending or ending
-> the underlying approval wait.
->
-> ## Home Channel
->
-> You can designate a "home channel" where the bot sends proactive messages (such as cron job output, reminders, and notifications). There are two ways to set it:
->
-> ### Using the Slash Command
->
-> Type `/sethome` in any Discord channel where the bot is present. That channel becomes the home channel.
->
-> ### Manual Configuration
->
-> Add these to your `~/.hermes/.env`:
->
-> ```
-> DISCORD_HOME_CHANNEL=123456789012345678
-> DISCORD_HOME_CHANNEL_NAME="#bot-updates"
-> ```
->
-> Replace the ID with the actual channel ID (right-click → Copy Channel ID with Developer Mode on).
->
-> ## Voice Messages
->
-> Hermes Agent supports Discord voice messages:
->
-> - **Incoming voice messages** are automatically transcribed using the configured STT provider: local `faster-whisper` (no key), Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`).
-> - **Text-to-speech**: Use `/voice tts` to have the bot send spoken audio responses alongside text replies.
-> - **Discord voice channels**: Hermes can also join a voice channel, listen to users speaking, and talk back in the channel.
->
-> For the full setup and operational guide, see:
->
-> - [Voice Mode](/docs/user-guide/features/voice-mode)
-> - [Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
->
-> ### Voice Channel Audio Effects (ambient + verbal acks)
->
-> When the bot is in a voice channel, you can give it a more conversational feel: a short verbal acknowledgement ("let me look into that") before it starts working, and a subtle ambient "thinking" bed that plays underneath while tools run — the speech ducks the ambient down and swells it back when finished, similar to Grok voice mode.
->
-> discord.py plays only one audio stream per connection, so Hermes installs a software mixer on the outgoing stream that sums an ambient loop, acknowledgements, and TTS replies into that single stream — they overlap instead of cutting each other off.
->
-> This is **off by default**. Enable it in `config.yaml`:
->
-> ```
-> discord:
->   voice_fx:
->     enabled: true          # master switch
->     ambient_enabled: true  # idle "thinking" bed while tools run
->     ambient_path: ""       # custom loop file (any audio format); "" = built-in synthesised pad
->     ambient_gain: 0.18     # idle bed loudness (0.0–1.0)
->     duck_gain: 0.06        # ambient loudness while the bot is speaking
->     speech_gain: 1.0       # TTS / acknowledgement loudness
->     ack_enabled: true      # speak a short phrase before the first tool call of a turn
->     ack_phrases:           # picked at random; set to [] to disable the spoken ack
->       - "Let me look into that."
->       - "One moment."
->       - "Checking on that now."
-> ```
->
-> Notes:
->
-> - Set `voice_channel_inactivity_timeout_seconds: 0` if you want the bot to remain in the voice channel until an explicit `/voice leave` or manual disconnect. The default preserves the historical 300-second idle auto-leave.
-> - `voice_playback_timeout_seconds` is a floor, not a hard cap for long TTS. Hermes probes the generated audio duration and waits for `duration + 30s` when that is longer than the configured floor.
-> - The acknowledgement fires at most once per turn, only when the bot is in a voice channel and the mixer is active. It uses your configured TTS provider.
-> - `ambient_path` accepts any file `ffmpeg` can decode; it's looped seamlessly. Leave it empty to use the built-in synthesised pad (no asset needed).
-> - All settings live in `config.yaml` (not `.env`) — they're behavioral, not secrets.
-> - When `voice_fx.enabled` is `false`, voice playback uses the original one-shot path and nothing changes.
->
-> ## Forum Channels
->
-> Discord forum channels (type 15) don't accept direct messages — every post in a forum must be a thread. Hermes auto-detects forum channels and creates a new thread post whenever it needs to send there, so text replies, TTS, images, voice messages, and file attachments all work without special handling from the agent.
->
-> - **Thread name** is derived from the first line of the message (markdown heading prefix stripped, capped at 100 chars). When the message is attachment-only, the filename is used as the fallback thread name.
-> - **Attachments** ride along on the starter message of the new thread — no separate upload step, no partial sends.
-> - **One call, one thread**: each forum send creates a new thread. Successive sends to the same forum will therefore produce separate threads.
-> - **Detection is three-layered**: the channel directory cache first, a process-local probe cache second, and a live `GET /channels/{id}` probe as a last resort (whose result is then memoized for the life of the process).
->
-> Refreshing the directory (`/channels refresh` on platforms that expose it, or a gateway restart) populates the cache with any forum channels created after the bot started.
->
-> ## Troubleshooting
->
-> ### Bot is online but not responding to messages
->
-> **Cause**: Usually Discord auth is failing closed because no access policy is configured. (A disabled Message Content Intent keeps the bot offline instead; see Step 3.)
->
-> **Fix**:
->
-> 1. Go to [Developer Portal](https://discord.com/developers/applications) → your app → Bot → Privileged Gateway Intents → enable **Message Content Intent** → Save Changes.
-> 2. Verify that at least one Discord access policy is configured:
->
->    ```
->    # recommended: allow specific users
->    DISCORD_ALLOWED_USERS=284102345871466496
->
->    # or allow a trusted guild/dev bot to behave like pre-0.18 Discord
->    DISCORD_ALLOW_ALL_USERS=true
->    ```
-> 3. Restart the gateway:
->
->    ```
->    hermes gateway restart
->    ```
->
-> If the gateway log says Discord is connected and REST API checks work, but every inbound message is silent, look for this warning in `~/.hermes/logs/gateway.log`:
->
-> ```
-> No Discord access policy configured; inbound Discord messages will be denied by default.
-> ```
->
-> Hermes 0.18 intentionally fails closed on externally reachable adapters. A Discord bot with no `DISCORD_ALLOWED_USERS`, no `DISCORD_ALLOWED_ROLES`, no `DISCORD_ALLOWED_CHANNELS`, and no explicit allow-all flag will connect successfully but deny inbound users before normal message handling.
->
-> ### "Privileged intents" / `PrivilegedIntentsRequired` error on startup
->
-> **Cause**: Hermes requests privileged Gateway Intents that are not enabled for your bot in the Developer Portal. Discord then rejects the WebSocket connection. Hermes always requests **Message Content Intent**. It also requests **Server Members Intent** when your allowlist uses usernames (not numeric IDs) or when `DISCORD_ALLOWED_ROLES` is set. Presence Intent is not required.
->
-> **Fix**:
->
-> 1. Go to [Developer Portal](https://discord.com/developers/applications) → your app → Bot → Privileged Gateway Intents.
-> 2. Enable **Message Content Intent** (required). Enable **Server Members Intent** if you use usernames or role allowlists.
-> 3. Click **Save Changes**, then restart the gateway (`hermes gateway restart`).
->
-> The gateway log should name the exact intent(s) Hermes requested. Until they are enabled, Discord will keep rejecting the connection — this is a portal configuration error, not a flaky network issue.
->
-> ### Bot can't see messages in a specific channel
->
-> **Cause**: The bot's role doesn't have permission to view that channel.
->
-> **Fix**: In Discord, go to the channel's settings → Permissions → add the bot's role with **View Channel** and **Read Message History** enabled.
->
-> ### 403 Forbidden errors
->
-> **Cause**: The bot is missing required permissions.
->
-> **Fix**: Re-invite the bot with the correct permissions using the URL from Step 5, or manually adjust the bot's role permissions in Server Settings → Roles.
->
-> If `/thread` reports Discord error `50001` (`Missing Access`), verify the bot's
-> effective permissions in the parent channel. It needs **View Channel**, **Send
-> Messages**, **Create Public Threads**, and **Send Messages in Threads**. Check
-> the parent category and channel-specific permission overrides as well: an
-> explicit deny there can override permissions granted by the server role.
->
-> ### Bot is offline
->
-> **Cause**: The Hermes gateway isn't running, or the token is incorrect.
->
-> **Fix**: Check that `hermes gateway` is running. Verify `DISCORD_BOT_TOKEN` in your `.env` file. If you recently reset the token, update it.
->
-> ### "User not allowed" / Bot ignores you
->
-> **Cause**: Your User ID isn't in `DISCORD_ALLOWED_USERS`.
->
-> **Fix**: Add your User ID to `DISCORD_ALLOWED_USERS` in `~/.hermes/.env` and restart the gateway.
->
-> ### People in the same channel are sharing context unexpectedly
->
-> **Cause**: `group_sessions_per_user` is disabled, or the platform cannot provide a user ID for the messages in that context.
->
-> **Fix**: Set this in `~/.hermes/config.yaml` and restart the gateway:
->
-> ```
-> group_sessions_per_user: true
-> ```
->
-> If you intentionally want a shared room conversation, leave it off — just expect shared transcript history and shared interrupt behavior.
->
-> ## Security
->
-> HDCALLOUTSTARTNOTE
 
-warning
+## Interactive Prompts (clarify)
 
-Always set `DISCORD_ALLOWED_USERS` (or `DISCORD_ALLOWED_ROLES`) to restrict who can interact with the bot. Without either, the gateway denies all users by default as a safety measure. Only authorize people you trust — authorized users have full access to the agent's capabilities, including tool use and system access.
+When the agent calls the `clarify` tool — to ask which approach you prefer, get post-task feedback, or check before a non-trivial decision — Discord renders the question with **one button per choice**:
+
+> Which framework should I use for the dashboard?
+>
+> [1. Next.js] [2. Remix] [3. Astro] [Other (type answer)]
+
+Click a numbered button to answer, or click **Other** to type a free-form response (the next message you send in that channel becomes the answer). Open-ended `clarify` calls (no preset choices) skip the buttons and just capture your next message.
+
+The buttons disable themselves once a choice is made so duplicate clicks don't double-resolve the prompt. Configure the response timeout via `agent.clarify_timeout` in `~/.hermes/config.yaml` (default `90` seconds; `0` or less = unlimited). If you don't respond within the timeout, the agent unblocks with `"outcome": "timed_out"` and adapts rather than hanging. Reply `skip` to skip a question.
+
+### Prompt layout
+
+Interactive prompts (command approvals, `clarify` questions, and slash-command confirmations) share one layout: the **plain message** carries the full payload — the command and why it was flagged plus the approval deadline, or the question and reply hint — the **embed card** underneath is a header only, and the buttons sit below the card. Everything you need to decide is in the plain text, so the prompt reads correctly on clients that hide or detach embeds, and nothing is shown twice on clients that render them.
+
+`approvals.discord_prompt_timeout` controls Discord's interactive button views for
+command approvals, clarification questions, update prompts, and slash-command
+confirmations. It defaults to 300 seconds, with a minimum of 30 seconds and the same
+platform-safe upper bound as `approvals.timeout`.
+
+`approvals.timeout` separately controls how long a command waits for approval. To
+allow one hour for both the command and its Discord buttons, set both in the owning
+agent's `config.yaml`:
+
+```
+approvals:
+  timeout: 3600
+  discord_prompt_timeout: 3600
+```
+
+Each command-approval card answers its own request. Its controls retire when that
+request is answered, cancelled, or expires, even if the Discord view timeout is
+longer. A shorter Discord timeout retires the buttons without extending or ending
+the underlying approval wait.
+
+## Home Channel
+
+You can designate a "home channel" where the bot sends proactive messages (such as cron job output, reminders, and notifications). There are two ways to set it:
+
+### Using the Slash Command
+
+Type `/sethome` in any Discord channel where the bot is present. That channel becomes the home channel.
+
+### Manual Configuration
+
+Add these to your `~/.hermes/.env`:
+
+```
+DISCORD_HOME_CHANNEL=123456789012345678
+DISCORD_HOME_CHANNEL_NAME="#bot-updates"
+```
+
+Replace the ID with the actual channel ID (right-click → Copy Channel ID with Developer Mode on).
+
+## Voice Messages
+
+Hermes Agent supports Discord voice messages:
+
+- **Incoming voice messages** are automatically transcribed using the configured STT provider: local `faster-whisper` (no key), Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`).
+- **Text-to-speech**: Use `/voice tts` to have the bot send spoken audio responses alongside text replies.
+- **Discord voice channels**: Hermes can also join a voice channel, listen to users speaking, and talk back in the channel.
+
+For the full setup and operational guide, see:
+
+- [Voice Mode](/docs/user-guide/features/voice-mode)
+- [Use Voice Mode with Hermes](/docs/guides/use-voice-mode-with-hermes)
+
+### Voice Channel Audio Effects (ambient + verbal acks)
+
+When the bot is in a voice channel, you can give it a more conversational feel: a short verbal acknowledgement ("let me look into that") before it starts working, and a subtle ambient "thinking" bed that plays underneath while tools run — the speech ducks the ambient down and swells it back when finished, similar to Grok voice mode.
+
+discord.py plays only one audio stream per connection, so Hermes installs a software mixer on the outgoing stream that sums an ambient loop, acknowledgements, and TTS replies into that single stream — they overlap instead of cutting each other off.
+
+This is **off by default**. Enable it in `config.yaml`:
+
+```
+discord:
+  voice_fx:
+    enabled: true          # master switch
+    ambient_enabled: true  # idle "thinking" bed while tools run
+    ambient_path: ""       # custom loop file (any audio format); "" = built-in synthesised pad
+    ambient_gain: 0.18     # idle bed loudness (0.0–1.0)
+    duck_gain: 0.06        # ambient loudness while the bot is speaking
+    speech_gain: 1.0       # TTS / acknowledgement loudness
+    ack_enabled: true      # speak a short phrase before the first tool call of a turn
+    ack_phrases:           # picked at random; set to [] to disable the spoken ack
+      - "Let me look into that."
+      - "One moment."
+      - "Checking on that now."
+```
+
+Notes:
+
+- Set `voice_channel_inactivity_timeout_seconds: 0` if you want the bot to remain in the voice channel until an explicit `/voice leave` or manual disconnect. The default preserves the historical 300-second idle auto-leave.
+- `voice_playback_timeout_seconds` is a floor, not a hard cap for long TTS. Hermes probes the generated audio duration and waits for `duration + 30s` when that is longer than the configured floor.
+- The acknowledgement fires at most once per turn, only when the bot is in a voice channel and the mixer is active. It uses your configured TTS provider.
+- `ambient_path` accepts any file `ffmpeg` can decode; it's looped seamlessly. Leave it empty to use the built-in synthesised pad (no asset needed).
+- All settings live in `config.yaml` (not `.env`) — they're behavioral, not secrets.
+- When `voice_fx.enabled` is `false`, voice playback uses the original one-shot path and nothing changes.
+
+## Forum Channels
+
+Discord forum channels (type 15) don't accept direct messages — every post in a forum must be a thread. Hermes auto-detects forum channels and creates a new thread post whenever it needs to send there, so text replies, TTS, images, voice messages, and file attachments all work without special handling from the agent.
+
+- **Thread name** is derived from the first line of the message (markdown heading prefix stripped, capped at 100 chars). When the message is attachment-only, the filename is used as the fallback thread name.
+- **Attachments** ride along on the starter message of the new thread — no separate upload step, no partial sends.
+- **One call, one thread**: each forum send creates a new thread. Successive sends to the same forum will therefore produce separate threads.
+- **Detection is three-layered**: the channel directory cache first, a process-local probe cache second, and a live `GET /channels/{id}` probe as a last resort (whose result is then memoized for the life of the process).
+
+Refreshing the directory (`/channels refresh` on platforms that expose it, or a gateway restart) populates the cache with any forum channels created after the bot started.
+
+## Troubleshooting
+
+### Bot is online but not responding to messages
+
+**Cause**: Usually Discord auth is failing closed because no access policy is configured. (A disabled Message Content Intent keeps the bot offline instead; see Step 3.)
+
+**Fix**:
+
+1. Go to [Developer Portal](https://discord.com/developers/applications) → your app → Bot → Privileged Gateway Intents → enable **Message Content Intent** → Save Changes.
+2. Verify that at least one Discord access policy is configured:
+
+   ```
+   # recommended: allow specific users
+   DISCORD_ALLOWED_USERS=284102345871466496
+
+   # or allow a trusted guild/dev bot to behave like pre-0.18 Discord
+   DISCORD_ALLOW_ALL_USERS=true
+   ```
+3. Restart the gateway:
+
+   ```
+   hermes gateway restart
+   ```
+
+If the gateway log says Discord is connected and REST API checks work, but every inbound message is silent, look for this warning in `~/.hermes/logs/gateway.log`:
+
+```
+No Discord access policy configured; inbound Discord messages will be denied by default.
+```
+
+Hermes 0.18 intentionally fails closed on externally reachable adapters. A Discord bot with no `DISCORD_ALLOWED_USERS`, no `DISCORD_ALLOWED_ROLES`, no `DISCORD_ALLOWED_CHANNELS`, and no explicit allow-all flag will connect successfully but deny inbound users before normal message handling.
+
+### "Privileged intents" / `PrivilegedIntentsRequired` error on startup
+
+**Cause**: Hermes requests privileged Gateway Intents that are not enabled for your bot in the Developer Portal. Discord then rejects the WebSocket connection. Hermes always requests **Message Content Intent**. It also requests **Server Members Intent** when your allowlist uses usernames (not numeric IDs) or when `DISCORD_ALLOWED_ROLES` is set. Presence Intent is not required.
+
+**Fix**:
+
+1. Go to [Developer Portal](https://discord.com/developers/applications) → your app → Bot → Privileged Gateway Intents.
+2. Enable **Message Content Intent** (required). Enable **Server Members Intent** if you use usernames or role allowlists.
+3. Click **Save Changes**, then restart the gateway (`hermes gateway restart`).
+
+The gateway log should name the exact intent(s) Hermes requested. Until they are enabled, Discord will keep rejecting the connection — this is a portal configuration error, not a flaky network issue.
+
+### Bot can't see messages in a specific channel
+
+**Cause**: The bot's role doesn't have permission to view that channel.
+
+**Fix**: In Discord, go to the channel's settings → Permissions → add the bot's role with **View Channel** and **Read Message History** enabled.
+
+### 403 Forbidden errors
+
+**Cause**: The bot is missing required permissions.
+
+**Fix**: Re-invite the bot with the correct permissions using the URL from Step 5, or manually adjust the bot's role permissions in Server Settings → Roles.
+
+If `/thread` reports Discord error `50001` (`Missing Access`), verify the bot's
+effective permissions in the parent channel. It needs **View Channel**, **Send
+Messages**, **Create Public Threads**, and **Send Messages in Threads**. Check
+the parent category and channel-specific permission overrides as well: an
+explicit deny there can override permissions granted by the server role.
+
+### Bot is offline
+
+**Cause**: The Hermes gateway isn't running, or the token is incorrect.
+
+**Fix**: Check that `hermes gateway` is running. Verify `DISCORD_BOT_TOKEN` in your `.env` file. If you recently reset the token, update it.
+
+### "User not allowed" / Bot ignores you
+
+**Cause**: Your User ID isn't in `DISCORD_ALLOWED_USERS`.
+
+**Fix**: Add your User ID to `DISCORD_ALLOWED_USERS` in `~/.hermes/.env` and restart the gateway.
+
+### People in the same channel are sharing context unexpectedly
+
+**Cause**: `group_sessions_per_user` is disabled, or the platform cannot provide a user ID for the messages in that context.
+
+**Fix**: Set this in `~/.hermes/config.yaml` and restart the gateway:
+
+```
+group_sessions_per_user: true
+```
+
+If you intentionally want a shared room conversation, leave it off — just expect shared transcript history and shared interrupt behavior.
+
+## Security
+
+> [!WARNING]
+>
+> **warning**
+>
+> Always set `DISCORD_ALLOWED_USERS` (or `DISCORD_ALLOWED_ROLES`) to restrict who can interact with the bot. Without either, the gateway denies all users by default as a safety measure. Only authorize people you trust — authorized users have full access to the agent's capabilities, including tool use and system access.
 
 ### Role-Based Access Control
 
@@ -1062,12 +1050,10 @@ DISCORD_ALLOW_MENTION_USERS=true
 DISCORD_ALLOW_MENTION_REPLIED_USER=true
 ```
 
-> [!NOTE]
+> [!TIP]
 >
+> **tip**
 >
-
-tip
-
-Leave `everyone` and `roles` at `false` unless you know exactly why you need them. It is very easy for an LLM to produce the string `@everyone` inside a normal-looking response; without this protection, that would notify every member of your server.
+> Leave `everyone` and `roles` at `false` unless you know exactly why you need them. It is very easy for an LLM to produce the string `@everyone` inside a normal-looking response; without this protection, that would notify every member of your server.
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).

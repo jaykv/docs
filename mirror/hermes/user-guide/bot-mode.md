@@ -13,49 +13,47 @@ The Agents view ships **built into [Hermes Desktop](/docs/user-guide/desktop)** 
 
 In the Webapp, Agents, Bot Chats, group chats, `@mentions`, and Routines work the same way as in native Desktop. Viewing an **Agent Screen** over the network requires HTTPS (or an SSH tunnel to `127.0.0.1`), and cross-machine agent-to-agent DMs via the client relay require a Desktop window or Webapp tab to stay connected (use [`hermes peer`](#bot-initiated-dms-across-machines-hermes-peer) for always-on headless delivery).
 
-> [!NOTE]
+> [!TIP]
 >
-> ****
->
-> An agent is a Hermes home
+> **An agent is a Hermes home**
 >
 > There is no new primitive to learn: an agent **is** an isolated Hermes home — its own config, memory, skills, credentials, and chat history under `~/.hermes/profiles/<name>/`. The Agents view is a UI over that primitive, so everything you do in it is visible from the CLI too: `hermes -p <bot> chat` opens the same agent, and agent routines appear in `hermes cron list`. No core patches, no background daemons, no extra storage.
 >
 > See [Agents, messaging bots, and subagents](/docs/user-guide/profiles#profiles-agents-and-bots) for how
 > the Agents view relates to messaging bots and delegated subagents.
->
-> ## Coming from the CLI?
->
-> Your agents keep working exactly as they do in the CLI; the Agents view adds the parts the CLI alone does not have:
->
-> | From the CLI | With the Agents view |
-> | --- | --- |
-> | A pile of sessions per agent; you pick one or start another | One permanent **Bot Chat** per agent. Click the agent and you are back in the same conversation; `/new` compacts it instead of forking it |
-> | Switch agents to talk to a different specialist | Every agent sits in one roster with its avatar, latest message, and unread state |
-> | Agents never talk to each other | Agents [message each other](#bot-to-bot-messaging) and share [group chats](#groups-and-group-chats) |
-> | Scheduled jobs live in `hermes cron`, apart from any chat | Each agent's [routines](#routines) are scheduled and edited beside its chat |
->
-> Nothing moves: config, memory, skills, and credentials stay in `~/.hermes/profiles/<name>/`, and `hermes -p <bot> chat` still opens the same agent.
->
-> ## Finding your agents: Agents sidebar and Classic Bots pane
->
-> In the default **Redesigned interface** (Desktop and Webapp), your agents live in the **Agents** section of the left **Chats** sidebar, grouped by machine (and the **Agents** item in the left navigation rail opens the full-page directory). In the **Classic interface**, they appear in the **Bots** tab next to **Sessions** with one row per agent (avatar, latest-message preview, and timestamp).
->
-> - **Click an agent** to land in its chat — every agent has a canonical, persistent **Bot Chat** conversation that is created (and pinned) the moment the agent is born. Clicking the agent's name or avatar in the **Agents** sidebar (or its row in the classic **Bots** tab) always opens that Bot Chat, even when you have other tabs open for the agent; those tabs stay open beside it, and in the redesigned sidebar ordinary side chats nest underneath the agent card. In the tab strip the Bot Chat is captioned with the agent's name, so two open agents are told apart at a glance.
-> - **Open recent session** — right-click an agent (or open its **⋯** menu in the redesigned sidebar) → **Open recent session** to jump to its most recently active ordinary conversation — a cron run, a delegated job, a side thread — as a tab beside the Bot Chat. Clicking the agent itself never changes; an agent with no other conversation yet just opens its Bot Chat.
-> - **Activity & filters** — in the redesigned sidebar, use the sidebar filter menu and live status marks on agent cards to spot active or waiting agents. In the classic **Bots** tab, the **Active now** filter includes the owner of the focused live turn, agents that wrote within the last 90 seconds, and agents with a recent worker heartbeat (a connected gateway alone does not mean an agent is working).
-> - **Search** filters the sidebar or roster as you type.
-> - **Hide an agent** — hiding is display-only: `@mentions` still resolve, group-chat memberships are untouched, and routines keep running.
->   - **Redesigned sidebar:** open the agent's menu (**⋯** or right-click) → **Hide from chat list**. Hidden agents move into a collapsible **Hidden agents** drawer at the bottom of the **Agents** section (showing an attention dot when a hidden agent needs approval, input, or has unread/failed activity); expand it and click **Show** to bring one back.
->   - **Classic Bots tab:** right-click a row → **Hide** to take an agent out of the roster and Active-now strip. Once at least one agent is hidden, an **eye toggle** appears in the pane header — click it to reveal hidden agents dimmed in place, then right-click → **Unhide** to bring one back. Hidden agents never toast, but they accumulate unread activity silently and the eye badges a dot. Classic hidden state is saved in the agent's metadata, so it follows the agent to every desktop connected to that backend.
->
-> HDCALLOUTSTARTNOTE
 
-The canonical Bot Chat is a forever-chat
+## Coming from the CLI?
 
-Typing `/new` (or `/reset`) inside an agent's canonical chat would fork the relationship into a scratch session — the one thing the Agents view promises never happens. The composer reroutes it to `/compact` instead: fresh working context, same conversation. Regular sessions on the same agent keep full `/new` freedom.
+Your agents keep working exactly as they do in the CLI; the Agents view adds the parts the CLI alone does not have:
 
-Archiving a Bot Chat from the sidebar retires it: the next click on the agent starts a fresh conversation that becomes the new canonical Bot Chat. The retired chat stays archived and hidden — its history is preserved in the database, but it is no longer reachable from the agent or the archive view. The automatic idle-archive sweep (`sessions.auto_archive`) never retires a Bot Chat; only an explicit archive does.
+| From the CLI | With the Agents view |
+| --- | --- |
+| A pile of sessions per agent; you pick one or start another | One permanent **Bot Chat** per agent. Click the agent and you are back in the same conversation; `/new` compacts it instead of forking it |
+| Switch agents to talk to a different specialist | Every agent sits in one roster with its avatar, latest message, and unread state |
+| Agents never talk to each other | Agents [message each other](#bot-to-bot-messaging) and share [group chats](#groups-and-group-chats) |
+| Scheduled jobs live in `hermes cron`, apart from any chat | Each agent's [routines](#routines) are scheduled and edited beside its chat |
+
+Nothing moves: config, memory, skills, and credentials stay in `~/.hermes/profiles/<name>/`, and `hermes -p <bot> chat` still opens the same agent.
+
+## Finding your agents: Agents sidebar and Classic Bots pane
+
+In the default **Redesigned interface** (Desktop and Webapp), your agents live in the **Agents** section of the left **Chats** sidebar, grouped by machine (and the **Agents** item in the left navigation rail opens the full-page directory). In the **Classic interface**, they appear in the **Bots** tab next to **Sessions** with one row per agent (avatar, latest-message preview, and timestamp).
+
+- **Click an agent** to land in its chat — every agent has a canonical, persistent **Bot Chat** conversation that is created (and pinned) the moment the agent is born. Clicking the agent's name or avatar in the **Agents** sidebar (or its row in the classic **Bots** tab) always opens that Bot Chat, even when you have other tabs open for the agent; those tabs stay open beside it, and in the redesigned sidebar ordinary side chats nest underneath the agent card. In the tab strip the Bot Chat is captioned with the agent's name, so two open agents are told apart at a glance.
+- **Open recent session** — right-click an agent (or open its **⋯** menu in the redesigned sidebar) → **Open recent session** to jump to its most recently active ordinary conversation — a cron run, a delegated job, a side thread — as a tab beside the Bot Chat. Clicking the agent itself never changes; an agent with no other conversation yet just opens its Bot Chat.
+- **Activity & filters** — in the redesigned sidebar, use the sidebar filter menu and live status marks on agent cards to spot active or waiting agents. In the classic **Bots** tab, the **Active now** filter includes the owner of the focused live turn, agents that wrote within the last 90 seconds, and agents with a recent worker heartbeat (a connected gateway alone does not mean an agent is working).
+- **Search** filters the sidebar or roster as you type.
+- **Hide an agent** — hiding is display-only: `@mentions` still resolve, group-chat memberships are untouched, and routines keep running.
+  - **Redesigned sidebar:** open the agent's menu (**⋯** or right-click) → **Hide from chat list**. Hidden agents move into a collapsible **Hidden agents** drawer at the bottom of the **Agents** section (showing an attention dot when a hidden agent needs approval, input, or has unread/failed activity); expand it and click **Show** to bring one back.
+  - **Classic Bots tab:** right-click a row → **Hide** to take an agent out of the roster and Active-now strip. Once at least one agent is hidden, an **eye toggle** appears in the pane header — click it to reveal hidden agents dimmed in place, then right-click → **Unhide** to bring one back. Hidden agents never toast, but they accumulate unread activity silently and the eye badges a dot. Classic hidden state is saved in the agent's metadata, so it follows the agent to every desktop connected to that backend.
+
+> [!NOTE]
+>
+> **The canonical Bot Chat is a forever-chat**
+>
+> Typing `/new` (or `/reset`) inside an agent's canonical chat would fork the relationship into a scratch session — the one thing the Agents view promises never happens. The composer reroutes it to `/compact` instead: fresh working context, same conversation. Regular sessions on the same agent keep full `/new` freedom.
+>
+> Archiving a Bot Chat from the sidebar retires it: the next click on the agent starts a fresh conversation that becomes the new canonical Bot Chat. The retired chat stays archived and hidden — its history is preserved in the database, but it is no longer reachable from the agent or the archive view. The automatic idle-archive sweep (`sessions.auto_archive`) never retires a Bot Chat; only an explicit archive does.
 
 ### Organize agents into sections
 
@@ -242,87 +240,85 @@ From the next turn in that Bot Chat the teammate roster, the protocol section, a
 
 > [!NOTE]
 >
-> ****
->
-> note
+> **note**
 >
 > Agent-to-agent delivery is per-invocation: the receiving agent picks the message up when it next runs. Live interrupt of an agent mid-conversation is future work.
->
-> ### Failed turns retry safely
->
-> Local one-shot delivery preserves the active-session refusal code separately from
-> its human-readable message. `SESSION_NOT_OWNED` produces `target_busy`; an
-> unreadable coordination registry is not mislabeled as another owner. Older local
-> CLIs without the code marker still use the historical refusal wording.
->
-> A failed delivery turn is retried at most once, and only when a retry can actually help. Transient failures (target runtime offline, delivery timeout, provider rate limit or server error) re-run the same Bot Chat session unchanged. A context-overflow failure also re-runs the same session — the retried turn compacts the over-threshold transcript via the standard context-compression pass before calling the model, so the retry fits where the original didn't. Auth, quota, and configuration failures never auto-retry: a second attempt cannot fix them and only burns quota, so the failure is surfaced immediately. A retried turn never starts a fresh session — your Bot Chat history and context stay intact. The re-run resumes the message the failed attempt already wrote into the Bot Chat instead of appending it again, so the recipient's transcript carries exactly one copy of the DM.
->
-> When a target has no live Desktop or TUI owner, local delivery opens that
-> agent's canonical Bot Chat through a quiet CLI turn. The transport prefers
-> the Hermes entrypoint beside the sending runtime's Python interpreter, so an
-> unrelated or older `hermes` on a service's `PATH` cannot take precedence when
-> that sibling entrypoint exists. `--in ~` selects the working directory; the
-> explicit Bot Chat title is resolved in the target agent's session database.
->
-> ### When a delivery fails: typed reasons
->
-> A failed agent turn or relay delivery carries a machine-readable `reason` code alongside the human error text, end to end: the target gateway classifies the failure (`provider_auth_or_access`, `provider_quota_limit`, `provider_rate_limit`, `provider_server_error`, `context_overflow`, `missing_config`, `model_unavailable`, `runtime_offline`, `queued_expired`, `delivery_timeout`, `target_busy`, `unknown`), the Desktop forwards it, and the sending agent's completion notification is tagged `[reason: <code>]` ahead of the error text. A calling agent can branch on the code — "sign in again" vs "retry later" — instead of parsing provider prose. The Desktop's needs-attention badge uses the same codes.
->
-> ### Messaging across connected machines (the Desktop relay)
->
-> Every machine you register in **Settings → Machines** — local, remote URL, SSH, Hermes Cloud, docker — is a persistent line the Desktop holds open, and the Agents view uses those lines for messaging automatically. No extra setup:
->
-> - **Rosters propagate on their own.** While the Desktop runs, it periodically tells each connected machine which agents live on the *other* connections. Every Bot Chat's teammate roster then lists them ("Teammates on OTHER connected machines"), with names, roles, and which machine they're on — and the roster refreshes when agents appear, disappear, or get renamed (capability epoch).
-> - **`message_agent` reaches them directly.** An agent on your laptop messages the cloud agent with `message_agent(target="moxie", …)` exactly like a local teammate. If the same handle exists on several machines, disambiguate with `target="moxie@<connection>"` (the tool's error tells the agent the exact forms). Each teammate is listed by the machine's name from **Settings → Machines**, so an agent reads `@moxie on Homelab` rather than a bare connection id. Delivery rides the Desktop: the sending gateway queues the message, the Desktop relays it to the target connection's own gateway, the target agent runs a turn in its canonical Bot Chat — as that chat's next turn when it is open in a Desktop — and the reply comes back to the sender as the same background completion notification local DMs use (the process that waits for it is a Hermes entrypoint, so it starts under `approvals.single_query_mode: deny` — the default for an agent's one-shot reply turn — too; an open chat that has not answered within the live-delivery budget reports the message queued there instead; do not resend). Messages to different agents are delivered side by side, so one agent's long turn never delays another agent's mail (or ages it past `bot_mode.envelope_ttl_seconds`); messages to the *same* agent are delivered in order, one turn at a time.
-> - **The Desktop is the courier.** Cross-connection delivery works while a Desktop that knows both connections is running (it holds the sockets and the credentials — gateways never see each other's auth). If the Desktop is closed mid-delivery, the sender's agent is told the reply didn't arrive rather than left hanging; a message the Desktop picked up but never handed to the target (it disconnected in between) is offered to the next drain again — once, and only after the Desktop's own delivery deadline (~26 minutes) has passed with no reply, so a slow-but-live turn is never delivered twice. The sender keeps waiting long enough for that second delivery to finish (~52 minutes in all); if it still gets no reply, the sender is told so with reason `delivery_timeout`. While a re-offered message waits for a drain, `bot_mode.envelope_ttl_seconds` applies to it exactly as to a freshly queued one, and the first reply recorded for a message is the one that stands. For always-on machine-to-machine messaging with no Desktop in the loop, register a peer (`hermes peer`, below) — the two routes coexist.
-> - **A remote `default` goes by its title.** Every machine's `default` is `@hermes`, so a remote one is offered — and reachable — under its agent title instead (a remote `default` titled *CoS Bot* is `@cos-bot`; with no title, `hermes@<connection>`), and a DM it sends arrives signed with that same reply-safe form rather than a bare `@hermes` that would point back at your own default.
-> - **The 10-minute cap bounds the target's turn, not its handoffs.** A relayed message gives the target agent 10 minutes to finish its turn. When that turn messages a teammate itself, the delivery process stays alive afterwards — bounded by `terminal.oneshot_completion_wait_seconds` — so the teammate's reply can land in its Bot Chat (and, when it arrives in time, becomes the answer relayed back). That wait is never counted against the cap: a turn that finished is reported to the sender with its answer, not as `delivery_timeout`, and its handoff is left to complete.
->
-> ### Agent-initiated DMs across machines (`hermes peer`)
->
-> Agents on one machine can message agents on **another machine's gateway** without any desktop in the loop. Register the other gateway as a *peer* (its API server URL + `API_SERVER_KEY`):
->
-> ```
-> hermes peer add spark --url http://spark.lan:8377 --key <API_SERVER_KEY>
-> hermes peer list
-> hermes peer dm spark < ~/.hermes/cache/scratch/dm.txt        # message body from a file (nothing shell-interpreted)
-> hermes peer dm spark/researcher < ~/.hermes/cache/scratch/dm.txt   # named profile on a multiplexed peer
-> hermes peer run spark --idempotency-key ticket-123 < ~/.hermes/cache/scratch/long-task.txt
-> hermes peer status spark run_abc123
-> hermes peer stop spark run_abc123
-> ```
->
-> `hermes peer dm` delivers into the remote agent's canonical Bot Chat over the peer's existing API server, runs one agent turn there, and prints the reply on stdout — the exact cross-machine twin of the local `hermes -p <bot> chat` command.
->
-> Use `peer dm` only for short queries and receipts because it holds one HTTP
-> connection until the turn finishes. If the peer takes the message but the turn outlasts that
-> connection, the message is already in the peer's Bot Chat and the turn keeps running there, so the
-> command says exactly that instead of reporting the peer unreachable — resending would run the turn
-> twice. A timeout while connecting still reports the peer unreachable. When the peer's Bot Chat is
-> open in its Desktop, the message is handed to that open chat and runs there as its next turn —
-> whoever is watching sees it, and the reply still comes back on the call (the streaming route answers
-> the same way, as that turn's single completion event); if that turn is still going after five
-> minutes, `peer dm` reports the message as queued in that chat rather than lost. For a long
-> turn, `peer run` returns a
-> `run_id` immediately; poll it with `peer status`. If the peer's Bot Chat is open in its Desktop, the run is that chat's next turn and its status follows the chat's own receipt. The run inherits the
-> canonical Bot Chat transcript, and a stable `--idempotency-key` makes a retry
-> return the original run instead of starting duplicate work. Use `peer stop`
-> with that exact run ID to interrupt it without targeting another turn.
->
-> Once a peer is registered, the messaging protocol taught to every Bot Chat (`agent.bot_mode_protocol`) automatically includes the peer roster, and `message_agent` accepts peer targets directly — `message_agent(target="spark/researcher", …)`, or `target="spark"` for the peer's main agent (if that bare name is also a local agent's folder id or friendly name, it is refused as ambiguous: use `spark/<agent>` for the peer, or a name only the local agent answers to) — so **your agents learn on their own** that teammates exist on other machines and how to reach them. Registering or removing a peer refreshes each Bot Chat's protocol on its next message (capability epoch).
->
-> Requirements: the peer machine runs the `api_server` gateway platform with a strong `API_SERVER_KEY`; reachability is your network's business (LAN, Tailscale, VPN). The key is a credential and lives in `~/.hermes/.env` as `HERMES_PEER_<NAME>_KEY`; peer names/URLs live in `config.yaml` under `bot_peers`.
->
-> HDCALLOUTSTARTNOTE
 
-One-way reachability (NAT)
+### Failed turns retry safely
 
-Cross-gateway links are direct gateway-to-gateway connections — Desktop is a
-viewer, not a relay. A gateway behind home NAT can dial out to a public peer
-(laptop → VPS works), but the reverse direction has no inbound route
-(VPS → home fails) unless your network provides one. If your Group Chat spans
-a NAT boundary, put the room's authority on the host every participant can
-reach (typically the public VPS), or bridge the network with Tailscale/VPN.
+Local one-shot delivery preserves the active-session refusal code separately from
+its human-readable message. `SESSION_NOT_OWNED` produces `target_busy`; an
+unreadable coordination registry is not mislabeled as another owner. Older local
+CLIs without the code marker still use the historical refusal wording.
+
+A failed delivery turn is retried at most once, and only when a retry can actually help. Transient failures (target runtime offline, delivery timeout, provider rate limit or server error) re-run the same Bot Chat session unchanged. A context-overflow failure also re-runs the same session — the retried turn compacts the over-threshold transcript via the standard context-compression pass before calling the model, so the retry fits where the original didn't. Auth, quota, and configuration failures never auto-retry: a second attempt cannot fix them and only burns quota, so the failure is surfaced immediately. A retried turn never starts a fresh session — your Bot Chat history and context stay intact. The re-run resumes the message the failed attempt already wrote into the Bot Chat instead of appending it again, so the recipient's transcript carries exactly one copy of the DM.
+
+When a target has no live Desktop or TUI owner, local delivery opens that
+agent's canonical Bot Chat through a quiet CLI turn. The transport prefers
+the Hermes entrypoint beside the sending runtime's Python interpreter, so an
+unrelated or older `hermes` on a service's `PATH` cannot take precedence when
+that sibling entrypoint exists. `--in ~` selects the working directory; the
+explicit Bot Chat title is resolved in the target agent's session database.
+
+### When a delivery fails: typed reasons
+
+A failed agent turn or relay delivery carries a machine-readable `reason` code alongside the human error text, end to end: the target gateway classifies the failure (`provider_auth_or_access`, `provider_quota_limit`, `provider_rate_limit`, `provider_server_error`, `context_overflow`, `missing_config`, `model_unavailable`, `runtime_offline`, `queued_expired`, `delivery_timeout`, `target_busy`, `unknown`), the Desktop forwards it, and the sending agent's completion notification is tagged `[reason: <code>]` ahead of the error text. A calling agent can branch on the code — "sign in again" vs "retry later" — instead of parsing provider prose. The Desktop's needs-attention badge uses the same codes.
+
+### Messaging across connected machines (the Desktop relay)
+
+Every machine you register in **Settings → Machines** — local, remote URL, SSH, Hermes Cloud, docker — is a persistent line the Desktop holds open, and the Agents view uses those lines for messaging automatically. No extra setup:
+
+- **Rosters propagate on their own.** While the Desktop runs, it periodically tells each connected machine which agents live on the *other* connections. Every Bot Chat's teammate roster then lists them ("Teammates on OTHER connected machines"), with names, roles, and which machine they're on — and the roster refreshes when agents appear, disappear, or get renamed (capability epoch).
+- **`message_agent` reaches them directly.** An agent on your laptop messages the cloud agent with `message_agent(target="moxie", …)` exactly like a local teammate. If the same handle exists on several machines, disambiguate with `target="moxie@<connection>"` (the tool's error tells the agent the exact forms). Each teammate is listed by the machine's name from **Settings → Machines**, so an agent reads `@moxie on Homelab` rather than a bare connection id. Delivery rides the Desktop: the sending gateway queues the message, the Desktop relays it to the target connection's own gateway, the target agent runs a turn in its canonical Bot Chat — as that chat's next turn when it is open in a Desktop — and the reply comes back to the sender as the same background completion notification local DMs use (the process that waits for it is a Hermes entrypoint, so it starts under `approvals.single_query_mode: deny` — the default for an agent's one-shot reply turn — too; an open chat that has not answered within the live-delivery budget reports the message queued there instead; do not resend). Messages to different agents are delivered side by side, so one agent's long turn never delays another agent's mail (or ages it past `bot_mode.envelope_ttl_seconds`); messages to the *same* agent are delivered in order, one turn at a time.
+- **The Desktop is the courier.** Cross-connection delivery works while a Desktop that knows both connections is running (it holds the sockets and the credentials — gateways never see each other's auth). If the Desktop is closed mid-delivery, the sender's agent is told the reply didn't arrive rather than left hanging; a message the Desktop picked up but never handed to the target (it disconnected in between) is offered to the next drain again — once, and only after the Desktop's own delivery deadline (~26 minutes) has passed with no reply, so a slow-but-live turn is never delivered twice. The sender keeps waiting long enough for that second delivery to finish (~52 minutes in all); if it still gets no reply, the sender is told so with reason `delivery_timeout`. While a re-offered message waits for a drain, `bot_mode.envelope_ttl_seconds` applies to it exactly as to a freshly queued one, and the first reply recorded for a message is the one that stands. For always-on machine-to-machine messaging with no Desktop in the loop, register a peer (`hermes peer`, below) — the two routes coexist.
+- **A remote `default` goes by its title.** Every machine's `default` is `@hermes`, so a remote one is offered — and reachable — under its agent title instead (a remote `default` titled *CoS Bot* is `@cos-bot`; with no title, `hermes@<connection>`), and a DM it sends arrives signed with that same reply-safe form rather than a bare `@hermes` that would point back at your own default.
+- **The 10-minute cap bounds the target's turn, not its handoffs.** A relayed message gives the target agent 10 minutes to finish its turn. When that turn messages a teammate itself, the delivery process stays alive afterwards — bounded by `terminal.oneshot_completion_wait_seconds` — so the teammate's reply can land in its Bot Chat (and, when it arrives in time, becomes the answer relayed back). That wait is never counted against the cap: a turn that finished is reported to the sender with its answer, not as `delivery_timeout`, and its handoff is left to complete.
+
+### Agent-initiated DMs across machines (`hermes peer`)
+
+Agents on one machine can message agents on **another machine's gateway** without any desktop in the loop. Register the other gateway as a *peer* (its API server URL + `API_SERVER_KEY`):
+
+```
+hermes peer add spark --url http://spark.lan:8377 --key <API_SERVER_KEY>
+hermes peer list
+hermes peer dm spark < ~/.hermes/cache/scratch/dm.txt        # message body from a file (nothing shell-interpreted)
+hermes peer dm spark/researcher < ~/.hermes/cache/scratch/dm.txt   # named profile on a multiplexed peer
+hermes peer run spark --idempotency-key ticket-123 < ~/.hermes/cache/scratch/long-task.txt
+hermes peer status spark run_abc123
+hermes peer stop spark run_abc123
+```
+
+`hermes peer dm` delivers into the remote agent's canonical Bot Chat over the peer's existing API server, runs one agent turn there, and prints the reply on stdout — the exact cross-machine twin of the local `hermes -p <bot> chat` command.
+
+Use `peer dm` only for short queries and receipts because it holds one HTTP
+connection until the turn finishes. If the peer takes the message but the turn outlasts that
+connection, the message is already in the peer's Bot Chat and the turn keeps running there, so the
+command says exactly that instead of reporting the peer unreachable — resending would run the turn
+twice. A timeout while connecting still reports the peer unreachable. When the peer's Bot Chat is
+open in its Desktop, the message is handed to that open chat and runs there as its next turn —
+whoever is watching sees it, and the reply still comes back on the call (the streaming route answers
+the same way, as that turn's single completion event); if that turn is still going after five
+minutes, `peer dm` reports the message as queued in that chat rather than lost. For a long
+turn, `peer run` returns a
+`run_id` immediately; poll it with `peer status`. If the peer's Bot Chat is open in its Desktop, the run is that chat's next turn and its status follows the chat's own receipt. The run inherits the
+canonical Bot Chat transcript, and a stable `--idempotency-key` makes a retry
+return the original run instead of starting duplicate work. Use `peer stop`
+with that exact run ID to interrupt it without targeting another turn.
+
+Once a peer is registered, the messaging protocol taught to every Bot Chat (`agent.bot_mode_protocol`) automatically includes the peer roster, and `message_agent` accepts peer targets directly — `message_agent(target="spark/researcher", …)`, or `target="spark"` for the peer's main agent (if that bare name is also a local agent's folder id or friendly name, it is refused as ambiguous: use `spark/<agent>` for the peer, or a name only the local agent answers to) — so **your agents learn on their own** that teammates exist on other machines and how to reach them. Registering or removing a peer refreshes each Bot Chat's protocol on its next message (capability epoch).
+
+Requirements: the peer machine runs the `api_server` gateway platform with a strong `API_SERVER_KEY`; reachability is your network's business (LAN, Tailscale, VPN). The key is a credential and lives in `~/.hermes/.env` as `HERMES_PEER_<NAME>_KEY`; peer names/URLs live in `config.yaml` under `bot_peers`.
+
+> [!NOTE]
+>
+> **One-way reachability (NAT)**
+>
+> Cross-gateway links are direct gateway-to-gateway connections — Desktop is a
+> viewer, not a relay. A gateway behind home NAT can dial out to a public peer
+> (laptop → VPS works), but the reverse direction has no inbound route
+> (VPS → home fails) unless your network provides one. If your Group Chat spans
+> a NAT boundary, put the room's authority on the host every participant can
+> reach (typically the public VPS), or bridge the network with Tailscale/VPN.
 
 ### Agents from another gateway in a gateway-owned group chat
 
@@ -477,18 +473,16 @@ Use the existing JSON-RPC methods `groups.promote` and `groups.demote` on the
 appropriate gateway. There are no `groups.peer.promote` or `groups.peer.demote`
 methods; `groups.capabilities` lists the methods your gateway supports.
 
-> [!NOTE]
+> [!WARNING]
 >
+> **Fence the old writer before promotion**
 >
-
-Fence the old writer before promotion
-
-Before sending `confirm: true`, establish that the previous authority **cannot
-commit**, and keep that fence in place until it has been demoted. Stop its
-room-writing processes and prevent automatic restart, or use an equivalent
-infrastructure fence. A network timeout, disconnecting Desktop, or `groups.stop`
-is not proof: the old gateway may still be running, and stopping a turn does not
-revoke room authority. If you cannot establish the fence, do not promote.
+> Before sending `confirm: true`, establish that the previous authority **cannot
+> commit**, and keep that fence in place until it has been demoted. Stop its
+> room-writing processes and prevent automatic restart, or use an equivalent
+> infrastructure fence. A network timeout, disconnecting Desktop, or `groups.stop`
+> is not proof: the old gateway may still be running, and stopping a turn does not
+> revoke room authority. If you cannot establish the fence, do not promote.
 
 1. **Check replica coverage.** On the replacement gateway, inspect
    `groups.replica_state` with `{"room_id":"ROOM_ID"}` and compare `last_seq`
