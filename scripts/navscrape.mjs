@@ -198,16 +198,25 @@ function activeTab() {
     e.getAttribute('data-state') === 'active' || /(^|[\s_-])(active|current|selected|is-active)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : ''));
   const sig = (e) => { const cs = getComputedStyle(e); return [cs.fontWeight, cs.borderBottomWidth, cs.backgroundColor, cs.color].join('|'); };
   let active = null;
-  // prefer an explicitly marked item that has siblings of the same kind (a tab row)
+  // a tab row: visible items near the active one that share a CSS class with it
+  const classes = (e) => (typeof e.className === 'string' ? e.className.split(/\s+/) : []).filter((c) => c && !/^(active|current|selected|is-active|group|flex|link)$/i.test(c));
+  const rowOf = (e) => {
+    const box = e.parentElement && e.parentElement.parentElement && e.parentElement.parentElement.parentElement || document.body;
+    const mine = new Set(classes(e));
+    return [...box.querySelectorAll('a, button, [role="tab"]')].filter((x) => els.includes(x) && classes(x).some((c) => mine.has(c)));
+  };
+  // prefer an explicitly marked item that sits in such a row
   for (const e of marked) {
-    const sibs = [...e.parentElement.parentElement.querySelectorAll(e.tagName)].filter((x) => els.includes(x));
-    if (sibs.length >= 2) { active = e; break; }
+    if (e.querySelector('img, svg') && !txt(e)) continue;
+    if (rowOf(e).length >= 3) { active = e; break; }
   }
   if (!active) {
     // otherwise the one item styled differently from the rest of its row
-    const rows = new Map();
-    els.forEach((e) => { const k = e.parentElement.parentElement; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(e); });
-    for (const row of rows.values()) {
+    const seen = new Set();
+    for (const e of els) {
+      if (seen.has(e)) continue;
+      const row = rowOf(e);
+      row.forEach((x) => seen.add(x));
       if (row.length < 3) continue;
       const counts = {};
       row.forEach((e) => { const k = sig(e); counts[k] = (counts[k] || 0) + 1; });
@@ -216,8 +225,7 @@ function activeTab() {
     }
   }
   if (!active) return { title: null, row: [] };
-  const row = [...active.parentElement.parentElement.querySelectorAll(active.tagName)].filter((x) => els.includes(x)).map(txt);
-  return { title: txt(active), row };
+  return { title: txt(active), row: rowOf(active).map(txt) };
 }
 
 async function scrapeSidebar(page, url, rootSel) {
@@ -270,7 +278,24 @@ function hrefsOf(tree) {
   return out;
 }
 
-const MAX_VISITS = 30;
+const MAX_VISITS = 40;
+
+// Top-level entries of a sidebar: equal keys mean the same sidebar, opened
+// differently on different pages (e.g. just-the-docs shows only one branch).
+function topKey(tree) {
+  return tree.map((x) => x.title + (x.children ? '/' : '')).join('|');
+}
+
+function mergeTrees(a, b) {
+  const out = a.map((x) => ({ ...x }));
+  const find = (x) => out.find((y) => y.title === x.title && (y.href || '') === (x.href || ''));
+  for (const x of b) {
+    const y = find(x);
+    if (!y) { out.push(x); continue; }
+    if (x.children) y.children = mergeTrees(y.children || [], x.children);
+  }
+  return out;
+}
 for (const [slug, src] of Object.entries(cfg)) {
   if (only.length && !only.includes(slug)) continue;
   if (src.enabled === false || !src.nav_start) continue;
@@ -290,10 +315,13 @@ for (const [slug, src] of Object.entries(cfg)) {
       if (r.tree.length) {
         const hrefs = hrefsOf(r.tree);
         const fresh = [...hrefs].filter((h) => !covered.has(h)).length;
-        const dup = tabs.find((t) => t.sig === [...hrefs].slice(0, 12).join('|'));
-        if (!dup && (tabs.length === 0 || fresh > 0)) {
+        const key = topKey(r.tree);
+        const same = tabs.find((t) => t.key === key);
+        if (same) {
+          same.items = mergeTrees(same.items, r.tree);
+        } else if (tabs.length === 0 || fresh > 0) {
           const title = r.tab.title || (r.tree[0] && !r.tree[0].href && r.tree[0].title) || src.name;
-          tabs.push({ title, href: next, items: r.tree, sig: [...hrefs].slice(0, 12).join('|') });
+          tabs.push({ title, href: next, items: r.tree, key });
           if (r.tab.row && r.tab.row.length > tabRow.length) tabRow = r.tab.row;
         }
         hrefs.forEach((h) => covered.add(h));
@@ -309,7 +337,7 @@ for (const [slug, src] of Object.entries(cfg)) {
     // a single sidebar keeps the harness name as its tab title
     if (tabs.length === 1) tabs[0].title = src.name;
     const result = { slug, start: src.nav_start, scraped: new Date().toISOString(),
-      tabs: tabs.map(({ sig, ...t }) => t) };
+      tabs: tabs.map(({ key, ...t }) => t) };
     const total = result.tabs.reduce((n, t) => n + count(t.items), 0);
     if (total < 3) throw new Error(`only ${total} links found`);
     const dir = path.join(ROOT, 'mirror', slug);
