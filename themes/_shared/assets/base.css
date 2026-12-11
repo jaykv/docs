@@ -164,7 +164,7 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .search-hint .scope { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
 .search-hint .scope button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .search-hint .scope button[aria-pressed="true"] { background: var(--heading); color: var(--bg); }
-.search-modal[data-scope="one"] .pagefind-ui__filter-panel { display: none; }
+.search-modal .pagefind-ui__filter-panel { display: none; }
 .search-off { color: var(--muted); }
 
 /* ---------- responsive ---------- */
@@ -199,5 +199,3 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 /* the original page's address, shown as text you can copy (no internet needed to read the mirror) */
 .mirror-note .src-url { font-family: var(--font-mono, ui-monospace, monospace); font-size: .92em; word-break: break-all; user-select: all; }
 .mirror-note .src-copy { font: inherit; color: var(--link, inherit); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-/* links that leave the mirror need the internet: mark them */
-.prose a.ext::after { content: "↗"; font-size: .8em; margin-left: 2px; opacity: .6; }

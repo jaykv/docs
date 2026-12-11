@@ -30,7 +30,7 @@
       </a>
       <div class="card-foot">
         <a href="{{ x.slug }}/">Read changelog →</a>
-        <a href="{{ x.slug }}/llms.txt" title="Every release as Markdown, for AI agents">llms.txt</a>
+        <a href="{{ x.source.url }}" target="_blank" rel="noopener" title="From {{ x.source.label }}">Source</a>
       </div>
     </li>
   {% endfor %}

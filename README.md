@@ -2,7 +2,11 @@
 
 Unofficial mirrors of the official docs for popular AI coding-agent harnesses, published at **https://jaykv.github.io/docs/**.
 
-Each harness gets **its own site in its own folder**, styled after its original docs, with **search that covers only that harness**. The front page links to each one.
+Each harness gets **its own site in its own folder**, styled after its original docs, with its own search (or search across all of them). A bar across the top of every page jumps to any harness and to its changelog; it slides away while you scroll down and comes back when you scroll up.
+
+The site **works with no internet** (it's made to be dropped into an air-gapped network): fonts, images and videos are stored with it, and nothing loads from another site. Links in the docs that point elsewhere are kept as they are, marked ↗, and drawn dotted when that site doesn't answer from your network.
+
+**For AI agents**, everything is also plain Markdown: start at [`/llms.txt`](https://jaykv.github.io/docs/llms.txt).
 
 | Harness | Folder | Original built with | Docs pulled from |
 |---|---|---|---|
@@ -34,6 +38,8 @@ sources.yaml
    │
    ├─ scripts/sync.py        → mirror/<slug>/*.md        exact upstream Markdown (committed)
    ├─ scripts/navscrape.mjs  → mirror/<slug>/_nav.json   the official sidebar + header tabs, copied
+   ├─ scripts/media.py       → mirror/<slug>/_media/     images and videos from other sites, saved
+   ├─ scripts/changelogs.py  → changelogs/<slug>.json    release notes, one entry per version
    │
    └─ scripts/site.py        → out/<slug>/…              one static site per harness, themes/<slug>/
                                out/index.html            front page
@@ -46,7 +52,10 @@ sources.yaml
 - **Changelogs**: [`/changelog/`](https://jaykv.github.io/docs/changelog/) has every harness's release notes, with a version list, a "Jump to" menu and newer/older links (or `j`/`k`). Each comes from where its makers publish it, set under `changelog:` in `sources.yaml`: GitHub releases (Codex, OpenCode, Oh My Pi, Hermes), a changelog file in the repo (Pi, Aider) or the changelog page this repo already mirrors (Claude Code, Antigravity). `scripts/changelogs.py` splits them into one entry per version in `changelogs/<slug>.json`.
 - **Caching**: each sync asks for every page where it was found last time, with the last `ETag`/`Last-Modified` (kept in an Actions cache, not the repo), so unchanged pages come back as `304`s; git sources are skipped when `git ls-remote` shows the same commit. A sidebar is only re-read when that harness's page list changes, or once it's a week old. A run that finds nothing new commits nothing and publishes no release. Run the workflow by hand with **fresh** ticked to ignore all of this.
 - **Themes**: `themes/<slug>/` (template, CSS, fonts) on top of `themes/_shared/` (layout, search modal, copy buttons, TOC highlight, dark mode, mobile menu). Logos and proprietary fonts aren't copied; the nearest open fonts are used.
-- **Search**: Pagefind, one index per harness, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>.
+- **Search**: Pagefind, one index per harness, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>. A switch in the search box searches every harness at once; the front page's box does too (press Enter when no harness name matches).
+- **Offline**: `scripts/vendor_fonts.py` copies each theme's web fonts into `themes/<slug>/assets/fonts/` (run it again after changing a theme's fonts). `scripts/media.py` (in the sync job) saves every image and video the docs load from other sites into `mirror/<slug>/_media/`, and the build points pages at those copies. "Open original" buttons are gone; each page's footer shows its original address, with a Copy button.
+- **For agents**: every page has a Markdown copy at `<harness>/<page>.md` (and `<page>/index.md`), plus a "Copy page" button that copies it for pasting into an agent. `/llms.txt` lists the harnesses; `<harness>/llms.txt` lists every page with its summary; `<harness>/llms-full.txt` is all of them in one file. Changelogs: `/changelog/llms.txt` explains them, `/changelog/<harness>/llms.txt` lists every release, and each release is its own file, e.g. `/changelog/antigravity/antigravity-cli-v1.5.16.md`, with YAML front matter naming the `newer` and `older` files. `latest.md`, `<product>-latest.md` and `versions.json` sit beside them. All links are relative, so it works wherever the site is hosted.
+- **Favicons**: each harness has its own playful icon in `themes/_shared/hbar/fav/`, a nod to its logo rather than a copy.
 
 ## Checking the look against the originals
 
@@ -63,6 +72,7 @@ sources.yaml
 ```bash
 pip install -r requirements.txt
 python scripts/sync.py pi            # fetch one harness (or all, with no argument)
+python scripts/media.py pi           # save the images it loads from other sites
 python scripts/changelogs.py         # release notes for /changelog/ (set GITHUB_TOKEN for GitHub releases)
 python scripts/site.py --out out     # build every site
 npx pagefind --site out --glob "pi/**/*.html" --output-subdir pi/pagefind

@@ -30,6 +30,11 @@
         resetStyles: false,
         autofocus: true,
         translations: { placeholder: all ? 'Search all harness docs' : 'Search ' + (HD.name || 'docs') },
+        // in "all harnesses" mode, say which harness each result is from
+        processResult: (r) => {
+          if (all && r.meta && r.meta.harness && r.meta.title) r.meta.title = r.meta.harness + ' · ' + r.meta.title;
+          return r;
+        },
       });
       if (keep) {
         ui.triggerSearch(keep);
@@ -194,10 +199,4 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
   }));
 
-  // ---------- links that leave the mirror need the internet ----------
-  $$('.prose a[href^="http"]').forEach((a) => {
-    if (a.host === location.host) return;
-    a.classList.add('ext');
-    if (!a.title) a.title = 'Opens ' + a.host + ' (needs internet)';
-  });
 })();

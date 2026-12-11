@@ -7,7 +7,7 @@
 <div class="aider-bar">
   <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
   {{ navm.search_button(site, "Search aider", "") }}
-  <nav class="aux">{{ navm.copy_page("") }}{{ navm.mode_toggle() }}</nav>
+  <nav class="aux">{{ navm.copy_page("") }}<a href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener">GitHub</a>{{ navm.mode_toggle() }}</nav>
 </div>
 {% if page.section %}<nav class="crumbs"><span>{{ page.section }}</span><span class="sep">/</span><b>{{ page.title }}</b></nav>{% endif %}
 {% endblock %}

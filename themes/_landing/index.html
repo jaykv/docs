@@ -34,14 +34,14 @@
       <div class="card-foot">
         <a href="{{ c.slug }}/">Docs →</a>
         {% if c.changelog %}<a href="changelog/{{ c.slug }}/">Changelog</a>{% endif %}
-        <a class="mono" href="{{ c.slug }}/llms.txt" title="Every page as Markdown, for AI agents">llms.txt</a>
+        <a href="{{ c.homepage }}" target="_blank" rel="noopener">Official site</a>
       </div>
     </li>
   {% endfor %}
   </ul>
   <footer class="foot">
     Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page names its original address.
-    Built {{ built }} from github.com/jaykv/docs · Offline copy: <a href="harness-docs-site.zip">harness-docs-site.zip</a> · For agents: <a href="llms.txt">llms.txt</a>
+    Built {{ built }} from <a href="https://github.com/jaykv/docs">jaykv/docs</a> · Offline copy: <a href="harness-docs-site.zip">harness-docs-site.zip</a> · For agents: <a href="llms.txt">llms.txt</a>
   </footer>
 </main>
 <script>

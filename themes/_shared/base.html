@@ -68,7 +68,7 @@
     <footer class="mirror-note" data-pagefind-ignore>
       Unofficial mirror of the {{ site.name }} docs by {{ site.vendor }}{% if site.synced %}, synced {{ site.synced }}{% endif %}.
       <a href="index.md">This page as Markdown</a> · <a href="{{ root }}llms.txt">llms.txt</a>
-      <br>Original page: <span class="src-url">{{ page.upstream | replace('.md', '') }}</span> <button class="src-copy" type="button" data-copy-text="{{ page.upstream | replace('.md', '') }}">Copy</button>
+      <br>Original page: <a class="src-url" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">{{ page.upstream | replace('.md', '') }}</a> <button class="src-copy" type="button" data-copy-text="{{ page.upstream | replace('.md', '') }}">Copy</button>
     </footer>
     {% endblock %}
   </main>

@@ -34,7 +34,7 @@
   <main class="cl-main">
     <header class="chead">
       <h1>{{ h.name }} changelog</h1>
-      <p class="cmeta">{{ h.count }} versions{% if h.groups %} across {{ h.groups|length }} products{% endif %} · latest <a href="{% if page == 1 %}#{{ h.latest_id }}{% else %}{{ up }}#{{ h.latest_id }}{% endif %}">{{ h.latest.version }}</a>{% if h.latest.date %} on {{ h.latest.date|nice }}{% endif %} · from {{ source.label }} · <a href="{{ up }}llms.txt">llms.txt</a></p>
+      <p class="cmeta">{{ h.count }} versions{% if h.groups %} across {{ h.groups|length }} products{% endif %} · latest <a href="{% if page == 1 %}#{{ h.latest_id }}{% else %}{{ up }}#{{ h.latest_id }}{% endif %}">{{ h.latest.version }}</a>{% if h.latest.date %} on {{ h.latest.date|nice }}{% endif %} · from <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.label }}</a> · <a href="{{ up }}llms.txt">llms.txt</a></p>
       <div class="ctools">
         <label class="jump">Jump to
           <select id="jump" aria-label="Jump to a version">
@@ -57,7 +57,8 @@
         <h2><a href="#{{ e.id }}" class="vlink">{{ e.version }}</a></h2>
         {% if e.group %}<span class="grp">{{ e.group }}</span>{% endif %}
         {% if e.date %}<time datetime="{{ e.date }}">{{ e.date|nice }}</time>{% endif %}
-        <a class="vsrc" href="{{ up }}{{ e.id }}.md" title="This release as Markdown">.md</a>
+        <a class="vsrc vmd" href="{{ up }}{{ e.id }}.md" title="This release as Markdown">.md</a>
+        {% if e.url %}<a class="vsrc" href="{{ e.url }}" target="_blank" rel="noopener">Source</a>{% endif %}
       </header>
       {% if e.title %}<p class="vtitle">{{ e.title }}</p>{% endif %}
       <div class="md">{% if e.html.strip() %}{{ e.html|safe }}{% else %}<p class="empty">No notes were published for this version.</p>{% endif %}</div>
@@ -74,7 +75,7 @@
       {% if page < pages %}<a href="{{ up }}{{ page_dir(page + 1) }}">Older versions →</a>{% else %}<span></span>{% endif %}
     </nav>
     {% endif %}
-    <footer class="foot">Unofficial mirror of {{ h.name }}'s release notes, from {{ source.label }} (<span class="src-url">{{ source.url }}</span>); they belong to {{ src.vendor }}. Built {{ built }}.</footer>
+    <footer class="foot">Unofficial mirror of {{ h.name }}'s release notes, from <a href="{{ source.url }}">{{ source.label }}</a>; they belong to {{ src.vendor }}. Built {{ built }}.</footer>
   </main>
 </div>
 <script src="{{ root }}../_hb/hbar.js" defer></script>

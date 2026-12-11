@@ -195,7 +195,7 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
 
     def local(url: str) -> str | None:
         # a copy saved by scripts/media.py, so the page works without internet
-        f = media.get(url)
+        f = media.get(url) or media.get(re.sub(r"\\(?=[&_*~#+.!-])", "", url).replace("&amp;", "&"))
         return posixpath.relpath(f, here or ".") if f else None
 
     for img in soup.find_all(["img", "source", "video"]):
@@ -413,7 +413,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         content = md.convert(body)
         toc = toc_from(md.toc_tokens)
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
-                           info.get("url") or "")
+                           info.get("url", "") if src["type"] == "llms" else "")
         desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
         ti = page_tab.get(rel, 0)
         tab = tabs[ti] if tabs else {"items": []}
@@ -721,7 +721,7 @@ def page_markdown(title: str, desc: str, body: str, upstream: str, harness: str)
     if desc:
         head += f"> {desc}\n\n"
     body = re.sub(r"\A\s+", "", body)
-    return head + body.rstrip() + f"\n\n---\nMirrored from the {harness} docs. Original: {upstream.replace('.md', '') if upstream.endswith('.md') and '/docs/' in upstream else upstream}\n"
+    return head + body.rstrip() + f"\n\n---\nMirrored from the {harness} docs. Original: {upstream}\n"
 
 
 def md_href(here: str) -> str:

@@ -105,6 +105,6 @@ kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px sol
 
 .top-llms { margin-left: auto; font: 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
 .top-llms:hover { color: var(--fg); border-color: var(--muted); }
-.vsrc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.vmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.vsrc + .vsrc { margin-left: 12px; }
 .src-url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; word-break: break-all; user-select: all; }
-.md a.ext::after { content: "↗"; font-size: .8em; margin-left: 2px; opacity: .6; }

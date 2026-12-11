@@ -22,7 +22,6 @@ jobs:
       - name: Save media
         run: |
           time python scripts/media.py
-          echo "--- second pass"; time python scripts/media.py
           du -sh mirror/*/_media 2>/dev/null || true
           python - <<'PY'
           import json,glob
@@ -80,12 +79,16 @@ jobs:
             ['m-cc', '/claude-code/', 390, 844, 'light'],
             ['m-hermes', '/hermes/', 390, 844, 'light'],
             ['m-landing', '/', 390, 844, 'light'],
+            ['aider-bench', '/aider/benchmarks-1106/', 1280, 860, 'light'],
+            ['cc-ext', '/claude-code/network-config/', 1280, 860, 'light'],
           ];
           for (const [n, u, w, h, scheme] of shots) {
             const [ctx, p] = await page(w, h, scheme);
             await p.goto(B + u, { waitUntil: 'load' });
             await p.waitForTimeout(500);
             await p.screenshot({ path: `shots/${n}.png` });
+            const broken = await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; } await new Promise(r => setTimeout(r, 800)); return [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')); });
+            console.log('broken images', n, broken.length, broken.slice(0, 4).join(' | '));
             if (['cc-hooks', 'codex', 'aider', 'hermes', 'cl-antigravity', 'm-cc', 'opencode'].includes(n)) {
               await p.mouse.wheel(0, 900); await p.waitForTimeout(600);
               await p.screenshot({ path: `shots/${n}-down.png` });

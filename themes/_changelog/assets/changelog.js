@@ -74,10 +74,4 @@
     var nav = el && $(e.key === 'j' ? '.vnav .older' : '.vnav .newer', el);
     if (nav) { e.preventDefault(); location.href = nav.href; var id = nav.href.split('#')[1]; if (id && document.getElementById(id)) mark(id); }
   });
-  // links that leave the mirror need the internet: mark them
-  Array.prototype.forEach.call(document.querySelectorAll('.md a[href^="http"]'), function (a) {
-    if (a.host === location.host) return;
-    a.classList.add('ext');
-    if (!a.title) a.title = 'Opens ' + a.host + ' (needs internet)';
-  });
 })();

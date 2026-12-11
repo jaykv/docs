@@ -61,8 +61,16 @@ def refs(text: str) -> list[str]:
     return out
 
 
+MD_ESC = re.compile(r"\\([\\`*_{}\[\]()#+\-.!&|~<>])")
+
+
+def unescape(ref: str) -> str:
+    """Markdown backslash escapes in a URL (`?a=1\\&b=2`) mean the plain character."""
+    return MD_ESC.sub(r"\1", ref.strip()).replace("&amp;", "&")
+
+
 def absolute(ref: str, page_url: str, base: str) -> str | None:
-    ref = ref.strip()
+    ref = unescape(ref)
     if not ref or ref.startswith(("data:", "#")):
         return None
     if ref.startswith("//"):
@@ -114,7 +122,10 @@ def run_one(slug: str, src: dict, session: requests.Session) -> None:
     if not man.exists():
         return
     manifest = json.loads(man.read_text())
-    urls_of = {f["path"]: f.get("url", "") for f in manifest.get("files", [])}
+    # an llms source's pages have their own web address; a git source's are
+    # files in a repo, so "/x.png" means the docs site's root
+    web = manifest.get("type", src.get("type")) == "llms"
+    urls_of = {f["path"]: f.get("url", "") for f in manifest.get("files", [])} if web else {}
     base = src.get("site_base") or src.get("strip") or src.get("homepage") or ""
     wanted: set[str] = set()
     for p in mdir.rglob("*"):

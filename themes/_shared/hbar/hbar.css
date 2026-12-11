@@ -47,4 +47,8 @@ body { padding-top: var(--hb-h); }
   .hb-act { font-size: 0; gap: 0; padding: 7px 9px; }   /* icon only */
   .hb-act svg { width: 17px; height: 17px; }
 }
+/* links that leave the mirror (hbar.js): ↗ always, dotted when the site didn't answer */
+a.ext::after { content: "↗"; font-size: .78em; margin-left: 2px; opacity: .55; text-decoration: none; display: inline-block; }
+a.ext-down { text-decoration-style: dotted !important; text-decoration-line: underline !important; opacity: .72; }
+a.ext-down::after { content: "↗⊘"; }
 @media print { .hb { display: none; } body { padding-top: 0; } }
