@@ -76,7 +76,7 @@
     {% block toc %}
     {% if page.toc %}
     <div class="toc-title">{% block toc_title %}On this page{% endblock %}</div>
-    <ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
+    <ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.html|safe }}</a></li>{% endfor %}</ul>
     {% endif %}
     {% endblock %}
   </aside>

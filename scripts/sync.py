@@ -172,7 +172,7 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
 
 # bump when html_to_markdown changes: pages converted by an older version are
 # fetched again in full (no 304 shortcut) so they pick up the new conversion
-CONVERTER = 3
+CONVERTER = 4
 
 
 def html_to_markdown(html: str, url: str) -> str:
@@ -209,22 +209,37 @@ def html_to_markdown(html: str, url: str) -> str:
             inner.append(child.extract())
         target.append(inner)
         a.unwrap()
-    # callouts -> GitHub alerts ("> [!NOTE]"), which the site renders as callouts
+    # callouts -> GitHub alerts ("> [!NOTE]"): mark start and end, quote every
+    # line of what markdownify makes of the content afterwards
     for c in node.select("[role=note], [class*=callout], [class*=admonition], [class*=Callout]"):
         if c.find_parent(attrs={"data-hd-callout": True}):
             continue
         cls = " ".join(c.get("class") or []).lower() + " " + (c.get("data-type") or "").lower()
         kind = next((k for k in ("warning", "danger", "error", "tip", "success", "info", "note")
                      if k in cls), "note")
+        if kind == "note" and c.select_one("svg.lucide-circle-check, svg.lucide-check, [class*=success]"):
+            kind = "tip"
         kind = {"danger": "caution", "error": "caution", "success": "tip", "info": "note"}.get(kind, kind)
-        q = soup.new_tag("blockquote")
-        q["data-hd-callout"] = "1"
-        p0 = soup.new_tag("p")
-        p0.string = f"[!{kind.upper()}]"
-        q.append(p0)
-        for child in list(c.children):
-            q.append(child.extract())
-        c.replace_with(q)
+        c["data-hd-callout"] = "1"
+        # a short first line on its own is the callout's title (Fumadocs, Mintlify)
+        paras = [x for x in c.find_all(["p", "div"], recursive=True)
+                 if x.get_text(strip=True) and not x.find(["p", "div", "ul", "ol", "pre"])]
+        if len(paras) >= 2:
+            t = paras[0].get_text(" ", strip=True)
+            if len(t) <= 60 and not t.endswith((".", ":", "!", "?")):
+                b = soup.new_tag("strong"); b.string = t
+                paras[0].clear(); paras[0].append(b)
+        start = soup.new_tag("p")
+        start.string = f"HDCALLOUTSTART{kind.upper()}"
+        end = soup.new_tag("p")
+        end.string = "HDCALLOUTEND"
+        c.insert(0, start)
+        c.append(end)
+    # "Previous Page / Next Page" cards at the end of the article
+    for a in node.select("a[href]"):
+        t = a.get_text(" ", strip=True)
+        if re.match(r"^(Previous|Next)( Page)?\b", t) and len(t) < 120:
+            a.decompose()
     for pre in node.select("pre"):
         code = pre.find("code")
         lang = ""
@@ -238,6 +253,11 @@ def html_to_markdown(html: str, url: str) -> str:
         bullets="-",
         code_language_callback=lambda el: el.get("data-lang") or None,
     )
+    def quote(m):
+        body = m.group(2).strip("\n")
+        return f"> [!{m.group(1)}]\n>\n" + "\n".join(("> " + ln) if ln.strip() else ">" for ln in body.split("\n")) + "\n"
+    md = re.sub(r"HDCALLOUTSTART([A-Z]+)\s*\n(.*?)\n\s*HDCALLOUTEND", quote, md, flags=re.S)
+    md = md.replace("HDCALLOUTEND", "")
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
     return f"<!-- converted from HTML: {url} -->\n\n{md}"
 

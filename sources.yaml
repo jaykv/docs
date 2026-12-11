@@ -46,6 +46,7 @@
 harnesses:
   claude-code:
     name: Claude Code
+    tabs_last: [Claude Tag]     # its own section, not in the docs tab row
     vendor: Anthropic
     homepage: https://code.claude.com/docs
     license: "© Anthropic. All rights reserved (not openly licensed)"

@@ -121,9 +121,16 @@
   // keep the active sidebar link in view
   const active = $('.sidebar .active, .sidebar [aria-current="page"]');
   if (active && active.scrollIntoView) {
-    const sb = $('.sidebar');
-    const r = active.getBoundingClientRect();
-    if (sb && r.top > window.innerHeight * 0.7) sb.scrollTop += r.top - window.innerHeight * 0.4;
+    // the scrolling box may be the sidebar or a wrapper inside it
+    let sb = active.parentElement;
+    while (sb && sb !== document.body && !(sb.scrollHeight > sb.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sb).overflowY))) sb = sb.parentElement;
+    if (sb && sb !== document.body) {
+      const r = active.getBoundingClientRect(), b = sb.getBoundingClientRect();
+      const vb = Math.min(b.bottom, window.innerHeight);
+      // just enough to bring it into view, like the originals do
+      if (r.bottom > vb) sb.scrollTop += r.bottom - vb + 80;
+      else if (r.top < b.top) sb.scrollTop -= b.top - r.top + 80;
+    }
   }
 
   // ---------- code blocks: copy button + title bar ----------

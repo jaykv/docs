@@ -225,3 +225,7 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .prose .child-desc { color: var(--muted); font-style: italic; font-size: .95em; }
 .prose .child-sub { margin: .3em 0 .2em; }
 .toc li.toc-l4 a { padding-left: 28px; font-size: .95em; }
+.hd-inline-toc ul { margin: .2em 0; }
+.hd-inline-toc li { margin: .15em 0; }
+.hd-inline-toc li > p { margin: 0; }
+.toc a code { font-size: .92em; overflow-wrap: anywhere; padding: 1px 4px; border-radius: 4px; background: var(--code-bg, rgba(127,127,127,.12)); }

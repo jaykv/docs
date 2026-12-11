@@ -110,6 +110,7 @@ def toc_from(tokens: list, depth: int = 0, levels: tuple = (2, 3)) -> list[dict]
     for t in tokens:
         if t["level"] in levels and not TOC_SKIP.match(t["name"]):
             out.append({"id": t["id"], "name": html.unescape(re.sub(r"<[^>]+>", "", t["name"])),
+                        "html": re.sub(r"</?a\b[^>]*>", "", t.get("html") or html.escape(t["name"])),
                         "level": t["level"]})
         out.extend(toc_from(t.get("children", []), depth + 1, levels))
     return out
@@ -450,6 +451,10 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
                            info.get("url", "") if src["type"] == "llms" else "",
                            retabify=bool(tmeta.get("rebuild_tabs")))
+        if 'class="hd-inline-toc"' in content:   # kramdown {:toc}: the page's own heading list
+            def tree(tokens):
+                return "<ul>" + "".join(f'<li><a href="#{t["id"]}">{t.get("html") or t["name"]}</a>' + (tree(t["children"]) if t.get("children") else "") + "</li>" for t in tokens) + "</ul>"
+            content = content.replace('<div class="hd-inline-toc"></div>', '<div class="hd-inline-toc">' + tree(md.toc_tokens) + "</div>", 1)
         # headings that became tab labels leave the table of contents
         gone = set(re.findall(r'data-hd-tabbed-id="([^"]+)"', content))
         toc = [t for t in toc if t["id"] not in gone]
@@ -480,11 +485,12 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             "page": {"title": title, "description": desc, "content": content, "toc": toc,
                      "tab": tab.get("title", "") if len(tabs) > 1 else "",
                      "nav_title": next((n["title"] for n in walk_nodes(tab["items"]) if n.get("rel") == rel), title),
+                     "trail": trail_to(tab["items"], rel) or ([section] if section else []),
                      "upstream": info.get("url") or manifest["source"],
                      "converted": info.get("converted_from_html", False),
                      "prev": prev_, "next": nxt, "section": section, "path": rel,
                      "is_home": here == "" },
-            "nav": render_nodes(tab["items"], here, page_dirs, collapsible=bool(tmeta.get("collapsible_groups"))),
+            "nav": render_nodes(tab["items"], here, page_dirs, collapsible=tmeta.get("collapsible_groups") or False),
             "top_tabs": [
                 {"title": t["title"], "href": rel_url(here, page_dirs[t["first"]]) if t.get("first") else t.get("url", "#"),
                  "active": k == ti}
@@ -611,6 +617,9 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
             if items:
                 tabs.append({"title": t["title"], "items": items,
                              "home": idx.get(norm_link(t.get("href", "")))})
+        # sections that live outside the official tab row go after it
+        last = [x.lower() for x in src.get("tabs_last", [])]
+        tabs.sort(key=lambda t: t["title"].lower() in last)
         # links that open every tab's sidebar (logo, "docs home") belong to the
         # header, not to any one tab
         if len(tabs) > 1:
@@ -717,6 +726,20 @@ def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
     return out
 
 
+def trail_to(nodes, rel, path=()):
+    """Titles of the groups above the page `rel` in the sidebar tree."""
+    for n in nodes:
+        if n.get("rel") == rel and not n.get("children"):
+            return list(path)
+        if n.get("children"):
+            if n.get("rel") == rel:
+                return list(path) + [n["title"]]
+            got = trail_to(n["children"], rel, path + (n["title"],))
+            if got is not None:
+                return got
+    return None
+
+
 def render_nodes(nodes, here, page_dirs, level=0, collapsible=False):
     out = []
     for n in nodes:
@@ -730,7 +753,7 @@ def render_nodes(nodes, here, page_dirs, level=0, collapsible=False):
         if n.get("children"):
             item["children"] = render_nodes(n["children"], here, page_dirs, level + 1, collapsible)
             item["open"] = item.get("active") or any(k.get("active") or k.get("open") for k in item["children"])
-            item["collapsible"] = bool(n.get("collapsed")) or collapsible
+            item["collapsible"] = bool(n.get("collapsed")) or collapsible is True or (collapsible == "nested" and level > 0)
         out.append(item)
     return out
 

@@ -158,7 +158,7 @@ def strip_outside_fences(text: str) -> str:
             out.append(part)
             continue
         part = HTML_COMMENT_RE.sub("", part)
-        part = TOC_LIST_RE.sub("", part)
+        part = TOC_LIST_RE.sub('<div class="hd-inline-toc"></div>', part)
         part = KRAMDOWN_IAL_RE.sub("", part)
         part = HEADING_LINK_RE.sub(r"\1 \2", part)
         part = HANGING_CALLOUT_RE.sub(hanging_callout, part)
@@ -198,6 +198,7 @@ def convert(text: str, title: str | None = None) -> str:
     fence_tab = False                 # fence opened as a CodeGroup tab
     pending_tag = ""                  # multi-line opening tag being collected
     alert_depth = False               # inside a converted GitHub alert
+    alert_head = None                 # out index of the alert's !!! line, while a title may follow
 
     def depth() -> int:
         return sum(1 for f in stack if f.indents)
@@ -303,7 +304,7 @@ def convert(text: str, title: str | None = None) -> str:
             handle(rest)
 
     def handle(raw: str) -> None:
-        nonlocal fence, fence_tab, pending_tag, alert_depth
+        nonlocal fence, fence_tab, pending_tag, alert_depth, alert_head
 
         # ---- inside a code fence: copy verbatim (re-indented) ----
         if fence is not None:
@@ -384,7 +385,16 @@ def convert(text: str, title: str | None = None) -> str:
         ind = " " * (len(line) - len(line.lstrip(" ")))
         if alert_depth is not False:
             if s.startswith(">") and line.startswith(alert_depth):
-                emit(alert_depth + "    " + re.sub(r"^>\s?", "", s))
+                inner = re.sub(r"^>\s?", "", s)
+                if alert_head is not None:
+                    tm = re.fullmatch(r"\*\*([^*]{1,80})\*\*", inner.strip())
+                    if tm:
+                        out[alert_head] = out[alert_head] + ' "' + tm.group(1).replace('"', "'") + '"'
+                        alert_head = None
+                        return
+                    if inner.strip():
+                        alert_head = None
+                emit(alert_depth + "    " + inner)
                 return
             alert_depth = False
         ga = GH_ALERT_RE.match(s)
@@ -392,6 +402,7 @@ def convert(text: str, title: str | None = None) -> str:
             kind = ADMON.get(ga.group(1).lower(), "note")
             out.append("")
             emit(f"{ind}!!! {kind}")
+            alert_head = None if ga.group(2) else len(out) - 1
             out.append("")
             if ga.group(2):
                 emit(ind + "    " + ga.group(2))
