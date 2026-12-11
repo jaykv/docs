@@ -28,6 +28,14 @@
 #               tables are read from the rendered page (see scripts/sync.py)
 #   html_fill_selector  CSS selector of those tables on the rendered page
 #
+#   changelog   where the harness publishes its release notes, for /changelog/
+#               (see scripts/changelogs.py):
+#                 kind: github_releases  repo, tag_re (named group `version`), max_pages
+#                 kind: github_file      repo, path, version_re, release_dates
+#                 kind: mirror           page (a file in mirror/<slug>/), version_re
+#               version_re matches the line that starts a version (named groups
+#               version, date, title, sub); group_re starts a product's section.
+#
 # Pages the official sidebar links to (mirror/<slug>/_nav.json) are mirrored
 # too, when they match `include`, even if llms.txt doesn't list them.
 #
@@ -49,6 +57,11 @@ harnesses:
     nav_root: '#navigation-items'
     nav_mode: tabs
     nav_tab_selector: '.nav-tabs-item'
+    changelog:
+      kind: mirror
+      page: changelog.md
+      version_re: '^\*\*(?P<version>\d+\.\d+\.\d+\S*)\*\*\s*$'
+      date_next_line: true
 
   codex:
     name: Codex
@@ -66,6 +79,11 @@ harnesses:
     nav_start: https://learn.chatgpt.com/docs/agent-approvals-security
     site_base: https://learn.chatgpt.com/docs/
     nav_mode: tabs
+    changelog:
+      kind: github_releases
+      repo: openai/codex
+      tag_re: '^rust-v(?P<version>\d+\.\d+\.\d+)$'
+      max_pages: 25        # most Codex releases are alphas; this reaches back to 0.1
 
   antigravity:
     name: Antigravity
@@ -80,6 +98,14 @@ harnesses:
     nav_start: https://antigravity.google/docs/getting-started
     site_base: https://antigravity.google/docs/
     nav_mode: tabs
+    changelog:
+      kind: mirror
+      page: changelog.md
+      group_re: '^## (?P<group>.+)$'
+      version_re: '^### \[v?(?P<version>[^\]]+)\]\([^)\s]*(?:\s+"View (?:(?P<sub>.+?) extension docs|[^"]*)")?\)'
+      sub_format: '{sub} extension'
+      date_next_line: true
+      title_first_heading: true
 
   opencode:
     name: OpenCode
@@ -94,6 +120,10 @@ harnesses:
     nav_start: https://opencode.ai/docs/
     site_base: https://opencode.ai/docs/
     nav_mode: tabs
+    changelog:
+      kind: github_releases
+      repo: anomalyco/opencode
+      tag_re: '^v(?P<version>\d+\.\d+\.\d+)$'
 
   pi:
     name: Pi
@@ -108,6 +138,12 @@ harnesses:
     nav_start: https://docs.pi.dev/latest
     site_base: https://docs.pi.dev/latest/
     nav_mode: single
+    changelog:
+      kind: github_file
+      repo: earendil-works/pi
+      path: packages/coding-agent/CHANGELOG.md
+      version_re: '^## \[(?P<version>[^\]]+)\](?:\s*-\s*(?P<date>\d{4}-\d{2}-\d{2}))?'
+      skip: ['(?i)^unreleased$']
 
   oh-my-pi:
     name: Oh My Pi
@@ -123,6 +159,10 @@ harnesses:
     site_base: https://omp.sh/docs/
     nav_root: 'nav.docs-sidebar'
     nav_mode: single
+    changelog:
+      kind: github_releases
+      repo: can1357/oh-my-pi
+      tag_re: '^v(?P<version>\d+\.\d+\.\d+)$'
 
   hermes:
     name: Hermes Agent
@@ -139,6 +179,10 @@ harnesses:
     site_base: https://hermesagent.com/docs/
     nav_mode: single
     nav_root: '#nd-sidebar'
+    changelog:
+      kind: github_releases
+      repo: NousResearch/hermes-agent
+      tag_re: '^v(?P<version>\d+\.\d+\.\d+)$'
 
   aider:
     name: Aider
@@ -155,3 +199,9 @@ harnesses:
     theme: aider
     nav_start: https://aider.chat/docs/
     site_base: https://aider.chat/docs/
+    changelog:
+      kind: github_file
+      repo: Aider-AI/aider
+      path: HISTORY.md
+      version_re: '^### Aider v(?P<version>\S+)\s*$'
+      release_dates: true

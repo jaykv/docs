@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelogs · Harness Docs</title>
+<meta name="description" content="Release notes for every AI coding-agent harness mirrored by Harness Docs, with every version one click away.">
+<link rel="stylesheet" href="../_landing/landing.css">
+<link rel="stylesheet" href="_assets/changelog.css">
+</head>
+<body class="cl cl-index">
+{% set h = none %}
+{% include "_top.html" %}
+<main class="cl-wrap">
+  <header class="intro">
+    <h1>Changelogs</h1>
+    <p>Release notes for {{ harnesses|length }} harnesses, each taken from where its makers publish them: GitHub releases, a changelog file, or the official changelog page. Pick a harness to read its notes and jump to any version.</p>
+  </header>
+  <ul class="grid">
+  {% for x in harnesses %}
+    <li class="card h-{{ x.slug }}">
+      <a class="card-main" href="{{ x.slug }}/">
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="name">{{ x.name }}</span>
+        <span class="vendor">Latest {{ x.latest.version }}{% if x.latest.group %} ({{ x.latest.group }}){% endif %}{% if x.latest.date %} · {{ x.latest.date|nice }}{% endif %}</span>
+        <span class="meta">{{ x.count }} versions{% if x.groups %} across {{ x.groups|length }} products{% endif %}</span>
+      </a>
+      <div class="card-foot">
+        <a href="{{ x.slug }}/">Read changelog →</a>
+        <a href="{{ x.source.url }}" target="_blank" rel="noopener" title="From {{ x.source.label }}">Source ↗</a>
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+  <section class="recent">
+    <h2>Latest releases</h2>
+    <ol class="recent-list">
+    {% for r in recent %}
+      <li class="h-{{ r.slug }}">
+        <time datetime="{{ r.date }}">{{ r.date|nice }}</time>
+        <a href="{{ r.href }}"><span class="sw" aria-hidden="true"></span><b>{{ r.name }}</b> {{ r.version }}{% if r.group %} <span class="grp">{{ r.group }}</span>{% endif %}{% if r.title %} <span class="rtitle">{{ r.title }}</span>{% endif %}</a>
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+  <footer class="foot">Unofficial mirror. Each changelog belongs to its harness's makers and links back to where it was published. Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a>.</footer>
+</main>
+</body>
+</html>

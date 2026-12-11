@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ h.name }} changelog{% if page > 1 %} (page {{ page }}){% endif %} · Harness Docs</title>
+<meta name="description" content="Every {{ h.name }} release, from {{ source.label }}.">
+<link rel="stylesheet" href="{{ root }}../_landing/landing.css">
+<link rel="stylesheet" href="{{ root }}_assets/changelog.css">
+<link rel="stylesheet" href="{{ root }}_assets/pyg.css">
+</head>
+<body class="cl cl-harness h-{{ h.slug }}">
+{% include "_top.html" %}
+<div class="cl-layout">
+  <aside class="side" aria-label="Versions">
+    <label class="vfilter"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="vq" type="search" placeholder="Find a version…" autocomplete="off" aria-label="Find a version"></label>
+    <div class="vlist" id="vlist">
+    {% for g in groups %}
+      {% set here_group = g["items"]|selectattr("page", "equalto", page)|list %}
+      <details class="vgroup"{% if here_group or loop.first %} open{% endif %}>
+        <summary>{{ g.name }} <span class="n">{{ g["items"]|length }}</span></summary>
+        <ol>
+        {% for it in g["items"] %}
+          <li><a href="{% if it.page == page %}#{{ it.id }}{% else %}{{ up }}{{ page_dir(it.page) }}#{{ it.id }}{% endif %}" data-id="{{ it.id }}" data-v="{{ it.version }}"{% if it.page == page %} class="on-page"{% endif %}><span class="v">{{ it.version }}</span>{% if it.date %}<span class="d">{{ it.date|nice }}</span>{% endif %}</a></li>
+        {% endfor %}
+        </ol>
+      </details>
+    {% endfor %}
+    </div>
+  </aside>
+  <main class="cl-main">
+    <header class="chead">
+      <h1>{{ h.name }} changelog</h1>
+      <p class="cmeta">{{ h.count }} versions{% if h.groups %} across {{ h.groups|length }} products{% endif %} · latest <a href="{% if page == 1 %}#{{ h.latest_id }}{% else %}{{ up }}#{{ h.latest_id }}{% endif %}">{{ h.latest.version }}</a>{% if h.latest.date %} on {{ h.latest.date|nice }}{% endif %} · from <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.label }} ↗</a></p>
+      <div class="ctools">
+        <label class="jump">Jump to
+          <select id="jump" aria-label="Jump to a version">
+          {% for g in groups %}
+            <optgroup label="{{ g.name }}">
+            {% for it in g["items"] %}
+              <option value="{% if it.page == page %}#{{ it.id }}{% else %}{{ up }}{{ page_dir(it.page) }}#{{ it.id }}{% endif %}">{{ it.version }}{% if it.date %} · {{ it.date|nice }}{% endif %}</option>
+            {% endfor %}
+            </optgroup>
+          {% endfor %}
+          </select>
+        </label>
+        <span class="keys"><kbd>j</kbd> <kbd>k</kbd> older / newer</span>
+        <a class="docs-link" href="{{ root }}../{{ h.slug }}/">{{ h.name }} docs →</a>
+      </div>
+    </header>
+    {% for e in entries %}
+    <article class="ver" id="{{ e.id }}">
+      <header class="vhead">
+        <h2><a href="#{{ e.id }}" class="vlink">{{ e.version }}</a></h2>
+        {% if e.group %}<span class="grp">{{ e.group }}</span>{% endif %}
+        {% if e.date %}<time datetime="{{ e.date }}">{{ e.date|nice }}</time>{% endif %}
+        {% if e.url %}<a class="vsrc" href="{{ e.url }}" target="_blank" rel="noopener">Source ↗</a>{% endif %}
+      </header>
+      {% if e.title %}<p class="vtitle">{{ e.title }}</p>{% endif %}
+      <div class="md">{% if e.html.strip() %}{{ e.html|safe }}{% else %}<p class="empty">No notes were published for this version.</p>{% endif %}</div>
+      <nav class="vnav" aria-label="Neighboring versions">
+        {% if e.newer %}<a class="newer" href="{{ e.newer.href }}" rel="prev">← Newer: {{ e.newer.version }}</a>{% else %}<span></span>{% endif %}
+        {% if e.older %}<a class="older" href="{{ e.older.href }}" rel="next">Older: {{ e.older.version }} →</a>{% endif %}
+      </nav>
+    </article>
+    {% endfor %}
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {% if page > 1 %}<a href="{{ up }}{{ page_dir(page - 1) }}">← Newer versions</a>{% else %}<span></span>{% endif %}
+      <span>Page {{ page }} of {{ pages }}</span>
+      {% if page < pages %}<a href="{{ up }}{{ page_dir(page + 1) }}">Older versions →</a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+    <footer class="foot">Unofficial mirror of {{ h.name }}'s release notes, from <a href="{{ source.url }}">{{ source.label }}</a>; they belong to {{ src.vendor }}. Built {{ built }}.</footer>
+  </main>
+</div>
+<script src="{{ root }}_assets/changelog.js"></script>
+</body>
+</html>

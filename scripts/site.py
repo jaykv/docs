@@ -38,6 +38,7 @@ from build import (  # noqa: E402  (shared helpers)
     split_front_matter,
 )
 from mdx import convert  # noqa: E402
+from changelog_site import build_changelogs  # noqa: E402
 
 DOC_EXT = {".md", ".mdx", ".markdown"}
 
@@ -672,7 +673,8 @@ def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
         cards.append({"slug": b["slug"], "name": s["name"], "vendor": s["vendor"],
                       "pages": b["pages"], "homepage": s["homepage"],
                       "license": s.get("license", ""), "updated": m.get("updated", ""),
-                      "accent": s.get("accent", "#555")})
+                      "accent": s.get("accent", "#555"),
+                      "changelog": (ROOT / "changelogs" / f"{b['slug']}.json").exists()})
     (out / "index.html").write_text(
         env.get_template("index.html").render(cards=cards, built=built_at), encoding="utf-8")
     shutil.copytree(THEMES / "_landing" / "assets", out / "_landing", dirs_exist_ok=True)
@@ -700,6 +702,9 @@ def main() -> int:
             built.append(b)
     if not args.slugs:
         landing(out, built, cfg, built_at)
+    if not args.slugs or "changelog" in args.slugs:
+        n = build_changelogs(out, cfg, built_at, md_renderer, pygments_css({}))
+        print(f"-> changelog: {n} pages")
     print(f"built {len(built)} sites -> {out}")
     return 0
 

@@ -14,6 +14,7 @@
     <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, with search that covers only that harness.</p>
     <div class="actions">
     <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness…" autocomplete="off" aria-label="Find a harness"></label>
+    <a class="dl" href="changelog/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h10M7 9h10M7 14h6M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Changelogs</a>
     <a class="dl" href="harness-docs-site.zip" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the whole site (.zip)</a>
     </div>
   </header>
@@ -27,7 +28,8 @@
         <span class="meta">{{ c.pages }} pages{% if c.updated %} · changed {{ c.updated[:10] }}{% endif %}</span>
       </a>
       <div class="card-foot">
-        <a href="{{ c.slug }}/">Open docs →</a>
+        <a href="{{ c.slug }}/">Docs →</a>
+        {% if c.changelog %}<a href="changelog/{{ c.slug }}/">Changelog</a>{% endif %}
         <a href="{{ c.homepage }}" target="_blank" rel="noopener">Official site ↗</a>
       </div>
     </li>

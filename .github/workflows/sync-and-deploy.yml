@@ -16,10 +16,10 @@ on:
         default: false
   push:
     branches: [main]
-    paths-ignore: ["mirror/**"]
+    paths-ignore: ["mirror/**", "changelogs/**"]
 
 permissions:
-  contents: write     # commit refreshed mirror/
+  contents: write     # commit refreshed mirror/ and changelogs/
   pages: write
   id-token: write
 
@@ -77,16 +77,27 @@ jobs:
           # shellcheck disable=SC2086
           node scripts/navscrape.mjs $(echo "$ONLY" | tr -cd 'a-z0-9- ')
 
+      - name: Collect each harness's changelog
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          SYNC_NO_CACHE: ${{ github.event.inputs.fresh == 'true' && '1' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/changelogs.py $(echo "$ONLY" | tr -cd 'a-z0-9- ') \
+            || echo "::warning::No changelog could be read; the last copies are kept"
+
       - name: Commit changes
         id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A mirror
+          git add -A mirror changelogs
           if git diff --cached --quiet; then
             echo "No upstream changes."
           else
-            changed=$(git diff --cached --name-only | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            changed=$(git diff --cached --name-only \
+              | awk -F/ '$1=="mirror"{print $2} $1=="changelogs"{print "changelogs"}' | sort -u | tr '\n' ' ')
             git commit -m "docs: sync ${changed}" -m "Automated sync $(date -u +%FT%TZ)"
             # main may have moved while syncing; replay our commit on top
             for attempt in 1 2 3; do
@@ -124,7 +135,7 @@ jobs:
         run: |
           for d in out/*/; do
             slug=$(basename "$d")
-            case "$slug" in _*) continue;; esac
+            case "$slug" in _*|changelog) continue;; esac
             npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet
           done
 

@@ -16,8 +16,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system
 .name { font-weight: 650; font-size: 17px; line-height: 1.25; }
 .vendor { color: var(--muted); font-size: 14px; }
 .meta { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
-.card-foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 18px; font-size: 13.5px; }
-.card-foot a { color: var(--fg); text-decoration: none; }
+.card-foot { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 10px 18px; font-size: 13.5px; }
+.card-foot a { color: var(--fg); text-decoration: none; white-space: nowrap; }
 .card-foot a + a { color: var(--muted); }
 .card-foot a:hover { text-decoration: underline; }
 .foot { margin-top: 48px; color: var(--muted); font-size: 13px; }
