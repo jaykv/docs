@@ -130,6 +130,20 @@ async function shoot(url, file, { tokens = false } = {}) {
       const t = await page.evaluate(collectTokens);
       t.status = resp ? resp.status() : null;
       fs.writeFileSync(`${file.replace(/-original$/, '')}-tokens.json`, JSON.stringify(t, null, 2));
+      const dom = await page.evaluate(() => {
+        const grab = (sels) => {
+          for (const s of sels) {
+            const el = document.querySelector(s);
+            if (el) return `<!-- ${s} -->\n` + el.outerHTML.slice(0, 80000);
+          }
+          return '';
+        };
+        return [
+          grab(['header', '.navbar', '#navbar']),
+          grab(['#sidebar', 'aside nav', 'nav.sidebar', '.theme-doc-sidebar-container', '.side-bar', 'aside', 'nav[aria-label*="idebar"]', 'nav']),
+        ].join('\n\n<!-- ===== -->\n\n');
+      });
+      fs.writeFileSync(`${file.replace(/-original$/, '')}-dom.html`, dom);
       const links = await page.evaluate(collectLinks);
       fs.writeFileSync(`${file.replace(/-original$/, '')}-links.json`, JSON.stringify(links, null, 2));
     }
