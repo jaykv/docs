@@ -4,7 +4,7 @@
 Handles:
   * MDX: import/export lines, {/* comments */}
   * Mintlify: <Note> <Tip> <Warning> <Info> <Check> <Callout>, <Steps>/<Step>,
-    <Tabs>/<Tab>, <CodeGroup>, <Accordion>, <Card>/<CardGroup>/<Columns>,
+    <Tabs>/<Tab>, <CodeGroup>, Codex <ContentModeSwitch> (one tab per surface), <Accordion>, <Card>/<CardGroup>/<Columns>,
     <Frame>, <ResponseField>/<ParamField>, fence `theme={null}` and titles
   * Starlight / Docusaurus: :::note[Title] ... :::, <Aside>, <TabItem>,
     <Admonition>
@@ -26,6 +26,11 @@ ADMON = {
 ADMON_TAGS = {"Note", "Info", "Tip", "Warning", "Caution", "Danger", "Check",
               "Callout", "Aside", "Admonition", "Important", "Error"}
 TAB_TAGS = {"Tab", "TabItem"}
+# Codex: <ContentModeSwitch group="codex-surface" ids="app,cli"> shows its
+# content only for those surfaces; we show each as a tab named after them
+SURFACE_TAGS = {"ContentModeSwitch"}
+SURFACE_NAMES = {"app": "App", "web": "Web", "cli": "CLI", "ide": "IDE extension",
+                 "mobile": "Mobile", "cloud": "Cloud"}
 WRAPPERS = {"Tabs", "Steps", "CardGroup", "Columns", "AccordionGroup", "Frame",
             "Expandable", "Fragment", "Panel", "LinkCard", "CardGrid",
             "ResponseExample", "RequestExample", "Update", "Tooltip", "Badge",
@@ -163,8 +168,12 @@ def convert(text: str, title: str | None = None) -> str:
             if selfclose:
                 return
             push(tag, True)
-        elif base in TAB_TAGS:
-            label = a.get("title") or a.get("label") or a.get("value") or "Tab"
+        elif base in TAB_TAGS or base in SURFACE_TAGS:
+            if base in SURFACE_TAGS:
+                ids = [x.strip() for x in (a.get("ids") or a.get("id") or "").split(",") if x.strip()]
+                label = " / ".join(SURFACE_NAMES.get(x, x.title()) for x in ids) or "All"
+            else:
+                label = a.get("title") or a.get("label") or a.get("value") or "Tab"
             out.append("")
             emit(f"=== {q(label)}")
             out.append("")

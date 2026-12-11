@@ -10,6 +10,14 @@
 //   2. find header tabs (links in the header that lead into the docs), visit
 //      each and read its sidebar the same way
 // A harness that fails keeps its previous _nav.json.
+//
+// Cache: _nav.json records `pages_key`, a hash of the mirrored page list. A
+// harness whose page list is unchanged and whose sidebar was read less than
+// NAV_MAX_AGE_DAYS (default 7) ago is not opened at all. A re-read that finds
+// the same sidebar leaves _nav.json untouched until it is that old, so an
+// unchanged site makes no commit. Slugs named on the command line, or
+// NAV_FORCE=1, are always read.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -19,12 +27,23 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const cfg = YAML.parse(fs.readFileSync(path.join(ROOT, 'sources.yaml'), 'utf8')).harnesses;
 const only = process.argv.slice(2);
 
-const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
-const ctx = await browser.newContext({
-  viewport: { width: 1440, height: 1000 },
-  userAgent:
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36',
-});
+const MAX_AGE_MS = Number(process.env.NAV_MAX_AGE_DAYS || 7) * 86400e3;
+const FORCE = !['', '0', 'false'].includes(process.env.NAV_FORCE || '');
+
+// the browser starts only when some harness needs reading
+let browser = null;
+let ctx = null;
+async function context() {
+  if (!ctx) {
+    browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
+    ctx = await browser.newContext({
+      viewport: { width: 1440, height: 1000 },
+      userAgent:
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36',
+    });
+  }
+  return ctx;
+}
 
 async function open(page, url) {
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() =>
@@ -308,13 +327,31 @@ function mergeTrees(a, b) {
   }
   return out;
 }
+function readNav(slug) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'mirror', slug, '_nav.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 for (const [slug, src] of Object.entries(cfg)) {
   if (only.length && !only.includes(slug)) continue;
   if (src.enabled === false || !src.nav_start) continue;
-  const page = await ctx.newPage();
+  let pages = [];
+  try { pages = mirroredUrls(slug, src); } catch (e) { console.log(`!   ${slug}: unreadable manifest (${e})`); }
+  const pagesKey = crypto.createHash('sha256')
+    .update(JSON.stringify([src.nav_start, src.nav_root || '', src.nav_mode || '', src.nav_tab_selector || '', ...pages.map(normUrl).sort()]))
+    .digest('hex').slice(0, 16);
+  const prev = readNav(slug);
+  const age = prev && prev.scraped ? Date.now() - Date.parse(prev.scraped) : Infinity;
+  if (prev && prev.pages_key === pagesKey && age < MAX_AGE_MS && !FORCE && !only.length) {
+    console.log(`ok  ${slug}: cached (page list unchanged, read ${Math.round(age / 3600e3)}h ago)`);
+    continue;
+  }
+  const page = await (await context()).newPage();
   const t0 = Date.now();
   try {
-    const pages = mirroredUrls(slug, src);
     const covered = new Set();
     const tabs = [];
     let tabRow = [];
@@ -363,10 +400,16 @@ for (const [slug, src] of Object.entries(cfg)) {
     });
     // a single sidebar keeps the harness name as its tab title
     if (tabs.length === 1) tabs[0].title = src.name;
-    const result = { slug, start: src.nav_start, scraped: new Date().toISOString(),
+    const result = { slug, start: src.nav_start, scraped: new Date().toISOString(), pages_key: pagesKey,
       tabs: tabs.map(({ key, hsig, ...t }) => t) };
     const total = result.tabs.reduce((n, t) => n + count(t.items), 0);
     if (total < 3) throw new Error(`only ${total} links found`);
+    const same = prev && prev.pages_key === pagesKey && prev.start === result.start &&
+      JSON.stringify(prev.tabs) === JSON.stringify(result.tabs);
+    if (same && age < MAX_AGE_MS) {
+      console.log(`ok  ${slug}: sidebar unchanged (${Math.round((Date.now() - t0) / 1000)}s)`);
+      continue;
+    }
     const dir = path.join(ROOT, 'mirror', slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, '_nav.json'), JSON.stringify(result, null, 1) + '\n');
@@ -378,5 +421,5 @@ for (const [slug, src] of Object.entries(cfg)) {
     await page.close();
   }
 }
-await browser.close();
+if (browser) await browser.close();
 process.exit(0);

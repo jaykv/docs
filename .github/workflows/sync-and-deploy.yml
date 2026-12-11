@@ -9,6 +9,11 @@ on:
         description: "Space-separated harness slugs to sync (blank = all)"
         required: false
         default: ""
+      fresh:
+        description: "Ignore the caches: fetch every page and re-read every sidebar"
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths-ignore: ["mirror/**"]
@@ -47,9 +52,19 @@ jobs:
       - name: Install Playwright (uses the runner's Chrome)
         run: npm i --no-save playwright@latest yaml@2
 
+      # ETag / Last-Modified from the last sync, so unchanged pages come back
+      # as 304s. Kept out of the repo so they can't cause commits.
+      - name: Restore the HTTP cache
+        uses: actions/cache@v4
+        with:
+          path: .sync-cache
+          key: sync-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sync-cache-
+
       - name: Sync upstream docs
         env:
           ONLY: ${{ github.event.inputs.only }}
+          SYNC_NO_CACHE: ${{ github.event.inputs.fresh == 'true' && '1' || '' }}
         run: |
           # shellcheck disable=SC2086
           python scripts/sync.py $(echo "$ONLY" | tr -cd 'a-z0-9- ')
@@ -57,6 +72,7 @@ jobs:
       - name: Copy each official sidebar
         env:
           ONLY: ${{ github.event.inputs.only }}
+          NAV_FORCE: ${{ github.event.inputs.fresh == 'true' && '1' || '' }}
         run: |
           # shellcheck disable=SC2086
           node scripts/navscrape.mjs $(echo "$ONLY" | tr -cd 'a-z0-9- ')

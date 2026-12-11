@@ -286,6 +286,14 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
 
     files = manifest["files"]
     by_path = {f["path"]: f for f in files}
+    # tables a page's Markdown leaves out, read from the rendered page by sync.py
+    fills = {}
+    if (mdir / "_fills.json").exists():
+        fills = json.loads((mdir / "_fills.json").read_text())
+    fill_re = None
+    if src.get("html_fill"):
+        alt = "|".join(re.escape(n) for n in src["html_fill"])
+        fill_re = re.compile(rf"<(?:{alt})\b[^<]*?/>", re.S)
     doc_paths = sorted(
         p.relative_to(mdir).as_posix() for p in mdir.rglob("*")
         if p.is_file() and p.suffix.lower() in DOC_EXT and not p.name.startswith("_")
@@ -340,6 +348,10 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None
         raw = texts[rel]
         title = titles[rel]
         fm, _, _ = split_front_matter(raw)
+        if fill_re and rel in fills:
+            tables = iter(fills[rel]["tables"])
+            if len(fill_re.findall(raw)) == len(fills[rel]["tables"]):
+                raw = fill_re.sub(lambda m: "\n\n" + next(tables) + "\n\n", raw)
         body = convert(raw, title=None)
         if src["type"] == "llms":
             body = make_rewriter(info.get("url", ""), rel, url_map)(body)

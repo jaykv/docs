@@ -17,6 +17,8 @@ CASES = [
     ("```python theme={null}\nx\n```\n", "```python\nx\n```"),
     ("import X from './x';\n\n# T\n", "# T"),
     ("```md\n<Note>\nkeep\n</Note>\n```\n", "```md\n<Note>\nkeep\n</Note>\n```"),
+    ('<ContentModeSwitch group="codex-surface" ids="app,cli">\n\nHi\n\n</ContentModeSwitch>\n',
+     '=== "App / CLI"\n\n    Hi'),
 ]
 
 

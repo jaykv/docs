@@ -9,6 +9,20 @@ render-ready copy.
 A source that fails (network, upstream moved, 0 pages) keeps its previous
 mirror, so one broken upstream never empties the site.
 
+Caching: the previous run's _manifest.json (committed) says where each page
+was found and its sha256; .sync-cache/validators.json (kept between runs by
+actions/cache, never committed, so it can't cause commits) holds the ETag /
+Last-Modified each server last sent.
+  * llms pages: each page is asked for at the URL that worked last time, with
+    If-None-Match / If-Modified-Since when we have them; a 304 reuses the bytes
+    already in mirror/. A page is never probed again for its Markdown twin
+    once one is known.
+  * git sources: `git ls-remote` first; an unchanged commit keeps the mirror
+    as it is, with no clone.
+  * html_fill pages (see below) are the exception: their data is not in the
+    Markdown, so their rendered HTML is read every time.
+SYNC_NO_CACHE=1 ignores all of this and fetches everything.
+
 Usage:
     python scripts/sync.py              # all enabled sources
     python scripts/sync.py pi codex     # only these slugs
@@ -41,6 +55,22 @@ ASSET_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
 UA = "harness-docs-mirror/1.0 (+https://github.com/)"
 WORKERS = int(os.environ.get("SYNC_WORKERS", "8"))
 MAX_PAGES = int(os.environ.get("SYNC_MAX_PAGES", "2000"))
+NO_CACHE = os.environ.get("SYNC_NO_CACHE", "") not in ("", "0", "false")
+CACHE_DIR = Path(os.environ.get("SYNC_CACHE_DIR", ROOT / ".sync-cache"))
+VALIDATORS_FILE = CACHE_DIR / "validators.json"
+
+
+def load_validators() -> dict:
+    if NO_CACHE or not VALIDATORS_FILE.exists():
+        return {}
+    try:
+        return json.loads(VALIDATORS_FILE.read_text())
+    except ValueError:
+        return {}
+
+
+VALIDATORS: dict[str, dict] = load_validators()   # source URL -> etag / last_modified / sha256
+NEW_VALIDATORS: dict[str, dict] = {}
 
 session = requests.Session()
 session.headers["User-Agent"] = UA
@@ -127,10 +157,10 @@ def looks_like_markdown(resp: requests.Response) -> bool:
     return any(t in ctype for t in ("markdown", "text/plain", "octet-stream")) or not ctype
 
 
-def get(url: str, tries: int = 3) -> requests.Response | None:
+def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Response | None:
     for i in range(tries):
         try:
-            r = session.get(url, timeout=30)
+            r = session.get(url, timeout=30, headers=headers)
             if r.status_code in (429, 502, 503, 504):
                 time.sleep(2 * (i + 1))
                 continue
@@ -193,22 +223,191 @@ def html_to_markdown(html: str, url: str) -> str:
     return f"<!-- converted from HTML: {url} -->\n\n{md}"
 
 
+def validators(r: requests.Response) -> dict:
+    out = {}
+    if r.headers.get("etag"):
+        out["etag"] = r.headers["etag"]
+    if r.headers.get("last-modified"):
+        out["last_modified"] = r.headers["last-modified"]
+    return out
+
+
 def fetch_page(page: dict) -> dict:
     url = page["url"]
+    prev = page.get("prev")   # this page's entry in the last manifest, if any
+    old = page.get("old_file")
+    if prev and prev.get("source") and not NO_CACHE:
+        # ask where it worked last time, conditionally when we can
+        hdrs = {}
+        known = VALIDATORS.get(prev["source"], {})
+        if old is not None and old.exists() and known.get("sha256") == prev.get("sha256"):
+            if known.get("etag"):
+                hdrs["If-None-Match"] = known["etag"]
+            if known.get("last_modified"):
+                hdrs["If-Modified-Since"] = known["last_modified"]
+        r = get(prev["source"], headers=hdrs or None)
+        if r is not None and r.status_code == 304 and hdrs:
+            return {**page, "data": old.read_bytes(), "fetched": prev["source"],
+                    "html": prev.get("converted_from_html", False), "cache": "hit",
+                    "validators": {k: known[k] for k in ("etag", "last_modified") if known.get(k)}}
+        if r is not None and r.status_code == 200 and r.content:
+            if not prev.get("converted_from_html") and looks_like_markdown(r):
+                return {**page, "data": r.content, "fetched": prev["source"], "html": False,
+                        "cache": "miss", "validators": validators(r)}
+            if prev.get("converted_from_html") and not looks_like_markdown(r):
+                md = html_to_markdown(r.text, prev["source"])
+                return {**page, "data": md.encode(), "fetched": prev["source"], "html": True,
+                        "cache": "miss", "validators": validators(r)}
+        # moved or changed kind: look for it from scratch below
     for cand in md_candidates(url):
         r = get(cand)
         if r is not None and looks_like_markdown(r):
-            return {**page, "data": r.content, "fetched": cand, "html": False}
+            return {**page, "data": r.content, "fetched": cand, "html": False,
+                    "cache": "new", "validators": validators(r)}
     r = get(url)
     if r is not None and r.status_code == 200 and r.text.strip():
         if looks_like_markdown(r):
-            return {**page, "data": r.content, "fetched": url, "html": False}
+            return {**page, "data": r.content, "fetched": url, "html": False,
+                    "cache": "new", "validators": validators(r)}
         md = html_to_markdown(r.text, url)
-        return {**page, "data": md.encode(), "fetched": url, "html": True}
+        return {**page, "data": md.encode(), "fetched": url, "html": True,
+                "cache": "new", "validators": validators(r)}
     return {**page, "data": None, "fetched": None, "html": False}
 
 
-def sync_llms(slug: str, src: dict, out: Path) -> dict:
+# --------------------------------------------------------------------------
+# html_fill: some sites' Markdown twins leave a component's data out, e.g.
+# Codex's `<ConfigTable options={globalFlagOptions} />` (the CLI flag tables).
+# For pages that use one of the listed components we read the rendered page,
+# take the tables matching `html_fill_selector` in order, and store them as
+# Markdown in mirror/<slug>/_fills.json; the site build puts table i in place
+# of the i-th component. The Markdown file itself stays byte-for-byte.
+# --------------------------------------------------------------------------
+
+def component_re(names: list[str]) -> re.Pattern:
+    alt = "|".join(re.escape(n) for n in names)
+    return re.compile(rf"<(?:{alt})\b[^<]*?/>", re.S)
+
+
+def cell_md(cell) -> str:
+    from markdownify import markdownify
+
+    for br in cell.select("br"):
+        br.replace_with(" ")
+    md = markdownify(str(cell), heading_style="ATX", bullets="-", strip=["th", "td"])
+    md = re.sub(r"\s+", " ", md).strip()
+    # pipes split cells, except inside `code` (the tables extension skips those)
+    parts = re.split(r"(`+[^`]*`+)", md)
+    return "".join(x if i % 2 else x.replace("|", "\\|") for i, x in enumerate(parts))
+
+
+def html_tables(url: str, selector: str) -> list[str] | None:
+    """Tables matching `selector` on the rendered page, as pipe tables.
+    None when the page can't be read."""
+    r = get(url)
+    if r is None or r.status_code != 200:
+        return None
+    return tables_from_html(r.text, selector, url)
+
+
+def tables_from_html(text: str, selector: str, base: str = "") -> list[str]:
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(text, "lxml")
+    out = []
+    for t in soup.select(selector):
+        for a in t.select("a[href]"):   # absolute, so the site build can map them
+            a["href"] = urljoin(base, a["href"]) if base else a["href"]
+        rows = []
+        for tr in t.select("tr"):
+            cells = [cell_md(c) for c in tr.find_all(["th", "td"], recursive=False)]
+            if cells:
+                rows.append(cells)
+        if not rows:
+            continue
+        width = max(len(r_) for r_ in rows)
+        rows = [r_ + [""] * (width - len(r_)) for r_ in rows]
+        lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
+        lines += ["| " + " | ".join(r_) + " |" for r_ in rows[1:]]
+        out.append("\n".join(lines))
+    return out
+
+
+def html_fills(src: dict, files: list[dict], out: Path, old_fills: dict) -> dict:
+    """The component's data lives in the page's scripts, not in its Markdown,
+    so it can change while the Markdown doesn't: these pages' HTML is read on
+    every sync. Only pages that use a listed component are fetched."""
+    names = src.get("html_fill") or []
+    if not names:
+        return {}
+    pat = component_re(names)
+    sel = src.get("html_fill_selector", "table")
+    todo = []
+    for f in files:
+        text = (out / f["path"]).read_text(encoding="utf-8", errors="replace")
+        n = len(pat.findall(text))
+        if n:
+            todo.append((f, n))
+
+    def page_url(f: dict) -> str:
+        return re.sub(r"\.md(?=$|\?)", "", f["url"])
+
+    def work(item):
+        f, n = item
+        return f, n, html_tables(page_url(f), sel)
+
+    fills = {}
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        for f, n, tables in pool.map(work, todo):
+            if tables is not None and len(tables) == n:
+                fills[f["path"]] = {"tables": tables}
+                continue
+            got = "unreadable" if tables is None else f"{len(tables)} rendered table(s)"
+            if f["path"] in old_fills and len(old_fills[f["path"]].get("tables", [])) == n:
+                fills[f["path"]] = old_fills[f["path"]]
+                log(f"   ! {f['path']}: {n} component(s), {got}; keeping the previous tables")
+            else:
+                log(f"   ! {f['path']}: {n} component(s), {got}; not filled")
+    if todo:
+        log(f"   html_fill: {len(fills)}/{len(todo)} page(s) filled")
+    return fills
+
+
+def nav_extras(dest: Path, listed: set[str]) -> list[dict]:
+    """Pages the official sidebar links to that llms.txt leaves out."""
+    navp = dest / "_nav.json"
+    if not navp.exists():
+        return []
+    try:
+        nav = json.loads(navp.read_text())
+    except ValueError:
+        return []
+    out, seen = [], set(listed)
+
+    def walk(items, trail):
+        for it in items:
+            href = it.get("href")
+            if href:
+                key = norm(href)
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"title": it.get("title") or "", "url": href.split("#", 1)[0],
+                                "section": trail})
+            if it.get("children"):
+                walk(it["children"], trail + [it.get("title") or ""])
+
+    for tab in nav.get("tabs", []):
+        walk(tab.get("items", []), [tab.get("title") or ""])
+    return out
+
+
+def norm(u: str) -> str:
+    u = u.split("#", 1)[0].split("?", 1)[0]
+    u = re.sub(r"\.(md|mdx|html?)$", "", u)
+    return u.rstrip("/")
+
+
+def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     r = get(src["index"])
     if r is None or r.status_code != 200:
         raise RuntimeError(f"cannot read {src['index']}")
@@ -216,33 +415,49 @@ def sync_llms(slug: str, src: dict, out: Path) -> dict:
     pages = parse_llms(r.text, src["index"])
     inc = src.get("include") or []
     exc = [re.compile(p) for p in src.get("exclude") or []]
-    pages = [
-        p for p in pages
-        if (not inc or any(p["url"].startswith(i) for i in inc))
-        and not any(e.search(p["url"]) for e in exc)
-    ][:MAX_PAGES]
+
+    def wanted(url: str) -> bool:
+        return ((not inc or any(url.startswith(i) or url + "/" == i for i in inc))
+                and not any(e.search(url) for e in exc))
+
+    pages = [p for p in pages if wanted(p["url"])]
     if not pages:
         raise RuntimeError("llms.txt listed no matching pages")
+    # pages in the official sidebar that llms.txt doesn't list
+    extras = [p for p in nav_extras(dest, {norm(p["url"]) for p in pages}) if wanted(p["url"])]
+    if extras:
+        log(f"   + {len(extras)} page(s) from the official sidebar not in llms.txt")
+    pages = (pages + extras)[:MAX_PAGES]
+    prev_by_url = {f["url"]: f for f in prev.get("files", [])} if prev.get("type") == "llms" else {}
 
     strip = src.get("strip", "")
     used: dict[str, str] = {}
     for p in pages:
-        path = url_to_path(p["url"], strip)
+        if strip and p["url"] + "/" == strip:
+            path = "index.md"
+        else:
+            path = url_to_path(p["url"], strip)
         if path in used and used[path] != p["url"]:
             stem = path[:-3]
             path = f"{stem}--{hashlib.md5(p['url'].encode()).hexdigest()[:6]}.md"
         used[path] = p["url"]
         p["path"] = path
+        old = prev_by_url.get(p["url"])
+        if old:
+            p["prev"] = old
+            p["old_file"] = dest / old["path"]
 
     files, failed = [], []
+    counts = {"hit": 0, "miss": 0, "new": 0}
     with cf.ThreadPoolExecutor(WORKERS) as pool:
         for res in pool.map(fetch_page, pages):
             if res["data"] is None:
                 failed.append(res["url"])
                 continue
-            dest = out / res["path"]
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(res["data"])
+            counts[res["cache"]] += 1
+            target = out / res["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(res["data"])
             files.append({
                 "path": res["path"],
                 "title": res["title"],
@@ -252,11 +467,24 @@ def sync_llms(slug: str, src: dict, out: Path) -> dict:
                 "converted_from_html": res["html"],
                 "sha256": sha256(res["data"]),
             })
+            if res["validators"]:
+                NEW_VALIDATORS[res["fetched"]] = {**res["validators"], "sha256": sha256(res["data"])}
     if not files:
         raise RuntimeError("no page could be downloaded")
     for u in failed:
         log(f"   ! could not fetch {u}")
-    return {"files": files, "failed": failed}
+    log(f"   cache: {counts['hit']} unchanged (304), {counts['miss']} re-read, {counts['new']} looked up")
+    result = {"files": files, "failed": failed}
+    old_fills = {}
+    if (dest / "_fills.json").exists():
+        try:
+            old_fills = json.loads((dest / "_fills.json").read_text())
+        except ValueError:
+            pass
+    fills = html_fills(src, files, out, old_fills)
+    if fills:
+        (out / "_fills.json").write_text(json.dumps(fills, indent=1, sort_keys=True) + "\n")
+    return result
 
 
 # --------------------------------------------------------------------------
@@ -270,9 +498,22 @@ def run(cmd: list[str], cwd: Path | None = None) -> str:
     return p.stdout.strip()
 
 
-def sync_git(slug: str, src: dict, out: Path) -> dict:
+def remote_commit(url: str, ref: str) -> str | None:
+    try:
+        out = run(["git", "ls-remote", url, f"refs/heads/{ref}", f"refs/tags/{ref}", ref])
+    except RuntimeError:
+        return None
+    line = out.splitlines()[0] if out else ""
+    return line.split()[0] if line else None
+
+
+def git_url(src: dict) -> str:
+    return f"{os.environ.get('SYNC_GIT_BASE', 'https://github.com')}/{src['repo']}.git"
+
+
+def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     repo, ref, path = src["repo"], src.get("ref", "main"), src["path"].strip("/")
-    url = f"{os.environ.get('SYNC_GIT_BASE', 'https://github.com')}/{repo}.git"
+    url = git_url(src)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp) / "repo"
         run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none",
@@ -324,12 +565,25 @@ def content_hash(files: list[dict]) -> str:
 def sync_one(slug: str, src: dict) -> bool:
     log(f"-> {slug} ({src['type']})")
     dest = MIRROR / slug
+    prev = {}
+    if (dest / "_manifest.json").exists():
+        try:
+            prev = json.loads((dest / "_manifest.json").read_text())
+        except ValueError:
+            prev = {}
+    if src["type"] == "git" and not NO_CACHE and prev.get("type") == "git" and prev.get("commit") \
+            and prev.get("source") == f"https://github.com/{src.get('repo')}" \
+            and prev.get("path") == src["path"].strip("/"):
+        head = remote_commit(git_url(src), src.get("ref", "main"))
+        if head and head == prev["commit"]:
+            log(f"   ok {slug}: unchanged at {head[:7]} (cached, no clone)")
+            return True
     tmp = Path(tempfile.mkdtemp(prefix=f"{slug}-", dir=MIRROR))
     try:
         if src["type"] == "llms":
-            result = sync_llms(slug, src, tmp)
+            result = sync_llms(slug, src, tmp, dest, prev)
         elif src["type"] == "git":
-            result = sync_git(slug, src, tmp)
+            result = sync_git(slug, src, tmp, dest, prev)
         else:
             raise RuntimeError(f"unknown type {src['type']}")
     except Exception as e:  # keep previous mirror
@@ -350,6 +604,7 @@ def sync_one(slug: str, src: dict) -> bool:
         "type": src["type"],
         "source": src.get("index") or f"https://github.com/{src.get('repo')}",
         "commit": result.get("commit"),
+        **({"path": src["path"].strip("/")} if src["type"] == "git" else {}),
         "updated": updated,
         "content_hash": chash,
         "pages": len(result["files"]),
@@ -357,6 +612,9 @@ def sync_one(slug: str, src: dict) -> bool:
         "files": result["files"],
     }
     (tmp / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    # the sidebar copy is written by navscrape.mjs, not by us: keep it
+    if (dest / "_nav.json").exists():
+        shutil.copy2(dest / "_nav.json", tmp / "_nav.json")
     shutil.rmtree(dest, ignore_errors=True)
     tmp.rename(dest)
     log(f"   ok {slug}: {manifest['pages']} pages"
@@ -373,6 +631,9 @@ def main(argv: list[str]) -> int:
         return 2
     MIRROR.mkdir(exist_ok=True)
     ok = [sync_one(slug, cfg[slug]) for slug in wanted]
+    # keep what other slugs had (a partial run), replace what this run saw
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    VALIDATORS_FILE.write_text(json.dumps({**VALIDATORS, **NEW_VALIDATORS}, indent=0, sort_keys=True) + "\n")
     # remove mirrors of harnesses deleted from sources.yaml
     for d in MIRROR.iterdir():
         if d.is_dir() and d.name not in cfg and not d.name.startswith("."):
