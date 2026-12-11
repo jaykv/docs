@@ -200,61 +200,6 @@
    "bytes": 20864,
    "type": "image/webp"
   },
-  "https://learn.chatgpt.com/images/codex/icons/app-branch.svg": {
-   "file": "_media/bd90a22f97451175db26.svg",
-   "bytes": 771,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/app-diff-unified.svg": {
-   "file": "_media/8a34a42cb45d2d940dc5.svg",
-   "bytes": 571,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/app-lightning-bolt-outline.svg": {
-   "file": "_media/d55c40fc6446bc59a09d.svg",
-   "bytes": 601,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/app-mic.svg": {
-   "file": "_media/7e2b810ce2834403baff.svg",
-   "bytes": 1347,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/app-search.svg": {
-   "file": "_media/0126f8e5e35ffb765321.svg",
-   "bytes": 768,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/app-settings-cog.svg": {
-   "file": "_media/26ba789e33c711e0e5dd.svg",
-   "bytes": 2745,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/arrow-up.svg": {
-   "file": "_media/bcdf331105f0590e0024.svg",
-   "bytes": 696,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/chevron.svg": {
-   "file": "_media/2ce8f4a02dc2ce7aeaf3.svg",
-   "bytes": 554,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/folder.svg": {
-   "file": "_media/2a548099c9fb8552be0f.svg",
-   "bytes": 2973,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/plus.svg": {
-   "file": "_media/c84770fb2a31b00b89de.svg",
-   "bytes": 594,
-   "type": "image/svg+xml"
-  },
-  "https://learn.chatgpt.com/images/codex/icons/terminal.svg": {
-   "file": "_media/776a03dec3bb79198ce8.svg",
-   "bytes": 2886,
-   "type": "image/svg+xml"
-  },
   "https://player.vimeo.com/api/player.js": {
    "file": "_media/0ddeb186126302dc83da.js",
    "bytes": 24420,

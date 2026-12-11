@@ -8,13 +8,9 @@ Anyone in a Slack channel can tag Claude into a problem and hand it work: reprod
 
 # platform-eng38 members
 
-D
-
 Dana2:14 PM
 
 checkout has felt slow all morning — anyone else seeing it?
-
-L
 
 Leo2:15 PM
 

@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://code.claude.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T02:48:46+00:00",
-  "content_hash": "c5c211731d3b6f86d9a13108847e2e06addffdcf7361d0f539ed1c8da6e3cce6",
+  "updated": "2026-12-11T05:42:16+00:00",
+  "content_hash": "ede796fd0e76f5336457d61ce002a29d44ffc7f0c554eab44ddda6225d23c220",
   "pages": 223,
   "failed": [],
   "files": [
@@ -279,7 +279,8 @@
       ],
       "source": "https://code.claude.com/docs/en/claude-tag.md",
       "converted_from_html": true,
-      "sha256": "7f3acdf708655cfa0b1e5f543e4b64492d99f0e4f6efa73e77b2e4d247a4c7aa"
+      "converter": 2,
+      "sha256": "e0f6aaad189b7c7b653bf3fc34ba8d2c3e0c3b92e4797f1befc6f2b676727140"
     },
     {
       "path": "web-quickstart.md",
