@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-labelledby="s-title s-desc">
+  <title id="s-title">01 Single thread</title>
+  <desc id="s-desc">One assistant using one model inside one conversation moves step by step from your prompt through read, plan, edit, and check to done.</desc>
+  <defs>
+    <clipPath id="s-clip">
+      <rect x="1.5" y="1.5" width="1197" height="307" rx="19"/>
+    </clipPath>
+    <radialGradient id="s-glow" cx="46%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s-shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feOffset in="blur" dx="0" dy="2" result="offset"/>
+      <feComponentTransfer in="offset" result="alpha">
+        <feFuncA type="linear" slope="0.24"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="alpha"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="s-arr-blue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 1.2, 8 4.5, 0 7.8" fill="#60A5FA"/>
+    </marker>
+    <marker id="s-arr-green" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 1.2, 8 4.5, 0 7.8" fill="#34D399"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      .s-font { font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    ]]></style>
+  </defs>
+
+  <!-- Outer studio frame -->
+  <rect x="1" y="1" width="1198" height="308" rx="20" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <g clip-path="url(#s-clip)">
+    <rect x="1.5" y="1.5" width="1197" height="307" fill="url(#s-glow)"/>
+  </g>
+
+  <!-- Top bar -->
+  <rect x="40" y="21" width="38" height="28" rx="8" fill="#60A5FA" fill-opacity="0.14" stroke="#60A5FA" stroke-opacity="0.40" stroke-width="1"/>
+  <text x="59" y="40" text-anchor="middle" class="s-font" font-size="13" font-weight="700" fill="#93C5FD">01</text>
+  <text x="90" y="42" class="s-font" font-size="21" font-weight="700" fill="#F0F6FC">Single thread</text>
+
+  <rect x="948" y="20" width="212" height="30" rx="15" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="1054" y="40" text-anchor="middle" class="s-font" font-size="13" font-weight="500" fill="#9BA7B4">1 assistant · 1 model</text>
+
+  <line x1="40" y1="67" x2="1160" y2="67" stroke="#30363D" stroke-opacity="0.65" stroke-width="1"/>
+
+  <!-- Shared conversation container -->
+  <rect x="40" y="90" width="1120" height="160" rx="16" fill="#161B22" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.25"/>
+  <circle cx="64" cy="116" r="4" fill="#60A5FA"/>
+  <text x="77" y="121" class="s-font" font-size="13.5" font-weight="600" fill="#93C5FD">One conversation</text>
+
+  <!-- Step 1: Your prompt -->
+  <g filter="url(#s-shadow)">
+    <rect x="72" y="142" width="166" height="82" rx="13" fill="#1C2333" stroke="#30363D" stroke-width="1.25"/>
+    <text x="155" y="178" text-anchor="middle" class="s-font" font-size="16" font-weight="600" fill="#F0F6FC">Your prompt</text>
+    <text x="155" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#9BA7B4">Ask or steer</text>
+  </g>
+
+  <line x1="244" y1="183" x2="278" y2="183" stroke="#60A5FA" stroke-width="2" marker-end="url(#s-arr-blue)"/>
+
+  <!-- Step 2: Read -->
+  <g filter="url(#s-shadow)">
+    <rect x="284" y="142" width="131" height="82" rx="13" fill="#1C2333" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="316" y="142.5" width="67" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.80"/>
+    <text x="349.5" y="178" text-anchor="middle" class="s-font" font-size="16" font-weight="600" fill="#F0F6FC">Read</text>
+    <text x="349.5" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#9BA7B4">Look at files</text>
+  </g>
+
+  <line x1="421" y1="183" x2="455" y2="183" stroke="#60A5FA" stroke-width="2" marker-end="url(#s-arr-blue)"/>
+
+  <!-- Step 3: Plan -->
+  <g filter="url(#s-shadow)">
+    <rect x="461" y="142" width="131" height="82" rx="13" fill="#1C2333" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="493" y="142.5" width="67" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.80"/>
+    <text x="526.5" y="178" text-anchor="middle" class="s-font" font-size="16" font-weight="600" fill="#F0F6FC">Plan</text>
+    <text x="526.5" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#9BA7B4">Choose steps</text>
+  </g>
+
+  <line x1="598" y1="183" x2="632" y2="183" stroke="#60A5FA" stroke-width="2" marker-end="url(#s-arr-blue)"/>
+
+  <!-- Step 4: Edit -->
+  <g filter="url(#s-shadow)">
+    <rect x="638" y="142" width="131" height="82" rx="13" fill="#1C2333" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="670" y="142.5" width="67" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.80"/>
+    <text x="703.5" y="178" text-anchor="middle" class="s-font" font-size="16" font-weight="600" fill="#F0F6FC">Edit</text>
+    <text x="703.5" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#9BA7B4">Make updates</text>
+  </g>
+
+  <line x1="775" y1="183" x2="809" y2="183" stroke="#60A5FA" stroke-width="2" marker-end="url(#s-arr-blue)"/>
+
+  <!-- Step 5: Check -->
+  <g filter="url(#s-shadow)">
+    <rect x="815" y="142" width="131" height="82" rx="13" fill="#1C2333" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="1.25"/>
+    <rect x="847" y="142.5" width="67" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.80"/>
+    <text x="880.5" y="178" text-anchor="middle" class="s-font" font-size="16" font-weight="600" fill="#F0F6FC">Check</text>
+    <text x="880.5" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#9BA7B4">Test the work</text>
+  </g>
+
+  <line x1="952" y1="183" x2="982" y2="183" stroke="#34D399" stroke-width="2" marker-end="url(#s-arr-green)"/>
+
+  <!-- Step 6: Done -->
+  <g filter="url(#s-shadow)">
+    <rect x="988" y="142" width="140" height="82" rx="13" fill="#1C2333" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.4"/>
+    <rect x="988" y="142" width="140" height="82" rx="13" fill="#34D399" fill-opacity="0.10"/>
+    <polyline points="1029 173, 1033.5 177.5, 1042 168" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1049" y="178" class="s-font" font-size="16" font-weight="700" fill="#F0F6FC">Done</text>
+    <text x="1058" y="201" text-anchor="middle" class="s-font" font-size="13" fill="#A7F3D0">Ready to review</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="600" y="285" text-anchor="middle" class="s-font" font-size="14" fill="#9BA7B4">Best starting point: fast, simple, and easy to steer.</text>
+</svg>

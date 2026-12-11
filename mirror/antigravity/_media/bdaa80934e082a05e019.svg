@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="em-title em-desc">
+  <title id="em-title">Ways to extend Antigravity</title>
+  <desc id="em-desc">Simplified five-layer stack ordered from simpler at the top to more power at the bottom: Built-in tools (Included) sits above an optional Plugin bundle frame wrapping the four layers a plugin can package: Skills (Saved instructions, loaded automatically or via /skill-name), External connections via MCP (On demand), Interactive panels via MCP Apps (App screen), and Background helpers via Sidecars (Runs on its own, local plugins, off until enabled). A bottom strip notes companion Rules, Hooks, and Custom agents that can also be bundled in plugins.</desc>
+
+  <defs>
+    <clipPath id="em-frame-clip">
+      <rect x="1" y="1" width="1198" height="578" rx="20" ry="20"/>
+    </clipPath>
+    <clipPath id="em-row1-clip">
+      <rect x="194" y="96" width="932" height="56" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="em-row2-clip">
+      <rect x="194" y="216" width="932" height="56" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="em-row3-clip">
+      <rect x="194" y="284" width="932" height="56" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="em-row4-clip">
+      <rect x="194" y="352" width="932" height="56" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="em-row5-clip">
+      <rect x="194" y="420" width="932" height="56" rx="12" ry="12"/>
+    </clipPath>
+
+    <radialGradient id="em-glow-blue" cx="18%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="em-glow-teal" cx="84%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="em-glow-amber" cx="50%" cy="92%" r="42%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="em-rail-grad" gradientUnits="userSpaceOnUse" x1="96" y1="138" x2="96" y2="442">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="35%" stop-color="#34D399"/>
+      <stop offset="70%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+
+    <marker id="em-rail-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.2 L 8.4 5 L 1 8.8 Z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+
+  <style type="text/css"><![CDATA[
+    .sans { font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  ]]></style>
+
+  <!-- Outer frame -->
+  <g clip-path="url(#em-frame-clip)">
+    <rect x="0" y="0" width="1200" height="580" fill="#0D1117"/>
+    <rect x="0" y="0" width="1200" height="580" fill="url(#em-glow-blue)"/>
+    <rect x="0" y="0" width="1200" height="580" fill="url(#em-glow-teal)"/>
+    <rect x="0" y="0" width="1200" height="580" fill="url(#em-glow-amber)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="578" rx="20" ry="20" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="44" class="sans" font-size="24" font-weight="700" fill="#F0F6FC" letter-spacing="-0.3">Ways to extend Antigravity</text>
+  <text x="48" y="70" class="sans" font-size="15" font-weight="400" fill="#9BA7B4">Start near the top for the simplest setup. Move down only when you need more.</text>
+
+  <!-- Left progression rail -->
+  <text x="96" y="120" class="sans" font-size="14" font-weight="600" fill="#93C5FD" text-anchor="middle">Simpler</text>
+  <line x1="96" y1="138" x2="96" y2="442" stroke="url(#em-rail-grad)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#em-rail-arrow)"/>
+  <text x="96" y="472" class="sans" font-size="14" font-weight="600" fill="#FCD34D" text-anchor="middle">More power</text>
+
+  <!-- Row 1: Built-in tools (outside Plugin bundle) -->
+  <g clip-path="url(#em-row1-clip)">
+    <rect x="194" y="96" width="932" height="56" fill="#1C2333"/>
+    <rect x="194" y="96" width="4" height="56" fill="#60A5FA"/>
+  </g>
+  <rect x="194" y="96" width="932" height="56" rx="12" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <circle cx="228" cy="124" r="14" fill="#60A5FA" fill-opacity="0.16"/>
+  <text x="228" y="129" class="sans" font-size="14" font-weight="700" fill="#93C5FD" text-anchor="middle">1</text>
+  <text x="258" y="119" class="sans" font-size="16.5" font-weight="700" fill="#F0F6FC">Built-in tools</text>
+  <text x="258" y="139" class="sans" font-size="14" fill="#9BA7B4">Read files, search the web, run commands</text>
+  <rect x="924" y="108" width="180" height="32" rx="16" fill="#60A5FA" fill-opacity="0.13" stroke="#60A5FA" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="1014" y="129" class="sans" font-size="14" font-weight="600" fill="#93C5FD" text-anchor="middle">Included</text>
+
+  <!-- Outer dashed Plugin bundle frame (rows 2 to 5 only) -->
+  <rect x="168" y="186" width="984" height="310" rx="16" fill="#161B22" fill-opacity="0.82" stroke="#34D399" stroke-opacity="0.46" stroke-width="1.5" stroke-dasharray="8 5"/>
+
+  <!-- Perched Plugin label pill -->
+  <rect x="194" y="170" width="414" height="32" rx="9" fill="#0E201C" stroke="#34D399" stroke-opacity="0.56" stroke-width="1.2"/>
+  <g transform="translate(210, 178)" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 8 1 L 15 4.6 L 15 11.4 L 8 15 L 1 11.4 L 1 4.6 Z"/>
+    <path d="M 1 4.6 L 8 8.2 L 15 4.6"/>
+    <path d="M 8 8.2 L 8 15"/>
+  </g>
+  <text x="236" y="191" class="sans" font-size="14"><tspan font-weight="700" fill="#6EE7B7">Plugin</tspan><tspan dx="7" fill="#6EE7B7" fill-opacity="0.65">&#183;</tspan><tspan dx="7" font-weight="400" fill="#DCE6F0">Optional bundle for sharing a setup with others</tspan></text>
+
+  <!-- Row 2: Skills (subtle highlight) -->
+  <g clip-path="url(#em-row2-clip)">
+    <rect x="194" y="216" width="932" height="56" fill="#16282B"/>
+    <rect x="194" y="216" width="4" height="56" fill="#34D399"/>
+  </g>
+  <rect x="194" y="216" width="932" height="56" rx="12" fill="none" stroke="#34D399" stroke-opacity="0.52" stroke-width="1.4"/>
+  <circle cx="228" cy="244" r="14" fill="#34D399" fill-opacity="0.22"/>
+  <text x="228" y="249" class="sans" font-size="14" font-weight="700" fill="#6EE7B7" text-anchor="middle">2</text>
+  <text x="258" y="239" class="sans" font-size="16.5" font-weight="700" fill="#F0F6FC">Skills</text>
+  <text x="258" y="259" class="sans" font-size="14" fill="#B7C5D2">Saved steps, loaded automatically or via /&lt;skill-name&gt;</text>
+  <rect x="924" y="228" width="180" height="32" rx="16" fill="#34D399" fill-opacity="0.20" stroke="#34D399" stroke-opacity="0.62" stroke-width="1.2"/>
+  <text x="1014" y="249" class="sans" font-size="14" font-weight="700" fill="#6EE7B7" text-anchor="middle">Saved instructions</text>
+
+  <!-- Row 3: External connections (MCP) -->
+  <g clip-path="url(#em-row3-clip)">
+    <rect x="194" y="284" width="932" height="56" fill="#1C2333"/>
+    <rect x="194" y="284" width="4" height="56" fill="#A78BFA"/>
+  </g>
+  <rect x="194" y="284" width="932" height="56" rx="12" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <circle cx="228" cy="312" r="14" fill="#A78BFA" fill-opacity="0.16"/>
+  <text x="228" y="317" class="sans" font-size="14" font-weight="700" fill="#C4B5FD" text-anchor="middle">3</text>
+  <text x="258" y="307" class="sans" font-size="16.5" font-weight="700" fill="#F0F6FC">External connections (MCP)</text>
+  <text x="258" y="327" class="sans" font-size="14" fill="#9BA7B4">Let Antigravity read or update other apps</text>
+  <rect x="924" y="296" width="180" height="32" rx="16" fill="#A78BFA" fill-opacity="0.13" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="1014" y="317" class="sans" font-size="14" font-weight="600" fill="#C4B5FD" text-anchor="middle">On demand</text>
+
+  <!-- Row 4: Interactive panels (MCP Apps) -->
+  <g clip-path="url(#em-row4-clip)">
+    <rect x="194" y="352" width="932" height="56" fill="#1C2333"/>
+    <rect x="194" y="352" width="4" height="56" fill="#A78BFA" fill-opacity="0.72"/>
+  </g>
+  <rect x="194" y="352" width="932" height="56" rx="12" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <circle cx="228" cy="380" r="14" fill="#A78BFA" fill-opacity="0.14"/>
+  <text x="228" y="385" class="sans" font-size="14" font-weight="700" fill="#C4B5FD" text-anchor="middle">4</text>
+  <text x="258" y="375" class="sans" font-size="16.5" font-weight="700" fill="#F0F6FC">Interactive panels (MCP Apps)</text>
+  <text x="258" y="395" class="sans" font-size="14" fill="#9BA7B4">Add a custom visual screen inside the App</text>
+  <rect x="924" y="364" width="180" height="32" rx="16" fill="#A78BFA" fill-opacity="0.11" stroke="#A78BFA" stroke-opacity="0.36" stroke-width="1"/>
+  <text x="1014" y="385" class="sans" font-size="14" font-weight="600" fill="#C4B5FD" text-anchor="middle">App screen</text>
+
+  <!-- Row 5: Background helpers (Sidecars) -->
+  <g clip-path="url(#em-row5-clip)">
+    <rect x="194" y="420" width="932" height="56" fill="#1C2333"/>
+    <rect x="194" y="420" width="4" height="56" fill="#FBBF24"/>
+  </g>
+  <rect x="194" y="420" width="932" height="56" rx="12" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <circle cx="228" cy="448" r="14" fill="#FBBF24" fill-opacity="0.16"/>
+  <text x="228" y="453" class="sans" font-size="14" font-weight="700" fill="#FCD34D" text-anchor="middle">5</text>
+  <text x="258" y="443" class="sans" font-size="16.5" font-weight="700" fill="#F0F6FC">Background helpers (Sidecars)</text>
+  <text x="258" y="463" class="sans" font-size="14" fill="#9BA7B4">Run on a schedule or react automatically</text>
+  <text x="908" y="453" class="sans" font-size="13.5" fill="#9BA7B4" text-anchor="end">local plugins &#183; off until enabled</text>
+  <rect x="924" y="432" width="180" height="32" rx="16" fill="#FBBF24" fill-opacity="0.13" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1"/>
+  <text x="1014" y="453" class="sans" font-size="14" font-weight="600" fill="#FCD34D" text-anchor="middle">Runs on its own</text>
+
+  <!-- Slim footer strip -->
+  <rect x="48" y="518" width="1104" height="36" rx="10" fill="#161B22" stroke="#30363D" stroke-opacity="0.8" stroke-width="1"/>
+  <text x="600" y="541" class="sans" font-size="14" fill="#9BA7B4" text-anchor="middle"><tspan font-weight="600" fill="#DCE3EC">Also bundleable in plugins:</tspan><tspan dx="12" font-weight="600" fill="#F0F6FC">Rules</tspan><tspan dx="5">(always-on guidelines)</tspan><tspan dx="10" fill="#6E7681">&#183;</tspan><tspan dx="10" font-weight="600" fill="#F0F6FC">Hooks</tspan><tspan dx="5">(automatic safety checks)</tspan><tspan dx="10" fill="#6E7681">&#183;</tspan><tspan dx="10" font-weight="600" fill="#F0F6FC">Custom agents</tspan><tspan dx="5">(named specialist roles)</tspan></text>
+</svg>

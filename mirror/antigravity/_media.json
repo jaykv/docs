@@ -1,0 +1,1060 @@
+{
+ "files": {
+  "https://antigravity.google/assets/image/blog/android-studio-extension-marketplace.png": {
+   "file": "_media/7d68af6e1060fc0ab2fa.png",
+   "bytes": 398572,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png": {
+   "file": "_media/a2453ece7e78f85a0228.png",
+   "bytes": 746281,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/marketplace-logos/google-cloud-developer.svg": {
+   "file": "_media/c861716891597d1b8aa7.svg",
+   "bytes": 1254,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/blog/marketplace-logos/science.svg": {
+   "file": "_media/6631da7dab61ef8d648d.svg",
+   "bytes": 996,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/blog/marketplace-logos/vercel.svg": {
+   "file": "_media/431edf36449c7d48a455.svg",
+   "bytes": 176,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/blog/teamwork-multi-agent-architecture.svg": {
+   "file": "_media/e99f7c48e88a1e741819.svg",
+   "bytes": 7325,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/blog/visual-studio-extension-marketplace.png": {
+   "file": "_media/1472601988bc91dcf6bc.png",
+   "bytes": 718471,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/vscode-extension-marketplace.png": {
+   "file": "_media/9f5a87bd20abd94d59da.png",
+   "bytes": 686576,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/xcode-extension-marketplace.png": {
+   "file": "_media/ea6859a4ac3ce42265a4.png",
+   "bytes": 816531,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/zed-extension-marketplace.png": {
+   "file": "_media/dc0bef9980c3d586453f.png",
+   "bytes": 830214,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/agent/settings-review-policy-manual.png": {
+   "file": "_media/d57939da77dbcacdb7db.png",
+   "bytes": 37479,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/agent/settings-review-policy-proceed.png": {
+   "file": "_media/e3e88ff5d3cfbac2171f.png",
+   "bytes": 35236,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-comments.png": {
+   "file": "_media/c8c22bdcbbb5d6c6aef9.png",
+   "bytes": 500135,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-proceed.png": {
+   "file": "_media/d74d7f729d91199ff3fa.png",
+   "bytes": 64946,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-proceeded.png": {
+   "file": "_media/408ff1cb0fd4362cc5d1.png",
+   "bytes": 524107,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-submit-comments.png": {
+   "file": "_media/2db9a8f2d10667537236.png",
+   "bytes": 520240,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan.png": {
+   "file": "_media/bfa0290bf2d47b1538db.png",
+   "bytes": 470873,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-walkthrough-browser-2-29.png": {
+   "file": "_media/9926d7864b1f66deec70.png",
+   "bytes": 217849,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/artifact-walkthrough.png": {
+   "file": "_media/0ca3f89abbf8b49141c4.png",
+   "bytes": 490238,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/browser-screenshot-comment-2-29.png": {
+   "file": "_media/507b90d4fd3312fff118.png",
+   "bytes": 618871,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/artifacts/browser-screenshot-tool-2-29.png": {
+   "file": "_media/7de35d0e7f9a4b870d63.png",
+   "bytes": 161628,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/at-mentions/app-mention-menu.png": {
+   "file": "_media/5b88ac9a4bf4e1ceafe2.png",
+   "bytes": 80806,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/at-mentions/app-quote-selection.png": {
+   "file": "_media/f6c67c5a9f4dcca0d9b2.png",
+   "bytes": 107775,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/at-mentions/cli-mention-suggestions.png": {
+   "file": "_media/0bb800c962522dafd9f5.png",
+   "bytes": 55451,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/browser/browser-actuation-permissions.png": {
+   "file": "_media/2acac60137c5ad739631.png",
+   "bytes": 154640,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/browser/browser-settings.png": {
+   "file": "_media/cf4efb3164172d07cef4.png",
+   "bytes": 222126,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/browser/browser-use-antigravity-site.webp": {
+   "file": "_media/ff9ec21058b6305e97da.webp",
+   "bytes": 89734,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/browser/built-in-browser.png": {
+   "file": "_media/c6548076ea7bc2882e98.png",
+   "bytes": 1964216,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cheatsheet/app-settings-shortcuts.png": {
+   "file": "_media/dca2cb8c388e9f13bf6b.png",
+   "bytes": 56657,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cheatsheet/cli-shortcuts-panel.png": {
+   "file": "_media/891e28ccd867661a16d3.png",
+   "bytes": 162491,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-jetbrains-permission.png": {
+   "file": "_media/83d1e02702efa098b314.png",
+   "bytes": 221463,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-vscode-config.png": {
+   "file": "_media/5f0759e801c5d5899e12.png",
+   "bytes": 158046,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-zed-config.png": {
+   "file": "_media/27632cde126a5a4ff9c5.png",
+   "bytes": 155990,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-zed-new-thread.png": {
+   "file": "_media/543932908676d5c1ff15.png",
+   "bytes": 100481,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-zed-permission.png": {
+   "file": "_media/b28982e5a6136e6a5672.png",
+   "bytes": 126629,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/acp-zed-result.png": {
+   "file": "_media/929cf9583fe8551088aa.png",
+   "bytes": 260557,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/agents-panel.png": {
+   "file": "_media/f59fa8b0b14137ad8a67.png",
+   "bytes": 44202,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/codesearch-comment-send.png": {
+   "file": "_media/72e6df0ff7015262bf93.png",
+   "bytes": 35237,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/codesearch-comment.png": {
+   "file": "_media/894f4be6390dc93fa440.png",
+   "bytes": 32718,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/codesearch-filter.png": {
+   "file": "_media/1291bf723f3ecd17bdb5.png",
+   "bytes": 54675,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/codesearch-results.png": {
+   "file": "_media/dc3aa43416b9f5e2b7a9.png",
+   "bytes": 58324,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-comment.png": {
+   "file": "_media/8438c007cba905562090.png",
+   "bytes": 45491,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-commit-detail.png": {
+   "file": "_media/d467f379e5c1724b0649.png",
+   "bytes": 44552,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-commit-list.png": {
+   "file": "_media/00f6f3abc0beb28743bb.png",
+   "bytes": 71970,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-detail.png": {
+   "file": "_media/fb32330d968f31f6c638.png",
+   "bytes": 46092,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-turn-list.png": {
+   "file": "_media/7775c57f9fc1148a97bb.png",
+   "bytes": 50472,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/diff-vcs-list.png": {
+   "file": "_media/9169b0a1167e2a2a2340.png",
+   "bytes": 40853,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/install-gemini-api-key.png": {
+   "file": "_media/b3b8718a3426f3bcf942.png",
+   "bytes": 16738,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-accept-edits-status.png": {
+   "file": "_media/7cdcd3a88381cf60e11d.png",
+   "bytes": 62269,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-auto-status.png": {
+   "file": "_media/f0d25dae53f9a0a9de75.png",
+   "bytes": 64790,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-create-file-preview.png": {
+   "file": "_media/7541f1023c7be067cc25.png",
+   "bytes": 82091,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-edit-file-preview.png": {
+   "file": "_media/1c7cf3b5fdd99d9f5bf7.png",
+   "bytes": 59302,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-plan-execution.png": {
+   "file": "_media/b028101f5a60e093d95c.png",
+   "bytes": 71798,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/modes-settings-auto.png": {
+   "file": "_media/e994bf71707c6348dde7.png",
+   "bytes": 54584,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/permissions-add-typed.png": {
+   "file": "_media/d03d257f87c42ead6857.png",
+   "bytes": 31201,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/permissions-add.png": {
+   "file": "_media/1c0c6ba40d649ce0b071.png",
+   "bytes": 29345,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/permissions-scope.png": {
+   "file": "_media/a0c7d3c61b6729c82645.png",
+   "bytes": 35748,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/permissions-viewer-with-rule.png": {
+   "file": "_media/3fede03e96a57a9bf241.png",
+   "bytes": 34951,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/permissions-viewer.png": {
+   "file": "_media/1c9c3cb434c61d5790e2.png",
+   "bytes": 32944,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/resume-antigravity.png": {
+   "file": "_media/aed1438549e3cb4911ca.png",
+   "bytes": 74674,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/resume-delete.png": {
+   "file": "_media/7b4a0b2dac757b7bc1b8.png",
+   "bytes": 110964,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/resume-navigate.png": {
+   "file": "_media/b0a85dfcb888ff5c44c6.png",
+   "bytes": 108822,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/resume-rename.png": {
+   "file": "_media/4f32b512fda9f074ae03.png",
+   "bytes": 107779,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/settings-error-invalid-value.png": {
+   "file": "_media/9e653adac59676ee2095.png",
+   "bytes": 27110,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/settings-interactive-panel.png": {
+   "file": "_media/eb9d347696e069e34936.png",
+   "bytes": 52640,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/statusline-custom-script.png": {
+   "file": "_media/fe3ddde5050500fa4b79.png",
+   "bytes": 61020,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/usage-indicators-settings.png": {
+   "file": "_media/212b6656bc6c52894096.png",
+   "bytes": 47601,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/usage-indicators-statusline.png": {
+   "file": "_media/2d425cba316c14163e56.png",
+   "bytes": 28207,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/cli/usage-tui.png": {
+   "file": "_media/b777e286059e7b5b5c77.png",
+   "bytes": 46849,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/commands/generative-ui-artifact-panel.png": {
+   "file": "_media/c944b80e91a49262c224.png",
+   "bytes": 90469,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/commands/generative-ui-inline-widget.png": {
+   "file": "_media/fd2aca64dc60c8d71181.png",
+   "bytes": 77519,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/commands/grill-me-app-question.png": {
+   "file": "_media/164dfa81db8e7078735b.png",
+   "bytes": 114392,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/commands/grill-me-cli-question.png": {
+   "file": "_media/5bddf0b2ff2f5fb47bb5.png",
+   "bytes": 62330,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/customization-discovery/app-installed-source-tooltip.png": {
+   "file": "_media/81791530753bac924613.png",
+   "bytes": 114891,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/customization-discovery/app-project-customizations.png": {
+   "file": "_media/54ba5e31d5046c338c89.png",
+   "bytes": 129234,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/customization-discovery/cli-skills-panel.png": {
+   "file": "_media/e19d503c67fae7eba26f.png",
+   "bytes": 221580,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/dynamic-workflows/app-approve-workflow-script-v3.png": {
+   "file": "_media/4d241833403c3f86097f.png",
+   "bytes": 115165,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/dynamic-workflows/app-workflow-agent-panel-v3.png": {
+   "file": "_media/b8d634102ca5b89d3370.png",
+   "bytes": 354498,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/dynamic-workflows/app-workflow-step-v3.png": {
+   "file": "_media/80de7052298949e60c5f.png",
+   "bytes": 349087,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/dynamic-workflows/cli-workflow-phase-tree-v3.png": {
+   "file": "_media/66443fa4a427ddcb69ea.png",
+   "bytes": 718895,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor-open-agent-manager.png": {
+   "file": "_media/36cfb1eebbf5ef55e104.png",
+   "bytes": 104783,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor/agent_panel_toolbar.png": {
+   "file": "_media/2f7f1c1895f5e44d862c.png",
+   "bytes": 760229,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor/editor_agent_panel.png": {
+   "file": "_media/106f6ed16a3b34299d6d.png",
+   "bytes": 571040,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor/review_changes_editor.png": {
+   "file": "_media/d25bf0c824748a5a7a59.png",
+   "bytes": 691400,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor/supercomplete.png": {
+   "file": "_media/ab102c3acd2f6632a7d3.png",
+   "bytes": 39482,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/editor/tab_to_jump.png": {
+   "file": "_media/7fb8f756665f1920c7e4.png",
+   "bytes": 62972,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/fork/fork-cli-video-poster.png": {
+   "file": "_media/dffbd133d9d125663b8c.png",
+   "bytes": 178862,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png": {
+   "file": "_media/220deb839a636659c833.png",
+   "bytes": 347855,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png": {
+   "file": "_media/8729fddd2513eb3ca2a0.png",
+   "bytes": 462245,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-side-panel.png": {
+   "file": "_media/90f495e06a5e36962164.png",
+   "bytes": 228544,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-swarm-board.png": {
+   "file": "_media/19cabff831390b1be8ae.png",
+   "bytes": 678353,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-interactive-session.png": {
+   "file": "_media/55ddbe1e50ac5c5e94df.png",
+   "bytes": 556925,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-swarm-board.png": {
+   "file": "_media/90f3a6a9849eccaa53da.png",
+   "bytes": 572044,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-agent-panel.png": {
+   "file": "_media/50eb3cc39e78edd7442e.png",
+   "bytes": 547828,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png": {
+   "file": "_media/2c438094a581803cd544.png",
+   "bytes": 509557,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-inline-diff.png": {
+   "file": "_media/e171df3d2cd9b7a7f5be.png",
+   "bytes": 653029,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.png": {
+   "file": "_media/85aef957356d40b40c48.png",
+   "bytes": 53560,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.webp": {
+   "file": "_media/afa5ba6dfd3ffac031f7.webp",
+   "bytes": 18888,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.png": {
+   "file": "_media/7843aaff8e15f783fe4b.png",
+   "bytes": 61766,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.webp": {
+   "file": "_media/cc0e4af8a7e8f35801a4.webp",
+   "bytes": 19790,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png": {
+   "file": "_media/5aeb5c5b82ad85409675.png",
+   "bytes": 205030,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.webp": {
+   "file": "_media/ccddb489b77f115d3b6f.webp",
+   "bytes": 58926,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/ide-update-badge-linux.png": {
+   "file": "_media/82cedd86ddb529ec4fd5.png",
+   "bytes": 14939,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/jupyter-notebooks/notebook-viewer.png": {
+   "file": "_media/8869b39960fba341eb5f.png",
+   "bytes": 450916,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/agent-pattern-boost-v2.svg": {
+   "file": "_media/f7004875e3bcb14d3d47.svg",
+   "bytes": 7769,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/agent-pattern-orchestrator-v2.svg": {
+   "file": "_media/3815cd9e0c8888f7721f.svg",
+   "bytes": 6637,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/agent-pattern-single-v2.svg": {
+   "file": "_media/6aa656608f80d0c00ddf.svg",
+   "bytes": 6996,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/agent-pattern-swarm-v2.svg": {
+   "file": "_media/d50992903ba2a01f6209.svg",
+   "bytes": 8731,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/agent-pattern-workflow.svg": {
+   "file": "_media/9447862e1bcbfaddd76d.svg",
+   "bytes": 8355,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/app-artifact-comment.png": {
+   "file": "_media/00408c1add6a4d54a51d.png",
+   "bytes": 269849,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-browser-world-poster.webp": {
+   "file": "_media/8577de8e7809f6ca43e9.webp",
+   "bytes": 73042,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-poster.webp": {
+   "file": "_media/870d85703e3c9885bc41.webp",
+   "bytes": 37892,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-rewind-app.webp": {
+   "file": "_media/c21544d6924306a70968.webp",
+   "bytes": 54254,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-rewind-cli.webp": {
+   "file": "_media/7bf3e1f90e33cdb788f4.webp",
+   "bytes": 77806,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-swarm-board.webp": {
+   "file": "_media/91c1906824aa97e4699b.webp",
+   "bytes": 162136,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-3d-swarm-cli-board.webp": {
+   "file": "_media/4d3226c7235922899a6e.webp",
+   "bytes": 188794,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-odds-game-poster.webp": {
+   "file": "_media/0cd253ec2185dde787c9.webp",
+   "bytes": 43190,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-plan-app.webp": {
+   "file": "_media/35e25e16a5e61b340cab.webp",
+   "bytes": 121642,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-plan-cli.webp": {
+   "file": "_media/11aa9d5a6c87effa821d.webp",
+   "bytes": 97554,
+   "type": "image/webp"
+  },
+  "https://antigravity.google/assets/image/docs/learn/cli-modes-auto-learn.png": {
+   "file": "_media/4f306f250f71ce033109.png",
+   "bytes": 38270,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/extension-map-v2.svg": {
+   "file": "_media/bdaa80934e082a05e019.svg",
+   "bytes": 11135,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/interface-layout-knowledge-work.png": {
+   "file": "_media/24a2c96dded74dd788f6.png",
+   "bytes": 300612,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/permissions-picker-learn.png": {
+   "file": "_media/b29a9978d5be2bcb9f21.png",
+   "bytes": 134220,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/remote-modes-map-v2.svg": {
+   "file": "_media/b7a20c3fb613ffc4e1bc.svg",
+   "bytes": 10188,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/surfaces-shared-vs-separate-v2.svg": {
+   "file": "_media/253c4ac23c00998907ab.svg",
+   "bytes": 9790,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/docs/learn/vscode-extension-side-panel.png": {
+   "file": "_media/2b061ba56c0bba25112b.png",
+   "bytes": 188050,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-file-viewer.png": {
+   "file": "_media/3c7c3a7d7996f0ed9b84.png",
+   "bytes": 265567,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-full-page.png": {
+   "file": "_media/5440081e0906664e768b.png",
+   "bytes": 287475,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-inline-chat.png": {
+   "file": "_media/aa028978252570720acf.png",
+   "bytes": 219848,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-side-panel.png": {
+   "file": "_media/dd8e3d0efa2533ad97db.png",
+   "bytes": 273391,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/models/byok-api-keys-settings.png": {
+   "file": "_media/c15d101c24fcf93550dd.png",
+   "bytes": 139068,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/models/byok-model-selector.png": {
+   "file": "_media/33c0f44d20680549b4be.png",
+   "bytes": 48123,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/models/orchestrator-settings-v3.png": {
+   "file": "_media/4ccc31558703fa28cca8.png",
+   "bytes": 161372,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/onboarding-role-selection.png": {
+   "file": "_media/995d13740c1f7359506f.png",
+   "bytes": 349315,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/onboarding-starter-suggestions.png": {
+   "file": "_media/d0e9a0f76fddad9181d1.png",
+   "bytes": 49378,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/pdf/pdf-viewer.png": {
+   "file": "_media/d85b67228a21a24c70ae.png",
+   "bytes": 142742,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/permissions-composer-picker.png": {
+   "file": "_media/b4dd7da8d0efa2b8061a.png",
+   "bytes": 85092,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/permissions-preset-settings.png": {
+   "file": "_media/59ab124025d18a9479aa.png",
+   "bytes": 118816,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/customization-tab.png": {
+   "file": "_media/70c1c6d94b207e20aec6.png",
+   "bytes": 21916,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/installed-plugins.png": {
+   "file": "_media/d81a773f9418cb6529f3.png",
+   "bytes": 265207,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/marketplace-plugins.png": {
+   "file": "_media/348881eb1b9bac97c7b0.png",
+   "bytes": 379321,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-agents-tab.png": {
+   "file": "_media/1764a818c1bcf7caf6ba.png",
+   "bytes": 142340,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-card.png": {
+   "file": "_media/58f9500a9a0cfe14df5c.png",
+   "bytes": 239597,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-discover-tab.png": {
+   "file": "_media/72660d586339c75f263a.png",
+   "bytes": 329220,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-mcp-tab.png": {
+   "file": "_media/31dff1fba5745112890a.png",
+   "bytes": 128451,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-rules-tab.png": {
+   "file": "_media/eb6b8994d1ac174f236c.png",
+   "bytes": 139213,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/app-create-remote-project.png": {
+   "file": "_media/7f1b85d61124783f61a1.png",
+   "bytes": 43129,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/app-permissions-remote.png": {
+   "file": "_media/838cffecdead48cd3b2c.png",
+   "bytes": 38791,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/app-runtime-switcher.png": {
+   "file": "_media/09702c8fe46f6b0b68b9.png",
+   "bytes": 52807,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/cli-config-remote-agent.png": {
+   "file": "_media/8b11a6c4bf44a7345eb0.png",
+   "bytes": 75026,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/cli-projects-connections.png": {
+   "file": "_media/42dc6462b174719e68f6.png",
+   "bytes": 45579,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/remote-agents/environment-settings.png": {
+   "file": "_media/51dd7400729eefb099d0.png",
+   "bytes": 78317,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-comment.png": {
+   "file": "_media/34b6e85cc36582c6cd72.png",
+   "bytes": 103678,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-commit.png": {
+   "file": "_media/642540710793480224e1.png",
+   "bytes": 52992,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-pane.png": {
+   "file": "_media/ad19add07017e89e0efd.png",
+   "bytes": 188647,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/sandbox-filesystem-denied.png": {
+   "file": "_media/5efb27aec7a72ae37a31.png",
+   "bytes": 41119,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/sandbox-network-denied.png": {
+   "file": "_media/86c49e3ad62c2a1fb21b.png",
+   "bytes": 39548,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/sandbox-secure-mode-settings.png": {
+   "file": "_media/c010ada48dbae6472972.png",
+   "bytes": 65518,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/sandbox-settings-toggle.png": {
+   "file": "_media/d4129d39afc5b284455f.png",
+   "bytes": 61823,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/search/commands-palette.png": {
+   "file": "_media/b4d4088b5dca3403162e.png",
+   "bytes": 84854,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/search/conversation-search-results.png": {
+   "file": "_media/f474664a190097ef50f1.png",
+   "bytes": 134234,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/settings-context-quota-indicator.png": {
+   "file": "_media/c1e8731f075210115102.png",
+   "bytes": 80435,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/settings-interface-layout.png": {
+   "file": "_media/9046e615383be12b3de8.png",
+   "bytes": 135322,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/side-panel/overview-customize-sections.png": {
+   "file": "_media/49fb8a3068fd054e0262.png",
+   "bytes": 55308,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/side-panel/overview-panel.png": {
+   "file": "_media/84df94c3e5a57a69a238.png",
+   "bytes": 231260,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/side-panel/side-panel-new-tab.png": {
+   "file": "_media/bdbe453741827a0dde7f.png",
+   "bytes": 401470,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/swarm/swarm-app-board-v4.png": {
+   "file": "_media/43df4c1e2905ec449ad0.png",
+   "bytes": 706111,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/swarm/swarm-app-graph-v4.png": {
+   "file": "_media/626045e5b83b05f53130.png",
+   "bytes": 494905,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/swarm/swarm-cli-board-v4.png": {
+   "file": "_media/06c9747afaa86bdb07c2.png",
+   "bytes": 596850,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/swarm/swarm-cli-status-line-v4.png": {
+   "file": "_media/81f49b9225c591ad9e6b.png",
+   "bytes": 476470,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/task-group/task-group-clicked-pill.png": {
+   "file": "_media/8c4f2735438cd601eb81.png",
+   "bytes": 590105,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/task-group/task-group-expanded.png": {
+   "file": "_media/213f86303163581ce05e.png",
+   "bytes": 279200,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/task-group/task-group-pending.png": {
+   "file": "_media/525e89af0fbcc3ff6638.png",
+   "bytes": 107979,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/tools/mcp-oauth-authenticate.png": {
+   "file": "_media/8843b2b60278e6654e22.png",
+   "bytes": 24091,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/tools/mcp-oauth-authenticated.png": {
+   "file": "_media/db1963d757a699353aa8.png",
+   "bytes": 18418,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/tools/mcp-oauth-copy-code.png": {
+   "file": "_media/b2190632c1ae75a65ec2.png",
+   "bytes": 456735,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/tools/mcp-oauth-paste-code.png": {
+   "file": "_media/427227420973f95546d3.png",
+   "bytes": 38323,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-active-call.png": {
+   "file": "_media/8071463c5e8566085176.png",
+   "bytes": 131936,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-cli-call.png": {
+   "file": "_media/a2967c726f40ac72ae85.png",
+   "bytes": 481564,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-dock.png": {
+   "file": "_media/63c3bdb05c60af00370a.png",
+   "bytes": 25888,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-settings-voice.png": {
+   "file": "_media/4df2a68f8fb5ae01106c.png",
+   "bytes": 50686,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-start-button.png": {
+   "file": "_media/97ade455533c6527cb28.png",
+   "bytes": 32635,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-transcript-pane.png": {
+   "file": "_media/2f887d464512fc1c36d2.png",
+   "bytes": 75999,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-transcript.png": {
+   "file": "_media/332c0bb8af2470fe55f3.png",
+   "bytes": 22403,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-voice-picker.png": {
+   "file": "_media/635ad61454fc430de5a1.png",
+   "bytes": 150786,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/icons/models/claude.svg": {
+   "file": "_media/99ac42db0d87d6980fc2.svg",
+   "bytes": 1141,
+   "type": "image/svg+xml"
+  },
+  "https://antigravity.google/assets/image/icons/models/gemini.png": {
+   "file": "_media/e609759bc6ef71ea27c3.png",
+   "bytes": 3640,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/antigravity/logos/antigravity-icon__full-color.png": {
+   "file": "_media/4a83ae6b02c4b61c1d38.png",
+   "bytes": 60362,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/antigravity/plugins-partners/datadog/assets/logo.png?v=7bf6bcac5c85": {
+   "file": "_media/cf4a7ab42c06e2b3aae8.png",
+   "bytes": 23346,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/antigravity/plugins-partners/figma/Figma_Icon_Full-color_.svg?v=de6902d8745a": {
+   "file": "_media/f6c22aed878e49b21810.svg",
+   "bytes": 631,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins-partners/linear/assets/logo.svg?v=c39ac980c40c": {
+   "file": "_media/fe1d344a384aca7d1fca.svg",
+   "bytes": 10910,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins-partners/notion/logo.svg?v=76d090749b28": {
+   "file": "_media/fec98bca2a5d8be856ed.svg",
+   "bytes": 2287,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins-partners/stripe/assets/logo.svg?v=e0002d0b4bd9": {
+   "file": "_media/f9bdc72d250f6f816bb8.svg",
+   "bytes": 707,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7": {
+   "file": "_media/18f80fdfd192e72b32ae.png",
+   "bytes": 34424,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/antigravity/plugins/dak/assets/logo.svg?v=057413350267": {
+   "file": "_media/cda50be68893967640bd.svg",
+   "bytes": 23598,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins/looker/assets/logo.svg?v=dd9ffd6d5c61": {
+   "file": "_media/b0f002b9736c37f73843.svg",
+   "bytes": 860,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins/modern-web-guidance-plugin/assets/logo.svg?v=60a9c11e4177": {
+   "file": "_media/4b2a8a942f3c440f89f2.svg",
+   "bytes": 5532,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/antigravity/plugins/robotics/assets/logo.svg?v=247c28138ebf": {
+   "file": "_media/52c812a8cb9a7798ec22.svg",
+   "bytes": 1946,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg": {
+   "file": "_media/ed077fc37f279aa7cc8a.svg",
+   "bytes": 3330,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg": {
+   "file": "_media/436fb1eb565bbd3a3d79.svg",
+   "bytes": 1744,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/docs_2026/v2/web/192px.svg": {
+   "file": "_media/1776a343a2f9e6afe18f.svg",
+   "bytes": 2033,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/drive_2026/v2/web/192px.svg": {
+   "file": "_media/54781dd911a92069e2e8.svg",
+   "bytes": 1293,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/firebase/v9/192px.svg": {
+   "file": "_media/4e2c1dfed0243f4dd17b.svg",
+   "bytes": 943,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/flutter/v6/192px.svg": {
+   "file": "_media/f456de74595bd48a563f.svg",
+   "bytes": 7944,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/gemini_2026/v1/web-96dp/logo_gemini_2026_color_2x_web_96dp.png": {
+   "file": "_media/b3be9f0dee477485b1b2.png",
+   "bytes": 17712,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/gmail_2020q4/v11/192px.svg": {
+   "file": "_media/6d1c562e58e933e5ca4c.svg",
+   "bytes": 616,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/google_developers/v8/192px.svg": {
+   "file": "_media/d5c2169284e5142fd805.svg",
+   "bytes": 929,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/google_home/v6/192px.svg": {
+   "file": "_media/05f5c826268ad1054d7b.svg",
+   "bytes": 2143,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/maps_2025/v1/web-96dp/logo_maps_2025_color_2x_web_96dp.png": {
+   "file": "_media/a2c3458d50f8d989583a.png",
+   "bytes": 18305,
+   "type": "image/png"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/sheets_2026/v2/web/192px.svg": {
+   "file": "_media/b8bb9ebe4adc6b8be2bc.svg",
+   "bytes": 1476,
+   "type": "image/svg+xml"
+  },
+  "https://www.gstatic.com/images/branding/productlogos/slides_2026/v2/web/192px.svg": {
+   "file": "_media/70dda24bb92d6fb8895b.svg",
+   "bytes": 2622,
+   "type": "image/svg+xml"
+  }
+ },
+ "failed": {}
+}

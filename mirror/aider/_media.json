@@ -1,0 +1,115 @@
+{
+ "files": {
+  "https://aider.chat/assets/aider-browser-social.mp4": {
+   "file": "_media/5cd8363e2a3de917084b.mp4",
+   "bytes": 12945046,
+   "type": "video/mp4"
+  },
+  "https://aider.chat/assets/azure-deployment.png": {
+   "file": "_media/951c5c97d13447d0a72e.png",
+   "bytes": 266096,
+   "type": "image/png"
+  },
+  "https://aider.chat/assets/benchmarks-0125.svg": {
+   "file": "_media/0c10b74553cca9f80f04.svg",
+   "bytes": 39298,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/benchmarks-1106.svg": {
+   "file": "_media/d36367ed3a171249f65d.svg",
+   "bytes": 55076,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/benchmarks-speed-1106.svg": {
+   "file": "_media/4cf73eeb6b6350aeb1df.svg",
+   "bytes": 48157,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/benchmarks-udiff.svg": {
+   "file": "_media/d238fef8eac653399e31.svg",
+   "bytes": 45258,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/benchmarks.svg": {
+   "file": "_media/1c41d4930976a83a897b.svg",
+   "bytes": 59882,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/browser.jpg": {
+   "file": "_media/8d5862c7bfa269c19e90.jpg",
+   "bytes": 406561,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/codespaces.jpg": {
+   "file": "_media/5b0a3fe3caa30de1908b.jpg",
+   "bytes": 139383,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/codespaces.mp4": {
+   "file": "_media/740a12a18aaaabccb8a3.mp4",
+   "bytes": 1793301,
+   "type": "video/mp4"
+  },
+  "https://aider.chat/assets/copypaste.jpg": {
+   "file": "_media/fcede053700039718ef8.jpg",
+   "bytes": 321735,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/copypaste.mp4": {
+   "file": "_media/fec5d59249cd8bfc8fbc.mp4",
+   "bytes": 13679407,
+   "type": "video/mp4"
+  },
+  "https://aider.chat/assets/llms.jpg": {
+   "file": "_media/cb619530fe930d14d14f.jpg",
+   "bytes": 113227,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/models-over-time.svg": {
+   "file": "_media/e70c91c845e574993593.svg",
+   "bytes": 60095,
+   "type": "image/svg+xml"
+  },
+  "https://aider.chat/assets/prompt-caching.jpg": {
+   "file": "_media/c5a304bf80f56fbc09d4.jpg",
+   "bytes": 314766,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/robot-ast.png": {
+   "file": "_media/77600abb0add30fd84eb.png",
+   "bytes": 686936,
+   "type": "image/png"
+  },
+  "https://aider.chat/assets/robot-flowchart.png": {
+   "file": "_media/78fb034c0582f254a9b0.png",
+   "bytes": 716411,
+   "type": "image/png"
+  },
+  "https://aider.chat/assets/thinking.jpg": {
+   "file": "_media/f33a678225b3086c0166.jpg",
+   "bytes": 348914,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/watch.jpg": {
+   "file": "_media/89cb50468505b2da939b.jpg",
+   "bytes": 209071,
+   "type": "image/jpeg"
+  },
+  "https://aider.chat/assets/watch.mp4": {
+   "file": "_media/931f3d6c83664e9d6538.mp4",
+   "bytes": 11339864,
+   "type": "video/mp4"
+  },
+  "https://cdn.jsdelivr.net/npm/chart.js": {
+   "file": "_media/459cd6d7de2fb24bcea6.js",
+   "bytes": 222343,
+   "type": "application/javascript"
+  },
+  "https://unpkg.com/patternomaly/dist/patternomaly.js": {
+   "file": "_media/34c596c28c1b3572a3c4.js",
+   "bytes": 28445,
+   "type": "text/javascript"
+  }
+ },
+ "failed": {}
+}
