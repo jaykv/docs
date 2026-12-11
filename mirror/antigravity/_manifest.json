@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T00:18:20+00:00",
-  "content_hash": "c02af0c5806bfcf72cbf25efe2f3529b8728780cedf29ca6b5f99fb3020115ed",
-  "pages": 145,
+  "updated": "2026-12-11T04:16:15+00:00",
+  "content_hash": "d0dee5f5443b8541d888941bb9c80ebcfb913af9ce72fad2282c24ab4ab1bedd",
+  "pages": 147,
   "failed": [],
   "files": [
     {
@@ -1744,6 +1744,32 @@
       "source": "https://antigravity.google/docs/faq.md",
       "converted_from_html": false,
       "sha256": "b29231646a44d504f8b1103f3e4b9888d0a268fabed3483bfac1ef28d1b2d01b"
+    },
+    {
+      "path": "agent.md",
+      "title": "Agent overview",
+      "url": "https://antigravity.google/docs/agent/",
+      "section": [
+        "Features",
+        "CLI and editors",
+        "IDE extensions"
+      ],
+      "source": "https://antigravity.google/docs/agent.md",
+      "converted_from_html": false,
+      "sha256": "92b76e6008be8cf77eb29af4807665395f16cb2893bacace7bf1f4b06383bed2"
+    },
+    {
+      "path": "tools.md",
+      "title": "Task groups",
+      "url": "https://antigravity.google/docs/tools/",
+      "section": [
+        "Features",
+        "CLI and editors",
+        "Antigravity IDE"
+      ],
+      "source": "https://antigravity.google/docs/tools.md",
+      "converted_from_html": false,
+      "sha256": "fa6b4a781cc87ea516a44d33da8ea3351ac8660cd6942d3298d93b664e97cc35"
     }
   ]
 }

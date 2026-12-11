@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T01:27:32+00:00",
-  "content_hash": "04598437a4ce3ac2eb3ba5203ea9a4fa1bc62ec8be1e327b4558f0ec20a51862",
-  "pages": 206,
+  "updated": "2026-12-11T04:16:13+00:00",
+  "content_hash": "b6702c6b843aa9505d3b1b8da899bfb63eb25ae829c8ce3186fcb95034a5c26c",
+  "pages": 211,
   "failed": [],
   "files": [
     {
@@ -2273,6 +2273,65 @@
       "source": "https://learn.chatgpt.com/docs/working-with-agents.md",
       "converted_from_html": false,
       "sha256": "4918cdf81c815974d3dd86b8272e8fe7b6dd83ffdd663c5975ff6fd7227d24b4"
+    },
+    {
+      "path": "index.md",
+      "title": "Home",
+      "url": "https://learn.chatgpt.com/docs",
+      "section": [
+        "Overview"
+      ],
+      "source": "https://learn.chatgpt.com/docs",
+      "converted_from_html": true,
+      "sha256": "33d227fdf1a4ceb64e3efc016a0450c93d30caab9a468afe0262be079d061761"
+    },
+    {
+      "path": "changelog.md",
+      "title": "Changelog",
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "section": [
+        "Overview",
+        "Releases"
+      ],
+      "source": "https://learn.chatgpt.com/docs/changelog",
+      "converted_from_html": true,
+      "sha256": "bf5af7b6697bd106b2ad25cd100e4d2b927c22d716a628ac7980bc072b8bd002"
+    },
+    {
+      "path": "reference/slash-commands.md",
+      "title": "Slash commands",
+      "url": "https://learn.chatgpt.com/docs/reference/slash-commands",
+      "section": [
+        "Features",
+        "Reference"
+      ],
+      "source": "https://learn.chatgpt.com/docs/reference/slash-commands.md",
+      "converted_from_html": false,
+      "sha256": "31116b5621fa26a4fe944a92517cab42941ca18f68495f04b1f19370571b7c07"
+    },
+    {
+      "path": "enterprise/govcloud-configuration.md",
+      "title": "GovCloud deployment",
+      "url": "https://learn.chatgpt.com/docs/enterprise/govcloud-configuration",
+      "section": [
+        "Administration",
+        "Advanced deployment"
+      ],
+      "source": "https://learn.chatgpt.com/docs/enterprise/govcloud-configuration.md",
+      "converted_from_html": false,
+      "sha256": "a4ed4707ab56d9440ac5f26944d12ce8ad17ec4f7d11a75b235384367154a148"
+    },
+    {
+      "path": "hipaa-configuration.md",
+      "title": "HIPAA configuration",
+      "url": "https://learn.chatgpt.com/docs/hipaa-configuration",
+      "section": [
+        "Administration",
+        "Security and compliance"
+      ],
+      "source": "https://learn.chatgpt.com/docs/hipaa-configuration.md",
+      "converted_from_html": false,
+      "sha256": "308f6e3b696f18652844284725cfe649f0ac63287e2d81ac728a02683a03466f"
     }
   ]
 }

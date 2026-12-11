@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T03:45:55+00:00",
-  "content_hash": "5a074b7afaf6255459651687aaae52aea24e9909cee43aaaf080b764623b2cbc",
-  "pages": 254,
+  "updated": "2026-12-11T04:17:11+00:00",
+  "content_hash": "e6d4c71eee676e1cc230e82084f4d71858f9d85616cbf17a83c8ee3d887f64ce",
+  "pages": 440,
   "failed": [],
   "files": [
     {
@@ -2801,6 +2801,3347 @@
       "source": "https://hermesagent.com/docs/user-stories",
       "converted_from_html": true,
       "sha256": "f3e94e81e1f905be5c2a58687aa4a269d2f5656bd0a3e34718b176f2e5b1abf9"
+    },
+    {
+      "path": "index.md",
+      "title": "Hermes Agent",
+      "url": "https://hermesagent.com/docs",
+      "section": [
+        "Hermes Agent"
+      ],
+      "source": "https://hermesagent.com/docs",
+      "converted_from_html": true,
+      "sha256": "3607e41ccb954fcfcdd314569b43f5ac69889a880198e7b1a0f11506fe1d1e6f"
+    },
+    {
+      "path": "user-guide/skills/bundled/apple/apple-apple-notes.md",
+      "title": "Apple Notes",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-apple-notes",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "apple"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-apple-notes",
+      "converted_from_html": true,
+      "sha256": "43e4f925a1cf1c91aa93559fab96c0b30244603e26083faafb155d1bd6216080"
+    },
+    {
+      "path": "user-guide/skills/bundled/apple/apple-apple-reminders.md",
+      "title": "Apple Reminders",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-apple-reminders",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "apple"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-apple-reminders",
+      "converted_from_html": true,
+      "sha256": "50aa802f8bf4c973c2e39afcc4963304435854d4d85e97062137555edca53b6d"
+    },
+    {
+      "path": "user-guide/skills/bundled/apple/apple-findmy.md",
+      "title": "Findmy",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-findmy",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "apple"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-findmy",
+      "converted_from_html": true,
+      "sha256": "c1c79c559c6441b6ed25be79a18fcc8d7e13cb462720df2f514f978f17e30f75"
+    },
+    {
+      "path": "user-guide/skills/bundled/apple/apple-imessage.md",
+      "title": "Imessage",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-imessage",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "apple"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-imessage",
+      "converted_from_html": true,
+      "sha256": "c8f036824baa0c60b94b8bb2ea0517000dd9def5d3996f89ab35c96dbf3b734f"
+    },
+    {
+      "path": "user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md",
+      "title": "Claude Code",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code",
+      "converted_from_html": true,
+      "sha256": "6fe800921e96110343f30c50119d3686021b5fb095af22d8d68e4c8d188488de"
+    },
+    {
+      "path": "user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md",
+      "title": "Codex",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex",
+      "converted_from_html": true,
+      "sha256": "84526bbaee4dcc430e38c853744411abc114a9227569301435bec1fe24349317"
+    },
+    {
+      "path": "user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md",
+      "title": "Computer Use",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use",
+      "converted_from_html": true,
+      "sha256": "c134b55374b7ae71518820c458cb68cb57e4f4d8f3d0ab53dbc31c67d1484a04"
+    },
+    {
+      "path": "user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md",
+      "title": "Hermes Agent",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent",
+      "converted_from_html": true,
+      "sha256": "e518acbc45b886061fad43765356839eb8fb55d0b678d6cdfff94c5e52749a22"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-architecture-diagram.md",
+      "title": "Architecture Diagram",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-architecture-diagram",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-architecture-diagram",
+      "converted_from_html": true,
+      "sha256": "ad2b23357855649d7e4f68a74dfa2076852029de64495769c62a4241aacf8a6f"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-ascii-video.md",
+      "title": "Ascii Video",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-ascii-video",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-ascii-video",
+      "converted_from_html": true,
+      "sha256": "87e5e96a24ed4541ebef41b6ac1aeb46333e66670a1336d1936ab162f55701a4"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-baoyu-infographic.md",
+      "title": "Baoyu Infographic",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic",
+      "converted_from_html": true,
+      "sha256": "1fc13ef2f4d034fcdf2841cb5b16ea14a356d8a0577f53c6ab36dd0f708b422a"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-claude-design.md",
+      "title": "Claude Design",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-claude-design",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-claude-design",
+      "converted_from_html": true,
+      "sha256": "6f0469309a670a88fbc95eebfac2e0aeedd2a3a598885c1d857cc63650d0ff7c"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-humanizer.md",
+      "title": "Humanizer",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-humanizer",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-humanizer",
+      "converted_from_html": true,
+      "sha256": "45764ee500625522e9b37b4f29b03801e99df740ff9bdf8595b3803176d5cf47"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-manim-video.md",
+      "title": "Manim Video",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-manim-video",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-manim-video",
+      "converted_from_html": true,
+      "sha256": "9ff03848eb87ac10646d858f311782ecd036e5a5465211584a90aefaf15b1cc5"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-p5js.md",
+      "title": "P5Js",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-p5js",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-p5js",
+      "converted_from_html": true,
+      "sha256": "41e155bc35a2e96a18b88e641fa6e6dd5a208f3c707b41914163ef2998854d5f"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-popular-web-designs.md",
+      "title": "Popular Web Designs",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-popular-web-designs",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-popular-web-designs",
+      "converted_from_html": true,
+      "sha256": "8d4ee857ed7d944de7812e2ba26f93da79f76ed51c5da70a4ecc8d1a9d2daa26"
+    },
+    {
+      "path": "user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md",
+      "title": "Songwriting And Ai Music",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music",
+      "converted_from_html": true,
+      "sha256": "01f0bc866c754e43696df04514952ec1b5f2e5ed2ee2e6725efeb7f67e315afc"
+    },
+    {
+      "path": "user-guide/skills/bundled/devops/devops-sdlc-review.md",
+      "title": "Sdlc Review",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/devops/devops-sdlc-review",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/devops/devops-sdlc-review",
+      "converted_from_html": true,
+      "sha256": "91c1cd9848080859dcefc14e6df47aa4e20dd764fbc1641994263ab24420b43f"
+    },
+    {
+      "path": "user-guide/skills/bundled/email/email-email-inbox-triage.md",
+      "title": "Email Inbox Triage",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/email/email-email-inbox-triage",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "email"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/email/email-email-inbox-triage",
+      "converted_from_html": true,
+      "sha256": "06d066f0c5f0b8030d4642666fe5b76f75a86366629ff464342f8c63a3110ae2"
+    },
+    {
+      "path": "user-guide/skills/bundled/email/email-himalaya.md",
+      "title": "Himalaya",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/email/email-himalaya",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "email"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/email/email-himalaya",
+      "converted_from_html": true,
+      "sha256": "c74af0c76efaa88ac534db7dfefdbd432ab8a710ab3ee29d92e185af7b3275c4"
+    },
+    {
+      "path": "user-guide/skills/bundled/media/media-youtube-content.md",
+      "title": "Youtube Content",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/media/media-youtube-content",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "media"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/media/media-youtube-content",
+      "converted_from_html": true,
+      "sha256": "f7f13102b0b6d44b2c0bde2abe786d1701d02311fea03a3733ce803b6fdd2b92"
+    },
+    {
+      "path": "user-guide/skills/bundled/note-taking/note-taking-obsidian.md",
+      "title": "Obsidian",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "note-taking"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian",
+      "converted_from_html": true,
+      "sha256": "edb7fa849a6696885cba8778fd1526475362b0f200fae44ddc115a81683876af"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-document-to-action-items.md",
+      "title": "Document To Action Items",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items",
+      "converted_from_html": true,
+      "sha256": "523c663f341a5449d1f8ec656274b40b286dc87143689ed6e205d6493a1ae623"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-google-workspace.md",
+      "title": "Google Workspace",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-google-workspace",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-google-workspace",
+      "converted_from_html": true,
+      "sha256": "d1f1d6dacf79e06d51ed739f348fbf6d468634d3d56ca58f1015c2086b6c46d2"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-maps.md",
+      "title": "Maps",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-maps",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-maps",
+      "converted_from_html": true,
+      "sha256": "19e20bbd1c8ed0afbd71e92a48c2761120269e51eb2339e4bc9f1a6f89ef8507"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-meeting-action-items.md",
+      "title": "Meeting Action Items",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items",
+      "converted_from_html": true,
+      "sha256": "880f127ce4b7d0aa633edb510dcbf059eddc1fc996fa561b94546ded77793e39"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-microsoft-office.md",
+      "title": "Microsoft Office",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office",
+      "converted_from_html": true,
+      "sha256": "42cca5ba4d31e7640f87ab64186e98e813b6649e65cbc26d5b0477af05a12b2d"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-pdf.md",
+      "title": "Pdf",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-pdf",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-pdf",
+      "converted_from_html": true,
+      "sha256": "d998aa5e2c671d05ef3f8b89049ee3e0c1cb6833a89ffa14d814826a4ef99cec"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-product-price-monitor.md",
+      "title": "Product Price Monitor",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor",
+      "converted_from_html": true,
+      "sha256": "49d1cb19f5a9071999840cf1708f374c767e30639ec4eb68546fab3ca1aea8da"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md",
+      "title": "Teams Meeting Pipeline",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline",
+      "converted_from_html": true,
+      "sha256": "66952ae15072ea1845f59013c5a46d21971a20fa6462670eb13830e515aa2baa"
+    },
+    {
+      "path": "user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md",
+      "title": "Weekly Review Planning",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning",
+      "converted_from_html": true,
+      "sha256": "04c033bb1a05346beeda3827b402bff31ec25bfd85f3b69c7087d71937179544"
+    },
+    {
+      "path": "user-guide/skills/bundled/research/research-arxiv.md",
+      "title": "Arxiv",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-arxiv",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-arxiv",
+      "converted_from_html": true,
+      "sha256": "623c6cbb02884d625493b4c04de13cf11692ef24f7fab251345981df84fd35de"
+    },
+    {
+      "path": "user-guide/skills/bundled/research/research-competitor-news-monitor.md",
+      "title": "Competitor News Monitor",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-competitor-news-monitor",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-competitor-news-monitor",
+      "converted_from_html": true,
+      "sha256": "fe8b38fa4ead5d47b59ae25f985dc34dd8e8a39f65eee97c937fc8da2c354851"
+    },
+    {
+      "path": "user-guide/skills/bundled/research/research-grounded-citations.md",
+      "title": "Grounded Citations",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-grounded-citations",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/research/research-grounded-citations",
+      "converted_from_html": true,
+      "sha256": "1732f7e9531dd08264fe24a66e80fcc07052ed1f0883095c04a1a65bfe3bbb84"
+    },
+    {
+      "path": "user-guide/skills/bundled/social-media/social-media-xurl.md",
+      "title": "Xurl",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "social-media"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl",
+      "converted_from_html": true,
+      "sha256": "1d80824d3fc7c38e9bcc5fc076a8b72d643c0e73cab3553e5d51553a5533dbd1"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-codebase-inspection.md",
+      "title": "Codebase Inspection",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection",
+      "converted_from_html": true,
+      "sha256": "66bfc4a44200a7416714133861d2d1568ef24d953c74ad7e37fd98d47978b646"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-dogfood.md",
+      "title": "Dogfood",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-dogfood",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-dogfood",
+      "converted_from_html": true,
+      "sha256": "8d9d927ef3065287995c4c037f57cde94ef50a971bac1a037b8d0226627c862f"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-github.md",
+      "title": "Github",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-github",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-github",
+      "converted_from_html": true,
+      "sha256": "cedc38a045c577b80079034f2a0436ada75feb6481a6b2c91a2f636a3600daba"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-requesting-code-review.md",
+      "title": "Requesting Code Review",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review",
+      "converted_from_html": true,
+      "sha256": "cb096463b728c809db222b1e1ab6280865fce9f09a1e4d934e6dde564fcee8e5"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-simplify-code.md",
+      "title": "Simplify Code",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-simplify-code",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-simplify-code",
+      "converted_from_html": true,
+      "sha256": "72ed068e563b09495f6564072d52ecd03fdc16e48795fa87c36b53ddfc59e656"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-spike.md",
+      "title": "Spike",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-spike",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-spike",
+      "converted_from_html": true,
+      "sha256": "da8dff0ca72315e559203ba648430ffcb62824edb19337b52be065c4788c3297"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-systematic-debugging.md",
+      "title": "Systematic Debugging",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging",
+      "converted_from_html": true,
+      "sha256": "8ed0385cd4442f55b11de0c1867bbc141c6d984e173c6e68b9e79e75ccca172d"
+    },
+    {
+      "path": "user-guide/skills/bundled/software-development/software-development-test-driven-development.md",
+      "title": "Test Driven Development",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development",
+      "converted_from_html": true,
+      "sha256": "8c7c68cc4693330aa1a1fc2355cb78d3f5c88a8c9fd9052eec4d49b89782d27b"
+    },
+    {
+      "path": "user-guide/skills/bundled/web/web-blocked-page-recovery.md",
+      "title": "Blocked Page Recovery",
+      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/web/web-blocked-page-recovery",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Bundled",
+        "web"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/web/web-blocked-page-recovery",
+      "converted_from_html": true,
+      "sha256": "8e51e06edf24c06d6d77b41709470fc57ebdbb0f96ef80f4035862b9687704cb"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md",
+      "title": "Agent Merge Conflict Arbiter",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter",
+      "converted_from_html": true,
+      "sha256": "55f86274881e0e535e06ecfe3d62842550865406b5bc1876e8028d7d012935f4"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli.md",
+      "title": "Antigravity Cli",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli",
+      "converted_from_html": true,
+      "sha256": "d81dcb634b8a3b49a310333770a276fd3e7c7b3893516356bb3ddb967a77e72c"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md",
+      "title": "Blackbox",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox",
+      "converted_from_html": true,
+      "sha256": "5c765ece07defc4799bfc2e24690e610f7e76e2b660c8eff8fddfdb18004197e"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow.md",
+      "title": "Dynamic Workflow",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow",
+      "converted_from_html": true,
+      "sha256": "d76f7e209b3590896de8c5bec6bdcb7b30bbd2becab140ee1735eff6c558abd0"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md",
+      "title": "Grok",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok",
+      "converted_from_html": true,
+      "sha256": "e3fadfc54503db0b23827db4aa995988948e32692432c7a7e99b37d698204c7b"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md",
+      "title": "Opencode",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode",
+      "converted_from_html": true,
+      "sha256": "3e3f3497ccfea457f3782aec1ce370f5e36e5a79759d1f44b27e3b1e54cca271"
+    },
+    {
+      "path": "user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands.md",
+      "title": "Openhands",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "autonomous-ai-agents"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands",
+      "converted_from_html": true,
+      "sha256": "a0c9a7c8e3646f3695b9c78f6d3a6c48bc35adcbf8d35870cfddee348c7a6fff"
+    },
+    {
+      "path": "user-guide/skills/optional/blockchain/blockchain-evm.md",
+      "title": "Evm",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-evm",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "blockchain"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-evm",
+      "converted_from_html": true,
+      "sha256": "4ea184ac175120d1f5842a6d56ccdde43dac8dfb5407ca35a3f1123f72c0cddd"
+    },
+    {
+      "path": "user-guide/skills/optional/blockchain/blockchain-hyperliquid.md",
+      "title": "Hyperliquid",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "blockchain"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid",
+      "converted_from_html": true,
+      "sha256": "600a3629cdc57cb0ce8dc24f6ec4115c0b953b5b657fe5eb02912ba9a2eb029a"
+    },
+    {
+      "path": "user-guide/skills/optional/blockchain/blockchain-solana.md",
+      "title": "Solana",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-solana",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "blockchain"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-solana",
+      "converted_from_html": true,
+      "sha256": "5d0da523e8a89e38fef6941a670cd923fbb858e139490eb00873f00474fa4c77"
+    },
+    {
+      "path": "user-guide/skills/optional/communication/communication-one-three-one-rule.md",
+      "title": "One Three One Rule",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/communication/communication-one-three-one-rule",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "communication"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/communication/communication-one-three-one-rule",
+      "converted_from_html": true,
+      "sha256": "a7b087d71d3edfaab4438e9106c7883434d85cda4c13dae3cfbdcd7432eb47f6"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-ai-presenter-video.md",
+      "title": "Ai Presenter Video",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
+      "converted_from_html": true,
+      "sha256": "a8144877b9d3260656e959969d6a0b1adb663b9047330687406e3c2863493735"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-anatomy.md",
+      "title": "Anatomy",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-anatomy",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-anatomy",
+      "converted_from_html": true,
+      "sha256": "6ae2b01efc59a5ccd01656b27a29261848b76c8fa0d9bab950452a2a61c79d95"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-archify.md",
+      "title": "Archify",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-archify",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-archify",
+      "converted_from_html": true,
+      "sha256": "7166415df6cf5b8f656c18bd09737edc43445a3f5671571f67661a149239c4fc"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-ascii-art.md",
+      "title": "Ascii Art",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ascii-art",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ascii-art",
+      "converted_from_html": true,
+      "sha256": "acedc6418f015ed28ada3531674b643a97a65269a8d3cda014469c37da2736f7"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-auteur.md",
+      "title": "Auteur",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-auteur",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-auteur",
+      "converted_from_html": true,
+      "sha256": "57814c50894ff5e1c7c6334d8884df1f21c18efb2d235c337935a8a615df3677"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md",
+      "title": "Baoyu Article Illustrator",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator",
+      "converted_from_html": true,
+      "sha256": "d65e43a41b757c7946f3a169f869923be43c3fa2c71f51a64cf662647a7e30ee"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-baoyu-comic.md",
+      "title": "Baoyu Comic",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-baoyu-comic",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-baoyu-comic",
+      "converted_from_html": true,
+      "sha256": "778b171ea102d6c1092461948ac19bd3b71cc2cdf0acff15a1259db84a5fc493"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-brag.md",
+      "title": "Brag",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag",
+      "converted_from_html": true,
+      "sha256": "cc48162503a283dda2fa4ff68393609c18c88649960ac44736124f5772af3901"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-brag-slim.md",
+      "title": "Brag Slim",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag-slim",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag-slim",
+      "converted_from_html": true,
+      "sha256": "beb0124bc90d5cd12183b3747497312d67bedd8c8877f13b40a2f3a706ad09ca"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-comfyui.md",
+      "title": "Comfyui",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-comfyui",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-comfyui",
+      "converted_from_html": true,
+      "sha256": "553b2cc0da704b609913e699d8b917adc47112af531af49e733d8224abef46d3"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-concept-diagrams.md",
+      "title": "Concept Diagrams",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-concept-diagrams",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-concept-diagrams",
+      "converted_from_html": true,
+      "sha256": "241a7f2ac1caaa977c83d2c5aad0f720017f52f3fb10695f72d6f0447dae0214"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-creative-ideation.md",
+      "title": "Creative Ideation",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-creative-ideation",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-creative-ideation",
+      "converted_from_html": true,
+      "sha256": "089a5abd45deada32dab3303e622bd449b472d0eba88b8c14b481aff314006c1"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-design-md.md",
+      "title": "Design Md",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-design-md",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-design-md",
+      "converted_from_html": true,
+      "sha256": "ad2a1e6d45280f12e4bcb78e8eca7a67293e154b8765384895cc7409bcc4e6b9"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-draw-your-font.md",
+      "title": "Draw Your Font",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-draw-your-font",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-draw-your-font",
+      "converted_from_html": true,
+      "sha256": "b055a1f29ef9fef253b1f9f91859e0dde090500b31590d49b0ee8b2ea6c8d011"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-dream-loop.md",
+      "title": "Dream Loop",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-dream-loop",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-dream-loop",
+      "converted_from_html": true,
+      "sha256": "686d7febf997fb475ebe07d85717519d465e4a78f64930111d09bd130a75eced"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-excalidraw.md",
+      "title": "Excalidraw",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-excalidraw",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-excalidraw",
+      "converted_from_html": true,
+      "sha256": "fd92e38414f79ee6c5b546ba7f5af109c141ba11fe1ab128fd5de4eaa5986953"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-heartmula.md",
+      "title": "Heartmula",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-heartmula",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-heartmula",
+      "converted_from_html": true,
+      "sha256": "b788ef5106dfcc72c44f2a4e840260067b222a3f3b3c71a9d3d76f79b63e6240"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-hyperframes.md",
+      "title": "Hyperframes",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-hyperframes",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-hyperframes",
+      "converted_from_html": true,
+      "sha256": "a7b59e048dab09d73e9ff4ea24ee68b7fdecdbb4c9cdcc3f82f0b066e0d4f878"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-impeccable.md",
+      "title": "Impeccable",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-impeccable",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-impeccable",
+      "converted_from_html": true,
+      "sha256": "2c3ca9760812e6ad417fe014130b1adef170ff6f1834b532bdd8bef40654023d"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-ip-as-logo.md",
+      "title": "Ip As Logo",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ip-as-logo",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ip-as-logo",
+      "converted_from_html": true,
+      "sha256": "9bec4c0aca79b6abab9be05234223277320a902aeb27b785c37a2f415f8c7bca"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md",
+      "title": "Kanban Video Orchestrator",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator",
+      "converted_from_html": true,
+      "sha256": "813909c90b08e1bf96ab366c404a59672e5fd199fef8daba2901a28835ddbf80"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-meme-generation.md",
+      "title": "Meme Generation",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-meme-generation",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-meme-generation",
+      "converted_from_html": true,
+      "sha256": "4dbcb6f35ab33c86d4a5698267f4fbf94fb7654e8c3f1addff82dccee2622173"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-mono-color.md",
+      "title": "Mono Color",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-mono-color",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-mono-color",
+      "converted_from_html": true,
+      "sha256": "7eeed5342daa27be94fe8a91891b92e4f55864d5a5b9e947559e0cb4bb426517"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-pixel-art.md",
+      "title": "Pixel Art",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-pixel-art",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-pixel-art",
+      "converted_from_html": true,
+      "sha256": "3fad84c6dad63194cd8e7deedf2e2ff908a2cbf7071a90a514b45c2d45114121"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-pretext.md",
+      "title": "Pretext",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-pretext",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-pretext",
+      "converted_from_html": true,
+      "sha256": "b5317c5b1f9507fad5fa1531b9179bd7209b49f9c76102093eccaabb27c1bc56"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-simple-english.md",
+      "title": "Simple English",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-simple-english",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-simple-english",
+      "converted_from_html": true,
+      "sha256": "34e63fe11d15c4086ae732d58ee0ac8e843611468ecc40d24fac44b2cd91f7e5"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-sketch.md",
+      "title": "Sketch",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-sketch",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-sketch",
+      "converted_from_html": true,
+      "sha256": "7be49c7f5bf295c8ee590683ef5646740d78295d8385618d51dc58cd3ff9491d"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-social-media-content-calendar.md",
+      "title": "Social Media Content Calendar",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar",
+      "converted_from_html": true,
+      "sha256": "2dbd47601df19d9c67900e595da46affa0d049b06053e0dd3e82f127b8507cfb"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-system-atlas.md",
+      "title": "System Atlas",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-system-atlas",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-system-atlas",
+      "converted_from_html": true,
+      "sha256": "16031461a2bad34434f0ab013bb4f2de682a534654dc32073b8b4f871e13acfd"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-tldraw-offline.md",
+      "title": "Tldraw Offline",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-tldraw-offline",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-tldraw-offline",
+      "converted_from_html": true,
+      "sha256": "1712a09162a6caed88bf76fb942af2d144a219ce716e96aaf3128a147be6843e"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-unreal-mcp.md",
+      "title": "Unreal Mcp",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-unreal-mcp",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-unreal-mcp",
+      "converted_from_html": true,
+      "sha256": "bde6b6a9db45445cbb325f11172420277c75f07dde4b3e148ae44b3f9c468bdc"
+    },
+    {
+      "path": "user-guide/skills/optional/data-science/data-science-jupyter-notebook.md",
+      "title": "Jupyter Notebook",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "data-science"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook",
+      "converted_from_html": true,
+      "sha256": "d7225615d1fee670654656d934c789b543c308aeb6cf2e7cce110bc53a4c2bb7"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-actual-setup.md",
+      "title": "Actual Setup",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-actual-setup",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-actual-setup",
+      "converted_from_html": true,
+      "sha256": "7a91dc5b5df4dc4f7d4259c8126bf601e56ab1470ff08c8788abf64c29d42471"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-docker-management.md",
+      "title": "Docker Management",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-docker-management",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-docker-management",
+      "converted_from_html": true,
+      "sha256": "f9402cf12b9e52217232ff2817828afee625b68a938039d0052401bbffe95fd7"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md",
+      "title": "Hermes S6 Container Supervision",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision",
+      "converted_from_html": true,
+      "sha256": "28f677313a9913dd92762257d510056d9c212eb88d8518630cc2ec851cd5a34e"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-inference-sh-cli.md",
+      "title": "Inference Sh Cli",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-inference-sh-cli",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-inference-sh-cli",
+      "converted_from_html": true,
+      "sha256": "cd64d9b76a153b8a2c843cbde16e183941b4981a1378b64bb2196fce905b293f"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-pinggy-tunnel.md",
+      "title": "Pinggy Tunnel",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel",
+      "converted_from_html": true,
+      "sha256": "7051780f250185fd2f736443399489c27d7c5dcf5d2c2a81969487a50e5f1eaf"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-setup-wizard-generator.md",
+      "title": "Setup Wizard Generator",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator",
+      "converted_from_html": true,
+      "sha256": "7ebe3a88208de1a1e9ba3552f7effdf91976bf9a7437d735472f09bc55897480"
+    },
+    {
+      "path": "user-guide/skills/optional/devops/devops-watchers.md",
+      "title": "Watchers",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-watchers",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "devops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-watchers",
+      "converted_from_html": true,
+      "sha256": "109d14a9b8ab90a6fb1d1d163ce9ee016ca78e452b7ca8a6be57cb3678e29ee1"
+    },
+    {
+      "path": "user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md",
+      "title": "Adversarial Ux Test",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "dogfood"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test",
+      "converted_from_html": true,
+      "sha256": "62bc481ed7317913e4e4e4ff2db41c70e304690352477e4544564f8394992407"
+    },
+    {
+      "path": "user-guide/skills/optional/email/email-agentmail.md",
+      "title": "Agentmail",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/email/email-agentmail",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "email"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/email/email-agentmail",
+      "converted_from_html": true,
+      "sha256": "9b7dc033bdf79291e22ead82d385d171309fa24a75a66ded1997e367bc387b60"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-3-statement-model.md",
+      "title": "3 Statement Model",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-3-statement-model",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-3-statement-model",
+      "converted_from_html": true,
+      "sha256": "2a11c6b59a1e7eb6ae87f89167d739d1e431daee4a13797bf3dd926a1187d020"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-comps-analysis.md",
+      "title": "Comps Analysis",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-comps-analysis",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-comps-analysis",
+      "converted_from_html": true,
+      "sha256": "c4b1a583f5e88aff6e04969403cdac1bc69d8b8d4823bdf62455f23f1c639ce0"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-dcf-model.md",
+      "title": "Dcf Model",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-dcf-model",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-dcf-model",
+      "converted_from_html": true,
+      "sha256": "3d66735764890a8b91f781df8b967814ce95f86f321cd90f7bf200e928dfbaba"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-excel-author.md",
+      "title": "Excel Author",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-excel-author",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-excel-author",
+      "converted_from_html": true,
+      "sha256": "fa403cce37237d164a73bdae7fa772cf5d79b07d48aab67684d011fdd844cf8b"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-lbo-model.md",
+      "title": "Lbo Model",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-lbo-model",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-lbo-model",
+      "converted_from_html": true,
+      "sha256": "74e7b4b7f57e28927e5f65c9f5d5a24fec1844a3dd8e13665eb1ccf2651002eb"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-merger-model.md",
+      "title": "Merger Model",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-merger-model",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-merger-model",
+      "converted_from_html": true,
+      "sha256": "3107401e3159a12009e66f48e2d60de5c83481322fb84feaca75899f7899b49a"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-polymarket.md",
+      "title": "Polymarket",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-polymarket",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-polymarket",
+      "converted_from_html": true,
+      "sha256": "d5be0e51d983a47e215496bbe54e8bbbeca1a6802fc11620ad3165e032b415c9"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-pptx-author.md",
+      "title": "Pptx Author",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-pptx-author",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-pptx-author",
+      "converted_from_html": true,
+      "sha256": "a7289562e643cc770873236d68ea204099acfd01a6f4e86e3469682b96600162"
+    },
+    {
+      "path": "user-guide/skills/optional/finance/finance-stocks.md",
+      "title": "Stocks",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-stocks",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "finance"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-stocks",
+      "converted_from_html": true,
+      "sha256": "7b615b033bcf7ddcf593a138712c61152c5377038d2d6f810ea9c50551d2a7ea"
+    },
+    {
+      "path": "user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md",
+      "title": "Minecraft Modpack Server",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "gaming"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server",
+      "converted_from_html": true,
+      "sha256": "175fb240ece520ac29f3fc5e534e58392c2849c2199cf44e9c7361743c9397d9"
+    },
+    {
+      "path": "user-guide/skills/optional/gaming/gaming-pokemon-player.md",
+      "title": "Pokemon Player",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/gaming/gaming-pokemon-player",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "gaming"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/gaming/gaming-pokemon-player",
+      "converted_from_html": true,
+      "sha256": "74d5236a7c3de62d951c25c4cf944c7b929633ef3dbeb33ade2320239772b3ad"
+    },
+    {
+      "path": "user-guide/skills/optional/health/health-fitness-nutrition.md",
+      "title": "Fitness Nutrition",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/health/health-fitness-nutrition",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "health"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/health/health-fitness-nutrition",
+      "converted_from_html": true,
+      "sha256": "163a5e3a5270cfc8905f38b369f0ccfe20e8da8e2e528104c1bd914d48a1c14b"
+    },
+    {
+      "path": "user-guide/skills/optional/health/health-neuroskill-bci.md",
+      "title": "Neuroskill Bci",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/health/health-neuroskill-bci",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "health"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/health/health-neuroskill-bci",
+      "converted_from_html": true,
+      "sha256": "c7b0678130122eee258addeb6565d97064c56b0a374b32d322c143986e78e479"
+    },
+    {
+      "path": "user-guide/skills/optional/mcp/mcp-fastmcp.md",
+      "title": "Fastmcp",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-fastmcp",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mcp"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-fastmcp",
+      "converted_from_html": true,
+      "sha256": "e62fefab8558b45846def2c3b3397952d028555b836dc64605c764ff85b0a2fb"
+    },
+    {
+      "path": "user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway.md",
+      "title": "Mcp Oauth Remote Gateway",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mcp"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway",
+      "converted_from_html": true,
+      "sha256": "d88a80840825b2f789842c2ea3ae29a2bf1aa6012fba9b2432dfa06ea7113316"
+    },
+    {
+      "path": "user-guide/skills/optional/mcp/mcp-mcporter.md",
+      "title": "Mcporter",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-mcporter",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mcp"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-mcporter",
+      "converted_from_html": true,
+      "sha256": "25d608a9243e5125b5396340aa087a790fc697f414a8e40696bccdc65b361b5e"
+    },
+    {
+      "path": "user-guide/skills/optional/media/media-gif-search.md",
+      "title": "Gif Search",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/media/media-gif-search",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "media"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/media/media-gif-search",
+      "converted_from_html": true,
+      "sha256": "f6b4f02b50736fe8864b4f586f8ada4381e9d9218c8f15adc4f7368c0d52ee59"
+    },
+    {
+      "path": "user-guide/skills/optional/media/media-songsee.md",
+      "title": "Songsee",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/media/media-songsee",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "media"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/media/media-songsee",
+      "converted_from_html": true,
+      "sha256": "6b40ebd2ad5eea212ade40ff264f731cb03b429c655a79a77af6f9ccbba4629c"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-accelerate.md",
+      "title": "Accelerate",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-accelerate",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-accelerate",
+      "converted_from_html": true,
+      "sha256": "3f1d03136c6147cbab3fce46be27b62c7f7da23e78bf7016d17dfe36ad8b8be9"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-training-axolotl.md",
+      "title": "Axolotl",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-training-axolotl",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-training-axolotl",
+      "converted_from_html": true,
+      "sha256": "05aa6ed35752b025cdd7503f2f60e556ae64d7291116587978e8ae3ea4506896"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-chroma.md",
+      "title": "Chroma",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-chroma",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-chroma",
+      "converted_from_html": true,
+      "sha256": "ce11049ac69d73f45a1e0bdf85d3c2a0c66e0ba6185ffbac4e06b4471d277623"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-research-dspy.md",
+      "title": "Dspy",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-research-dspy",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-research-dspy",
+      "converted_from_html": true,
+      "sha256": "295d71bcda38ec20a4d30e00be19d1211fee1ef3adb1e3913a04d03309f5c427"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md",
+      "title": "Evaluating Llms Harness",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness",
+      "converted_from_html": true,
+      "sha256": "193692d13387c46b12f05b19247c45e67506c145e139c8ee90bddd17418ceb07"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-faiss.md",
+      "title": "Faiss",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-faiss",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-faiss",
+      "converted_from_html": true,
+      "sha256": "a17a7689ef3649bd3c5c895eba4ce3abc0881040e8fbdfd8b18cba853820fd75"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-flash-attention.md",
+      "title": "Flash Attention",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-flash-attention",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-flash-attention",
+      "converted_from_html": true,
+      "sha256": "881fda1bdb3e182be054a7a9e4e612f084a30fee0f8c8bc2e1c841f391e611b5"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-lambda-labs.md",
+      "title": "Lambda Labs",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-lambda-labs",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-lambda-labs",
+      "converted_from_html": true,
+      "sha256": "1347eb3799e082cd8106d00f96552691af008365d864ef6218a22c4050de2c58"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md",
+      "title": "Llama Cpp",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp",
+      "converted_from_html": true,
+      "sha256": "de1abb620e95972d9fa268d4156022072a6c18b2dec9d74960fb41ea9944fd45"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-modal.md",
+      "title": "Modal",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-modal",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-modal",
+      "converted_from_html": true,
+      "sha256": "ecde21778a05ef4267a58be1496d6843c4328aa82f07adaee8db23e48e03c56c"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-nemo-curator.md",
+      "title": "Nemo Curator",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-nemo-curator",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-nemo-curator",
+      "converted_from_html": true,
+      "sha256": "8e0fe701a44c81feb431a1aba0e5459b89b00135c29a5a7e6acd2663febf3640"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-obliteratus.md",
+      "title": "Obliteratus",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-obliteratus",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-obliteratus",
+      "converted_from_html": true,
+      "sha256": "6269100bd559624565aa933ea0152840559b7521862bc4a8397df5c195d4f82a"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-peft.md",
+      "title": "Peft",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-peft",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-peft",
+      "converted_from_html": true,
+      "sha256": "a1b7883e32f84ec4a71d3c38981ea8d22586e655db83652c328420f8b93ee43c"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-pytorch-fsdp.md",
+      "title": "Pytorch Fsdp",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp",
+      "converted_from_html": true,
+      "sha256": "651bbfc6acd535a0ece0d8ef10233687a0c9851e5b3d9a2930c9a00bc77c6812"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-pytorch-lightning.md",
+      "title": "Pytorch Lightning",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning",
+      "converted_from_html": true,
+      "sha256": "85b4dbcbee939a09e1e0d1b385303bae94899db94236a548358f6c2b274f54ab"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-saelens.md",
+      "title": "Saelens",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-saelens",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-saelens",
+      "converted_from_html": true,
+      "sha256": "d23388e892e90d64c37948c66821deca7d2983599f7bb9af853bb94cdf84240a"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md",
+      "title": "Segment Anything Model",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model",
+      "converted_from_html": true,
+      "sha256": "db4e387f207ad52b438b61b21be25ab3d1e1e14d0c300ca28a33583652b6a2a5"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md",
+      "title": "Serving Llms Vllm",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm",
+      "converted_from_html": true,
+      "sha256": "9e7dbe9567d1473425619c7ab588b08b806c108e8ff1dde64928f059f31fad7d"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-simpo.md",
+      "title": "Simpo",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-simpo",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-simpo",
+      "converted_from_html": true,
+      "sha256": "d1e858d972a2fb44ae9827cebc12060b20e561979ab306d4ee75f06ad68f3960"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-slime.md",
+      "title": "Slime",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-slime",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-slime",
+      "converted_from_html": true,
+      "sha256": "083a42576c4a2ea9fa81cdf7e29ed0a1ff6bc82a2b26ec37be34150fb73e3d75"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-tensorrt-llm.md",
+      "title": "Tensorrt Llm",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm",
+      "converted_from_html": true,
+      "sha256": "6f421d9b847b61e3a1d44660928455ddb8f42886eaff75696ad5dfdc20ce88fa"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-torchtitan.md",
+      "title": "Torchtitan",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-torchtitan",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-torchtitan",
+      "converted_from_html": true,
+      "sha256": "e80379adc1b0ce262cc52e45d32bd1de4c28770e81d1bc0c3004b488d2819009"
+    },
+    {
+      "path": "user-guide/skills/optional/mlops/mlops-training-unsloth.md",
+      "title": "Unsloth",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-training-unsloth",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "mlops"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-training-unsloth",
+      "converted_from_html": true,
+      "sha256": "a0993b8373a927fdb6a3e6da1cdf6362deee07f5bf4e75b325f1ba4597b3dbb9"
+    },
+    {
+      "path": "user-guide/skills/optional/payments/payments-stripe-link-cli.md",
+      "title": "Stripe Link Cli",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-link-cli",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "payments"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-link-cli",
+      "converted_from_html": true,
+      "sha256": "fe025838cd1dbff82fc9dd073dbefae8cc6602622d5dc2fc85cb9ee0bd0690ab"
+    },
+    {
+      "path": "user-guide/skills/optional/payments/payments-stripe-projects.md",
+      "title": "Stripe Projects",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-projects",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "payments"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-projects",
+      "converted_from_html": true,
+      "sha256": "aca83547cd11707ceb8fc1ec1a47e9a6fbef23331fbe77af787b3d5ba05f7bf4"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-box.md",
+      "title": "Box",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-box",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-box",
+      "converted_from_html": true,
+      "sha256": "6a2ca2ff5244b226be910a2243c5c7b07b928334858c03c27cb292558140547e"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-canvas.md",
+      "title": "Canvas",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-canvas",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-canvas",
+      "converted_from_html": true,
+      "sha256": "ff32468956b2b104b2955a0b226335e22e6927f546e14778cd9755bb3a87494b"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-decision-questionnaire.md",
+      "title": "Decision Questionnaire",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire",
+      "converted_from_html": true,
+      "sha256": "f9462baaee9eaa42c5f56f5f088ce0cb9ccac79d30059f570b1733443d51379a"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-here-now.md",
+      "title": "Here Now",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-here-now",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-here-now",
+      "converted_from_html": true,
+      "sha256": "41c27a8f59fe51a8b938654008c56dd6c9ac826be628b81610b756ec801c52ba"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-live-dashboard.md",
+      "title": "Live Dashboard",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-live-dashboard",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-live-dashboard",
+      "converted_from_html": true,
+      "sha256": "749fbfe03d3c5956ea66220a04acbd013e09e20d83b81441f1c51d888033e82a"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-memento-flashcards.md",
+      "title": "Memento Flashcards",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards",
+      "converted_from_html": true,
+      "sha256": "3f888d744ddffb8000a64d5701ef84ab2753b523b9fec30d475d334664336913"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-property-listings.md",
+      "title": "Property Listings",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-property-listings",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-property-listings",
+      "converted_from_html": true,
+      "sha256": "4970746fb40319e86c197ba09424f751a522dac5fd11acc1274c619900419628"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-shop.md",
+      "title": "Shop",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-shop",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-shop",
+      "converted_from_html": true,
+      "sha256": "ce36d2cf8ec4a3b1167f639ac5e568e241f681c3a99be0514fbb3c675f2ba51e"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-siyuan.md",
+      "title": "Siyuan",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-siyuan",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-siyuan",
+      "converted_from_html": true,
+      "sha256": "ed26030694b497b5704041d4432e6172def9b13740ddad3734171728c1db0b91"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-telephony.md",
+      "title": "Telephony",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-telephony",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-telephony",
+      "converted_from_html": true,
+      "sha256": "00ec6a8598ca1f709fe9cd0af3cb6312296f0f8926537e1a0fd0e13e7793523a"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-bioinformatics.md",
+      "title": "Bioinformatics",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-bioinformatics",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-bioinformatics",
+      "converted_from_html": true,
+      "sha256": "7df4448b1fc74d73bd42b0bb4d6ec0d3b32d56dbc781ac1c39ba53b797f45d03"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-blogwatcher.md",
+      "title": "Blogwatcher",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-blogwatcher",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-blogwatcher",
+      "converted_from_html": true,
+      "sha256": "ebf1a99f79e4efc97f1c48b7e6e1070cd0b170d05d1096e1c2c2444541c86956"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-darwinian-evolver.md",
+      "title": "Darwinian Evolver",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-darwinian-evolver",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-darwinian-evolver",
+      "converted_from_html": true,
+      "sha256": "b14f713332776addbc054b5829d567de5152346a83227b7e7d721f9f2a87e0e7"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-domain-intel.md",
+      "title": "Domain Intel",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-domain-intel",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-domain-intel",
+      "converted_from_html": true,
+      "sha256": "cbe17cb03b3d3b2e71f20e58dd96fa0c84bfb504efb83fec4c100b095b64af87"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-drug-discovery.md",
+      "title": "Drug Discovery",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-drug-discovery",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-drug-discovery",
+      "converted_from_html": true,
+      "sha256": "031d4f0c21c3bda175aab9cbc750ecbe300768a9529d405f85b405d6a8b101f7"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-gitnexus-explorer.md",
+      "title": "Gitnexus Explorer",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-gitnexus-explorer",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-gitnexus-explorer",
+      "converted_from_html": true,
+      "sha256": "de30db826b4d13671cd3e70ce5176d39303068d93821b1afb7c9881415fa9df3"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-llm-wiki.md",
+      "title": "Llm Wiki",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-llm-wiki",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-llm-wiki",
+      "converted_from_html": true,
+      "sha256": "45258067ecadad4c2eb7811051fe32b8e9db229085505d100d450d7768b0e046"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-osint-investigation.md",
+      "title": "Osint Investigation",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-osint-investigation",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-osint-investigation",
+      "converted_from_html": true,
+      "sha256": "13a048e10328afdd329ad6e297b183f633157ae7d64b170bedec372448250090"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-parallel-cli.md",
+      "title": "Parallel Cli",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-parallel-cli",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-parallel-cli",
+      "converted_from_html": true,
+      "sha256": "4039222f12e56982c26c0b10fef152bf30369d19d7f2320e4cb9aa59ef4a72fd"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-qmd.md",
+      "title": "Qmd",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-qmd",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-qmd",
+      "converted_from_html": true,
+      "sha256": "669752078c4b9bf40e042743c9568e7fe64e63ac6fc72079aaf76b43b7009931"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-research-paper-writing.md",
+      "title": "Research Paper Writing",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-research-paper-writing",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-research-paper-writing",
+      "converted_from_html": true,
+      "sha256": "4a0ab8561e6c2a99029675ea358fddb1fda5ddba39a806095e53fcc7b1d273ff"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-rss-feeds.md",
+      "title": "Rss Feeds",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-rss-feeds",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-rss-feeds",
+      "converted_from_html": true,
+      "sha256": "b0839252930d26efe072d6e04c740969d8b1a785816e692c2b33fa78b1f0b997"
+    },
+    {
+      "path": "user-guide/skills/optional/research/research-scrapling.md",
+      "title": "Scrapling",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-scrapling",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "research"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/research/research-scrapling",
+      "converted_from_html": true,
+      "sha256": "0c3240a9a1853b79c5e01cdb302411773f674a0700184adedf75aafacb4c7970"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-1password.md",
+      "title": "1Password",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-1password",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-1password",
+      "converted_from_html": true,
+      "sha256": "6a57cb8d6d6b949334f98e5c634714ce1c11b8a8822e0b8bbc274cd0e10c4486"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-godmode.md",
+      "title": "Godmode",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-godmode",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-godmode",
+      "converted_from_html": true,
+      "sha256": "3d71b122ef5c0595053be5027ca077b11a2f6d27eb7077e774c44cea91f34060"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-oss-forensics.md",
+      "title": "Oss Forensics",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-oss-forensics",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-oss-forensics",
+      "converted_from_html": true,
+      "sha256": "5f1078aa0651f9a37761c0c2518265dab28367aabfc0df95a6146124fc0e9dc1"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-sherlock.md",
+      "title": "Sherlock",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-sherlock",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-sherlock",
+      "converted_from_html": true,
+      "sha256": "19a57d3fbc2ad6e9b5b8197d03371d7bf097164468045fa11007385694a7063a"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-unbroker.md",
+      "title": "Unbroker",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-unbroker",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-unbroker",
+      "converted_from_html": true,
+      "sha256": "2ade176c8e1e40abc40f2d279e22fa56941d4c0064c5f53308068be30ce09195"
+    },
+    {
+      "path": "user-guide/skills/optional/security/security-web-pentest.md",
+      "title": "Web Pentest",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-web-pentest",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "security"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/security/security-web-pentest",
+      "converted_from_html": true,
+      "sha256": "2cb404001358645311066dc489c23f53a58e7042297d8f7d8d350034441e120a"
+    },
+    {
+      "path": "user-guide/skills/optional/smart-home/smart-home-openhue.md",
+      "title": "Openhue",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/smart-home/smart-home-openhue",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "smart-home"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/smart-home/smart-home-openhue",
+      "converted_from_html": true,
+      "sha256": "70ad3079e2dc20427fa66ae573c79b5eaf572b65a545002d460a63af00851f38"
+    },
+    {
+      "path": "user-guide/skills/optional/social-media/social-media-reddit-reading.md",
+      "title": "Reddit Reading",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/social-media/social-media-reddit-reading",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "social-media"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/social-media/social-media-reddit-reading",
+      "converted_from_html": true,
+      "sha256": "67631d47fc2bec6f88d0083f3ddbeb4c0a90a28a83015bfa56c46fb166076516"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-ast-grep.md",
+      "title": "Ast Grep",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-ast-grep",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-ast-grep",
+      "converted_from_html": true,
+      "sha256": "05cd847bdc40b82be1860737b3d3a764a122271fae164d1ddda4d714e8cd2998"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-code-wiki.md",
+      "title": "Code Wiki",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-code-wiki",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-code-wiki",
+      "converted_from_html": true,
+      "sha256": "4b5e445e82a786e4c4202000605f6507cf4d400c4367ce7befd7bf47abc0c5ce"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-grill-me.md",
+      "title": "Grill Me",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-grill-me",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-grill-me",
+      "converted_from_html": true,
+      "sha256": "474bc7cdfb55a9b7565eb663ea0dcf2d54f94890a3ed6466f5a9f97f69e0442b"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md",
+      "title": "Hermes Agent Skill Authoring",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring",
+      "converted_from_html": true,
+      "sha256": "ce77e9444b84d75388a6cbd39a815a3961c6711218cb7af90a1f7e14d54902b5"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md",
+      "title": "Inspecting Hermes Desktop Dom",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom",
+      "converted_from_html": true,
+      "sha256": "29b1cc0950689837cdce28f7f7914e12827b72d1b3182a8888fe5165fb5b6052"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md",
+      "title": "Node Inspect Debugger",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger",
+      "converted_from_html": true,
+      "sha256": "13c455235d4a2e0001773b213ce1c8abf5d08122c8ed98fcbd98071304fbaf93"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-pr-lens.md",
+      "title": "Pr Lens",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-pr-lens",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-pr-lens",
+      "converted_from_html": true,
+      "sha256": "a8fbaf2808df501ca24ad5bc4ddf3b13ec84fbb064479ddcd53f46851c3837c7"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-python-debugpy.md",
+      "title": "Python Debugpy",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-python-debugpy",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-python-debugpy",
+      "converted_from_html": true,
+      "sha256": "00604fa6b459052f6f02331bd84ef372e237be58d6ee8ad5a844e1e33fac76e6"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md",
+      "title": "Rest Graphql Debug",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug",
+      "converted_from_html": true,
+      "sha256": "4618969e0fb3940c4bc61d0395189197e8729ee905562870238f1725de70c753"
+    },
+    {
+      "path": "user-guide/skills/optional/software-development/software-development-subagent-driven-development.md",
+      "title": "Subagent Driven Development",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "software-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development",
+      "converted_from_html": true,
+      "sha256": "c79150c36543942938f564a8729d128692a5a9575407f30b814dcd50ca2c0d9f"
+    },
+    {
+      "path": "user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md",
+      "title": "Cloudflare Temporary Deploy",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "web-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy",
+      "converted_from_html": true,
+      "sha256": "a046666b272d48dd39caa5060a7e241b523ff4ed2c83225ed706604be438f51e"
+    },
+    {
+      "path": "user-guide/skills/optional/web-development/web-development-har-derived-api-client.md",
+      "title": "Har Derived Api Client",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "web-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client",
+      "converted_from_html": true,
+      "sha256": "474cf91ca8d50bef843be53e99cff546ba221965a3469d3d0d122757d287b30e"
+    },
+    {
+      "path": "user-guide/skills/optional/web-development/web-development-page-agent.md",
+      "title": "Page Agent",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-page-agent",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "web-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-page-agent",
+      "converted_from_html": true,
+      "sha256": "0e5b7175a3c515364e4759c71b415cc244157439c977f67bbfe91d5bd7225114"
+    },
+    {
+      "path": "user-guide/skills/optional/web-development/web-development-publish-site.md",
+      "title": "Publish Site",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-publish-site",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "web-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-publish-site",
+      "converted_from_html": true,
+      "sha256": "7cb56829c586f0046d595e68adde3d97c24ddc2152e404139f69e69bb02bf4a1"
+    },
+    {
+      "path": "user-guide/skills/optional/web-development/web-development-scrollcraft.md",
+      "title": "Scrollcraft",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-scrollcraft",
+      "section": [
+        "Hermes Agent",
+        "Browse the Marketplace",
+        "Features",
+        "Tool Gateway",
+        "Skills",
+        "Optional Skills Catalog",
+        "Optional",
+        "web-development"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-scrollcraft",
+      "converted_from_html": true,
+      "sha256": "1f12a583e97e0b8d94d14e235f65b897be7ea0764750ddcd31f4dcd4bba6b442"
     }
   ]
 }

@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://omp.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T02:40:01+00:00",
-  "content_hash": "105535a77becd74231fba0234810676107d19208a3761a562211fefb3445d959",
-  "pages": 59,
+  "updated": "2026-12-11T04:16:20+00:00",
+  "content_hash": "4526e8a99d519dd68e3474f111d1a4890b1178c79b2e4a85dcd5d82664e45738",
+  "pages": 60,
   "failed": [],
   "files": [
     {
@@ -656,6 +656,19 @@
       "source": "https://omp.sh/docs/troubleshooting.md",
       "converted_from_html": false,
       "sha256": "24ad55ec70a8c9c4b37bc062f821f4ca4f17017bacebf200f9b303331d76126a"
+    },
+    {
+      "path": "index--04c630.md",
+      "title": "Overview",
+      "url": "https://omp.sh/docs",
+      "section": [
+        "Oh My Pi",
+        "Documentation",
+        "Get started"
+      ],
+      "source": "https://omp.sh/docs/index.md",
+      "converted_from_html": false,
+      "sha256": "26e2ec2ef63b37477362db5c6f820d4292667806a0eb3a1dc2515c7becf1fcaf"
     }
   ]
 }
