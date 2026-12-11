@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T01:36:41+00:00",
-  "content_hash": "62ba77a0cbb82378f922629f3b24d86f71dc9801d4d5fd4454ff9be7b5bfee6e",
+  "updated": "2026-12-11T02:18:15+00:00",
+  "content_hash": "03b60c47a4967f669d312520927fce67fcd6b54438bb10153c1b782a83ebf926",
   "pages": 254,
   "failed": [],
   "files": [
@@ -2217,7 +2217,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk",
       "converted_from_html": true,
-      "sha256": "a6d462963bf176d9a1f87bd4032d9bddc13ca40f4139a52e34a0becab09211d3"
+      "sha256": "4a77e389dd4bbeac76118354895bdf9f52c799db1dd61218e65079b52a9476a5"
     },
     {
       "path": "developer-guide/egress-internals.md",
@@ -2448,7 +2448,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/public-api",
       "converted_from_html": true,
-      "sha256": "2dc947146daee726fd5ae027c38737d181bcd204741e2c5857f63f95857e75aa"
+      "sha256": "d37024a3c6af166bbdba04b78bb2f5a5e78051cd78db18178db583efae8578bf"
     },
     {
       "path": "developer-guide/pm-audit-status.md",
