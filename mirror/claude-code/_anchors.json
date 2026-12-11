@@ -377,7 +377,7 @@
 ]
 ]
 ],
-"sha256": "ee8e9f8543f8485177c3dc7c212f4632597d86e4c5e2388adee709519255e721"
+"sha256": "bb3f754bcd6d3d1f8d8977cdc021772aa08410515e380b1c9c02f123e769d1d7"
 },
 "agent-sdk/claude-code-features.md": {
 "anchors": [
@@ -1546,7 +1546,7 @@
 ]
 ]
 ],
-"sha256": "fa26aa9c98f62f549512c74e3b75d02db1e66c328b3795ec4985c00732746e91"
+"sha256": "cdeac15dd699ba3a5c1cd0f74110bdb0ee286ec6398b71a87523bc0de8c3e55e"
 },
 "agent-sdk/observability.md": {
 "anchors": [
@@ -10927,7 +10927,7 @@
 ]
 ]
 ],
-"sha256": "00862c808de4d86f6b37bb4530e4a003f9a4a289c1ac2f49d917e53a11fee62b"
+"sha256": "d2085dccb7837cbd82b859204517c956389978afbd0a3123b6aa24c15cecefcc"
 },
 "cloud-environments.md": {
 "anchors": [
@@ -18198,7 +18198,7 @@
 ]
 ]
 ],
-"sha256": "a8b7b9d67e2d0c4a4d1e5b0efba464f7e115f115ee2564990d84b2d3b30c475a"
+"sha256": "5ba5a5cdb701cff7e2c42c7721b7873580f15c0f52c3b13db4d7d7318ddcc657"
 },
 "hipaa-setup.md": {
 "anchors": [
@@ -24570,7 +24570,7 @@
 ]
 ]
 ],
-"sha256": "7b686c77a703fe9a531d7f6f9fd791072ce0799643733c51daa5ca879d298002"
+"sha256": "ae163be1fcc99fdc3e8a190ae610c38b6b415d93b8a87ef9b58d0caee0f984c6"
 },
 "platforms.md": {
 "anchors": [
@@ -33038,7 +33038,7 @@
 ]
 ]
 ],
-"sha256": "4f08e30d9e0cafb3c9afe62dc900701c57fe9d49597399e762c083780a85a3df"
+"sha256": "01e4f9d561a2525cedd89c007d97e59b780adbc258d10abfd694af8316677169"
 },
 "settings-reference.md": {
 "anchors": [
@@ -34979,7 +34979,7 @@
 ]
 ]
 ],
-"sha256": "ce571717a092508a3eed2e3e5c4a3b785f4f711cd0f37aba900ff8bb0e3595dd"
+"sha256": "3bb9ae1d23ba5321882dbbd7c9da7da0736e3fc5807a710301cccb038c625cdd"
 },
 "settings.md": {
 "anchors": [
