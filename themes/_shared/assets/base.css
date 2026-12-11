@@ -224,3 +224,4 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .prose .child-pages > li { margin: .45em 0; }
 .prose .child-desc { color: var(--muted); font-style: italic; font-size: .95em; }
 .prose .child-sub { margin: .3em 0 .2em; }
+.toc li.toc-l4 a { padding-left: 28px; font-size: .95em; }

@@ -7,7 +7,7 @@
 {{ navm.mode_toggle() }}
 {% endblock %}
 {% block page_head %}
-{% if page.section %}<nav class="crumbs"><span>{{ site.tab_title or 'Docs' }}</span><span class="sep">›</span><span>{{ page.section }}</span><span class="sep">›</span><b>{{ page.title }}</b></nav>{% endif %}
+<nav class="crumbs">{% if page.tab %}<span>{{ page.tab }}</span><span class="sep">›</span>{% endif %}{% if page.section %}<span>{{ page.section }}</span><span class="sep">›</span>{% endif %}<b>{{ page.nav_title }}</b></nav>
 <h1 class="title">{{ page.title }}</h1>
 {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
 {% endblock %}

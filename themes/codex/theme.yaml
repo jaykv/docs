@@ -4,3 +4,4 @@ pygments_light: default
 pygments_dark: github-dark
 title_sep: " | "
 title_suffix: Codex Docs (mirror)
+toc_depth: "2-2"

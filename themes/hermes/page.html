@@ -19,7 +19,7 @@
 </div>
 {% endblock %}
 {% block page_head %}
-{% if page.section %}<nav class="crumbs"><span>{{ page.section }}</span><span class="sep">›</span><b>{{ page.title }}</b></nav>{% endif %}
+{% if page.section %}<nav class="crumbs"><span>{{ page.section }}</span><span class="sep">›</span><b>{{ page.nav_title }}</b></nav>{% endif %}
 <h1 class="title">{{ page.title }}</h1>
 {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
 {% endblock %}

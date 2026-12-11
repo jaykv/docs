@@ -5,3 +5,4 @@ pygments_dark: github-dark
 title_sep: " - "
 title_suffix: Claude Code Docs (mirror)
 search_kbd: Ctrl K
+toc_depth: "2-4"

@@ -91,7 +91,7 @@ def md_renderer() -> markdown.Markdown:
             "pymdownx.keys", "pymdownx.mark",
         ],
         extension_configs={
-            "toc": {"slugify": slugify, "permalink": False, "toc_depth": "2-3"},
+            "toc": {"slugify": slugify, "permalink": False, "toc_depth": "2-4"},
             "pymdownx.highlight": {"css_class": "highlight", "guess_lang": False,
                                    "use_pygments": True, "pygments_lang_class": True},
             "pymdownx.tabbed": {"alternate_style": True},
@@ -105,13 +105,13 @@ def md_renderer() -> markdown.Markdown:
 TOC_SKIP = re.compile(r"^(on this page|table of contents|contents)$", re.I)
 
 
-def toc_from(tokens: list, depth: int = 0) -> list[dict]:
+def toc_from(tokens: list, depth: int = 0, levels: tuple = (2, 3)) -> list[dict]:
     out = []
     for t in tokens:
-        if t["level"] in (2, 3) and not TOC_SKIP.match(t["name"]):
+        if t["level"] in levels and not TOC_SKIP.match(t["name"]):
             out.append({"id": t["id"], "name": html.unescape(re.sub(r"<[^>]+>", "", t["name"])),
                         "level": t["level"]})
-        out.extend(toc_from(t.get("children", []), depth + 1))
+        out.extend(toc_from(t.get("children", []), depth + 1, levels))
     return out
 
 
@@ -445,7 +445,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             body = body[lead.end():]
         md.reset()
         content = md.convert(body)
-        toc = toc_from(md.toc_tokens)
+        lo, _, hi = str(tmeta.get("toc_depth", "2-3")).partition("-")
+        toc = toc_from(md.toc_tokens, levels=tuple(range(int(lo), int(hi or lo) + 1)))
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
                            info.get("url", "") if src["type"] == "llms" else "",
                            retabify=bool(tmeta.get("rebuild_tabs")))
@@ -477,6 +478,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
                      "pages": len(doc_paths), "synced": synced, **tmeta},
             "hb": {**hb, "base": up(here) + "../"},
             "page": {"title": title, "description": desc, "content": content, "toc": toc,
+                     "tab": tab.get("title", "") if len(tabs) > 1 else "",
+                     "nav_title": next((n["title"] for n in walk_nodes(tab["items"]) if n.get("rel") == rel), title),
                      "upstream": info.get("url") or manifest["source"],
                      "converted": info.get("converted_from_html", False),
                      "prev": prev_, "next": nxt, "section": section, "path": rel,
@@ -808,8 +811,10 @@ def rebuild_tabs(soup) -> None:
         key = tuple(h.get_text(" ", strip=True) for h in sec["h3"])
         if key in seqs and len(seqs[key]) >= 2:
             continue
-        shapes = {shape(h) for h in sec["h3"]}
-        if len(sec["h3"]) >= 4 and len(shapes) == 1 and 0 < len(next(iter(shapes))) <= 6 \
+        shapes = [shape(h) for h in sec["h3"]]
+        with_media = sum(1 for sh in shapes if any("+img" in x for x in sh))
+        if len(sec["h3"]) >= 4 and all(0 < len(sh) <= 6 for sh in shapes) \
+                and (len(set(shapes)) == 1 or with_media * 2 >= len(shapes)) \
                 and all(len(t) <= 40 for t in key):
             seqs[("__single__", key)] = [sec, sec]   # marker: treat as tabs once
     for key, secs in seqs.items():

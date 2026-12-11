@@ -73,3 +73,32 @@
 .toc li a { padding: 5px 0 5px 10px; border-left: 2px solid transparent; }
 .toc li.toc-l3 a { padding-left: 24px; }
 .toc li a.active { border-left-color: #1a73e8; color: #1a73e8; font-weight: 500; }
+
+/* Starlight tabs as on antigravity.google: a bordered box with a segmented bar */
+.prose .tabbed-set { border: 1px solid #dadce0; border-radius: 12px; overflow: hidden; }
+.prose .tabbed-labels { gap: 2px; padding: 4px 6px; border-bottom: 1px solid #dadce0; background: #f8f9fa; }
+.prose .tabbed-labels > label { border: 1px solid transparent; border-radius: 8px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; color: #3c4043; }
+.prose .tabbed-set > input:checked ~ .tabbed-labels > label { border-bottom-width: 1px; }
+.prose .tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+.prose .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+.prose .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+.prose .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4),
+.prose .tabbed-set > input:nth-child(5):checked ~ .tabbed-labels > :nth-child(5),
+.prose .tabbed-set > input:nth-child(6):checked ~ .tabbed-labels > :nth-child(6),
+.prose .tabbed-set > input:nth-child(7):checked ~ .tabbed-labels > :nth-child(7),
+.prose .tabbed-set > input:nth-child(8):checked ~ .tabbed-labels > :nth-child(8) { background: #fff; border-color: #dadce0; color: #1f1f1f; box-shadow: 0 1px 2px rgba(60,64,67,.12); }
+.prose .tabbed-block { padding: 16px 18px 4px; }
+.prose .tabbed-block .tabbed-set { border-radius: 10px; }
+.prose .tabbed-block .tabbed-labels { background: transparent; }
+[data-theme="dark"] .prose .tabbed-set { border-color: #3c4043; }
+[data-theme="dark"] .prose .tabbed-labels { background: #1b1c20; border-color: #3c4043; }
+[data-theme="dark"] .prose .tabbed-labels > label { color: #bdc1c6; }
+[data-theme="dark"] .prose .tabbed-set > input:checked ~ .tabbed-labels > label { box-shadow: none; }
+/* numbered steps (Starlight <Steps>): circles joined by a line */
+.prose ol { list-style: none; counter-reset: step; padding-left: 0; }
+.prose ol > li { counter-increment: step; position: relative; padding: 0 0 14px 42px; margin: 0; }
+.prose ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #dadce0; background: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: #3c4043; }
+.prose ol > li::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: 4px; width: 1px; background: #dadce0; }
+.prose ol > li:last-child::after { display: none; }
+[data-theme="dark"] .prose ol > li::before { background: #1b1c20; border-color: #3c4043; color: #e3e3e3; }
+[data-theme="dark"] .prose ol > li::after { background: #3c4043; }
