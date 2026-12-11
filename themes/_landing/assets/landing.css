@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --bg: #fbfbfa; --fg: #2b2b2b; --muted: #6b6b6b; --line: #e7e6e3; --card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f0f10; --fg: #e8e8e6; --muted: #9a9a96; --line: #26262a; --card: #161618; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 64px 24px 48px; }
+.intro h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+.intro p { max-width: 640px; color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+.filter { display: flex; align-items: center; gap: 10px; max-width: 360px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 0 12px; color: var(--muted); }
+.filter input { border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; padding: 10px 0; width: 100%; }
+.grid { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--accent, #888); transform: translateY(-1px); }
+.card[hidden] { display: none; }
+.card-main { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; padding: 18px 18px 12px; color: inherit; text-decoration: none; flex: 1; }
+.swatch { grid-row: 1 / 4; width: 36px; height: 36px; border-radius: 9px; background: var(--sw, #ccc); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.name { font-weight: 650; font-size: 17px; line-height: 1.25; }
+.vendor { color: var(--muted); font-size: 14px; }
+.meta { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.card-foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 18px; font-size: 13.5px; }
+.card-foot a { color: var(--fg); text-decoration: none; }
+.card-foot a + a { color: var(--muted); }
+.card-foot a:hover { text-decoration: underline; }
+.foot { margin-top: 48px; color: var(--muted); font-size: 13px; }
+.foot a { color: inherit; }
+/* each harness's own look, as a swatch */
+.h-claude-code { --sw: linear-gradient(135deg, #f5f0e8, #d97757); --accent: #d97757; }
+.h-codex { --sw: linear-gradient(135deg, #f5f5f5, #181818); --accent: #181818; }
+.h-antigravity { --sw: conic-gradient(from 210deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4); --accent: #1a73e8; }
+.h-opencode { --sw: repeating-linear-gradient(90deg, #161616 0 4px, #fafafa 4px 8px); --accent: #161616; }
+.h-pi { --sw: linear-gradient(135deg, #f7f7f7, #c9c9c9); --accent: #1f6e8c; }
+.h-oh-my-pi { --sw: linear-gradient(135deg, #000, oklch(70% .24 340)); --accent: oklch(70% .24 340); }
+.h-hermes { --sw: linear-gradient(135deg, #07070d, #ffd700); --accent: #c9a400; }
+.h-aider { --sw: linear-gradient(135deg, #f5f3ff, #7253ed); --accent: #7253ed; }

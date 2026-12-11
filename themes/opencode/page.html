@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm %}
+{% block header %}
+<header class="hdr">
+  <div class="hdr-row">
+    <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <a class="brand" href="{{ home_href }}"><span class="oc-mark" aria-hidden="true"></span><span class="brand-name">DOCS</span></a>
+    {% if top_tabs %}<nav class="tabs" aria-label="Sections">{% for t in top_tabs %}<a class="tab{% if t.active %} active{% endif %}" href="{{ t.href }}">{{ t.title }}</a>{% endfor %}</nav>{% endif %}
+    <div class="hdr-end"><a class="hdr-link" href="{{ top }}">ALL DOCS</a><span class="vsep"></span><a class="hdr-link" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">ORIGINAL ↗</a>{{ navm.mode_toggle() }}</div>
+  </div>
+</header>
+{% endblock %}
+{% block toc %}
+{{ navm.search_button(site, "Search", "Ctrl K") }}
+{% if page.toc %}
+<div class="toc-title">Contents</div>
+<ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

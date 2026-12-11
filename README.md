@@ -1,93 +1,60 @@
 # Harness Docs
 
-The official docs of popular AI coding-agent harnesses — Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Oh My Pi, Hermes Agent, Aider — mirrored into **one searchable GitHub Pages site**, re-synced every 6 hours.
+Unofficial mirrors of the official docs for popular AI coding-agent harnesses, published at **https://jaykv.github.io/docs/**.
 
-- `mirror/<harness>/` — exact upstream copy (the files exactly as each project publishes them), plus a `_manifest.json` with source URLs, SHA-256 hashes and the upstream commit. Commit history here *is* the docs changelog for every harness.
-- The site — built with [Zensical](https://zensical.org) (from the Material for MkDocs team): one tab per harness, shared search, light/dark mode, a source link on every page.
+Each harness gets **its own site in its own folder**, styled after its original docs, with **search that covers only that harness**. The front page links to each one.
 
-## Set up (5 minutes)
+| Harness | Folder | Original built with | Docs pulled from |
+|---|---|---|---|
+| Claude Code | `/claude-code/` | Mintlify | `llms.txt` (Markdown pages) |
+| Codex | `/codex/` | Astro (OpenAI) | `llms.txt` |
+| Antigravity | `/antigravity/` | Astro Starlight | `llms.txt` |
+| OpenCode | `/opencode/` | custom | `llms.txt` |
+| Pi | `/pi/` | custom (CSS modules) | repo `packages/coding-agent/docs` |
+| Oh My Pi | `/oh-my-pi/` | custom (Tailwind) | `llms.txt` |
+| Hermes Agent | `/hermes/` | Fumadocs | `llms.txt` |
+| Aider | `/aider/` | Jekyll just-the-docs | repo `aider/website/docs` |
 
-1. Create an empty GitHub repo (e.g. `harness-docs`) and push this folder:
-   ```bash
-   cd harness-docs
-   git init -b main && git add -A && git commit -m "Initial commit"
-   git remote add origin git@github.com:<you>/harness-docs.git
-   git push -u origin main
-   ```
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. **Settings → Actions → General → Workflow permissions: Read and write.** (The sync job commits refreshed docs back to `mirror/`.)
-4. **Actions → Sync docs & deploy → Run workflow.** The first run fetches every harness (a few minutes), commits `mirror/`, builds and deploys. The site appears at `https://<you>.github.io/harness-docs/`.
-
-After that it runs on its own every 6 hours, and on every push to `main`.
+Everything re-syncs every 6 hours.
 
 ## How it works
 
 ```
-sources.yaml ──► scripts/sync.py ──► mirror/<slug>/      (exact copy, committed)
-                                        │
-                 scripts/build.py ◄─────┘
-                    │  MDX/Mintlify/Starlight/Docusaurus → Zensical Markdown
-                    │  site-absolute links → relative links
-                    │  nav from llms.txt order or folder tree, front page
-                    ▼
-                 build/docs + build/zensical.toml ──► zensical build ──► GitHub Pages
+sources.yaml
+   │
+   ├─ scripts/sync.py        → mirror/<slug>/*.md        exact upstream Markdown (committed)
+   ├─ scripts/navscrape.mjs  → mirror/<slug>/_nav.json   the official sidebar + header tabs, copied
+   │
+   └─ scripts/site.py        → out/<slug>/…              one static site per harness, themes/<slug>/
+                               out/index.html            front page
+      pagefind (per folder)  → out/<slug>/pagefind/      that harness's own search index
 ```
 
-Two kinds of source (see `sources.yaml`):
+- **Content**: `mirror/` holds the docs exactly as each project publishes them. `scripts/mdx.py` turns Mintlify/Starlight/Docusaurus components (callouts, tabs, steps, cards) into plain Markdown at build time.
+- **Navigation**: the sync job opens each official site in Chrome, opens every collapsed group and copies the sidebar tree and header tabs, so ours keeps the same order and grouping. Pages that exist in the mirror but not in the official sidebar go under **More pages**; sidebar links to pages we don't mirror go to the original site (marked ↗).
+- **Themes**: `themes/<slug>/` (template, CSS, fonts) on top of `themes/_shared/` (layout, search modal, copy buttons, TOC highlight, dark mode, mobile menu). Logos and proprietary fonts aren't copied; the nearest open fonts are used.
+- **Search**: Pagefind, one index per harness, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>.
 
-| Type | Used for | How |
-|---|---|---|
-| `git` | Gemini CLI, Pi, Oh My Pi, Aider | Sparse-clones the docs folder from the upstream repo; copies `.md/.mdx` and images. |
-| `llms` | Claude Code, Codex, Antigravity, OpenCode, Hermes | Reads the site's `llms.txt`, downloads each page's Markdown twin (`<url>.md`). Falls back to converting the HTML only when no Markdown twin exists (marked on the page). |
+## Checking the look against the originals
 
-If a source fails (site down, repo moved), its previous mirror is kept and the rest of the site still deploys. The workflow log shows `x <slug> failed`.
+`.github/workflows/shots.yml` runs after every deploy: it screenshots each page pair in `screens.yaml` (the official page and ours), records the original's fonts, colours and sizes, and force-pushes side-by-side images to the **`shots`** branch (`<slug>-<n>-compare.png`). Tune `themes/<slug>/assets/theme.css` until the pairs match.
 
-## Add or change a harness
+## Add a harness
 
-Add an entry to `sources.yaml`:
-
-```yaml
-  goose:
-    name: Goose
-    vendor: Block
-    homepage: https://block.github.io/goose/docs
-    license: Apache-2.0
-    type: git
-    repo: block/goose
-    ref: main
-    path: documentation/docs
-```
-
-or, for a site with an `llms.txt`:
-
-```yaml
-  cursor:
-    name: Cursor
-    vendor: Anysphere
-    homepage: https://cursor.com/docs
-    license: "© Anysphere (not openly licensed)"
-    type: llms
-    index: https://cursor.com/llms.txt
-    include: [https://cursor.com/docs/]
-    strip: https://cursor.com/docs/
-```
-
-Push; the next run picks it up. Set `enabled: false` to pause one.
+1. Add it to `sources.yaml` (`type: llms` with an `index`, or `type: git` with `repo`/`path`), plus `theme`, `site_base` and `nav_start`.
+2. Copy a theme folder from `themes/` that's closest, and add a pair to `screens.yaml`.
+3. Push. The workflow syncs, copies the sidebar, builds, deploys and screenshots.
 
 ## Run locally
 
 ```bash
 pip install -r requirements.txt
-python scripts/sync.py            # or: python scripts/sync.py pi gemini-cli
-python scripts/build.py
-cd build && zensical serve        # http://localhost:8000
+python scripts/sync.py pi            # fetch one harness (or all, with no argument)
+python scripts/site.py --out out     # build every site
+npx pagefind --site out --glob "pi/**/*.html" --output-subdir pi/pagefind
+python -m http.server -d out 8000    # http://localhost:8000
 ```
-
-## Prior art
-
-Built after looking at existing single-harness and multi-harness mirrors: [ericbuess/claude-code-docs](https://github.com/ericbuess/claude-code-docs) (the original auto-synced Claude Code mirror), [mrkhachaturov/agent-harness-docs](https://github.com/mrkhachaturov/agent-harness-docs) (its multi-harness fork: Claude Code, Codex, Cursor, OpenCode, Pi), [thevibeworks/claude-code-docs](https://github.com/thevibeworks/claude-code-docs) and [chenrui333/codex-docs](https://github.com/chenrui333/codex-docs). Those target local files for agents to read; this one adds a browsable, searchable site across all harnesses.
 
 ## License
 
-Tooling (scripts, theme, workflow): MIT — see `LICENSE`.
-Mirrored docs belong to their authors under their own terms — see `NOTICE.md`.
+Tooling (scripts, themes, workflows): MIT, see `LICENSE`. Mirrored docs belong to their authors under their own terms, see `NOTICE.md`.

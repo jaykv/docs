@@ -11,16 +11,9 @@ on:
         description: "Space-separated harness slugs (blank = all)"
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths:
-      - "themes/**"
-      - "scripts/site.py"
-      - "scripts/mdx.py"
-      - "scripts/shots.mjs"
-      - "scripts/compare.py"
-      - "screens.yaml"
-      - ".github/workflows/shots.yml"
+  workflow_run:
+    workflows: ["Sync docs & deploy"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -32,6 +25,7 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v5
         with:
@@ -47,21 +41,13 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Build our site
-        run: |
-          if [ -f scripts/site.py ]; then
-            python scripts/site.py --out out
-            (cd out && python -m http.server 8000 >/dev/null 2>&1 &)
-            sleep 2
-            echo "OURS=http://localhost:8000" >> "$GITHUB_ENV"
-          fi
+      - name: Point at the deployed site
+        run: echo "OURS=https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
 
       - name: Install Playwright
         run: |
           npm init -y >/dev/null
           npm i --no-save playwright@latest yaml@2
-          # the runner image ships Google Chrome; use it instead of a download
-          google-chrome --version
 
       - name: Screenshot
         env:

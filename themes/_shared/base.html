@@ -1,0 +1,89 @@
+{% import "nav.html" as navm %}
+<!doctype html>
+<html lang="en" data-theme="{{ site.default_mode or 'light' }}" class="t-{{ site.theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ page.title }}{{ site.title_sep or ' - ' }}{{ site.title_suffix or site.name ~ ' Docs' }}{% endblock %}</title>
+{% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+<link rel="canonical" href="{{ page.upstream | replace('.md', '') }}">
+<meta name="robots" content="noindex">
+<script>try{var m=localStorage.getItem('hd-mode-{{ site.slug }}');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+{% for f in site.fonts or [] %}<link rel="stylesheet" href="{{ f }}">
+{% endfor %}
+<link rel="stylesheet" href="{{ theme_url }}base.css">
+<link rel="stylesheet" href="{{ theme_url }}pyg.css">
+<link rel="stylesheet" href="{{ theme_url }}theme.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+{% block banner %}{% endblock %}
+{% block header %}
+<header class="hdr">
+  <div class="hdr-row">
+    <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="{{ home_href }}">{% block brand %}<span class="brand-name">{{ site.brand or site.name }}</span>{% endblock %}</a>
+    {% block header_mid %}{{ navm.search_button(site) }}{% endblock %}
+    <div class="hdr-end">{% block header_end %}<a class="hdr-link" href="{{ site.homepage }}" target="_blank" rel="noopener">Official docs ↗</a>{{ navm.mode_toggle() }}{% endblock %}</div>
+  </div>
+  {% block tabs %}
+  {% if top_tabs %}
+  <nav class="tabs" aria-label="Sections">{% for t in top_tabs %}<a class="tab{% if t.active %} active{% endif %}" href="{{ t.href }}">{{ t.title }}</a>{% endfor %}</nav>
+  {% endif %}
+  {% endblock %}
+</header>
+{% endblock %}
+<div class="page">
+  <aside class="sidebar" data-sidebar>
+    {% block sidebar_top %}{% endblock %}
+    <nav class="nav" aria-label="Docs">{% block sidebar %}{{ navm.tree(nav) }}{% endblock %}</nav>
+    {% block sidebar_bottom %}{% endblock %}
+  </aside>
+  <main class="main" id="content">
+    {% block above_doc %}{% endblock %}
+    <article class="doc" data-pagefind-body>
+      {% block page_head %}
+      {% if page.section %}<div class="eyebrow">{{ page.section }}</div>{% endif %}
+      <h1 class="title">{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      {% endblock %}
+      <div class="prose">{{ page.content | safe }}</div>
+    </article>
+    {% block pager %}
+    {% if page.prev or page.next %}
+    <nav class="pager" aria-label="Pages">
+      {% if page.prev %}<a class="pager-prev" href="{{ page.prev.href }}"><span>Previous</span>{{ page.prev.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="pager-next" href="{{ page.next.href }}"><span>Next</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% endblock %}
+    {% block footer %}
+    <footer class="mirror-note" data-pagefind-ignore>
+      Unofficial mirror of the {{ site.name }} docs by {{ site.vendor }}.
+      <a href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">View this page on the official site ↗</a>
+      · <a href="{{ top }}">All harness docs</a>
+    </footer>
+    {% endblock %}
+  </main>
+  <aside class="toc" aria-label="On this page">
+    {% block toc %}
+    {% if page.toc %}
+    <div class="toc-title">{% block toc_title %}On this page{% endblock %}</div>
+    <ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% endblock %}
+  </aside>
+</div>
+<div class="search-modal" data-search-modal hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search {{ site.name }} docs">
+    <div id="pagefind-search"></div>
+    <div class="search-hint">Searching {{ site.name }} docs only · <kbd>Esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.HD={pagefind:"{{ root }}pagefind/",top:"{{ top }}",slug:"{{ site.slug }}"};</script>
+<script src="{{ theme_url }}site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

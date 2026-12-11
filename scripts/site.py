@@ -1,0 +1,647 @@
+#!/usr/bin/env python3
+"""Build one static site per harness, each themed after its official docs.
+
+out/index.html                 landing page: links to every harness site
+out/<slug>/...                 that harness's site, pretty URLs (page/index.html)
+out/<slug>/_theme/             its CSS/JS/fonts (from themes/<theme>/ + themes/_shared/)
+out/<slug>/pagefind/           its own search index (built afterwards by pagefind)
+
+Usage:
+    python scripts/site.py --out out [slug ...]
+    npx pagefind --site out/<slug>      # once per harness (the workflow does this)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import posixpath
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import markdown
+import yaml
+from bs4 import BeautifulSoup
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent.parent
+MIRROR = ROOT / "mirror"
+THEMES = ROOT / "themes"
+sys.path.insert(0, str(Path(__file__).parent))
+from build import (  # noqa: E402  (shared helpers)
+    guess_title, make_rewriter, nav_from_llms, nav_from_tree, norm_url,
+    split_front_matter,
+)
+from mdx import convert  # noqa: E402
+
+DOC_EXT = {".md", ".mdx", ".markdown"}
+
+
+# --------------------------------------------------------------------------
+# paths
+# --------------------------------------------------------------------------
+
+def out_dir_for(rel_md: str) -> str:
+    """docs path (a/b.md) -> output dir relative to the harness root (a/b/)."""
+    p = rel_md.rsplit(".", 1)[0]
+    name = posixpath.basename(p).lower()
+    parent = posixpath.dirname(p)
+    if name in ("index", "readme"):
+        return parent + "/" if parent else ""
+    return p + "/"
+
+
+def rel_url(from_dir: str, to_dir: str) -> str:
+    """Relative URL from one output dir to another (both '' or 'x/y/')."""
+    r = posixpath.relpath(to_dir or ".", from_dir or ".")
+    if r == ".":
+        return "./"
+    return r if r.endswith("/") or "." in posixpath.basename(r) else r + "/"
+
+
+def up(from_dir: str) -> str:
+    depth = len([x for x in from_dir.split("/") if x])
+    return "../" * depth or "./"
+
+
+# --------------------------------------------------------------------------
+# markdown
+# --------------------------------------------------------------------------
+
+def slugify(value: str, separator: str = "-") -> str:
+    value = re.sub(r"<[^>]+>", "", value)
+    value = re.sub(r"[^\w\s-]", "", value, flags=re.U).strip().lower()
+    return re.sub(r"[\s_-]+", separator, value)
+
+
+def md_renderer() -> markdown.Markdown:
+    return markdown.Markdown(
+        extensions=[
+            "abbr", "attr_list", "def_list", "footnotes", "md_in_html", "tables",
+            "admonition", "toc", "sane_lists",
+            "pymdownx.details", "pymdownx.superfences", "pymdownx.highlight",
+            "pymdownx.inlinehilite", "pymdownx.tabbed", "pymdownx.tasklist",
+            "pymdownx.magiclink", "pymdownx.betterem", "pymdownx.tilde",
+            "pymdownx.keys", "pymdownx.mark",
+        ],
+        extension_configs={
+            "toc": {"slugify": slugify, "permalink": False, "toc_depth": "2-3"},
+            "pymdownx.highlight": {"css_class": "highlight", "guess_lang": False,
+                                   "use_pygments": True, "pygments_lang_class": True},
+            "pymdownx.tabbed": {"alternate_style": True},
+            "pymdownx.tasklist": {"custom_checkbox": False},
+            "pymdownx.magiclink": {"repo_url_shortener": False},
+        },
+        output_format="html5",
+    )
+
+
+TOC_SKIP = re.compile(r"^(on this page|table of contents|contents)$", re.I)
+
+
+def toc_from(tokens: list, depth: int = 0) -> list[dict]:
+    out = []
+    for t in tokens:
+        if t["level"] in (2, 3) and not TOC_SKIP.match(t["name"]):
+            out.append({"id": t["id"], "name": html.unescape(re.sub(r"<[^>]+>", "", t["name"])),
+                        "level": t["level"]})
+        out.extend(toc_from(t.get("children", []), depth + 1))
+    return out
+
+
+# --------------------------------------------------------------------------
+# nav
+# --------------------------------------------------------------------------
+
+def flatten(nav: list) -> list[tuple[str, str]]:
+    out = []
+    for it in nav:
+        ((k, v),) = it.items()
+        if isinstance(v, list):
+            out.extend(flatten(v))
+        else:
+            out.append((k, v))
+    return out
+
+
+def nav_tree(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list[dict]:
+    """mkdocs-style nav -> [{title, href, active, children, open}] relative to `here`."""
+    tree = []
+    for it in nav:
+        ((title, v),) = it.items()
+        if isinstance(v, list):
+            kids = nav_tree(v, slug, here, page_dirs)
+            tree.append({"title": title, "children": kids,
+                         "open": any(k.get("active") or k.get("open") for k in kids)})
+        else:
+            rel = v.split("/", 1)[1] if "/" in v else v
+            target = page_dirs.get(rel)
+            if target is None:
+                continue
+            tree.append({"title": title, "href": rel_url(here, target),
+                         "active": target == here})
+    return tree
+
+
+# --------------------------------------------------------------------------
+# html post-processing: links, images, code blocks
+# --------------------------------------------------------------------------
+
+def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
+             assets: set[str], upstream_base: str) -> str:
+    soup = BeautifulSoup(body, "lxml")
+    src_dir = posixpath.dirname(src_rel)
+
+    def resolve(ref: str) -> str | None:
+        """relative ref from the source file -> harness-relative path or None."""
+        p = posixpath.normpath(posixpath.join(src_dir, ref))
+        return None if p.startswith("..") else p
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if href.startswith(("#", "mailto:", "tel:", "javascript:")) or re.match(r"^[a-z]+://", href):
+            if re.match(r"^https?://", href):
+                a["target"] = a.get("target", "_blank")
+                a["rel"] = "noopener"
+            continue
+        path, _, frag = href.partition("#")
+        path = path.split("?", 1)[0]
+        target = resolve(path) if path else None
+        if target is None:
+            continue
+        cands = [target]
+        if not re.search(r"\.(md|mdx|markdown)$", target):
+            base = target.rstrip("/")
+            cands += [base + ".md", base + ".mdx", base + "/index.md", base + "/README.md",
+                      re.sub(r"\.html?$", ".md", base)]
+        for c in cands:
+            if c in page_dirs:
+                a["href"] = rel_url(here, page_dirs[c]) + (f"#{frag}" if frag else "")
+                break
+        else:
+            if target in assets:
+                a["href"] = posixpath.relpath(target, here or ".")
+            elif upstream_base:
+                a["href"] = upstream_base.rstrip("/") + "/" + path.lstrip("./")
+                a["target"] = "_blank"
+
+    for img in soup.find_all(["img", "source", "video"]):
+        for attr in ("src", "srcset"):
+            v = img.get(attr)
+            if not v or re.match(r"^([a-z]+:|//|data:)", v):
+                continue
+            if v.startswith("/"):
+                # site-absolute image: load it from the upstream site
+                if upstream_base:
+                    parts = urlsplit(upstream_base)
+                    img[attr] = f"{parts.scheme}://{parts.netloc}{v}"
+                continue
+            t = resolve(v.split(" ")[0])
+            if t and t in assets:
+                img[attr] = posixpath.relpath(t, here or ".")
+        if img.name == "img":
+            img["loading"] = "lazy"
+
+    # wrap tables for horizontal scroll
+    for t in soup.find_all("table"):
+        if t.parent and t.parent.name != "div" or "table-wrap" not in (t.parent.get("class") or []):
+            w = soup.new_tag("div", attrs={"class": "table-wrap"})
+            t.wrap(w)
+
+    # code blocks: language label + copy button hook
+    for div in soup.select("div.highlight"):
+        code = div.find("code")
+        lang = ""
+        for c in (code.get("class") or []) if code else []:
+            if c.startswith("language-"):
+                lang = c[9:]
+        div["data-lang"] = lang
+        title = div.find("span", class_="filename")
+        if title:
+            div["data-title"] = title.get_text()
+
+    body_el = soup.body
+    return "".join(str(c) for c in body_el.contents) if body_el else str(soup)
+
+
+# --------------------------------------------------------------------------
+
+def pygments_css(tmeta: dict) -> str:
+    from pygments.formatters import HtmlFormatter
+    light = tmeta.get("pygments_light", "default")
+    dark = tmeta.get("pygments_dark", "github-dark")
+    css = HtmlFormatter(style=light).get_style_defs(".highlight")
+    css += "\n" + HtmlFormatter(style=dark).get_style_defs('[data-theme="dark"] .highlight')
+    # backgrounds come from the theme, not pygments
+    return re.sub(r"(\.highlight\s*\{)[^}]*background[^;]*;", r"\1", css) + "\n.highlight{background:transparent}\n"
+
+
+def load_theme(name: str) -> tuple[Environment, dict]:
+    tdir = THEMES / name
+    if not tdir.is_dir():
+        raise SystemExit(f"theme {name!r} not found in {THEMES}")
+    env = Environment(
+        loader=FileSystemLoader([str(tdir), str(THEMES / "_shared")]),
+        autoescape=select_autoescape(["html"]),
+        trim_blocks=True, lstrip_blocks=True,
+    )
+    meta = {}
+    if (tdir / "theme.yaml").exists():
+        meta = yaml.safe_load((tdir / "theme.yaml").read_text()) or {}
+    return env, meta
+
+
+def build_harness(slug: str, src: dict, out: Path, built_at: str) -> dict | None:
+    mdir = MIRROR / slug
+    man_path = mdir / "_manifest.json"
+    if not man_path.exists():
+        print(f"   (no mirror for {slug}; skipped)")
+        return None
+    manifest = json.loads(man_path.read_text())
+    # the mirror on disk decides how to read it (a source may have switched type)
+    src = {**src, "type": manifest.get("type", src["type"])}
+    theme_name = src.get("theme", "default")
+    env, tmeta = load_theme(theme_name)
+    site_out = out / slug
+    shutil.rmtree(site_out, ignore_errors=True)
+    site_out.mkdir(parents=True)
+
+    files = manifest["files"]
+    by_path = {f["path"]: f for f in files}
+    doc_paths = sorted(
+        p.relative_to(mdir).as_posix() for p in mdir.rglob("*")
+        if p.is_file() and p.suffix.lower() in DOC_EXT and not p.name.startswith("_")
+    )
+    # README.md and index.md in the same folder: index wins, README becomes a page
+    page_dirs: dict[str, str] = {}
+    taken: set[str] = set()
+    for rel in sorted(doc_paths, key=lambda r: (0 if r.lower().endswith("index.md") else 1, r)):
+        d = out_dir_for(rel)
+        if d in taken:
+            d = rel.rsplit(".", 1)[0] + "/"
+        taken.add(d)
+        page_dirs[rel] = d
+    # .md key for every doc (nav and links use .md paths)
+    md_key = {rel.rsplit(".", 1)[0] + ".md": rel for rel in doc_paths}
+    for k, rel in md_key.items():
+        page_dirs.setdefault(k, page_dirs[rel])
+
+    assets = set()
+    for p in mdir.rglob("*"):
+        if p.is_file() and p.suffix.lower() not in DOC_EXT and not p.name.startswith("_"):
+            rel = p.relative_to(mdir).as_posix()
+            assets.add(rel)
+            dest = site_out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, dest)
+
+    # titles + nav
+    titles = {}
+    texts = {}
+    for rel in doc_paths:
+        t = (mdir / rel).read_text(encoding="utf-8", errors="replace")
+        texts[rel] = t
+        titles[rel] = by_path.get(rel, {}).get("title") or guess_title(t, rel)
+    tabs = build_tabs(slug, src, mdir, files, doc_paths, titles)
+    page_tab = {}
+    for ti, tab in enumerate(tabs):
+        for n in walk_nodes(tab["items"]):
+            if n.get("rel") and n["rel"] not in page_tab:
+                page_tab[n["rel"]] = ti
+
+    url_map = {norm_url(f["url"]): f["path"] for f in files} if src["type"] == "llms" else {}
+    upstream_base = src.get("site_base") or (src.get("strip") or src["homepage"])
+    md = md_renderer()
+    pages = []
+    first_rel = next((n["rel"] for t in tabs for n in walk_nodes(t["items"]) if n.get("rel")), doc_paths[0])
+    home_dir = page_dirs.get("index.md", page_dirs.get("README.md", page_dirs[first_rel]))
+
+    for rel in doc_paths:
+        here = page_dirs[rel]
+        info = by_path.get(rel, {})
+        raw = texts[rel]
+        title = titles[rel]
+        fm, _, _ = split_front_matter(raw)
+        body = convert(raw, title=None)
+        if src["type"] == "llms":
+            body = make_rewriter(info.get("url", ""), rel, url_map)(body)
+        _, _, body = split_front_matter(body)
+        # the page's own H1 is the title (the theme renders it); text before it
+        # on an HTML-converted page is a breadcrumb left over from the original
+        h1 = re.match(r"\A\s*(?:[^\n#][^\n]{0,80}\n\s*)?#[ \t]+([^\n]+)\n", body)
+        if h1 and (h1.group(0).lstrip().startswith("#") or info.get("converted_from_html")):
+            title = re.sub(r"[*_`]|\{#[^}]*\}", "", h1.group(1)).strip() or title
+            body = body[h1.end():]
+        # a leading "> summary" line (Mintlify) becomes the page description
+        lead = re.match(r"\A\s*>\s*([^\n]+)\n(?!>)", body)
+        if lead and not fm.get("description"):
+            fm["description"] = lead.group(1).strip()
+            body = body[lead.end():]
+        md.reset()
+        content = md.convert(body)
+        toc = toc_from(md.toc_tokens)
+        content = fix_html(content, rel, here, page_dirs, assets, upstream_base)
+        desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
+        ti = page_tab.get(rel, 0)
+        tab = tabs[ti] if tabs else {"items": []}
+        flat = [n for n in walk_nodes(tab["items"]) if n.get("rel")]
+        idx = next((k for k, n in enumerate(flat) if n["rel"] == rel), None)
+        prev_ = nxt = None
+        if idx is not None:
+            if idx > 0:
+                prev_ = {"title": flat[idx - 1]["title"], "href": rel_url(here, page_dirs[flat[idx - 1]["rel"]])}
+            if idx + 1 < len(flat):
+                nxt = {"title": flat[idx + 1]["title"], "href": rel_url(here, page_dirs[flat[idx + 1]["rel"]])}
+        section = section_for(tab["items"], rel)
+        ctx = {
+            "site": {**src, "slug": slug, "theme": theme_name, "built": built_at,
+                     "pages": len(doc_paths), **tmeta},
+            "page": {"title": title, "description": desc, "content": content, "toc": toc,
+                     "upstream": info.get("url") or manifest["source"],
+                     "converted": info.get("converted_from_html", False),
+                     "prev": prev_, "next": nxt, "section": section, "path": rel,
+                     "is_home": here == "" },
+            "nav": render_nodes(tab["items"], here, page_dirs),
+            "top_tabs": [
+                {"title": t["title"], "href": rel_url(here, page_dirs[t["first"]]) if t.get("first") else t.get("url", "#"),
+                 "active": k == ti}
+                for k, t in enumerate(tabs)
+            ] if len(tabs) > 1 else [],
+            "root": up(here),               # harness site root
+            "top": up(here) + "../",        # landing page
+            "theme_url": up(here) + "_theme/",
+            "home_href": rel_url(here, home_dir),
+        }
+        html_out = env.get_template("page.html").render(**ctx)
+        dest = site_out / here / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html_out, encoding="utf-8")
+        pages.append(rel)
+
+    # harness root without an index page: redirect to the first page
+    if not (site_out / "index.html").exists():
+        first = page_dirs[first_rel]
+        (site_out / "index.html").write_text(
+            f'<!doctype html><meta charset="utf-8"><title>{html.escape(src["name"])}</title>'
+            f'<meta http-equiv="refresh" content="0; url={first}">'
+            f'<link rel="canonical" href="{first}"><a href="{first}">{html.escape(src["name"])} docs</a>')
+
+    # theme assets
+    tdest = site_out / "_theme"
+    shutil.copytree(THEMES / "_shared" / "assets", tdest, dirs_exist_ok=True)
+    if (THEMES / theme_name / "assets").is_dir():
+        shutil.copytree(THEMES / theme_name / "assets", tdest, dirs_exist_ok=True)
+    (tdest / "pyg.css").write_text(pygments_css(tmeta))
+
+    print(f"   ok {slug}: {len(pages)} pages, theme {theme_name}")
+    return {"slug": slug, "src": src, "manifest": manifest, "pages": len(pages)}
+
+
+
+# --------------------------------------------------------------------------
+# nav model: node = {title, rel?, url?, children?}
+#   rel  -> one of our pages (mirror path), url -> external link
+# --------------------------------------------------------------------------
+
+def walk_nodes(nodes):
+    for n in nodes:
+        yield n
+        if n.get("children"):
+            yield from walk_nodes(n["children"])
+
+
+def norm_link(u: str) -> str:
+    u = u.split("#", 1)[0].split("?", 1)[0]
+    u = re.sub(r"/index(\.html?|\.md)?$", "", u)
+    u = re.sub(r"\.(html?|md|mdx)$", "", u)
+    return u.rstrip("/")
+
+
+def link_index(src: dict, files: list, doc_paths: list[str]) -> dict[str, str]:
+    """official URL (normalised) -> our mirror path"""
+    idx = {}
+    if src["type"] == "llms":
+        for f in files:
+            idx[norm_link(f["url"])] = f["path"]
+    base = (src.get("site_base") or "").rstrip("/")
+    if base:
+        for rel in doc_paths:
+            stem = rel.rsplit(".", 1)[0]
+            name = posixpath.basename(stem).lower()
+            if name in ("index", "readme"):
+                stem = posixpath.dirname(stem)
+            idx.setdefault(norm_link(f"{base}/{stem}" if stem else base), rel)
+    return idx
+
+
+def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
+    navp = mdir / "_nav.json"
+    tabs = []
+    if navp.exists():
+        data = json.loads(navp.read_text())
+        idx = link_index(src, files, doc_paths)
+
+        def conv(items):
+            out = []
+            for it in items:
+                node = {"title": it.get("title") or ""}
+                if it.get("href"):
+                    rel = idx.get(norm_link(it["href"]))
+                    if rel:
+                        node["rel"] = rel
+                    else:
+                        node["url"] = it["href"]
+                if it.get("children"):
+                    node["children"] = conv(it["children"])
+                    if not node["children"]:
+                        del node["children"]
+                if node.get("rel") or node.get("url") or node.get("children"):
+                    out.append(node)
+            return out
+
+        for t in data.get("tabs", []):
+            items = conv(t.get("items", []))
+            if items:
+                tabs.append({"title": t["title"], "items": items})
+        # drop duplicate external links of pages we do have under another URL
+    if not tabs:
+        # fallback: llms.txt sections or the folder tree
+        if src["type"] == "llms":
+            ordered = [f for f in files if f["path"] in doc_paths]
+            mk = nav_from_llms(slug, ordered)
+        else:
+            mk = nav_from_tree_paths(slug, doc_paths,
+                                     {r.rsplit(".", 1)[0] + ".md": titles[r] for r in doc_paths})
+        tabs = [{"title": src["name"], "items": mk_to_nodes(mk, slug, doc_paths)}]
+
+    covered = {n["rel"] for t in tabs for n in walk_nodes(t["items"]) if n.get("rel")}
+    rest = [r for r in doc_paths if r not in covered]
+    if rest:
+        tabs[-1]["items"].append({
+            "title": "More pages", "collapsed": True,
+            "children": [{"title": titles[r], "rel": r} for r in sorted(rest, key=lambda r: titles[r].lower())],
+        })
+    for t in tabs:
+        t["first"] = next((n["rel"] for n in walk_nodes(t["items"]) if n.get("rel")), None)
+    return tabs
+
+
+def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
+    have = {r.rsplit(".", 1)[0] + ".md": r for r in doc_paths}
+    out = []
+    for it in mk:
+        ((title, v),) = it.items()
+        if isinstance(v, list):
+            kids = mk_to_nodes(v, slug, doc_paths)
+            if kids:
+                out.append({"title": title, "children": kids})
+        else:
+            rel = have.get(v.split("/", 1)[1] if "/" in v else v)
+            if rel:
+                out.append({"title": title, "rel": rel})
+    return out
+
+
+def render_nodes(nodes, here, page_dirs, level=0):
+    out = []
+    for n in nodes:
+        item = {"title": n["title"]}
+        if n.get("rel"):
+            item["href"] = rel_url(here, page_dirs[n["rel"]])
+            item["active"] = page_dirs[n["rel"]] == here
+        elif n.get("url"):
+            item["href"] = n["url"]
+            item["external"] = True
+        if n.get("children"):
+            item["children"] = render_nodes(n["children"], here, page_dirs, level + 1)
+            item["open"] = item.get("active") or any(k.get("active") or k.get("open") for k in item["children"])
+            item["collapsible"] = bool(n.get("collapsed"))
+        out.append(item)
+    return out
+
+
+def section_for(nodes, rel, trail=None):
+    for n in nodes:
+        if n.get("rel") == rel and trail:
+            return trail
+        if n.get("children"):
+            r = section_for(n["children"], rel, n["title"])
+            if r:
+                return r
+    return ""
+
+
+def md_key_of(rel: str) -> str:
+    return rel.rsplit(".", 1)[0] + ".md"
+
+
+def nav_from_tree_paths(slug: str, doc_paths: list[str], titles: dict[str, str]) -> list:
+    """Folder-tree nav without touching the filesystem layout of the output."""
+    from build import page_order  # noqa: F401  (kept for parity)
+    tree: dict = {}
+    for rel in doc_paths:
+        parts = rel.split("/")
+        node = tree
+        for d in parts[:-1]:
+            node = node.setdefault(d + "/", {})
+        node[parts[-1]] = rel
+
+    first_names = ("index", "readme")
+    intro = ("overview", "intro", "introduction", "get-started", "getting-started",
+             "quickstart", "installation", "install")
+
+    def key(name: str):
+        stem = name.rstrip("/").rsplit(".", 1)[0].lower()
+        return (0 if stem in first_names else 1, 0 if stem in intro else 1,
+                1 if name.endswith("/") else 0, stem)
+
+    def walk(node: dict) -> list:
+        items = []
+        for name in sorted(node, key=key):
+            v = node[name]
+            if isinstance(v, dict):
+                kids = walk(v)
+                if kids:
+                    label = name.rstrip("/").replace("-", " ").replace("_", " ")
+                    items.append({label[:1].upper() + label[1:]: kids})
+            else:
+                k = md_key_of(v)
+                items.append({titles.get(k, name): f"{slug}/{k}"})
+        return items
+
+    return walk(tree)
+
+
+def top_tabs(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list[dict]:
+    """Top-level nav groups, for themes with header tabs (Mintlify, OpenAI)."""
+    tabs = []
+    for it in nav:
+        ((title, v),) = it.items()
+        if not isinstance(v, list):
+            continue
+        first = next(((t, p.split("/", 1)[1]) for t, p in flatten(v)), None)
+        if not first or first[1] not in page_dirs:
+            continue
+        paths = {page_dirs.get(p.split("/", 1)[1]) for _, p in flatten(v)}
+        tabs.append({"title": title, "href": rel_url(here, page_dirs[first[1]]),
+                     "active": here in paths})
+    return tabs
+
+
+def section_of(nav: list, key: str, slug: str) -> str:
+    for it in nav:
+        ((title, v),) = it.items()
+        if isinstance(v, list):
+            if any(p == f"{slug}/{key}" for _, p in flatten(v)):
+                return title
+    return ""
+
+
+def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
+    env = Environment(loader=FileSystemLoader(str(THEMES / "_landing")),
+                      autoescape=select_autoescape(["html"]))
+    cards = []
+    for b in built:
+        s, m = b["src"], b["manifest"]
+        cards.append({"slug": b["slug"], "name": s["name"], "vendor": s["vendor"],
+                      "pages": b["pages"], "homepage": s["homepage"],
+                      "license": s.get("license", ""), "updated": m.get("updated", ""),
+                      "accent": s.get("accent", "#555")})
+    (out / "index.html").write_text(
+        env.get_template("index.html").render(cards=cards, built=built_at), encoding="utf-8")
+    shutil.copytree(THEMES / "_landing" / "assets", out / "_landing", dirs_exist_ok=True)
+    (out / ".nojekyll").write_text("")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("slugs", nargs="*")
+    args = ap.parse_args()
+    out = (ROOT / args.out) if not os.path.isabs(args.out) else Path(args.out)
+    cfg = yaml.safe_load((ROOT / "sources.yaml").read_text())["harnesses"]
+    if not args.slugs:
+        shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True, exist_ok=True)
+    built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    built = []
+    for slug, src in cfg.items():
+        if not src.get("enabled", True) or (args.slugs and slug not in args.slugs):
+            continue
+        print(f"-> {slug}")
+        b = build_harness(slug, src, out, built_at)
+        if b:
+            built.append(b)
+    if not args.slugs:
+        landing(out, built, cfg, built_at)
+    print(f"built {len(built)} sites -> {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -18,6 +18,9 @@
 #   subdirs     (git) only copy these folders under `path` (plus root files)
 #   strip       (llms) URL prefix removed to build the local file path
 #   enabled     set to false to pause a source without deleting its mirror
+#   theme       folder in themes/ that styles this harness's site
+#   site_base   URL prefix of pages on the official site (maps their links to our pages)
+#   nav_start   official page whose sidebar (and header tabs) we copy for our nav
 #
 # Order here = order of tabs on the site.
 
@@ -31,6 +34,9 @@ harnesses:
     index: https://code.claude.com/docs/llms.txt
     include: [https://code.claude.com/docs/en/]
     strip: https://code.claude.com/docs/en/
+    theme: claude-code
+    nav_start: https://code.claude.com/docs/en/overview
+    site_base: https://code.claude.com/docs/en/
 
   codex:
     name: Codex
@@ -42,16 +48,9 @@ harnesses:
     include: [https://learn.chatgpt.com/docs/]
     exclude: ['llms(-full)?\.txt$', 'codex-manual\.md$']
     strip: https://learn.chatgpt.com/docs/
-
-  gemini-cli:
-    name: Gemini CLI
-    vendor: Google
-    homepage: https://geminicli.com/docs
-    license: Apache-2.0
-    type: git
-    repo: google-gemini/gemini-cli
-    ref: main
-    path: docs
+    theme: codex
+    nav_start: https://learn.chatgpt.com/docs/agent-approvals-security
+    site_base: https://learn.chatgpt.com/docs/
 
   antigravity:
     name: Antigravity
@@ -62,6 +61,9 @@ harnesses:
     index: https://antigravity.google/llms.txt
     include: [https://antigravity.google/docs/]
     strip: https://antigravity.google/docs/
+    theme: antigravity
+    nav_start: https://antigravity.google/docs/getting-started
+    site_base: https://antigravity.google/docs/
 
   opencode:
     name: OpenCode
@@ -72,6 +74,9 @@ harnesses:
     index: https://opencode.ai/docs/llms.txt
     include: [https://opencode.ai/docs/]
     strip: https://opencode.ai/docs/
+    theme: opencode
+    nav_start: https://opencode.ai/docs/
+    site_base: https://opencode.ai/docs/
 
   pi:
     name: Pi
@@ -82,16 +87,22 @@ harnesses:
     repo: earendil-works/pi
     ref: main
     path: packages/coding-agent/docs
+    theme: pi
+    nav_start: https://docs.pi.dev/latest
+    site_base: https://docs.pi.dev/latest/
 
   oh-my-pi:
     name: Oh My Pi
     vendor: can1357
-    homepage: https://omp.sh
+    homepage: https://omp.sh/docs
     license: MIT
-    type: git
-    repo: can1357/oh-my-pi
-    ref: main
-    path: docs
+    type: llms
+    index: https://omp.sh/llms.txt
+    include: [https://omp.sh/docs/]
+    strip: https://omp.sh/docs/
+    theme: oh-my-pi
+    nav_start: https://omp.sh/docs
+    site_base: https://omp.sh/docs/
 
   hermes:
     name: Hermes Agent
@@ -103,6 +114,9 @@ harnesses:
     include: [https://hermesagent.com/docs/, https://hermes-agent.nousresearch.com/docs/]
     exclude: ['/assets/']
     strip: https://hermesagent.com/docs/
+    theme: hermes
+    nav_start: https://hermesagent.com/docs/getting-started/installation
+    site_base: https://hermesagent.com/docs/
 
   aider:
     name: Aider
@@ -113,3 +127,7 @@ harnesses:
     repo: Aider-AI/aider
     ref: main
     path: aider/website/docs
+
+    theme: aider
+    nav_start: https://aider.chat/docs/
+    site_base: https://aider.chat/docs/

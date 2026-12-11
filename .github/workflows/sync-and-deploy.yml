@@ -39,8 +39,13 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-
       - run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install Playwright (uses the runner's Chrome)
+        run: npm i --no-save playwright@latest yaml@2
 
       - name: Sync upstream docs
         env:
@@ -48,6 +53,13 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           python scripts/sync.py $(echo "$ONLY" | tr -cd 'a-z0-9- ')
+
+      - name: Copy each official sidebar
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          # shellcheck disable=SC2086
+          node scripts/navscrape.mjs $(echo "$ONLY" | tr -cd 'a-z0-9- ')
 
       - name: Commit changes
         id: commit
@@ -65,7 +77,6 @@ jobs:
               git pull --rebase -X theirs origin main && git push && break
               echo "push attempt $attempt failed; retrying"; sleep 5
             done
-            git status -sb | head -1
             git fetch origin main && git diff --quiet HEAD origin/main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -82,20 +93,30 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-
       - run: pip install -r requirements.txt
 
-      - name: Build site
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Build one site per harness
         run: |
           python tests/test_mdx.py
-          python scripts/build.py
-          cd build && zensical build --clean
+          python scripts/site.py --out out
+
+      - name: Build each harness's own search index
+        run: |
+          for d in out/*/; do
+            slug=$(basename "$d")
+            case "$slug" in _*) continue;; esac
+            npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet
+          done
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/site
+          path: out
 
   deploy:
     needs: build

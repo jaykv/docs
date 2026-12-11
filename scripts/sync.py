@@ -154,9 +154,12 @@ def html_to_markdown(html: str, url: str) -> str:
     )
     for bad in node.select(
         "script, style, nav, footer, header, aside, button, svg, "
-        ".theme-doc-toc-mobile, .pagination-nav, .theme-doc-footer, .hash-link"
+        ".theme-doc-toc-mobile, .pagination-nav, .theme-doc-footer, .hash-link, "
+        "[aria-label*=readcrumb], .breadcrumbs, [class*=breadcrumb]"
     ):
         bad.decompose()
+    for h in node.select("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#'], h4 a[href^='#']"):
+        h.unwrap()
     for pre in node.select("pre"):
         code = pre.find("code")
         lang = ""

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm %}
+{% block header %}
+<header class="hdr mobile-only">
+  <div class="hdr-row">
+    <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <a class="brand" href="{{ home_href }}"><span class="brand-name">Hermes Agent</span></a>
+  </div>
+</header>
+{% endblock %}
+{% block sidebar_top %}
+<a class="side-brand" href="{{ home_href }}"><span class="h-mark" aria-hidden="true">☤</span>Hermes Agent</a>
+{{ navm.search_button(site, "Search", "⌘ K") }}
+{% endblock %}
+{% block sidebar_bottom %}
+<div class="side-foot">
+  <a href="{{ top }}">All harness docs</a>
+  <a href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">Original ↗</a>
+  {{ navm.mode_toggle() }}
+</div>
+{% endblock %}
+{% block page_head %}
+{% if page.section %}<nav class="crumbs"><span>{{ page.section }}</span><span class="sep">›</span><b>{{ page.title }}</b></nav>{% endif %}
+<h1 class="title">{{ page.title }}</h1>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+{% endblock %}
+{% block toc_title %}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> On this page{% endblock %}

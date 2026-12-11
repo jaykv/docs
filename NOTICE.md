@@ -7,7 +7,6 @@ This repository is an unofficial, automated mirror. It is not affiliated with or
 | Claude Code | Anthropic | Not openly licensed — © Anthropic |
 | Codex | OpenAI | Not openly licensed — © OpenAI (the `openai/codex` repo itself is Apache-2.0) |
 | Antigravity | Google | Not openly licensed — © Google |
-| Gemini CLI | Google | Apache-2.0 |
 | OpenCode | Anomaly | MIT |
 | Pi | Earendil | MIT |
 | Oh My Pi | can1357 | MIT |

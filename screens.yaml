@@ -11,9 +11,6 @@ pairs:
   codex:
     - { original: https://developers.openai.com/codex,           ours: codex/ }
     - { original: https://learn.chatgpt.com/docs/agent-approvals-security, ours: codex/agent-approvals-security/ }
-  gemini-cli:
-    - { original: https://geminicli.com/docs/,                   ours: gemini-cli/ }
-    - { original: https://geminicli.com/docs/cli/trusted-folders/, ours: gemini-cli/cli/trusted-folders/ }
   antigravity:
     - { original: https://antigravity.google/docs/getting-started, ours: antigravity/getting-started/ }
     - { original: https://antigravity.google/docs/ide/extensions/, ours: antigravity/ide/extensions/ }

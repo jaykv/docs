@@ -1,0 +1,6 @@
+fonts:
+  - https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600&family=Google+Sans+Code:wght@400;500&display=swap
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " | "
+title_suffix: Google Antigravity Docs (mirror)

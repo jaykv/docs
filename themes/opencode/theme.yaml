@@ -1,0 +1,6 @@
+fonts:
+  - https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " | "
+title_suffix: OpenCode (mirror)

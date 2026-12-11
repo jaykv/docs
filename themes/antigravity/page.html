@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm %}
+{% block brand %}<span class="ag-mark" aria-hidden="true"></span><span class="brand-name">Antigravity</span><span class="brand-sub">Docs</span>{% endblock %}
+{% block header_mid %}{{ navm.search_button(site, "Search docs...", "⌘K") }}{% endblock %}
+{% block header_end %}
+<a class="pill" href="{{ top }}">All harness docs</a>
+<a class="pill dark" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">Open original ↗</a>
+{{ navm.mode_toggle() }}
+{% endblock %}
+{% block page_head %}
+{% if page.section %}<nav class="crumbs"><span>{{ site.tab_title or 'Docs' }}</span><span class="sep">›</span><span>{{ page.section }}</span><span class="sep">›</span><b>{{ page.title }}</b></nav>{% endif %}
+<h1 class="title">{{ page.title }}</h1>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+{% endblock %}

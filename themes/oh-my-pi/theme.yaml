@@ -1,0 +1,7 @@
+default_mode: dark
+fonts:
+  - https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap
+pygments_light: github-dark
+pygments_dark: github-dark
+title_sep: " — "
+title_suffix: omp (mirror)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Docs: AI coding-agent documentation mirrors</title>
+<meta name="description" content="Unofficial mirrors of the official docs for popular AI coding-agent harnesses, each in its own site with its own search.">
+<link rel="stylesheet" href="_landing/landing.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <h1>Harness Docs</h1>
+    <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, with search that covers only that harness.</p>
+    <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness…" autocomplete="off" aria-label="Find a harness"></label>
+  </header>
+  <ul class="grid" id="grid">
+  {% for c in cards %}
+    <li class="card h-{{ c.slug }}" data-name="{{ c.name|lower }} {{ c.vendor|lower }}">
+      <a class="card-main" href="{{ c.slug }}/">
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="name">{{ c.name }}</span>
+        <span class="vendor">{{ c.vendor }}</span>
+        <span class="meta">{{ c.pages }} pages{% if c.updated %} · changed {{ c.updated[:10] }}{% endif %}</span>
+      </a>
+      <div class="card-foot">
+        <a href="{{ c.slug }}/">Open docs →</a>
+        <a href="{{ c.homepage }}" target="_blank" rel="noopener">Official site ↗</a>
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+  <footer class="foot">
+    Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page links back to its original.
+    Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a>.
+  </footer>
+</main>
+<script>
+(function(){var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card'));
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();cards.forEach(function(c){c.hidden=v&&c.dataset.name.indexOf(v)<0;});});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var c=cards.filter(function(c){return!c.hidden})[0];if(c)location.href=c.querySelector('a').href;}});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

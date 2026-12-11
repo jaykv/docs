@@ -58,6 +58,29 @@ def q(s: str) -> str:
     return '"' + s.replace('"', "'") + '"'
 
 
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+KRAMDOWN_IAL_RE = re.compile(r"^\s*\{:[^}]*\}\s*$", re.M)
+TOC_LIST_RE = re.compile(r"^[*-] TOC\s*\n\{:toc\}\s*$", re.M)
+HEADING_LINK_RE = re.compile(r"^(#{1,6})\s+\[(.+?)\]\(#[^)]*\)\s*$", re.M)
+
+
+def strip_outside_fences(text: str) -> str:
+    """Drop HTML comments, kramdown attribute lines, `{:toc}` lists and
+    HTML-converted heading anchors, leaving code fences untouched."""
+    parts = re.split(r"(^(?:```|~~~)[^\n]*\n.*?^(?:```|~~~)\s*$)", text, flags=re.M | re.S)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            out.append(part)
+            continue
+        part = HTML_COMMENT_RE.sub("", part)
+        part = TOC_LIST_RE.sub("", part)
+        part = KRAMDOWN_IAL_RE.sub("", part)
+        part = HEADING_LINK_RE.sub(r"\1 \2", part)
+        out.append(part)
+    return "".join(out)
+
+
 class Frame:
     __slots__ = ("tag", "indents", "strip", "counter", "codegroup")
 
@@ -79,6 +102,7 @@ def convert(text: str, title: str | None = None) -> str:
 
     # Mintlify prepends an "Documentation Index" note meant for AI agents
     text = AGENT_INDEX_RE.sub("", text, count=1)
+    text = strip_outside_fences(text)
 
     lines = text.split("\n")
     out: list[str] = []

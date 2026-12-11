@@ -1,0 +1,6 @@
+fonts:
+  - https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400&display=swap
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " | "
+title_suffix: Pi Docs (mirror)

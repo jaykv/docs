@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm %}
+{% block brand %}<span class="pi-logo" aria-label="Pi docs">PI <span>DOCS</span></span>{% endblock %}
+{% block header_mid %}{% endblock %}
+{% block header_end %}<a class="hdr-link" href="{{ top }}">All harness docs</a><a class="hdr-link" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">Original ↗</a>{{ navm.mode_toggle() }}{% endblock %}
+{% block sidebar_top %}{{ navm.search_button(site, "Search docs", "⌘ K") }}<hr class="side-rule">{% endblock %}
+{% block page_head %}
+<h1 class="title">{{ page.title }}</h1>
+<div class="page-actions"><a href="{{ page.upstream }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 16V4h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> View Markdown</a></div>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+{% endblock %}
+{% block toc_title %}{% endblock %}

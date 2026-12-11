@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
-"""Turn mirror/ into a Zensical project in build/.
-
-mirror/<slug>/      untouched upstream files (exact mirror)
-build/docs/<slug>/  render-ready copy: MDX components -> Zensical syntax,
-                    site-absolute links -> relative links, source banner
-build/docs/index.md front page (from theme/index.md.j2)
-build/zensical.toml theme/zensical.base.toml + generated nav
-
-Usage:  python scripts/build.py && (cd build && zensical build --clean)
-"""
+"""Shared helpers for scripts/site.py: titles, front matter, link rewriting,
+nav from llms.txt or folders. (The site itself is built by scripts/site.py.)"""
 from __future__ import annotations
 
 import datetime as dt
@@ -367,45 +359,8 @@ def front_page(built: list[dict], cfg: dict) -> str:
 
 
 def main() -> int:
-    cfg = yaml.safe_load((ROOT / "sources.yaml").read_text())["harnesses"]
-    shutil.rmtree(BUILD, ignore_errors=True)
-    DOCS.mkdir(parents=True)
-
-    built = []
-    for slug, src in cfg.items():
-        if not src.get("enabled", True):
-            continue
-        print(f"-> {slug}")
-        b = build_harness(slug, src)
-        if b:
-            built.append(b)
-
-    (DOCS / "index.md").write_text(front_page(built, cfg))
-    shutil.copytree(THEME / "assets", DOCS / "assets", dirs_exist_ok=True)
-
-    nav = [{"Home": "index.md"}]
-    nav += [{b["src"]["name"]: b["nav"]} for b in built]
-    base = (THEME / "zensical.base.toml").read_text()
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
-    owner, _, name = repo.partition("/")
-    site_url = os.environ.get("SITE_URL") or (
-        f"https://{owner}.github.io/{name}/" if repo else "")
-    repo_url = f"https://github.com/{repo}" if repo else ""
-    if site_url:
-        base = base.replace("{{SITE_URL}}", site_url)
-    else:
-        base = re.sub(r'^site_url = .*\n', "", base, flags=re.M)
-    if repo_url:
-        base = base.replace("{{REPO_URL}}", repo_url)
-    else:
-        base = re.sub(r'^repo_(url|name) = .*\n', "", base, flags=re.M)
-    base = base.replace("{{REPO_NAME}}", repo or "harness-docs")
-    toml = base.replace("{{NAV}}", "nav = [\n" + toml_nav(nav) + "\n]")
-    (BUILD / "zensical.toml").write_text(toml)
-
-    pages = sum(b["manifest"]["pages"] for b in built)
-    print(f"built {len(built)} harnesses, {pages} pages -> {BUILD}")
-    return 0
+    import subprocess
+    return subprocess.call([sys.executable, str(Path(__file__).with_name("site.py")), *sys.argv[1:]])
 
 
 if __name__ == "__main__":
