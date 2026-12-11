@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "nav.html" as navm %}
-{% block brand %}{% if site.logo %}{{ navm.logo(site, root, "Google Antigravity") }}{% else %}<span class="ag-mark" aria-hidden="true"></span><span class="brand-name">Antigravity</span><span class="brand-sub">Docs</span>{% endif %}{% endblock %}
+{% import "brand.html" as brandm %}
+{% block brand %}{% if site.logo %}{{ brandm.logo(site, root, "Google Antigravity") }}{% else %}<span class="ag-mark" aria-hidden="true"></span><span class="brand-name">Antigravity</span><span class="brand-sub">Docs</span>{% endif %}{% endblock %}
 {% block header_mid %}{{ navm.search_button(site, "Search docs...", "⌘K") }}{% endblock %}
 {% block header_end %}
 {{ navm.copy_page("pill dark") }}

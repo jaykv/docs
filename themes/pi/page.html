@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "nav.html" as navm %}
-{% block brand %}{% if site.logo %}{{ navm.logo(site, root, "Pi docs") }}{% else %}<span class="pi-logo" aria-label="Pi docs">PI <span>DOCS</span></span>{% endif %}{% endblock %}
+{% import "brand.html" as brandm %}
+{% block brand %}{% if site.logo %}{{ brandm.logo(site, root, "Pi docs") }}{% else %}<span class="pi-logo" aria-label="Pi docs">PI <span>DOCS</span></span>{% endif %}{% endblock %}
 {% block header_mid %}{% endblock %}
 {% block header_end %}{{ navm.copy_page() }}{{ navm.mode_toggle() }}{% endblock %}
 {% block sidebar_top %}{{ navm.search_button(site, "Search docs", "⌘ K") }}<hr class="side-rule">{% endblock %}

@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% import "nav.html" as navm %}
+{% import "brand.html" as brandm %}
 {% block header %}{% endblock %}
-{% block sidebar_top %}<a class="aider-logo" href="{{ home_href }}">{% if site.logo %}{{ navm.logo(site, root, "aider") }}{% else %}aider{% endif %}</a>{% endblock %}
+{% block sidebar_top %}<a class="aider-logo" href="{{ home_href }}">{% if site.logo %}{{ brandm.logo(site, root, "aider") }}{% else %}aider{% endif %}</a>{% endblock %}
 {% block sidebar_bottom %}<p class="side-foot">An unofficial mirror of the Aider docs.</p>{% endblock %}
 {% block above_doc %}
 <div class="aider-bar">

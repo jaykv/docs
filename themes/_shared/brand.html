@@ -1,0 +1,8 @@
+{# the harness's own logo (scripts/brand.py), light and dark; shared by every theme #}
+{% macro logo(site, root, alt="") -%}
+{% if site.logo %}<span class="brand-logo{% if site.logo_dark %} has-dark{% endif %}" role="img" aria-label="{{ alt or site.name }}">
+{%- for key, cls in [("logo", "bl-light"), ("logo_dark", "bl-dark")] %}{% set l = site[key] %}{% if l %}
+{%- if l.svg %}<span class="bl {{ cls }}" aria-hidden="true">{{ l.svg|safe }}</span>
+{%- else %}<img class="bl {{ cls }}" src="{{ root }}{{ l.src }}" alt="">{% endif %}{% endif %}{% endfor -%}
+</span>{% endif %}
+{%- endmacro %}

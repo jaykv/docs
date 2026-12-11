@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 {% import "nav.html" as navm %}
+{% import "brand.html" as brandm %}
 {% block header %}
 <header class="hdr mobile-only">
   <div class="hdr-row">
     <button class="menu-btn" type="button" aria-label="Menu" data-menu><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-    <a class="brand" href="{{ home_href }}">{{ navm.logo(site, root, "") }}<span class="brand-name">Hermes Agent</span></a>
+    <a class="brand" href="{{ home_href }}">{{ brandm.logo(site, root, "") }}<span class="brand-name">Hermes Agent</span></a>
   </div>
 </header>
 {% endblock %}
 {% block sidebar_top %}
-<a class="side-brand" href="{{ home_href }}">{% if site.logo %}{{ navm.logo(site, root, "") }}{% else %}<span class="h-mark" aria-hidden="true">☤</span>{% endif %}Hermes Agent</a>
+<a class="side-brand" href="{{ home_href }}">{% if site.logo %}{{ brandm.logo(site, root, "") }}{% else %}<span class="h-mark" aria-hidden="true">☤</span>{% endif %}Hermes Agent</a>
 {{ navm.search_button(site, "Search", "⌘ K") }}
 {% endblock %}
 {% block sidebar_bottom %}
