@@ -18,7 +18,17 @@
     <p>Where to start in each harness, and the pages its makers wrote about doing it well. Your progress is kept in this browser: pages you finish get a ✓ here and in every sidebar.</p>
     <div class="keys"><kbd>[</kbd> <kbd>]</kbd> previous / next page &nbsp;·&nbsp; <kbd>d</kbd> mark done &nbsp;·&nbsp; <kbd>/</kbd> search &nbsp;·&nbsp; <kbd>?</kbd> all shortcuts</div>
   </header>
-  <nav class="jump" aria-label="Harnesses">{% for h in harnesses %}<a href="#{{ h.slug }}"><img src="../_hb/fav/{{ h.slug }}.svg" alt="" width="16" height="16">{{ h.name }}</a>{% endfor %}</nav>
+  <nav class="jump" aria-label="Harnesses"><a href="#compare">Compare</a>{% for h in harnesses %}<a href="#{{ h.slug }}"><img src="../_hb/fav/{{ h.slug }}.svg" alt="" width="16" height="16">{{ h.name }}</a>{% endfor %}</nav>
+  {% if topics %}
+  <section class="cmp" id="compare">
+    <h2>Compare</h2>
+    <p class="sub">The same idea, as each harness documents it. Reading two side by side is a quick way to learn what's common practice and what's particular to one tool.</p>
+    <div class="cmp-scroll"><table>
+      <thead><tr><th></th>{% for h in harnesses %}<th><img src="../_hb/fav/{{ h.slug }}.svg" alt="" width="16" height="16"><span>{{ h.name }}</span></th>{% endfor %}</tr></thead>
+      <tbody>{% for t in topics %}<tr><th scope="row">{{ t }}</th>{% for h in harnesses %}<td>{% if h.topics[t] %}<a href="../{{ h.topics[t].href }}" data-href="{{ h.topics[t].href }}" title="{{ h.topics[t].title }}">{{ h.topics[t].title }}</a>{% else %}<span class="na">–</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
   {% for h in harnesses %}
   <section class="lh" id="{{ h.slug }}" data-slug="{{ h.slug }}">
     <div class="lh-head">

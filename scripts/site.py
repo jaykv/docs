@@ -1134,18 +1134,59 @@ def learn_paths(slug: str, tabs: list[dict], titles: dict, page_dirs: dict) -> d
                     have.add(it["href"])
                     guides.append(it)
     guides.sort(key=lambda x: 0 if re.search(r"best practice|tips|recommended", x["title"], re.I) else 1)
-    return {"start": start, "guides": guides[:14]}
+    # the same concept in every harness, for comparing how each one does it
+    topics = {}
+    every = [n for t in tabs for n in leaves(t["items"]) if n["rel"] in page_dirs]
+    for name, pats in TOPICS:
+        for rx in pats:
+            hits = []
+            for n in every:
+                # the sidebar label, else the page's own title ("Reference" under "MCP")
+                for label in (n.get("title") or "", titles.get(n["rel"], "")):
+                    label = label.strip()
+                    if re.search(rx, label, re.I) and not re.search(r"changelog|release|migrat|troubleshoot|faq|sdk", label, re.I) \
+                            and not re.search(r"(^|/)(agent-)?sdk/", n["rel"]):
+                        hits.append((len(label), every.index(n), n, label))
+                        break
+            if hits:
+                # the plainest title is usually the concept's own page ("Hooks", not "Hooks reference")
+                h = min(hits, key=lambda h: h[:2])
+                topics[name] = {**item(h[2]), "title": h[3]}
+                break
+    return {"start": start, "guides": guides[:14], "topics": topics}
+
+
+TOPICS = [   # (concept, title patterns from most to least specific)
+    ("Project instructions", [r"^agents\.md$|^context files$", r"remembers your project|^(claude\.md|memory|rules|instructions|context files|store instructions and memories)$",
+                              r"^specifying coding conventions$|conventions", r"persistent memory"]),
+    ("Configuration", [r"^(settings files and precedence|config basics|configure pi|hermes agent configuration|yaml config file)$",
+                       r"^(config|configuration|settings)$"]),
+    ("Models", [r"^(models?|model selection|model configuration|configuring models|models and configuration|choose a model)$",
+                r"^models?\b"]),
+    ("Permissions & sandbox", [r"^(configure )?permissions$|^sandboxing$|^approvals$", r"permission|sandbox|approval"]),
+    ("MCP", [r"^(mcp|mcp servers|mcp \(model context protocol\)|connect mcp servers)$|^connect .* via mcp$", r"\bmcp\b"]),
+    ("Skills", [r"^(agent )?skills$|^extend claude with skills$|^skills & plugins$", r"^skills\b"]),
+    ("Subagents", [r"^(create custom subagents|custom subagents|subagents|subagent delegation)$", r"sub-?agents?"]),
+    ("Hooks", [r"^(automate with hooks|hooks|event hooks|lifecycle hooks)$", r"\bhooks?\b"]),
+    ("Slash commands", [r"^slash commands$|^commands$|^custom commands$|^in-chat commands$", r"slash commands?"]),
+    ("Plugins & extensions", [r"^(plugins|extensions|install and manage plugins)$", r"^(plugins?|extensions?)\b"]),
+    ("Headless & CI", [r"^(headless( mode)?|programmatic usage|non-interactive mode|scripting( aider)?|programmatic integration)$",
+                       r"headless|non-?interactive|programmatic|github actions?"]),
+    ("Cost & usage", [r"^(costs?|usage and cost|costs and usage|manage costs.*)$"]),
+]
 
 
 def learn_page(out: Path, built: list[dict], cfg: dict) -> None:
     env = Environment(loader=FileSystemLoader([str(THEMES / "_learn"), str(THEMES / "_shared")]),
                       autoescape=select_autoescape(["html"]))
     harnesses = [{"slug": b["slug"], "name": b["src"]["name"], "vendor": b["src"]["vendor"],
-                  "pages": b["pages"], **b.get("learn", {"start": [], "guides": []})} for b in built]
+                  "pages": b["pages"], **{"start": [], "guides": [], "topics": {}, **b.get("learn", {})}}
+                 for b in built]
+    topics = [name for name, _ in TOPICS if sum(name in h["topics"] for h in harnesses) >= 3]
     d = out / "learn"
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(env.get_template("index.html").render(
-        harnesses=harnesses,
+        harnesses=harnesses, topics=topics,
         hb={"base": "../", "mode": "learn", "current": None, "items": hb_items(cfg)}), encoding="utf-8")
     shutil.copytree(THEMES / "_learn" / "assets", out / "_learn", dirs_exist_ok=True)
     # for agents too
@@ -1157,6 +1198,12 @@ def learn_page(out: Path, built: list[dict], cfg: dict) -> None:
         if h["guides"]:
             lines += ["", "Best practices and guides:"]
             lines += [f"- [{x['title']}](../{x['href']}index.md)" for x in h["guides"]]
+        lines.append("")
+    if topics:
+        lines += ["## Compare: the same concept in each harness", ""]
+        for t in topics:
+            links = [f"[{h['name']}](../{h['topics'][t]['href']}index.md)" for h in harnesses if t in h["topics"]]
+            lines.append(f"- {t}: " + " · ".join(links))
         lines.append("")
     (d / "index.md").write_text("\n".join(lines), encoding="utf-8")
 

@@ -20,6 +20,7 @@
     const num = sec.querySelector('.lh-prog .num');
     if (num) num.textContent = n + ' / ' + items.length;
   });
+  document.querySelectorAll('.cmp a[data-href]').forEach((a) => { if (done[a.dataset.href]) a.classList.add('is-done'); });
   const reset = document.querySelector('[data-reset]');
   if (reset) reset.addEventListener('click', () => {
     if (!reset.dataset.armed) { reset.dataset.armed = '1'; reset.textContent = 'Click again to clear all progress'; return; }

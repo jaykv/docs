@@ -229,3 +229,4 @@ details[open] > .nav-sub .caret { transform: rotate(90deg); }
 .hd-inline-toc li { margin: .15em 0; }
 .hd-inline-toc li > p { margin: 0; }
 .toc a code { font-size: .92em; overflow-wrap: anywhere; padding: 1px 4px; border-radius: 4px; background: var(--code-bg, rgba(127,127,127,.12)); }
+.tabbed-block > .highlight:last-child, .tabbed-block > .highlight:last-child pre, .tabbed-block > :last-child { margin-bottom: 0; }
