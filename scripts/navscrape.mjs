@@ -28,7 +28,7 @@ const cfg = YAML.parse(fs.readFileSync(path.join(ROOT, 'sources.yaml'), 'utf8'))
 const only = process.argv.slice(2);
 
 // bump when readTree changes: every sidebar is read again once
-const READER = 'tree-v2';
+const READER = 'tree-v3';
 const MAX_AGE_MS = Number(process.env.NAV_MAX_AGE_DAYS || 7) * 86400e3;
 const FORCE = !['', '0', 'false'].includes(process.env.NAV_FORCE || '');
 
@@ -148,10 +148,23 @@ function readTree() {
   const root = document.querySelector('[data-hd-root]');
   if (!root) return [];
   // textContent, not innerText: keep the source casing (CSS may uppercase labels)
-  const text = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  const text = (el) => {
+    // text nodes joined with spaces ("Planning" + "/plan" -> "Planning /plan"),
+    // from the source (not innerText, which applies CSS uppercase)
+    const parts = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const p = n.parentElement;
+      if (p && (p.closest('svg, style, script, [aria-hidden="true"]') && p !== el)) continue;
+      if (n.nodeValue.trim()) parts.push(n.nodeValue.trim());
+    }
+    return parts.join(' ').replace(/\s+/g, ' ').trim();
+  };
   const hasLinks = (el) => !!el.querySelector('a[href]');
   const isList = (el) => /^(UL|OL)$/.test(el.tagName) || !!el.querySelector('ul, ol');
+  const keepHidden = document.documentElement.dataset.hdKeepHidden === '1';
   const hidden = (el) => {
+    if (keepHidden) return false;   // sites that hide collapsed groups with CSS (just-the-docs)
     const cs = getComputedStyle(el);
     return cs.display === 'none' || cs.visibility === 'hidden';
   };
@@ -295,7 +308,7 @@ function activeTab(tabSel) {
   return { title: txt(active), row: rowOf(active).map(txt) };
 }
 
-async function scrapeSidebar(page, url, rootSel, tabSel) {
+async function scrapeSidebar(page, url, rootSel, tabSel, keepHidden) {
   await open(page, url);
   const found = await page.evaluate(findRoot, rootSel || null);
   if (!found.ok) {
@@ -303,6 +316,7 @@ async function scrapeSidebar(page, url, rootSel, tabSel) {
     return { tree: [], root: null };
   }
   await expandAll(page);
+  if (keepHidden) await page.evaluate(() => { document.documentElement.dataset.hdKeepHidden = '1'; });
   const tree = await page.evaluate(readTree);
   const tab = await page.evaluate(activeTab, tabSel || null);
   console.log(`    ${url}: root ${found.root}, ${count(tree)} links, tab ${JSON.stringify(tab.title)}  [${found.tried}]`);
@@ -355,7 +369,8 @@ function topKey(tree) {
 
 function mergeTrees(a, b) {
   const out = a.map((x) => ({ ...x }));
-  const find = (x) => out.find((y) => y.title === x.title && (y.href || '') === (x.href || ''));
+  const nh = (u) => (u ? normUrl(u) : '');
+  const find = (x) => out.find((y) => y.title === x.title && (nh(y.href) === nh(x.href) || !y.href || !x.href));
   for (const x of b) {
     const y = find(x);
     if (!y) { out.push(x); continue; }
@@ -396,7 +411,7 @@ for (const [slug, src] of Object.entries(cfg)) {
     while (next && visits < MAX_VISITS) {
       visits++;
       covered.add(normUrl(next));
-      const r = await scrapeSidebar(page, next, src.nav_root, src.nav_tab_selector);
+      const r = await scrapeSidebar(page, next, src.nav_root, src.nav_tab_selector, !!src.nav_keep_hidden);
       if (r.tree.length) {
         const hrefs = hrefsOf(r.tree);
         const fresh = [...hrefs].filter((h) => !covered.has(h)).length;

@@ -24,6 +24,7 @@
 #   nav_root    CSS selector of that sidebar, when it can't be found on its own
 #   nav_mode    tabs: each section has its own sidebar (header tabs); single: one sidebar
 #   nav_tab_selector  CSS selector of the header tab items, when they aren't plain links
+#   nav_keep_hidden   read sidebar groups the site hides with CSS (collapsed just-the-docs groups)
 #   html_fill   (llms) components whose data the Markdown twin leaves out; their
 #               tables are read from the rendered page (see scripts/sync.py)
 #   html_fill_selector  CSS selector of those tables on the rendered page
@@ -201,6 +202,7 @@ harnesses:
     path: aider/website/docs
     nav_root: '#site-nav'
     nav_mode: single
+    nav_keep_hidden: true
 
     theme: aider
     nav_start: https://aider.chat/docs/
