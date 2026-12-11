@@ -93,7 +93,14 @@
 [data-theme="dark"] .prose .tabbed-set { border-color: #3c4043; }
 [data-theme="dark"] .prose .tabbed-labels { background: #1b1c20; border-color: #3c4043; }
 [data-theme="dark"] .prose .tabbed-labels > label { color: #bdc1c6; }
-[data-theme="dark"] .prose .tabbed-set > input:checked ~ .tabbed-labels > label { box-shadow: none; }
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(5):checked ~ .tabbed-labels > :nth-child(5),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(6):checked ~ .tabbed-labels > :nth-child(6),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(7):checked ~ .tabbed-labels > :nth-child(7),
+[data-theme="dark"] .prose .tabbed-set > input:nth-child(8):checked ~ .tabbed-labels > :nth-child(8) { background: #2d2f33; border-color: #45474b; color: #fff; box-shadow: none; }
 /* numbered steps (Starlight <Steps>): circles joined by a line */
 .prose ol { list-style: none; counter-reset: step; padding-left: 0; }
 .prose ol > li { counter-increment: step; position: relative; padding: 0 0 14px 42px; margin: 0; }
