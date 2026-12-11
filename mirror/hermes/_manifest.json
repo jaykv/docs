@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T06:32:02+00:00",
-  "content_hash": "0ca6117ffe8c4aed8fa65b94e1a679ee5395b1e4fe15965aa6115e0872721952",
+  "updated": "2026-12-11T06:39:57+00:00",
+  "content_hash": "75531cd469064c9df22ae057d6c8db2edf74d37d7daba82dd71135b8483fbaca",
   "pages": 440,
   "failed": [],
   "files": [
@@ -114,7 +114,7 @@
       "source": "https://hermesagent.com/docs/user-guide/cli",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "bb79c1337342c898dda50d996eaf31325ea170e53301a7daf29872631077158a"
+      "sha256": "13dc119efd7904401bc97109891edf8fd224ed26fc2ef85cceb70557abb74101"
     },
     {
       "path": "user-guide/tui.md",
@@ -258,7 +258,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "aed3169141e65c9c4a14b1cc990465364d7cae58869d894b3ef02d111ed36a47"
+      "sha256": "62375361050e47c5749ddacf206c28929a28319e1cd319751efc0b8529916acf"
     },
     {
       "path": "user-guide/egress.md",
@@ -342,7 +342,7 @@
       "source": "https://hermesagent.com/docs/user-guide/multi-connection-desktop",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "40191b9f5771f3522fd13e25e25013f3bb4055ec84330cf6f9c402d1c886da32"
+      "sha256": "9880261e56609a79f8d9f94d9b7e1b6d2c9766435cb24149138e1e7ef55240f9"
     },
     {
       "path": "user-guide/multi-profile-gateways.md",
@@ -522,7 +522,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/tools",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "564a6fcd602cab9b0bdd40a3faa1151aa5a82d314fea1863485ac2411cce02d9"
+      "sha256": "afdb3e0fa27de61e94091dfaf02a29f536796ea2f1e4c6346f8d9c62b360ca7e"
     },
     {
       "path": "user-guide/features/skills.md",
@@ -990,7 +990,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/kanban",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "9aa8c9b7627f8dc700916f9d480572f58fd691916798f67756a486a6ca7b0ba0"
+      "sha256": "42e80deba773bde94e6ea69fff944552dcd65740ab64ecf4c7bb24c5d50da082"
     },
     {
       "path": "user-guide/features/kanban-tutorial.md",
@@ -1122,7 +1122,7 @@
       "source": "https://hermesagent.com/docs/user-guide/messaging",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "93fa90deba61b2e728bfcee0bb6de40b239c42e65b4e5892630e9ce4c521dac1"
+      "sha256": "47926b619c2b0a4ba51e5dcbc3ee6ea60196e5ea260db98978d6060516f43065"
     },
     {
       "path": "user-guide/messaging/telegram.md",
@@ -1158,7 +1158,7 @@
       "source": "https://hermesagent.com/docs/user-guide/messaging/slack",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "ba67235b6e7cacf396665670ecae48622ac9486dddca7e0ec6f689e3a70259b3"
+      "sha256": "3572577a475af0ffcb15a8bc0d7fc7139f7d20439f0d632530e4f3eeb254517c"
     },
     {
       "path": "user-guide/messaging/whatsapp.md",
@@ -2418,7 +2418,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "27bc1054f87345c5b66317f637faffd35add88e16b160e2f1d72fab232a1a699"
+      "sha256": "558db7d10c1d7366a2b156040cab41934c810fce272cc6d22aeb351e23cd825f"
     },
     {
       "path": "developer-guide/egress-internals.md",
@@ -2490,7 +2490,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "9083bed5ce211a6f1f0382050b8769fbe0d0b1b7e8ef23934d79d81be751fc33"
+      "sha256": "c37702cd277c9c128ab1e290d84aab875439be724889e057ab1c01420d2195f9"
     },
     {
       "path": "developer-guide/gateway-ssh-clients.md",
@@ -2634,7 +2634,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "c49a570c36b6d20ddcd55d9f02f738e8277386e8577a7af1251dfbdbe0201d5a"
+      "sha256": "87dbc31e332982d396f7abf8cf405114e0d9292a52d3aec74d7e023c8912499c"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",
@@ -2718,7 +2718,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/relay-shared-metrics",
       "converted_from_html": true,
       "converter": 3,
-      "sha256": "e3082052f173a4c26a5f446c00e8deaaf20354acc97489112b58f7f9da3db8ee"
+      "sha256": "571c4ddb4028600d5a7b1436b2c8eee5c40bfc54e52b68ca6d18b88e041b9d72"
     },
     {
       "path": "developer-guide/secret-source-plugin.md",

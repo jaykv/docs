@@ -190,13 +190,6 @@ exits with code `3`. Your accepted input stays queued. Resume the printed sessio
 interactively, inspect the unknown turn, and use `/discard <admission_id>` to
 acknowledge it before continuing. Do not resend the queued input.
 
-A one-shot run (`hermes chat -q` without a terminal, `-Q`, `hermes -z`) that has to start the gateway
-itself starts a sessions-only one, like the dashboard does: it runs your query but does not connect the
-agent's messaging platforms or run scheduled jobs, and it exits on its own once idle. A gateway that is
-already running is used as it is, an installed gateway service is started as the full gateway, and
-starting the full gateway later (the service, `hermes gateway run`, Hermes Desktop, `hermes webapp`)
-replaces the sessions-only one.
-
 ![Stylized preview of the Hermes CLI layout showing the banner, conversation area, and fixed input prompt.](/docs/img/docs/cli-layout.svg)
 
 The Hermes CLI banner, conversation stream, and fixed input prompt rendered as a stable docs figure instead of fragile text art.
