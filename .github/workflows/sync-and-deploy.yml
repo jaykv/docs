@@ -190,8 +190,6 @@ jobs:
           sed -i 's/^          //' pkg/harness-docs/README.txt
           (cd pkg && zip -qr -9 ../harness-docs-site.zip harness-docs)
           ls -lh harness-docs-site.zip
-          # also serve it from the site itself
-          cp harness-docs-site.zip out/harness-docs-site.zip
 
       - name: Publish the zip as a new tagged release
         if: steps.tag.outputs.publish == 'true'

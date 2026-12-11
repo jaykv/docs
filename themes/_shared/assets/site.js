@@ -200,3 +200,39 @@
   }));
 
 })();
+
+// Tabs with the same label switch together across the page (pick "macOS" once).
+(function () {
+  const sets = Array.from(document.querySelectorAll('.prose .tabbed-set'));
+  if (sets.length < 2) return;
+  const labelOf = (input) => {
+    const l = input.parentElement.querySelector('label[for="' + input.id + '"]');
+    return l ? l.textContent.trim() : '';
+  };
+  let syncing = false;
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (syncing || !t.matches || !t.matches('.tabbed-set > input[type="radio"]')) return;
+    const want = labelOf(t);
+    const keep = t.getBoundingClientRect().top;
+    syncing = true;
+    sets.forEach((set) => {
+      if (set.contains(t)) return;
+      Array.from(set.querySelectorAll(':scope > input[type="radio"]')).forEach((i) => {
+        if (labelOf(i) === want) i.checked = true;
+      });
+    });
+    syncing = false;
+    // keep the clicked tab where it was on screen
+    window.scrollBy(0, t.getBoundingClientRect().top - keep);
+    try { localStorage.setItem('hd-tab', want); } catch (err) {}
+  });
+  // remember the last choice (e.g. your OS) across pages
+  let saved = null;
+  try { saved = localStorage.getItem('hd-tab'); } catch (err) {}
+  if (saved) sets.forEach((set) => {
+    Array.from(set.querySelectorAll(':scope > input[type="radio"]')).forEach((i) => {
+      if (labelOf(i) === saved) i.checked = true;
+    });
+  });
+})();

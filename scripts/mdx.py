@@ -50,6 +50,36 @@ VERSION_LINE_RE = re.compile(r"^\*\*(v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)\*\*$")
 AGENT_INDEX_RE = re.compile(r"\A(?:>.*\n)*?>\s*#*\s*Documentation Index.*\n(?:>.*\n)*\s*", re.M)
 
 
+CODETAB_ITEM_RE = re.compile(
+    r'\{\s*label:\s*"((?:[^"\\]|\\.)*)"\s*,\s*code:\s*"((?:[^"\\]|\\.)*)"'
+    r'(?:\s*,\s*lang(?:uage)?:\s*"([^"]*)")?[^}]*\}')
+
+
+def js_unescape(t: str) -> str:
+    return re.sub(r'\\(["\\nt])', lambda m: {"n": "\n", "t": "\t"}.get(m.group(1), m.group(1)), t)
+
+
+def guess_lang(code: str) -> str:
+    return "powershell" if re.match(r"^(irm|iwr|winget|scoop|choco)\b", code) else "bash"
+
+
+def tag_closed(text: str) -> bool:
+    """A JSX opening tag is complete when its {} and [] balance and it ends in >"""
+    depth, quote = 0, ""
+    for ch in text:
+        if quote:
+            if ch == quote:
+                quote = ""
+            continue
+        if ch in "\"'`":
+            quote = ch
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+    return depth <= 0 and text.rstrip().endswith(">")
+
+
 def html_escape(t: str) -> str:
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -73,6 +103,15 @@ TOC_LIST_RE = re.compile(r"^[*-] TOC\s*\n\{:toc\}\s*$", re.M)
 HEADING_LINK_RE = re.compile(r"^(#{1,6})\s+\[(.+?)\]\(#[^)]*\)\s*$", re.M)
 
 
+HANGING_CALLOUT_RE = re.compile(
+    r"(?:\A|(?<=\n\n))([A-Za-z\"'*_\[`(][^\n]*\n(?:  \S[^\n]*\n)+)(?=\n|\Z)")
+
+
+def hanging_callout(m: re.Match) -> str:
+    lines = [ln.strip() for ln in m.group(1).rstrip("\n").split("\n")]
+    return "!!! info\n\n" + "\n".join("    " + ln for ln in lines) + "\n"
+
+
 def strip_outside_fences(text: str) -> str:
     """Drop HTML comments, kramdown attribute lines, `{:toc}` lists and
     HTML-converted heading anchors, leaving code fences untouched."""
@@ -86,6 +125,7 @@ def strip_outside_fences(text: str) -> str:
         part = TOC_LIST_RE.sub("", part)
         part = KRAMDOWN_IAL_RE.sub("", part)
         part = HEADING_LINK_RE.sub(r"\1 \2", part)
+        part = HANGING_CALLOUT_RE.sub(hanging_callout, part)
         out.append(part)
     return "".join(out)
 
@@ -239,16 +279,30 @@ def convert(text: str, title: str | None = None) -> str:
 
         # ---- collecting a multi-line opening tag ----
         if pending_tag:
-            pending_tag += " " + raw.strip()
-            if ">" not in raw:
+            pending_tag += "\n" + raw
+            if not tag_closed(pending_tag):
                 return
             raw, pending_tag = pending_tag, ""
 
         line = dedent(raw)
         s = line.strip()
 
-        if s.startswith("<") and re.match(r"^<[A-Z]", s) and ">" not in s:
+        if s.startswith("<") and re.match(r"^<[A-Z]", s) and not tag_closed(s):
             pending_tag = s
+            return
+
+        # <CodeTabs tabs={[{ label: "curl", code: "..." }, ...]} /> (OpenCode)
+        if re.match(r"^<CodeTabs\b", s):
+            items = CODETAB_ITEM_RE.findall(s)
+            for label, code, lang in items:
+                out.append("")
+                emit(f"=== {q(js_unescape(label))}")
+                out.append("")
+                emit(f"```{lang or guess_lang(js_unescape(code))}", 1)
+                for cl in js_unescape(code).split("\n"):
+                    emit(cl, 1)
+                emit("```", 1)
+            out.append("")
             return
 
         # ---- code fence opens ----

@@ -170,6 +170,11 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
     return None
 
 
+# bump when html_to_markdown changes: pages converted by an older version are
+# fetched again in full (no 304 shortcut) so they pick up the new conversion
+CONVERTER = 2
+
+
 def html_to_markdown(html: str, url: str) -> str:
     from bs4 import BeautifulSoup
     from markdownify import markdownify
@@ -185,7 +190,9 @@ def html_to_markdown(html: str, url: str) -> str:
     for bad in node.select(
         "script, style, nav, footer, header, aside, button, svg, "
         ".theme-doc-toc-mobile, .pagination-nav, .theme-doc-footer, .hash-link, "
-        "[aria-label*=readcrumb], .breadcrumbs, [class*=breadcrumb]"
+        "[aria-label*=readcrumb], .breadcrumbs, [class*=breadcrumb], "
+        # decorative: mock UIs, icons, hidden duplicates
+        "[aria-hidden=true], [role=presentation], [hidden], img[src*='/icons/'], img[src*='/icon/']"
     ):
         bad.decompose()
     for h in node.select("h1 a[href^='#'], h2 a[href^='#'], h3 a[href^='#'], h4 a[href^='#']"):
@@ -240,7 +247,9 @@ def fetch_page(page: dict) -> dict:
         # ask where it worked last time, conditionally when we can
         hdrs = {}
         known = VALIDATORS.get(prev["source"], {})
-        if old is not None and old.exists() and known.get("sha256") == prev.get("sha256"):
+        stale_conversion = prev.get("converted_from_html") and prev.get("converter") != CONVERTER
+        if old is not None and old.exists() and known.get("sha256") == prev.get("sha256") \
+                and not stale_conversion:
             if known.get("etag"):
                 hdrs["If-None-Match"] = known["etag"]
             if known.get("last_modified"):
@@ -465,6 +474,7 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
                 "section": res["section"],
                 "source": res["fetched"],
                 "converted_from_html": res["html"],
+                **({"converter": CONVERTER} if res["html"] else {}),
                 "sha256": sha256(res["data"]),
             })
             if res["validators"]:

@@ -155,7 +155,7 @@ def nav_tree(nav: list, slug: str, here: str, page_dirs: dict[str, str]) -> list
 
 def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
              assets: set[str], upstream_base: str, media: dict[str, str] | None = None,
-             page_url: str = "") -> str:
+             page_url: str = "", retabify: bool = False) -> str:
     media = media or {}
     soup = BeautifulSoup(body, "lxml")
     src_dir = posixpath.dirname(src_rel)
@@ -275,6 +275,9 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
         if title:
             div["data-title"] = title.get_text()
 
+    if retabify:
+        rebuild_tabs(soup)
+
     body_el = soup.body
     return "".join(str(c) for c in body_el.contents) if body_el else str(soup)
 
@@ -335,6 +338,20 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         p.relative_to(mdir).as_posix() for p in mdir.rglob("*")
         if p.is_file() and p.suffix.lower() in DOC_EXT and not p.name.startswith("_")
     )
+    # the same official page mirrored twice (llms.txt and the sidebar sweep
+    # found it under two URLs): keep the first, redirect the other to it
+    dup_of: dict[str, str] = {}
+    if manifest.get("type") == "llms":
+        first_by_url: dict[str, str] = {}
+        for f in manifest["files"]:
+            if f["path"] not in doc_paths:
+                continue
+            k = norm_link(f["url"])
+            if k in first_by_url and first_by_url[k] != f["path"]:
+                dup_of[f["path"]] = first_by_url[k]
+            else:
+                first_by_url.setdefault(k, f["path"])
+        doc_paths = [d for d in doc_paths if d not in dup_of]
     # README.md and index.md in the same folder: index wins, README becomes a page
     page_dirs: dict[str, str] = {}
     taken: set[str] = set()
@@ -420,7 +437,11 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         content = md.convert(body)
         toc = toc_from(md.toc_tokens)
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
-                           info.get("url", "") if src["type"] == "llms" else "")
+                           info.get("url", "") if src["type"] == "llms" else "",
+                           retabify=bool(tmeta.get("rebuild_tabs")))
+        # headings that became tab labels leave the table of contents
+        gone = set(re.findall(r'data-hd-tabbed-id="([^"]+)"', content))
+        toc = [t for t in toc if t["id"] not in gone]
         desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
         ti = page_tab.get(rel, 0)
         tab = tabs[ti] if tabs else {"items": []}
@@ -472,6 +493,16 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(src["name"])}</title>'
             f'<meta http-equiv="refresh" content="0; url={first}">'
             f'<link rel="canonical" href="{first}"><a href="{first}">{html.escape(src["name"])} docs</a>')
+
+    for dup, target in dup_of.items():
+        d = site_out / out_dir_for(dup)
+        if (d / "index.html").exists():
+            continue
+        d.mkdir(parents=True, exist_ok=True)
+        href = rel_url(out_dir_for(dup), page_dirs[target])
+        (d / "index.html").write_text(
+            f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={href}">'
+            f'<link rel="canonical" href="{href}"><a href="{href}">Moved here</a>')
 
     # theme assets
     tdest = site_out / "_theme"
@@ -556,8 +587,22 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
                     and all(c.get("children") for c in items[0]["children"]):
                 items = items[0]["children"]
             if items:
-                tabs.append({"title": t["title"], "items": items})
-        # drop duplicate external links of pages we do have under another URL
+                tabs.append({"title": t["title"], "items": items,
+                             "home": idx.get(norm_link(t.get("href", "")))})
+        # links that open every tab's sidebar (logo, "docs home") belong to the
+        # header, not to any one tab
+        if len(tabs) > 1:
+            def key(n):
+                return n.get("rel") or n.get("url")
+            common = set.intersection(*[{key(n) for n in t["items"] if not n.get("children") and key(n)}
+                                        for t in tabs])
+            for t in tabs:
+                lead = 0
+                while lead < len(t["items"]) and not t["items"][lead].get("children") \
+                        and key(t["items"][lead]) in common:
+                    lead += 1
+                if lead < len(t["items"]):
+                    t["items"] = t["items"][lead:]
     if not tabs:
         # fallback: llms.txt sections or the folder tree
         if src["type"] == "llms":
@@ -577,7 +622,12 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
         })
     for t in tabs:
         t["items"] = dedupe_nodes(t["items"])
-        t["first"] = next((n["rel"] for n in walk_nodes(t["items"]) if n.get("rel")), None)
+        # a tab opens its own landing page (the page the official tab links to),
+        # else its first page that no other tab starts with
+        own = [n["rel"] for n in walk_nodes(t["items"]) if n.get("rel")]
+        others = {next((n["rel"] for n in walk_nodes(o["items"]) if n.get("rel")), None)
+                  for o in tabs if o is not t}
+        t["first"] = next((r for r in own if r not in others), None) or t.get("home") or (own[0] if own else None)
     return tabs
 
 
@@ -650,6 +700,132 @@ def section_for(nodes, rel, trail=None):
             if r:
                 return r
     return ""
+
+
+# --------------------------------------------------------------------------
+# tabs the Markdown export flattened (Antigravity): rebuild them
+# --------------------------------------------------------------------------
+
+_TAB_SEQ = [0]
+
+
+def _tabbed(soup, labels: list[str], bodies: list[list], ids: list[str]):
+    """pymdownx.tabbed (alternate style) markup, which the themes style."""
+    _TAB_SEQ[0] += 1
+    n = _TAB_SEQ[0]
+    box = soup.new_tag("div", attrs={"class": "tabbed-set tabbed-alternate hd-rebuilt",
+                                     "data-tabs": f"{n}:{len(labels)}"})
+    for i, _ in enumerate(labels):
+        inp = soup.new_tag("input", attrs={"type": "radio", "name": f"__hdtab_{n}", "id": f"__hdtab_{n}_{i + 1}"})
+        if i == 0:
+            inp["checked"] = "checked"
+        box.append(inp)
+    lab = soup.new_tag("div", attrs={"class": "tabbed-labels"})
+    for i, t in enumerate(labels):
+        l = soup.new_tag("label", attrs={"for": f"__hdtab_{n}_{i + 1}"})
+        if ids[i]:
+            l["data-hd-tabbed-id"] = ids[i]
+            l["id"] = ids[i]
+        l.string = t
+        lab.append(l)
+    box.append(lab)
+    content = soup.new_tag("div", attrs={"class": "tabbed-content"})
+    for nodes in bodies:
+        blk = soup.new_tag("div", attrs={"class": "tabbed-block"})
+        for nd in nodes:
+            blk.append(nd.extract())
+        content.append(blk)
+    box.append(content)
+    return box
+
+
+def rebuild_tabs(soup) -> None:
+    root = soup.body or soup
+
+    # 1) h3 runs repeated under several h2s ("Antigravity App / Web / CLI ...")
+    sections, cur = [], None
+    for el in list(root.children):
+        if getattr(el, "name", None) == "h2":
+            cur = {"h2": el, "h3": []}
+            sections.append(cur)
+        elif getattr(el, "name", None) == "h3" and cur is not None:
+            cur["h3"].append(el)
+    seqs = {}
+    for sec in sections:
+        key = tuple(h.get_text(" ", strip=True) for h in sec["h3"])
+        if len(key) >= 2:
+            seqs.setdefault(key, []).append(sec)
+    # one section whose h3 bodies all have the same shape (an editor picker)
+    def shape(h):
+        out, nxt = [], h.next_sibling
+        while nxt is not None and getattr(nxt, "name", None) not in ("h2", "h3"):
+            if getattr(nxt, "name", None):
+                out.append(nxt.name + ("+img" if nxt.find("img") else "") + ("+a" if nxt.find("a") else ""))
+            nxt = nxt.next_sibling
+        return tuple(out)
+    for sec in sections:
+        key = tuple(h.get_text(" ", strip=True) for h in sec["h3"])
+        if key in seqs and len(seqs[key]) >= 2:
+            continue
+        shapes = {shape(h) for h in sec["h3"]}
+        if len(sec["h3"]) >= 4 and len(shapes) == 1 and 0 < len(next(iter(shapes))) <= 6 \
+                and all(len(t) <= 40 for t in key):
+            seqs[("__single__", key)] = [sec, sec]   # marker: treat as tabs once
+    for key, secs in seqs.items():
+        if len(secs) < 2:
+            continue
+        if key and key[0] == "__single__":
+            secs = secs[:1]
+        for sec in secs:
+            heads = sec["h3"]
+            bodies = []
+            for h in heads:
+                nodes, nxt = [], h.next_sibling
+                while nxt is not None and getattr(nxt, "name", None) not in ("h2", "h3"):
+                    nodes.append(nxt)
+                    nxt = nxt.next_sibling
+                bodies.append(nodes)
+            labels = [h.get_text(" ", strip=True) for h in heads]
+            ids = [h.get("id", "") for h in heads]
+            box = _tabbed(soup, labels, bodies, ids)
+            heads[0].insert_before(box)
+            for h in heads:
+                h.decompose()
+
+    # 2) runs of "**macOS:**" / "**Windows:**" label paragraphs (OS tabs)
+    def label_of(p):
+        if getattr(p, "name", None) != "p":
+            return None
+        kids = [k for k in p.contents if not (isinstance(k, str) and not k.strip())]
+        if len(kids) == 1 and getattr(kids[0], "name", None) == "strong":
+            t = kids[0].get_text(" ", strip=True)
+            if t.endswith(":") and len(t) <= 32:
+                return t[:-1].strip()
+        return None
+
+    for parent in list(soup.find_all(["li", "div", "body"])):
+        kids = [k for k in parent.children if not (isinstance(k, str) and not k.strip())]
+        i = 0
+        while i < len(kids):
+            if not label_of(kids[i]):
+                i += 1
+                continue
+            run, j = [], i
+            while j < len(kids):
+                if label_of(kids[j]):
+                    run.append([kids[j], []])
+                elif run and getattr(kids[j], "name", None) not in ("h1", "h2", "h3", "h4", "ol", "ul") \
+                        or (run and getattr(kids[j], "name", None) in ("ol", "ul") and len(run[-1][1]) < 3):
+                    run[-1][1].append(kids[j])
+                else:
+                    break
+                j += 1
+            if len(run) >= 2 and all(body for _, body in run):
+                box = _tabbed(soup, [label_of(p) for p, _ in run], [b for _, b in run], [""] * len(run))
+                run[0][0].insert_before(box)
+                for p, _ in run:
+                    p.decompose()
+            i = j if j > i else i + 1
 
 
 def md_key_of(rel: str) -> str:
