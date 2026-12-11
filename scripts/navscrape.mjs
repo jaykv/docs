@@ -345,6 +345,13 @@ for (const [slug, src] of Object.entries(cfg)) {
       next = pages.find((u) => !covered.has(normUrl(u)));
     }
     if (!tabs.length) throw new Error('no sidebar found');
+    // a "sidebar" that is really the tab row (flat links named like the tabs) is dropped
+    const names = new Set([...tabs.map((t) => t.title), ...tabRow]);
+    for (let k = tabs.length - 1; k >= 0 && tabs.length > 1; k--) {
+      const leaves = tabs[k].items.filter((x) => !x.children);
+      const hits = leaves.filter((x) => names.has(x.title)).length;
+      if (leaves.length === tabs[k].items.length && hits >= Math.max(2, leaves.length * 0.6)) tabs.splice(k, 1);
+    }
     // order tabs as the site's tab row does
     if (tabRow.length) tabs.sort((a, b) => {
       const ia = tabRow.indexOf(a.title), ib = tabRow.indexOf(b.title);

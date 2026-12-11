@@ -112,6 +112,41 @@ jobs:
             npx -y pagefind@1 --site out --glob "$slug/**/*.html" --output-subdir "$slug/pagefind" --quiet
           done
 
+      - name: Package the whole site as a zip
+        run: |
+          mkdir -p pkg/harness-docs
+          cp -r out/. pkg/harness-docs/
+          cat > pkg/harness-docs/README.txt <<EOF
+          Harness Docs: static copy of https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/
+          Built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC').
+
+          Every harness has its own folder with its own search.
+          Serve the folder (pages use folder URLs, so opening files directly won't work):
+
+              python3 -m http.server -d harness-docs 8000
+              # then open http://localhost:8000/
+
+          Any static host works too (nginx, Caddy, S3, Netlify, another GitHub Pages repo).
+          The docs belong to their authors; see https://github.com/${GITHUB_REPOSITORY}/blob/main/NOTICE.md
+          EOF
+          sed -i 's/^          //' pkg/harness-docs/README.txt
+          (cd pkg && zip -qr -9 ../harness-docs-site.zip harness-docs)
+          ls -lh harness-docs-site.zip
+          # also serve it from the site itself
+          cp harness-docs-site.zip out/harness-docs-site.zip
+
+      - name: Publish the zip to the "site" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Static build of the whole site (all harnesses + front page), built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d harness-docs 8000"
+          if gh release view site >/dev/null 2>&1; then
+            gh release edit site --notes "$notes"
+          else
+            gh release create site --title "Static site (latest build)" --notes "$notes" --latest=false
+          fi
+          gh release upload site harness-docs-site.zip --clobber
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4

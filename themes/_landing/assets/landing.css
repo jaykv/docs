@@ -31,3 +31,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system
 .h-oh-my-pi { --sw: linear-gradient(135deg, #000, oklch(70% .24 340)); --accent: oklch(70% .24 340); }
 .h-hermes { --sw: linear-gradient(135deg, #07070d, #ffd700); --accent: #c9a400; }
 .h-aider { --sw: linear-gradient(135deg, #f5f3ff, #7253ed); --accent: #7253ed; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.actions .filter { flex: 1 1 280px; }
+.dl { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; font-size: 14.5px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 14px; }
+.dl:hover { border-color: var(--fg); }

@@ -17,6 +17,15 @@ Each harness gets **its own site in its own folder**, styled after its original 
 
 Everything re-syncs every 6 hours.
 
+## Download the whole site
+
+Every deploy also packages the complete static site (all harnesses + front page) as **`harness-docs-site.zip`**:
+
+- latest: [releases/tag/site](https://github.com/jaykv/docs/releases/tag/site) (asset is replaced on each deploy), or
+- from the site itself: https://jaykv.github.io/docs/harness-docs-site.zip
+
+Unzip and serve it with any static server, e.g. `python3 -m http.server -d harness-docs 8000`.
+
 ## How it works
 
 ```

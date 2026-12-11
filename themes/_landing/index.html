@@ -12,7 +12,10 @@
   <header class="intro">
     <h1>Harness Docs</h1>
     <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, with search that covers only that harness.</p>
+    <div class="actions">
     <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness…" autocomplete="off" aria-label="Find a harness"></label>
+    <a class="dl" href="harness-docs-site.zip" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the whole site (.zip)</a>
+    </div>
   </header>
   <ul class="grid" id="grid">
   {% for c in cards %}
@@ -32,7 +35,7 @@
   </ul>
   <footer class="foot">
     Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page links back to its original.
-    Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a>.
+    Built {{ built }}. Source: <a href="https://github.com/jaykv/docs">jaykv/docs</a> · Offline copy: <a href="harness-docs-site.zip">harness-docs-site.zip</a> (also on the <a href="https://github.com/jaykv/docs/releases/tag/site">site release</a>).
   </footer>
 </main>
 <script>
