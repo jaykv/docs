@@ -1030,6 +1030,18 @@ Develop, verify, deploy, and monitor mobile apps with Expo and React Native, fro
 
 [Docs](https://docs.expo.dev/skills/ "Docs / repository")
 
+### Firecrawl
+
+Partner
+
+Developer Tools
+
+Search and access more data. Search the web, scrape any page into clean Markdown or structured data, and interact with live pages through hosted Firecrawl MCP.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/firecrawl "Open Firecrawl in the Antigravity App")
+
+[Docs](https://docs.firecrawl.dev/quickstarts/antigravity "Docs / repository")
+
 ### Grafana Cloud
 
 Partner

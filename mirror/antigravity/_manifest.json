@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T04:16:15+00:00",
-  "content_hash": "d0dee5f5443b8541d888941bb9c80ebcfb913af9ce72fad2282c24ab4ab1bedd",
+  "updated": "2026-12-11T15:17:33+00:00",
+  "content_hash": "99cde8a8339685657cfb5bc41ea4e3a239328dd96ba1467b87e62a6977823ae8",
   "pages": 147,
   "failed": [],
   "files": [
@@ -111,7 +111,7 @@
       ],
       "source": "https://antigravity.google/docs/cheatsheet.md",
       "converted_from_html": false,
-      "sha256": "4c6ddb3509702f8aa12e2ca91213a4b9b3ff7f390974cafdeb6a0e37c74cd538"
+      "sha256": "8e00fe32e6171eeec86c6b6460cd38a673fc4fd71cd12cc314da6a823ca15bdf"
     },
     {
       "path": "features.md",
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "9653926234b98336890d5f5a87490f81054acf3f14dca7532dd871d0d97d6c4a"
+      "sha256": "5ccf88c42b4a8c2939ea6e209b81020ed9632d0fc8bbf12ca0dcae57c9ae51a8"
     },
     {
       "path": "plugins.md",

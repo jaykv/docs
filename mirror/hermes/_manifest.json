@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T07:01:50+00:00",
-  "content_hash": "49f56476c33f351284398c3c057a1a03cca1eb87146d8a792c9263ce6b87fcf4",
+  "updated": "2026-12-11T15:19:03+00:00",
+  "content_hash": "605a1c4c76154fbe3aeacbb5adbb067aa980981017f75a377aa60b1731f1d0e0",
   "pages": 440,
   "failed": [],
   "files": [
@@ -2634,7 +2634,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
       "converter": 6,
-      "sha256": "030af550a30a850d8c4af26501820a4094129bc4084ad20ee1b14b2630b8516f"
+      "sha256": "0de6dcf37f2fd4d0cb8bca7ab2da969125269ee89405b3c3d1a426430804f07e"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",

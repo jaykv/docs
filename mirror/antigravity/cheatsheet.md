@@ -4,6 +4,8 @@ Available on: Antigravity App, Antigravity CLI, Web
 
 Use this page as a quick reference for keyboard shortcuts, CLI launch commands, prompt prefixes, [slash commands](#common-slash-commands), and [customization building blocks](#customize-and-extend) (skills, rules, subagents, plugins, hooks, and MCP) in the **Antigravity App** and **Antigravity CLI**. Select a tab to see shortcuts for each surface.
 
+ 
+
 ## Antigravity App
 
 To view or customize shortcuts for your operating system, open **Settings** (Cmd + , on macOS or Ctrl + , on Windows and Linux) and select **Shortcuts**, or open **Shortcuts** directly with Cmd + Option + / on macOS (Ctrl + Shift + / on Windows and Linux). In the [command palette](/docs/search), the **Commands** category also displays the shortcut next to each command that has one.

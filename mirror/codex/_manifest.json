@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T06:53:29+00:00",
-  "content_hash": "c232da35e421e4e7997805f8dac6df0cf8f35f38154e318ee57d1f61aefb2588",
+  "updated": "2026-12-11T15:17:31+00:00",
+  "content_hash": "7c24410f127c60dcc7fb7c057a3dd9cc451f52fe3128dfbcdbd6070e7bfe863f",
   "pages": 243,
   "failed": [
     "https://learn.chatgpt.com/resources.md",
@@ -361,7 +361,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
       "converted_from_html": false,
-      "sha256": "6345219f0a397c2b5ff85c3c1f7e516ff8755a1f0cb094016dd748a69aaae6ac"
+      "sha256": "20a444d74991838b07513fba91a15459ab939037974803c4798a8d23d995e790"
     },
     {
       "path": "config-file/environment-variables.md",
@@ -867,7 +867,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/enterprise/managed-configuration.md",
       "converted_from_html": false,
-      "sha256": "ef429558701f8d7a0b3ec799e8671cd3e1e9570b84810e65337eac90b4fdef38"
+      "sha256": "4ec8e82023a423ab10b3db6d516949f9efb8a6cf0a6815dc87bdb518ca5b2013"
     },
     {
       "path": "enterprise/apps-and-connectors.md",
@@ -1494,7 +1494,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/pets.md",
       "converted_from_html": false,
-      "sha256": "b6cee933a7d2a784622d48d8fac87a72aa0c30eeb70cd844481b1c2bac08d292"
+      "sha256": "c100e6ce2f8b67d2fd2ef896c983564865547a7a1f4676f7b38cbad744b68386"
     },
     {
       "path": "plugins.md",
