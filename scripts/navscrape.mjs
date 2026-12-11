@@ -328,12 +328,16 @@ for (const [slug, src] of Object.entries(cfg)) {
         const fresh = [...hrefs].filter((h) => !covered.has(h)).length;
         const key = topKey(r.tree);
         const single = src.nav_mode === 'single';
-        const same = single ? tabs[0] : r.tab.title ? tabs.find((t) => t.title === r.tab.title) : tabs.find((t) => t.key === key);
+        const hsig = [...hrefs].sort().join('|');
+        const same = single ? tabs[0] : tabs.find((t) => (r.tab.title && t.title === r.tab.title) || t.hsig === hsig) || (!r.tab.title && tabs.find((t) => t.key === key));
+        if (r.tab.row && r.tab.row.length > tabRow.length) tabRow = r.tab.row;
         if (same) {
           same.items = mergeTrees(same.items, r.tree);
+          // keep the name that is really in the site's tab row
+          if (r.tab.title && !tabRow.includes(same.title) && tabRow.includes(r.tab.title)) same.title = r.tab.title;
         } else if (tabs.length === 0 || fresh > 0) {
           const title = r.tab.title || (r.tree[0] && !r.tree[0].href && r.tree[0].title) || src.name;
-          tabs.push({ title, href: next, items: r.tree, key });
+          tabs.push({ title, href: next, items: r.tree, key, hsig });
           if (r.tab.row && r.tab.row.length > tabRow.length) tabRow = r.tab.row;
         }
         hrefs.forEach((h) => covered.add(h));
@@ -349,7 +353,7 @@ for (const [slug, src] of Object.entries(cfg)) {
     // a single sidebar keeps the harness name as its tab title
     if (tabs.length === 1) tabs[0].title = src.name;
     const result = { slug, start: src.nav_start, scraped: new Date().toISOString(),
-      tabs: tabs.map(({ key, ...t }) => t) };
+      tabs: tabs.map(({ key, hsig, ...t }) => t) };
     const total = result.tabs.reduce((n, t) => n + count(t.items), 0);
     if (total < 3) throw new Error(`only ${total} links found`);
     const dir = path.join(ROOT, 'mirror', slug);
