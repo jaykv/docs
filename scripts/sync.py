@@ -189,7 +189,7 @@ def get(url: str, tries: int = 3, headers: dict | None = None) -> requests.Respo
 
 # bump when html_to_markdown changes: pages converted by an older version are
 # fetched again in full (no 304 shortcut) so they pick up the new conversion
-CONVERTER = 4
+CONVERTER = 5
 
 
 def html_to_markdown(html: str, url: str) -> str:
@@ -271,10 +271,20 @@ def html_to_markdown(html: str, url: str) -> str:
         code_language_callback=lambda el: el.get("data-lang") or None,
     )
     def quote(m):
-        body = m.group(2).strip("\n")
+        body = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", m.group(2)).strip()
+        # a short first line on its own is the callout's title (Fumadocs, Mintlify)
+        first, sep, rest = body.partition("\n\n")
+        if sep and rest.strip() and len(first) <= 60 and "\n" not in first \
+                and not first.startswith(("**", "#", "-", "*", "`", ">", "[", "!")) \
+                and not first.rstrip().endswith((".", ":", "!", "?")):
+            body = f"**{first.strip()}**\n\n{rest}"
         return f"> [!{m.group(1)}]\n>\n" + "\n".join(("> " + ln) if ln.strip() else ">" for ln in body.split("\n")) + "\n"
     md = re.sub(r"HDCALLOUTSTART([A-Z]+)\s*\n(.*?)\n\s*HDCALLOUTEND", quote, md, flags=re.S)
     md = md.replace("HDCALLOUTEND", "")
+    # the footer pager ("Previous Page / [Title](url) / Next Page / [Title](url)")
+    tail = re.search(r"(?:\n[ \t]*(?:(?:Previous|Next)(?: Page)?|\[[^\]\n]+\]\([^)\n]+\))[ \t]*\n?)+\s*\Z", md)
+    if tail and re.search(r"^[ \t]*(Previous|Next)( Page)?[ \t]*$", tail.group(0), re.M):
+        md = md[:tail.start()] + "\n"
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
     return f"<!-- converted from HTML: {url} -->\n\n{md}"
 
