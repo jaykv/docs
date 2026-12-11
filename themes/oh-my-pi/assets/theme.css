@@ -18,7 +18,7 @@ body { background-image: radial-gradient(oklch(100% 0 0 / .045) 1px, transparent
 .hdr { backdrop-filter: blur(10px); }
 .hdr-row { max-width: 1216px; padding: 0; height: 57px; }
 .brand { gap: 10px; }
-.omp-mark { color: #a855f7; font-weight: 800; font-size: 18px; }
+.omp-mark { color: #a855f7; font: 700 20px/1 var(--font-mono); }
 .brand-name { font: 600 15px var(--font); color: var(--heading); }
 .hdr-end { gap: 28px; }
 .hdr-link { font: 500 12px var(--font-mono); letter-spacing: .18em; color: var(--heading); }

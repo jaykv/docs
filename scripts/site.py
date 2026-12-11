@@ -484,6 +484,10 @@ def build_tabs(slug, src, mdir, files, doc_paths, titles) -> list[dict]:
 
         for t in data.get("tabs", []):
             items = conv(t.get("items", []))
+            # a lone wrapper group ("Documentation") holding the real groups
+            while len(items) == 1 and items[0].get("children") and not items[0].get("rel") \
+                    and all(c.get("children") for c in items[0]["children"]):
+                items = items[0]["children"]
             if items:
                 tabs.append({"title": t["title"], "items": items})
         # drop duplicate external links of pages we do have under another URL

@@ -126,7 +126,8 @@ async function expandAll(page) {
 function readTree() {
   const root = document.querySelector('[data-hd-root]');
   if (!root) return [];
-  const text = (el) => (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+  // textContent, not innerText: keep the source casing (CSS may uppercase labels)
+  const text = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
   const hasLinks = (el) => !!el.querySelector('a[href]');
   const isList = (el) => /^(UL|OL)$/.test(el.tagName) || !!el.querySelector('ul, ol');
   const hidden = (el) => {
@@ -331,7 +332,10 @@ for (const [slug, src] of Object.entries(cfg)) {
         const hsig = [...hrefs].sort().join('|');
         const same = single ? tabs[0] : tabs.find((t) => (r.tab.title && t.title === r.tab.title) || t.hsig === hsig) || (!r.tab.title && tabs.find((t) => t.key === key));
         if (r.tab.row && r.tab.row.length > tabRow.length) tabRow = r.tab.row;
-        if (same) {
+        if (same && single && r.tree.length > same.items.length) {
+          // this page shows more of the sidebar: use its order, merge the rest in
+          same.items = mergeTrees(r.tree, same.items);
+        } else if (same) {
           same.items = mergeTrees(same.items, r.tree);
           // keep the name that is really in the site's tab row
           if (r.tab.title && !tabRow.includes(same.title) && tabRow.includes(r.tab.title)) same.title = r.tab.title;
