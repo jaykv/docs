@@ -2,7 +2,7 @@ name: Sync docs & deploy
 
 on:
   schedule:
-    - cron: "17 */6 * * *"     # every 6 hours
+    - cron: "17 9 * * *"       # once a day, 09:17 UTC (4:17 AM New York time)
   workflow_dispatch:
     inputs:
       only:
@@ -204,6 +204,46 @@ jobs:
             --title "Static site ${TAG#site-}" \
             --notes "$notes" \
             --latest
+
+      # Keep only the newest site-* releases (KEEP), each zip is ~175 MB.
+      # Older releases go with their tags: a tag here exists only to anchor
+      # its release, and the commit stays on main. site-* tags left over
+      # from releases deleted earlier go too. Other tags are never touched.
+      # A failed cleanup warns but never stops the deploy.
+      - name: Remove releases beyond the newest 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          KEEP: 10
+        run: |
+          set -u
+          pattern='^site-[0-9]{8}-[0-9]{4}-[0-9a-f]{7}$'
+          # Tag names start with the UTC build time, so a name sort is a time sort.
+          releases=$(gh release list --limit 1000 --json tagName --jq '.[].tagName' \
+            | grep -E "$pattern" | sort -r || true)
+          keep=$(echo "$releases" | head -n "$KEEP")
+          old=$(echo "$releases" | tail -n +"$((KEEP + 1))")
+          for tag in $old; do
+            echo "Deleting release and tag $tag"
+            gh release delete "$tag" --yes --cleanup-tag \
+              || echo "::warning::Could not delete release $tag"
+          done
+          if [ -z "$keep" ]; then
+            echo "::warning::No releases listed; leaving tags alone"; exit 0
+          fi
+          # Only tags older than the newest kept release, so a release that was
+          # just published but isn't listed yet never loses its tag.
+          newest=$(echo "$keep" | head -n1)
+          tags=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/tags?per_page=100" --jq '.[].name' \
+            | grep -E "$pattern" || true)
+          for tag in $tags; do
+            if [[ "$tag" < "$newest" && "$tag" != "$TAG" ]] && ! grep -qxF "$tag" <<< "$keep"; then
+              echo "Deleting tag $tag (no release)"
+              gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/$tag" --silent \
+                || echo "::warning::Could not delete tag $tag"
+            fi
+          done
+          echo "Kept $(echo "$keep" | grep -c . || true) releases."
 
       - uses: actions/configure-pages@v5
 
