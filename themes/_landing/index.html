@@ -4,8 +4,8 @@
 <script>try{var m=localStorage.getItem('hd-mode');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness Docs: AI coding-agent documentation mirrors</title>
-<meta name="description" content="Unofficial mirrors of the official docs for popular AI coding-agent harnesses, each in its own site with its own search.">
+<title>Agent Docs: AI coding-agent documentation mirrors</title>
+<meta name="description" content="Unofficial mirrors of the official docs for popular AI coding agents, each in its own site with its own search.">
 <link rel="stylesheet" href="_landing/landing.css">
 <link rel="stylesheet" href="_hb/hbar.css">
 <link rel="icon" href="_hb/fav/home.svg" type="image/svg+xml">
@@ -15,10 +15,10 @@
 {% include "hbar.html" %}
 <main class="wrap">
   <header class="intro">
-    <h1>Harness Docs</h1>
-    <p>The official docs of {{ cards|length }} AI coding-agent harnesses, mirrored and kept in sync every 6 hours. Each one is its own site, styled like the original, and works with no internet at all. Agents can read all of it as Markdown, starting at <a class="mono" href="llms.txt">llms.txt</a>.</p>
+    <h1>Agent Docs</h1>
+    <p>The official docs of {{ cards|length }} AI coding agents, mirrored and kept in sync every day. Each one is its own site, styled like the original, and works with no internet at all. Agents can read all of it as Markdown, starting at <a class="mono" href="llms.txt">llms.txt</a>.</p>
     <div class="actions">
-    <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a harness, or search every doc…" autocomplete="off" aria-label="Find a harness or search every doc"><kbd class="enter" hidden>Enter to search all docs</kbd></label>
+    <label class="filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find an agent, or search every doc…" autocomplete="off" aria-label="Find an agent or search every doc"><kbd class="enter" hidden>Enter to search all docs</kbd></label>
     <a class="dl" href="changelog/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h10M7 9h10M7 14h6M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Changelogs</a>
     <a class="dl" href="https://github.com/jaykv/docs/releases/latest"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the whole site (.zip)</a>
     </div>
@@ -41,7 +41,7 @@
   {% endfor %}
   </ul>
   <footer class="foot">
-    Unofficial mirror. Each harness's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page names its original address.
+    Unofficial mirror. Each agent's docs belong to their authors ({{ cards|map(attribute='vendor')|join(', ') }}); every page names its original address.
     For agents: <a href="llms.txt">llms.txt</a>
   </footer>
 </main>

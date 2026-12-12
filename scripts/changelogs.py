@@ -42,7 +42,7 @@ OUT = ROOT / "changelogs"
 MIRROR = ROOT / "mirror"
 FORCE = bool(os.environ.get("SYNC_NO_CACHE"))
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-UA = "harness-docs-changelogs (+https://github.com/jaykv/docs)"
+UA = "agent-docs-changelogs (+https://github.com/jaykv/docs)"
 
 DATE_FORMATS = ("%Y-%m-%d", "%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%B %d %Y")
 

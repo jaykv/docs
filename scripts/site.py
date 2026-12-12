@@ -1279,7 +1279,7 @@ def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict
              + (f", synced {synced}" if synced else "") + ". Every page is plain Markdown at the"
              " links below (relative to this file). Swap `.md` for `/` to get the HTML page.", "",
              "- [All pages in one file](llms-full.txt): every page below, concatenated",
-             "- [Every harness](../llms.txt): the other agent harnesses mirrored here"]
+             "- [Every agent](../llms.txt): the other coding agents mirrored here"]
     if has_changelog:
         lines.append(f"- [Changelog](../changelog/{slug}/llms.txt): every release, one Markdown file per version")
     lines.append("")
@@ -1322,25 +1322,25 @@ def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict
 
 
 def write_root_llms(out: Path, built: list[dict], changelog: bool) -> None:
-    lines = ["# Harness Docs", "",
-             "> Offline mirror of the documentation and changelogs of AI coding-agent harnesses."
+    lines = ["# Agent Docs", "",
+             "> Offline mirror of the documentation and changelogs of AI coding agents."
              " Everything is plain Markdown or text, and every link is relative to this file.", "",
              "How to use it:",
-             "- Each harness has its own `llms.txt` listing every page with a one-line summary.",
-             "- A page is at `<harness>/<path>.md` (Markdown) or `<harness>/<path>/` (HTML).",
-             "- `<harness>/llms-full.txt` is the whole harness's docs in one file.",
+             "- Each agent has its own `llms.txt` listing every page with a one-line summary.",
+             "- A page is at `<agent>/<path>.md` (Markdown) or `<agent>/<path>/` (HTML).",
+             "- `<agent>/llms-full.txt` is the whole agent's docs in one file.",
              ]
     if changelog:
         lines += ["- `changelog/llms.txt` explains the changelogs: one Markdown file per release,"
-                  " e.g. `changelog/<harness>/latest.md`."]
-    lines += ["", "## Harnesses", ""]
+                  " e.g. `changelog/<agent>/latest.md`."]
+    lines += ["", "## Agents", ""]
     for b in built:
         s = b["src"]
         lines.append(f"- [{s['name']}]({b['slug']}/llms.txt): {s.get('vendor', '')}, {b['pages']} pages"
                      + (f" ([changelog](changelog/{b['slug']}/llms.txt))" if b.get("changelog") else ""))
     if changelog:
         lines += ["", "## Changelogs", "", "- [How the changelogs work](changelog/llms.txt)",
-                  "- [Newest release of every harness](changelog/latest.md)"]
+                  "- [Newest release of every agent](changelog/latest.md)"]
     (out / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -1462,8 +1462,8 @@ def learn_page(out: Path, built: list[dict], cfg: dict) -> None:
         hb={"base": "../", "mode": "learn", "current": None, "items": hb_items(cfg)}), encoding="utf-8")
     shutil.copytree(THEMES / "_learn" / "assets", out / "_learn", dirs_exist_ok=True)
     # for agents too
-    lines = ["# Learn: where to start in each harness's docs", "",
-             "A starting path and best-practice pages for every mirrored harness.", ""]
+    lines = ["# Learn: where to start in each agent's docs", "",
+             "A starting path and best-practice pages for every mirrored agent.", ""]
     for h in harnesses:
         lines += [f"## {h['name']}", "", "Start here:"]
         lines += [f"{i + 1}. [{x['title']}](../{x['href']}index.md)" for i, x in enumerate(h["start"])]
@@ -1472,7 +1472,7 @@ def learn_page(out: Path, built: list[dict], cfg: dict) -> None:
             lines += [f"- [{x['title']}](../{x['href']}index.md)" for x in h["guides"]]
         lines.append("")
     if topics:
-        lines += ["## Compare: the same concept in each harness", ""]
+        lines += ["## Compare: the same concept in each agent", ""]
         for t in topics:
             links = [f"[{h['name']}](../{h['topics'][t]['href']}index.md)" for h in harnesses if t in h["topics"]]
             lines.append(f"- {t}: " + " · ".join(links))

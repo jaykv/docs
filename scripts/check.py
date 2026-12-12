@@ -68,7 +68,7 @@ class Site:
         if self.web:
             import requests
             self.http = requests.Session()
-            self.http.headers["User-Agent"] = "harness-docs-check"
+            self.http.headers["User-Agent"] = "agent-docs-check"
 
     def read(self, path: str) -> bytes | None:
         if path in self._cache:
@@ -363,7 +363,7 @@ def report(res: dict, since: dict | None, show: int) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("where", help="built site folder, or the live site's URL")
-    ap.add_argument("only", nargs="*", help="harness slugs (default: all)")
+    ap.add_argument("only", nargs="*", help="agent slugs (default: all)")
     ap.add_argument("--save", help="write the problems to this JSON file")
     ap.add_argument("--since", help="compare with a JSON file from --save; show only the difference")
     ap.add_argument("--show", type=int, default=8, help="examples to print per kind")

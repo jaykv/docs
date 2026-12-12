@@ -33,7 +33,7 @@ MIRROR = ROOT / "mirror"
 MAX_BYTES = 25 * 1024 * 1024          # one file
 MAX_TOTAL = 200 * 1024 * 1024         # one harness
 RETRY_AFTER = dt.timedelta(days=1)
-UA = "harness-docs-mirror/1.0 (+https://github.com/)"
+UA = "agent-docs-mirror/1.0 (+https://github.com/)"
 EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp",
        "image/svg+xml": ".svg", "image/avif": ".avif", "video/mp4": ".mp4", "video/webm": ".webm",
        "image/x-icon": ".ico", "video/quicktime": ".mov", "application/javascript": ".js",

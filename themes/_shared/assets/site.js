@@ -29,7 +29,7 @@
         showImages: false,
         resetStyles: false,
         autofocus: true,
-        translations: { placeholder: all ? 'Search all harness docs' : 'Search ' + (HD.name || 'docs') },
+        translations: { placeholder: all ? 'Search all agent docs' : 'Search ' + (HD.name || 'docs') },
         // in "all harnesses" mode, say which harness each result is from
         processResult: (r) => {
           if (all && r.meta && r.meta.harness && r.meta.title) r.meta.title = r.meta.harness + ' · ' + r.meta.title;
@@ -332,7 +332,7 @@
   help.hidden = true;
   help.innerHTML = '<div class="hd-help-in" role="dialog" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><dl>' +
     [['/', 'or Ctrl/⌘ K: search'], ['[', 'previous page'], [']', 'next page'], ['d', 'mark page as done'],
-     ['t', 'light / dark'], ['c', 'copy page as Markdown'], ['h', 'this harness’s home'], ['l', 'Learn: where to start'], ['?', 'this help']]
+     ['t', 'light / dark'], ['c', 'copy page as Markdown'], ['h', 'this agent’s home'], ['l', 'Learn: where to start'], ['?', 'this help']]
       .map(([k, v]) => '<dt><kbd>' + k + '</kbd></dt><dd>' + v + '</dd>').join('') +
     '</dl><p>Press <kbd>Esc</kbd> to close.</p></div>';
   document.body.appendChild(help);

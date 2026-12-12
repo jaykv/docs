@@ -52,7 +52,7 @@ SOURCES = ROOT / "sources.yaml"
 
 DOC_EXT = {".md", ".mdx", ".markdown"}
 ASSET_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
-UA = "harness-docs-mirror/1.0 (+https://github.com/)"
+UA = "agent-docs-mirror/1.0 (+https://github.com/)"
 WORKERS = int(os.environ.get("SYNC_WORKERS", "8"))
 MAX_PAGES = int(os.environ.get("SYNC_MAX_PAGES", "2000"))
 NO_CACHE = os.environ.get("SYNC_NO_CACHE", "") not in ("", "0", "false")

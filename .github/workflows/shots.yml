@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Space-separated harness slugs (blank = all)"
+        description: "Space-separated agent slugs (blank = all)"
         required: false
         default: ""
   workflow_run:

@@ -2,7 +2,7 @@
    the matching changelog (or docs). `hb` comes from scripts/site.py:
    {base, mode: docs|changelog|home, current, items: [{slug, name, changelog}]} #}
 {% if hb %}
-<nav class="hb" aria-label="All harnesses" data-hb>
+<nav class="hb" aria-label="All agents" data-hb>
   <div class="hb-in">
     <div class="hb-tabs">
       <a class="hb-tab hb-all" href="{{ hb.base }}{% if hb.mode == 'changelog' %}changelog/{% endif %}"{% if not hb.current %} aria-current="page"{% endif %}><img class="hb-sw" src="{{ hb.base }}_hb/fav/home.svg" alt="" width="16" height="16">All</a>

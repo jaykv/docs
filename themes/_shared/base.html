@@ -48,7 +48,7 @@
   <main class="main" id="content">
     {% block above_doc %}{% endblock %}
     <article class="doc" data-pagefind-body>
-      <span hidden data-pagefind-filter="Harness">{{ site.name }}</span><span hidden data-pagefind-meta="harness">{{ site.name }}</span>
+      <span hidden data-pagefind-filter="Agent">{{ site.name }}</span><span hidden data-pagefind-meta="harness">{{ site.name }}</span>
       {% block page_head %}
       {% if page.section %}<div class="eyebrow">{{ page.section }}</div>{% endif %}
       <h1 class="title">{{ page.title }}</h1>
@@ -85,7 +85,7 @@
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel" role="dialog" aria-label="Search {{ site.name }} docs">
     <div class="search-hint">
-      {% if hb and hb['items']|length > 1 %}<span class="scope" role="group" aria-label="Search in"><button type="button" data-scope="one">{{ site.name }}</button><button type="button" data-scope="all">All harnesses</button></span>{% endif %}
+      {% if hb and hb['items']|length > 1 %}<span class="scope" role="group" aria-label="Search in"><button type="button" data-scope="one">{{ site.name }}</button><button type="button" data-scope="all">All agents</button></span>{% endif %}
       <span><kbd>Esc</kbd> to close</span>
     </div>
     <div id="pagefind-search"></div>

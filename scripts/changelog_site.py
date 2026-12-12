@@ -181,7 +181,7 @@ def write_agent_files(dest: Path, slug: str, name: str, d: dict, versions: list[
     lines += ["- [All versions as JSON](versions.json): version, product, date, title and file for each",
               "- [Every release in one file](llms-full.txt)",
               f"- [{name} docs](../../{slug}/llms.txt)",
-              "", "File names: `<product>-v<version>.md` for harnesses with several products,"
+              "", "File names: `<product>-v<version>.md` for agents with several products,"
               " otherwise `v<version>.md`, e.g. `" + anchor(latest) + ".md`.", ""]
     for g, vs in groups.items():
         if g:
@@ -200,17 +200,17 @@ def write_agent_files(dest: Path, slug: str, name: str, d: dict, versions: list[
 
 
 def write_index_agent_files(dest: Path, harnesses: list[dict], recent: list[dict]) -> None:
-    lines = ["# Harness changelogs", "",
-             "> Release notes of every AI coding-agent harness in this mirror, as plain Markdown."
+    lines = ["# Agent changelogs", "",
+             "> Release notes of every AI coding agent in this mirror, as plain Markdown."
              " All links are relative to this file.", "",
              "How to navigate:",
-             "- `<harness>/llms.txt`: every release of one harness, newest first, grouped by product.",
-             "- `<harness>/latest.md`: its newest release. `<harness>/<product>-latest.md` for one product.",
-             "- `<harness>/<anchor>.md`: one release, e.g. `antigravity/antigravity-cli-v1.0.0.md`"
+             "- `<agent>/llms.txt`: every release of one agent, newest first, grouped by product.",
+             "- `<agent>/latest.md`: its newest release. `<agent>/<product>-latest.md` for one product.",
+             "- `<agent>/<anchor>.md`: one release, e.g. `antigravity/antigravity-cli-v1.0.0.md`"
              " or `claude-code/v2.1.0.md`. Its front matter names the `newer` and `older` files.",
-             "- `<harness>/versions.json`: the version list as JSON.",
-             "- `latest.md`: the newest release of every harness in one file.", "",
-             "## Harnesses", ""]
+             "- `<agent>/versions.json`: the version list as JSON.",
+             "- `latest.md`: the newest release of every agent in one file.", "",
+             "## Agents", ""]
     for h in harnesses:
         lines.append(f"- [{h['name']}]({h['slug']}/llms.txt): {h['count']} releases, latest "
                      f"[{h['latest']['version']}]({h['slug']}/{h['latest_id']}.md)"
@@ -221,7 +221,7 @@ def write_index_agent_files(dest: Path, harnesses: list[dict], recent: list[dict
         lines.append(f"- {r['date'][:10]} [{r['name']} {(r['group'] + ' ') if r.get('group') else ''}{r['version']}]"
                      f"({r['slug']}/{r['id']}.md)" + (f": {r['title']}" if r.get("title") else ""))
     (dest / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    parts = ["# Newest release of every harness", ""]
+    parts = ["# Newest release of every agent", ""]
     for h in harnesses:
         parts.append(f"<!-- {h['slug']}/{h['latest_id']}.md -->")
         parts.append((dest / h["slug"] / f"{h['latest_id']}.md").read_text(encoding="utf-8"))

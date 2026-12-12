@@ -1,14 +1,14 @@
-# Harness Docs
+# Agent Docs
 
-Unofficial mirrors of the official docs for popular AI coding-agent harnesses, published at **https://jaykv.github.io/docs/**.
+Unofficial mirrors of the official docs for popular AI coding agents, published at **https://jaykv.github.io/docs/**.
 
-Each harness gets **its own site in its own folder**, styled after its original docs, with its own search (or search across all of them). A bar across the top of every page jumps to any harness and to its changelog; it slides away while you scroll down and comes back when you scroll up.
+Each agent gets **its own site in its own folder**, styled after its original docs, with its own search (or search across all of them). A bar across the top of every page jumps to any agent and to its changelog; it slides away while you scroll down and comes back when you scroll up.
 
 The site **works with no internet** (it's made to be dropped into an air-gapped network): fonts, images and videos are stored with it, and nothing loads from another site. Links in the docs that point elsewhere are kept as they are, marked ↗, and drawn dotted when that site doesn't answer from your network.
 
 **For AI agents**, everything is also plain Markdown: start at [`/llms.txt`](https://jaykv.github.io/docs/llms.txt).
 
-| Harness | Folder | Original built with | Docs pulled from |
+| Agent | Folder | Original built with | Docs pulled from |
 |---|---|---|---|
 | Claude Code | `/claude-code/` | Mintlify | `llms.txt` (Markdown pages) |
 | Codex | `/codex/` | Astro (OpenAI) | `llms.txt` |
@@ -23,12 +23,12 @@ Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 
 ## Download the whole site
 
-Every deploy also packages the complete static site (all harnesses + front page) as **`harness-docs-site.zip`**:
+Every deploy also packages the complete static site (all agents + front page) as **`agent-docs-site.zip`**:
 
-- latest release: [releases/latest](https://github.com/jaykv/docs/releases/latest), direct file: https://github.com/jaykv/docs/releases/latest/download/harness-docs-site.zip
+- latest release: [releases/latest](https://github.com/jaykv/docs/releases/latest), direct file: https://github.com/jaykv/docs/releases/latest/download/agent-docs-site.zip
 - earlier builds: [all releases](https://github.com/jaykv/docs/releases), one per built commit, only the newest 10 kept (older releases and their tags are deleted to save space), tagged `site-<UTC date>-<time>-<commit>` (e.g. `site-20261211-0344-bd12ba2`)
 
-Unzip and serve it with any static server, e.g. `python3 -m http.server -d harness-docs 8000`.
+Unzip and serve it with any static server, e.g. `python3 -m http.server -d agent-docs 8000`.
 
 ## How it works
 
@@ -41,22 +41,22 @@ sources.yaml
    ├─ scripts/brand.py       → mirror/<slug>/_brand/     the official favicon and logo, saved
    ├─ scripts/changelogs.py  → changelogs/<slug>.json    release notes, one entry per version
    │
-   └─ scripts/site.py        → out/<slug>/…              one static site per harness, themes/<slug>/
+   └─ scripts/site.py        → out/<slug>/…              one static site per agent, themes/<slug>/
                                out/index.html            front page
-      pagefind (per folder)  → out/<slug>/pagefind/      that harness's own search index
+      pagefind (per folder)  → out/<slug>/pagefind/      that agent's own search index
       scripts/check.py       → out/check.json            broken links, missing files, leftover markup
 ```
 
 - **Content**: `mirror/` holds the docs exactly as each project publishes them. `scripts/mdx.py` turns Mintlify/Starlight/Docusaurus components (callouts, tabs, steps, cards) into plain Markdown at build time.
 - **Navigation**: the sync job opens each official site in Chrome, opens every collapsed group and copies the sidebar tree and header tabs, so ours keeps the same order and grouping. Pages that exist in the mirror but not in the official sidebar go under **More pages**; sidebar links to pages we don't mirror go to the original site (marked ↗).
 - **Missing pieces**: pages the official sidebar links to but `llms.txt` leaves out are mirrored too. Where a Markdown twin drops a component's data (Codex's `<ConfigTable>` flag tables), the tables are read from the rendered page into `mirror/<slug>/_fills.json` and put back at build time; Codex's per-surface blocks (App / Web / CLI / IDE) become tabs.
-- **Changelogs**: [`/changelog/`](https://jaykv.github.io/docs/changelog/) has every harness's release notes, with a version list, a "Jump to" menu and newer/older links (or `j`/`k`). Each comes from where its makers publish it, set under `changelog:` in `sources.yaml`: GitHub releases (Codex, OpenCode, Oh My Pi, Hermes), a changelog file in the repo (Pi, Aider) or the changelog page this repo already mirrors (Claude Code, Antigravity). `scripts/changelogs.py` splits them into one entry per version in `changelogs/<slug>.json`.
-- **Caching**: each sync asks for every page where it was found last time, with the last `ETag`/`Last-Modified` (kept in an Actions cache, not the repo), so unchanged pages come back as `304`s; git sources are skipped when `git ls-remote` shows the same commit. A sidebar is only re-read when that harness's page list changes, or once it's a week old. A run that finds nothing new commits nothing and publishes no release. Run the workflow by hand with **fresh** ticked to ignore all of this.
-- **Themes**: `themes/<slug>/` (template, CSS, fonts) on top of `themes/_shared/` (layout, search modal, copy buttons, TOC highlight, dark mode, mobile menu). Each header shows the harness's own logo (see Favicons and logos); proprietary fonts aren't copied, the nearest open fonts are used.
-- **Search**: Pagefind, one index per harness, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>. A switch in the search box searches every harness at once; the front page's box does too (press Enter when no harness name matches).
+- **Changelogs**: [`/changelog/`](https://jaykv.github.io/docs/changelog/) has every agent's release notes, with a version list, a "Jump to" menu and newer/older links (or `j`/`k`). Each comes from where its makers publish it, set under `changelog:` in `sources.yaml`: GitHub releases (Codex, OpenCode, Oh My Pi, Hermes), a changelog file in the repo (Pi, Aider) or the changelog page this repo already mirrors (Claude Code, Antigravity). `scripts/changelogs.py` splits them into one entry per version in `changelogs/<slug>.json`.
+- **Caching**: each sync asks for every page where it was found last time, with the last `ETag`/`Last-Modified` (kept in an Actions cache, not the repo), so unchanged pages come back as `304`s; git sources are skipped when `git ls-remote` shows the same commit. A sidebar is only re-read when that agent's page list changes, or once it's a week old. A run that finds nothing new commits nothing and publishes no release. Run the workflow by hand with **fresh** ticked to ignore all of this.
+- **Themes**: `themes/<slug>/` (template, CSS, fonts) on top of `themes/_shared/` (layout, search modal, copy buttons, TOC highlight, dark mode, mobile menu). Each header shows the agent's own logo (see Favicons and logos); proprietary fonts aren't copied, the nearest open fonts are used.
+- **Search**: Pagefind, one index per agent, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>. A switch in the search box searches every agent at once; the front page's box does too (press Enter when no agent name matches).
 - **Offline**: `scripts/vendor_fonts.py` copies each theme's web fonts into `themes/<slug>/assets/fonts/` (run it again after changing a theme's fonts). `scripts/media.py` (in the sync job) saves every image and video the docs load from other sites into `mirror/<slug>/_media/`, and the build points pages at those copies. "Open original" buttons are gone; each page's footer shows its original address, with a Copy button.
-- **For agents**: every page has a Markdown copy at `<harness>/<page>.md` (and `<page>/index.md`), plus a "Copy page" button that copies it for pasting into an agent. `/llms.txt` lists the harnesses; `<harness>/llms.txt` lists every page with its summary; `<harness>/llms-full.txt` is all of them in one file. Changelogs: `/changelog/llms.txt` explains them, `/changelog/<harness>/llms.txt` lists every release, and each release is its own file, e.g. `/changelog/antigravity/antigravity-cli-v1.5.16.md`, with YAML front matter naming the `newer` and `older` files. `latest.md`, `<product>-latest.md` and `versions.json` sit beside them. All links are relative, so it works wherever the site is hosted.
-- **Favicons and logos**: `scripts/brand.py` (in the sync job, weekly, or with **fresh**) saves each harness's official favicon and header logo into `mirror/<slug>/_brand/`, from the selectors under `brand:` in `sources.yaml`. The build puts the favicon on the harness bar and the logo in the theme's header, light and dark; a harness whose logo couldn't be saved keeps its text title, and `themes/_shared/hbar/fav/` is the fallback icon.
+- **For agents**: every page has a Markdown copy at `<agent>/<page>.md` (and `<page>/index.md`), plus a "Copy page" button that copies it for pasting into an agent. `/llms.txt` lists the agents; `<agent>/llms.txt` lists every page with its summary; `<agent>/llms-full.txt` is all of them in one file. Changelogs: `/changelog/llms.txt` explains them, `/changelog/<agent>/llms.txt` lists every release, and each release is its own file, e.g. `/changelog/antigravity/antigravity-cli-v1.5.16.md`, with YAML front matter naming the `newer` and `older` files. `latest.md`, `<product>-latest.md` and `versions.json` sit beside them. All links are relative, so it works wherever the site is hosted.
+- **Favicons and logos**: `scripts/brand.py` (in the sync job, weekly, or with **fresh**) saves each agent's official favicon and header logo into `mirror/<slug>/_brand/`, from the selectors under `brand:` in `sources.yaml`. The build puts the favicon on the top bar and the logo in the theme's header, light and dark; an agent whose logo couldn't be saved keeps its text title, and `themes/_shared/hbar/fav/` is the fallback icon.
 - **Anchors**: `html_anchors: true` in `sources.yaml` reads each page's heading ids from the rendered page (only when its Markdown changed) into `mirror/<slug>/_anchors.json`, so links written against the original ids (`#delivery-mechanisms`) still land on the right heading.
 
 ## Checking the site
@@ -65,7 +65,7 @@ sources.yaml
 
 ```bash
 python scripts/check.py out                                # everything
-python scripts/check.py out hermes aider                   # some harnesses
+python scripts/check.py out hermes aider                   # some agents
 python scripts/check.py out --save before.json             # keep a baseline ...
 python scripts/check.py out --since before.json            # ... and show only what changed
 python scripts/check.py https://jaykv.github.io/docs/      # the live site
@@ -75,7 +75,7 @@ python scripts/check.py https://jaykv.github.io/docs/      # the live site
 
 `.github/workflows/shots.yml` runs after every deploy: it screenshots each page pair in `screens.yaml` (the official page and ours), records the original's fonts, colours and sizes, and force-pushes side-by-side images to the **`shots`** branch (`<slug>-<n>-compare.png`). Tune `themes/<slug>/assets/theme.css` until the pairs match.
 
-## Add a harness
+## Add an agent
 
 1. Add it to `sources.yaml` (`type: llms` with an `index`, or `type: git` with `repo`/`path`), plus `theme`, `site_base` and `nav_start`.
 2. Copy a theme folder from `themes/` that's closest, and add a pair to `screens.yaml`.
@@ -85,7 +85,7 @@ python scripts/check.py https://jaykv.github.io/docs/      # the live site
 
 ```bash
 pip install -r requirements.txt
-python scripts/sync.py pi            # fetch one harness (or all, with no argument)
+python scripts/sync.py pi            # fetch one agent (or all, with no argument)
 python scripts/media.py pi           # save the images it loads from other sites
 python scripts/changelogs.py         # release notes for /changelog/ (set GITHUB_TOKEN for GitHub releases)
 python scripts/site.py --out out     # build every site
