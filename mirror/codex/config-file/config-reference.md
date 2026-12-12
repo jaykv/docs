@@ -103,7 +103,7 @@ Set `model` to one available to your signed-in account or workspace. See
     {
       key: "model",
       type: "string",
-      description: "Model to use (e.g., `gpt-6.1-sol`).",
+      description: "Model to use (for example, `gpt-6.2-sol`).",
     },
     {
       key: "review_model",

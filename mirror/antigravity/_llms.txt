@@ -32,7 +32,7 @@
 
 ## Use cases
 
-- [Enterprise](https://antigravity.google/business/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
+- [Enterprise](https://antigravity.google/use-cases/enterprise/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
 - [Frontend](https://antigravity.google/use-cases/frontend/): Browser-in-the-loop verification, UI screenshotting, and visual feedback loops.
 - [Fullstack](https://antigravity.google/use-cases/fullstack/): Grounding development in verifiable artifacts, tasks, and editor handoffs.
 - [Science](https://antigravity.google/use-cases/science/): Specialized workflows integrated with major scientific databases and frontier models like AlphaGenome.
@@ -119,7 +119,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Migration](https://antigravity.google/docs/cli/gcli-migration/): Learn about Migration.
 - [Prompting and interaction](https://antigravity.google/docs/cli/prompting/): Learn about Prompting and interaction.
 - [Headless mode](https://antigravity.google/docs/cli/headless/): Learn about Headless mode.
-- [Agent Client Protocol (ACP)](https://antigravity.google/docs/cli/acp/): Learn about Agent Client Protocol (ACP).
+- [ACP server (agy acp)](https://antigravity.google/docs/cli/acp/): Learn about ACP server (agy acp).
 - [Reviewing artifacts](https://antigravity.google/docs/cli/artifacts/): Learn about Reviewing artifacts.
 - [Managing conversations](https://antigravity.google/docs/cli/conversations/): Learn about Managing conversations.
 - [Choose an execution mode](https://antigravity.google/docs/cli/modes/): Learn about Choose an execution mode.
@@ -188,7 +188,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Android Studio](https://antigravity.google/docs/ide/extensions/android-studio/): Learn about Android Studio.
 - [Zed](https://antigravity.google/docs/ide/extensions/zed/): Learn about Zed.
 - [Xcode](https://antigravity.google/docs/ide/extensions/xcode/): Learn about Xcode.
-- [Other editors (ACP)](https://antigravity.google/docs/ide/extensions/acp/): Learn about Other editors (ACP).
+- [Agent Client Protocol (ACP)](https://antigravity.google/docs/ide/extensions/acp/): Learn about Agent Client Protocol (ACP).
 - [Tab](https://antigravity.google/docs/ide/tab/): Learn about Tab.
 - [Side panel](https://antigravity.google/docs/ide/agent-side-panel/): Learn about Side panel.
 - [Review changes in the editor](https://antigravity.google/docs/ide/review-changes-editor/): Learn about Review changes in the editor.

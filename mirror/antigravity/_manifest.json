@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-11T15:17:33+00:00",
-  "content_hash": "99cde8a8339685657cfb5bc41ea4e3a239328dd96ba1467b87e62a6977823ae8",
+  "updated": "2026-12-12T02:45:47+00:00",
+  "content_hash": "9228d0471e8c3f4d3015b859432ef9044d92c6550f3a33916bd1a99d3508edcd",
   "pages": 147,
   "failed": [],
   "files": [
@@ -17,7 +17,7 @@
       ],
       "source": "https://antigravity.google/docs/changelog.md",
       "converted_from_html": false,
-      "sha256": "6b664e4a7156250752f1c7f25c707ad9ace949f66f8e683b63a6ca84dabd7ccf"
+      "sha256": "f7cda03050074b7d156607bbcf3136700ac870c726be3555e2232bb8e38b1c7b"
     },
     {
       "path": "ide/extensions.md",
@@ -28,7 +28,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions.md",
       "converted_from_html": false,
-      "sha256": "657d714c1486a964525409fcf5d073b5cf8a76339a48845b12b4675943154429"
+      "sha256": "b10936571cdb5184fa008532300745fef49d8fe1b88c0aadc743d5e6ceba17e5"
     },
     {
       "path": "getting-started.md",
@@ -39,7 +39,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "89a8a6fc22d5bb19cb86dc553f168d347d1bbf08744385fde7ec34b48807e438"
+      "sha256": "14afef28fb997de77598e322913817cee72cf984b5416c75adb334978e369020"
     },
     {
       "path": "overview.md",
@@ -51,7 +51,7 @@
       ],
       "source": "https://antigravity.google/docs/overview.md",
       "converted_from_html": false,
-      "sha256": "4f0fd2be79cf6cd4ec4933d328d8603f308369bf612fe8991291697db9ee1d8a"
+      "sha256": "59a7d55b32f38565f38ccc57f775459efbc49b85fc8e5f09af98101e5eba1b1a"
     },
     {
       "path": "getting-started--050850.md",
@@ -63,7 +63,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "89a8a6fc22d5bb19cb86dc553f168d347d1bbf08744385fde7ec34b48807e438"
+      "sha256": "14afef28fb997de77598e322913817cee72cf984b5416c75adb334978e369020"
     },
     {
       "path": "install.md",
@@ -75,7 +75,7 @@
       ],
       "source": "https://antigravity.google/docs/install.md",
       "converted_from_html": false,
-      "sha256": "4fa627520c3ef598a87c70243f4858ac7d798b1563fc2f40a1e774c114778c3f"
+      "sha256": "310c7c406d3252d665e736fe4a94ed1675e9a053ad28ac688b349cd51bcea4d1"
     },
     {
       "path": "models.md",
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "5ccf88c42b4a8c2939ea6e209b81020ed9632d0fc8bbf12ca0dcae57c9ae51a8"
+      "sha256": "9239f863dbe51cda7903208bb6606cd084e6f471d8e16fa26d47523e88c13f85"
     },
     {
       "path": "plugins.md",
@@ -387,7 +387,7 @@
       ],
       "source": "https://antigravity.google/docs/hooks.md",
       "converted_from_html": false,
-      "sha256": "c9b442c8a5d9d9a2a7f3855cc3075fdd0f3f4be1f261241973e82b005102dc7c"
+      "sha256": "80e86c45cb9df88c63f91d8645e11d83aae5dcbc1ad6cfc38e2bd7a416624e37"
     },
     {
       "path": "sidecars.md",
@@ -411,7 +411,7 @@
       ],
       "source": "https://antigravity.google/docs/permissions.md",
       "converted_from_html": false,
-      "sha256": "ebcb94dfdf0da5b713800b46d2398c5e87aed69dc49dd07689c3016579d8471c"
+      "sha256": "53baa602e97389134beffd359158b65de00d5f04ddfc1effdc4ac408bc45b208"
     },
     {
       "path": "sandbox.md",
@@ -775,7 +775,7 @@
     },
     {
       "path": "cli/acp.md",
-      "title": "Agent Client Protocol (ACP)",
+      "title": "ACP server (agy acp)",
       "url": "https://antigravity.google/docs/cli/acp/",
       "section": [
         "Documentation",
@@ -783,7 +783,7 @@
       ],
       "source": "https://antigravity.google/docs/cli/acp.md",
       "converted_from_html": false,
-      "sha256": "559c11a5ae691fb9f7427e2e4dc7298c7ce7c1d5a63561b089373b4b966605db"
+      "sha256": "034415ec8ee7eaa1bdc051bcee54c61243e03225309a5dcbd77996270038fe08"
     },
     {
       "path": "cli/artifacts.md",
@@ -1143,7 +1143,7 @@
       ],
       "source": "https://antigravity.google/docs/learn/extending-antigravity.md",
       "converted_from_html": false,
-      "sha256": "a7358b044af41d538ff071c05039a2bd5b0ccf7e0114691c9730be9e8b9c284b"
+      "sha256": "1dd079780c7f2cb3ff240aef961ad37d72fc4a6a2a82e5e962c399dbf0ff8a22"
     },
     {
       "path": "learn/choosing-an-agent-pattern.md",
@@ -1275,7 +1275,7 @@
       ],
       "source": "https://antigravity.google/docs/sdk/local-models.md",
       "converted_from_html": false,
-      "sha256": "7813892dc9e1dcc12e2a7917ef1122114a1a19cdd7d70ca4d4957f49e7323306"
+      "sha256": "0dd436dc60a381257022842fdec1228452276ffe639cdca6bf5c010ccf57552a"
     },
     {
       "path": "sdk/personas.md",
@@ -1479,7 +1479,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions/jetbrains.md",
       "converted_from_html": false,
-      "sha256": "4a1a2a41f4ef2e27c5f7a55f2d886b239153f065cb66ee1b22c29464045a4aa5"
+      "sha256": "2e52a035b6e9e767ca338e193691f74304cc5e6af898f1af0e615d554722291a"
     },
     {
       "path": "ide/extensions/android-studio.md",
@@ -1491,7 +1491,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions/android-studio.md",
       "converted_from_html": false,
-      "sha256": "082b13c780fc362abbad227fa0023d16a5db7cad1d0068c329646002ca4c60a9"
+      "sha256": "3c658b4335ebdab8b29500bf964f72124473e5b2cf679a1fd284be8ed61c5c54"
     },
     {
       "path": "ide/extensions/zed.md",
@@ -1503,7 +1503,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions/zed.md",
       "converted_from_html": false,
-      "sha256": "e510c954466e5369f34162ff7aa1dd383cb491b3cca6aadf2f7c7c42280f182e"
+      "sha256": "97f416b86b5ea7926b18dbb51260ae530e7b74afb0c94f154407e5789d29d2f2"
     },
     {
       "path": "ide/extensions/xcode.md",
@@ -1515,11 +1515,11 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions/xcode.md",
       "converted_from_html": false,
-      "sha256": "1d59af968e6247d61a1aadf2820fa3ffc355cf35ae74fb9b86b2b9ab9cc802df"
+      "sha256": "47190b5ade9b665dff94f0f7e07c84e9ca72e41a394e259f9e63d42519e3080f"
     },
     {
       "path": "ide/extensions/acp.md",
-      "title": "Other editors (ACP)",
+      "title": "Agent Client Protocol (ACP)",
       "url": "https://antigravity.google/docs/ide/extensions/acp/",
       "section": [
         "Documentation",
@@ -1527,7 +1527,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions/acp.md",
       "converted_from_html": false,
-      "sha256": "91947472bf18a5c21e94cc55fa6ea36e2a4f0af3762a5923d1513234d31bba0c"
+      "sha256": "87ec7ab2f3163f4a33f0da9d6554b06ef3039bb7552535c18687d166c0eb3e9b"
     },
     {
       "path": "ide/tab.md",
@@ -1695,7 +1695,7 @@
       ],
       "source": "https://antigravity.google/docs/enterprise.md",
       "converted_from_html": false,
-      "sha256": "d4cd99e5c060cecab054fa511f05744fdc536db656bd3f4668879dce34c2839f"
+      "sha256": "6b6d8d516c7336b9e223305f180b830c63f9158514d836b73de2a4c2fc4f549e"
     },
     {
       "path": "workspace.md",

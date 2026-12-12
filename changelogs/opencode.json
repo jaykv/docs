@@ -2271,23 +2271,7 @@
    "group": null,
    "url": "https://github.com/anomalyco/opencode/releases/tag/v1.0.191",
    "md": "- Improved `mcp` CLI and added ability to debug MCP OAuth (@elithrar)\n- Fixed handling of Windows CRLF line endings in grep tool (@majiayu000)\n- Added per-agent filtering to skill tool description (@malhashemi)\n- Better styling for small screens (short and/or not wide)\n- Changed task tool container to block layout for better subagent session display\n- Better error messages on connection failure\n- Allowed compaction hook to replace prompt entirely (@joelhooks)\n\n**Thank you to 5 community contributors:**\n- @malhashemi:\n  - feat(skill): add per-agent filtering to skill tool description ([#6000](https://github.com/anomalyco/opencode/pull/6000))\n- @joelhooks:\n  - feat(plugin): allow compaction hook to replace prompt entirely ([#5907](https://github.com/anomalyco/opencode/pull/5907))\n- @majiayu000:\n  - fix: handle Windows CRLF line endings in grep tool ([#5948](https://github.com/anomalyco/opencode/pull/5948))\n- @elithrar:\n  - improve `mcp` CLI + ability to debug MCP oauth ([#5980](https://github.com/anomalyco/opencode/pull/5980))\n- @Brendonovich:\n  - console: add AppImage download link"
-  },
-  {
-   "version": "1.0.190",
-   "date": "2025-12-22",
-   "title": null,
-   "group": null,
-   "url": "https://github.com/anomalyco/opencode/releases/tag/v1.0.190",
-   "md": "**Thank you to 1 community contributor:**\n- @malhashemi:\n  - feat: add native skill tool with permission system ([#5930](https://github.com/anomalyco/opencode/pull/5930))"
-  },
-  {
-   "version": "1.0.186",
-   "date": "2025-12-22",
-   "title": null,
-   "group": null,
-   "url": "https://github.com/anomalyco/opencode/releases/tag/v1.0.186",
-   "md": "- Added experimental LSP tool\n- Added nixd as LSP for Nix language (@luochen1990)\n- Supported clipboard image paste (Ctrl+V) on Windows (@zzzeian)\n- Ensured installation commands use .quiet (@val-2)\n- Added mobile responsiveness\n- Added ARM64 build for Linux (@NN708)\n- Polished dialog and list styles for the desktop app, and added fixed logos (@aaroniker)\n- Cleaned up auto scroll\n- Filtered child sessions from header\n- Exposed auto parameter in session.summarize for plugins (@code-yeongyu)\n- Added Agent Skills support\n- Improved built-in /review prompt (@elithrar)\n- Adjusted Minimax m2 topK and added Minimax m2.1 topP\n- Fixed snapshots to be performed in cases where finish-step is not reached (@noamzbr)\n\n**Thank you to 12 community contributors:**\n- @code-yeongyu:\n  - feat(server): expose auto param in session.summarize for plugins ([#5924](https://github.com/anomalyco/opencode/pull/5924))\n- @elithrar:\n  - prompts: improve built-in /review prompt ([#5918](https://github.com/anomalyco/opencode/pull/5918))\n- @noamzbr:\n  - fix: Perform snapshot in cases finish-step is not reached ([#5912](https://github.com/anomalyco/opencode/pull/5912))\n- @zzzeian:\n  - fix: support clipboard image paste (Ctrl+V) on Windows ([#5919](https://github.com/anomalyco/opencode/pull/5919))\n- @ben-vargas:\n  - docs: add ai-sdk-provider-opencode-sdk to ecosystem ([#5772](https://github.com/anomalyco/opencode/pull/5772))\n- @val-2:\n  - fix: ensure installation commands are using .quiet ([#5758](https://github.com/anomalyco/opencode/pull/5758))\n- @luochen1990:\n  - feat: add nixd as lsp for nix language ([#5929](https://github.com/anomalyco/opencode/pull/5929))\n- @Brendonovich:\n  - remove actions artifact uploading\n  - try uploading artifacts in workflow\n- @NN708:\n  - feat(desktop): arm64 build for linux ([#5935](https://github.com/anomalyco/opencode/pull/5935))\n- @aaroniker:\n  - feat: polish dialog & list styles for the desktop app, add fixed logos from models.dev ([#5925](https://github.com/anomalyco/opencode/pull/5925))\n- @majiayu000:\n  - fix: use current page port instead of hardcoded 4096 ([#5949](https://github.com/anomalyco/opencode/pull/5949))\n- @ashutoshpw:\n  - server: ensure frontend has correct port for PTY websocket connections ([#5898](https://github.com/anomalyco/opencode/pull/5898))"
   }
  ],
- "updated": "2026-12-11T04:45:32Z"
+ "updated": "2026-12-12T02:48:48Z"
 }

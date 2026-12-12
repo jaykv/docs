@@ -384,6 +384,7 @@ Use this as a compact map of ChatGPT docs for Codex. Each page has a Markdown tw
 - [Create your dot in the ChatGPT mobile app](https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026.md): This week in dots: mobile setup, more context from ChatGPT and Codex, and improvements to browsing, notifications, and everyday use.
 - [DevDay 2026](https://learn.chatgpt.com/docs/whats-new/devday-2026.md): DevDay updates across ChatGPT, Codex, Sites, plugins, the API, and Enterprise.
 - [GPT-6.2](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol.md): See what GPT-6.2 brings to the Responses API, Codex, and ChatGPT Work, including conversation settings, speed options, and model availability.
+- [GPT-6.3 Astra](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra.md): GPT-6.3 Astra brings stronger coding and design skills to ChatGPT, Codex, and the API. It can now analyze audio and video directly.
 - [November 2–6, 2026](https://learn.chatgpt.com/docs/whats-new/november-2-6-2026.md): Reply and share on iOS, give feedback in conversation, and continue tasks more reliably on Windows.
 - [October 26–30, 2026](https://learn.chatgpt.com/docs/whats-new/october-26-30-2026.md)
 - [October 5–9, 2026](https://learn.chatgpt.com/docs/whats-new/october-5-9-2026.md)

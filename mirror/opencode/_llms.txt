@@ -105,6 +105,8 @@
 - [AI SDK](https://opencode.ai/docs/console/api/ai-sdk/)
 - [Providers](https://opencode.ai/docs/console/api/providers/)
 - [Usage export](https://opencode.ai/docs/console/api/usage-export/)
+- [Budget policies](https://opencode.ai/docs/console/api/budget-policies/)
+- [Management](https://opencode.ai/docs/console/api/management/)
 
 ### Harnesses
 

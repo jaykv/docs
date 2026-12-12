@@ -1,8 +1,8 @@
 {
  "slug": "opencode",
  "start": "https://opencode.ai/docs/",
- "scraped": "2026-12-11T06:06:54.449Z",
- "pages_key": "54bed7e9ad0c1993",
+ "scraped": "2026-12-12T02:48:38.261Z",
+ "pages_key": "c03108dbec85835e",
  "tabs": [
   {
    "title": "Overview",
@@ -351,6 +351,14 @@
       {
        "title": "Usage export",
        "href": "https://opencode.ai/docs/console/api/usage-export/"
+      },
+      {
+       "title": "Budget policies",
+       "href": "https://opencode.ai/docs/console/api/budget-policies/"
+      },
+      {
+       "title": "Management",
+       "href": "https://opencode.ai/docs/console/api/management/"
       }
      ]
     },

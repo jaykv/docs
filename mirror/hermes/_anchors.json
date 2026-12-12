@@ -1917,7 +1917,7 @@
 ]
 ]
 ],
-"sha256": "d1b9a821771788deff3d3d44dae222f7ab215c9903d87e7d70f3514e805d2059"
+"sha256": "89402fca55dfcdcb799915fc6f6ff4f569b745684a48339696a33b80b916470d"
 },
 "developer-guide/creating-skills.md": {
 "anchors": [
@@ -2639,7 +2639,7 @@
 ]
 ]
 ],
-"sha256": "8acb76d5106abb084a98fa7fe22e266212b76d3ce55af55487f717e336ec007a"
+"sha256": "b97236fb3f7a117a56601647a0b49920d841ab40ab3de883b1845a3ac908067b"
 },
 "developer-guide/egress-internals.md": {
 "anchors": [
@@ -6512,7 +6512,7 @@
 ]
 ]
 ],
-"sha256": "ca7bb952da4eb3bfc6aa73ee26d1f7a69a85a44a0d4904e7d54f8a728b025215"
+"sha256": "123e63ff2b609016a2db96ad6b481379dd316aace1a1413bba46462cd36def37"
 },
 "developer-guide/stable-releases.md": {
 "anchors": [
@@ -6547,9 +6547,27 @@
 ]
 ],
 [
-"Waive a flaky test Copy Anchor Link",
+"Auto-waived tests and the failure report Copy Anchor Link",
 [
-"waive-a-flaky-test"
+"auto-waived-tests-and-the-failure-report"
+]
+],
+[
+"Publish before the tests finish Copy Anchor Link",
+[
+"publish-before-the-tests-finish"
+]
+],
+[
+"Waive a flaky test by hand Copy Anchor Link",
+[
+"waive-a-flaky-test-by-hand"
+]
+],
+[
+"Retry from a stage at current CI code Copy Anchor Link",
+[
+"retry-from-a-stage-at-current-ci-code"
 ]
 ],
 [
@@ -6601,7 +6619,7 @@
 ]
 ]
 ],
-"sha256": "c060545cb7396a6311906ef2f00e6e84a4f1f097f23a6ddb8d0cb2c0d8457bf2"
+"sha256": "865b69ff737ef8b732e024d91feca6d6dfd7e379b112fe3a4f3f3fd53df90bf6"
 },
 "developer-guide/state-db-recovery.md": {
 "anchors": [
@@ -7812,7 +7830,7 @@
 ]
 ]
 ],
-"sha256": "9a5f4dcbd2145da8592a6b4de0ce98bfa097510161da230766e616ac03de98a4"
+"sha256": "60b43e6ff57f68fb0cfa62b7b7759d5f775625e54084fbf24774adda0c9ea04c"
 },
 "getting-started/platform-support.md": {
 "anchors": [
@@ -14545,7 +14563,7 @@
 ]
 ]
 ],
-"sha256": "b9f5711ae78b26224776abbd1f395423c93ae93cff5b384b43b8d5986bc96b20"
+"sha256": "5e5417e83f41baabdcd079acc1dc355b7022b1f531bd77af80bbd7ddd8c425ce"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -16357,7 +16375,7 @@
 ]
 ]
 ],
-"sha256": "896af736408d439dd4a51472e557208e8f4708f47ab257f5b3279baf24fde75e"
+"sha256": "61c88fa412cc50951694124606f015ffac29333496b4dff9f41682e1c6d617f5"
 },
 "user-guide/backup-and-transfer.md": {
 "anchors": [
@@ -18527,7 +18545,7 @@
 ]
 ]
 ],
-"sha256": "02eaabce5b63f87f3e3e453c5b30545e5c8cd3320087c071b85ba5ea53687cba"
+"sha256": "66f4f1d32d36917078c460e838d854eb149b03d399cdf97febf56b95f857243b"
 },
 "user-guide/egress.md": {
 "anchors": [
@@ -26567,7 +26585,7 @@
 ]
 ]
 ],
-"sha256": "07afe455f9e20eb54bd0327af5ca9e4c690d7b88b52531b6a9154e2fb0cc99aa"
+"sha256": "2f9a1093ddf0c0c3459be6a52197996059d52afde28bc6358e09b275ca9f518a"
 },
 "user-guide/features/vision.md": {
 "anchors": [
@@ -27110,7 +27128,7 @@
 ]
 ]
 ],
-"sha256": "73bc1425e1c3048e52c3de077e62ddc2df129cade4f72de2426318800a084f0b"
+"sha256": "90d3e0ce3ced8a23958f3486e956b8ee113db25de8ff01124fcf5de64ce97563"
 },
 "user-guide/features/web-dashboard.md": {
 "anchors": [
@@ -27511,7 +27529,7 @@
 ]
 ]
 ],
-"sha256": "db83cdbbd97b2a303b39d9c290ddbf55b37ee68dc26714bf1d1582c926648077"
+"sha256": "d1aa22d2496da2b0e55ffa2bb3172608563cfbabf0844a4457097ad4cf7640e6"
 },
 "user-guide/features/web-search.md": {
 "anchors": [
@@ -33222,7 +33240,7 @@
 ]
 ]
 ],
-"sha256": "849d7c2fabf168105c18e0f2989f7a72403c56de5bcf3fd497902aee940a6ae4"
+"sha256": "bc40ae64787d1db76e5d993eb12074a75b168756c5ff5da68bac9a462952d100"
 },
 "user-guide/multi-profile-gateways.md": {
 "anchors": [

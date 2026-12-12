@@ -133,7 +133,7 @@
 ]
 ]
 ],
-"sha256": "b45f37ce3daa01b1ce8d9dd846bf17e5753277e62d739ab5f0fb4f3312170630"
+"sha256": "9c7710894282016a8b962bf48f6fbd4de317ec0c241a69104192423f27063fab"
 },
 "advisor.md": {
 "anchors": [
@@ -234,7 +234,7 @@
 ]
 ]
 ],
-"sha256": "f459269c60e924ddc95eadfcbbf28540571aad8391c3f545fc52539afcc4adc7"
+"sha256": "0e9567f49d2c64710543f6bc6729d250c8de604d8991231bba815f80ffd9f136"
 },
 "agent-sdk/agent-loop.md": {
 "anchors": [
@@ -436,7 +436,7 @@
 ]
 ]
 ],
-"sha256": "fc407c532d34083385c38b07994eea9673e8433f4fd83cce4bc6021fbe3eb2e2"
+"sha256": "38bdba45c644b55f37c8ff21d43fe12a6f682f707baacfcfb107d6ba7e589f04"
 },
 "agent-sdk/configuration.md": {
 "anchors": [
@@ -1741,7 +1741,7 @@
 ]
 ]
 ],
-"sha256": "8a767db67bad1fb0cfb9dee2dc973c7b853ce29f94f84aa6ff81045e98a24bf5"
+"sha256": "8e7b4d16baa117e9bb46daffb702d5df4dcc799f8c7719449ca1ffd5afc13683"
 },
 "agent-sdk/plugins.md": {
 "anchors": [
@@ -2813,7 +2813,7 @@
 ]
 ]
 ],
-"sha256": "0d5971eb4a8c3e0976dd06fcfbb20fd9f1249b4d7c8fffaab9d5a733d905ed28"
+"sha256": "f5b39f9f4bdb7f6f7e941ef43e04f1d27fb5d8190b06fbbbe0aeefbc2b91593c"
 },
 "agent-sdk/quickstart.md": {
 "anchors": [
@@ -5697,7 +5697,7 @@
 ]
 ]
 ],
-"sha256": "45e4c1e2d3039bd27a33289693d09e3f1d64f612e38c950f796431469bca2a21"
+"sha256": "2e172f47b0bafa6f31d62d7b48f6886233b0bf4cfed7f6e877ad492c11c2433d"
 },
 "agent-sdk/user-input.md": {
 "anchors": [
@@ -6436,7 +6436,7 @@
 ]
 ]
 ],
-"sha256": "86bfe051e60564a45895d3d5c424e2cb16bdb3318a0f9e502191bd90ed3f9cf0"
+"sha256": "355b785284fd3b7b17d664d9d5c2b6a9e95afe206283b4a2c1dac9a109035af6"
 },
 "agents.md": {
 "anchors": [
@@ -6972,7 +6972,7 @@
 ]
 ]
 ],
-"sha256": "993009825f5a3941b45cee3fd10c2bd464a98d52c4e4aa3317bbde029b11a703"
+"sha256": "7667b991edb870711e2b76845f657a6effb42a3861c35b8ae8322031375c60fe"
 },
 "approvals-github-rules.md": {
 "anchors": [
@@ -7771,7 +7771,7 @@
 ]
 ]
 ],
-"sha256": "5d18f6d70c4bc7f3daa7352efbf35d937a0a393d7230b85b5e9e331e3e9cd9f6"
+"sha256": "c9a5f67e043dcc76881f16e1163a0638ef4db48f6e85da7768949efebc885ffc"
 },
 "authentication.md": {
 "anchors": [
@@ -8032,7 +8032,7 @@
 ]
 ]
 ],
-"sha256": "c1f60ac3e2122c175e02d2f0bb9d0879b4e1704cb8ff501b82d337453451d316"
+"sha256": "8d5441b73ebdae4d1f021c0cabe164a9ea49909edf2c3f6c9db69ab0b95e7b15"
 },
 "best-practices.md": {
 "anchors": [
@@ -8199,7 +8199,7 @@
 ]
 ]
 ],
-"sha256": "7d7373e9f1754eb7053cf7749ab8cbc77e2e27016689e6a0564a0ba102967e7f"
+"sha256": "b8cb7cf4b207d3616817d11c859f4325ad2a5fdf7f66910b6f7bdd0725049086"
 },
 "champion-kit.md": {
 "anchors": [
@@ -8304,7 +8304,7 @@
 },
 "changelog.md": {
 "anchors": [],
-"sha256": "561e4242924961de131288c21895370599a753490cebe3f1b5b4612fd131f458"
+"sha256": "0daccd5cfeb2d7e6897549adc835f3fa4f570daaeaf76000359e9a41e99e8f03"
 },
 "channels-reference.md": {
 "anchors": [
@@ -9734,7 +9734,7 @@
 ]
 ]
 ],
-"sha256": "5fd5ae6f6ab010ef4f5cc2897ba02fc3c932ec56ea45184afe3c490c7f727a6d"
+"sha256": "fc97b543ae2597f2bc85bd3e3140947f0b5a26c398ffd8cb86e524855ae25245"
 },
 "claude-code-on-the-web.md": {
 "anchors": [
@@ -9999,7 +9999,7 @@
 ]
 ]
 ],
-"sha256": "b2d1235096b9edf1e0e413e6a9d7b36f58700d46e2ebc53ac9ecd2b84c883f83"
+"sha256": "a2ebfde152a8154a6650b4948e9bf190e3d4f6531928caad917f04d6c8b36c6a"
 },
 "claude-directory.md": {
 "anchors": [
@@ -10278,7 +10278,7 @@
 ]
 ]
 ],
-"sha256": "9c26fc49f14f0394f929aff2d3a9aee67786f3e3cc03fce2f378ee5aaf36b5d5"
+"sha256": "f09b0b54c522b2f9b7e8e35bce352f84f6af6c1eb256ab69d0c0c5d264a5e9bb"
 },
 "claude-projects.md": {
 "anchors": [
@@ -11005,6 +11005,18 @@
 ]
 ],
 [
+"Turn off personal environments",
+[
+"turn-off-personal-environments"
+]
+],
+[
+"If your organization turned off personal environments",
+[
+"if-your-organization-turned-off-personal-environments"
+]
+],
+[
 "Set the environment a Claude Tag channel uses",
 [
 "set-the-environment-a-claude-tag-channel-uses"
@@ -11167,7 +11179,7 @@
 ]
 ]
 ],
-"sha256": "821b4b054f16ebf21cb4a158c0b23a83a65c3bf42e4c082ca7b23b2d1d51a135"
+"sha256": "32215d4ab17065e462cd0c63c1e68ceaa776e4ef44305cbc7b3a8b3f14fabdc9"
 },
 "code-mode.md": {
 "anchors": [
@@ -11358,7 +11370,7 @@
 ]
 ]
 ],
-"sha256": "0a08fb04fe0407482c94528ff971ce39d022c00ab9168e570a99849330dbb0ea"
+"sha256": "37ea6e2d05a57ded157c591fa886428b7dc9428a03b25c5ea04f588d904971fd"
 },
 "code-review-costs.md": {
 "anchors": [
@@ -11488,7 +11500,7 @@
 ]
 ]
 ],
-"sha256": "c15bec2b06be6f0209a4506b735ac23a1736ea65eda5d6d74d3b697be840600c"
+"sha256": "f04d3b8ca9b556cf0e7bd3d570d45871d455da13c5c5f9f1ca0c00760b6f6955"
 },
 "code-review-local.md": {
 "anchors": [
@@ -11547,6 +11559,12 @@
 ]
 ],
 [
+"Measure reviews with /eval-builder",
+[
+"measure-reviews-with-/eval-builder"
+]
+],
+[
 "Change or build on the review",
 [
 "change-or-build-on-the-review"
@@ -11559,7 +11577,7 @@
 ]
 ]
 ],
-"sha256": "bd1f3c4c739546785a69efbfb450c6c7173a1f86e567711b371f2520d07b28a9"
+"sha256": "dc522057fc217a7b8b4dc68bcce6c6575d28b979f1bfab851592e83207ca4ac8"
 },
 "code-review-pull-requests.md": {
 "anchors": [
@@ -11872,7 +11890,7 @@
 ]
 ]
 ],
-"sha256": "6b5aa92c753f3a6920ef815582afc28713de0a29a88c5614bf693d85bcb1baf4"
+"sha256": "15cad91630d3a71989043b996377215c14f34baf42c9a210a4c0e1e027c1ce0b"
 },
 "common-workflows.md": {
 "anchors": [
@@ -12793,7 +12811,7 @@
 ]
 ]
 ],
-"sha256": "b67b7278ff6316c8b6b9bf22458d3cad8bb358041e34401a8610822084f75c97"
+"sha256": "81d54af36f0d9a3895652ec1fa4ebc863fb4006e79774d43f70442ab090a67ea"
 },
 "deep-links.md": {
 "anchors": [
@@ -13001,6 +13019,24 @@
 ]
 ],
 [
+"Test a tvOS or visionOS app",
+[
+"test-a-tvos-or-visionos-app"
+]
+],
+[
+"Control an Apple TV",
+[
+"control-an-apple-tv"
+]
+],
+[
+"Control an Apple Vision Pro",
+[
+"control-an-apple-vision-pro"
+]
+],
+[
 "Limitations",
 [
 "limitations"
@@ -13031,7 +13067,7 @@
 ]
 ]
 ],
-"sha256": "39733d2be58076375126c52dc5078b91a777809388c3b739716abef9d7851fad"
+"sha256": "867343c5b9ecfae177218caeeddb000f19ce31699a222f077d87547ea9f91e23"
 },
 "desktop-linux.md": {
 "anchors": [
@@ -14275,7 +14311,7 @@
 ]
 ]
 ],
-"sha256": "bd948674eff2203934d2062456b7296b8ec30c0b846c9d5363e52ab8c9ce0cb8"
+"sha256": "81f074ad3921f67459db8c3aa19ee37324c3a2e04aa8c174d6552fc95e38bd2e"
 },
 "devcontainer.md": {
 "anchors": [
@@ -14383,7 +14419,7 @@
 ]
 ]
 ],
-"sha256": "c485c9c4aeca96bbc4fb5e4149976bafeef182a980c66859be4423f8c53eb0d5"
+"sha256": "6813c69ceae844287388add7025cce792989084f2fc93807ea11d1f98cdc31b3"
 },
 "errors.md": {
 "anchors": [
@@ -16386,7 +16422,72 @@
 ]
 ]
 ],
-"sha256": "32886d697a22eaa45160728e5b3b02171c8b81cfdea6ec9193f2bd2e31d17e2d"
+"sha256": "f311c42b63556f3332bffaf1fa8304c8bec54e3d5f5d020223918da42b07127a"
+},
+"eval-builder.md": {
+"anchors": [
+[
+"When to use /eval-builder",
+[
+"when-to-use-/eval-builder"
+]
+],
+[
+"Requirements for /eval-builder",
+[
+"requirements"
+]
+],
+[
+"Use /eval-builder to test /code-review",
+[
+"use-/eval-builder-to-test-/code-review"
+]
+],
+[
+"Build a test set",
+[
+"build-a-test-set"
+]
+],
+[
+"Run an eval",
+[
+"run-an-eval"
+]
+],
+[
+"Read eval scores",
+[
+"read-eval-scores"
+]
+],
+[
+"Grow a test set",
+[
+"grow-a-test-set"
+]
+],
+[
+"Tune REVIEW.md",
+[
+"tune-review-md"
+]
+],
+[
+"Use /eval-builder to test an Approvals classifier",
+[
+"test-a-claude-approvals-classifier"
+]
+],
+[
+"Related resources",
+[
+"related-resources"
+]
+]
+],
+"sha256": "6bdb93fa267b71de7cd5ba794bdd659abcf4505fca17bc192c591b1cd898eaf7"
 },
 "fast-mode.md": {
 "anchors": [
@@ -16570,7 +16671,7 @@
 ]
 ]
 ],
-"sha256": "87defc22a275eb5156a552a4e2fc59b3d978c68e28246b713060927d994022b5"
+"sha256": "fea92ef21e92628055e2a50a0ae1c7c710579bcfd8809e62d92a3f3d3817faea"
 },
 "features-overview.md": {
 "anchors": [
@@ -17134,7 +17235,7 @@
 ]
 ]
 ],
-"sha256": "5a8078c732019c75c92ec2d861c5bc1f407a93886fe363aa71e403846738e56e"
+"sha256": "38752390cdffd3a7f85e2daf3aad3494e515bebe37bcea609753e1a768c6440e"
 },
 "gitlab-ci-cd.md": {
 "anchors": [
@@ -17817,7 +17918,7 @@
 ]
 ]
 ],
-"sha256": "de2ca8de2c63548720c12cce05625fdba17bac6b3b7449a908c662fba7925268"
+"sha256": "64990da25472795c14ad6f8bf24b8a7754245715fcd8825192e8269670569ea9"
 },
 "goal.md": {
 "anchors": [
@@ -18198,7 +18299,7 @@
 ]
 ]
 ],
-"sha256": "5ba5a5cdb701cff7e2c42c7721b7873580f15c0f52c3b13db4d7d7318ddcc657"
+"sha256": "9641e15dd4458a747e496343d61df6f72480a1909121387e2b64104d3ae6226f"
 },
 "hipaa-setup.md": {
 "anchors": [
@@ -18532,7 +18633,7 @@
 ]
 ]
 ],
-"sha256": "d9034c09b125ea0bd10611e7e1f67bb1e85a3b7654b005c86c4ad5a16e1173de"
+"sha256": "a7d1bea50e55fded4d928396f0e6dd8fb62804eb08e93013e5bcaa56bc882c92"
 },
 "hooks.md": {
 "anchors": [
@@ -19599,7 +19700,7 @@
 ]
 ]
 ],
-"sha256": "486a448bba6a941f4d58ea8ad9c15ec980ef8f838917ed1c81e5bfb039508f53"
+"sha256": "3613bb776d16289125699c39a1b14dd82db3195d391432aa186bd0fcebf06928"
 },
 "how-claude-code-works.md": {
 "anchors": [
@@ -20107,7 +20208,7 @@
 ]
 ]
 ],
-"sha256": "e27857bd9d55e10df7b9d5147681c23af513eea22776d00df01a7e72b620c9f7"
+"sha256": "ddbc8a764add411a7418e9b3ae05fa44a7b37081fa88795693e758e08a5d1274"
 },
 "jetbrains.md": {
 "anchors": [
@@ -21021,6 +21122,12 @@
 ]
 ],
 [
+"cc_entrypoint in metadata.user_id",
+[
+"cc_entrypoint-in-metadata-user_id"
+]
+],
+[
 "Disable pre-release capabilities",
 [
 "disable-pre-release-capabilities"
@@ -21057,7 +21164,7 @@
 ]
 ]
 ],
-"sha256": "db08d3f26b8e9b76db849db72707240cd4011fe87dfa5e43f6a9d267b810e206"
+"sha256": "6ae79fd218fc1ac03b30731a6223c1359c9b712a7317be2e4d50eb8ef04cebc4"
 },
 "llm-gateway-rollout.md": {
 "anchors": [
@@ -21175,13 +21282,19 @@
 ]
 ],
 [
+"Keep dynamic workflows off in gateway sessions",
+[
+"keep-dynamic-workflows-off-in-gateway-sessions"
+]
+],
+[
 "Related pages",
 [
 "related-pages"
 ]
 ]
 ],
-"sha256": "a25b724806a0f5123e6c23b3f842ea4f2f8c810b98f97ab847d10b65a6e60ba6"
+"sha256": "2e6657962024f684843271c77af32db2e610a9723a8d2b228ba60823515670c0"
 },
 "managed-mcp.md": {
 "anchors": [
@@ -22388,7 +22501,7 @@
 ]
 ]
 ],
-"sha256": "c5567f7c85e3b1112d75268b5eda4dff8e19bfe4e729a2754790ab1e61878cd4"
+"sha256": "f20ebda17675c34fdfc0e2389548e099eb1df157b34665aad955e91b165361a2"
 },
 "memory.md": {
 "anchors": [
@@ -22639,7 +22752,7 @@
 ]
 ]
 ],
-"sha256": "78d56c7f4c661cd15883a7e845613c4eba30663e0dda45e5ba2936c746d74bca"
+"sha256": "1457d50e5c2a85947fc1ec90610b2c807e4383f1cd953685959a32e567f0925a"
 },
 "microsoft-foundry.md": {
 "anchors": [
@@ -23745,7 +23858,7 @@
 ]
 ]
 ],
-"sha256": "943e314867a867b54090f5deda20c84d962e10f3607f45a475d4b28bf6a97580"
+"sha256": "a73c6e8b6042f94f0ea0abc34ac5a9013a9eb48904bd81e54307a37df8361aaa"
 },
 "network-config.md": {
 "anchors": [
@@ -23840,6 +23953,12 @@
 ]
 ],
 [
+"Allow access to GitHub Enterprise Server",
+[
+"allow-access-to-github-enterprise-server"
+]
+],
+[
 "Desktop and claude.ai",
 [
 "desktop-and-claude-ai"
@@ -23858,7 +23977,7 @@
 ]
 ]
 ],
-"sha256": "4e15ab2808a4325737aec72916758b47e04b8e0c6ec81620dbbd30c87092ced8"
+"sha256": "3a7a406a8698e40ecf18e8a5bbc4e26cd536e5c040a8bf1e8b330a48fb1b5e72"
 },
 "output-styles.md": {
 "anchors": [
@@ -24270,7 +24389,7 @@
 ]
 ]
 ],
-"sha256": "a1d2e0b7163969a7d820de7f197f6e21cf2cbc072a8d35be61eb3919907c07cc"
+"sha256": "514c62d14f9843d16332e30bd1ed503b4a9e088b36a25fbe2890b4ad7f74e2e9"
 },
 "permissions.md": {
 "anchors": [
@@ -24491,6 +24610,12 @@
 ]
 ],
 [
+"Hook approvals in auto mode",
+[
+"hook-approvals-in-auto-mode"
+]
+],
+[
 "Working directories",
 [
 "working-directories"
@@ -24570,7 +24695,7 @@
 ]
 ]
 ],
-"sha256": "ae163be1fcc99fdc3e8a190ae610c38b6b415d93b8a87ef9b58d0caee0f984c6"
+"sha256": "405d3d9d28dfbd502616c3f3a15ebe897145c218c4256c86c71a623440d07a84"
 },
 "platforms.md": {
 "anchors": [
@@ -25547,7 +25672,7 @@
 ]
 ]
 ],
-"sha256": "0b68b8e39ff71211586e6d28a181c3027502cc403eaa7b148387c774ec451f0f"
+"sha256": "0c8b34ed5059d614dcf4b9c6a25f8aa198faa8515b62a286388159b8c7c47f2e"
 },
 "plugins/create-marketplace.md": {
 "anchors": [
@@ -26462,7 +26587,7 @@
 ]
 ]
 ],
-"sha256": "3175cd674f752d37e6f8530887b516aa6d78625b723b7b57548d417455365c7b"
+"sha256": "938afa86fad2d1e53e89dff949c2cf667c5b73b34ddf6bf568d4b24fd7fbfae7"
 },
 "plugins/manifest-reference.md": {
 "anchors": [
@@ -26677,7 +26802,7 @@
 ]
 ]
 ],
-"sha256": "d23e5643601753fc115fb669a1d03b59e05f8ad16419a7ea65295ddb7df2dcb8"
+"sha256": "35c2c5c58c78680d908c7d6fcded41bebb92e51e171de5317a3409309ffe8450"
 },
 "plugins/marketplace-reference.md": {
 "anchors": [
@@ -27034,7 +27159,7 @@
 ]
 ]
 ],
-"sha256": "a27b77f27d045dbbb5e8a423f6003695a945507ed89e8947eae693787806d505"
+"sha256": "8cced1dc3fd62ccc497ce0871bb29e226673b987f95cad22db8a01f73fda74cf"
 },
 "plugins/mods/api.md": {
 "anchors": [
@@ -28739,7 +28864,7 @@
 ]
 ]
 ],
-"sha256": "dc612c26c0f248fb6d67689662c68033caa1410e5e2d724845cd0830ffcee902"
+"sha256": "3bf94e486452dfd104cb184d3a73fc5f7b3df08566da1b25fb8b40f91ece8db1"
 },
 "plugins/overview.md": {
 "anchors": [
@@ -29053,7 +29178,7 @@
 ]
 ]
 ],
-"sha256": "f424b5173c84d6784280d2842a4cf73008c8e8d130350ef71c1d5b9418c5962f"
+"sha256": "dd065841e08b7fecfaf912accb831e0c20b1ac92e67e9c5a6133122538900252"
 },
 "plugins/troubleshooting.md": {
 "anchors": [
@@ -29960,7 +30085,7 @@
 ]
 ]
 ],
-"sha256": "738079bc7292e192cc792b730f26fce8e1c7026060e0086d98cce2c4ae5562ad"
+"sha256": "6eab315fdbeee392ec5d75ef4d626d3b60bca4a12a4108e443382bf8cd7fded2"
 },
 "pr-steward.md": {
 "anchors": [
@@ -30811,7 +30936,78 @@
 ]
 ]
 ],
-"sha256": "dd53eaf1ac09519e7e117af62a183747dd01fd196324b800156a40ff2e9b616a"
+"sha256": "d2cf5ae7787265bff7a5da5698e8d6dbc8c95e3a62ed789ef596999929da7569"
+},
+"sandbox-admin-config.md": {
+"anchors": [
+[
+"Prepare computers for sandboxing",
+[
+"prepare-computers-for-sandboxing"
+]
+],
+[
+"Prepare Linux and WSL2 computers",
+[
+"prepare-linux-and-windows-machines"
+]
+],
+[
+"Choose a rollout option for Windows computers",
+[
+"plan-for-native-windows"
+]
+],
+[
+"Deploy a Bash sandboxing policy",
+[
+"enforce-sandboxing-with-managed-settings"
+]
+],
+[
+"Send sandboxed traffic through a corporate proxy",
+[
+"use-a-corporate-proxy"
+]
+],
+[
+"Test your sandboxing policy on one computer per platform",
+[
+"test-your-policy-on-one-machine-per-platform"
+]
+],
+[
+"Limit what developers and repositories can change",
+[
+"limit-what-developers-and-repositories-can-change"
+]
+],
+[
+"Limit which sandbox settings developers can change",
+[
+"keep-developers-from-widening-the-policy"
+]
+],
+[
+"Limit how a repository can loosen Bash sandboxing",
+[
+"repository-settings-under-an-admin-required-sandbox"
+]
+],
+[
+"Plan for tools and commands that run unsandboxed",
+[
+"plan-for-what-runs-outside-the-sandbox"
+]
+],
+[
+"Next steps",
+[
+"next-steps"
+]
+]
+],
+"sha256": "6f151d42ae28bc34e2ab6bdd2d114391dc38ff32baa25f7430ec752489b8181e"
 },
 "sandbox-environments.md": {
 "anchors": [
@@ -30900,116 +31096,20 @@
 ]
 ]
 ],
-"sha256": "7c29810823291c561a291b466cf98506dd5f535d72e425a7c9b2acf2cd078a6b"
+"sha256": "5e4f28d901c25a4134c53bc8d6894d040df9136922eb4a2a25291db9438c237e"
 },
-"sandboxing.md": {
+"sandbox-reference.md": {
 "anchors": [
 [
-"What the sandbox restricts",
+"What sandboxed commands can reach",
 [
-"what-the-sandbox-restricts"
+"what-sandboxed-commands-can-reach"
 ]
 ],
 [
-"What runs outside the sandbox",
+"Default access for sandboxed commands",
 [
-"what-runs-outside-the-sandbox"
-]
-],
-[
-"Get started",
-[
-"get-started"
-]
-],
-[
-"Confirm commands run inside the sandbox",
-[
-"confirm-commands-run-inside-the-sandbox"
-]
-],
-[
-"Set up Linux and WSL2",
-[
-"set-up-linux-and-wsl2"
-]
-],
-[
-"Add an AppArmor profile for bubblewrap",
-[
-"add-an-apparmor-profile-for-bubblewrap"
-]
-],
-[
-"Sandbox modes",
-[
-"sandbox-modes"
-]
-],
-[
-"Auto-allow mode",
-[
-"auto-allow-mode"
-]
-],
-[
-"Regular permissions mode",
-[
-"regular-permissions-mode"
-]
-],
-[
-"The unsandboxed retry escape hatch",
-[
-"the-unsandboxed-retry-escape-hatch"
-]
-],
-[
-"Turn off the retry with strict sandbox mode",
-[
-"turn-off-the-retry-with-strict-sandbox-mode"
-]
-],
-[
-"Temporary directories",
-[
-"temporary-directories"
-]
-],
-[
-"Configure sandboxing",
-[
-"configure-sandboxing"
-]
-],
-[
-"Run commands outside the sandbox with excludedCommands",
-[
-"run-commands-outside-the-sandbox-with-excludedcommands"
-]
-],
-[
-"Disable filesystem isolation",
-[
-"disable-filesystem-isolation"
-]
-],
-[
-"Which settings can disable it",
-[
-"which-settings-can-disable-it"
-]
-],
-[
-"What changes when filesystem isolation is off",
-[
-"what-changes-when-filesystem-isolation-is-off"
-]
-],
-[
-"Protect credentials",
-[
-"protect-credentials"
+"filesystem-isolation"
 ]
 ],
 [
@@ -31025,183 +31125,253 @@
 ]
 ],
 [
-"Add your own credential entries",
+"Block reads outside your working directories",
 [
-"add-your-own-credential-entries"
+"block-reads-outside-your-working-directories"
 ]
 ],
 [
-"Mask credentials",
-[
-"mask-credentials"
-]
-],
-[
-"Mask environment variables",
-[
-"mask-environment-variables"
-]
-],
-[
-"Re-sign AWS requests",
-[
-"re-sign-aws-requests"
-]
-],
-[
-"Mask credential files",
-[
-"mask-credential-files"
-]
-],
-[
-"How sandboxing works",
-[
-"how-sandboxing-works"
-]
-],
-[
-"Filesystem isolation",
-[
-"filesystem-isolation"
-]
-],
-[
-"Protected paths",
+"Configuration files that sandboxed writes can fail on",
 [
 "protected-paths"
 ]
 ],
 [
-"When the sandbox deletes HEAD , objects , or refs",
-[
-"when-the-sandbox-deletes-head-objects-or-refs"
-]
-],
-[
-"Network isolation",
-[
-"network-isolation"
-]
-],
-[
-"Hosts outside your allowed domains",
-[
-"hosts-outside-your-allowed-domains"
-]
-],
-[
-"Hostnames that resolve to local addresses",
-[
-"hostnames-that-resolve-to-local-addresses"
-]
-],
-[
-"Per-command allowed domains in auto mode",
-[
-"per-command-allowed-domains-in-auto-mode"
-]
-],
-[
-"IPv6 addresses in domain lists",
-[
-"ipv6-addresses-in-domain-lists"
-]
-],
-[
-"Usernames and passwords in proxy variables",
-[
-"usernames-and-passwords-in-proxy-variables"
-]
-],
-[
-"OS-level enforcement",
-[
-"os-level-enforcement"
-]
-],
-[
-"How sandboxing relates to permissions and permission modes",
-[
-"how-sandboxing-relates-to-permissions-and-permission-modes"
-]
-],
-[
-"Permission rules",
+"Permission rules that change sandbox access",
 [
 "permission-rules"
 ]
 ],
 [
-"Permission modes",
+"Sandbox network proxy",
 [
-"permission-modes"
+"sandbox-network-proxy"
 ]
 ],
 [
-"Configure the sandbox for your organization",
+"What runs outside the sandbox",
 [
-"configure-the-sandbox-for-your-organization"
+"what-runs-outside-the-sandbox"
 ]
 ],
 [
-"Enforce sandboxing with managed settings",
+"Git data written inside the sandbox",
 [
-"enforce-sandboxing-with-managed-settings"
+"git-data"
 ]
 ],
 [
-"Keep developers from widening the policy",
+"Approvals while sandboxing is on",
 [
-"keep-developers-from-widening-the-policy"
+"approvals-while-sandboxing-is-on"
 ]
 ],
 [
-"Repository settings under an admin-required sandbox",
+"New hosts and unsandboxed commands by permission mode",
 [
-"repository-settings-under-an-admin-required-sandbox"
+"hosts-outside-your-allowed-domains"
 ]
 ],
 [
-"Locks that apply without an admin-required sandbox",
+"Commands auto-allow can still ask about",
 [
-"locks-that-apply-without-an-admin-required-sandbox"
+"commands-auto-allow-can-still-ask-about"
 ]
 ],
 [
-"Custom proxy configuration",
+"Settings files for sandbox settings",
 [
-"custom-proxy-configuration"
+"settings-files-for-sandbox-settings"
 ]
 ],
 [
-"Troubleshooting",
+"Related resources",
 [
-"troubleshooting"
+"related-resources"
+]
+]
+],
+"sha256": "f2d6d924784979dd0369743c3b9095ce205063f1ff912f2b22e9dbdd50e4206e"
+},
+"sandbox-setup.md": {
+"anchors": [
+[
+"Prerequisites",
+[
+"set-up-linux-and-wsl2"
 ]
 ],
 [
-"Commands fail with a host-not-allowed error",
+"Turn on Bash sandboxing",
 [
-"commands-fail-with-a-host-not-allowed-error"
+"get-started"
 ]
 ],
 [
-"jest hangs or fails",
+"Choose a sandbox mode",
 [
-"jest-hangs-or-fails"
+"sandbox-modes"
 ]
 ],
 [
-"Go-based CLIs fail TLS verification on macOS",
+"Turn on sandboxing for one project with /sandbox",
+[
+"turn-on-for-one-project"
+]
+],
+[
+"If /sandbox shows only the Dependencies tab",
+[
+"dependencies-tab"
+]
+],
+[
+"Turn on sandboxing across projects",
+[
+"turn-on-across-projects"
+]
+],
+[
+"Check that sandboxing works",
+[
+"confirm-commands-run-inside-the-sandbox"
+]
+],
+[
+"Turn off sandboxing",
+[
+"turn-off-sandboxing"
+]
+],
+[
+"Change what sandboxed commands can reach",
+[
+"configure-sandboxing"
+]
+],
+[
+"Allow writes to another folder",
+[
+"allow-writes-to-another-folder"
+]
+],
+[
+"Allow a website or server",
+[
+"network-isolation"
+]
+],
+[
+"Block hosts you haven\u2019t allowed",
+[
+"block-hosts-you-havent-allowed"
+]
+],
+[
+"Deny access to your credentials",
+[
+"protect-credentials"
+]
+],
+[
+"Control what runs outside the sandbox",
+[
+"control-what-runs-outside-the-sandbox"
+]
+],
+[
+"Run a program outside the sandbox",
+[
+"run-commands-outside-the-sandbox-with-excludedcommands"
+]
+],
+[
+"Turn off unsandboxed retries",
+[
+"turn-off-the-retry-with-strict-sandbox-mode"
+]
+],
+[
+"Require a working sandbox",
+[
+"require-a-working-sandbox"
+]
+],
+[
+"Related resources",
+[
+"related-resources"
+]
+]
+],
+"sha256": "7c14fb8d1a35c88e65e42e178f086827d1d56a9ac9e8e4ffbb486a89001b3229"
+},
+"sandbox-troubleshooting.md": {
+"anchors": [
+[
+"Find your error",
+[
+"find-your-error"
+]
+],
+[
+"Network errors in sandboxed commands",
+[
+"network-errors"
+]
+],
+[
+"response 403 or Connection blocked by network allowlist",
+[
+"connection-blocked-by-network-allowlist"
+]
+],
+[
+"Sandboxed Git commands fail over SSH",
+[
+"git-over-ssh-fails"
+]
+],
+[
+"A database client, ssh , or dig can\u2019t reach an allowed host",
+[
+"tools-that-ignore-the-proxy"
+]
+],
+[
+"A sandboxed command can\u2019t reach a server on localhost",
+[
+"a-command-fails-to-reach-a-server-on-localhost"
+]
+],
+[
+"resolved to a loopback address",
+[
+"hostnames-that-resolve-to-local-addresses"
+]
+],
+[
+"Programs that fail in sandboxed commands",
+[
+"tool-errors"
+]
+],
+[
+"gh , gcloud , or terraform fails TLS verification on macOS",
 [
 "go-based-clis-fail-tls-verification-on-macos"
 ]
 ],
 [
-"open , osascript , or browser-based auth flows fail with error -600 on macOS",
+"A command says you aren\u2019t logged in",
 [
-"open-osascript-or-browser-based-auth-flows-fail-with-error-600-on-macos"
+"a-command-says-you-arent-logged-in"
+]
+],
+[
+"A GPG-signed commit fails with No secret key",
+[
+"gpg-no-secret-key"
 ]
 ],
 [
@@ -31211,33 +31381,21 @@
 ]
 ],
 [
-"Chromium or rootless Podman fails inside the sandbox on Linux",
+"Chromium or rootless Podman fails on Linux",
 [
 "chromium-or-rootless-podman-fails-inside-the-sandbox-on-linux"
 ]
 ],
 [
-"pbcopy , xclip , or wl-copy doesn\u2019t update the clipboard",
+"Git and file errors in sandboxed commands",
 [
-"pbcopy-xclip-or-wl-copy-doesn\u2019t-update-the-clipboard"
+"git-and-file-errors"
 ]
 ],
 [
-"A git command fails with unable to unlink old",
+"Read-only file system , Device or resource busy , or Operation not permitted when writing a file",
 [
-"a-git-command-fails-with-unable-to-unlink-old"
-]
-],
-[
-"A git command fails with Unable to create '\u2026/index.lock'",
-[
-"git-index-lock"
-]
-],
-[
-"A folder named objects or refs disappears after a command",
-[
-"a-folder-named-objects-or-refs-disappears-after-a-command"
+"read-only-file-system"
 ]
 ],
 [
@@ -31247,111 +31405,152 @@
 ]
 ],
 [
-"Bubblewrap fails to start inside a container",
+"unable to unlink old",
+[
+"a-git-command-fails-with-unable-to-unlink-old"
+]
+],
+[
+"could not lock config file .git/config",
+[
+"could-not-lock-config-file"
+]
+],
+[
+"Unable to create '\u2026/index.lock'",
+[
+"git-index-lock"
+]
+],
+[
+"Empty read-only files appear in your project",
+[
+"empty-read-only-files"
+]
+],
+[
+"HEAD , objects , or refs renamed or deleted after a sandboxed command ends",
+[
+"a-folder-named-objects-or-refs-disappears-after-a-command",
+"when-the-sandbox-deletes-head-objects-or-refs"
+]
+],
+[
+"Bash sandboxing startup and mid-session errors",
+[
+"startup-errors"
+]
+],
+[
+"Commands run unsandboxed with Bash sandboxing on",
+[
+"commands-run-unsandboxed"
+]
+],
+[
+"Ubuntu's AppArmor restriction on user namespaces stops bubblewrap here",
+[
+"apparmor-restriction-stops-bubblewrap",
+"bwrap-uid-map-permission-denied"
+]
+],
+[
+"Add an AppArmor profile for bubblewrap",
+[
+"add-an-apparmor-profile-for-bubblewrap"
+]
+],
+[
+"Can't mount proc on /newroot/proc",
 [
 "bubblewrap-fails-to-start-inside-a-container"
 ]
 ],
 [
-"Ubuntu\u2019s AppArmor restriction stops bubblewrap",
+"sandbox required but unavailable",
 [
-"apparmor-restriction-stops-bubblewrap"
+"sandbox-required-but-unavailable"
 ]
 ],
 [
-"Sandboxed commands fail with bwrap: setting up uid map: Permission denied",
-[
-"bwrap-uid-map-permission-denied"
-]
-],
-[
-"0-byte read-only files appear in your project",
-[
-"0-byte-read-only-files-appear-at-claude-settings-paths-and-yes-and-don\u2019t-ask-again-doesn\u2019t-save",
-"0-byte-read-only-files-appear-in-your-project"
-]
-],
-[
-"git over SSH fails with the sandbox on",
-[
-"git-over-ssh-fails-with-the-sandbox-on"
-]
-],
-[
-"A command says you aren\u2019t logged in",
-[
-"a-command-says-you-aren\u2019t-logged-in"
-]
-],
-[
-"A GPG-signed commit fails with No secret key",
-[
-"a-gpg-signed-commit-fails-with-no-secret-key"
-]
-],
-[
-"A database client or other non-HTTP tool fails to reach an allowed host",
-[
-"a-database-client-or-other-non-http-tool-fails-to-reach-an-allowed-host"
-]
-],
-[
-"A command fails to reach a server on localhost",
-[
-"a-command-fails-to-reach-a-server-on-localhost"
-]
-],
-[
-"An allowed hostname is refused with resolved to a loopback address",
-[
-"an-allowed-hostname-is-refused-with-resolved-to-a-loopback-address"
-]
-],
-[
-"Commands are refused with Sandbox is required",
+"Commands refused with Sandbox is required",
 [
 "commands-refused-with-sandbox-is-required"
 ]
 ],
 [
-"/sandbox fails with Sandbox settings can't be changed here",
+"Sandboxing is disabled for the rest of this session",
 [
-"/sandbox-fails-with-sandbox-settings-are-overridden-by-a-higher-priority-configuration",
+"sandbox-is-enabled-but-failed-to-initialize"
+]
+],
+[
+"/sandbox command errors",
+[
+"/sandbox-command-errors"
+]
+],
+[
+"Sandbox settings can't be changed here",
+[
 "sandbox-settings-overridden"
 ]
 ],
 [
-"/sandbox prints Sandbox settings not changed",
+"Sandboxing needs WSL2",
 [
-"/sandbox-prints-sandbox-settings-not-changed"
+"sandboxing-needs-wsl2"
 ]
 ],
 [
-"Limitations",
+"Sandbox settings not changed",
+[
+"sandbox-settings-not-changed"
+]
+],
+[
+"Next steps",
+[
+"next-steps"
+]
+]
+],
+"sha256": "ec003d3f1f9c048195396fb4d875b15c1866cad819e68447f66e7fc8ec581a19"
+},
+"sandboxing.md": {
+"anchors": [
+[
+"When to use Bash sandboxing",
 [
 "limitations"
 ]
 ],
 [
-"Security limitations",
+"Commands that Bash sandboxing covers",
 [
-"security-limitations"
+"commands-that-bash-sandboxing-covers"
 ]
 ],
 [
-"Scope",
+"Tools and programs that run outside the sandbox",
 [
-"scope"
+"tools-and-programs-that-run-outside-the-sandbox"
 ]
 ],
 [
-"See also",
+"How permissions and sandboxing work together",
 [
-"see-also"
+"how-sandboxing-relates-to-permissions-and-permission-modes"
+]
+],
+[
+"Start using Bash sandboxing",
+[
+"start-using-bash-sandboxing"
 ]
 ]
 ],
-"sha256": "d5d8ebbf50846a9b8fc4c1834b92e8a082df45361e54f17a70b36e5a767fee32"
+"sha256": "ccacf06155dac96047c842dfd6e344c72f3b85c2dd6ae36d3bdee3e99b67b606"
 },
 "scheduled-tasks.md": {
 "anchors": [
@@ -31691,7 +31890,7 @@
 ]
 ]
 ],
-"sha256": "e9af422c987b2d0a7a8a9eeedfea186b6700fee364be77a7c4769caf468fb991"
+"sha256": "80cef41400648aec38cee210f0502ae9983756c6c564d0b96ad7e5b333f46f4c"
 },
 "self-hosted-environments-configuration.md": {
 "anchors": [
@@ -32884,7 +33083,7 @@
 ]
 ]
 ],
-"sha256": "42593835663a1968ab599bd0ab6c3cc430837741aab7b4d442495231d7796bc8"
+"sha256": "ff0a20eddd578529afe116fb2dd16fb0265d01b45785f2dc99b11b93b33c0ac8"
 },
 "sessions.md": {
 "anchors": [
@@ -33038,7 +33237,7 @@
 ]
 ]
 ],
-"sha256": "01e4f9d561a2525cedd89c007d97e59b780adbc258d10abfd694af8316677169"
+"sha256": "d1b2edc22f62180066e23478d53fbefa4b58f52f7e95a58e1f71d9e00b899dac"
 },
 "settings-reference.md": {
 "anchors": [
@@ -33480,6 +33679,12 @@
 "sandbox.allowNestedUserNamespaces",
 [
 "sandbox-allownestedusernamespaces"
+]
+],
+[
+"sandbox.allowNewRepositories",
+[
+"sandbox-allownewrepositories"
 ]
 ],
 [
@@ -34979,7 +35184,7 @@
 ]
 ]
 ],
-"sha256": "3bb9ae1d23ba5321882dbbd7c9da7da0736e3fc5807a710301cccb038c625cdd"
+"sha256": "1a5992a8827570ef9b4309ea7b851329a1984aff983bfee0e04caa6170fcbba3"
 },
 "settings.md": {
 "anchors": [
@@ -35413,7 +35618,7 @@
 ]
 ]
 ],
-"sha256": "8a4855b5f4afca000b661a95fde32af80fe471a895c1fdfa5c1a6c0b75c797af"
+"sha256": "f873791dfaa79076641d6ddff7aacc760ece4f95c532aed06ea7ba40985cc71e"
 },
 "share-sessions.md": {
 "anchors": [
@@ -35788,7 +35993,7 @@
 ]
 ]
 ],
-"sha256": "81f7a674b9119c87678651b6cce098621d8670ddae847bc33a6d39819f2c5dd2"
+"sha256": "77529f940a1f8428e0eb9cc834ed050d4c3f54de88832d3b5928297621ce6660"
 },
 "skills.md": {
 "anchors": [
@@ -35880,6 +36085,12 @@
 "Where synced skills load",
 [
 "where-synced-skills-load"
+]
+],
+[
+"Turn off skill sync",
+[
+"turn-off-skill-sync"
 ]
 ],
 [
@@ -36165,7 +36376,7 @@
 ]
 ]
 ],
-"sha256": "a33cfd58d67b9583f9554d5225373421c5b0096c0ca757e10d55e9d3a7968bd4"
+"sha256": "f05cb0d696cbca04f537cc3c424e04805b6429239f6229745e2b0ad365493743"
 },
 "statusline.md": {
 "anchors": [
@@ -37366,7 +37577,7 @@
 ]
 ]
 ],
-"sha256": "fd1383bd863ca9ca360c8acd3099ab2e8c70fcad84bc597dc7f8d23fe78c6abc"
+"sha256": "bace1ca8d432a86333765af6d5b02247c684481a32ddab9730cea10294c46a8b"
 },
 "troubleshoot-install.md": {
 "anchors": [
@@ -37683,7 +37894,7 @@
 ]
 ]
 ],
-"sha256": "a1be8c770eb1f2ce47984702b28803dbbed2ed4be03854064eb6461d8a262b4c"
+"sha256": "b110817df7b2b9e89a118464cc6fd35f6e195e439f87e79a54bf8793c145ff17"
 },
 "troubleshooting.md": {
 "anchors": [
@@ -38709,7 +38920,7 @@
 ]
 ]
 ],
-"sha256": "6b9e9c1826de8a66df8615a18738d00958702e27431ab6d070e44fd9d6cee8ca"
+"sha256": "9c15fb03cc0d61fec6c12762bc31e67d0eda6ddc8ec01a0f1d2754aa6666b73b"
 },
 "workflows.md": {
 "anchors": [
@@ -38924,7 +39135,7 @@
 ]
 ]
 ],
-"sha256": "6fc09521dc1b9eafe48e01caabec33eeba431f93dfa321f526811c0eec11ddbd"
+"sha256": "f7c795c060f2ecc49f125d882ff5299359bb3523e3dea650a98b086f24235e57"
 },
 "worktrees.md": {
 "anchors": [
@@ -39127,7 +39338,7 @@
 ]
 ]
 ],
-"sha256": "443bc7d793859e5e4cce5f5634690ae16fd3f1b00b07ca9a62605f625d27f2a5"
+"sha256": "ead128bc89f5273eefb4cb39e5582b7c353de5614a2a5bff3cf7c65e16ac5320"
 },
 "zero-data-retention.md": {
 "anchors": [

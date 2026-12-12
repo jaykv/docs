@@ -29,7 +29,7 @@ Enabled skills also appear in the slash command list. Custom prompts appear as
 | `/fast`              | Turn a catalog-provided Fast service tier on or off, when available.                    |
 | `/feedback`          | Open the feedback dialog to submit feedback and optionally include logs.                |
 | `/fork`              | Copy a local chat into a new local chat or worktree.                                    |
-| `/goal`              | Set a persistent goal for ChatGPT to work toward; use `/plan` first to shape it.        |
+| `/goal`              | Turn on Persistent mode on supported models or start Goal mode.                         |
 | `/ide-context`       | Turn shared IDE context on or off.                                                      |
 | `/init`              | Generate an `AGENTS.md` scaffold for the current project.                               |
 | `/local`             | Run the chat in the selected local project.                                             |
@@ -37,6 +37,7 @@ Enabled skills also appear in the slash command list. Custom prompts appear as
 | `/memories`          | Configure whether the chat can use or generate memories, when Memories is available.    |
 | `/model`             | Choose the model for the current chat.                                                  |
 | `/new`               | Start a blank chat in the same local workspace, when available.                         |
+| `/persistent`        | Turn on Persistent mode on supported models.                                            |
 | `/pet`               | Wake or tuck away the desktop pet.                                                      |
 | `/pin`               | Pin or unpin the current chat, when available.                                          |
 | `/plan`              | Toggle plan mode for multi-step planning.                                               |
@@ -51,7 +52,11 @@ Enabled skills also appear in the slash command list. Custom prompts appear as
 
 ## Set or manage a goal with `/goal`
 
-Use `/goal` in the app composer to start Goal mode. A goal is a persistent
+On supported models, `/goal` and `/persistent` both turn on
+[Persistent mode](https://learn.chatgpt.com/docs/long-running-work?surface=app#app-use-persistent-mode).
+Enter your request after either command.
+
+If Persistent mode isn't available, `/goal` starts Goal mode. A goal is a persistent
 objective that ChatGPT works toward until it finishes the task, pauses, or needs
 more input. To define the goal with ChatGPT first, start with `/plan`, then set
 the refined goal with `/goal`.

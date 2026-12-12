@@ -14,14 +14,14 @@ CodeyI found a tiny loose thread in settings. Want me to tug it?
 
  [View all updates](/codex/whats-new)
 
+December 11, 2026 
+
+### [GPT-6.3 Astra](/codex/whats-new/gpt-63-astra)
+
+Astra is better at writing code and designing interfaces.
+
 November 17, 2026 
 
 ### [GPT-6.2](/codex/whats-new/gpt-62-astra-sol)
 
 GPT-6.2 Astra and Sol launch in ChatGPT Work, Codex, and the API.
-
-November 9–13, 2026 
-
-### [Set custom instructions for your dot](/codex/whats-new#set-custom-instructions-for-your-dot)
-
-Tell your dot how you’d like it to respond and work with you.

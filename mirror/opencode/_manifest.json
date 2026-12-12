@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-10T21:38:50+00:00",
-  "content_hash": "96bebbf82d57a0555b058fb82fe59c4f8b04eccab4082ddbb3cbd00239b953c1",
-  "pages": 75,
+  "updated": "2026-12-12T02:45:51+00:00",
+  "content_hash": "0625a216ac6ae402833b68e803357bb921eeb432c2aac6b09b794c7c73e4d983",
+  "pages": 77,
   "failed": [],
   "files": [
     {
@@ -17,7 +17,7 @@
       ],
       "source": "https://opencode.ai/docs.md",
       "converted_from_html": false,
-      "sha256": "4186febc315ca89042cc561be226883eaa022719b8e81fa2a5daf25cf977e5d6"
+      "sha256": "1c0b0171f49471bd863be1115404ea67b7eef2f7efc928afc20c0a635df784ae"
     },
     {
       "path": "config.md",
@@ -28,7 +28,7 @@
       ],
       "source": "https://opencode.ai/docs/config.md",
       "converted_from_html": false,
-      "sha256": "991db3dd5558f1651c48d62c5b3f13c4ed1ee7916056baf6ee232cd56f018cdf"
+      "sha256": "715508a5611b2173e9c008bf29ca1113314a4f200fb89143af7df3045eed1cff"
     },
     {
       "path": "migrate-v1.md",
@@ -50,7 +50,7 @@
       ],
       "source": "https://opencode.ai/docs/enterprise.md",
       "converted_from_html": false,
-      "sha256": "e34cb1ac325755d785a2b42ac930d035fe2f18a72f478cbd6504aab20c6f4ed8"
+      "sha256": "7f5725c5976cb1832ad354334d57cc00b0da8edd3fff63ab1885660d676ddde4"
     },
     {
       "path": "troubleshooting.md",
@@ -61,7 +61,7 @@
       ],
       "source": "https://opencode.ai/docs/troubleshooting.md",
       "converted_from_html": false,
-      "sha256": "2829b1aabd90e744e4ae1ca012802b3724deb2e06a9e9073d948ca9d66abab02"
+      "sha256": "77346df0738eca2645f0632fee6ffbfdb0596d37dac0e4f626da0640f90e658a"
     },
     {
       "path": "agents.md",
@@ -97,7 +97,7 @@
       ],
       "source": "https://opencode.ai/docs/skills.md",
       "converted_from_html": false,
-      "sha256": "9a324a2422577082a8881a34d836a89a8ba6d5a851f21e957604467d0a7af65b"
+      "sha256": "0693717ca0d490daca0742d7b80844837da3875d60879f7ac23478b396443ef8"
     },
     {
       "path": "themes.md",
@@ -145,7 +145,7 @@
       ],
       "source": "https://opencode.ai/docs/providers.md",
       "converted_from_html": false,
-      "sha256": "43c033724e45347d86d909781194fea5189a41a82b9b4b303a8698b0a7e5bacf"
+      "sha256": "2f790f7aa52ce4dd58c81ecfef6ebfbdebdd8fa9e5a864777fe765ac65166cf7"
     },
     {
       "path": "websearch.md",
@@ -277,7 +277,7 @@
       ],
       "source": "https://opencode.ai/docs/policies.md",
       "converted_from_html": false,
-      "sha256": "e58576ba0a2d0bd687ed556845c3988f1bdbf4cf81727d17935666b5b8b10985"
+      "sha256": "19db9f5b85c6e5098357904f6041e2fcc5689bb37827931058f36cab25ab21e7"
     },
     {
       "path": "instructions.md",
@@ -446,7 +446,7 @@
       ],
       "source": "https://opencode.ai/docs/build/plugins/server.md",
       "converted_from_html": false,
-      "sha256": "793ac12944a148d5261c2c91db6fabcb8816c7a14797f30b0b41494beb102aa4"
+      "sha256": "fd588d0f517ac32c65a693cea4bc66aa33ba79624d4c93c02155d246c4ab8694"
     },
     {
       "path": "build/plugins/cli.md",
@@ -591,7 +591,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "3c3a04a9122939b5d386793e248dc62607e979ee56c5db4260bd7b7791289577"
+      "sha256": "07ee0f8fba3848dbe59ab4bbf7f8afff97aba1003a790b7d602d4b7ce634e8e6"
     },
     {
       "path": "console.md",
@@ -613,7 +613,7 @@
       ],
       "source": "https://opencode.ai/docs/console/models.md",
       "converted_from_html": false,
-      "sha256": "eb58a3432fd11bf243709910fc8c306f68ba908580d9da4c51e9d59f8f01608c"
+      "sha256": "25f5fb9b3ab0398630fe1424aa341a5d1f8e895b436fd182a15c8b80eace9d90"
     },
     {
       "path": "console/providers.md",
@@ -646,7 +646,7 @@
       ],
       "source": "https://opencode.ai/docs/console/go.md",
       "converted_from_html": false,
-      "sha256": "76f277e0ef06e81d45993be87c50961e499452122c0e9f70a6e922e4ef03c3b5"
+      "sha256": "8e5299cf4c21c9fe519f3ec143526eb852986b3c8e0bbd0ef2428df3d93514dd"
     },
     {
       "path": "console/workspaces.md",
@@ -670,7 +670,7 @@
       ],
       "source": "https://opencode.ai/docs/console/members.md",
       "converted_from_html": false,
-      "sha256": "ace94158ff9a237bcffcbf7562fa2c4489d7f1035edadba7bce78955572b2ebb"
+      "sha256": "64a6ef416d3a5af89fcdceb11265918ec1a70ced2d2a8fa4ac00745c4d3959cd"
     },
     {
       "path": "console/sso.md",
@@ -718,7 +718,7 @@
       ],
       "source": "https://opencode.ai/docs/console/billing.md",
       "converted_from_html": false,
-      "sha256": "ab1db15ff0a62df72483c1063f8cc6066292ff0818d99c3246fadf11d3cab6c5"
+      "sha256": "99e6e86e11db9284c102b82485ea83a40e4fc7d11dce6fb1b1d00b345d0a60e9"
     },
     {
       "path": "console/api.md",
@@ -730,7 +730,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api.md",
       "converted_from_html": false,
-      "sha256": "29fbb3f9db9e85e5e47467c32a2bc9a1c8900e275596fca3fb3f19b1d5b03813"
+      "sha256": "6426182a52cfbbe3659ce7a2aac924c7ec754c16f8c998fcb362f0684cadc413"
     },
     {
       "path": "console/api/models.md",
@@ -742,7 +742,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api/models.md",
       "converted_from_html": false,
-      "sha256": "f954da0f9b55ad9ab7448fe680b08a754c077f0921aa4480856e03860b54403f"
+      "sha256": "9b4a65e9488ae611e10160657020a8aee7d6aedcae5998f13828172f40ea36d5"
     },
     {
       "path": "console/api/inference.md",
@@ -766,7 +766,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api/batches.md",
       "converted_from_html": false,
-      "sha256": "0d433eb5ce278359e89d6c8e99dac632e619e176ae78c6d1669bed74f5eeb776"
+      "sha256": "00ccdbfd16a1d2624cced8175382e9fd2f50946cf4024b630e292945d8985731"
     },
     {
       "path": "console/api/ai-sdk.md",
@@ -802,7 +802,31 @@
       ],
       "source": "https://opencode.ai/docs/console/api/usage-export.md",
       "converted_from_html": false,
-      "sha256": "79f8f690dd3ce245c1615a1ba5c40f6e1c2b3084ba34b5204bad2c035d7ce818"
+      "sha256": "6800e0c319216bdcf44984592c7ab8421cb97d6607f438a4bc475903c8b9952f"
+    },
+    {
+      "path": "console/api/budget-policies.md",
+      "title": "Budget policies",
+      "url": "https://opencode.ai/docs/console/api/budget-policies/",
+      "section": [
+        "Console",
+        "API"
+      ],
+      "source": "https://opencode.ai/docs/console/api/budget-policies.md",
+      "converted_from_html": false,
+      "sha256": "4faaf7682a1e3ef19c173798dd09d8b91781ebe15e5e75db0a79bb2beee61953"
+    },
+    {
+      "path": "console/api/management.md",
+      "title": "Management",
+      "url": "https://opencode.ai/docs/console/api/management/",
+      "section": [
+        "Console",
+        "API"
+      ],
+      "source": "https://opencode.ai/docs/console/api/management.md",
+      "converted_from_html": false,
+      "sha256": "db224169b9ee8d0c3cf94daf7dc1a275be1b5ed4c741c8cc67c40f187cc85dfe"
     },
     {
       "path": "console/harnesses.md",
@@ -826,7 +850,7 @@
       ],
       "source": "https://opencode.ai/docs/console/harnesses/claude-code.md",
       "converted_from_html": false,
-      "sha256": "8e645c63fb20ab2465244a4ca09b55e5b8887398d67bca5f63132425a699dfd1"
+      "sha256": "d9ef43d28fb0ec7357b52021c19ff4a7d351ebef3ac44d01196dcf45de2add2b"
     },
     {
       "path": "console/harnesses/codex.md",

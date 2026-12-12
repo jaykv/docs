@@ -1,8 +1,8 @@
 {
  "slug": "claude-code",
  "start": "https://code.claude.com/docs/en/overview",
- "scraped": "2026-12-11T06:05:14.093Z",
- "pages_key": "d628a324518996d0",
+ "scraped": "2026-12-12T02:47:29.250Z",
+ "pages_key": "f0bc581fd31f5c17",
  "tabs": [
   {
    "title": "Claude Tag",
@@ -646,6 +646,10 @@
        "href": "https://code.claude.com/docs/en/code-review-local"
       },
       {
+       "title": "Test reviews with /eval-builder",
+       "href": "https://code.claude.com/docs/en/eval-builder"
+      },
+      {
        "title": "Ultrareview",
        "href": "https://code.claude.com/docs/en/ultrareview"
       }
@@ -1025,6 +1029,10 @@
       {
        "title": "Configure auto mode",
        "href": "https://code.claude.com/docs/en/auto-mode-config"
+      },
+      {
+       "title": "Require Bash sandboxing",
+       "href": "https://code.claude.com/docs/en/sandbox-admin-config"
       }
      ]
     },
@@ -1194,29 +1202,41 @@
      ]
     },
     {
-     "title": "Permissions and sandboxing",
+     "title": "Permissions",
+     "href": "https://code.claude.com/docs/en/permissions"
+    },
+    {
+     "title": "Permission modes",
+     "href": "https://code.claude.com/docs/en/permission-modes"
+    },
+    {
+     "title": "Auto mode classifier charges",
+     "href": "https://code.claude.com/docs/en/auto-mode-classifier-billing"
+    },
+    {
+     "title": "Bash sandboxing",
      "children": [
       {
-       "title": "Permissions",
-       "href": "https://code.claude.com/docs/en/permissions"
-      },
-      {
-       "title": "Permission modes",
-       "href": "https://code.claude.com/docs/en/permission-modes"
-      },
-      {
-       "title": "Auto mode classifier charges",
-       "href": "https://code.claude.com/docs/en/auto-mode-classifier-billing"
-      },
-      {
-       "title": "Bash sandbox",
+       "title": "Overview",
        "href": "https://code.claude.com/docs/en/sandboxing"
       },
       {
-       "title": "Sandbox environments",
-       "href": "https://code.claude.com/docs/en/sandbox-environments"
+       "title": "Set up",
+       "href": "https://code.claude.com/docs/en/sandbox-setup"
+      },
+      {
+       "title": "Reference",
+       "href": "https://code.claude.com/docs/en/sandbox-reference"
+      },
+      {
+       "title": "Troubleshoot",
+       "href": "https://code.claude.com/docs/en/sandbox-troubleshooting"
       }
      ]
+    },
+    {
+     "title": "Sandbox environments",
+     "href": "https://code.claude.com/docs/en/sandbox-environments"
     },
     {
      "title": "Cloud environments",

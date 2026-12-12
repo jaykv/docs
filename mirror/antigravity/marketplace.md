@@ -1340,6 +1340,18 @@ Build and deploy on Netlify: functions, edge functions, blobs, database, identit
 
 [Docs](https://docs.netlify.com/ "Docs / repository")
 
+### Obsidian
+
+Partner
+
+Developer Tools
+
+Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/obsidian "Open Obsidian in the Antigravity App")
+
+[Docs](https://obsidian.md/help/skills "Docs / repository")
+
 ### Orca Security
 
 Partner
