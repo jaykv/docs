@@ -1,0 +1,338 @@
+[
+  {
+    "href": "https://opencode.ai/docs/",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://opencode.ai/",
+    "text": ""
+  },
+  {
+    "href": "https://opencode.ai/docs/cli/",
+    "text": "CLI"
+  },
+  {
+    "href": "https://opencode.ai/docs/build/",
+    "text": "Build"
+  },
+  {
+    "href": "https://opencode.ai/docs/console/",
+    "text": "Console"
+  },
+  {
+    "href": "https://opencode.ai/v1/docs/",
+    "text": "V1"
+  },
+  {
+    "href": "https://opencode.ai/docs/config/",
+    "text": "[\n]\nConfig"
+  },
+  {
+    "href": "https://opencode.ai/docs/migrate-v1/",
+    "text": "[\n]\nMigrate from V1"
+  },
+  {
+    "href": "https://opencode.ai/docs/enterprise/",
+    "text": "[\n]\nEnterprise"
+  },
+  {
+    "href": "https://opencode.ai/docs/troubleshooting/",
+    "text": "[\n]\nTroubleshooting"
+  },
+  {
+    "href": "https://opencode.ai/docs/agents/",
+    "text": "[\n]\nAgents"
+  },
+  {
+    "href": "https://opencode.ai/docs/models/",
+    "text": "[\n]\nModels"
+  },
+  {
+    "href": "https://opencode.ai/docs/skills/",
+    "text": "[\n]\nSkills"
+  },
+  {
+    "href": "https://opencode.ai/docs/themes/",
+    "text": "[\n]\nThemes"
+  },
+  {
+    "href": "https://opencode.ai/docs/commands/",
+    "text": "[\n]\nCommands"
+  },
+  {
+    "href": "https://opencode.ai/docs/plugins/",
+    "text": "[\n]\nPlugins"
+  },
+  {
+    "href": "https://opencode.ai/docs/providers/",
+    "text": "[\n]\nProviders"
+  },
+  {
+    "href": "https://opencode.ai/docs/websearch/",
+    "text": "[\n]\nWeb search"
+  },
+  {
+    "href": "https://opencode.ai/docs/network/",
+    "text": "[\n]\nNetwork"
+  },
+  {
+    "href": "https://opencode.ai/docs/snapshots/",
+    "text": "[\n]\nSnapshots"
+  },
+  {
+    "href": "https://opencode.ai/docs/compaction/",
+    "text": "[\n]\nCompaction"
+  },
+  {
+    "href": "https://opencode.ai/docs/formatters/",
+    "text": "[\n]\nFormatters"
+  },
+  {
+    "href": "https://opencode.ai/docs/references/",
+    "text": "[\n]\nReferences"
+  },
+  {
+    "href": "https://opencode.ai/docs/attachments/",
+    "text": "[\n]\nAttachments"
+  },
+  {
+    "href": "https://opencode.ai/docs/tools/",
+    "text": "[\n]\nTools"
+  },
+  {
+    "href": "https://opencode.ai/docs/mcp-servers/",
+    "text": "[\n]\nMCP servers"
+  },
+  {
+    "href": "https://opencode.ai/docs/permissions/",
+    "text": "[\n]\nPermissions"
+  },
+  {
+    "href": "https://opencode.ai/docs/policies/",
+    "text": "[\n]\nPolicies"
+  },
+  {
+    "href": "https://opencode.ai/docs/instructions/",
+    "text": "[\n]\nInstructions"
+  },
+  {
+    "href": "https://opencode.ai/docs/warming/",
+    "text": "[\n]\nWarming"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-arm64.zip",
+    "text": "Apple silicon"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64.zip",
+    "text": "Intel"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64-baseline.zip",
+    "text": "Intel (baseline)"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-arm64.zip",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64-baseline.zip",
+    "text": "x64 (baseline)"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64.tar.gz",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64.tar.gz",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline.tar.gz",
+    "text": "x64 (baseline)"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64-musl.tar.gz",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-musl.tar.gz",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline-musl.tar.gz",
+    "text": "x64 (baseline)"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg",
+    "text": "Apple silicon"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg",
+    "text": "Intel"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.rpm",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-aarch64.rpm",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.AppImage",
+    "text": "x64"
+  },
+  {
+    "href": "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.AppImage",
+    "text": "ARM64"
+  },
+  {
+    "href": "https://opencode.ai/docs/cli/web",
+    "text": "Docker"
+  },
+  {
+    "href": "https://opencode.ai/docs/cli/providers",
+    "text": "in the TUI"
+  },
+  {
+    "href": "https://opencode.ai/docs/providers",
+    "text": "Providers"
+  },
+  {
+    "href": "https://opencode.ai/docs/console",
+    "text": "OpenCode Console"
+  },
+  {
+    "href": "https://opencode.ai/docs/console/go",
+    "text": "OpenCode Go"
+  },
+  {
+    "href": "https://opencode.ai/docs/config",
+    "text": "OpenCode config"
+  },
+  {
+    "href": "https://opencode.ai/docs/plugins",
+    "text": "loading plugins"
+  },
+  {
+    "href": "https://opencode.ai/docs/mcp-servers",
+    "text": "connecting MCP servers"
+  },
+  {
+    "href": "https://opencode.ai/docs/commands",
+    "text": "creating commands"
+  },
+  {
+    "href": "https://opencode.ai/docs/cli/config",
+    "text": "CLI settings"
+  },
+  {
+    "href": "https://opencode.ai/changelog",
+    "text": "[\n]\nChangelog"
+  },
+  {
+    "href": "https://opencode.ai/press",
+    "text": "[\n]\nPress"
+  },
+  {
+    "href": "https://opencode.ai/brand",
+    "text": "[\n]\nBrand"
+  },
+  {
+    "href": "https://opencode.ai/legal",
+    "text": "[\n]\nLegal"
+  },
+  {
+    "href": "https://opencode.ai/zh/docs/",
+    "text": "简体中文"
+  },
+  {
+    "href": "https://opencode.ai/zht/docs/",
+    "text": "繁體中文"
+  },
+  {
+    "href": "https://opencode.ai/ko/docs/",
+    "text": "한국어"
+  },
+  {
+    "href": "https://opencode.ai/de/docs/",
+    "text": "Deutsch"
+  },
+  {
+    "href": "https://opencode.ai/es/docs/",
+    "text": "Español"
+  },
+  {
+    "href": "https://opencode.ai/fr/docs/",
+    "text": "Français"
+  },
+  {
+    "href": "https://opencode.ai/it/docs/",
+    "text": "Italiano"
+  },
+  {
+    "href": "https://opencode.ai/da/docs/",
+    "text": "Dansk"
+  },
+  {
+    "href": "https://opencode.ai/ja/docs/",
+    "text": "日本語"
+  },
+  {
+    "href": "https://opencode.ai/pl/docs/",
+    "text": "Polski"
+  },
+  {
+    "href": "https://opencode.ai/ru/docs/",
+    "text": "Русский"
+  },
+  {
+    "href": "https://opencode.ai/uk/docs/",
+    "text": "Українська"
+  },
+  {
+    "href": "https://opencode.ai/ar/docs/",
+    "text": "العربية"
+  },
+  {
+    "href": "https://opencode.ai/no/docs/",
+    "text": "Norsk"
+  },
+  {
+    "href": "https://opencode.ai/br/docs/",
+    "text": "Português (Brasil)"
+  },
+  {
+    "href": "https://opencode.ai/th/docs/",
+    "text": "ไทย"
+  },
+  {
+    "href": "https://opencode.ai/tr/docs/",
+    "text": "Türkçe"
+  },
+  {
+    "href": "https://opencode.ai/docs/index.md",
+    "text": ""
+  }
+]

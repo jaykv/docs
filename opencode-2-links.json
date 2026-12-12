@@ -1,0 +1,290 @@
+[
+  {
+    "href": "https://opencode.ai/docs/config/",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://opencode.ai/",
+    "text": ""
+  },
+  {
+    "href": "https://opencode.ai/docs/",
+    "text": "Docs"
+  },
+  {
+    "href": "https://opencode.ai/docs/cli/",
+    "text": "CLI"
+  },
+  {
+    "href": "https://opencode.ai/docs/build/",
+    "text": "Build"
+  },
+  {
+    "href": "https://opencode.ai/docs/console/",
+    "text": "Console"
+  },
+  {
+    "href": "https://opencode.ai/v1/docs/config/",
+    "text": "V1"
+  },
+  {
+    "href": "https://opencode.ai/docs/migrate-v1/",
+    "text": "[\n]\nMigrate from V1"
+  },
+  {
+    "href": "https://opencode.ai/docs/enterprise/",
+    "text": "[\n]\nEnterprise"
+  },
+  {
+    "href": "https://opencode.ai/docs/troubleshooting/",
+    "text": "[\n]\nTroubleshooting"
+  },
+  {
+    "href": "https://opencode.ai/docs/agents/",
+    "text": "[\n]\nAgents"
+  },
+  {
+    "href": "https://opencode.ai/docs/models/",
+    "text": "[\n]\nModels"
+  },
+  {
+    "href": "https://opencode.ai/docs/skills/",
+    "text": "[\n]\nSkills"
+  },
+  {
+    "href": "https://opencode.ai/docs/themes/",
+    "text": "[\n]\nThemes"
+  },
+  {
+    "href": "https://opencode.ai/docs/commands/",
+    "text": "[\n]\nCommands"
+  },
+  {
+    "href": "https://opencode.ai/docs/plugins/",
+    "text": "[\n]\nPlugins"
+  },
+  {
+    "href": "https://opencode.ai/docs/providers/",
+    "text": "[\n]\nProviders"
+  },
+  {
+    "href": "https://opencode.ai/docs/websearch/",
+    "text": "[\n]\nWeb search"
+  },
+  {
+    "href": "https://opencode.ai/docs/network/",
+    "text": "[\n]\nNetwork"
+  },
+  {
+    "href": "https://opencode.ai/docs/snapshots/",
+    "text": "[\n]\nSnapshots"
+  },
+  {
+    "href": "https://opencode.ai/docs/compaction/",
+    "text": "[\n]\nCompaction"
+  },
+  {
+    "href": "https://opencode.ai/docs/formatters/",
+    "text": "[\n]\nFormatters"
+  },
+  {
+    "href": "https://opencode.ai/docs/references/",
+    "text": "[\n]\nReferences"
+  },
+  {
+    "href": "https://opencode.ai/docs/attachments/",
+    "text": "[\n]\nAttachments"
+  },
+  {
+    "href": "https://opencode.ai/docs/tools/",
+    "text": "[\n]\nTools"
+  },
+  {
+    "href": "https://opencode.ai/docs/mcp-servers/",
+    "text": "[\n]\nMCP servers"
+  },
+  {
+    "href": "https://opencode.ai/docs/permissions/",
+    "text": "[\n]\nPermissions"
+  },
+  {
+    "href": "https://opencode.ai/docs/policies/",
+    "text": "[\n]\nPolicies"
+  },
+  {
+    "href": "https://opencode.ai/docs/instructions/",
+    "text": "[\n]\nInstructions"
+  },
+  {
+    "href": "https://opencode.ai/docs/warming/",
+    "text": "[\n]\nWarming"
+  },
+  {
+    "href": "https://opencode.ai/docs/policies",
+    "text": "policies"
+  },
+  {
+    "href": "https://opencode.ai/config.json",
+    "text": "opencode.ai/config.json"
+  },
+  {
+    "href": "https://opencode.ai/docs/models",
+    "text": "models guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/agents",
+    "text": "agents guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/permissions",
+    "text": "permissions guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/snapshots",
+    "text": "snapshots guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/formatters",
+    "text": "formatters guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/attachments",
+    "text": "attachments guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/websearch",
+    "text": "web search guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/mcp-servers",
+    "text": "MCP guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/compaction",
+    "text": "compaction guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/warming",
+    "text": "warming guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/skills",
+    "text": "skills guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/commands",
+    "text": "commands guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/instructions",
+    "text": "instructions guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/references",
+    "text": "references guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/build/plugins/server",
+    "text": "plugin"
+  },
+  {
+    "href": "https://opencode.ai/docs/plugins",
+    "text": "plugins guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/providers",
+    "text": "providers guide"
+  },
+  {
+    "href": "https://opencode.ai/docs/tools",
+    "text": "generate_image"
+  },
+  {
+    "href": "https://opencode.ai/changelog",
+    "text": "[\n]\nChangelog"
+  },
+  {
+    "href": "https://opencode.ai/press",
+    "text": "[\n]\nPress"
+  },
+  {
+    "href": "https://opencode.ai/brand",
+    "text": "[\n]\nBrand"
+  },
+  {
+    "href": "https://opencode.ai/legal",
+    "text": "[\n]\nLegal"
+  },
+  {
+    "href": "https://opencode.ai/zh/docs/config/",
+    "text": "简体中文"
+  },
+  {
+    "href": "https://opencode.ai/zht/docs/config/",
+    "text": "繁體中文"
+  },
+  {
+    "href": "https://opencode.ai/ko/docs/config/",
+    "text": "한국어"
+  },
+  {
+    "href": "https://opencode.ai/de/docs/config/",
+    "text": "Deutsch"
+  },
+  {
+    "href": "https://opencode.ai/es/docs/config/",
+    "text": "Español"
+  },
+  {
+    "href": "https://opencode.ai/fr/docs/config/",
+    "text": "Français"
+  },
+  {
+    "href": "https://opencode.ai/it/docs/config/",
+    "text": "Italiano"
+  },
+  {
+    "href": "https://opencode.ai/da/docs/config/",
+    "text": "Dansk"
+  },
+  {
+    "href": "https://opencode.ai/ja/docs/config/",
+    "text": "日本語"
+  },
+  {
+    "href": "https://opencode.ai/pl/docs/config/",
+    "text": "Polski"
+  },
+  {
+    "href": "https://opencode.ai/ru/docs/config/",
+    "text": "Русский"
+  },
+  {
+    "href": "https://opencode.ai/uk/docs/config/",
+    "text": "Українська"
+  },
+  {
+    "href": "https://opencode.ai/ar/docs/config/",
+    "text": "العربية"
+  },
+  {
+    "href": "https://opencode.ai/no/docs/config/",
+    "text": "Norsk"
+  },
+  {
+    "href": "https://opencode.ai/br/docs/config/",
+    "text": "Português (Brasil)"
+  },
+  {
+    "href": "https://opencode.ai/th/docs/config/",
+    "text": "ไทย"
+  },
+  {
+    "href": "https://opencode.ai/tr/docs/config/",
+    "text": "Türkçe"
+  },
+  {
+    "href": "https://opencode.ai/docs/config.md",
+    "text": ""
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "href": "https://docs.pi.dev/latest",
+    "text": "Skip to documentation content"
+  },
+  {
+    "href": "https://docs.pi.dev/",
+    "text": ""
+  },
+  {
+    "href": "https://docs.pi.dev/latest/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/how-pi-works",
+    "text": "How Pi Works"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/usage",
+    "text": "Use Pi in the Terminal"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/models",
+    "text": "Choose a Model"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/sessions",
+    "text": "Manage Sessions and Context"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/security",
+    "text": "Run Pi Safely"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/containerization",
+    "text": "Isolate Pi"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/llama-cpp",
+    "text": "Run Local Models"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/nvidia-rtx-llama-cpp",
+    "text": "Run Local Models on NVIDIA RTX"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/terminal-setup",
+    "text": "Configure Your Terminal"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/shell-aliases",
+    "text": "Configure Shell Commands"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/tmux",
+    "text": "Run Pi in tmux"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/windows",
+    "text": "Run Pi on Windows"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/termux",
+    "text": "Run Pi on Android"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/configuration",
+    "text": "Configure Pi"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/prompt-templates",
+    "text": "Create Prompt Templates"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/skills",
+    "text": "Add Skills"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/themes",
+    "text": "Create Themes"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/packages",
+    "text": "Use Pi Packages"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/mcp",
+    "text": "Connect MCP Servers"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/extensions",
+    "text": "Build Extensions"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/custom-provider",
+    "text": "Add Custom Providers"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/virtual-models",
+    "text": "Route with Virtual Models"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/tui",
+    "text": "Build Terminal UI Components"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/cli-integration",
+    "text": "Integrate with the CLI"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/sdk",
+    "text": "Use the SDK"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/cli",
+    "text": "CLI"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/codemode",
+    "text": "Codemode"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/slash-commands",
+    "text": "Slash Commands"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/settings",
+    "text": "Settings"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/models-configuration",
+    "text": "Models Configuration"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/environment-variables",
+    "text": "Environment Variables"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/keybindings",
+    "text": "Keybindings"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/providers",
+    "text": "Providers"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/subscriptions",
+    "text": "Subscriptions"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/session-format",
+    "text": "Session File Format"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/compaction",
+    "text": "Compaction and Branch Summaries"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/json",
+    "text": "JSON Event Stream"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/rpc",
+    "text": "RPC Protocol"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/rpc-commands",
+    "text": "RPC Commands"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/rpc-extension-ui",
+    "text": "RPC Extension UI"
+  },
+  {
+    "href": "https://docs.pi.dev/latest/message-types",
+    "text": "Message Types"
+  }
+]

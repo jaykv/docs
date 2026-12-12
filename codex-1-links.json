@@ -1,0 +1,1202 @@
+[
+  {
+    "href": "https://learn.chatgpt.com/llms.txt",
+    "text": "llms.txt"
+  },
+  {
+    "href": "https://learn.chatgpt.com/",
+    "text": "ChatGPT"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs?site_locale=en",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/zh-Hans/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/zh-Hant/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/fr-FR/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/de-DE/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/ja-JP/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/ko-KR/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/pt-BR/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/es-419/docs",
+    "text": ""
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs",
+    "text": "API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/models",
+    "text": "Models    Explore models and compare capabilities"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents",
+    "text": "Agents    Build persistent agents on hosted infrastructure"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools",
+    "text": "Tools    Connect models to tools and data"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/audio",
+    "text": "Audio & voice    Build speech and realtime voice experiences"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/production-best-practices",
+    "text": "Production    Deploy and scale your API integrations"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/training",
+    "text": "Training    Build practical skills with guided API training"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/reference/overview",
+    "text": "API reference    Explore endpoints, parameters, and responses"
+  },
+  {
+    "href": "https://learn.chatgpt.com/chatgpt",
+    "text": "ChatGPT"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins",
+    "text": "Plugins    Extend ChatGPT and Codex"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce",
+    "text": "Commerce    Build commerce flows in ChatGPT"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/agent-access",
+    "text": "Agent Access    Allow verified ChatGPT browser visits to your website"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads",
+    "text": "Ads    Publish and measure ads in ChatGPT"
+  },
+  {
+    "href": "https://learn.chatgpt.com/workspace-agents",
+    "text": "Workspace Agents    Trigger published ChatGPT workspace agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs",
+    "text": "ChatGPT + Codex user docs    Guides and product docs for ChatGPT and Codex"
+  },
+  {
+    "href": "https://learn.chatgpt.com/use-cases",
+    "text": "Use cases    Example workflows and tasks teams can take on with ChatGPT or Codex"
+  },
+  {
+    "href": "https://learn.chatgpt.com/training",
+    "text": "Training"
+  },
+  {
+    "href": "https://learn.chatgpt.com/resources",
+    "text": "Resources"
+  },
+  {
+    "href": "https://learn.chatgpt.com/learn",
+    "text": "Resources"
+  },
+  {
+    "href": "https://learn.chatgpt.com/blog",
+    "text": "Blog    Learnings and experiences from developers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/cookbook",
+    "text": "Cookbook    Notebook examples for building with OpenAI models"
+  },
+  {
+    "href": "https://learn.chatgpt.com/resources/playground",
+    "text": "API playground    Try the APIs and explore the code behind each example"
+  },
+  {
+    "href": "https://learn.chatgpt.com/community",
+    "text": "Community    Programs, meetups, and support for builders"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs/features",
+    "text": "Features"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs/configuration",
+    "text": "Configuration"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs/developers",
+    "text": "Developers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs/security-administration",
+    "text": "Security"
+  },
+  {
+    "href": "https://learn.chatgpt.com/docs/administration",
+    "text": "Administration"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/latest-model",
+    "text": "Using GPT-6.3"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/concepts",
+    "text": "Key concepts"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/chatgpt-api-credits",
+    "text": "API credits for ChatGPT subscribers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/migrate-to-responses",
+    "text": "Responses API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/decisions",
+    "text": "Decisions API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/conversation-state",
+    "text": "Conversation state"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/background",
+    "text": "Background mode"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/streaming-responses",
+    "text": "Streaming"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/websocket-mode",
+    "text": "WebSocket mode"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/steering",
+    "text": "Mid-turn steering"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/persistent-reasoning",
+    "text": "Persistent reasoning"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/responses-multi-agent",
+    "text": "Multi-agent"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/webhooks",
+    "text": "Webhooks"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/file-inputs",
+    "text": "File inputs"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/audio-understanding",
+    "text": "Audio understanding"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-video-understanding",
+    "text": "Video understanding"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/compaction",
+    "text": "Compaction"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/token-counting",
+    "text": "Counting tokens"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/libraries",
+    "text": "OpenAI SDK"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/libraries/openai-cli",
+    "text": "OpenAI CLI"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/amazon-bedrock",
+    "text": "Amazon Bedrock"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/google-cloud",
+    "text": "Google Cloud"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/changelog",
+    "text": "Changelog"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/deprecations",
+    "text": "Deprecations"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/supported-countries",
+    "text": "Supported countries"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/bots",
+    "text": "OpenAI Crawlers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agent-builder/migrate-from-agent-builder",
+    "text": "Migrate from Agent Builder"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/evals",
+    "text": "Migrate from Evals"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/model-optimization",
+    "text": "Optimization cycle"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/supervised-fine-tuning",
+    "text": "Supervised fine-tuning"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/vision-fine-tuning",
+    "text": "Vision fine-tuning"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/fine-tuning-best-practices",
+    "text": "Best practices"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/graders",
+    "text": "Graders"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/assistants/migration",
+    "text": "Migration guide"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/pricing",
+    "text": "Pricing"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/model-selection",
+    "text": "Model selection"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/text",
+    "text": "Text generation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/code-generation",
+    "text": "Code generation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/structured-outputs",
+    "text": "Structured output"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompting",
+    "text": "Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompt-engineering",
+    "text": "Prompt engineering"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/citation-formatting",
+    "text": "Citation formatting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompting/migrate-from-prompt-object",
+    "text": "Migration guide"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompt-generation",
+    "text": "Prompt generation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/frontend-prompt",
+    "text": "Frontend prompting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/reasoning",
+    "text": "Reasoning models"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/reasoning-best-practices",
+    "text": "Reasoning best practices"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/images-vision",
+    "text": "Images and vision"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/image-cost-calculator",
+    "text": "Image input cost calculator"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/image-generation",
+    "text": "Image generation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/image-prompting",
+    "text": "Image prompting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime",
+    "text": "Getting started"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-agents",
+    "text": "Voice agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/embeddings",
+    "text": "Embeddings"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/moderation",
+    "text": "Moderation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/csam-classifier",
+    "text": "CSAM classifier"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/overview",
+    "text": "Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/architecture",
+    "text": "Architecture"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/configuration",
+    "text": "Configuring Agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions",
+    "text": "Run and continue sessions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/events",
+    "text": "Events and items"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/memory-and-history",
+    "text": "Memory and history"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/manage",
+    "text": "Manage sessions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/automations",
+    "text": "Scheduled automations"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/approvals",
+    "text": "Automatic review"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/sessions/webhooks",
+    "text": "Webhooks"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/openai-hosted",
+    "text": "OpenAI-hosted sandboxes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/self-hosted",
+    "text": "Self-hosted sandboxes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/lifecycle",
+    "text": "Sandbox lifecycle"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/prewarmed",
+    "text": "Pre-warm sandboxes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/security",
+    "text": "Sandbox security"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/environments/files",
+    "text": "Files and artifacts"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/web-search",
+    "text": "Web search"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/computer-use",
+    "text": "Computer use"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/functions",
+    "text": "Functions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/mcp",
+    "text": "MCP connections"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/plugins",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tools/vaults",
+    "text": "Vaults"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/multi-agent",
+    "text": "Multi-agent"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/observability",
+    "text": "Observability and usage"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/tracing",
+    "text": "Tracing"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/errors",
+    "text": "Errors and recovery"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/reference/resources/beta/subresources/agents",
+    "text": "API reference"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents-api/bedrock-managed-agents",
+    "text": "Bedrock Managed Agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/sdk",
+    "text": "Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/define-agents",
+    "text": "Agent definitions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/models",
+    "text": "Models and providers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/running-agents",
+    "text": "Running agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/sandboxes",
+    "text": "Sandbox agents"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/orchestration",
+    "text": "Orchestration"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/guardrails-approvals",
+    "text": "Guardrails"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/results",
+    "text": "Results and state"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agents/integrations-observability",
+    "text": "Integrations and observability"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/agent-evals",
+    "text": "Evaluate agent workflows"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/chatkit",
+    "text": "Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/custom-chatkit",
+    "text": "Server setup"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/chatkit-themes",
+    "text": "Customize"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/chatkit-widgets",
+    "text": "Widgets"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/chatkit-actions",
+    "text": "Actions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/function-calling",
+    "text": "Function calling"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-web-search",
+    "text": "Web search"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-file-search",
+    "text": "File search"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/retrieval",
+    "text": "Retrieval"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-connectors-mcp",
+    "text": "MCP servers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/secure-mcp-tunnels",
+    "text": "Secure MCP Tunnel"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-tool-search",
+    "text": "Tool search"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-programmatic-tool-calling",
+    "text": "Programmatic tool calling"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/async-tool-calling",
+    "text": "Async tool calling"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-shell",
+    "text": "Shell"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-computer-use",
+    "text": "Computer use"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-computer-use-integration",
+    "text": "Integration recipes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-computer-use-sdk-drivers",
+    "text": "Driver reference"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-apply-patch",
+    "text": "Apply Patch"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-code-interpreter",
+    "text": "Code interpreter"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/tools-image-generation",
+    "text": "Image generation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live",
+    "text": "Getting started"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live-prompting",
+    "text": "Prompting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live-conversations",
+    "text": "Managing sessions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live-delegation",
+    "text": "Delegation and tools"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live-migration",
+    "text": "Migrate to GPT-Live"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/live-partner-integrations",
+    "text": "Partner integrations"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-prompting",
+    "text": "Prompting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-conversations",
+    "text": "Managing conversations"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-vad",
+    "text": "Voice activity detection"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-mcp",
+    "text": "Tools and MCP"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/decisions-voice",
+    "text": "Connect voice to Decisions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/custom-voices",
+    "text": "Custom voices"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-latency-cost",
+    "text": "Cost optimization"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-webrtc",
+    "text": "WebRTC"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-webrtc-warp",
+    "text": "WebRTC with WARP"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-websockets",
+    "text": "WebSockets"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-sip",
+    "text": "Telephony and SIP"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/voice-server-controls",
+    "text": "Server-side controls"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/speech-to-text",
+    "text": "File transcription"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-transcription",
+    "text": "Live transcription"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/realtime-translation",
+    "text": "Live translation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/text-to-speech",
+    "text": "Text to speech"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/audio-chat-completions",
+    "text": "Audio in Chat Completions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/api-keys",
+    "text": "API keys and service accounts"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/deployment-checklist",
+    "text": "Deployment checklist"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/keep-prefix-unchanged",
+    "text": "Keep the prefix unchanged"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/fast-mode",
+    "text": "Fast mode"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/ultrafast-mode",
+    "text": "Ultrafast mode"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/latency-optimization",
+    "text": "Latency optimization"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/predicted-outputs",
+    "text": "Predicted Outputs"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/optimizing-llm-accuracy",
+    "text": "Accuracy optimization"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices",
+    "text": "Evaluation best practices"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/promptfoo-codex",
+    "text": "Promptfoo"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/cost-optimization",
+    "text": "Cost optimization"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompt-caching",
+    "text": "Prompt caching"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/prompt-caching/diagnostics",
+    "text": "Prompt cache diagnostics"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/batch",
+    "text": "Batch"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/flex-processing",
+    "text": "Flex processing"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/reserved-tier",
+    "text": "Reserved Tier"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-best-practices",
+    "text": "Safety best practices"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/red-teaming",
+    "text": "Red teaming"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/daybreak",
+    "text": "Daybreak"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-checks",
+    "text": "Safety classifiers"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-checks/cybersecurity",
+    "text": "Cybersecurity checks"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-checks/misalignment-monitoring",
+    "text": "Misalignment monitoring"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-enforcement",
+    "text": "Enforcement notifications"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/safety-checks/under-18-api-guidance",
+    "text": "Under-18 guidance"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/csam-guidance",
+    "text": "CSAM guidance"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/content-provenance",
+    "text": "Content provenance"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/your-data",
+    "text": "Your data"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/data-residency",
+    "text": "Data residency"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/private-safety-processing",
+    "text": "Private Safety Processing"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/rbac",
+    "text": "Permissions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform",
+    "text": "Terraform provider"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform/projects-and-access",
+    "text": "Projects and access"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform/service-accounts",
+    "text": "Service accounts"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform/rate-limits-and-spend",
+    "text": "Rate limits and spend"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform/project-controls",
+    "text": "Model, tool, and data controls"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/terraform/import-and-reconcile",
+    "text": "Import and reconciliation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/private-link",
+    "text": "Private Link"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/ip-allowlist",
+    "text": "IP allowlist"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/organization-blocking",
+    "text": "Organization blocking"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/mutual-tls",
+    "text": "Mutual TLS"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation",
+    "text": "Workload identity federation"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/federation-rules",
+    "text": "Federation rules"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/x509",
+    "text": "X.509 certificates"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/kubernetes",
+    "text": "Kubernetes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/aws",
+    "text": "AWS"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/microsoft-azure",
+    "text": "Microsoft Azure"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/google-cloud",
+    "text": "Google Cloud"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/oracle-cloud",
+    "text": "Oracle Cloud Infrastructure"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/github-actions",
+    "text": "GitHub Actions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/spiffe",
+    "text": "SPIFFE"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/workload-identity-federation/idira",
+    "text": "Idira"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/ip-addresses",
+    "text": "IP egress ranges"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/health-alerts",
+    "text": "Health alerts"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/rate-limits",
+    "text": "Rate limits"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/spend-limits",
+    "text": "Spend limits"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/admin-apis",
+    "text": "Admin APIs"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/docs/guides/error-codes",
+    "text": "Error codes"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/training/agents-api",
+    "text": "Agents API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/training/gpt-live",
+    "text": "GPT-Live"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/training/decisions-api",
+    "text": "Decisions API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/api/training/security-and-guardrails",
+    "text": "Security and Guardrails"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/concepts/plugins",
+    "text": "Plugin architecture"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/concepts/skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/concepts/mcp-server",
+    "text": "MCP server"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/plan/use-case",
+    "text": "Brainstorm use cases"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/plan/tools",
+    "text": "Define tools"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/mcp-server",
+    "text": "Build an MCP server"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/chatgpt-ui",
+    "text": "Add UI to your MCP server (optional)"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/mcp-events",
+    "text": "Add events to your MCP server (optional)"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/extensions",
+    "text": "Extensions"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/auth",
+    "text": "Authenticate users"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/skills",
+    "text": "Build skills"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/plugins",
+    "text": "Package your plugin"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/examples",
+    "text": "Examples"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/connect-chatgpt",
+    "text": "Connect and test your plugin"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/submission",
+    "text": "Submit and publish"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/desktop-only",
+    "text": "Submit desktop-only plugins"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/submission-errors",
+    "text": "Submission error reference"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/restaurant-reservation-conversion-spec",
+    "text": "Restaurant reservation spec"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/local-services-request-quote-conversion-spec",
+    "text": "Get Quote spec"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/product-checkout-conversion-spec",
+    "text": "Product checkout spec"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/concepts/ui-guidelines",
+    "text": "UI guidelines"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/optimize-metadata",
+    "text": "Optimize Metadata"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/submit-claude-plugin",
+    "text": "Submit a Claude Code plugin"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/widget-origin-migration",
+    "text": "Widget origin migration"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/guides/security-privacy",
+    "text": "Security & Privacy"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/troubleshooting",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/changelog",
+    "text": "Changelog"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/plugin-guidelines",
+    "text": "Plugin guidelines"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/deploy/app-review",
+    "text": "MCP server review requirements"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/reference",
+    "text": "Plugin UI reference"
+  },
+  {
+    "href": "https://learn.chatgpt.com/plugins/build/monetization",
+    "text": "Checkout API reference"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/overview",
+    "text": "Partner Playbook Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/submit-product-feeds",
+    "text": "Submit product feeds"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/enable-browser-access",
+    "text": "Help ensure cloud browser access"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/accept-payments",
+    "text": "Accept payments"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/build-a-plugin",
+    "text": "Build a plugin"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/integrate-sign-in-with-chatgpt",
+    "text": "Integrate Sign in with ChatGPT"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/guides/create-business-profile",
+    "text": "Claim your business"
+  },
+  {
+    "href": "https://learn.chatgpt.com/commerce/specs/file-upload/products",
+    "text": "Product feed schema"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/measurement-pixel",
+    "text": "Measurement Pixel"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/multiple-pixels",
+    "text": "Multiple Pixels (Advanced)"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/image-tag",
+    "text": "Image Tag"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/conversions-api",
+    "text": "Conversions API"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/supported-events",
+    "text": "Supported Events"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/api-overview",
+    "text": "Overview"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/api-partner-setup",
+    "text": "API Partner Setup"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/campaign-management",
+    "text": "Campaign Management"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/bidding-and-budgets",
+    "text": "Bidding & Budgets"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/campaign-targeting",
+    "text": "Targeting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/product-feeds",
+    "text": "Product Feeds"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/creative-assets",
+    "text": "Upload creative assets"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/hotel-feeds",
+    "text": "Hotel Feeds (limited beta)"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/conversion-tracking",
+    "text": "Conversion Tracking"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/reporting",
+    "text": "Reporting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/api-reference/insights",
+    "text": "Insights queries"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/troubleshooting",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://learn.chatgpt.com/ads/account-management",
+    "text": "Account Management"
+  }
+]

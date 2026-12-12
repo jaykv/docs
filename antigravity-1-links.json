@@ -1,0 +1,806 @@
+[
+  {
+    "href": "https://antigravity.google/docs/getting-started/",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://antigravity.google/",
+    "text": "Google Antigravity Docs"
+  },
+  {
+    "href": "https://antigravity.google/docs/remote-agents/",
+    "text": "Remote AgentsTry it\n            Run cloud agent tasks from web, App, or CLI\n    "
+  },
+  {
+    "href": "https://antigravity.google/docs/remote-control/",
+    "text": "Remote Control\n            Drive desktop and CLI sessions from any browser\n     "
+  },
+  {
+    "href": "https://antigravity.google/docs/plans/",
+    "text": "Plans and pricing\n            Tiers, AI credit pools, and rate limits\n          "
+  },
+  {
+    "href": "https://antigravity.google.com/",
+    "text": "Open web app"
+  },
+  {
+    "href": "https://antigravity.google/download/",
+    "text": "Download"
+  },
+  {
+    "href": "https://antigravity.google/docs/overview/",
+    "text": "Get started"
+  },
+  {
+    "href": "https://antigravity.google/docs/features/",
+    "text": "Features"
+  },
+  {
+    "href": "https://antigravity.google/docs/slash-commands/",
+    "text": "Commands"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/",
+    "text": "Learn"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/overview/",
+    "text": "SDK"
+  },
+  {
+    "href": "https://antigravity.google/docs/changelog/",
+    "text": "Changelog"
+  },
+  {
+    "href": "https://antigravity.google/blog/",
+    "text": "Blog\n↗"
+  },
+  {
+    "href": "https://antigravity.google/blog/gemini-4-neon-in-google-antigravity",
+    "text": "NEW\nGemini 4 Neon and Orchestrator now in Google Antigravity\nRead post"
+  },
+  {
+    "href": "https://antigravity.google/docs/install/",
+    "text": "Authenticate"
+  },
+  {
+    "href": "https://antigravity.google/docs/models/",
+    "text": "Choose a model"
+  },
+  {
+    "href": "https://antigravity.google/docs/build-with-google/",
+    "text": "Build with Google"
+  },
+  {
+    "href": "https://antigravity.google/docs/cheatsheet/",
+    "text": "Command cheat sheet"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/",
+    "text": "Overview"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/vscode/",
+    "text": "Visual Studio Code"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/visual-studio/",
+    "text": "Visual Studio"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/eclipse/",
+    "text": "Eclipse"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/jetbrains/",
+    "text": "JetBrains IDEs"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/android-studio/",
+    "text": "Android Studio"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/zed/",
+    "text": "Zed"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/xcode/",
+    "text": "Xcode"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/acp/",
+    "text": "Agent Client Protocol (ACP)"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/using/",
+    "text": "Settings and tips"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/troubleshooting/",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://antigravity.google/docs/features?tab=cli",
+    "text": "CLI features"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/claude-code/",
+    "text": "Claude Code"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/codex/",
+    "text": "Codex"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/cursor/",
+    "text": "Cursor"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/gcli-migration/",
+    "text": "Gemini CLI"
+  },
+  {
+    "href": "https://antigravity.google/docs/firebase-studio-migration/",
+    "text": "Firebase Studio"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/workflows-to-skills/",
+    "text": "Workflows to skills"
+  },
+  {
+    "href": "https://antigravity.google/docs/enterprise/",
+    "text": "Enterprise"
+  },
+  {
+    "href": "https://antigravity.google/docs/workspace/",
+    "text": "Google Workspace accounts"
+  },
+  {
+    "href": "https://antigravity.google/docs/pay-as-you-go/",
+    "text": "Pay as you go"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/credits/",
+    "text": "CLI AI credits"
+  },
+  {
+    "href": "https://antigravity.google/docs/faq/",
+    "text": "FAQ"
+  },
+  {
+    "href": "https://antigravity.google/docs/projects/",
+    "text": "Projects"
+  },
+  {
+    "href": "https://antigravity.google/docs/fork/",
+    "text": "Fork conversations"
+  },
+  {
+    "href": "https://antigravity.google/docs/at-mentions/",
+    "text": "Mentions and quoting"
+  },
+  {
+    "href": "https://antigravity.google/docs/voice-mode/",
+    "text": "Voice mode"
+  },
+  {
+    "href": "https://antigravity.google/docs/search/",
+    "text": "Search and command palette"
+  },
+  {
+    "href": "https://antigravity.google/docs/side-panel/",
+    "text": "Side panel and Overview panel"
+  },
+  {
+    "href": "https://antigravity.google/docs/jupyter-notebooks/",
+    "text": "Jupyter notebooks"
+  },
+  {
+    "href": "https://antigravity.google/docs/browser/",
+    "text": "Browser use"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/allowlist-denylist/",
+    "text": "Allowlist and denylist"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/browser/",
+    "text": "IDE browser overview"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/browser-recordings/",
+    "text": "Browser recordings"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/separate-chrome-profile/",
+    "text": "Chrome profile"
+  },
+  {
+    "href": "https://antigravity.google/docs/ssh/",
+    "text": "Connect over SSH"
+  },
+  {
+    "href": "https://antigravity.google/docs/subagents/",
+    "text": "Custom subagents"
+  },
+  {
+    "href": "https://antigravity.google/docs/customization-discovery/",
+    "text": "Customization discovery"
+  },
+  {
+    "href": "https://antigravity.google/docs/hooks/",
+    "text": "Lifecycle hooks"
+  },
+  {
+    "href": "https://antigravity.google/docs/marketplace/",
+    "text": "Marketplace"
+  },
+  {
+    "href": "https://antigravity.google/docs/mcp/",
+    "text": "MCP"
+  },
+  {
+    "href": "https://antigravity.google/docs/mcp-apps/",
+    "text": "MCP Apps"
+  },
+  {
+    "href": "https://antigravity.google/docs/plugins/",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://antigravity.google/docs/rules/",
+    "text": "Rules"
+  },
+  {
+    "href": "https://antigravity.google/docs/sidecars/",
+    "text": "Sidecars"
+  },
+  {
+    "href": "https://antigravity.google/docs/skills/",
+    "text": "Skills"
+  },
+  {
+    "href": "https://antigravity.google/docs/build-plugins/",
+    "text": "Build plugins"
+  },
+  {
+    "href": "https://antigravity.google/docs/permissions/",
+    "text": "Permissions"
+  },
+  {
+    "href": "https://antigravity.google/docs/sandbox/",
+    "text": "Terminal sandbox"
+  },
+  {
+    "href": "https://antigravity.google/docs/settings/",
+    "text": "Overview"
+  },
+  {
+    "href": "https://antigravity.google/docs/agent-settings/",
+    "text": "Agent settings"
+  },
+  {
+    "href": "https://antigravity.google/docs/artifact-review/",
+    "text": "Artifact review"
+  },
+  {
+    "href": "https://antigravity.google/docs/review-changes/",
+    "text": "Review changes"
+  },
+  {
+    "href": "https://antigravity.google/docs/artifacts/",
+    "text": "Overview"
+  },
+  {
+    "href": "https://antigravity.google/docs/implementation-plan/",
+    "text": "Implementation plan"
+  },
+  {
+    "href": "https://antigravity.google/docs/walkthrough/",
+    "text": "Walkthrough"
+  },
+  {
+    "href": "https://antigravity.google/docs/screenshots/",
+    "text": "Visual screenshots"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/best-practices/",
+    "text": "Best practices"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/prompting/",
+    "text": "Prompting and interaction"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/conversations/",
+    "text": "Managing conversations"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/modes/",
+    "text": "Execution modes"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/artifacts/",
+    "text": "Reviewing artifacts"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/headless/",
+    "text": "Headless mode"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/acp/",
+    "text": "ACP server (agy acp)"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/statusline/",
+    "text": "Status line customization"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/title/",
+    "text": "Terminal title customization"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/vim-editor-mode/",
+    "text": "Vim editor mode"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/agent-side-panel/",
+    "text": "Agent side panel"
+  },
+  {
+    "href": "https://antigravity.google/docs/agent/",
+    "text": "Agent overview"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/review-changes-editor/",
+    "text": "Review changes in the editor"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/tab/",
+    "text": "Tab completion"
+  },
+  {
+    "href": "https://antigravity.google/docs/tools/",
+    "text": "Task groups"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/workflows/",
+    "text": "IDE workflows"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/reference/",
+    "text": "CLI reference"
+  },
+  {
+    "href": "https://antigravity.google/docs/plan/",
+    "text": "Planning/plan"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/grill-me/",
+    "text": "Design interview/grill-me"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/goal/",
+    "text": "Goals/goal"
+  },
+  {
+    "href": "https://antigravity.google/docs/boost/",
+    "text": "Deep reasoning/boost"
+  },
+  {
+    "href": "https://antigravity.google/docs/swarm/",
+    "text": "Swarms/swarm"
+  },
+  {
+    "href": "https://antigravity.google/docs/teamwork/",
+    "text": "Agent teams/teamwork"
+  },
+  {
+    "href": "https://antigravity.google/docs/dynamic-workflows/",
+    "text": "Dynamic workflows/run-workflow"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/agy-customizations/",
+    "text": "/agy-customizations"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/antigravity-guide/",
+    "text": "/antigravity-guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/browser/",
+    "text": "/browser"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/btw/",
+    "text": "/btw"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/compact/",
+    "text": "/compact"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/learn/",
+    "text": "/learn"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/schedule/",
+    "text": "/schedule"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/automation/",
+    "text": "/automation"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/generative-ui/",
+    "text": "/generative_ui"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/mcp-app-development/",
+    "text": "/mcp-app-development"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/agents/",
+    "text": "/agents"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/changelog/",
+    "text": "/changelog"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/codesearch/",
+    "text": "/codesearch"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/context/",
+    "text": "/context"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/credits/",
+    "text": "/credits"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/diff/",
+    "text": "/diff"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/effort/",
+    "text": "/effort"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/permissions/",
+    "text": "/permissions"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/resume/",
+    "text": "/resume"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/statusline/",
+    "text": "/statusline"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/title/",
+    "text": "/title"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/usage/",
+    "text": "/usage"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/commands/voice/",
+    "text": "/voice"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/prompting/",
+    "text": "Prompting and instructions"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/context-and-tokens/",
+    "text": "Context windows and tokens"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/how-agents-work/",
+    "text": "How AI agents work"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/verification-and-guardrails/",
+    "text": "Verification and guardrails"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/choosing-a-surface/",
+    "text": "Choosing a surface"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/extending-antigravity/",
+    "text": "Extending Antigravity"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/choosing-an-agent-pattern/",
+    "text": "Choosing an agent pattern"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/working-remotely/",
+    "text": "Working remotely"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/permissions-and-unattended-runs/",
+    "text": "Permissions and unattended runs"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/build-3d-browser-world/",
+    "text": "Playable 3D browser world"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game/",
+    "text": "Live bouncing-ball odds game"
+  },
+  {
+    "href": "https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio/",
+    "text": "3D pop-out poster studio"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/quickstart/",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/authentication/",
+    "text": "Authentication"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/models/",
+    "text": "Models and configuration"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/local-models/",
+    "text": "Local models"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/personas/",
+    "text": "Personas and instructions"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/streaming/",
+    "text": "Streaming and multimodal"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/structured-output/",
+    "text": "Structured output"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/sessions/",
+    "text": "Sessions and context"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/tools/",
+    "text": "Tools and skills"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/mcp/",
+    "text": "MCP"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/subagents/",
+    "text": "Subagents"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/workflows/",
+    "text": "Workflows"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/lifecycle/",
+    "text": "Lifecycle hooks and triggers"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/policies/",
+    "text": "Policies and sandboxing"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/observability/",
+    "text": "Observability, evals, and errors"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/reference/",
+    "text": "API reference"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/examples/",
+    "text": "Examples"
+  },
+  {
+    "href": "https://antigravity.google/docs/getting-started.md",
+    "text": "View Markdown"
+  },
+  {
+    "href": "https://antigravity.google/download",
+    "text": "antigravity.google/download"
+  },
+  {
+    "href": "https://antigravity.google/docs/changelog?tab=hub",
+    "text": "v2.40.0"
+  },
+  {
+    "href": "https://antigravity.google/docs/remote-agents",
+    "text": "Remote Agents guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/remote-control",
+    "text": "Remote Control"
+  },
+  {
+    "href": "https://antigravity.google/docs/settings",
+    "text": "interface layout"
+  },
+  {
+    "href": "https://antigravity.google/docs/marketplace",
+    "text": "Marketplace"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/claude-code",
+    "text": "Claude Code"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/codex",
+    "text": "Codex"
+  },
+  {
+    "href": "https://antigravity.google/docs/migration/cursor",
+    "text": "Cursor"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/gcli-migration",
+    "text": "Gemini CLI"
+  },
+  {
+    "href": "https://antigravity.google/docs/install",
+    "text": "sign-in"
+  },
+  {
+    "href": "https://antigravity.google/docs/workspace",
+    "text": "Google Workspace accounts"
+  },
+  {
+    "href": "https://antigravity.google/docs/install?tab=cli",
+    "text": "Authenticate guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/enterprise",
+    "text": "Enterprise guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/vscode",
+    "text": "VS Code extension guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/jetbrains",
+    "text": "IntelliJ-based IDEs guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/android-studio",
+    "text": "Android Studio guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/visual-studio",
+    "text": "Visual Studio guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/zed",
+    "text": "Zed guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/xcode",
+    "text": "Xcode guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions/eclipse",
+    "text": "Eclipse guide"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/authentication",
+    "text": "SDK authentication"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/local-models",
+    "text": "Local models"
+  },
+  {
+    "href": "https://antigravity.google.com/remote?q=Write%20a%20simple%20python%20script%20to%20fetch%20web%20page%20text",
+    "text": "Open in Web"
+  },
+  {
+    "href": "https://antigravity.google/docs/cli/modes",
+    "text": "execution modes"
+  },
+  {
+    "href": "https://antigravity.google/docs/skills",
+    "text": "customizations"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/quickstart",
+    "text": "SDK quickstart"
+  },
+  {
+    "href": "https://antigravity.google/docs/search",
+    "text": "Search and command palette"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/goal",
+    "text": "/goal"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/grill-me",
+    "text": "/grill-me"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/schedule",
+    "text": "/schedule"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/browser",
+    "text": "/browser"
+  },
+  {
+    "href": "https://antigravity.google/docs/browser",
+    "text": "browser subagent"
+  },
+  {
+    "href": "https://antigravity.google/docs/plugins",
+    "text": "/plugin"
+  },
+  {
+    "href": "https://antigravity.google/docs/commands/automation",
+    "text": "/automation"
+  },
+  {
+    "href": "https://antigravity.google/docs/swarm",
+    "text": "/swarm"
+  },
+  {
+    "href": "https://antigravity.google/docs/ide/extensions",
+    "text": "Authentication and licensing"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/models",
+    "text": "models and configuration"
+  },
+  {
+    "href": "https://antigravity.google/docs/sdk/reference",
+    "text": "API reference"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/",
+    "text": "All 21 use cases\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/frontend/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/fullstack/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/legacy-migrations/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/automated-testing/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/data-pipelines/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/use-cases/enterprise/",
+    "text": "View use case\n→"
+  },
+  {
+    "href": "https://antigravity.google/privacy/",
+    "text": "Privacy"
+  },
+  {
+    "href": "https://antigravity.google/terms/",
+    "text": "Terms"
+  }
+]
