@@ -1,8 +1,8 @@
 {
  "slug": "hermes",
  "start": "https://hermesagent.com/docs/getting-started/installation",
- "scraped": "2026-12-11T06:07:45.008Z",
- "pages_key": "57ef18a56937c017",
+ "scraped": "2026-12-13T15:24:40.670Z",
+ "pages_key": "e29c3d29b5e3d908",
  "tabs": [
   {
    "title": "Hermes Agent",
@@ -588,10 +588,6 @@
              "href": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items"
             },
             {
-             "title": "Google Workspace",
-             "href": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-google-workspace"
-            },
-            {
              "title": "Maps",
              "href": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-maps"
             },
@@ -1169,6 +1165,10 @@
              "href": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire"
             },
             {
+             "title": "Google Workspace",
+             "href": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace"
+            },
+            {
              "title": "Here Now",
              "href": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-here-now"
             },
@@ -1723,6 +1723,10 @@
       {
        "title": "TUI & Desktop from Worktrees",
        "href": "https://hermesagent.com/docs/developer-guide/worktree-ui-dev"
+      },
+      {
+       "title": "Desktop Rig: Before/After Screenshots and Live Tests",
+       "href": "https://hermesagent.com/docs/developer-guide/desktop-rig"
       },
       {
        "title": "Architecture",

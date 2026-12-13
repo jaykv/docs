@@ -1,12 +1,17 @@
 {
  "files": {
-  "https://antigravity.google/assets/image/blog/android-studio-extension-marketplace.png": {
-   "file": "_media/7d68af6e1060fc0ab2fa.png",
-   "bytes": 398572,
+  "https://antigravity.google/assets/image/blog/android-studio-extension-marketplace.png?v=22f845fd": {
+   "file": "_media/618edc9aec0a9cf4aaed.png",
+   "bytes": 125745,
    "type": "image/png"
   },
   "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png": {
    "file": "_media/a2453ece7e78f85a0228.png",
+   "bytes": 746281,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png?v=f6fde823": {
+   "file": "_media/0f8d16d40de1fab14644.png",
    "bytes": 746281,
    "type": "image/png"
   },
@@ -35,8 +40,18 @@
    "bytes": 718471,
    "type": "image/png"
   },
+  "https://antigravity.google/assets/image/blog/visual-studio-extension-marketplace.png?v=df21f46c": {
+   "file": "_media/e5da4182d3811566b4ed.png",
+   "bytes": 227686,
+   "type": "image/png"
+  },
   "https://antigravity.google/assets/image/blog/vscode-extension-marketplace.png": {
    "file": "_media/9f5a87bd20abd94d59da.png",
+   "bytes": 686576,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/vscode-extension-marketplace.png?v=1c2434db": {
+   "file": "_media/5d7b0a65f6dbfa8ee2ce.png",
    "bytes": 686576,
    "type": "image/png"
   },
@@ -45,8 +60,18 @@
    "bytes": 816531,
    "type": "image/png"
   },
+  "https://antigravity.google/assets/image/blog/xcode-extension-marketplace.png?v=6b889a1b": {
+   "file": "_media/460505edab1f8b5270a0.png",
+   "bytes": 660720,
+   "type": "image/png"
+  },
   "https://antigravity.google/assets/image/blog/zed-extension-marketplace.png": {
    "file": "_media/dc0bef9980c3d586453f.png",
+   "bytes": 830214,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/blog/zed-extension-marketplace.png?v=e61d6346": {
+   "file": "_media/297a412d461fbe0af574.png",
    "bytes": 830214,
    "type": "image/png"
   },
@@ -435,53 +460,53 @@
    "bytes": 178862,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png": {
-   "file": "_media/220deb839a636659c833.png",
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png?v=41ffc0be": {
+   "file": "_media/c7c39f0f24a27b5923f9.png",
    "bytes": 347855,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png": {
-   "file": "_media/8729fddd2513eb3ca2a0.png",
-   "bytes": 462245,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e2db9eff": {
+   "file": "_media/e12a3643af18df093240.png",
+   "bytes": 141990,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-side-panel.png": {
-   "file": "_media/90f495e06a5e36962164.png",
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-side-panel.png?v=a2f33eb0": {
+   "file": "_media/4c537791789f38a23f21.png",
    "bytes": 228544,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-swarm-board.png": {
-   "file": "_media/19cabff831390b1be8ae.png",
-   "bytes": 678353,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-swarm-board.png?v=d43361ae": {
+   "file": "_media/c912ac42b424a484b3a5.png",
+   "bytes": 220311,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-interactive-session.png": {
-   "file": "_media/55ddbe1e50ac5c5e94df.png",
-   "bytes": 556925,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-interactive-session.png?v=8a0e25b6": {
+   "file": "_media/574a1d1c372193902293.png",
+   "bytes": 222566,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-swarm-board.png": {
-   "file": "_media/90f3a6a9849eccaa53da.png",
-   "bytes": 572044,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-swarm-board.png?v=de1690c0": {
+   "file": "_media/58e276bc0b8846a2cfd5.png",
+   "bytes": 197807,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-agent-panel.png": {
-   "file": "_media/50eb3cc39e78edd7442e.png",
-   "bytes": 547828,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-agent-panel.png?v=a84e24f4": {
+   "file": "_media/411191e07656ae402907.png",
+   "bytes": 199476,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png": {
-   "file": "_media/2c438094a581803cd544.png",
-   "bytes": 509557,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png?v=a62e4ca3": {
+   "file": "_media/2f2f15585ab03f5582b4.png",
+   "bytes": 173393,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-inline-diff.png": {
-   "file": "_media/e171df3d2cd9b7a7f5be.png",
-   "bytes": 653029,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-inline-diff.png?v=68019cbe": {
+   "file": "_media/5d995b493b27a883b6fc.png",
+   "bytes": 233407,
    "type": "image/png"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.png": {
-   "file": "_media/85aef957356d40b40c48.png",
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.png?v=20bef171": {
+   "file": "_media/f2190a87b7937323f9e5.png",
    "bytes": 53560,
    "type": "image/png"
   },
@@ -490,8 +515,8 @@
    "bytes": 18888,
    "type": "image/webp"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.png": {
-   "file": "_media/7843aaff8e15f783fe4b.png",
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.png?v=a39ca907": {
+   "file": "_media/8b216e5b5a639bc5d928.png",
    "bytes": 61766,
    "type": "image/png"
   },
@@ -500,8 +525,8 @@
    "bytes": 19790,
    "type": "image/webp"
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png": {
-   "file": "_media/5aeb5c5b82ad85409675.png",
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png?v=5979116c": {
+   "file": "_media/e9fb826203afbfdfe8d0.png",
    "bytes": 205030,
    "type": "image/png"
   },

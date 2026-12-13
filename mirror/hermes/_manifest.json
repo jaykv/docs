@@ -3,10 +3,12 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-13T01:11:26+00:00",
-  "content_hash": "5ccacb8cc3f9edb8528fe599074968f7ee4f5b3e3f561eac2dc368d65597e4c1",
+  "updated": "2026-12-13T15:23:21+00:00",
+  "content_hash": "c707efb87275913a8ba46ece25e0c9b7958b166a8cd70c6567f498a93a40c8dc",
   "pages": 440,
-  "failed": [],
+  "failed": [
+    "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video"
+  ],
   "files": [
     {
       "path": "getting-started/installation.md",
@@ -258,7 +260,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "ed7358732aae35f4993de11f722c55021e41902dd913bf131d1bf7e575f193ef"
+      "sha256": "868795ece402d96df4d7e599553351a56082dff0824e652280d4f6a2de33e0fb"
     },
     {
       "path": "user-guide/egress.md",
@@ -342,7 +344,7 @@
       "source": "https://hermesagent.com/docs/user-guide/multi-connection-desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "6f1c445245ba5a7ce1be6714a0860e0846af3af3d7210a2bae06cbdedb314490"
+      "sha256": "3f8b71eb5876dfb52bd1583fd204d2fc7fbd8055f115b7e7ad7a78eda905c431"
     },
     {
       "path": "user-guide/multi-profile-gateways.md",
@@ -618,7 +620,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/plugins",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "ea8a66bf77b83af1744e1724c9c2c28f575507fb0094d7827a46965ed3c7eb84"
+      "sha256": "4e9afdb5f18203aa9322f28af050f2898f4c252b53bdf06280a00f9b785a469a"
     },
     {
       "path": "user-guide/features/built-in-plugins.md",
@@ -714,7 +716,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/execution-on-this-computer",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "6b88a3b6f848e4aa471afb684d3754dfc46b88e405307262098e682cd578c69b"
+      "sha256": "a79fcbe878c78bd6f08bc1a32bb31ed547c79c015f0b5cd65f5bd79f6721f36b"
     },
     {
       "path": "user-guide/features/extending-the-dashboard.md",
@@ -1062,7 +1064,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/voice-mode",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "ade84b66b2870c8cf211dae78f5ce7b5ee1bafa09bbeafed3b46f72f638c119d"
+      "sha256": "16e30f35391fe041631ba9656851e7eb7a17e8f953e975894a1e90c8bbeb0f14"
     },
     {
       "path": "user-guide/features/browser.md",
@@ -2421,6 +2423,18 @@
       "sha256": "291f64d36eba06b5d55b44149b0b28c4d813b2e1814ff09957698ad68345468b"
     },
     {
+      "path": "developer-guide/desktop-rig.md",
+      "title": "Desktop Rig: Before/After Screenshots and Live Tests",
+      "url": "https://hermesagent.com/docs/developer-guide/desktop-rig",
+      "section": [
+        "Developer Guide"
+      ],
+      "source": "https://hermesagent.com/docs/developer-guide/desktop-rig",
+      "converted_from_html": true,
+      "converter": 7,
+      "sha256": "138c9ace17a8bdb63793a6d52c9ba791bc36ed1335542d8a64d069f8d7b7d3f8"
+    },
+    {
       "path": "developer-guide/egress-internals.md",
       "title": "Egress proxy internals",
       "url": "https://hermesagent.com/docs/developer-guide/egress-internals",
@@ -2586,7 +2600,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/model-provider-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "10a36c4bd377ada0221bb5d1b0793d9e84fa3b724cdde82cc06d3569a1586987"
+      "sha256": "9b0d926a191e47485647c456614ce60c9be74048181a8ad03d90fa6729e8232d"
     },
     {
       "path": "developer-guide/multiplexing-gateway.md",
@@ -3042,7 +3056,7 @@
       "source": "https://hermesagent.com/docs/reference/package-management",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "f4d81acfcfa04d5e3a5bc55e96bfcfee480e37f68a3c53ff22e78bb257a84aba"
+      "sha256": "c0283e5a3b985a9553cb6d0e9325cee947d694f89730735f5c2dabefad361a9a"
     },
     {
       "path": "user-stories.md",
@@ -3947,22 +3961,6 @@
       "converted_from_html": true,
       "converter": 7,
       "sha256": "4ca41a8b679af62cbdc73758ed46d587dab2f6659aefa532e5c30f88ae0e21fc"
-    },
-    {
-      "path": "user-guide/skills/optional/creative/creative-ai-presenter-video.md",
-      "title": "Ai Presenter Video",
-      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
-      "section": [
-        "Hermes Agent",
-        "Features",
-        "Skills",
-        "Optional",
-        "creative"
-      ],
-      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
-      "converted_from_html": true,
-      "converter": 7,
-      "sha256": "934af9d9c7da80157062278eddbd4a6c74461fff4dad5d5d10a9841e0e4105dd"
     },
     {
       "path": "user-guide/skills/optional/creative/creative-anatomy.md",

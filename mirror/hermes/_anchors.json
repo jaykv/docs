@@ -2641,6 +2641,53 @@
 ],
 "sha256": "291f64d36eba06b5d55b44149b0b28c4d813b2e1814ff09957698ad68345468b"
 },
+"developer-guide/desktop-rig.md": {
+"anchors": [
+[
+"Desktop Rig Copy Anchor Link",
+[
+"desktop-rig"
+]
+],
+[
+"What one run is Copy Anchor Link",
+[
+"what-one-run-is"
+]
+],
+[
+"Commands Copy Anchor Link",
+[
+"commands"
+]
+],
+[
+"Scenarios Copy Anchor Link",
+[
+"scenarios"
+]
+],
+[
+"Caches and where things live Copy Anchor Link",
+[
+"caches-and-where-things-live"
+]
+],
+[
+"Teardown guarantees Copy Anchor Link",
+[
+"teardown-guarantees"
+]
+],
+[
+"Not covered Copy Anchor Link",
+[
+"not-covered"
+]
+]
+],
+"sha256": "138c9ace17a8bdb63793a6d52c9ba791bc36ed1335542d8a64d069f8d7b7d3f8"
+},
 "developer-guide/egress-internals.md": {
 "anchors": [
 [
@@ -4297,7 +4344,7 @@
 ]
 ]
 ],
-"sha256": "10a36c4bd377ada0221bb5d1b0793d9e84fa3b724cdde82cc06d3569a1586987"
+"sha256": "9b0d926a191e47485647c456614ce60c9be74048181a8ad03d90fa6729e8232d"
 },
 "developer-guide/multiplexing-gateway.md": {
 "anchors": [
@@ -15774,7 +15821,7 @@
 ]
 ]
 ],
-"sha256": "f4d81acfcfa04d5e3a5bc55e96bfcfee480e37f68a3c53ff22e78bb257a84aba"
+"sha256": "c0283e5a3b985a9553cb6d0e9325cee947d694f89730735f5c2dabefad361a9a"
 },
 "reference/profile-commands.md": {
 "anchors": [
@@ -18246,7 +18293,7 @@
 ]
 ]
 ],
-"sha256": "ed7358732aae35f4993de11f722c55021e41902dd913bf131d1bf7e575f193ef"
+"sha256": "868795ece402d96df4d7e599553351a56082dff0824e652280d4f6a2de33e0fb"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -21577,7 +21624,7 @@
 ]
 ]
 ],
-"sha256": "6b88a3b6f848e4aa471afb684d3754dfc46b88e405307262098e682cd578c69b"
+"sha256": "a79fcbe878c78bd6f08bc1a32bb31ed547c79c015f0b5cd65f5bd79f6721f36b"
 },
 "user-guide/features/extending-the-dashboard.md": {
 "anchors": [
@@ -25172,7 +25219,7 @@
 ]
 ]
 ],
-"sha256": "ea8a66bf77b83af1744e1724c9c2c28f575507fb0094d7827a46965ed3c7eb84"
+"sha256": "4e9afdb5f18203aa9322f28af050f2898f4c252b53bdf06280a00f9b785a469a"
 },
 "user-guide/features/provider-routing.md": {
 "anchors": [
@@ -27069,7 +27116,7 @@
 ]
 ]
 ],
-"sha256": "ade84b66b2870c8cf211dae78f5ce7b5ee1bafa09bbeafed3b46f72f638c119d"
+"sha256": "16e30f35391fe041631ba9656851e7eb7a17e8f953e975894a1e90c8bbeb0f14"
 },
 "user-guide/features/wake-word.md": {
 "anchors": [
@@ -33264,6 +33311,12 @@
 ]
 ],
 [
+"Seeing which machine is behind Copy Anchor Link",
+[
+"seeing-which-machine-is-behind"
+]
+],
+[
 "Updating every instance at once Copy Anchor Link",
 [
 "updating-every-instance-at-once"
@@ -33288,7 +33341,7 @@
 ]
 ]
 ],
-"sha256": "6f1c445245ba5a7ce1be6714a0860e0846af3af3d7210a2bae06cbdedb314490"
+"sha256": "3f8b71eb5876dfb52bd1583fd204d2fc7fbd8055f115b7e7ad7a78eda905c431"
 },
 "user-guide/multi-profile-gateways.md": {
 "anchors": [
@@ -42101,77 +42154,6 @@
 ]
 ],
 "sha256": "4ca41a8b679af62cbdc73758ed46d587dab2f6659aefa532e5c30f88ae0e21fc"
-},
-"user-guide/skills/optional/creative/creative-ai-presenter-video.md": {
-"anchors": [
-[
-"Ai Presenter Video Copy Anchor Link",
-[
-"ai-presenter-video"
-]
-],
-[
-"Skill metadata Copy Anchor Link",
-[
-"skill-metadata"
-]
-],
-[
-"Reference: full SKILL.md Copy Anchor Link",
-[
-"reference-full-skillmd"
-]
-],
-[
-"AI Presenter Video Copy Anchor Link",
-[
-"ai-presenter-video-1"
-]
-],
-[
-"Hermes adaptations (read first) Copy Anchor Link",
-[
-"hermes-adaptations-read-first"
-]
-],
-[
-"Workflow Copy Anchor Link",
-[
-"workflow"
-]
-],
-[
-"Operating rules (non-negotiable) Copy Anchor Link",
-[
-"operating-rules-non-negotiable"
-]
-],
-[
-"Defaults for minimal input Copy Anchor Link",
-[
-"defaults-for-minimal-input"
-]
-],
-[
-"Reference routing Copy Anchor Link",
-[
-"reference-routing"
-]
-],
-[
-"Pitfalls Copy Anchor Link",
-[
-"pitfalls"
-]
-],
-[
-"Verification Copy Anchor Link",
-[
-"verification"
-]
-]
-],
-"sha256": "934af9d9c7da80157062278eddbd4a6c74461fff4dad5d5d10a9841e0e4105dd"
 },
 "user-guide/skills/optional/creative/creative-anatomy.md": {
 "anchors": [

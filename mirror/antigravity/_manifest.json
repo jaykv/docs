@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-13T01:10:21+00:00",
-  "content_hash": "29b523dbe37ec0f441712259a0990791ca9c204b2a906acda97d5a11dd233f0b",
+  "updated": "2026-12-13T15:22:13+00:00",
+  "content_hash": "067daadd97151eb1717b2262c9f6b42d6eaba77e5e40d1f0fe03583954bb5d71",
   "pages": 147,
   "failed": [],
   "files": [
@@ -17,7 +17,7 @@
       ],
       "source": "https://antigravity.google/docs/changelog.md",
       "converted_from_html": false,
-      "sha256": "f7cda03050074b7d156607bbcf3136700ac870c726be3555e2232bb8e38b1c7b"
+      "sha256": "c8cf8267362e214906cfaad0400be009ff6339ee742ce21b4c1c7681197ff806"
     },
     {
       "path": "ide/extensions.md",
@@ -28,7 +28,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/extensions.md",
       "converted_from_html": false,
-      "sha256": "b10936571cdb5184fa008532300745fef49d8fe1b88c0aadc743d5e6ceba17e5"
+      "sha256": "054df4cb848f36e8448b11daf9d546f4e736c0c31f25c1fb0564b35587c44d43"
     },
     {
       "path": "getting-started.md",
@@ -39,7 +39,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "14afef28fb997de77598e322913817cee72cf984b5416c75adb334978e369020"
+      "sha256": "d8fbb519f66decac1f03592285c4cd245f99a302340573e7acf0c1ba99c40a7c"
     },
     {
       "path": "overview.md",
@@ -51,7 +51,7 @@
       ],
       "source": "https://antigravity.google/docs/overview.md",
       "converted_from_html": false,
-      "sha256": "59a7d55b32f38565f38ccc57f775459efbc49b85fc8e5f09af98101e5eba1b1a"
+      "sha256": "38ecaf5fc011a9bbf5af991365a2ac51c7c7da782e6bb75075bb335338988493"
     },
     {
       "path": "getting-started--050850.md",
@@ -63,7 +63,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "14afef28fb997de77598e322913817cee72cf984b5416c75adb334978e369020"
+      "sha256": "d8fbb519f66decac1f03592285c4cd245f99a302340573e7acf0c1ba99c40a7c"
     },
     {
       "path": "install.md",
@@ -87,7 +87,7 @@
       ],
       "source": "https://antigravity.google/docs/models.md",
       "converted_from_html": false,
-      "sha256": "f96328bd1534276a0169f8e18da4bf571582c92ed79ff6f074cb6e453d931111"
+      "sha256": "b3d890fcafdd1e72ea1c06337b28edf18e7db93ff2126424883ad7a99ac165b2"
     },
     {
       "path": "build-with-google.md",
@@ -147,7 +147,7 @@
       ],
       "source": "https://antigravity.google/docs/voice-mode.md",
       "converted_from_html": false,
-      "sha256": "f05626279de8399afb79c4b633c8370cac32335238de1f39c158e973cffb21d7"
+      "sha256": "22eae0b1856b7adb319b2c03a60e553075a8d0df733278b49c93e96f9490c20b"
     },
     {
       "path": "browser.md",
@@ -159,7 +159,7 @@
       ],
       "source": "https://antigravity.google/docs/browser.md",
       "converted_from_html": false,
-      "sha256": "3289e20644e522e1bb8b5706dc9131c9d3408759b91d21892f279f8b19a62ee6"
+      "sha256": "c3adce51cda3837a08ae596c39ae3114fac6108ab0dc1fc31d0f6dbb0bfe309c"
     },
     {
       "path": "projects.md",
@@ -387,7 +387,7 @@
       ],
       "source": "https://antigravity.google/docs/hooks.md",
       "converted_from_html": false,
-      "sha256": "80e86c45cb9df88c63f91d8645e11d83aae5dcbc1ad6cfc38e2bd7a416624e37"
+      "sha256": "b0280bdf9f500b4bb337a9daa66b4c85c91cd1ef640b7fd2dd42c034d667e501"
     },
     {
       "path": "sidecars.md",
@@ -399,7 +399,7 @@
       ],
       "source": "https://antigravity.google/docs/sidecars.md",
       "converted_from_html": false,
-      "sha256": "7f1e4c7f52263b94153a6991100864ee70a437ef81f0ad14b79b80f97fb6346a"
+      "sha256": "dc3d905c2b028f0e1b5a384d7f0cb74de32febfe28d583dbde396f32175c05a4"
     },
     {
       "path": "permissions.md",
@@ -495,7 +495,7 @@
       ],
       "source": "https://antigravity.google/docs/commands/automation.md",
       "converted_from_html": false,
-      "sha256": "69647931484a1b3c6ca17d3c92f2225596f266054f2edca7d03e84eb5fbe9e82"
+      "sha256": "bd8808c98dadb023f35c5fa38b7d151a61323e3293eeb659f53f5b5414d12b34"
     },
     {
       "path": "boost.md",
@@ -723,7 +723,7 @@
       ],
       "source": "https://antigravity.google/docs/build-plugins.md",
       "converted_from_html": false,
-      "sha256": "d69c49bdb78534e25aebb90d419397a3c1a5564ede22b070664d9719be033f49"
+      "sha256": "28f828b85d812fb0b9fb7ce48016e2aaad28fa28aca3d2b0dfb2bf898035991e"
     },
     {
       "path": "cli/using.md",
@@ -1611,7 +1611,7 @@
       ],
       "source": "https://antigravity.google/docs/ide/separate-chrome-profile.md",
       "converted_from_html": false,
-      "sha256": "1f0ba536daaf5cb20a820d7d114ba784f38988cb3bea13c3a6b90100011c43c3"
+      "sha256": "66f46fc1e793b20e0c828412df43c208f0c226b36b004d8fa0c50dc10632e564"
     },
     {
       "path": "ide/workflows.md",
