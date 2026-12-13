@@ -49,7 +49,17 @@ IMPORT_RE = re.compile(r"^(import\s.+\sfrom\s.+|import\s+['\"].+['\"];?|export\s
 MDX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}", re.S)
 LIQUID_LINE_RE = re.compile(r"^\s*\{%-?.*-?%\}\s*$")
 VERSION_LINE_RE = re.compile(r"^\*\*(v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)\*\*$")
-VIDEO_LINK_LINE_RE = re.compile(r"^\[([^\]]*)\]\(\s*<?(https?://[^)\s>]+\.(?:mp4|webm|mov|m4v|ogv))>?\s*\)$", re.I)
+VIDEO_LINK_LINE_RE = re.compile(r"^\[([^\]]*)\]\(\s*<?((?:https?://|/)[^)\s>]+\.(?:mp4|webm|mov|m4v|ogv))>?\s*\)$", re.I)
+# Astro pages write `src={`${import.meta.env.BASE_URL}assets/x.png`}`: the docs
+# site's base path, which only the caller knows (see astro_base)
+ASTRO_BASE_RE = re.compile(r"""=\{\s*`\$\{import\.meta\.env\.BASE_URL\}([^`$]*)`\s*\}""")
+
+
+def astro_base(text: str, base_path: str) -> str:
+    """`src={`${import.meta.env.BASE_URL}a.png`}` -> `src="/docs/a.png"`, given the
+    site's base path ("/docs/"). Both the site build and media.py call it."""
+    base = "/" + base_path.strip("/") + "/" if base_path.strip("/") else "/"
+    return ASTRO_BASE_RE.sub(lambda m: '="' + base + m.group(1).lstrip("/") + '"', text)
 AGENT_INDEX_RE = re.compile(r"\A(?:>.*\n)*?>\s*#*\s*Documentation Index.*\n(?:>.*\n)*\s*", re.M)
 
 

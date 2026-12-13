@@ -28,6 +28,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mdx import astro_base  # noqa: E402
+
 import requests
 import yaml
 
@@ -159,7 +162,8 @@ def run_one(slug: str, src: dict, session: requests.Session) -> None:
         if p.suffix.lower() not in (".md", ".mdx", ".markdown") or p.name.startswith("_"):
             continue
         rel = p.relative_to(mdir).as_posix()
-        for r in refs(p.read_text(encoding="utf-8", errors="replace")):
+        text = astro_base(p.read_text(encoding="utf-8", errors="replace"), urlsplit(base).path)
+        for r in refs(text):
             if not re.match(r"^([a-z]+:|/)", r) and (p.parent / r.split("#")[0].split("?")[0]).exists():
                 continue   # the mirror has this file
             u = absolute(r, urls_of.get(rel, ""), base)

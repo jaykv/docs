@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from mdx import convert  # noqa: E402
+from mdx import astro_base, convert  # noqa: E402
 
 CASES = [
     ("<Note>\n  Hi\n</Note>\n", "!!! note\n\n    Hi"),
@@ -32,11 +32,17 @@ CASES = [
      '<video class="hd-video" controls preload="metadata" playsinline src="https://cdn.example.com/v.mp4"></video>\n<p class="hd-video-link"><a href="https://cdn.example.com/v.mp4">Watch it</a></p>'),
     ('<VideoPlayer\n  src="https://cdn.example.com/a.webm"\n  description="Meet it"\n  poster="/images/a.webp"\n  captionsSrc={caps}\n  autoplay={false}\n/>\n',
      '<video class="hd-video" controls preload="metadata" playsinline src="https://cdn.example.com/a.webm" poster="/images/a.webp" title="Meet it"></video>'),
+    ('Before.\n\n[](/docs/img/demo.mp4)\n\nAfter.\n',
+     '<video class="hd-video" controls preload="metadata" playsinline src="/docs/img/demo.mp4"></video>'),
 ]
 
 
 def main() -> int:
     bad = 0
+    got = astro_base('<img src={`${import.meta.env.BASE_URL}assets/a.png`} alt="A" />', "/docs")
+    if got != '<img src="/docs/assets/a.png" alt="A" />':
+        bad += 1
+        print(f"FAIL astro_base: {got}")
     for src, want in CASES:
         got = convert(src)
         if want not in got:

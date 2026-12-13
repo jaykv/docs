@@ -39,7 +39,7 @@ from build import (  # noqa: E402  (shared helpers)
     guess_title, make_rewriter, nav_from_llms, nav_from_tree, norm_url,
     split_front_matter,
 )
-from mdx import convert  # noqa: E402
+from mdx import astro_base, convert  # noqa: E402
 from changelog_site import build_changelogs  # noqa: E402
 
 DOC_EXT = {".md", ".mdx", ".markdown"}
@@ -471,6 +471,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
                 raw = pic_re.sub(lambda m: picture_html(next(it)) or m.group(0), raw)
         if "{{ page." in raw or "{% if page." in raw:
             raw = liquid_page(raw, fm)
+        raw = astro_base(raw, urlsplit(upstream_base or "").path)
         body = convert(raw, title=None)
         if src["type"] == "llms":
             body = make_rewriter(info.get("url", ""), rel, url_map)(body)
