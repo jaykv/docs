@@ -1,5 +1,75 @@
 {
  "files": {
+  "https://cdn.openai.com/devhub/docs/codex/build-plugins/create-plugin-2x-hq.webm": {
+   "file": "_media/de3dc96995b7030b907c.webm",
+   "bytes": 18253154,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/01-what-transfers-hq.mp4": {
+   "file": "_media/4cc9d05d34fcc124d8da.mp4",
+   "bytes": 4327034,
+   "type": "video/mp4"
+  },
+  "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/02-prioritize-workflows-hq.mp4": {
+   "file": "_media/3b233cbf0d49fc92b4d2.mp4",
+   "bytes": 2623021,
+   "type": "video/mp4"
+  },
+  "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/03-migration-walkthrough-hq.mp4": {
+   "file": "_media/795589b21af3259cd2e5.mp4",
+   "bytes": 5580870,
+   "type": "video/mp4"
+  },
+  "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/04-test-and-share-hq.mp4": {
+   "file": "_media/c6d65053c2ff3ac7e7f1.mp4",
+   "bytes": 1189422,
+   "type": "video/mp4"
+  },
+  "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/invoke-plugin-hq.webm": {
+   "file": "_media/e6ef6ba4f2ce4e8427bd.webm",
+   "bytes": 9985051,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/docs/dots/demos/dots-demo-codex-tasks-1080p-v1.webm": {
+   "file": "_media/086845a2e1740642dc1a.webm",
+   "bytes": 1738866,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/docs/dots/demos/dots-demo-mobile-onboarding-1080p-v1.webm": {
+   "file": "_media/2057eafe32b5434bc99b.webm",
+   "bytes": 2054769,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/ask-a-question.webm": {
+   "file": "_media/77412773066cff1262ed.webm",
+   "bytes": 7891905,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/connect-your-data.webm": {
+   "file": "_media/f5089549eda34902c79c.webm",
+   "bytes": 8277777,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/create-a-dashboard.webm": {
+   "file": "_media/34a473afa836131e2bbf.webm",
+   "bytes": 7736258,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/meet-the-data-agent.webm": {
+   "file": "_media/a64a3c005cfdcaff5bdc.webm",
+   "bytes": 8307717,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/share-a-report.webm": {
+   "file": "_media/4ded96b52e1f886acc7f.webm",
+   "bytes": 7090703,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/videos-learn/selectnoonboarding.mp4": {
+   "file": "_media/d26a9aa37af6ba520ad0.mp4",
+   "bytes": 24779057,
+   "type": "video/mp4"
+  },
   "https://developers.openai.com/codex/use-cases/book-swap-flyer-example.webp": {
    "file": "_media/618f644b4a7c3e81137c.webp",
    "bytes": 98516,
@@ -125,6 +195,11 @@
    "bytes": 34890,
    "type": "image/webp"
   },
+  "https://developers.openai.com/images/codex/guides/build-ai-native-engineering-team.png": {
+   "file": "_media/a7169ccfea2b2ac6a928.png",
+   "bytes": 267801,
+   "type": "image/png"
+  },
   "https://developers.openai.com/images/codex/self-managed/direct-light.webp": {
    "file": "_media/db784a26c183255ecb32.webp",
    "bytes": 36120,
@@ -240,11 +315,106 @@
    "bytes": 11810,
    "type": "image/webp"
   },
+  "https://learn.chatgpt.com/_astro/deep-scan-progress-dark.Dn5ccGFf.webp": {
+   "file": "_media/e7fc964497965c1ea796.webp",
+   "bytes": 71582,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/deep-scan-progress.BlxbOwvb.webp": {
+   "file": "_media/522af7d6e66465918677.webp",
+   "bytes": 69076,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/export-findings-formats-dark.D9GdmkJi.webp": {
+   "file": "_media/f008b0ce395cc9fb285f.webp",
+   "bytes": 18754,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/export-findings-formats.tLnnW2sO.webp": {
+   "file": "_media/73acdabd476a43c406f8.webp",
+   "bytes": 18190,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/export-findings-report-dark.DGbDluqs.webp": {
+   "file": "_media/2fe8d2d4c6f1474284ec.webp",
+   "bytes": 114232,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/export-findings-report.CBDMI-NT.webp": {
+   "file": "_media/9f6e352dcc5a227ab8d9.webp",
+   "bytes": 111324,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/finding-attack-path-dark.DtMysES8.webp": {
+   "file": "_media/4e2d6bd8e27af3ffcd80.webp",
+   "bytes": 70130,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/finding-attack-path.CqCzT9ru.webp": {
+   "file": "_media/1592b69ca26e6f2ae6da.webp",
+   "bytes": 66968,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/findings-workspace-dark.DMK43Kic.webp": {
+   "file": "_media/44a0f4d57047061478fb.webp",
+   "bytes": 153428,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/findings-workspace.CBRmmbMI.webp": {
+   "file": "_media/b69dede0fd8968b1c4fd.webp",
+   "bytes": 148616,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/fix-finding-patch-dark.BpIR1TpT.webp": {
+   "file": "_media/363116a4f7505ed1811f.webp",
+   "bytes": 87074,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/fix-finding-patch.D2aYhnhH.webp": {
+   "file": "_media/e5c1a4a1a669fc500ecb.webp",
+   "bytes": 95970,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/scan-overview-dark.C7WLYB0s.webp": {
+   "file": "_media/bffecdda77d3be5b7fdd.webp",
+   "bytes": 90446,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/scan-overview.yP-kWp8o.webp": {
+   "file": "_media/95b63c8f30fca7bf5463.webp",
+   "bytes": 87036,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/scan-setup-dark.DCLYP8U7.webp": {
+   "file": "_media/9d3224d601b0706a22b0.webp",
+   "bytes": 142338,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/_astro/scan-setup.DU01oB7G.webp": {
+   "file": "_media/821d3301ac4b2c0aa9fe.webp",
+   "bytes": 139158,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/images/learn/data-science-video-series/01-meet-data-agent.webp": {
+   "file": "_media/18d896e66c8f1305e461.webp",
+   "bytes": 64040,
+   "type": "image/webp"
+  },
+  "https://learn.chatgpt.com/images/learn/data-science-video-series/02-connect-team-data.webp": {
+   "file": "_media/6c3ba9776b92580c2ce3.webp",
+   "bytes": 68242,
+   "type": "image/webp"
+  },
   "https://player.vimeo.com/api/player.js": {
    "file": "_media/0ddeb186126302dc83da.js",
    "bytes": 24420,
    "type": "application/javascript"
   }
  },
- "failed": {}
+ "failed": {
+  "https://cdn.openai.com/devhub/superapp-video-v1.mp4": {
+   "error": "too big (70 MB)",
+   "at": "2026-12-13T15:39:44+00:00"
+  }
+ }
 }

@@ -38589,10 +38589,6 @@
 ],
 "sha256": "b9c548656c772a9b7e5fc19c30cc5a7485f3342d702904bb7c55f291bbde840c"
 },
-"user-guide/skills/bundled/productivity/productivity-google-workspace.md": {
-"anchors": [],
-"sha256": "4220cad6cfd0fe0503882886a883ec9052981c6e38a81b7e88e86c5616d72856"
-},
 "user-guide/skills/bundled/productivity/productivity-maps.md": {
 "anchors": [
 [
@@ -42154,6 +42150,77 @@
 ]
 ],
 "sha256": "4ca41a8b679af62cbdc73758ed46d587dab2f6659aefa532e5c30f88ae0e21fc"
+},
+"user-guide/skills/optional/creative/creative-ai-presenter-video.md": {
+"anchors": [
+[
+"Ai Presenter Video Copy Anchor Link",
+[
+"ai-presenter-video"
+]
+],
+[
+"Skill metadata Copy Anchor Link",
+[
+"skill-metadata"
+]
+],
+[
+"Reference: full SKILL.md Copy Anchor Link",
+[
+"reference-full-skillmd"
+]
+],
+[
+"AI Presenter Video Copy Anchor Link",
+[
+"ai-presenter-video-1"
+]
+],
+[
+"Hermes adaptations (read first) Copy Anchor Link",
+[
+"hermes-adaptations-read-first"
+]
+],
+[
+"Workflow Copy Anchor Link",
+[
+"workflow"
+]
+],
+[
+"Operating rules (non-negotiable) Copy Anchor Link",
+[
+"operating-rules-non-negotiable"
+]
+],
+[
+"Defaults for minimal input Copy Anchor Link",
+[
+"defaults-for-minimal-input"
+]
+],
+[
+"Reference routing Copy Anchor Link",
+[
+"reference-routing"
+]
+],
+[
+"Pitfalls Copy Anchor Link",
+[
+"pitfalls"
+]
+],
+[
+"Verification Copy Anchor Link",
+[
+"verification"
+]
+]
+],
+"sha256": "934af9d9c7da80157062278eddbd4a6c74461fff4dad5d5d10a9841e0e4105dd"
 },
 "user-guide/skills/optional/creative/creative-anatomy.md": {
 "anchors": [
@@ -53582,6 +53649,161 @@
 ]
 ],
 "sha256": "bf79fd857d5ceea30f0702124c20d8a99837d9a56ab351e81ba0150ff55de26a"
+},
+"user-guide/skills/optional/productivity/productivity-google-workspace.md": {
+"anchors": [
+[
+"Google Workspace Copy Anchor Link",
+[
+"google-workspace"
+]
+],
+[
+"Skill metadata Copy Anchor Link",
+[
+"skill-metadata"
+]
+],
+[
+"Reference: full SKILL.md Copy Anchor Link",
+[
+"reference-full-skillmd"
+]
+],
+[
+"Google Workspace Copy Anchor Link",
+[
+"google-workspace-1"
+]
+],
+[
+"References Copy Anchor Link",
+[
+"references"
+]
+],
+[
+"Scripts Copy Anchor Link",
+[
+"scripts"
+]
+],
+[
+"First-Time Setup Copy Anchor Link",
+[
+"first-time-setup"
+]
+],
+[
+"Step 0: Check if already set up Copy Anchor Link",
+[
+"step-0-check-if-already-set-up"
+]
+],
+[
+"Step 1: Triage \u2014 ask the user what they need Copy Anchor Link",
+[
+"step-1-triage--ask-the-user-what-they-need"
+]
+],
+[
+"Step 2: Create OAuth credentials (one-time, ~5 minutes) Copy Anchor Link",
+[
+"step-2-create-oauth-credentials-one-time-5-minutes"
+]
+],
+[
+"Step 3: Get authorization URL Copy Anchor Link",
+[
+"step-3-get-authorization-url"
+]
+],
+[
+"Step 4: Exchange the code Copy Anchor Link",
+[
+"step-4-exchange-the-code"
+]
+],
+[
+"Step 5: Verify Copy Anchor Link",
+[
+"step-5-verify"
+]
+],
+[
+"Notes Copy Anchor Link",
+[
+"notes"
+]
+],
+[
+"Usage Copy Anchor Link",
+[
+"usage"
+]
+],
+[
+"Gmail Copy Anchor Link",
+[
+"gmail"
+]
+],
+[
+"Calendar Copy Anchor Link",
+[
+"calendar"
+]
+],
+[
+"Drive Copy Anchor Link",
+[
+"drive"
+]
+],
+[
+"Contacts Copy Anchor Link",
+[
+"contacts"
+]
+],
+[
+"Sheets Copy Anchor Link",
+[
+"sheets"
+]
+],
+[
+"Docs Copy Anchor Link",
+[
+"docs"
+]
+],
+[
+"Output Format Copy Anchor Link",
+[
+"output-format"
+]
+],
+[
+"Rules Copy Anchor Link",
+[
+"rules"
+]
+],
+[
+"Troubleshooting Copy Anchor Link",
+[
+"troubleshooting"
+]
+],
+[
+"Revoking Access Copy Anchor Link",
+[
+"revoking-access"
+]
+]
+],
+"sha256": "0961f3d7af26680daaa7a622b417f76672de8f877d87c21a294128db96113505"
 },
 "user-guide/skills/optional/productivity/productivity-here-now.md": {
 "anchors": [

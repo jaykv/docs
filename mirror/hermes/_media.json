@@ -80,6 +80,11 @@
    "bytes": 1242,
    "type": "image/svg+xml"
   },
+  "https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator-demo.mp4": {
+   "file": "_media/b8135c65d036e74482eb.mp4",
+   "bytes": 19584,
+   "type": "video/mp4"
+  },
   "https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator.png": {
    "file": "_media/0a08096f4fa5d621a1f3.png",
    "bytes": 30743,

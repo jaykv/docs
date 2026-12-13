@@ -28,5 +28,79 @@
    "| Key | Type / Values | Details |\n|---|---|---|\n| `--cd, -C` | `DIR` | Working directory used for profile resolution and command execution. Requires `--permission-profile`. |\n| `--config, -c` | `key=value` | Configuration overrides applied before launching the sandbox (repeatable). |\n| `--include-managed-config` | `boolean` | Include managed requirements while resolving an explicit permissions profile. Requires `--permission-profile`. |\n| `--permission-profile, -P` | `NAME` | Apply a named permissions profile from the active configuration stack. |\n| `--profile, -p` | `NAME` | Layer `$CODEX_HOME/NAME.config.toml` on top of the base user config. |\n| `COMMAND...` | `var-args` | Command to execute with bubblewrap filesystem isolation and seccomp filtering. Provide the executable after `--`. |",
    "| Key | Type / Values | Details |\n|---|---|---|\n| `--cd, -C` | `DIR` | Working directory used for profile resolution and command execution. Requires `--permission-profile`. |\n| `--config, -c` | `key=value` | Configuration overrides applied before launching the sandbox (repeatable). |\n| `--include-managed-config` | `boolean` | Include managed requirements while resolving an explicit permissions profile. Requires `--permission-profile`. |\n| `--permission-profile, -P` | `NAME` | Apply a named permissions profile from the active configuration stack. |\n| `--profile, -p` | `NAME` | Layer `$CODEX_HOME/NAME.config.toml` on top of the base user config. |\n| `COMMAND...` | `var-args` | Command to execute under the native Windows sandbox. Provide the executable after `--`. |"
   ]
+ },
+ "security/plugin.md": {
+  "images": [
+   {
+    "alt": "Native Codex Security workbench showing the new scan setup before a repository scan starts",
+    "dark": "https://learn.chatgpt.com/_astro/scan-overview-dark.C7WLYB0s.webp",
+    "light": "https://learn.chatgpt.com/_astro/scan-overview.yP-kWp8o.webp"
+   },
+   {
+    "alt": "Native Codex Security scan setup with additional context enabled and example attack vectors, focus areas, and security guidance",
+    "dark": "https://learn.chatgpt.com/_astro/scan-setup-dark.DCLYP8U7.webp",
+    "light": "https://learn.chatgpt.com/_astro/scan-setup.DU01oB7G.webp"
+   },
+   {
+    "alt": "Completed Codex Security scan showing findings in the native workbench",
+    "dark": "https://learn.chatgpt.com/_astro/findings-workspace-dark.DMK43Kic.webp",
+    "light": "https://learn.chatgpt.com/_astro/findings-workspace.CBRmmbMI.webp"
+   }
+  ]
+ },
+ "security/plugin/deep-scans.md": {
+  "images": [
+   {
+    "alt": "Native Codex Security workbench showing a deep scan and its active review phase",
+    "dark": "https://learn.chatgpt.com/_astro/deep-scan-progress-dark.Dn5ccGFf.webp",
+    "light": "https://learn.chatgpt.com/_astro/deep-scan-progress.BlxbOwvb.webp"
+   }
+  ]
+ },
+ "security/plugin/export-findings.md": {
+  "images": [
+   {
+    "alt": "Completed Codex Security scan showing coverage, findings, manifest, Markdown, and SARIF artifacts",
+    "dark": "https://learn.chatgpt.com/_astro/export-findings-formats-dark.D9GdmkJi.webp",
+    "light": "https://learn.chatgpt.com/_astro/export-findings-formats.tLnnW2sO.webp"
+   },
+   {
+    "alt": "Example generated security report showing the scan scope, threat model, and validated findings",
+    "dark": "https://learn.chatgpt.com/_astro/export-findings-report-dark.DGbDluqs.webp",
+    "light": "https://learn.chatgpt.com/_astro/export-findings-report.CBDMI-NT.webp"
+   }
+  ]
+ },
+ "security/plugin/fix-findings.md": {
+  "images": [
+   {
+    "alt": "Native Codex Security workbench showing the generated patch for an accepted finding",
+    "dark": "https://learn.chatgpt.com/_astro/fix-finding-patch-dark.BpIR1TpT.webp",
+    "light": "https://learn.chatgpt.com/_astro/fix-finding-patch.D2aYhnhH.webp"
+   }
+  ]
+ },
+ "security/plugin/scans.md": {
+  "images": [
+   {
+    "alt": "Codex Security finding showing its severity, validation status, root cause, and attack path",
+    "dark": "https://learn.chatgpt.com/_astro/finding-attack-path-dark.DtMysES8.webp",
+    "light": "https://learn.chatgpt.com/_astro/finding-attack-path.CqCzT9ru.webp"
+   }
+  ]
+ },
+ "security/plugin/workbench.md": {
+  "images": [
+   {
+    "alt": "Codex Security workbench showing the setup for a new repository scan",
+    "dark": "https://learn.chatgpt.com/_astro/scan-overview-dark.C7WLYB0s.webp",
+    "light": "https://learn.chatgpt.com/_astro/scan-overview.yP-kWp8o.webp"
+   },
+   {
+    "alt": "Completed Codex Security scan showing findings, scan coverage, and report artifacts",
+    "dark": "https://learn.chatgpt.com/_astro/findings-workspace-dark.DMK43Kic.webp",
+    "light": "https://learn.chatgpt.com/_astro/findings-workspace.CBRmmbMI.webp"
+   }
+  ]
  }
 }

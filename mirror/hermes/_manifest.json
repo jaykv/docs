@@ -3,12 +3,10 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-13T15:23:21+00:00",
-  "content_hash": "c707efb87275913a8ba46ece25e0c9b7958b166a8cd70c6567f498a93a40c8dc",
-  "pages": 440,
-  "failed": [
-    "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video"
-  ],
+  "updated": "2026-12-13T15:38:52+00:00",
+  "content_hash": "e4bc243ea04c97bc00aad59e59c764c6656a16326c23892f685136e7f82d0d00",
+  "pages": 441,
+  "failed": [],
   "files": [
     {
       "path": "getting-started/installation.md",
@@ -3451,22 +3449,6 @@
       "sha256": "b9c548656c772a9b7e5fc19c30cc5a7485f3342d702904bb7c55f291bbde840c"
     },
     {
-      "path": "user-guide/skills/bundled/productivity/productivity-google-workspace.md",
-      "title": "Google Workspace",
-      "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-google-workspace",
-      "section": [
-        "Hermes Agent",
-        "Features",
-        "Skills",
-        "Bundled",
-        "productivity"
-      ],
-      "source": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-google-workspace",
-      "converted_from_html": true,
-      "converter": 7,
-      "sha256": "4220cad6cfd0fe0503882886a883ec9052981c6e38a81b7e88e86c5616d72856"
-    },
-    {
       "path": "user-guide/skills/bundled/productivity/productivity-maps.md",
       "title": "Maps",
       "url": "https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-maps",
@@ -3961,6 +3943,22 @@
       "converted_from_html": true,
       "converter": 7,
       "sha256": "4ca41a8b679af62cbdc73758ed46d587dab2f6659aefa532e5c30f88ae0e21fc"
+    },
+    {
+      "path": "user-guide/skills/optional/creative/creative-ai-presenter-video.md",
+      "title": "Ai Presenter Video",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
+      "section": [
+        "Hermes Agent",
+        "Features",
+        "Skills",
+        "Optional",
+        "creative"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video",
+      "converted_from_html": true,
+      "converter": 7,
+      "sha256": "934af9d9c7da80157062278eddbd4a6c74461fff4dad5d5d10a9841e0e4105dd"
     },
     {
       "path": "user-guide/skills/optional/creative/creative-anatomy.md",
@@ -5337,6 +5335,22 @@
       "converted_from_html": true,
       "converter": 7,
       "sha256": "bf79fd857d5ceea30f0702124c20d8a99837d9a56ab351e81ba0150ff55de26a"
+    },
+    {
+      "path": "user-guide/skills/optional/productivity/productivity-google-workspace.md",
+      "title": "Google Workspace",
+      "url": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace",
+      "section": [
+        "Hermes Agent",
+        "Features",
+        "Skills",
+        "Optional",
+        "productivity"
+      ],
+      "source": "https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace",
+      "converted_from_html": true,
+      "converter": 7,
+      "sha256": "0961f3d7af26680daaa7a622b417f76672de8f877d87c21a294128db96113505"
     },
     {
       "path": "user-guide/skills/optional/productivity/productivity-here-now.md",
