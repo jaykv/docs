@@ -112,7 +112,7 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/usage` | read (bare only (`reset` refused)) | HermesCLI.\_handle\_usage\_command | canonical route | slash.exec | slash.exec |  |
 | `/verbose` | control | HermesCLI.\_handle\_verbose\_command | config.set | unavailable: terminal | slash.exec | per-session setting (gateway handler) |
 | `/version` (/v) | read | HermesCLI.\_cmd\_version | slash.exec | slash.exec | slash.exec |  |
-| `/voice` | control | HermesCLI.\_handle\_voice\_command | config.get, slash.exec; sidecar: voice.toggle; `tts` refused | unavailable: composer-voice | slash.exec | per-session setting (gateway handler) |
+| `/voice` | control | HermesCLI.\_handle\_voice\_command | canonical route | unavailable: composer-voice | slash.exec | per-session setting (gateway handler) |
 | `/wake` | refused | HermesCLI.\_handle\_wake\_command | local | action: wake | slash.exec: refused | client-local (cli\_only) |
 | `/whoami` | read | HermesCLI.\_handle\_whoami\_command | slash.exec | slash.exec | slash.exec |  |
 | `/worktree` | refused | HermesCLI.\_handle\_worktree\_command | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |

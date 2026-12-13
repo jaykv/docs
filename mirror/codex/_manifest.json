@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-12T02:45:46+00:00",
-  "content_hash": "cb09313d971ce3fadd4d70f51b5d9aa2e943d4f7f64614a05815efda45f6e8d6",
+  "updated": "2026-12-13T01:10:19+00:00",
+  "content_hash": "284f207bdda483b5d5b97745e0f97781c37313e801da25f9e91602f385df4d1d",
   "pages": 244,
   "failed": [
     "https://learn.chatgpt.com/resources.md",
@@ -2311,7 +2311,7 @@
       "source": "https://learn.chatgpt.com/docs/changelog",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "ff1f333bdcc77c6bade0848a5aaedc76a8f38f7ba556aed2175248cbe3000908"
+      "sha256": "61bbedeb4bb0518ab80dec957c4526b8df4eec549c593478b72e011ee328259f"
     },
     {
       "path": "reference/slash-commands.md",

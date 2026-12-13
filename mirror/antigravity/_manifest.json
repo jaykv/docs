@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-12T02:45:47+00:00",
-  "content_hash": "9228d0471e8c3f4d3015b859432ef9044d92c6550f3a33916bd1a99d3508edcd",
+  "updated": "2026-12-13T01:10:21+00:00",
+  "content_hash": "29b523dbe37ec0f441712259a0990791ca9c204b2a906acda97d5a11dd233f0b",
   "pages": 147,
   "failed": [],
   "files": [
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "9239f863dbe51cda7903208bb6606cd084e6f471d8e16fa26d47523e88c13f85"
+      "sha256": "2e3c45379d5b0545a2a422bfb8f8e6b80a1ddf66eacddf8024a8d61e1c242dcc"
     },
     {
       "path": "plugins.md",

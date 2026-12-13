@@ -9,6 +9,14 @@
  "cache": null,
  "versions": [
   {
+   "version": "0.177.4",
+   "date": "2026-12-12",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+   "md": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4"
+  },
+  {
    "version": "0.177.3",
    "date": "2026-12-11",
    "title": null,
@@ -1569,5 +1577,5 @@
    "md": ""
   }
  ],
- "updated": "2026-12-12T02:48:46Z"
+ "updated": "2026-12-13T01:11:35Z"
 }

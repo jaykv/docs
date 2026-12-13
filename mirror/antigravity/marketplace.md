@@ -756,6 +756,18 @@ Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deal
 
 [Docs](https://www.bigin.com/developer/docs/apis/v2/ "Docs / repository")
 
+### Bird
+
+Partner
+
+Developer Tools
+
+Bird is the communications infrastructure AI agents operate: email, SMS, and WhatsApp Business, with a delivery timestamp or the exact failure reason.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/bird "Open Bird in the Antigravity App")
+
+[Docs](https://bird.com/ "Docs / repository")
+
 ### BoardWise
 
 Partner
