@@ -165,24 +165,29 @@ jobs:
           python scripts/check.py out --save out/check.json --show 5 | tee check.txt || true
           { echo '## Site check (build)'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      # One release per built commit, each with its own tag, e.g.
-      # site-20261211-0344-bd12ba2 (UTC build time + commit). A run that
-      # builds a commit that already has a release publishes nothing new.
+      # One release per UTC day, tagged site-YYMMDD (e.g. site-261213), so a
+      # script can pull a known name. A later build the same day updates that
+      # day's release in place: the tag moves to the new commit and the zip is
+      # replaced. A run whose commit is already today's release publishes nothing.
       - name: Pick this build's release tag
         id: tag
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.sync.outputs.sha }}
         run: |
-          short=${SHA::7}
-          existing=$(gh release list --limit 1000 --json tagName --jq '.[].tagName' | grep -E "^site-[0-9]{8}-[0-9]{4}-${short}$" | head -n1 || true)
-          if [ -n "$existing" ]; then
-            echo "Commit $short already released as $existing; no new release."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-            echo "tag=$existing" >> "$GITHUB_OUTPUT"
+          tag="site-$(date -u +%y%m%d)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+            at=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" --jq .object.sha 2>/dev/null || true)
+            if [ "$at" = "$SHA" ]; then
+              echo "Commit ${SHA::7} is already $tag; no new release."
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "Updating today's release $tag to ${SHA::7}."
+              echo "publish=update" >> "$GITHUB_OUTPUT"
+            fi
           else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-            echo "tag=site-$(date -u +%Y%m%d-%H%M)-${short}" >> "$GITHUB_OUTPUT"
+            echo "publish=new" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Package the whole site as a zip
@@ -209,25 +214,37 @@ jobs:
           (cd pkg && zip -qr -9 ../agent-docs-site.zip agent-docs)
           ls -lh agent-docs-site.zip
 
-      - name: Publish the zip as a new tagged release
-        if: steps.tag.outputs.publish == 'true'
+      - name: Publish the zip as today's release
+        if: steps.tag.outputs.publish != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
+          PUBLISH: ${{ steps.tag.outputs.publish }}
           SHA: ${{ needs.sync.outputs.sha }}
         run: |
+          day=$(date -u +%Y-%m-%d)
           notes="Static build of the whole site (all agents + front page), built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d agent-docs 8000"
-          gh release create "$TAG" agent-docs-site.zip \
-            --target "$SHA" \
-            --title "Static site ${TAG#site-}" \
-            --notes "$notes" \
-            --latest
+          if [ "$PUBLISH" = new ]; then
+            gh release create "$TAG" agent-docs-site.zip \
+              --target "$SHA" \
+              --title "Static site $day" \
+              --notes "$notes" \
+              --latest
+          else
+            # move today's tag to this build's commit, then swap in the new zip
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/$TAG" \
+              -f sha="$SHA" -F force=true --silent
+            gh release upload "$TAG" agent-docs-site.zip --clobber
+            gh release edit "$TAG" --title "Static site $day" --notes "$notes" --latest
+          fi
 
-      # Keep only the newest site-* releases (KEEP), each zip is ~175 MB.
+      # Keep only the newest site-* releases (KEEP days), each zip is ~175 MB.
       # Older releases go with their tags: a tag here exists only to anchor
       # its release, and the commit stays on main. site-* tags left over
-      # from releases deleted earlier go too. Other tags are never touched.
-      # A failed cleanup warns but never stops the deploy.
+      # from releases deleted earlier go too, as do releases in the older
+      # site-YYYYMMDD-HHMM-commit naming once they're past the newest KEEP.
+      # Other tags are never touched. A failed cleanup warns but never stops
+      # the deploy.
       - name: Remove releases beyond the newest 10
         env:
           GH_TOKEN: ${{ github.token }}
@@ -235,13 +252,14 @@ jobs:
           KEEP: 10
         run: |
           set -u
-          pattern='^site-[0-9]{8}-[0-9]{4}-[0-9a-f]{7}$'
-          # Tag names start with the UTC build time, so a name sort is a time sort.
-          releases=$(gh release list --limit 1000 --json tagName --jq '.[].tagName' \
-            | grep -E "$pattern" | sort -r || true)
+          pattern='^site-([0-9]{6}|[0-9]{8}-[0-9]{4}-[0-9a-f]{7})$'
+          # newest first, by when each release was first published
+          releases=$(gh release list --limit 1000 --json tagName,createdAt \
+            --jq 'sort_by(.createdAt) | reverse | .[].tagName' | grep -E "$pattern" || true)
           keep=$(echo "$releases" | head -n "$KEEP")
           old=$(echo "$releases" | tail -n +"$((KEEP + 1))")
           for tag in $old; do
+            [ "$tag" = "$TAG" ] && continue
             echo "Deleting release and tag $tag"
             gh release delete "$tag" --yes --cleanup-tag \
               || echo "::warning::Could not delete release $tag"
@@ -249,13 +267,12 @@ jobs:
           if [ -z "$keep" ]; then
             echo "::warning::No releases listed; leaving tags alone"; exit 0
           fi
-          # Only tags older than the newest kept release, so a release that was
-          # just published but isn't listed yet never loses its tag.
-          newest=$(echo "$keep" | head -n1)
+          # site-* tags with no release (left from an earlier cleanup). Today's
+          # tag is skipped, so a release that isn't listed yet keeps its tag.
           tags=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/tags?per_page=100" --jq '.[].name' \
             | grep -E "$pattern" || true)
           for tag in $tags; do
-            if [[ "$tag" < "$newest" && "$tag" != "$TAG" ]] && ! grep -qxF "$tag" <<< "$keep"; then
+            if [ "$tag" != "$TAG" ] && ! grep -qxF "$tag" <<< "$releases"; then
               echo "Deleting tag $tag (no release)"
               gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/$tag" --silent \
                 || echo "::warning::Could not delete tag $tag"

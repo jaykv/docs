@@ -26,7 +26,7 @@ Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 Every deploy also packages the complete static site (all agents + front page) as **`agent-docs-site.zip`**:
 
 - latest release: [releases/latest](https://github.com/jaykv/docs/releases/latest), direct file: https://github.com/jaykv/docs/releases/latest/download/agent-docs-site.zip
-- earlier builds: [all releases](https://github.com/jaykv/docs/releases), one per built commit, only the newest 10 kept (older releases and their tags are deleted to save space), tagged `site-<UTC date>-<time>-<commit>` (e.g. `site-20261211-0344-bd12ba2`)
+- one release per day, tagged `site-YYMMDD` by UTC date (e.g. `site-261213`), so a script can pull a known name: https://github.com/jaykv/docs/releases/download/site-261213/agent-docs-site.zip. A later build the same day updates that day's release in place (the tag moves to the new commit and the zip is replaced). Only the newest 10 days are kept: [all releases](https://github.com/jaykv/docs/releases)
 
 Unzip and serve it with any static server, e.g. `python3 -m http.server -d agent-docs 8000`.
 
