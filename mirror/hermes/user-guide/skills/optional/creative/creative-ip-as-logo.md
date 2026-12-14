@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ip-as-logo -->
 
-FeaturesSkillsOptionalcreative
-
 # Ip As Logo
 
 Design minimal cute IP mascot marks readable at 32px.
@@ -167,3 +165,7 @@ Constraints: Use no text or watermark. Add no borders, frames, cards, or present
 
 - Every delivered candidate has a label, direction rationale, assigned corner, prompt/color mapping, and file path or URL in the final report.
 - The batch count matches what the user approved; no candidate was withheld, retried, or post-processed.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ip-as-logo.md)
+
+Last updated on

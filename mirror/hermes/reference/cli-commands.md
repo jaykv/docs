@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/cli-commands -->
 
-ReferenceCommand Reference
-
 # CLI Commands Reference
 
 Python dependency commands on this page use a
@@ -2353,3 +2351,7 @@ Additional behavior:
 - [Sessions](/docs/user-guide/sessions)
 - [Skills System](/docs/user-guide/features/skills)
 - [Skins & Themes](/docs/user-guide/features/skins)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
+
+Last updated on

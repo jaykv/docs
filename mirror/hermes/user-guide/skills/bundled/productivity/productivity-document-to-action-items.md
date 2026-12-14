@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items -->
 
-FeaturesSkillsBundledproductivity
-
 # Document To Action Items
 
 Extract cited obligations, deadlines, tasks from documents.
@@ -95,3 +93,7 @@ Use the user's approved destination — Notion, a calendar, a spreadsheet via `x
 - Modality ("may"/"should"/"must") and OCR uncertainty preserved in the output.
 - No external write happened without explicit approval, and every approved write was read back.
 - The final response separates extracted facts, proposed tasks, assumptions, and blockers.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-document-to-action-items.md)
+
+Last updated on

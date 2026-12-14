@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-local-sessions -->
 
-Developer GuideArchitecture
-
 # Gateway-owned fresh local sessions
 
 The composed gateway listener can create fresh local **CLI, TUI, or GUI-policy** sessions without
@@ -357,3 +355,7 @@ peer verifies recovered cwd in the actual prompt and frozen model/toolsets; this
 not execute a post-restart cwd tool effect, generate a compression summary, or exercise a
 native launcher. It proves the production publication/recovery boundary, not those separate
 surfaces.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
+
+Last updated on

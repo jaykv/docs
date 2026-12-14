@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-parallel-cli -->
 
-FeaturesSkillsOptionalresearch
-
 # Parallel Cli
 
 Agent-native web search, deep research, and enrichment.
@@ -419,3 +417,7 @@ parallel-cli config auto-update-check off
 - For large result sets, save JSON to `~/.hermes/cache/scratch/*.json` (the Hermes scratch dir) instead of stuffing everything into context.
 - Do not silently choose Parallel when Hermes native tools are already sufficient.
 - Remember this is a vendor workflow that usually requires account auth and paid usage beyond the free tier.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)
+
+Last updated on

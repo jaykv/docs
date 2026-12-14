@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/communication/communication-one-three-one-rule -->
 
-FeaturesSkillsOptionalcommunication
-
 # One Three One Rule
 
 1-3-1 decision briefs: problem, three options, one pick.
@@ -111,3 +109,7 @@ Agent:
 3. Wrap existing API calls in `api_client.py` with the retry utility.
 4. Add unit tests mocking HTTP responses for each retry scenario.
 5. Verify under load with a simple stress test against a flaky endpoint mock.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
+
+Last updated on

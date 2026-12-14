@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-concept-diagrams -->
 
-FeaturesSkillsOptionalcreative
-
 # Concept Diagrams
 
 Generate flat, minimal educational SVG visuals as HTML.
@@ -386,3 +384,7 @@ skill_view(name="concept-diagrams", file_path="examples/<filename>")
 | "CPU / pipeline" | Hardware pipeline | vertical stages, fan-out to execution ports |
 | "floor plan / apartment" | Floor plan | walls, doors, proposed changes in dotted red |
 | "reaction mechanism" | Chemistry | atoms, bonds, curved arrows, transition state, energy profile |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
+
+Last updated on

@@ -185,4 +185,6 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing
   Hermes Cloud.
 - [Webapp Authentication](/docs/user-guide/features/webapp-auth) — remote sign-in setup for the gateway Webapp.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/desktop-native-signin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/desktop-native-signin.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/google_chat -->
 
-Messaging PlatformsOther
-
 # Google Chat Setup
 
 Connect Hermes Agent to Google Chat as a bot. The integration uses Cloud Pub/Sub
@@ -430,3 +428,7 @@ The auth code is single-use and short-lived (typically a few minutes). Send
   `~/.hermes/google_chat_user_tokens/<sanitized_email>.json` (filesystem
   permissions are the protection — same model as the SA key file). Each
   token is owned by exactly one user; revoke is scoped to that user.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/run-nemotron-3-ultra-free -->
 
-Guides & Tutorials
-
 # Run Nemotron 3 Ultra free in Hermes Agent
 
 Nous Research has been inducted into the **Nemotron Coalition** of leading AI labs working with **NVIDIA** to advance open frontier foundation models. In honor of this, we've partnered with **Nebius** to provide **Nemotron 3 Ultra** free on [Nous Portal](https://portal.nousresearch.com) for two weeks (**June 4th – June 18th**). Follow the instructions below to try the model in your Hermes Agent today.
@@ -121,3 +119,7 @@ Already set up with another model?
 - **[Run Hermes Agent with Nous Portal](/docs/guides/run-hermes-with-nous-portal)** — Full Portal walkthrough: models, Tool Gateway, and verification
 - **[Nous Portal integration](/docs/integrations/nous-portal)** — What's in the subscription
 - **[Quickstart](/docs/getting-started/quickstart)** — Install-to-chat in under 5 minutes
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-nemotron-3-ultra-free.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/heartbeat -->
 
-FeaturesAutomation
-
 # Session Heartbeats (now `/loop`)
 
 `/heartbeat` (alias `/hb`) retired into [`/loop`](/docs/user-guide/features/loops). Typing it runs nothing and answers:
@@ -32,3 +30,7 @@ A heartbeat saved before the change keeps firing, uncapped, on its old schedule.
 `/loop pause`, `/loop resume` and `/loop stop` act on it while the session has no `/loop` of its own.
 
 See [Recurring Loops](/docs/user-guide/features/loops) for everything `/loop` does, and [`hermes cron`](/docs/user-guide/features/cron) for durable schedules that run outside a conversation.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/heartbeat.md)
+
+Last updated on

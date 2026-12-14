@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/tool-search -->
 
-FeaturesCore
-
 # Tool Search
 
 When you have many MCP servers or non-core plugin tools attached to a
@@ -337,3 +335,7 @@ to any progressive-disclosure design, not specific to this implementation:
 - `tests/tools/test_tool_search.py` — the regression suite
 - The `openclaw-tool-search-report` PDF in the original implementation
   PR for the research that shaped the design
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-search.md)
+
+Last updated on

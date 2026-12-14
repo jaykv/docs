@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/credential-vault -->
 
-FeaturesMedia & Web
-
 # Passwords & Logins
 
 Say **"log into GitHub"** and the agent signs in for you. The first time it
@@ -245,3 +243,7 @@ If you save logins and install plugins you have not reviewed, run them out of
 process with [`plugins.isolation: host`](/docs/user-guide/features/plugins#running-plugins-out-of-process-pluginsisolation).
 A plugin host still runs as your user and can read files you can read, so for
 a hard boundary give it a sandbox with `plugins.host.launcher`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-vault.md)
+
+Last updated on

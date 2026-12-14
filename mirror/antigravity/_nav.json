@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-11T06:06:34.632Z",
- "pages_key": "cc1b70d00eef4815",
+ "scraped": "2026-12-14T00:56:28.487Z",
+ "pages_key": "f15b79a6b0aeab71",
  "tabs": [
   {
    "title": "Get started",
@@ -73,7 +73,7 @@
        "href": "https://antigravity.google/docs/ide/extensions/xcode/"
       },
       {
-       "title": "Other editors (ACP)",
+       "title": "Agent Client Protocol (ACP)",
        "href": "https://antigravity.google/docs/ide/extensions/acp/"
       }
      ]
@@ -383,7 +383,7 @@
          "href": "https://antigravity.google/docs/cli/headless/"
         },
         {
-         "title": "Agent Client Protocol (ACP)",
+         "title": "ACP server (agy acp)",
          "href": "https://antigravity.google/docs/cli/acp/"
         },
         {

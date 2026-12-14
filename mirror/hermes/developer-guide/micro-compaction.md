@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/micro-compaction -->
 
-Developer GuideArchitecture
-
 # Micro-compaction
 
 **A way to amortize the cost of compression.**
@@ -409,3 +407,7 @@ Micro-compaction is best-effort throughout. The call in `finalize_turn` is wrapp
 so that any exception is logged and swallowed — a failure returns the conversation
 unchanged and the turn completes normally. It can degrade, but it shouldn't be
 able to break a session.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/micro-compaction.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/getting-started/official-domains -->
 
-Getting Started
-
 # Official Domains & Phishing Safety
 
 Hermes Agent's popularity has attracted impersonation campaigns: fake "Hermes" websites, GitHub accounts that mass-mention contributors with shortlinks, and cold emails offering "credits" on lookalike products. This page lists the official sources so you can check anything that claims to be Hermes Agent.
@@ -59,3 +57,7 @@ If an installer, download, image, or "portal" is hosted anywhere other than the 
 4. Optionally flag it in the [Nous Research Discord](https://discord.gg/NousResearch) or an issue so others see it, but note that impersonation campaigns are external abuse: they're handled by platform reports, not code changes.
 
 Hermes Agent is MIT-licensed and free to self-host. Nobody legitimate will ever ask you to pay for the open-source agent itself, claim "your account has credits waiting", or DM you an alternate download link.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/official-domains.md)
+
+Last updated on

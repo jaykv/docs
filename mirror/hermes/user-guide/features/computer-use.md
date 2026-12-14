@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/computer-use -->
 
-FeaturesMedia & Web
-
 # Computer Use
 
 Hermes Agent can drive your desktop — clicking, typing, scrolling,
@@ -707,3 +705,7 @@ autostart pattern — see
   - [Connect your agent](https://cua.ai/docs/how-to-guides/driver/connect-your-agent) — register cua-driver with various harnesses (Hermes among them)
 - [cua-driver source (trycua/cua)](https://github.com/trycua/cua)
 - [Browser automation](/docs/user-guide/features/browser) for cross-platform web tasks where you don't need to drive native apps.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/computer-use.md)
+
+Last updated on

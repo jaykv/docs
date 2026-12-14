@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/remote-config -->
 
-Using Hermes
-
 # Remote Config
 
 **Remote config mode** replaces `config.yaml` with the config plane: each
@@ -119,3 +117,7 @@ These commands copy or edit `config.yaml` and are refused in remote mode:
 `hermes doctor` reports the backend instead of the file: the plane URL, the
 agent, the agent level's version, the number of locks, and when the config
 was last fetched.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
+
+Last updated on

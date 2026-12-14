@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-3-statement-model -->
 
-FeaturesSkillsOptionalfinance
-
 # 3 Statement Model
 
 Build integrated IS/BS/CF financial workbooks in Excel.
@@ -479,3 +477,7 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
 ## Attribution
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: <https://github.com/anthropics/financial-services>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md)
+
+Last updated on

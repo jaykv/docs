@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/context-engine-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Building a Context Engine Plugin
 
 Context engine plugins replace the built-in `ContextCompressor` with an alternative strategy for managing conversation context. For example, a Lossless Context Management (LCM) engine that builds a knowledge DAG instead of lossy summarization.
@@ -382,3 +380,7 @@ Your engine must therefore assume:
 - [Context Compression and Caching](/docs/developer-guide/context-compression-and-caching) — how the built-in compressor works
 - [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) — analogous single-select plugin system for memory
 - [Plugins](/docs/user-guide/features/plugins) — general plugin system overview
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
+
+Last updated on

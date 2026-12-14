@@ -41,7 +41,7 @@ Set `editorMode` in your configuration profile:
 
 The CLI loads this file from `~/.gemini/antigravity-cli/settings.json` at startup. `editorMode` accepts `"default"` and `"vim"`. `vimInsertFirst` controls which mode each new prompt starts in and applies only when `editorMode` is `"vim"`; refer to [Start in insert mode](#start-in-insert-mode).
 
-> **Note:** `editorMode` is unrelated to the [`editor` setting](/docs/cli/settings). `editor` picks the external program that Ctrl + G launches, so setting `editor` to `"vim"` opens Vim in a separate window and does nothing to the prompt. `editorMode` is the one that controls modal editing inside the CLI prompt itself.
+> **Note:** `editorMode` is unrelated to the [`editor` setting](/docs/settings?tab=cli). `editor` picks the external program that Ctrl + G launches, so setting `editor` to `"vim"` opens Vim in a separate window and does nothing to the prompt. `editorMode` is the one that controls modal editing inside the CLI prompt itself.
 
 ## Switch between modes
 
@@ -300,6 +300,6 @@ echo "$input" | jq -r '.model.display_name'
 
 Explore the following guides to further customize your editing experience:
 
-*   **[Settings, rendering, and keybindings](/docs/cli/settings)**: Configure the rest of your preferences and remap keys.
+*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Configure the rest of your preferences and remap keys.
 *   **[Status line customization](/docs/cli/statusline)**: Control what the status line reports alongside the Vim mode badge.
 *   **[CLI reference](/docs/cli/reference)**: Look up every configuration key and default keybinding.

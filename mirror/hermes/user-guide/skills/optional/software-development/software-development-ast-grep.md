@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-ast-grep -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Ast Grep
 
 AST-aware structural code search and rewrite via ast-grep.
@@ -306,3 +304,7 @@ When summarizing for the user, **always include the count of files affected**, n
 - **Pattern is code, not regex.** When the pattern would need `|`, `.*`, `\w`, or `[a-z]`, switch to search\_files instead. Don't try to force ast-grep into a regex shape.
 - **`--lang` is required for stdin.** When piping with `--stdin`, set `--lang` explicitly; `sg` cannot infer from extension.
 - **Linux: prefer `ast-grep` over `sg`** because `sg` collides with `setgroups` from `util-linux`. The helper handles this; if you call `sg` directly, alias it: `alias sg=ast-grep`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-ast-grep.md)
+
+Last updated on

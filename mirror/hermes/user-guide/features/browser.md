@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/browser -->
 
-FeaturesMedia & Web
-
 # Browser Automation
 
 The `browser` toolset gives the agent a real web browser. One tool does the
@@ -690,3 +688,7 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 - **Cost** — cloud sessions consume provider credits; sessions are cleaned up when the conversation ends or after inactivity. Local Chromium and `/browser connect` are free.
 - **Lightpanda** — no screenshots and one page per session.
 - **No terminal, no browser** — `browser_exec` runs Python, so sessions without the `terminal` toolset don't get it.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/egress/network-isolation -->
 
-Using HermesEgress proxy
-
 # Network Egress Isolation for Docker Deployments
 
 When running Hermes inside Docker, the default `network_mode: host` gives the
@@ -196,3 +194,7 @@ docker compose exec gateway \
 - [Docker](/docs/user-guide/docker) — running Hermes in a container
 - [Egress proxy](/docs/user-guide/egress/iron-proxy) — credential-injection firewall for the sandbox
 - [docker-compose.yml](https://github.com/NousResearch/hermes-agent/blob/main/docker-compose.yml) — default compose configuration
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/network-isolation.md)
+
+Last updated on

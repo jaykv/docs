@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/session-storage-recovery -->
 
-Using Hermes
-
 # Session storage recovery
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two
@@ -109,3 +107,7 @@ command it prints, or restore the newest snapshot from `state-snapshots/`. The m
 behind all of this are in the developer guide:
 [State DB recovery](/docs/developer-guide/state-db-recovery) and
 [Session storage](/docs/developer-guide/session-storage).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
+
+Last updated on

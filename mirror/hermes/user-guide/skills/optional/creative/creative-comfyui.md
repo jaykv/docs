@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-comfyui -->
 
-FeaturesSkillsOptionalcreative
-
 # Comfyui
 
 Generate images, video, and audio via diffusion workflows.
@@ -604,3 +602,7 @@ Use `python scripts/health_check.py` to run the whole list at once. Manual:
 - `check_deps.py` reports `is_ready: true` (or only `node_check_skipped`
   on cloud free tier)
 - Test run with a small workflow completes; outputs land in `--output-dir`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-comfyui.md)
+
+Last updated on

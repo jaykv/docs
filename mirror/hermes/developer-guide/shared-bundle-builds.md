@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/shared-bundle-builds -->
 
-Developer GuidePackaging & Releases
-
 # Shared bundle builds
 
 Hermes separates dependency preparation, product builds, and distribution
@@ -458,3 +456,7 @@ Use the existing acceptance checks in `tests/install/BUNDLED_UPDATES.md`,
 `tests/docker/`, Nix checks, and `scripts/termux/check_deb.sh` plus
 `validate_installed.py`. Container acceptance does not substitute for Android
 device acceptance. No build-pass claim follows from this document.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
+
+Last updated on

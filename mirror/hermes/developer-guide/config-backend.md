@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/config-backend -->
 
-Developer GuideArchitecture
-
 # Config Backend Seam
 
 Every read, stat, existence check and write of an agent's user `config.yaml` goes through
@@ -53,3 +51,7 @@ as one CAS write, so a lock on any of them refuses all of them.
   `exists` / YAML load of a config path. A true false positive (another product's config
   file, or file tooling already gated on `supports_file_tooling()`) carries
   `# config-reader: ok — <why>` on the line.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
+
+Last updated on

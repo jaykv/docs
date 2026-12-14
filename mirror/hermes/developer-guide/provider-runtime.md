@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/provider-runtime -->
 
-Developer GuideArchitecture
-
 # Provider Runtime Resolution
 
 Hermes has a shared provider runtime resolver used across:
@@ -222,3 +220,7 @@ Fallback behavior is exercised across several suites:
 - [Agent Loop Internals](/docs/developer-guide/agent-loop)
 - [ACP Internals](/docs/developer-guide/acp-internals)
 - [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)
+
+Last updated on

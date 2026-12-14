@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/media/media-gif-search -->
 
-FeaturesSkillsOptionalmedia
-
 # Gif Search
 
 Search/download GIFs from Tenor via curl + jq.
@@ -102,3 +100,7 @@ Each result has multiple formats under `.media_formats`:
 - URL-encode the query: spaces as `+`, special chars as `%XX`
 - For sending in chat, `tinygif` URLs are lighter weight
 - GIF URLs can be used directly in markdown: `![alt](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/media/gif-search/url)`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-gif-search.md)
+
+Last updated on

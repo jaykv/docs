@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-qmd -->
 
-FeaturesSkillsOptionalresearch
-
 # Qmd
 
 Hybrid local search over notes, docs, and transcripts.
@@ -464,3 +462,7 @@ export QMD_EMBED_MODEL="your-multilingual-model"
 
 - [GitHub: tobi/qmd](https://github.com/tobi/qmd)
 - [QMD Changelog](https://github.com/tobi/qmd/blob/main/CHANGELOG.md)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
+
+Last updated on

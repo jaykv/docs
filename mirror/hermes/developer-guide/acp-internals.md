@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/acp-internals -->
 
-Developer GuideInternals
-
 # ACP Internals
 
 The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server.
@@ -204,3 +202,7 @@ ACP temporarily installs an approval callback on the terminal tool during prompt
 - `tools/toolsets.py` — `hermes-acp` toolset definition
 - `hermes_cli/main.py` — `hermes acp` CLI subcommand
 - `pyproject.toml` — `[acp]` optional dependency + `hermes-acp` script
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
+
+Last updated on

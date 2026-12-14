@@ -256,4 +256,6 @@ If you just need to pipe a raw string, reach for `hermes send`.
 - [Messaging Platform Setup](/docs/user-guide/messaging) —
   one-time configuration for each platform.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)
+
+Last updated on

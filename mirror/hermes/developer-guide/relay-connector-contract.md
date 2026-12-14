@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/relay-connector-contract -->
 
-Developer GuideInternals
-
 # Relay ↔ Connector Contract (v1, EXPERIMENTAL)
 
 > **Status:** EXPERIMENTAL. This contract MAY CHANGE without a deprecation
@@ -818,3 +816,7 @@ Changes take effect on gateway restart; no connector involvement.
   coordinated update of both repos and a version bump.
 - The connector's first PR references the commit SHA of this file it implements
   against.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-connector-contract.md)
+
+Last updated on

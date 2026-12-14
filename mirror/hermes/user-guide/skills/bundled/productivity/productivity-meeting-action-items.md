@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items -->
 
-FeaturesSkillsBundledproductivity
-
 # Meeting Action Items
 
 Turn meeting notes into cited decisions, owners, tickets.
@@ -101,3 +99,7 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 - Existing records were searched before any create; creates vs updates distinguished.
 - No ticket, task, or message was published without explicit approval.
 - Every approved write was read back from the provider.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-meeting-action-items.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/azure-foundry -->
 
-Guides & Tutorials
-
 # Microsoft Foundry
 
 Python dependency commands on this page use a
@@ -362,3 +360,7 @@ Verify the same `Azure AI User` (or `Foundry User`) role is assigned on the Foun
 - [Configuration](/docs/user-guide/configuration)
 - [AWS Bedrock](/docs/guides/aws-bedrock) — the other major cloud provider integration
 - [Microsoft: Configure Entra ID for Foundry](https://learn.microsoft.com/azure/ai-foundry/foundry-models/how-to/configure-entra-id) — upstream documentation for the keyless path
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/azure-foundry.md)
+
+Last updated on

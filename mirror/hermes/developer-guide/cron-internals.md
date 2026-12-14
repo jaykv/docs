@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/cron-internals -->
 
-Developer GuideInternals
-
 # Cron Internals
 
 The cron subsystem provides scheduled task execution — from simple one-shot delays to recurring cron-expression jobs with skill injection and cross-platform delivery.
@@ -479,3 +477,7 @@ hermes cron remove <job_id>         # Delete a job
 - [Cron Feature Guide](/docs/user-guide/features/cron)
 - [Gateway Internals](/docs/developer-guide/gateway-internals)
 - [Agent Loop Internals](/docs/developer-guide/agent-loop)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cron-internals.md)
+
+Last updated on

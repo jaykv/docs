@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/google-gemini -->
 
-Guides & Tutorials
-
 # Hermes Agent with Gemini
 
 Hermes Agent lets you run **Gemini models from Google** in two ways:
@@ -480,3 +478,7 @@ Upgrade Hermes and rerun `hermes model`. The native Gemini adapter sanitizes too
 - [Configuration](/docs/user-guide/configuration)
 - [Fallback Providers](/docs/user-guide/features/fallback-providers)
 - [AWS Bedrock](/docs/guides/aws-bedrock) — native cloud-provider integration using AWS credentials
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
+
+Last updated on

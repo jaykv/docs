@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/document-extraction -->
 
-FeaturesCore
-
 # Document Extraction
 
 The `read_file` tool automatically converts common document formats to readable text, so the agent can inspect a PDF or spreadsheet the same way it reads source code.
@@ -65,3 +63,7 @@ Detection uses poppler's `pdftotext` for per-page text counts. If poppler is not
 > **tip**
 >
 > The agent handles the warning on its own — it will offer to render or OCR the missing pages. If you're reading extractions yourself, treat "header with an empty body" as a scanned section, not a missing one.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/document-extraction.md)
+
+Last updated on

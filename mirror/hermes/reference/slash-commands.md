@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/slash-commands -->
 
-ReferenceCommand Reference
-
 # Slash Commands Reference
 
 Hermes has two slash-command surfaces, both driven by a central `COMMAND_REGISTRY` in `hermes_cli/commands.py`:
@@ -359,3 +357,7 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 | `/density` (TUI) | `/verbose density` |
 | `/heartbeat`, `/hb` | `/loop … --later --forever` (`/heartbeat every 10m <prompt>` → `/loop 10m <prompt> --later --forever`; `/heartbeat clear` → `/loop stop`) |
 | `/proactive` | `/loop` |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
+
+Last updated on

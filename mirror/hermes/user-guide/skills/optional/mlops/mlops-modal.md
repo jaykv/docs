@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-modal -->
 
-FeaturesSkillsOptionalmlops
-
 # Modal
 
 Serverless GPU cloud for ML jobs and model APIs.
@@ -369,3 +367,7 @@ if __name__ == "__main__":
 - **Examples**: <https://github.com/modal-labs/modal-examples>
 - **Pricing**: <https://modal.com/pricing>
 - **Discord**: <https://discord.gg/modal>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md)
+
+Last updated on

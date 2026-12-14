@@ -51,4 +51,6 @@ Startup is never blocked. Errors print one line plus a `→` remediation hint:
 
 The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [secret-source plugin](/docs/developer-guide/secret-source-plugin) instead — plugins get caching, provenance labels, and typed config.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)
+
+Last updated on

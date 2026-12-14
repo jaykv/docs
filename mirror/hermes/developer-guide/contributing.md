@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/contributing -->
 
-Developer Guide
-
 # Contributing
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.
@@ -509,3 +507,7 @@ When you ask Hermes to review a PR in a repository that has `.agents/checks/`, t
 ## License
 
 By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/contributing.md)
+
+Last updated on

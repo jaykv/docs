@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-docker-management -->
 
-FeaturesSkillsOptionaldevops
-
 # Docker Management
 
 Manage Docker containers, images, volumes, and Compose.
@@ -294,3 +292,7 @@ When reviewing or creating a Dockerfile, suggest these improvements:
 5. **Pin base image versions** — `node:20-alpine` not `node:latest`
 6. **Run as non-root** — add `USER` instruction for security
 7. **Use slim/alpine bases** — `python:3.12-slim` not `python:3.12`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-docker-management.md)
+
+Last updated on

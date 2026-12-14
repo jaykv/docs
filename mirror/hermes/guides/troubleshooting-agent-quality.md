@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/troubleshooting-agent-quality -->
 
-Guides & Tutorials
-
 # Troubleshooting: "My Agent Feels Dumber"
 
 Sometimes Hermes seems less sharp than it was yesterday, or forgets something you told it twenty minutes ago. This is almost never mysterious — there's usually one specific, checkable cause. Work through this checklist in order: the steps are sorted by how often each one turns out to be the answer.
@@ -145,3 +143,7 @@ See [Context Compression](/docs/user-guide/configuration#context-compression) fo
 | Forgot last week's discussion | ask it to `session_search` | Memory is bounded, curated facts only |
 | Lost a specific ability | `/skills`, `/tools list` | Skill or toolset not loaded this session |
 | Lost old detail after long session | `/usage`, `/context` | Compression summarized older history |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/troubleshooting-agent-quality.md)
+
+Last updated on

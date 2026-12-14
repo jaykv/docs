@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-ssh-clients -->
 
-Developer GuideArchitecture
-
 # Gateway over SSH: client contract
 
 This page is for authors of a client that reaches a Hermes host over SSH: it runs commands on
@@ -191,3 +189,7 @@ a client must not log them either.
    open channel does not.
 6. **One path per connection.** Never mix the gateway path with your previous one in the same
    connection.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
+
+Last updated on

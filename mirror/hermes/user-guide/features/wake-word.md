@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/wake-word -->
 
-FeaturesMedia & Web
-
 # Wake Word ("Hey Hermes")
 
 The wake word turns Hermes into a hands-free assistant across the CLI, TUI, and
@@ -397,3 +395,7 @@ hermes config set wake_word.input_device null
   recording and reclaims it once the turn ends, so it won't fight voice capture.
 - **Privacy.** Hotword detection is local. Set `sensitivity` higher if you get
   false triggers, lower if it misses you.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
+
+Last updated on

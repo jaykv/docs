@@ -8,7 +8,7 @@ Control whether Antigravity CLI pauses to ask before modifying files or executin
 
 Make sure you meet the following prerequisites:
 
-*   [Install Antigravity CLI](/docs/cli/install).
+*   [Install Antigravity CLI](/docs/install?tab=cli).
 *   Have an active project repository with source code to edit.
 
 ## Available modes
@@ -194,6 +194,6 @@ agy --mode=plan
 
 Explore the following guides to further customize your CLI workflow:
 
-*   **[Permissions](/docs/cli/permissions)**: Configure fine-grained tool approval rules and wildcard matching.
-*   **[Settings, rendering, and keybindings](/docs/cli/settings)**: Customize configuration overrides and interactive preferences.
-*   **[Background tasks and subagents](/docs/cli/subagents)**: Manage parallel subagent execution and asynchronous task queues.
+*   **[Permissions](/docs/permissions?tab=cli)**: Configure fine-grained tool approval rules and wildcard matching.
+*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Customize configuration overrides and interactive preferences.
+*   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Manage parallel subagent execution and asynchronous task queues.

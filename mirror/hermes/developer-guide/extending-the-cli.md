@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/extending-the-cli -->
 
-Developer GuideExtending
-
 # Extending the CLI
 
 Hermes exposes protected extension hooks on `HermesCLI` so wrapper CLIs can add widgets, keybindings, and layout customizations without overriding the `run()` method or the TUI construction in `hermes_cli/cli_tui_mixin.py` (where these hooks are defined; `HermesCLI` in `cli.py` mixes it in). This keeps your extension decoupled from internal changes.
@@ -187,3 +185,7 @@ The default layout from top to bottom:
 - **Custom styles**: Override `_build_tui_style_dict()` and add entries for your custom style classes.
 - **Slash commands**: Override `process_command()`, handle your commands, and call `super().process_command(cmd)` for everything else.
 - **Don't override `run()`** unless absolutely necessary — the extension hooks exist specifically to avoid that coupling.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/extending-the-cli.md)
+
+Last updated on

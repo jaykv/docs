@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/whatsapp-cloud -->
 
-Messaging PlatformsPopular
-
 # WhatsApp Business Cloud API Setup
 
 Python dependency commands on this page use a
@@ -373,7 +371,7 @@ If the model emits tool-call-shaped text instead of a structured call, it usuall
 
 ### STT (voice note transcription) returns empty / "could not transcribe"
 
-The default `stt.provider: local` requires `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. If you're a Nous subscriber, you can route STT through the managed gateway instead — select **Nous Subscription** for speech-to-text in `hermes tools`, or set it directly:
+Without a Nous Portal sign-in the default is Local Whisper, which installs faster-whisper on the first transcription; if that install is blocked (`security.allow_lazy_installs: false`), install it with `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. If you're a Nous subscriber, signing in makes the managed gateway the default; you can also pick it explicitly — select **Nous Subscription** for speech-to-text in `hermes tools`, or set it directly:
 
 ```
 hermes config set stt.provider nous
@@ -423,3 +421,7 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 - [Meta's official WhatsApp Business Cloud API docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/) — authoritative reference for the underlying platform, pricing, App Review, and Meta-side rate limits.
 - [WhatsApp (Baileys bridge) Setup](/docs/user-guide/messaging/whatsapp) — the alternative integration for personal projects.
 - [Messaging Platforms overview](/docs/user-guide/messaging) — all messaging integrations at a glance.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
+
+Last updated on

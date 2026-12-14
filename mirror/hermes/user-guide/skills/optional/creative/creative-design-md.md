@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-design-md -->
 
-FeaturesSkillsOptionalcreative
-
 # Design Md
 
 Author/validate/export Google's DESIGN.md token spec files.
@@ -234,3 +232,7 @@ summary — WCAG findings are the most load-bearing reason to use the CLI.
 - CLI: `@google/design.md` on npm
 - License of generated DESIGN.md files: whatever the user's project uses;
   the spec itself is Apache-2.0.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
+
+Last updated on

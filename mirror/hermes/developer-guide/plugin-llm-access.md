@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/plugin-llm-access -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Plugin LLM Access
 
 `ctx.llm` is the supported way for a plugin to make an LLM call.
@@ -1072,3 +1070,7 @@ own model call — for any reason, structured or not — `ctx.llm`.
   - [`plugin-llm-async-example`](https://github.com/NousResearch/hermes-example-plugins/tree/main/plugin-llm-async-example) — async with `asyncio.gather()`
 - Auxiliary client (the engine under the hood): see
   [Provider Runtime](/docs/developer-guide/provider-runtime).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
+
+Last updated on

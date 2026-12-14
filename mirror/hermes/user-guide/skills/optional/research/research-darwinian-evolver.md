@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-darwinian-evolver -->
 
-FeaturesSkillsOptionalresearch
-
 # Darwinian Evolver
 
 Evolve prompts/regex/SQL/code with Imbue's evolution loop.
@@ -214,3 +212,7 @@ echo "darwinian-evolver: OK"
 - [imbue-ai/darwinian\_evolver](https://github.com/imbue-ai/darwinian_evolver) (AGPL-3.0)
 - [Darwin Gödel Machines](https://arxiv.org/abs/2505.22954)
 - [PromptBreeder](https://arxiv.org/abs/2309.16797)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-darwinian-evolver.md)
+
+Last updated on

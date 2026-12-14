@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-inference-sh-cli -->
 
-FeaturesSkillsOptionaldevops
-
 # Inference Sh Cli
 
 Run 150+ AI apps (image, video, LLM) via inference.sh CLI.
@@ -169,3 +167,7 @@ infsh app list --search twitter
 - `references/app-discovery.md` — Searching and browsing the app catalog
 - `references/running-apps.md` — Running apps, input formats, output handling
 - `references/cli-reference.md` — Complete CLI command reference
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)
+
+Last updated on

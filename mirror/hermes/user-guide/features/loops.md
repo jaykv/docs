@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/loops -->
 
-FeaturesAutomation
-
 # Recurring Loops (`/loop`)
 
 `/loop` re-runs a prompt (or a slash command) on a recurring cadence **inside your current session**. Each wakeup is a real agent turn: Hermes reads the current state fresh — the latest CI result, the newest queue depth, the file as it is now — does the work, reports back, and goes quiet until the next tick.
@@ -151,3 +149,7 @@ The `--until` judge routes through the `goal_judge` auxiliary task, so `auxiliar
 | **Lives in** | Your current session | Your current session | Its own session per run |
 | **Ends when** | Stop condition / caps / you | Goal achieved / budget / you | You remove the job |
 | **Best for** | Polling, monitoring, periodic re-runs | One objective, iterate until done | Unattended, long-horizon schedules |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
+
+Last updated on

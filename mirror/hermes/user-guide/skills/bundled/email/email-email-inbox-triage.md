@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/email/email-email-inbox-triage -->
 
-FeaturesSkillsBundledemail
-
 # Email Inbox Triage
 
 Triage an inbox: prioritize threads, draft replies safely.
@@ -111,3 +109,7 @@ Send, label, archive, or create follow-ups only within approval. For ambiguous s
 - No send/delete/archive happened outside the approved batch.
 - Every approved mutation was read back from the provider.
 - The final response separates completed actions, drafts awaiting approval, and blockers.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-email-inbox-triage.md)
+
+Last updated on

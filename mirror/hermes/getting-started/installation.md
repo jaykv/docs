@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/getting-started/installation -->
 
-Getting Started
-
 # Installation
 
 Get Hermes Agent up and running in under two minutes!
@@ -318,3 +316,7 @@ Source checkouts use the managed Git update path. Desktop bundles, Docker,
 Nix, and Termux packages retain their package owner's update mechanism.
 `hermes doctor` reports installation provenance. See
 [Updating & Uninstalling](/docs/getting-started/updating) before changing package-owned files.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
+
+Last updated on

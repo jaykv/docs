@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-lambda-labs -->
 
-FeaturesSkillsOptionalmlops
-
 # Lambda Labs
 
 On-demand GPU cloud instances for ML training.
@@ -567,3 +565,7 @@ python inference.py \
 - **Pricing**: <https://lambda.ai/instances>
 - **Support**: <https://support.lambdalabs.com>
 - **Blog**: <https://lambda.ai/blog>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)
+
+Last updated on

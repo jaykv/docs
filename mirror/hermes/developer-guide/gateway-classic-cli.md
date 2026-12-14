@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-classic-cli -->
 
-Developer GuideArchitecture
-
 # Classic gateway client (initial migration)
 
 Normal `hermes --cli`, `hermes chat`, `hermes chat -q '…' -Q`, and top-level
@@ -123,3 +121,7 @@ its actual execution directory into an owned temporary receipt. On an older
 runtime, explicit `--in` must reject without that effect. Do not count the latter
 as cwd parity. Both client and daemon use isolated test homes; this option does
 not install a service or alter the selected checkout.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-classic-cli.md)
+
+Last updated on

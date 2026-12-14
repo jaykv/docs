@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/tools-runtime -->
 
-Developer GuideInternals
-
 # Tools Runtime
 
 Hermes tools are self-registering functions grouped into toolsets and executed through a central registry/dispatch system.
@@ -239,3 +237,7 @@ Tool calls may execute sequentially or concurrently depending on the tool mix an
 - [Built-in Tools Reference](/docs/reference/tools-reference)
 - [Agent Loop Internals](/docs/developer-guide/agent-loop)
 - [ACP Internals](/docs/developer-guide/acp-internals)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/tools-runtime.md)
+
+Last updated on

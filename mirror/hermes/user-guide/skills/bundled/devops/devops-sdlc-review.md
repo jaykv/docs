@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/devops/devops-sdlc-review -->
 
-FeaturesSkillsBundleddevops
-
 # Sdlc Review
 
 Review Kanban handoffs and route verified outcomes.
@@ -191,3 +189,7 @@ Before submitting the verdict, confirm:
 - The verdict uses exactly one terminal action.
 - The summary contains concrete, non-secret evidence.
 - No implementation files were edited by the reviewer.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/devops/devops-sdlc-review.md)
+
+Last updated on

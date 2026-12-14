@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/managed-scope -->
 
-Using Hermes
-
 # Managed Scope
 
 **Managed scope** lets an administrator push a baseline of configuration and
@@ -196,3 +194,7 @@ The following are intentionally **out of scope for v1** and may come later:
 - Signed / integrity-checked managed files.
 - Remote / device-management (MDM) delivery.
 - Tighter (group-scoped) permissions for managed secrets.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
+
+Last updated on

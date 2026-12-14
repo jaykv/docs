@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/relay -->
 
-Messaging PlatformsOther
-
 # Hermes Relay (Connector)
 
 > [!WARNING]
@@ -226,3 +224,7 @@ scheme, host and port.
 connector for your platform did not advertise that operation in its handshake
 `supported_ops`. The gateway intentionally falls back to the text behavior
 rather than sending an op the connector can't handle.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag-slim -->
 
-FeaturesSkillsOptionalcreative
-
 # Brag Slim
 
 Launch video from a project or URL, upstream-maintained.
@@ -55,3 +53,7 @@ hands off to it on Opus 5.5.
   to capture websites that render their page with JavaScript.
 
 Full documentation: <https://github.com/latent-spaces/brag#readme>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)
+
+Last updated on

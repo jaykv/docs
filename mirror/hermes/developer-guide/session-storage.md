@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/session-storage -->
 
-Developer GuideArchitecture
-
 # Session Storage
 
 Hermes Agent uses a SQLite database (`~/.hermes/state.db`) to persist session
@@ -644,3 +642,7 @@ wherever `HERMES_HOME` points (see [Hermes home and agent isolation](#hermes-hom
 
 The database file, WAL file (`state.db-wal`), and shared-memory file
 (`state.db-shm`) are all created in the same directory.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/egress/iron-proxy -->
 
-Using HermesEgress proxy
-
 # Egress credential-injection proxy (iron-proxy)
 
 When Hermes runs your agent inside a Docker terminal sandbox, that sandbox normally holds your real upstream API keys (`OPENROUTER_API_KEY`, `OPENAI_API_KEY`, etc.). A prompt-injected agent in that sandbox can `cat ~/.config/openrouter/auth.json` or `printenv | grep -i key` and exfiltrate them.
@@ -579,3 +577,7 @@ When the pinned version moves to v0.40+ (which adds `log.audit_path`), per-reque
 - Bitwarden integration: [`hermes secrets bitwarden`](/docs/user-guide/secrets/bitwarden)
 - Hermes Docker terminal backend: [Docker](/docs/user-guide/docker)
 - Developer / contributor reference: [Egress proxy internals](/docs/developer-guide/egress-internals)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/iron-proxy.md)
+
+Last updated on

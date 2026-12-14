@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/apple/apple-imessage -->
 
-FeaturesSkillsBundledapple
-
 # Imessage
 
 Send and receive iMessages/SMS via the imsg CLI on macOS.
@@ -114,3 +112,7 @@ imsg chats --limit 20 --json | jq '.[] | select(.displayName | contains("Mom"))'
 # 3. Send after confirmation
 imsg send --to "+1555123456" --text "I'll be late"
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-imessage.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/delegation-patterns -->
 
-Guides & Tutorials
-
 # Delegation & Parallel Work
 
 Hermes can spawn isolated child agents to work on tasks in parallel. Each subagent gets its own conversation, terminal session, and toolset. Only the final summary comes back — intermediate tool calls never enter your context window.
@@ -244,3 +242,7 @@ delegation:
 ---
 
 *For the complete delegation reference — all parameters, ACP integration, and advanced configuration — see [Subagent Delegation](/docs/user-guide/features/delegation).*
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/delegation-patterns.md)
+
+Last updated on

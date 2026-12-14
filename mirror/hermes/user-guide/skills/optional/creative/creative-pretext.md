@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-pretext -->
 
-FeaturesSkillsOptionalcreative
-
 # Pretext
 
 Build creative browser demos with DOM-free text layout.
@@ -232,3 +230,7 @@ Clone these for inspiration / patterns (all MIT-ish, linked from [pretext.cool](
 - **Alarmy editorial clock** — `github.com/SmisLee/alarmy-pretext-demo`
 
 Official playground: [chenglou.me/pretext](https://chenglou.me/pretext/) — accordion, bubbles, dynamic-layout, editorial-engine, justification-comparison, masonry, markdown-chat, rich-note.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
+
+Last updated on

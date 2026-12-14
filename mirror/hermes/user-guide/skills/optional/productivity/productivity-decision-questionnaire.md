@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire -->
 
-FeaturesSkillsOptionalproductivity
-
 # Decision Questionnaire
 
 Turn an unanswerable decision into a questionnaire doc.
@@ -129,3 +127,7 @@ Every question gets an answer stub (`>`) directly beneath it.
 - Every step-2 item covered by at least one question
 - Questions single-idea, most-important-first, answer stubs present
 - File written and absolute path reported to the user
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
+
+Last updated on

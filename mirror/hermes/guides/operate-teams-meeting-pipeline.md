@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/operate-teams-meeting-pipeline -->
 
-Guides & Tutorials
-
 # Operate the Teams Meeting Pipeline
 
 Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [Teams Meetings](/docs/user-guide/messaging/teams-meetings).
@@ -302,3 +300,7 @@ Use this before changing the deployment:
 
 - [Teams Meetings setup](/docs/user-guide/messaging/teams-meetings)
 - [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
+
+Last updated on

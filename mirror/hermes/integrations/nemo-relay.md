@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/integrations/nemo-relay -->
 
-Integrations
-
 # NeMo Relay
 
 [NeMo Relay](https://docs.nvidia.com/nemo/relay/v0.11.1/about-nemo-relay/overview) lets you follow a Hermes conversation through its model requests, tool calls, and delegated agents. You can see which commands ran, what they returned, which model requests were retried, and where the run spent its time.
@@ -375,3 +373,7 @@ For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo
 - [Hermes environment variables](/docs/reference/environment-variables#nemo-relay)
 - [Hermes sessions](/docs/user-guide/sessions)
 - [Hermes delegation](/docs/user-guide/features/delegation)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nemo-relay.md)
+
+Last updated on

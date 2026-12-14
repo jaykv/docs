@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/multiplexing-gateway -->
 
-Developer GuideArchitecture
-
 # Multiplexing Gateway
 
 One gateway process can serve every agent in the install. The mode is on by
@@ -172,8 +170,12 @@ edited.
 agent `.env` files into `os.environ` — leaks agent A's keys into agent
 B's turns and into every subprocess spawned with `env=dict(os.environ)`.
 
-- `build_profile_secret_scope(home)` merges the agent's `.env` with its
-  configured secret sources, skipping globals.
+- `build_profile_secret_scope(home)` returns the agent's secret mapping, built by
+  `hermes_cli/secret_snapshot.py` in `PROFILE_SECRET_PRECEDENCE`, lowest first: the
+  `config.yaml` allow-all grant (the process's own agent only), the agent's `.env`, its
+  configured secret sources, then the administrator-managed `.env`. Sources and the managed
+  layer add no process-global names of their own. The launch agent's `launch_secret_scope` adds its launch env under all of
+  them.
 - `set_secret_scope(mapping)` installs it for the current task.
 - `get_secret(name)` resolves: global allowlist → active scope → fallback.
   The fallback is the load-bearing part:
@@ -389,3 +391,7 @@ out of scope for this document.
 - `agent/secret_scope.py`, `hermes_constants.py`, `gateway/profile_routing.py`,
   `gateway/run.py` (`_profile_runtime_scope`), `hermes_cli/profiles.py`
   (`profiles_to_serve`), `gateway/session.py`, `tui_gateway/methods_profiles.py`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/multiplexing-gateway.md)
+
+Last updated on

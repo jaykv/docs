@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-grill-me -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Grill Me
 
 Adversarial plan interview before implementation.
@@ -134,3 +132,7 @@ Do not act on the plan until the user confirms shared understanding.
 - Frontier empty (no branch silently assumed) before synthesizing
 - Produced a clear summary of all decisions and open items
 - Confirmed user alignment before stopping
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-grill-me.md)
+
+Last updated on

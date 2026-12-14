@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/plugin-catalog -->
 
-FeaturesCore
-
 # Plugin Catalog
 
 The plugin catalog is a curated, human-reviewed directory of Hermes plugins you
@@ -275,3 +273,7 @@ code or Desktop UI at runtime.
 - [Build a Hermes Plugin](/docs/developer-guide/plugins) — write your own
 - [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 - [Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission) — admission rules and the submission guide
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/pets -->
 
-FeaturesMedia & Web
-
 # Pets
 
 Hermes can show an animated **pet** — a small mascot sprite that reacts to what
@@ -232,3 +230,7 @@ Common gotchas:
 - The [`hermes-agent` skill](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
   lets the agent install and switch pets for you on request (see its
   `references/petdex.md`).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/pets.md)
+
+Last updated on

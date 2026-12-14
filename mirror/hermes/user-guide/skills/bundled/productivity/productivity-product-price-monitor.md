@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor -->
 
-FeaturesSkillsBundledproductivity
-
 # Product Price Monitor
 
 Watch product, flight, or listing prices; alert on target.
@@ -93,3 +91,7 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 - Alert decisions replay deterministically from the state file; duplicates suppressed.
 - Failed fetches never replaced last-known-good state.
 - Alerts carry all-in price, source currency, timestamp, and source link.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-product-price-monitor.md)
+
+Last updated on

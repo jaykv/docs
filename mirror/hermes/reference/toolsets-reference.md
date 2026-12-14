@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/toolsets-reference -->
 
-ReferenceTools & Skills Reference
-
 # Toolsets Reference
 
 Toolsets are named bundles of tools that control what the agent can do. They're the primary mechanism for configuring tool availability per platform, per session, or per task.
@@ -159,3 +157,7 @@ A handful of tools have an additional availability check on top of toolset membe
 The `hermes tools` command provides a curses-based UI for toggling individual tools on or off per platform. This operates at the tool level (finer than toolsets) and persists to `config.yaml`. Disabled tools are filtered out even if their toolset is enabled.
 
 See also: [Tools Reference](/docs/reference/tools-reference) for the complete list of individual tools and their parameters.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)
+
+Last updated on

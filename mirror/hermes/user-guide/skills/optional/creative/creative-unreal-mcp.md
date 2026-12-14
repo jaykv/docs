@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-unreal-mcp -->
 
-FeaturesSkillsOptionalcreative
-
 # Unreal Mcp
 
 Automate Unreal Engine editor scenes, actors, and renders.
@@ -269,3 +267,7 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
   reported to the user with absolute paths
 - Editor left in a clean state: no pending modal, no unsaved surprise,
   user told exactly what was created/changed and where
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
+
+Last updated on

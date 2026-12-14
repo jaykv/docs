@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/deliverable-mode -->
 
-FeaturesMedia & Web
-
 # Deliverable Mode
 
 When Hermes Agent runs inside a messaging gateway (Slack, Discord, Telegram,
@@ -127,3 +125,7 @@ mode provides the same user-facing pattern locally:
 
 OAuth tokens stay on the user's machine in `auth.json` / `.env`. No hosted
 token storage. No multi-tenant microVM. Same end result.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/deliverable-mode.md)
+
+Last updated on

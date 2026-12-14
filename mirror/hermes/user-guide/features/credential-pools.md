@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/credential-pools -->
 
-Integrations
-
 # Credential Pools
 
 Credential pools let you register multiple API keys or OAuth tokens for the same provider. When one key hits a rate limit or billing quota, Hermes automatically rotates to the next healthy key — keeping your session alive without switching providers.
@@ -412,3 +410,7 @@ credential_pool_strategies:
   openrouter: round_robin
   anthropic: least_used
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
+
+Last updated on

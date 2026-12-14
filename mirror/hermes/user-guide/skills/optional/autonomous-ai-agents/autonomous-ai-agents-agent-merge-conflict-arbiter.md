@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter -->
 
-FeaturesSkillsOptionalautonomous-ai-agents
-
 # Agent Merge Conflict Arbiter
 
 Neutral arbiter for merge conflicts between two agents.
@@ -171,3 +169,7 @@ explicitly in the hand-back summary.
 - Build/tests pass; both sides' intents are demonstrably present or the
   dropped one is explicitly named in the summary.
 - The hand-back summary enumerates every hunk with class and rationale.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md)
+
+Last updated on

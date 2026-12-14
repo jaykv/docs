@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mcp/mcp-fastmcp -->
 
-FeaturesSkillsOptionalmcp
-
 # Fastmcp
 
 Build, test, and deploy Python MCP servers.
@@ -311,3 +309,7 @@ The server-building part may be correct while the Hermes config is not. Load the
 ## References
 
 For CLI details, install targets, and deployment checks, read `references/fastmcp-cli.md`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video -->
 
-FeaturesSkillsOptionalcreative
-
 # Ai Presenter Video
 
 Make a verified AI presenter video from script + image.
@@ -202,3 +200,7 @@ machine; `preflight.py` correctly blocked on unreviewed inputs, flipped to
 `input.remote_upload_approved`; `finalize_delivery.sh` on a synthetic 5s
 1080×1920 render produced decode-verified master (631kbit/s) + share encodes,
 delivery-report JSON, and a 9-frame contact sheet, exit 0.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
+
+Last updated on

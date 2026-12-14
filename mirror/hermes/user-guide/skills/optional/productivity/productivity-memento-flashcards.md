@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards -->
 
-FeaturesSkillsOptionalproductivity
-
 # Memento Flashcards
 
 Spaced-repetition flashcards: create, review, quiz, export.
@@ -354,3 +352,7 @@ Agent-level verification:
 
 - Start a review and confirm feedback is plain text, brief, and always includes the correct answer before the next card
 - Run a YouTube quiz flow and confirm each answer receives visible feedback before the next question
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-memento-flashcards.md)
+
+Last updated on

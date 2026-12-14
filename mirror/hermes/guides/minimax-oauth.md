@@ -227,4 +227,6 @@ hermes auth logout minimax-oauth
 - [Configuration](/docs/user-guide/configuration)
 - [hermes doctor](/docs/reference/cli-commands)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/minimax-oauth.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/minimax-oauth.md)
+
+Last updated on

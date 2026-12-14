@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/teams -->
 
-Messaging PlatformsMicrosoft 365
-
 # Microsoft Teams Setup
 
 Python dependency commands on this page use a
@@ -295,3 +293,7 @@ Make sure the public HTTPS endpoint is reachable from the internet and uses a va
 
 - [Teams Meetings](/docs/user-guide/messaging/teams-meetings)
 - [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
+
+Last updated on

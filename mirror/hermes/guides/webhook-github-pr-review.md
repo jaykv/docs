@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/webhook-github-pr-review -->
 
-Guides & Tutorials
-
 # Automated GitHub PR Comments with Webhooks
 
 This guide walks you through connecting Hermes Agent to GitHub so it automatically fetches a pull request's diff, analyzes the code changes, and posts a comment — triggered by a webhook event with no manual prompting.
@@ -349,3 +347,7 @@ platforms:
 - **[Webhook Reference](/docs/user-guide/messaging/webhooks)** — full config reference for the webhook platform
 - **[Build a Plugin](/docs/developer-guide/plugins)** — package review logic into a shareable plugin
 - **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/webhook-github-pr-review.md)
+
+Last updated on

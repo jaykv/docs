@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/subscription-proxy -->
 
-FeaturesManagement
-
 # Subscription Proxy
 
 The subscription proxy is a local HTTP server that lets external apps —
@@ -227,3 +225,7 @@ requires implementing `UpstreamAdapter` in
 `adapters/__init__.py`. Providers that aren't OpenAI-compatible at the
 protocol level (Anthropic Messages API, for example) would need a
 transformation layer, which is out of scope for the current shape.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
+
+Last updated on

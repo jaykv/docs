@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-system-atlas -->
 
-FeaturesSkillsOptionalcreative
-
 # System Atlas
 
 Build explorable isometric architecture atlases as HTML.
@@ -101,3 +99,7 @@ Follow the order — each step was earned by a correction the first time round.
 - Every structure has `one`, `what`, `how`, a `short` label, a role `kind`, and its questions; ghosts are marked; chapters exist with per-chapter flows; the last chapter is the whole system.
 - `SYSTEM.md` carries the decisions table, the question index with IDs and states, and the "how this file is maintained" footer.
 - Project memory records the atlas URL, docs paths, locked decisions with dates, what the user rejected and why, and the next step.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-system-atlas.md)
+
+Last updated on

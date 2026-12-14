@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/secret-source-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Building a Secret Source Plugin
 
 Secret sources resolve provider credentials from an external secret manager (a vault, a password manager, an OS keystore, a custom script) into environment variables at process startup — after `~/.hermes/.env` loads, before Hermes reads credentials. Bitwarden, 1Password, and a generic command-helper source ship in-tree; **every other backend is a plugin**. This guide covers building one.
@@ -191,3 +189,7 @@ It checks the rules that break other people when violated: never-raises on malfo
 | `EMPTY_VALUE` | Backend returned nothing for a ref — never apply `""` over a good credential |
 | `TIMEOUT` | Fetch exceeded its budget |
 | `INTERNAL` | Anything else (bug, unexpected shape) |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
+
+Last updated on

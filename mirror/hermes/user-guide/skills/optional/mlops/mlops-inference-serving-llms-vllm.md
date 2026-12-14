@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm -->
 
-FeaturesSkillsOptionalmlops
-
 # Serving Llms Vllm
 
 vLLM: high-throughput LLM serving, OpenAI API, quantization.
@@ -398,3 +396,7 @@ Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 - GitHub: <https://github.com/vllm-project/vllm>
 - Paper: "Efficient Memory Management for Large Language Model Serving with PagedAttention" (SOSP 2023)
 - Community: <https://discuss.vllm.ai>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
+
+Last updated on

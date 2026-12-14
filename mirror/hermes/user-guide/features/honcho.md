@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/honcho -->
 
-FeaturesCore
-
 # Honcho Memory
 
 [Honcho](https://github.com/plastic-labs/honcho) is an AI-native memory backend that adds dialectic reasoning and deep user modeling on top of Hermes's built-in memory system. Instead of simple key-value storage, Honcho maintains a running model of who the user is — their preferences, communication style, goals, and patterns — by reasoning about conversations after they happen.
@@ -285,3 +283,7 @@ No re-login or re-setup needed. Run `hermes memory setup` and select "honcho" �
 ## Full Documentation
 
 See [Memory Providers — Honcho](/docs/user-guide/features/memory-providers#honcho) for the complete reference.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/honcho.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-meme-generation -->
 
-FeaturesSkillsOptionalcreative
-
 # Meme Generation
 
 Create meme PNGs from templates with Pillow text overlay.
@@ -154,3 +152,7 @@ The output is correct if:
 - Text is legible (white with black outline) on the template
 - The joke lands — caption matches the template's intended structure
 - File can be delivered via MEDIA: path
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-impeccable -->
 
-FeaturesSkillsOptionalcreative
-
 # Impeccable
 
 Frontend design guidance, upstream-maintained (impeccable).
@@ -52,3 +50,7 @@ After install, start with:
 ```
 
 Full documentation: <https://impeccable.style>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-impeccable.md)
+
+Last updated on

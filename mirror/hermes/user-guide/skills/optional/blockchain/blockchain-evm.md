@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-evm -->
 
-FeaturesSkillsOptionalblockchain
-
 # Evm
 
 Read-only EVM client: wallets, tokens, gas across 8 chains.
@@ -247,3 +245,7 @@ python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py stats
 # Should resolve vitalik.eth to 0xd8dA...
 python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py ens vitalik.eth
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-evm.md)
+
+Last updated on

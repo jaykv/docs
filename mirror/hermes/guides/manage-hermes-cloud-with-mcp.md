@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/manage-hermes-cloud-with-mcp -->
 
-Guides & Tutorials
-
 # Manage Hermes Cloud with MCP
 
 Python dependency commands on this page use a
@@ -176,3 +174,7 @@ The OAuth browser callback runs on the machine where Hermes is running. On a rem
 - **[MCP feature overview](/docs/user-guide/features/mcp)** — what MCP is and how Hermes uses it
 - **[MCP configuration reference](/docs/reference/mcp-config-reference)** — every `mcp_servers` field, including `auth: oauth`
 - **[OAuth over SSH](/docs/guides/oauth-over-ssh)** — logging in from remote or browser-only environments
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/manage-hermes-cloud-with-mcp.md)
+
+Last updated on

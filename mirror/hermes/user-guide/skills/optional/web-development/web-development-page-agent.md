@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-page-agent -->
 
-FeaturesSkillsOptionalweb-development
-
 # Page Agent
 
 Embed an in-page natural-language GUI copilot in web apps.
@@ -205,3 +203,7 @@ After Path 3:
 - Repo: <https://github.com/alibaba/page-agent>
 - Docs: <https://alibaba.github.io/page-agent/>
 - License: MIT (built on browser-use's DOM processing internals, Copyright 2024 Gregor Zunic)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
+
+Last updated on

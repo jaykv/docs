@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-torchtitan -->
 
-FeaturesSkillsOptionalmlops
-
 # Torchtitan
 
 Pretrain LLMs at scale with PyTorch 4D parallelism.
@@ -414,3 +412,7 @@ Create seed checkpoint first (see Workflow 4, Step 1).
 - Paper: <https://arxiv.org/abs/2410.06511>
 - ICLR 2025: <https://iclr.cc/virtual/2025/poster/29620>
 - PyTorch Forum: <https://discuss.pytorch.org/c/distributed/torchtitan/44>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md)
+
+Last updated on

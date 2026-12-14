@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes -->
 
-FeaturesAutomation
-
 # Kanban worker lanes
 
 A **worker lane** is a class of process that the kanban dispatcher can route tasks to. Each lane has an identity (the assignee string), a spawn mechanism, and a contract for what it must do with the task once spawned.
@@ -146,3 +144,7 @@ So lane authors don't have to reimplement these:
 - [Kanban overview](/docs/user-guide/features/kanban) — the user-facing intro.
 - [Kanban tutorial](/docs/user-guide/features/kanban-tutorial) — walkthrough with the dashboard open.
 - [`KANBAN_GUIDANCE`](https://github.com/NousResearch/hermes-agent/blob/main/agent/prompt_builder.py) — the worker + orchestrator lifecycle injected into every kanban worker's system prompt.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-worker-lanes.md)
+
+Last updated on

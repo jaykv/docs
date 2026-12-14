@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-maps -->
 
-FeaturesSkillsBundledproductivity
-
 # Maps
 
 Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.
@@ -210,3 +208,7 @@ python ~/.hermes/skills/maps/scripts/maps_client.py search "Statue of Liberty"
 python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square" --category restaurant --limit 3
 # Should return a list of restaurants within ~500m of Times Square
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
+
+Last updated on

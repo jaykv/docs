@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/getting-started/termux -->
 
-Getting Started
-
 # Hermes on Android with Termux
 
 > [!CAUTION]
@@ -172,3 +170,7 @@ APT removes the package and its command symlinks. It preserves your configuratio
 - **Gateway stops with the screen off:** review Android's battery and background-process limits.
 
 For general diagnostics, run `hermes doctor`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/termux.md)
+
+Last updated on

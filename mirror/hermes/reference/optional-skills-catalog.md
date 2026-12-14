@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/optional-skills-catalog -->
 
-FeaturesSkills
-
 # Optional Skills Catalog
 
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:
@@ -287,3 +285,7 @@ To add a new optional skill to the repository:
 2. Add a `SKILL.md` with standard frontmatter (name, description, version, author)
 3. Include any supporting files in `references/`, `templates/`, or `scripts/` subdirectories
 4. Submit a pull request — the skill will appear in this catalog and get its own docs page once merged
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
+
+Last updated on

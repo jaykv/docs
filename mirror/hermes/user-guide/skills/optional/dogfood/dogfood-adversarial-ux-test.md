@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test -->
 
-FeaturesSkillsOptionaldogfood
-
 # Adversarial Ux Test
 
 Roleplay a hostile user to find and triage UX pain points.
@@ -212,3 +210,7 @@ These are starting points — customize for your specific product:
 - Max 10 tickets per session
 - Test on staging/deployed app, not local dev
 - One persona, one session, one report
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md)
+
+Last updated on

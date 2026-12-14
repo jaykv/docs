@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/plugins -->
 
-FeaturesCore
-
 # Plugins
 
 Hermes has a plugin system for adding custom tools, hooks, and integrations without modifying core code.
@@ -1426,3 +1424,7 @@ plugins:
 > Granting `mcp_allowlist` gives the plugin the same access to that MCP server as the model has — including any write-capable tools the server exposes (subject to the server's `trust` tier gates). Grant only servers the plugin genuinely needs.
 
 See the **[full guide](/docs/developer-guide/plugins)** for handler contracts, schema format, hook behavior, error handling, and common mistakes.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugins.md)
+
+Last updated on

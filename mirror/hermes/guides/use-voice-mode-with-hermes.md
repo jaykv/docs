@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes -->
 
-Guides & Tutorials
-
 # Use Voice Mode with Hermes
 
 Python dependency commands on this page use a
@@ -498,3 +496,7 @@ That progression keeps the debugging surface small.
 - [Discord setup](/docs/user-guide/messaging/discord)
 - [Telegram setup](/docs/user-guide/messaging/telegram)
 - [Configuration](/docs/user-guide/configuration)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-voice-mode-with-hermes.md)
+
+Last updated on

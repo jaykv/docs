@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/which-file-does-what -->
 
-Using Hermes
-
 # Which File Does What?
 
 "I told my agent something and it forgot." "Which file is my agent's brain?" "I edited SOUL.md — why doesn't it know my name?" These questions all come down to the same thing: Hermes Agent is shaped by several markdown files, and each one has a different job. This page maps them all in one place. For depth on any of them, follow the links to [Persistent Memory](/docs/user-guide/features/memory), [Personality & SOUL.md](/docs/user-guide/features/personality), and [Context Files](/docs/user-guide/features/context-files).
@@ -57,3 +55,7 @@ If the agent saved your name to memory, the save worked — check with the `memo
 - [Persistent Memory](/docs/user-guide/features/memory) — MEMORY.md, USER.md, the `memory` tool, capacity limits, `write_approval`
 - [Personality & SOUL.md](/docs/user-guide/features/personality) — SOUL.md content guidance, `/personality` presets, the prompt stack
 - [Context Files](/docs/user-guide/features/context-files) — AGENTS.md, `.hermes.md`, progressive discovery, security scanning
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/which-file-does-what.md)
+
+Last updated on

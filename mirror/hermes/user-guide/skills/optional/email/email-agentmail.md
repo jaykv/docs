@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/email/email-agentmail -->
 
-FeaturesSkillsOptionalemail
-
 # Agentmail
 
 Use when an agent needs AgentMail CLI email inboxes.
@@ -100,3 +98,7 @@ agentmail inboxes list --format json
 ```
 agentmail inboxes list --format json
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md)
+
+Last updated on

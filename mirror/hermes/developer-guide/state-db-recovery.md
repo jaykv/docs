@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/state-db-recovery -->
 
-Developer GuideArchitecture
-
 # State database and FTS recovery
 
 For the user-facing walkthrough (what to stop, what the files beside `state.db` are, why
@@ -107,3 +105,7 @@ The marker query should return no row, the expected FTS triggers should be
 present, and canonical row counts must not decrease. If repair fails, preserve
 both the live database and the reported backup; never delete canonical rows to
 make a derived-index error disappear.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
+
+Last updated on

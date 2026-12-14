@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-dogfood -->
 
-FeaturesSkillsBundledsoftware-development
-
 # Dogfood
 
 Exploratory QA of web apps: find bugs, evidence, reports.
@@ -189,3 +187,7 @@ All browser actions are `browser_exec` calls; these are the helpers and idioms u
 - **Check responsive behavior** by noting any layout issues visible in screenshots.
 - **Don't forget edge cases**: empty states, very long text, special characters, rapid clicking.
 - When reporting screenshots to the user, include `MEDIA:<screenshot_path>` so they can see the evidence inline.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
+
+Last updated on

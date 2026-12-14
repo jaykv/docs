@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline -->
 
-FeaturesSkillsBundledproductivity
-
 # Teams Meeting Pipeline
 
 Teams meeting summaries, job replay, Graph subscriptions.
@@ -135,3 +133,7 @@ Point the user to these when they need more depth than this skill covers:
 - Full pipeline setup: `/docs/user-guide/messaging/teams-meetings`
 - Operator runbook (renewal automation, troubleshooting, go-live checklist): `/docs/guides/operate-teams-meeting-pipeline`
 - Webhook listener setup: `/docs/user-guide/messaging/msgraph-webhook`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md)
+
+Last updated on

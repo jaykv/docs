@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/terminal-environment-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Terminal Environment Provider Plugins
 
 Hermes runs shell commands through a pluggable set of **terminal backends**.
@@ -368,3 +366,7 @@ started by A, and its events, are invisible to B; an oversized result stays in
 the sandbox; running work keeps a sandbox alive and an idle one is suspended
 under its owner's scope; host-only tools are refused. Run the same checks
 against your provider.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
+
+Last updated on

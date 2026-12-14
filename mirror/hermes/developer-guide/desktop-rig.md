@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/desktop-rig -->
 
-Developer Guide
-
 # Desktop Rig
 
 `just desktop-rig` builds the rig every Desktop before/after screenshot or live test needs, keeps
@@ -125,3 +123,7 @@ short per-run socket dir directly under the system temp root; `down` removes it.
 Linux only (`/proc` for process records, headless Ozone). Real-provider turns are not wired:
 homes always point at the fake model. Packaged-build legs (DMG, MSIX, AppImage) are out of scope;
 use the release smoke jobs for those.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-rig.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-property-listings -->
 
-FeaturesSkillsOptionalproductivity
-
 # Property Listings
 
 Present property and rental listings as desktop cards.
@@ -117,3 +115,7 @@ Use one object, an array of objects, or `{ "listings": [...] }` for a comparison
   use a hero-and-supporting-frames mosaic; additional photos remain browsable there.
 - If the card fails to render, validate the fence language and JSON, then preserve a
   readable Markdown fallback with the same facts and links.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
+
+Last updated on

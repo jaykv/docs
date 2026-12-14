@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-command-parity -->
 
-Developer GuideArchitecture
-
 # Gateway command parity (local sessions)
 
 Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gateway that owns
@@ -117,3 +115,7 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/whoami` | read | HermesCLI.\_handle\_whoami\_command | slash.exec | slash.exec | slash.exec |  |
 | `/worktree` | refused | HermesCLI.\_handle\_worktree\_command | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
 | `/yolo` | control | HermesCLI.\_toggle\_yolo | config.set | action: yolo | slash.exec | per-session setting (gateway handler) |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)
+
+Last updated on

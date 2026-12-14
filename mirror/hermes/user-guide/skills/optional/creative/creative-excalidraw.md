@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-excalidraw -->
 
-FeaturesSkillsOptionalcreative
-
 # Excalidraw
 
 Hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
@@ -225,3 +223,7 @@ See `references/colors.md` for full color tables. Quick reference:
 - Do NOT use emoji in text -- they don't render in Excalidraw's font
 - For dark mode diagrams, see `references/dark-mode.md`
 - For larger examples, see `references/examples.md`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-excalidraw.md)
+
+Last updated on

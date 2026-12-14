@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/oauth-over-ssh -->
 
-Guides & Tutorials
-
 # OAuth over SSH / Remote Hosts
 
 Some Hermes providers — **Spotify** (the `spotify` catalog plugin) and **remote MCP servers** (Linear, Sentry, Atlassian, Asana, Figma, …) — use a *loopback redirect* OAuth flow. The auth server redirects your browser to `http://127.0.0.1:<port>/callback` so a tiny HTTP listener started by Hermes can grab the authorization code.
@@ -168,3 +166,7 @@ The tokens are written under the Linux user that ran `hermes auth add ...`. If y
 - [Spotify (`Running over SSH`)](/docs/user-guide/features/spotify#running-over-ssh--in-a-headless-environment)
 - [Native MCP client (OAuth section)](/docs/user-guide/features/mcp#oauth-authenticated-http-servers)
 - [SSH `-J` / ProxyJump (man page)](https://man.openbsd.org/ssh#J)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
+
+Last updated on

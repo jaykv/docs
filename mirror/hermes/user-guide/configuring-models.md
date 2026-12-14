@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/configuring-models -->
 
-Using Hermes
-
 # Configuring Models
 
 Hermes uses two kinds of model slots:
@@ -467,3 +465,7 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 ```
 
 The session token rotates on every server restart unless you provision it: start the dashboard with `HERMES_DASHBOARD_SESSION_TOKEN=<token>` (or `file:<path>`) to script against it with a known token. No dashboard page carries it.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuring-models.md)
+
+Last updated on

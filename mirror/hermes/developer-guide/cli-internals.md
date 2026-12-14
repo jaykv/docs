@@ -236,4 +236,6 @@ operations are HOME-anchored (`_get_profiles_root()` returns
 Agent-safe coding rules are in the root `AGENTS.md`; multiplex secret-scope rules in
 `gateway/AGENTS.md`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cli-internals.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cli-internals.md)
+
+Last updated on

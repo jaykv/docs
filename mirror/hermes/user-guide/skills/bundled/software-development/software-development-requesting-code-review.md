@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review -->
 
-FeaturesSkillsBundledsoftware-development
-
 # Requesting Code Review
 
 Pre-commit review: security scan, quality gates, auto-fix.
@@ -305,3 +303,7 @@ tests exist, tests pass, no regressions.
 - **No test framework found** — skip regression check, reviewer verdict still runs
 - **Lint tools not installed** — skip that check silently, don't fail
 - **Auto-fix introduces new issues** — counts as a new failure, cycle continues
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
+
+Last updated on

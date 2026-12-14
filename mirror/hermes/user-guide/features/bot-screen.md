@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/bot-screen -->
 
-FeaturesMedia & Web
-
 # Agent Screen
 
 On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent
@@ -413,3 +411,7 @@ sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix  # no-tmp: ok —
 ```
 
 The mount comes back on the next WSL restart; repeat the two commands then.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
+
+Last updated on

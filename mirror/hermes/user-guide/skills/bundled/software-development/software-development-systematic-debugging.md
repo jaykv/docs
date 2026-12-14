@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging -->
 
-FeaturesSkillsBundledsoftware-development
-
 # Systematic Debugging
 
 4-phase root cause debugging: understand bugs before fixing.
@@ -434,3 +432,7 @@ From debugging sessions:
 - New bugs introduced: Near zero vs common
 
 **No shortcuts. No guessing. Systematic always wins.**
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
+
+Last updated on

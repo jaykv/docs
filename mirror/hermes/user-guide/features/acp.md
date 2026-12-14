@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/acp -->
 
-Integrations
-
 # ACP Host Integration
 
 Python dependency commands on this page use a
@@ -462,3 +460,7 @@ or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) ca
 - [ACP Internals](/docs/developer-guide/acp-internals)
 - [Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 - [Tools Runtime](/docs/developer-guide/tools-runtime)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/acp.md)
+
+Last updated on

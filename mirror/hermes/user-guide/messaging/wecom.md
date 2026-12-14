@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/wecom -->
 
-Messaging PlatformsChinese platforms
-
 # WeCom (Enterprise WeChat)
 
 > [!WARNING]
@@ -31,3 +29,7 @@ Every name stays the same: the `WECOM_*` environment variables (`WECOM_BOT_ID`, 
 > An agent that sets WeCom up after upgrading (credentials, or only `enabled: true`) gets nothing installed: Hermes Labs code is installed only when you ask, so the agent and gateway print one line naming `hermes plugins install wecom`. Run it, and answer yes when it asks to enable the plugin (the default is no; `hermes plugins enable wecom` turns it on later). The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their list of platforms to add, but once the plugin is enabled and loaded WeCom appears there and is configured like any other channel.
 >
 > "From before the move" means the agent's `config.yaml` carries a schema stamp below 55 (`_config_version`), or recorded WeCom use when it reached 55. An agent with WeCom settings only in `.env` and no stamped `config.yaml` looks exactly like a new setup, so it is told the command instead: if you ran WeCom that way before upgrading, run `hermes plugins install wecom` once.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/wecom.md)
+
+Last updated on

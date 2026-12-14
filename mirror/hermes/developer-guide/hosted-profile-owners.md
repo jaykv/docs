@@ -64,4 +64,6 @@ renderer-only groups require explicit new canonical-room creation; history is no
 automatically replayed as new work. The canonical workspace currently handles text
 and execution controls; attachment publication remains a separate room capability.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/hosted-profile-owners.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/hosted-profile-owners.md)
+
+Last updated on

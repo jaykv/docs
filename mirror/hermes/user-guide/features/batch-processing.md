@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/batch-processing -->
 
-FeaturesAutomation
-
 # Batch Processing
 
 Batch processing lets you run the Hermes agent across hundreds or thousands of prompts in parallel, generating structured trajectory data. This is primarily used for **training data generation** — producing ShareGPT-format trajectories with tool usage statistics that can be used for fine-tuning or evaluation.
@@ -228,3 +226,7 @@ For benchmarks requiring specific environments, each prompt can specify its own 
 ```
 
 The batch runner verifies Docker images are accessible before running each prompt.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/batch-processing.md)
+
+Last updated on

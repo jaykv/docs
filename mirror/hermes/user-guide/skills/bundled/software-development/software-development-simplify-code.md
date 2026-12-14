@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/software-development/software-development-simplify-code -->
 
-FeaturesSkillsBundledsoftware-development
-
 # Simplify Code
 
 Parallel 4-agent cleanup of recent code changes.
@@ -291,3 +289,7 @@ covers the complementary case: parallel review *during* implementation, per
 task. This skill is the standalone *after-the-fact* cleanup pass. Use
 `requesting-code-review` for the pre-commit security/quality gate — that's
 the bug hunt; this is the cleanup.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
+
+Last updated on

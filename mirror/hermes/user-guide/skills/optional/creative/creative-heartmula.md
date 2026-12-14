@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-heartmula -->
 
-FeaturesSkillsOptionalcreative
-
 # Heartmula
 
 HeartMuLa: Suno-like song generation from lyrics + tags.
@@ -203,3 +201,7 @@ Bridge lyrics...
 - Models: <https://huggingface.co/HeartMuLa>
 - Paper: <https://arxiv.org/abs/2601.10547>
 - License: Apache-2.0
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-heartmula.md)
+
+Last updated on

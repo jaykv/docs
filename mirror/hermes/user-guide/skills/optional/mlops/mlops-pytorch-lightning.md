@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning -->
 
-FeaturesSkillsOptionalmlops
-
 # Pytorch Lightning
 
 Clean training loops with built-in distributed support.
@@ -377,3 +375,7 @@ trainer = L.Trainer(accelerator='gpu', devices=1)
 - Examples: <https://github.com/Lightning-AI/pytorch-lightning/tree/master/examples>
 - Discord: <https://discord.gg/lightning-ai>
 - Used by: Kaggle winners, research labs, production teams
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md)
+
+Last updated on

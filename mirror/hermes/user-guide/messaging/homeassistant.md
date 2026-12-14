@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/homeassistant -->
 
-Messaging PlatformsOther
-
 # Home Assistant Integration
 
 Hermes Agent integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](/docs/user-guide/features/plugins). The plugin is maintained by Nous Research in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) and is not part of Hermes core. It provides two things:
@@ -325,3 +323,7 @@ session tokens won't work. Also verify the base URL includes the scheme and
 port (e.g. `http://homeassistant.local:8123`) and is reachable from the host
 running Hermes — `curl -H "Authorization: Bearer <token>" <url>/api/` should
 return `{"message": "API running."}`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
+
+Last updated on

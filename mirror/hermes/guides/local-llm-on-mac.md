@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/local-llm-on-mac -->
 
-Guides & Tutorials
-
 # Run Local LLMs on Mac
 
 > [!TIP]
@@ -254,3 +252,7 @@ The stream read timeout is the one most likely to cause issues — it's the sock
 > **A silent first turn is usually prefill, not a hang**
 >
 > Hermes sends its system prompt and tool schemas on every call, so on slower hardware the first turn can involve minutes of silence while the model processes that prompt before generating anything. That's prefill at work, not a stalled session. See [Slow first response (prefill)](/docs/guides/local-ollama-setup#slow-first-response-prefill) in the Ollama guide for mitigations like keeping the model loaded and trimming the fixed prompt with `hermes prompt-size`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-llm-on-mac.md)
+
+Last updated on

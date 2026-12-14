@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-training-axolotl -->
 
-FeaturesSkillsOptionalmlops
-
 # Axolotl
 
 Axolotl: YAML LLM fine-tuning (LoRA, DPO, GRPO).
@@ -191,3 +189,7 @@ To refresh this skill with updated documentation:
 
 1. Re-run the scraper with the same configuration
 2. The skill will be rebuilt with the latest information
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-axolotl.md)
+
+Last updated on

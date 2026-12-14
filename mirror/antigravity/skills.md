@@ -65,6 +65,7 @@ The YAML frontmatter supports the following fields:
 | --- | --- | --- |
 | `name` | No | A unique identifier for the skill (lowercase, hyphens for spaces). Defaults to the folder name if not provided. |
 | `description` | Yes | A clear description of what the skill does and when to use it. This is what the agent sees when deciding whether to apply the skill. |
+| `disable-slash-command` | No | Boolean (default `false`). When set to `true`, hides the skill from the `/` slash command menu and disables `/<skill-name>` invocation while keeping the skill discoverable and usable by the agent automatically. |
 
 Tip
 
@@ -160,6 +161,8 @@ Each scope serves a distinct purpose:
 *   **Workspace skills**: Scoped to a single project and committed to version control to share across your engineering team. Antigravity also reads `.agents/skills/` in each parent folder up to the repository root.
 *   **Global skills**: Available across all projects on your workstation.
 
+Antigravity scans `skills/` one level deep, so each skill folder must sit directly inside `skills/`. To load skills from other directories or deeper subfolders, register them in `.agents/skills.json` (workspace) or `~/.gemini/config/skills.json` (global). Shared repositories can also set `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user skills from a repository folder. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) for manifest syntax and precedence rules, or run [`/agy-customizations`](/docs/commands/agy-customizations) to load the built-in customization reference in chat.
+
 #### Invoking skills in the Antigravity App
 
 You can invoke skills in the Antigravity App in two ways:
@@ -179,11 +182,11 @@ The Antigravity CLI features full support for local and global agent skills:
 | `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces, shared with the Antigravity App) |
 | `~/.gemini/config/plugins/<plugin-folder>/skills/` | Plugin-provided skills ([Plugins](/docs/plugins)) |
 
-Antigravity also reads `.agents/skills/` in each parent folder up to the repository root. The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read. For details, see [Customization discovery](/docs/customization-discovery?tab=cli#check-what-antigravity-loaded).
+Antigravity also reads `.agents/skills/` in each parent folder up to the repository root. The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read. Antigravity scans `skills/` one level deep; to include skills from other directories or nested subfolders, add a `.agents/skills.json` or `~/.gemini/config/skills.json` discovery manifest (or configure `personal_customization_dir` in `.gemini/config.json` at the repository root for per-user folders in a shared repository). For details, see [Customization discovery](/docs/customization-discovery?tab=cli#discovery-manifests) or run [`/agy-customizations`](/docs/commands/agy-customizations).
 
 #### Slash command conversion
 
-Whenever you define a skill, the CLI **automatically converts it into a slash command** inside the interactive TUI. For example, creating a skill named `deploy-staging` makes `/deploy-staging` available in the prompt box. If you add a skill while the CLI is running, run `/skills reload` or start a new conversation to update the slash commands.
+Whenever you define a skill (unless it sets `disable-slash-command: true`), the CLI **automatically converts it into a slash command** inside the interactive TUI. For example, creating a skill named `deploy-staging` makes `/deploy-staging` available in the prompt box. If you add, edit, or remove skills while the CLI is running, run `/skills reload` to reload skills from disk without restarting your session (the CLI prints a summary of added, updated, and removed skills), or start a new conversation.
 
 #### Managing skills with plugins
 
@@ -219,4 +222,6 @@ You can inspect all active skills from the **Customizations** menu in the agent 
 
 *   [Prompting and instructions](/docs/learn/prompting): See how to layer rules, reusable skills, and focused turn prompts.
 *   [Rules](/docs/rules): Set persistent workspace constraints and coding standards.
+*   [Customization discovery](/docs/customization-discovery): Learn about one-level scan depth, discovery manifests (`skills.json`), personal repository folders, and precedence rules.
+*   [Customizations command (`/agy-customizations`)](/docs/commands/agy-customizations): Load the built-in customization guide in chat to create or troubleshoot skills and manifests.
 *   [Learn command (`/learn`)](/docs/commands/learn): Turn hard-won fixes from a session into reusable skills and rules.

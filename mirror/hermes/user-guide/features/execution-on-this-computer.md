@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/execution-on-this-computer -->
 
-FeaturesMedia & Web
-
 # Execution on This Computer
 
 When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an
@@ -131,3 +129,7 @@ terminal backend (`terminal_backends/device.py`), which runs each command as one
 A connection to a backend with no session authority (a standalone `hermes dashboard`) runs its agent on
 the legacy sidecar; it uses the same routes and tools, with the requests sent through the sidecar's own
 server-request registry (`tui_gateway/user_device_sidecar.py`).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/execution-on-this-computer.md)
+
+Last updated on

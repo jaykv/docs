@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/desktop -->
 
-Using Hermes
-
 # Hermes Desktop
 
 The Hermes desktop app is a native app built around the **same** agent you get from the CLI and the gateway: same config, same API keys, same sessions, same skills, same memory. It drives the same Hermes Agent core through a graphical workspace. Everything you configure in the terminal carries over, and everything you do in the app shows up back in the CLI.
@@ -1198,3 +1196,7 @@ time. Grants are stable from then on. If a permission gets stuck, reset it with
 - [Web Dashboard](/docs/user-guide/features/web-dashboard) — browser admin panel with an embedded chat tab
 - [Configuration](/docs/user-guide/configuration) — config that the desktop app reads and writes
 - [Windows (Native)](/docs/user-guide/windows-native) — native Windows install path
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/desktop.md)
+
+Last updated on

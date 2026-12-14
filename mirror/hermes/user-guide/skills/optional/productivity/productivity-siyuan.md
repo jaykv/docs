@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-siyuan -->
 
-FeaturesSkillsOptionalproductivity
-
 # Siyuan
 
 Query and edit a SiYuan knowledge base via its API.
@@ -305,3 +303,7 @@ mcp_servers:
       SIYUAN_TOKEN: "your_token"
       SIYUAN_URL: "http://127.0.0.1:6806"
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)
+
+Last updated on

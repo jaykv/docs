@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-actual-setup -->
 
-FeaturesSkillsOptionaldevops
-
 # Actual Setup
 
 Set up Actual Computer (actual.inc) inference in Hermes.
@@ -166,3 +164,7 @@ hermes status
 
 For other OpenAI-compatible clients (e.g. OpenCode), see
 `references/opencode.md`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-actual-setup.md)
+
+Last updated on

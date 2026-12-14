@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning -->
 
-FeaturesSkillsBundledproductivity
-
 # Weekly Review Planning
 
 Weekly reset: commitments, stalled work, next-week plan.
@@ -95,3 +93,7 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 - Every stalled/waiting flag traces to a specific record, event, or thread.
 - No task, event, or note was mutated without approval; approved writes were read back.
 - The plan names what was deferred, not just what was chosen.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/research/research-arxiv -->
 
-FeaturesSkillsBundledresearch
-
 # Arxiv
 
 Search arXiv papers by keyword, author, category, or ID.
@@ -299,3 +297,7 @@ Papers can be withdrawn after submission. When this happens:
 - The `<summary>` field contains a withdrawal notice (look for "withdrawn" or "retracted")
 - Metadata fields may be incomplete
 - Always check the summary before treating a result as a valid paper
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)
+
+Last updated on

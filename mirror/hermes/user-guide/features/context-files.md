@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/context-files -->
 
-FeaturesCore
-
 # Context Files
 
 Hermes Agent automatically discovers and loads context files that shape how it behaves. Some are project-local and discovered from your working directory. `SOUL.md` is now global to the Hermes instance and is loaded from `HERMES_HOME` only.
@@ -252,3 +250,7 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 - All endpoints need OpenAPI docstrings
 - Database models are in `models/`, schemas in `schemas/`
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-domain-intel -->
 
-FeaturesSkillsOptionalresearch
-
 # Domain Intel
 
 Passive recon of subdomains, SSL certs, WHOIS, and DNS.
@@ -117,3 +115,7 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 ---
 
 *Contributed by [@FurkanL0](https://github.com/FurkanL0)*
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
+
+Last updated on

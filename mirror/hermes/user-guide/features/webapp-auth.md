@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/webapp-auth -->
 
-Using Hermes
-
 # Webapp Authentication
 
 When the Hermes gateway serves the [Webapp](/docs/user-guide/desktop#use-the-desktop-workspace-from-a-browser) on loopback (`127.0.0.1`, `::1`, or `localhost`) with no `webapp.public_url`, `hermes webapp` opens it with a private one-use link — no sign-in gate is needed.
@@ -562,3 +560,7 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 - `hermes webapp --status` reports the Webapp is off → read the printed reason (missing auth provider, invalid `webapp.public_url`, or port conflict), fix it, and run `hermes gateway restart`.
 
 After signing in through the browser (or with a token), `GET /api/auth/me` returns the verified session identity and provider name.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/webapp-auth.md)
+
+Last updated on

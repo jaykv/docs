@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-osint-investigation -->
 
-FeaturesSkillsOptionalresearch
-
 # Osint Investigation
 
 Follow the money via public records and sanctions data.
@@ -290,3 +288,7 @@ publication, OFAC public data). However:
 - Some redact registrant info (GDPR on WHOIS, sealed filings).
 - Cross-referencing public records to identify private individuals can have
   ethical implications. The skill produces evidence chains, not accusations.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
+
+Last updated on

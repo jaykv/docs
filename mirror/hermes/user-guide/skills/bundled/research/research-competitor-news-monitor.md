@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/research/research-competitor-news-monitor -->
 
-FeaturesSkillsBundledresearch
-
 # Competitor News Monitor
 
 Watch named companies for material news; cited digests.
@@ -102,3 +100,7 @@ Report per event: company, event, date, evidence links, what changed, why it mat
 - Source failures reported as coverage gaps, never as "no news."
 - Materiality decisions replay consistently from the watch contract.
 - The cutoff advanced only for successfully covered sources.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-competitor-news-monitor.md)
+
+Last updated on

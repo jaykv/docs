@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/prompt-assembly -->
 
-Developer GuideArchitecture
-
 # Prompt Assembly
 
 Hermes deliberately separates:
@@ -357,3 +355,7 @@ The architecture is intentionally optimized to:
 - [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
 - [Session Storage](/docs/developer-guide/session-storage)
 - [Gateway Internals](/docs/developer-guide/gateway-internals)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/prompt-assembly.md)
+
+Last updated on

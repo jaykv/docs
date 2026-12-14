@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/web-dashboard -->
 
-FeaturesManagement
-
 # Hermes Web Dashboard
 
 > [!WARNING]
@@ -1162,3 +1160,7 @@ To build your own theme, add a plugin tab, inject into shell slots, or expose pl
 - Plugin manifest, SDK, shell slots, page-scoped slots (inject widgets into built-in pages without overriding them), backend FastAPI routes
 - A full combined theme-plus-plugin walkthrough (Strike Freedom cockpit demo)
 - Discovery, reload, and troubleshooting
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-dashboard.md)
+
+Last updated on

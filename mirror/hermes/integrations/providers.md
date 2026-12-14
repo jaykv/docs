@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/integrations/providers -->
 
-Integrations
-
 # LLM and Model Providers
 
 This page covers setting up inference providers for Hermes Agent — from cloud APIs like OpenRouter and Anthropic, to self-hosted endpoints like Ollama and vLLM, to advanced routing and fallback configurations. You need at least one provider configured to use Hermes.
@@ -1870,3 +1868,7 @@ Supported providers: `openrouter`, `nous`, `novita`, `openai-codex`, `anthropic`
 
 - [Configuration](/docs/user-guide/configuration) — General configuration (directory structure, config precedence, terminal backends, memory, compression, and more)
 - [Environment Variables](/docs/reference/environment-variables) — Complete reference of all environment variables
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
+
+Last updated on

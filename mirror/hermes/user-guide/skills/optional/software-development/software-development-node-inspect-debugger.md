@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Node Inspect Debugger
 
 Debug Node.js via --inspect + Chrome DevTools Protocol CLI.
@@ -331,3 +329,7 @@ debug> pause
 debug> bt
 # Now you see the stuck frame
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/getting-started/nix-setup -->
 
-Getting Started
-
 # Nix & NixOS Setup
 
 > [!WARNING]
@@ -1375,3 +1373,7 @@ nix-store --query --roots $(docker exec hermes-agent readlink /data/current-pack
 | `no container with name or ID "hermes-agent"` (Podman) | Podman rootful container not visible to regular user | Add passwordless sudo for podman (see [Container Mode](#container-mode) section) |
 | `unable to find user hermes` | Container still starting (entrypoint hasn't created user yet) | Wait a few seconds and retry — the CLI retries automatically |
 | Tool added via `extraPackages` not found in terminal | Requires `nixos-rebuild switch` to update the per-user profile | Rebuild and restart: `nixos-rebuild switch && systemctl restart hermes-agent` |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
+
+Last updated on

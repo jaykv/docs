@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace -->
 
-FeaturesSkillsOptionalproductivity
-
 # Google Workspace
 
 Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
@@ -351,3 +349,7 @@ All commands return JSON. Parse with `jq` or read directly. Key fields:
 ```
 $GSETUP --revoke
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-google-workspace.md)
+
+Last updated on

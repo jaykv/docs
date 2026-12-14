@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness -->
 
-FeaturesSkillsOptionalmlops
-
 # Evaluating Llms Harness
 
 lm-eval-harness: benchmark LLMs (MMLU, GSM8K, etc.).
@@ -532,3 +530,7 @@ code execution.
 - Docs: <https://github.com/EleutherAI/lm-evaluation-harness/tree/main/docs>
 - Task library: 60+ tasks including MMLU, GSM8K, HumanEval, TruthfulQA, HellaSwag, ARC, WinoGrande, etc.
 - Leaderboard: <https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard> (uses this harness)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md)
+
+Last updated on

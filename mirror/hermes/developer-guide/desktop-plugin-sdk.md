@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Desktop Plugin SDK
 
 The native [Hermes Desktop](/docs/user-guide/desktop) app is contribution-driven: every
@@ -2804,3 +2802,7 @@ polling fallback. Otherwise verify the backend exposes the matching
 
 **Colors look wrong after a theme switch.** You hardcoded a color. Replace it with
 a `var(--ui-*)` theme variable.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-plugin-sdk.md)
+
+Last updated on

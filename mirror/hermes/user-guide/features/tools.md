@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/tools -->
 
-FeaturesCore
-
 # Tools & Toolsets
 
 Python dependency commands on this page use a
@@ -329,3 +327,7 @@ Delegated subagents cannot open a password prompt: their concurrent work does no
 > **warning**
 >
 > On messaging platforms, if sudo fails, the output includes a tip to add `SUDO_PASSWORD` to `~/.hermes/.env`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tools.md)
+
+Last updated on

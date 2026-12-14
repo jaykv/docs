@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office -->
 
-FeaturesSkillsBundledproductivity
-
 # Microsoft Office
 
 Create, read, and edit Word, PowerPoint, and Excel files.
@@ -175,3 +173,7 @@ so rather than approximating. For other sheets use
   `xlsx_recalc.py` when cached values matter.
 - The bundled tests are the full contract:
   `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
+
+Last updated on

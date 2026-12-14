@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/discord -->
 
-Messaging PlatformsPopular
-
 # Discord Setup
 
 Hermes Agent integrates with Discord as a bot, letting you chat with your AI assistant through direct messages or server channels. The bot receives your messages, processes them through the Hermes Agent pipeline (including tool use, memory, and reasoning), and responds in real time. It supports text, voice messages, file attachments, and slash commands.
@@ -1064,3 +1062,7 @@ DISCORD_ALLOW_MENTION_REPLIED_USER=true
 > Leave `everyone` and `roles` at `false` unless you know exactly why you need them. It is very easy for an LLM to produce the string `@everyone` inside a normal-looking response; without this protection, that would notify every member of your server.
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
+
+Last updated on

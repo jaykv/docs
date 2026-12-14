@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm -->
 
-FeaturesSkillsOptionalmlops
-
 # Tensorrt Llm
 
 High-throughput LLM inference on NVIDIA GPUs.
@@ -213,3 +211,7 @@ outputs = llm.generate(
 - **Docs**: <https://nvidia.github.io/TensorRT-LLM/>
 - **GitHub**: <https://github.com/NVIDIA/TensorRT-LLM>
 - **Models**: <https://huggingface.co/models?library=tensorrt_llm>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
+
+Last updated on

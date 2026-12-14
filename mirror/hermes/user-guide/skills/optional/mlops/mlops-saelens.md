@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-saelens -->
 
-FeaturesSkillsOptionalmlops
-
 # Saelens
 
 Train sparse autoencoders to interpret model features.
@@ -447,3 +445,7 @@ cfg = LanguageModelSAERunnerConfig(
     sae=TopKTrainingSAEConfig(d_in=768, d_sae=768*8, k=50),
 )
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)
+
+Last updated on

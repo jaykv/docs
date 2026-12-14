@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/blockchain/blockchain-solana -->
 
-FeaturesSkillsOptionalblockchain
-
 # Solana
 
 Query Solana wallets, tokens, txs, and NFTs in USD.
@@ -222,3 +220,7 @@ PYTH, HNT, RNDR, WEN, W, TNSR, DRIFT, bSOL, JLP, WIF, MEW, BOME, PENGU.
 # Should print current Solana slot, TPS, and SOL price
 python ~/.hermes/skills/blockchain/solana/scripts/solana_client.py stats
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-solana.md)
+
+Last updated on

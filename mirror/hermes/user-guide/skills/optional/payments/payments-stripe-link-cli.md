@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-link-cli -->
 
-FeaturesSkillsOptionalpayments
-
 # Stripe Link Cli
 
 Agent payments via Stripe Link — cards, SPT, approvals.
@@ -198,3 +196,7 @@ link-cli --version && link-cli auth status
 ```
 
 Exit code 0 means installed and logged in.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-link-cli.md)
+
+Last updated on

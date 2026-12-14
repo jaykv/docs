@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-peft -->
 
-FeaturesSkillsOptionalmlops
-
 # Peft
 
 Fine-tune large LLMs with LoRA on limited GPU memory.
@@ -451,3 +449,7 @@ TrainingArguments(learning_rate=1e-4)
 - **LoRA Paper**: arXiv:2106.09685
 - **QLoRA Paper**: arXiv:2305.14314
 - **Models**: <https://huggingface.co/models?library=peft>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md)
+
+Last updated on

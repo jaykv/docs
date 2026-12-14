@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-scrollcraft -->
 
-FeaturesSkillsOptionalweb-development
-
 # Scrollcraft
 
 Premium scroll-driven landing pages; scroll = timeline.
@@ -253,3 +251,7 @@ build's row to `<workspace>/FINGERPRINTS.md`.
   `--help`/source if drifted.
 - The upstream repo ships worked examples and a change log that are not
   vendored in this port; see the upstream repository if you want them.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
+
+Last updated on

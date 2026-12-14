@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/github-pr-review-agent -->
 
-Guides & Tutorials
-
 # Tutorial: Build a GitHub PR Review Agent
 
 **The problem:** Your team opens PRs faster than you can review them. PRs sit for days waiting for eyeballs. Junior devs merge bugs because nobody had time to check. You spend your mornings catching up on diffs instead of building.
@@ -312,3 +310,7 @@ GitHub allows 5,000 API requests/hour for authenticated users. Each PR review us
 - **[Build a Plugin](/docs/developer-guide/plugins)** — wrap the review logic into a shareable plugin
 - **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config
 - **[Fallback Providers](/docs/user-guide/features/fallback-providers)** — ensure reviews run even when one provider is down
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/github-pr-review-agent.md)
+
+Last updated on

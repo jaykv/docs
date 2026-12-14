@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-monitoring -->
 
-Developer GuideInternals
-
 # Gateway Monitoring
 
 Service health monitoring plus structured operational diagnostics for the
@@ -426,3 +424,7 @@ the NeMo Relay integration with their own consent, policy, and export
 boundaries; this monitoring plane stays narrow so an operator can enable it
 without touching any content-bearing signal. The telemetry surface may be
 reorganized as that lands.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-monitoring.md)
+
+Last updated on

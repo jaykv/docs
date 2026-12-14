@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/security/security-1password -->
 
-FeaturesSkillsOptionalsecurity
-
 # 1Password
 
 Set up op CLI, sign in, and read or inject secrets.
@@ -182,3 +180,7 @@ avoid interactive `op signin`. Service accounts require CLI v2.18.0+. Neither re
 - `references/cli-examples.md`
 - <https://developer.1password.com/docs/cli/>
 - <https://developer.1password.com/docs/service-accounts/>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
+
+Last updated on

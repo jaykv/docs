@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/multi-profile-gateways -->
 
-Using Hermes
-
 # Running Many Gateways at Once
 
 Operate multiple [agents](/docs/user-guide/profiles) — each with its own bot tokens,
@@ -1462,3 +1460,7 @@ systemctl --user restart hermes-gateway-<profile>.service
 hermes doctor                  # default profile
 hermes -p <profile> doctor     # one profile
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-profile-gateways.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-gitnexus-explorer -->
 
-FeaturesSkillsOptionalresearch
-
 # Gitnexus Explorer
 
 Serve an interactive codebase knowledge graph web UI.
@@ -243,3 +241,7 @@ rm -rf .claude/
   natural language queries via the AI chat panel.
 - **Multiple repos.** `gitnexus serve` serves ALL indexed repos. Index several
   repos, start serve once, and the web UI lets you switch between them.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/social-media/social-media-reddit-reading -->
 
-FeaturesSkillsOptionalsocial-media
-
 # Reddit Reading
 
 Read Reddit: subreddits, search, threads, users. No browser.
@@ -142,3 +140,7 @@ account. Never ask for a Reddit password or browser cookies.
 `x-ratelimit-reset` value; `sub announcements --limit 1` returns one entry with a
 `reddit.com/r/announcements/comments/` URL. With credentials set, `doctor` prints
 `active_backend: oauth` and `thread …` output shows numeric scores.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
+
+Last updated on

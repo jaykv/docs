@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-flash-attention -->
 
-FeaturesSkillsOptionalmlops
-
 # Flash Attention
 
 Speed up long-sequence transformer training and inference.
@@ -399,3 +397,7 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 - Blog: <https://tridao.me/blog/2024/flash3/>
 - GitHub: <https://github.com/Dao-AILab/flash-attention>
 - PyTorch docs: <https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
+
+Last updated on

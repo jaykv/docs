@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/middleware -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Hermes Middleware
 
 Hermes middleware is the behavior-changing companion to observer hooks.
@@ -271,3 +269,7 @@ and system configuration, or through an explicit `plugins.toml` selected with
   approvals evaluate.
 - Observer hooks remain the right place for read-only telemetry. Use middleware
   only when a plugin needs to alter or wrap behavior.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/middleware.md)
+
+Last updated on

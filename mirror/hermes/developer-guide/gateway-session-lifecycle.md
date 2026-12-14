@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle -->
 
-Developer GuideArchitecture
-
 # Session Lifecycle
 
 > **Audience:** Gateway developers and maintainers
@@ -680,3 +678,7 @@ mode and the explicit repair procedure.
 
 No idle or daily reset settings are supported. Explicit `/new` and `/reset`,
 compaction, suspension and crash recovery retain their separate lifecycle roles.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-session-lifecycle.md)
+
+Last updated on

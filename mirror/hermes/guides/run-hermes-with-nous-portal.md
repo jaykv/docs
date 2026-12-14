@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/run-hermes-with-nous-portal -->
 
-Guides & Tutorials
-
 # Run Hermes Agent with Nous Portal
 
 This guide walks you through running Hermes Agent on a [Nous Portal](https://portal.nousresearch.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [Nous Portal integration page](/docs/integrations/nous-portal). This page is the task script.
@@ -272,3 +270,7 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 - **[Voice mode](/docs/user-guide/features/voice-mode)** — Set up voice conversations on the Portal subscription
 - **[OAuth over SSH](/docs/guides/oauth-over-ssh)** — Remote / headless login patterns
 - **[Agents](/docs/user-guide/profiles)** — Share one Portal login across multiple Hermes configurations
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-hermes-with-nous-portal.md)
+
+Last updated on

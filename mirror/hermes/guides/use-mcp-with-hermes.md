@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/use-mcp-with-hermes -->
 
-Guides & Tutorials
-
 # Use MCP with Hermes
 
 Python dependency commands on this page use a
@@ -560,3 +558,7 @@ Not-great first servers:
 - [MCP (Model Context Protocol)](/docs/user-guide/features/mcp)
 - [FAQ](/docs/reference/faq)
 - [Slash Commands](/docs/reference/slash-commands)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-mcp-with-hermes.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-python-debugpy -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Python Debugpy
 
 Debug Python: pdb REPL + debugpy remote (DAP).
@@ -409,3 +407,7 @@ Trigger the handler. `nc 127.0.0.1 4444`, then `w` to see the suspended frame, `
 PYTHONFAULTHANDLER=1 python -m pdb -c continue path/to/entrypoint.py
 # On crash, pdb lands at the frame of the exception with full locals
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-python-debugpy.md)
+
+Last updated on

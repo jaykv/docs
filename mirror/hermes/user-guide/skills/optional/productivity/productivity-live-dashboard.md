@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-live-dashboard -->
 
-FeaturesSkillsOptionalproductivity
-
 # Live Dashboard
 
 Build self-updating dashboards from live sources.
@@ -122,3 +120,7 @@ Done when the user has either seen the rendered page or been told exactly where 
 - Ticks deliver only on material change; no-change runs were `[SILENT]`.
 - The change log replays the dashboard's history from the state file alone.
 - The dashboard was shown in the preview pane (desktop) or its path reported (elsewhere).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-live-dashboard.md)
+
+Last updated on

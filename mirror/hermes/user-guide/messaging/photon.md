@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/photon -->
 
-Messaging PlatformsOther
-
 # Photon iMessage
 
 Connect Hermes to **iMessage** through [Photon](https://photon.codes/), a managed
@@ -252,3 +250,7 @@ Common issues:
 | `PHOTON_MENTION_PATTERNS` | Hermes wake words | JSON list / comma / newline regex patterns for group mentions |
 | `PHOTON_DASHBOARD_HOST` | `app.photon.codes` | Override the dashboard / device-login host |
 | `PHOTON_SPECTRUM_HOST` | `spectrum.photon.codes` | Override the Spectrum API host |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
+
+Last updated on

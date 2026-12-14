@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-mono-color -->
 
-FeaturesSkillsOptionalcreative
-
 # Mono Color
 
 Generate one- or two-ink editorial print poster images.
@@ -152,3 +150,7 @@ References:
 ## Notice
 
 Upstream example artwork is not included: `examples/` in the source repo is all-rights-reserved (see upstream ASSET-LICENSE.md); only MIT-licensed text and design-system catalogs are vendored here. Code and text are MIT (see `LICENSE.txt`).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md)
+
+Last updated on

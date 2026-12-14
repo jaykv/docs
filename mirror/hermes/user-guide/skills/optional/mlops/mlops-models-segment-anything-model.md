@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model -->
 
-FeaturesSkillsOptionalmlops
-
 # Segment Anything Model
 
 SAM: zero-shot image segmentation via points, boxes, masks.
@@ -520,3 +518,7 @@ mask_generator = SamAutomaticMaskGenerator(
 - **Demo**: <https://segment-anything.com>
 - **SAM 2 (Video)**: <https://github.com/facebookresearch/segment-anything-2>
 - **HuggingFace**: <https://huggingface.co/facebook/sam-vit-huge>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)
+
+Last updated on

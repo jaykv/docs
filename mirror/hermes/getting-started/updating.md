@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/getting-started/updating -->
 
-Getting Started
-
 # Updating & Uninstalling
 
 ## Updating
@@ -754,3 +752,7 @@ rm -rf ~/.hermes            # Optional — keep if you plan to reinstall
 > # Linux: systemctl --user disable hermes-gateway
 > # macOS: launchctl remove ai.hermes.gateway
 > ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
+
+Last updated on

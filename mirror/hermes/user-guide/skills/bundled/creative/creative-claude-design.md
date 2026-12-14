@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/creative/creative-claude-design -->
 
-FeaturesSkillsBundledcreative
-
 # Claude Design
 
 Design one-off HTML artifacts (landing, deck, prototype).
@@ -665,3 +663,7 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 - Do not under-ask for high-fidelity work with no brand context.
 - Do not produce generic SaaS layouts and call them designed.
 - Do not claim browser verification unless it actually happened.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-claude-design.md)
+
+Last updated on

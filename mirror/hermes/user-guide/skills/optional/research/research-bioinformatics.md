@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-bioinformatics -->
 
-FeaturesSkillsOptionalresearch
-
 # Bioinformatics
 
 Gateway to 400+ genomics and computational biology skills.
@@ -274,3 +272,7 @@ conda install -c bioconda samtools bcftools blast minimap2 bedtools fastp kraken
 - Both repos assume bioinformatics tools are installed. Check prerequisites before running pipelines.
 - For ClawBio, run `pip install -r requirements.txt` in the cloned repo first.
 - Genomic data files can be very large. Be mindful of disk space when downloading reference genomes, SRA datasets, or building indices.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-bioinformatics.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/observer-hooks -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Hermes Observer Hooks
 
 Hermes observer hooks are the read-only telemetry contract for plugins that
@@ -381,3 +379,7 @@ explicit file selected with `HERMES_NEMO_RELAY_PLUGINS_TOML`, can add
 [ATOF, ATIF, or OTEL](https://docs.nvidia.com/nemo/relay/configure-plugins/observability/about)
 exporters and execution middleware; see
 [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/observer-hooks.md)
+
+Last updated on

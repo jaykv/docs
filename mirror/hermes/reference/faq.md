@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/faq -->
 
-Reference
-
 # FAQ & Troubleshooting
 
 Python dependency commands on this page use a
@@ -964,3 +962,7 @@ If your issue isn't covered here:
 1. **Search existing issues:** [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
 2. **Ask the community:** [Nous Research Discord](https://discord.gg/nousresearch)
 3. **File a bug report:** Include your OS, Python version (`python3 --version`), Hermes version (`hermes --version`), and the full error message
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
+
+Last updated on

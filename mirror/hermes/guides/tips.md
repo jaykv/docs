@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/tips -->
 
-Guides & Tutorials
-
 # Tips & Best Practices
 
 A quick-wins collection of practical tips that make you immediately more effective with Hermes Agent. Each section targets a different aspect — scan the headers and jump to what's relevant.
@@ -248,3 +246,7 @@ GATEWAY_ALLOWED_USERS=123456789,987654321
 ---
 
 *Have a tip that should be on this page? Open an issue or PR — community contributions are welcome.*
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
+
+Last updated on

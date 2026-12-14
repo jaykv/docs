@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/switching-to-source -->
 
-Using Hermes
-
 # Switching to a source install
 
 A source checkout and a packaged app are separate installations. A bundled
@@ -167,3 +165,7 @@ diagnostics and garbage collection rather than deleting the shared data root.
   selected agent. Stop the identified owner; do not kill unrelated processes.
 - **Different skills after first run:** newer code can sync bundled skills into
   the data home. A source checkout is not a read-only view of that home.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
+
+Last updated on

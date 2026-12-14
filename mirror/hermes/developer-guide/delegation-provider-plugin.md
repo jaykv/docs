@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/delegation-provider-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Delegation Provider Plugins
 
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model,
@@ -204,3 +202,7 @@ Load the plugin through the real discovery path against a temporary `HERMES_HOME
 `delegate_task` definition from `tools.registry.registry.get_definitions({"delegate_task"})` carries
 your parameter, and `agent.subagents.spawn.delegate_task(...)` hands each child the route you chose.
 `tests/tools/test_delegation_backends.py` in the Hermes repo is a complete example.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/delegation-provider-plugin.md)
+
+Last updated on

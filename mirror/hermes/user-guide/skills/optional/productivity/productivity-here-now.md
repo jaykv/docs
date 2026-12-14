@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-here-now -->
 
-FeaturesSkillsOptionalproductivity
-
 # Here Now
 
 Publish sites to {slug}.here.now and store files in Drives.
@@ -227,3 +225,7 @@ For Drive operations, use `drive.sh` or the Drive API. For broader account and s
 → **<https://here.now/docs>**
 
 Full docs: <https://here.now/docs>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
+
+Last updated on

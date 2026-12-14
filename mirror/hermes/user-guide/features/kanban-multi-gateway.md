@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway -->
 
-FeaturesAutomation
-
 # Multi-gateway deployment
 
 Hermes supports multiple gateway processes running concurrently — one per agent
@@ -49,3 +47,7 @@ Or set the env var: `HERMES_KANBAN_DISPATCH_IN_GATEWAY=false`
 Non-dispatch gateways still deliver messages for their own platform adapters
 (Telegram, Discord, etc.). They do not dispatch tasks, and they skip boards
 that have no subscriptions owned by their agents.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-multi-gateway.md)
+
+Last updated on

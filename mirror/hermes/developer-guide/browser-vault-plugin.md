@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/browser-vault-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Browser Vault Plugins
 
 A plugin can add a password manager (KeePass, a team vault, a hardware-backed store) as a login
@@ -144,3 +142,7 @@ Send a secret script only over a transport that keeps it out of argv and off the
 The provenance rule above applies here too (bundled, or catalog `verified`/`official` at its pin),
 and the registration is refused under `plugins.isolation: host`, because the fill script carries the
 credential and must stay in the Hermes process.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-vault-plugin.md)
+
+Last updated on

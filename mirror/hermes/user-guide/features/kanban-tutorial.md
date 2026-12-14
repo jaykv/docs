@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/kanban-tutorial -->
 
-FeaturesAutomation
-
 # Kanban tutorial
 
 A walkthrough of the four use-cases the Hermes Kanban system was designed for, with the dashboard open in a browser. If you haven't read the [Kanban overview](/docs/user-guide/features/kanban) yet, start there — this assumes you know what a task, run, assignee, and dispatcher are.
@@ -312,3 +310,7 @@ Status is `Running`. The active run appears in the Run History section with outc
 - `hermes kanban --help` — every subcommand, every flag.
 - `hermes kanban watch --kinds completed,gave_up,timed_out` — live stream terminal events across the whole board.
 - `hermes kanban notify-subscribe <task> --platform telegram --chat-id <id>` — get a gateway ping when a specific task finishes.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-tutorial.md)
+
+Last updated on

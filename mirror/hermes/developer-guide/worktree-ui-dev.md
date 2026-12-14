@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/worktree-ui-dev -->
 
-Developer Guide
-
 # TUI & Desktop from Worktrees
 
 The Python core runs fine from any [git worktree](/docs/user-guide/git-worktrees) — `cd` in and `hermes` just works. The two TypeScript surfaces do not: `ui-tui/` and `apps/desktop/` each need a populated `node_modules`, and a fresh `pnpm install` per worktree is slow and repeats for every branch you have checked out.
@@ -170,3 +168,7 @@ _hermes_link_deps() {
 - [Desktop App](/docs/user-guide/desktop) — building from source and the backend resolution ladder
 - [`apps/desktop/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging
 - [Environment Variables](/docs/reference/environment-variables) — every `HERMES_*` variable Hermes reads
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/worktree-ui-dev.md)
+
+Last updated on

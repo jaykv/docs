@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/package-management -->
 
-ReferenceCommand Reference
-
 # Package management
 
 `hermes pm` manages Hermes tool binaries and Python dependency environments.
@@ -773,3 +771,7 @@ download stays HTTPS-only. To refuse the plain-http registry too, set
 - **Interrupted dependency install:** startup requests the same PM repair before dependency activation. Automatic attempts are bounded; `pm repair` retries explicitly. A failed repair preserves the previous selection and its retry marker.
 - **Damaged Python executable or application source:** repair or reinstall through the package owner. PM cannot run without those files. Signed payload files are never modified by dependency repair.
 - **Unknown package or extra:** use the declared name. `pm install` takes package names, not Python extra names or pip specifications.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/package-management.md)
+
+Last updated on

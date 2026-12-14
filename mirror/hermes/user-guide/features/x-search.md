@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/x-search -->
 
-FeaturesMedia & Web
-
 # X (Twitter) Search
 
 The `x_search` tool lets the agent search X (Twitter) posts, profiles, and threads directly. It's backed by xAI's built-in `x_search` tool on the Responses API at `https://api.x.ai/v1/responses` — Grok itself runs the search server-side and returns synthesized results with citations to the originating posts.
@@ -168,3 +166,7 @@ Causes worth checking:
 - [xurl skill](/docs/user-guide/skills/bundled/social-media/social-media-xurl) — official X API CLI for authenticated account actions
 - [Web Search & Extract](/docs/user-guide/features/web-search) — for general (non-X) web search
 - [Tools Reference](/docs/reference/tools-reference) — full tool catalog
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/x-search.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/productivity/productivity-pdf -->
 
-FeaturesSkillsBundledproductivity
-
 # Pdf
 
 PDF files: create, read, merge, fill, OCR, edit text.
@@ -177,3 +175,7 @@ python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments di
 - After metadata/attachment edits: `pdf_read.py --meta` / `pdf_meta.py --list-attachments`, and re-extract an attachment to byte-compare.
 - After encrypt: `--meta` shows `"encrypted": true` and opening without a password fails; after decrypt, text extraction matches the original.
 - For anything visual (watermarks, flattened forms), render and inspect with `vision_analyze`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)
+
+Last updated on

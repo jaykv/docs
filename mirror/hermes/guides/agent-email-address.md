@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/agent-email-address -->
 
-Guides & Tutorials
-
 # Give Your Agent Its Own Email Address
 
 A dedicated email address turns your agent into something you (and services) can email: newsletters it summarises, receipts it files, booking confirmations it tracks, and outbound mail it sends on your behalf. This guide sets that up with the bundled [Himalaya email skill](/docs/user-guide/skills/bundled/email/email-himalaya), which drives the `himalaya` CLI over IMAP/SMTP from the agent's terminal tools.
@@ -92,3 +90,7 @@ Email is an unauthenticated inbound channel — anyone can write to the agent's 
 - [Email gateway adapter](/docs/user-guide/messaging/email) — chat with Hermes over email instead
 - [Automate with Cron](/docs/guides/automate-with-cron) — scheduling patterns
 - [Security](/docs/user-guide/security) — the wider prompt-injection and credential-handling picture
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/agent-email-address.md)
+
+Last updated on

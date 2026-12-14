@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/egress-internals -->
 
-Developer GuideInternals
-
 # Egress proxy internals
 
 This page covers the architecture of the egress credential-injection firewall (`hermes egress` / iron-proxy) from a contributor / plugin author's perspective. End-user setup + usage docs live at [Egress proxy](/docs/user-guide/egress/iron-proxy).
@@ -318,3 +316,7 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 - Bitwarden Secrets Manager integration: [`hermes secrets bitwarden`](https://hermesagent.com/docs/user-guide/secrets/bitwarden)
 - CLI command reference: [`hermes egress`](https://hermesagent.com/docs/reference/cli-commands#hermes-egress)
 - Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://hermesagent.com/docs/reference/environment-variables#egress-proxy-sandbox-injected)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/egress-internals.md)
+
+Last updated on

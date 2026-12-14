@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/finance/finance-stocks -->
 
-FeaturesSkillsOptionalfinance
-
 # Stocks
 
 Stock quotes, history, search, compare, crypto via Yahoo.
@@ -108,3 +106,7 @@ python ~/.hermes/skills/finance/stocks/scripts/stocks_client.py quote AAPL
 ```
 
 Returns a JSON object with `symbol: "AAPL"` and a numeric `price` field.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-stocks.md)
+
+Last updated on

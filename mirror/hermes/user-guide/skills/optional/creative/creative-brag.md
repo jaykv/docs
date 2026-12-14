@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-brag -->
 
-FeaturesSkillsOptionalcreative
-
 # Brag
 
 Project launch video via Hyperframes, upstream-maintained.
@@ -65,3 +63,7 @@ invocation asks for `--full` or `--voice`.
   first; the anonymous limit of 60 requests an hour is too low for this bundle.
 
 Full documentation: <https://github.com/latent-spaces/brag#readme>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag.md)
+
+Last updated on

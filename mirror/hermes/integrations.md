@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/integrations -->
 
-Integrations
-
 # Integrations
 
 Hermes Agent connects to external systems for AI inference, tool servers, IDE workflows, programmatic access, and more. These integrations extend what Hermes can do and where it can run.
@@ -130,3 +128,7 @@ Each platform's setup page walks through what to do once you're there.
 ## Training & Evaluation
 
 - **[Batch Processing](/docs/user-guide/features/batch-processing)** — Run the agent across hundreds of prompts in parallel, generating structured ShareGPT-format trajectory data for training data generation or evaluation.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/index.md)
+
+Last updated on

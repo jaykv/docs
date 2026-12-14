@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/model-provider-plugin -->
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
-
 # Building a Model Provider Plugin
 
 Model provider plugins declare an inference backend — an OpenAI-compatible endpoint, an Anthropic Messages server, a Codex-style Responses API, or a Bedrock-native surface — that Hermes can route `AIAgent` calls through. Every built-in provider (OpenRouter, Anthropic, GMI, DeepSeek, Nvidia, …) ships as one of these plugins. Third parties can add their own by dropping a directory under `$HERMES_HOME/plugins/model-providers/` with zero changes to the repo.
@@ -832,3 +830,7 @@ See [Building a Hermes Plugin](/docs/developer-guide/plugins#distribute-via-pip)
 - [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
 - [Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
 - [Building a Hermes Plugin](/docs/developer-guide/plugins) — general plugin authoring
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/model-provider-plugin.md)
+
+Last updated on

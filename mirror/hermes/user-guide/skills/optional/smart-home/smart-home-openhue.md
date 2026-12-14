@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/smart-home/smart-home-openhue -->
 
-FeaturesSkillsOptionalsmart-home
-
 # Openhue
 
 Control Philips Hue lights, scenes, rooms via OpenHue CLI.
@@ -123,3 +121,7 @@ openhue set room "Living Room" --off
 - Colors only work on color-capable bulbs (not white-only models)
 - Light and room names are case-sensitive — use `openhue get light` to check exact names
 - Works great with cron jobs for scheduled lighting (e.g. dim at bedtime, bright at wake)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)
+
+Last updated on

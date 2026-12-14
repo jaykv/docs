@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-obliteratus -->
 
-FeaturesSkillsOptionalmlops
-
 # Obliteratus
 
 OBLITERATUS: abliterate LLM refusals (diff-in-means).
@@ -377,3 +375,7 @@ Enable with `--contribute` flag. No personal data is collected — only model na
 - **vllm** — Serve abliterated models with high throughput
 - **gguf** — Convert abliterated models to GGUF for llama.cpp
 - **huggingface-tokenizers** — Work with model tokenizers
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)
+
+Last updated on

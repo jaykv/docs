@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar -->
 
-FeaturesSkillsOptionalcreative
-
 # Social Media Content Calendar
 
 Plan multi-platform social campaigns: briefs to posting.
@@ -84,3 +82,7 @@ Present the approval batch. Publish/schedule only approved posts using available
 - No post was published from `draft` or `needs review` state.
 - Published slots have provider-confirmed IDs; handed-off slots are marked as such.
 - Rights, permissions, and disclosures checked before any publish.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-social-media-content-calendar.md)
+
+Last updated on

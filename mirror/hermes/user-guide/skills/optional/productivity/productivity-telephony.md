@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/productivity/productivity-telephony -->
 
-FeaturesSkillsOptionalproductivity
-
 # Telephony
 
 Provision Twilio numbers, SMS/MMS, and AI outbound calls.
@@ -464,3 +462,7 @@ After setup, you should be able to do all of the following with just this skill:
 - Twilio voice: <https://www.twilio.com/docs/voice/api/call-resource>
 - Vapi docs: <https://docs.vapi.ai/>
 - Bland.ai: <https://app.bland.ai/>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md)
+
+Last updated on

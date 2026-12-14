@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/browser-supervisor -->
 
-Developer GuideInternals
-
 # Browser CDP Supervisor
 
 The CDP supervisor closes two long-standing gaps in Hermes' browser tooling:
@@ -241,3 +239,7 @@ child target attach, session teardown. Real-backend E2E (Browserbase + local
 Chromium-family browser) is manual — exercise via `/browser connect` to a
 live Chromium-family browser and run the dialog/frame test cases described
 above.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
+
+Last updated on

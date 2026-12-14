@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use -->
 
-FeaturesSkillsBundledautonomous-ai-agents
-
 # Computer Use
 
 Drive the desktop background-first; escalate on signal.
@@ -368,3 +366,7 @@ agent; `cua-driver skills status` shows the link state). You'll then have:
 Those files describe the driver's OWN MCP tools (`get_window_state`,
 `element_token`, `snapshot_id`, …). Read them for platform context; keep
 calling the Hermes actions from this file — the wrapper does the translation.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
+
+Last updated on

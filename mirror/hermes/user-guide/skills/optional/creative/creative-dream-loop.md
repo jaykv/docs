@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-dream-loop -->
 
-FeaturesSkillsOptionalcreative
-
 # Dream Loop
 
 Build stunning 3D scenes via a concept-art fidelity loop.
@@ -295,3 +293,7 @@ token cost.
 
 Adapted from [dream-loop](https://github.com/achimala/dream-loop) by Anshu
 Chimala (MIT). Upstream license vendored as `LICENSE.txt`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
+
+Last updated on

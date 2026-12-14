@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-accelerate -->
 
-FeaturesSkillsOptionalmlops
-
 # Accelerate
 
 Run PyTorch training across GPUs with minimal changes.
@@ -387,3 +385,7 @@ set_seed(42)
 - Tutorial: "Accelerate your scripts"
 - Examples: <https://github.com/huggingface/accelerate/tree/main/examples>
 - Used by: HuggingFace Transformers, TRL, PEFT, all HF libraries
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)
+
+Last updated on

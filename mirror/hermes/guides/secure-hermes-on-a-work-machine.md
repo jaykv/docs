@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/secure-hermes-on-a-work-machine -->
 
-Guides & Tutorials
-
 # Running Hermes on a Personal or Work Machine
 
 You're about to run an agent on the machine you live on — a personal laptop or an employer-managed workstation. What's the safe posture?
@@ -184,3 +182,7 @@ HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 - **[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)** — configuration, store maintenance, and restore workflows
 - **[Tools & Toolsets](/docs/user-guide/features/tools)** — all terminal backends and their configuration
 - **[Configuration](/docs/user-guide/configuration)** — the complete `config.yaml` reference
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/secure-hermes-on-a-work-machine.md)
+
+Last updated on

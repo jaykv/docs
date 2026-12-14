@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/cli-symbols -->
 
-Reference
-
 # CLI Symbols Glossary
 
 The Hermes terminal interfaces speak a compact visual language: dots, chevrons, braille spinners, and status glyphs. This page is the decoder ring. It covers the [TUI](/docs/user-guide/tui) (where most of these render) and notes the pieces shared with the [Classic CLI](/docs/user-guide/cli).
@@ -125,3 +123,7 @@ Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with
 - [TUI](/docs/user-guide/tui) — status line, details modes, busy-indicator styles
 - [Classic CLI](/docs/user-guide/cli) — shared keybindings and slash commands
 - [Skins & Themes](/docs/user-guide/features/skins) — which glyphs and colors you can customize
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-symbols.md)
+
+Last updated on

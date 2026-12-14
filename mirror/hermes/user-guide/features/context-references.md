@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/context-references -->
 
-FeaturesCore
-
 # Context References
 
 Type `@` followed by a reference to inject content directly into your message. Hermes expands the reference inline and appends the content under an `--- Attached Context ---` section.
@@ -138,3 +136,7 @@ Invalid references produce inline warnings rather than failures:
 | URL returns no content | Warning: "no content extracted" |
 | Sensitive path | Warning: "path is a sensitive credential file" |
 | Path outside workspace | Warning: "path is outside the allowed workspace" |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-references.md)
+
+Last updated on

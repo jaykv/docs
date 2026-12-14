@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/profile-distributions -->
 
-Using Hermes
-
 # Agent Distributions: Share a Whole Agent
 
 An **agent distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
@@ -778,3 +776,7 @@ The short version:
 - [Using SOUL with Hermes](/docs/guides/use-soul-with-hermes) — authoring personalities
 - [Personality & SOUL](/docs/user-guide/features/personality) — how SOUL fits into the agent
 - [Skills catalog](/docs/reference/skills-catalog) — skills you can bundle
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
+
+Last updated on

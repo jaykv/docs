@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/docker -->
 
-Using Hermes
-
 # Hermes Docker Setup
 
 There are two distinct ways Docker intersects with Hermes Agent:
@@ -1162,3 +1160,7 @@ docker logs --tail 50 hermes          # Recent logs
 docker run -it --rm nousresearch/hermes-agent:latest --version   # Verify version
 docker stats hermes                    # Resource usage
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
+
+Last updated on

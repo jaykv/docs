@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp -->
 
-FeaturesSkillsOptionalmlops
-
 # Llama Cpp
 
 llama.cpp local GGUF inference + HF Hub model discovery.
@@ -263,3 +261,7 @@ Source URLs:
 - **Example tree API**: <https://huggingface.co/api/models/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main?recursive=true>
 - **Example llama.cpp search**: <https://huggingface.co/models?num_parameters=min:0,max:24B&apps=llama.cpp&sort=trending>
 - **License**: MIT
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
+
+Last updated on

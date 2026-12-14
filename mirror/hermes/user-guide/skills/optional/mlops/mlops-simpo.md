@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/mlops/mlops-simpo -->
 
-FeaturesSkillsOptionalmlops
-
 # Simpo
 
 Reference-free preference alignment, simpler than DPO.
@@ -250,3 +248,7 @@ gradient_checkpointing: true
 - GitHub: <https://github.com/princeton-nlp/SimPO>
 - Models: <https://huggingface.co/princeton-nlp>
 - Alignment Handbook: <https://github.com/huggingface/alignment-handbook>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md)
+
+Last updated on

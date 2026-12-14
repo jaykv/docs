@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/messaging/weixin -->
 
-Messaging PlatformsChinese platforms
-
 # Weixin (WeChat)
 
 Hermes connects to [WeChat](https://weixin.qq.com/) (微信) personal accounts through Tencent's **iLink Bot API**. This is not WeCom (Enterprise WeChat); for that, see the [WeCom adapter](/docs/user-guide/messaging/wecom).
@@ -29,3 +27,7 @@ Every name stays the same: the `WEIXIN_*` environment variables (`WEIXIN_ACCOUNT
 > **Upgrading from a release that bundled Weixin**
 >
 > Nothing to do. `hermes update`, or the first start of each agent, installs the plugin from the catalog. Existing credentials, access policies and home channels keep working.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/weixin.md)
+
+Last updated on

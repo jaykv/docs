@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy -->
 
-FeaturesSkillsOptionalweb-development
-
 # Cloudflare Temporary Deploy
 
 Deploy a Worker live, no account, via wrangler --temporary.
@@ -142,3 +140,7 @@ Use the `terminal` tool for every step. Always pin the version (`wrangler@latest
 - `curl -sS <live_url>` returns the exact body the Worker code produces.
 - A second deploy reports `Account: <name> (reused)` and the live URL is unchanged.
 - The parser script's self-test passes: `python scripts/parse_deploy_output.py --selftest`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md)
+
+Last updated on

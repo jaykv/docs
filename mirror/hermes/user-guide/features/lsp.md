@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/lsp -->
 
-FeaturesCore
-
 # Language Server Protocol (LSP)
 
 Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer,
@@ -559,3 +557,7 @@ the next edit re-spawns.
 By design, LSP only runs inside a git repository. If the project isn't
 yet initialized, run `git init` to enable LSP diagnostics. Otherwise the
 in-process syntax-only fallback applies.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
+
+Last updated on

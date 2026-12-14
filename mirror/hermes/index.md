@@ -90,11 +90,9 @@ It's not a coding copilot tethered to an IDE or a chatbot wrapper around a singl
 
 ## For LLMs and coding agents
 
-Machine-readable entry points to this documentation:
+- [Documentation index](https://hermesagent.com/docs/llms.txt) lists pages with short descriptions.
+- [Full documentation](https://hermesagent.com/docs/llms-full.txt) combines the pages into one Markdown file.
 
-- **[`/llms.txt`](pathname:///docs/llms.txt)** — curated index of every doc page with short descriptions. ~17 KB, safe to load into an LLM context.
-- **[`/llms-full.txt`](pathname:///docs/llms-full.txt)** — every doc page concatenated into a single markdown file for one-shot ingestion. ~1.8 MB.
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/index.mdx)
 
-Both files also resolve at `/docs/llms.txt` and `/docs/llms-full.txt`. Generated fresh on every deploy.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/index.mdx)
+Last updated on

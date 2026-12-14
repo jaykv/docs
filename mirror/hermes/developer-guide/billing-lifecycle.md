@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/billing-lifecycle -->
 
-Developer GuideInternals
-
 # Billing lifecycle: client-side state, errors, and recovery
 
 This is the map from every `billing.*`/`subscription.*` state shape the gateway
@@ -177,3 +175,7 @@ NAS W3 introduces card-health codes (`card_paused`, `card_expired`,
 `card_mismatch`) that are not yet typed here — until a client update adds
 explicit branches, they will arrive as unknown codes and degrade to this
 default path.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/billing-lifecycle.md)
+
+Last updated on

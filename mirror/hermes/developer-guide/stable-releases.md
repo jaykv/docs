@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/stable-releases -->
 
-Developer GuidePackaging & Releases
-
 # Stable release admission and promotion
 
 `Stable Release` is the release gate. A successful builder alone is not a
@@ -977,3 +975,7 @@ rebuilding it. Native acceptance uses the same Python serializer, including its
 Signing and publication credentials stay in their protected job environments.
 The source CI call does not inherit deployment secrets. Configure the existing
 release-signing and container-publish environments before running this pipeline.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/stable-releases.md)
+
+Last updated on

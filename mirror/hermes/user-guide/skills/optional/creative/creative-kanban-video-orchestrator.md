@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator -->
 
-FeaturesSkillsOptionalcreative
-
 # Kanban Video Orchestrator
 
 Plan and run multi-agent video production pipelines.
@@ -208,3 +206,7 @@ scripts/
   bootstrap_pipeline.py             ← generate setup.sh from brief + team JSON
   monitor.py                        ← polling + intervention helpers
 ```
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md)
+
+Last updated on

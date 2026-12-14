@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/multi-connection-desktop -->
 
-Using Hermes
-
 # Connecting Desktop to Many Hermes Instances
 
 Register every Hermes backend you own — the local runtime, remote machines on
@@ -487,3 +485,7 @@ plugin's multi-machine roster is the reference consumer.
 - **"Could not save the connection"** — most commonly a missing **Name**, a
   name already in use, or a malformed **Machine URL** / **SSH host**; the
   error message names the exact violation.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
+
+Last updated on

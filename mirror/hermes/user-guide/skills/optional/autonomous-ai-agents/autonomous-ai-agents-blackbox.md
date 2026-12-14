@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox -->
 
-FeaturesSkillsOptionalautonomous-ai-agents
-
 # Blackbox
 
 Delegate coding tasks to the Blackbox AI multi-model CLI.
@@ -160,3 +158,7 @@ Control token usage via `.blackboxcli/settings.json`:
 5. **Report results** — after completion, check what changed and summarize for the user
 6. **Credits cost money** — Blackbox uses a credit-based system; multi-model mode consumes credits faster
 7. **Check prerequisites** — verify `blackbox` CLI is installed before attempting delegation
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md)
+
+Last updated on

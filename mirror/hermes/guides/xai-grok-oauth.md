@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/xai-grok-oauth -->
 
-Guides & Tutorials
-
 # xAI Grok OAuth (SuperGrok / X Premium+)
 
 Hermes Agent supports xAI Grok through a browser-based OAuth device-code login flow against [accounts.x.ai](https://accounts.x.ai), using either a **SuperGrok subscription** ([grok.com](https://x.ai/grok)) or an **X Premium+ subscription** (linked X account). No `XAI_API_KEY` is required — log in once and Hermes automatically refreshes your session in the background. Comparing the two products? [Hermes Agent vs Grok Bot](https://hermesagent.com/compare/grok-bot) covers model choice, platforms and pricing with sources.
@@ -251,3 +249,7 @@ This clears both the singleton OAuth entry in `auth.json` and any credential-poo
 - [Environment Variables](/docs/reference/environment-variables)
 - [Configuration](/docs/user-guide/configuration)
 - [Voice & TTS](/docs/user-guide/features/tts)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/xai-grok-oauth.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/adding-tools -->
 
-Developer GuideExtending
-
 # Adding Tools
 
 Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-guide/creating-skills) instead?**
@@ -217,3 +215,7 @@ OPTIONAL_ENV_VARS = {
 - Optional: API key added to `OPTIONAL_ENV_VARS` in `hermes_cli/config.py`
 - Optional: Added to `toolset_distributions.py` for batch processing
 - Tested with `hermes chat -q "Use the weather tool for London"`
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
+
+Last updated on

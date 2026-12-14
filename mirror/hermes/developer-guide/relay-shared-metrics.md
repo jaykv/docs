@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/developer-guide/relay-shared-metrics -->
 
-Developer GuideInternals
-
 # NeMo Relay Shared Metrics
 
 Hermes includes NeMo Relay as a normal runtime dependency on platforms for
@@ -1299,3 +1297,7 @@ generator wrote it (rewritten from the row's frozen `sent_install_id`, which
 records the same value). No other payload field changes, nothing is added,
 and the service treats the whole body as opaque. Payload schema evolution
 therefore stays a sender-side concern, as before.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)
+
+Last updated on

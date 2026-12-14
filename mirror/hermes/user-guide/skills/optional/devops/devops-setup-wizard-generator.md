@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator -->
 
-FeaturesSkillsOptionaldevops
-
 # Setup Wizard Generator
 
 Generate a bash wizard guiding a human through manual setup.
@@ -129,3 +127,7 @@ repeatable setup path living in the repo.
 - Every captured value traced to its declared destination
 - Every `set_secret` name matches a CI `secrets.*` reference
 - Library section untouched from the template
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-setup-wizard-generator.md)
+
+Last updated on

@@ -353,4 +353,6 @@ Your only cost is electricity — roughly $0.01–0.05 per session depending on 
 
 The sweet spot: use local for everyday tasks, set up a cloud fallback for the hard stuff.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-ollama-setup.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-ollama-setup.md)
+
+Last updated on

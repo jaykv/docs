@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/reference/profile-commands -->
 
-ReferenceCommand Reference
-
 # Agent Commands Reference
 
 This page covers all commands related to [Hermes agents](/docs/user-guide/profiles). For general CLI commands, see [CLI Commands Reference](/docs/reference/cli-commands).
@@ -594,3 +592,7 @@ After installation, tab completion works for:
 - [Agents User Guide](/docs/user-guide/profiles)
 - [CLI Commands Reference](/docs/reference/cli-commands)
 - [FAQ — Agents section](/docs/reference/faq#profiles)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
+
+Last updated on

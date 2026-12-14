@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-draw-your-font -->
 
-FeaturesSkillsOptionalcreative
-
 # Draw Your Font
 
 Turn a handwriting photo into an installable TTF font.
@@ -164,3 +162,7 @@ delivery on this - it's advice, not a blocker.
 Segmentation found far too many / too few blobs, grey guide lines surviving,
 shadow blobs, faint ballpoint strokes → see
 `references/troubleshooting.md`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-draw-your-font.md)
+
+Last updated on

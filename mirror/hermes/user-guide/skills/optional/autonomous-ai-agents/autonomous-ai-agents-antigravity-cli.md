@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli -->
 
-FeaturesSkillsOptionalautonomous-ai-agents
-
 # Antigravity Cli
 
 Operate the Antigravity CLI (agy): plugins, auth, sandbox.
@@ -263,3 +261,7 @@ files with `read_file`):
 
 - `references/cli-docs.md` — condensed notes from the getting-started, usage,
   and features docs.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli.md)
+
+Last updated on

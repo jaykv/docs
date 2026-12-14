@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/research/research-rss-feeds -->
 
-FeaturesSkillsOptionalresearch
-
 # Rss Feeds
 
 Read RSS, Atom, JSON feeds; discover feeds behind a page.
@@ -109,3 +107,7 @@ truncated or the first paragraph only.
 
 `python3 scripts/feed.py read https://github.com/NousResearch/hermes-agent/releases.atom --limit 1` prints one entry with a `releases/tag/` link and a `[atom]` format tag;
 `discover https://simonwillison.net/` prints an `/atom/` URL.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
+
+Last updated on

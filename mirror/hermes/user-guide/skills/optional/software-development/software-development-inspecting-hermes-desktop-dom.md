@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Inspecting Hermes Desktop Dom
 
 Read the live Hermes desktop DOM/CSS over CDP.
@@ -173,3 +171,7 @@ also want the perf harness.
   (`.result.result.value`). Use the wrapper.
 - **`import.meta.env.DEV` is `true` under `vite dev`** in this repo. The note in
   `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/use-soul-with-hermes -->
 
-Guides & Tutorials
-
 # Use SOUL.md with Hermes
 
 `SOUL.md` is the **primary identity** for your Hermes instance. It's the first thing in the system prompt — it defines who the agent is, how it speaks, and what it avoids.
@@ -274,3 +272,7 @@ Move project instructions into `AGENTS.md` and keep `SOUL.md` focused on identit
 - [Context Files](/docs/user-guide/features/context-files)
 - [Configuration](/docs/user-guide/configuration)
 - [Tips & Best Practices](/docs/guides/tips)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-soul-with-hermes.md)
+
+Last updated on

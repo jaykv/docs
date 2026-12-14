@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/aws-bedrock -->
 
-Guides & Tutorials
-
 # AWS Bedrock
 
 Python dependency commands on this page use a
@@ -259,3 +257,7 @@ You've hit the Bedrock per-model rate limit. Hermes automatically retries with b
 For a fully automated deployment on EC2 with CloudFormation:
 
 **[sample-hermes-agent-on-aws-with-bedrock](https://github.com/JiaDe-Wu/sample-hermes-agent-on-aws-with-bedrock)** — creates VPC, IAM role, EC2 instance, and configures Bedrock automatically. Deploy in any region with one click.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/aws-bedrock.md)
+
+Last updated on

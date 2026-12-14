@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/cron-troubleshooting -->
 
-Guides & Tutorials
-
 # Cron Troubleshooting
 
 When a cron job isn't behaving as expected, work through these checks in order. Most issues fall into one of four categories: timing, delivery, permissions, or skill loading.
@@ -233,3 +231,7 @@ If you've worked through this guide and the issue persists:
 ---
 
 *For the complete cron reference, see [Automate Anything with Cron](/docs/guides/automate-with-cron) and [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).*
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-troubleshooting.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring -->
 
-FeaturesSkillsOptionalsoftware-development
-
 # Hermes Agent Skill Authoring
 
 Author in-repo SKILL.md files: frontmatter and structure.
@@ -229,3 +227,7 @@ A skill exists to make the agent's process more predictable — the agent reliab
 - Tests at `tests/skills/test_<skill>_skill.py` pass under `scripts/run_tests.sh`
 - Docs regenerated with scope discipline; sidebar has exactly one entry for the slug
 - `git add` + commit on the intended branch; PR opened
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/features/mcp -->
 
-Integrations
-
 # MCP (Model Context Protocol)
 
 Python dependency commands on this page use a
@@ -1052,3 +1050,7 @@ It used to be built in as `hermes mcp serve`. An MCP client configured with `"ar
 - [CLI Commands](/docs/reference/cli-commands)
 - [Slash Commands](/docs/reference/slash-commands)
 - [FAQ](/docs/reference/faq)
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mcp.md)
+
+Last updated on

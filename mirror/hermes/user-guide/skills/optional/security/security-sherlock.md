@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/security/security-sherlock -->
 
-FeaturesSkillsOptionalsecurity
-
 # Sherlock
 
 Find accounts for a username across 400+ platforms.
@@ -227,3 +225,7 @@ After running sherlock, verify:
 2. Username + NSFW flag both provided
 3. Run: `sherlock --print-found --no-color --nsfw "alice" --timeout 90`
 4. Present results
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/guides/automation-blueprints -->
 
-Guides & Tutorials
-
 # Automation Blueprints
 
 Copy-paste blueprints for common automation patterns. Each blueprint uses Hermes's built-in [cron scheduler](/docs/user-guide/features/cron) for time-based triggers and [webhook platform](/docs/user-guide/messaging/webhooks) for event-driven triggers.
@@ -602,3 +600,7 @@ If nothing noteworthy happened, respond with [SILENT].
 ```
 
 This means you only get notified when the agent has something to report.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automation-blueprints.md)
+
+Last updated on

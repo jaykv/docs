@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/health/health-fitness-nutrition -->
 
-FeaturesSkillsOptionalhealth
-
 # Fitness Nutrition
 
 Workout planning, macros, and body metrics via wger/USDA.
@@ -256,3 +254,7 @@ After calculators: sanity-check outputs (e.g. TDEE should be 1500-3500 for most 
 | Search foods | USDA | `GET /fdc/v1/foods/search?query=&dataType=Foundation,SR Legacy` |
 | Food details | USDA | `GET /fdc/v1/food/{fdcId}` |
 | BMI / TDEE / 1RM / macros | offline | `python scripts/body_calc.py` |
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)
+
+Last updated on

@@ -1,7 +1,5 @@
 <!-- converted from HTML: https://hermesagent.com/docs/user-guide/skills/optional/creative/creative-archify -->
 
-FeaturesSkillsOptionalcreative
-
 # Archify
 
 Validated interactive HTML diagrams, upstream-maintained.
@@ -61,3 +59,7 @@ of); prefer archify when the user wants validated receipts, Mermaid conversion,
 sequence/lifecycle types, or export beyond a single HTML file.
 
 Full documentation: <https://github.com/tt-a1i/archify#readme>
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-archify.md)
+
+Last updated on
