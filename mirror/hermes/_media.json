@@ -1,144 +1,222 @@
 {
  "files": {
   "https://hermesagent.com/docs/img/dashboard/admin-channels.png": {
-   "file": "_media/2b9d0aec451c68643ab1.png",
-   "bytes": 521851,
-   "type": "image/png"
+   "file": "_media/2b9d0aec451c68643ab1.webp",
+   "bytes": 52880,
+   "type": "image/webp",
+   "sha": "11a4dbbbc2fb6b4f24a136c820dddb07cd380abe5a8aff7e37268c2d80d4417d",
+   "orig_bytes": 521851,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-config.png": {
-   "file": "_media/c6600968407ee85b394d.png",
-   "bytes": 514222,
-   "type": "image/png"
+   "file": "_media/c6600968407ee85b394d.webp",
+   "bytes": 45898,
+   "type": "image/webp",
+   "sha": "41c7c136d9dba87f975dace7f2be9d082d7195a48c3086b5c26a879aa9f9d43e",
+   "orig_bytes": 514222,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-hook-create.png": {
    "file": "_media/f40885fa36ed40eb283a.png",
    "bytes": 138392,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "d568a1a9597db124f41599187b5d6eda9ce0369c614f54861d90edde9fb0e92e",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-pairing.png": {
-   "file": "_media/d98a3a91f24849316d07.png",
-   "bytes": 481850,
-   "type": "image/png"
+   "file": "_media/d98a3a91f24849316d07.webp",
+   "bytes": 25296,
+   "type": "image/webp",
+   "sha": "6eca575438b3eed6e60878fa16438408a05f6035e0f50e9542418f76827cb3da",
+   "orig_bytes": 481850,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-sessions.png": {
-   "file": "_media/6cc3ea0acf188be5d531.png",
-   "bytes": 491795,
-   "type": "image/png"
+   "file": "_media/6cc3ea0acf188be5d531.webp",
+   "bytes": 33992,
+   "type": "image/webp",
+   "sha": "5b997c10c5fc811f62f92c91f2c4f4e75d71a3d7f4618ad32b59dc2fad86ee9a",
+   "orig_bytes": 491795,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-skills-hub.png": {
-   "file": "_media/4fcc15a283f3469dacb2.png",
-   "bytes": 484669,
-   "type": "image/png"
+   "file": "_media/4fcc15a283f3469dacb2.webp",
+   "bytes": 28080,
+   "type": "image/webp",
+   "sha": "a7d7c66228f362d9529e0e703dae19e667ff8a896bbd2b4f895a59d8335d64c7",
+   "orig_bytes": 484669,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-system-curator.png": {
-   "file": "_media/b956cf1e7b6633ba4b2d.png",
-   "bytes": 494463,
-   "type": "image/png"
+   "file": "_media/b956cf1e7b6633ba4b2d.webp",
+   "bytes": 37240,
+   "type": "image/webp",
+   "sha": "3d6ac935e598f0127f075bcbe18bf2e486655a10fe9c4a7d6612276b67b11768",
+   "orig_bytes": 494463,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-system-ops.png": {
-   "file": "_media/4c492b3b98d198b164ff.png",
-   "bytes": 484316,
-   "type": "image/png"
+   "file": "_media/4c492b3b98d198b164ff.webp",
+   "bytes": 35100,
+   "type": "image/webp",
+   "sha": "fde1320f934773d1228c93e8800a80fc3d28dca5a71699465d73bf4a1305c991",
+   "orig_bytes": 484316,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-system-top.png": {
-   "file": "_media/74f73d9eab09df21ae14.png",
-   "bytes": 519615,
-   "type": "image/png"
+   "file": "_media/74f73d9eab09df21ae14.webp",
+   "bytes": 43076,
+   "type": "image/webp",
+   "sha": "3415ff4df03e5a377581affc640d1196ec24ce13cf3fa9cc0c382e1dc4d0082d",
+   "orig_bytes": 519615,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/dashboard/admin-webhooks.png": {
-   "file": "_media/ec3cf5117a164f19dd21.png",
-   "bytes": 499441,
-   "type": "image/png"
+   "file": "_media/ec3cf5117a164f19dd21.webp",
+   "bytes": 33056,
+   "type": "image/webp",
+   "sha": "874cf67a72089eec8b0f2326c9c78cebb26fa2c4f3c894903e722108b1dee52f",
+   "orig_bytes": 499441,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/cli-layout.svg": {
    "file": "_media/78aec498c8ba761a6f52.svg",
    "bytes": 3025,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "adac58bb352f6fab3cb7437a21f59ba86685f609abc2113e83bdff17c8804b36",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/dashboard-models/auxiliary-expanded.png": {
-   "file": "_media/59f3e4e676797455e0e9.png",
-   "bytes": 606838,
-   "type": "image/png"
+   "file": "_media/59f3e4e676797455e0e9.webp",
+   "bytes": 47042,
+   "type": "image/webp",
+   "sha": "9c0bf79ca5820922656c1dc066b987be73a1a6f3b4d57b46dbaf2eee55019bda",
+   "orig_bytes": 606838,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/dashboard-models/overview.png": {
-   "file": "_media/a3220af82e2601165002.png",
-   "bytes": 681292,
-   "type": "image/png"
+   "file": "_media/a3220af82e2601165002.webp",
+   "bytes": 55230,
+   "type": "image/webp",
+   "sha": "9a6e1949e0381164f3f8af09f155ab085351369c39b89d1ebe7f2e118e1544d6",
+   "orig_bytes": 681292,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/dashboard-models/picker-dialog.png": {
    "file": "_media/65a447751a5aaae13410.png",
    "bytes": 220829,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "6d931d69adfdeb4736e66aa077080cae96d6a96edd1df9d59c1d26037d105f28",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/dashboard-models/use-as-dropdown.png": {
-   "file": "_media/bc1e790e8cb6b46f2780.png",
-   "bytes": 664643,
-   "type": "image/png"
+   "file": "_media/bc1e790e8cb6b46f2780.webp",
+   "bytes": 55036,
+   "type": "image/webp",
+   "sha": "c80376cf87f16e4a250cda37f24b9473c7f2ccf2d2aeac7174cd24fb9d5ecfe7",
+   "orig_bytes": 664643,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/session-recap.svg": {
    "file": "_media/ad96b950e578ab891b26.svg",
    "bytes": 1242,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "a55992e8e2b7206e46df380680068ec2d2bffd2984f8bee90212299fcfc0f9bc",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator-demo.mp4": {
    "file": "_media/b8135c65d036e74482eb.mp4",
    "bytes": 19584,
-   "type": "video/mp4"
+   "type": "video/mp4",
+   "sha": "efa5510932ae25ee5bfc7e07b758ef32566331146c4adb895a72a8915e44e872",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator.png": {
    "file": "_media/0a08096f4fa5d621a1f3.png",
    "bytes": 30743,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "45cfb7f3678002a8a88be6fb409ac8b9c23d49018bc23a092450d6a16b4cb02d",
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/01-board-overview.png": {
-   "file": "_media/baea141aba65e4ae6c6d.png",
-   "bytes": 766059,
-   "type": "image/png"
+   "file": "_media/baea141aba65e4ae6c6d.webp",
+   "bytes": 94566,
+   "type": "image/webp",
+   "sha": "fc84d5c60b774faa72acbd67e1d9cf6f705d8841391ab1ceb08a35e49379e440",
+   "orig_bytes": 766059,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/02-board-flat.png": {
-   "file": "_media/3997ba4120e2ad02d617.png",
-   "bytes": 782295,
-   "type": "image/png"
+   "file": "_media/3997ba4120e2ad02d617.webp",
+   "bytes": 97656,
+   "type": "image/webp",
+   "sha": "1eb68f90eea92675aeab3e08da90858e6b41f19a2fa7911446bceaa5a19a8561",
+   "orig_bytes": 782295,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/03-drawer-schema-task.png": {
-   "file": "_media/f6e4faba4e47c6fadb8d.png",
-   "bytes": 487002,
-   "type": "image/png"
+   "file": "_media/f6e4faba4e47c6fadb8d.webp",
+   "bytes": 89954,
+   "type": "image/webp",
+   "sha": "c65ea825349b6fbd6ede4888db282616a2f084bd5a8bca987a4480fb717abd49",
+   "orig_bytes": 487002,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/06-drawer-crash-recovery.png": {
-   "file": "_media/bd82aa7406d26e47e755.png",
-   "bytes": 508160,
-   "type": "image/png"
+   "file": "_media/bd82aa7406d26e47e755.webp",
+   "bytes": 89950,
+   "type": "image/webp",
+   "sha": "918d385d4081d7af77d8fc6de2b756f63b23456c9c6c9f12438511c6db5ca08d",
+   "orig_bytes": 508160,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/07-fleet-transcribes.png": {
-   "file": "_media/98f00e6b0d5c2c44dd13.png",
-   "bytes": 830148,
-   "type": "image/png"
+   "file": "_media/98f00e6b0d5c2c44dd13.webp",
+   "bytes": 69646,
+   "type": "image/webp",
+   "sha": "12217d1ccca459dc1d4679c7150bb273a02470fcd067b146cb380f35485564b3",
+   "orig_bytes": 830148,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/08-pipeline-auth.png": {
-   "file": "_media/62d5f883859f7198088f.png",
-   "bytes": 823572,
-   "type": "image/png"
+   "file": "_media/62d5f883859f7198088f.webp",
+   "bytes": 71516,
+   "type": "image/webp",
+   "sha": "56141e0ca1198a266ac9c86ff511906d23944ce05be43bd14077351d50b618b4",
+   "orig_bytes": 823572,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/09-drawer-pipeline-review.png": {
-   "file": "_media/a8f52cf3dde9253d4571.png",
-   "bytes": 473844,
-   "type": "image/png"
+   "file": "_media/a8f52cf3dde9253d4571.webp",
+   "bytes": 78916,
+   "type": "image/webp",
+   "sha": "d857eb08bae2433ea1cbb7f0b510728d08e7c4290d19ad092eb262797808c6ad",
+   "orig_bytes": 473844,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/10-drawer-in-flight.png": {
-   "file": "_media/bcdee869c93a947d0652.png",
-   "bytes": 483717,
-   "type": "image/png"
+   "file": "_media/bcdee869c93a947d0652.webp",
+   "bytes": 84606,
+   "type": "image/webp",
+   "sha": "3ae0bb90387ea932b89d6c2e625b1ec399dc308c9fceb316afe371e48e50da28",
+   "orig_bytes": 483717,
+   "opt": 1
   },
   "https://hermesagent.com/docs/img/kanban-tutorial/11-drawer-gave-up.png": {
-   "file": "_media/c3ca8c3fc968c07f2afb.png",
-   "bytes": 482232,
-   "type": "image/png"
+   "file": "_media/c3ca8c3fc968c07f2afb.webp",
+   "bytes": 90838,
+   "type": "image/webp",
+   "sha": "57d37fcc54ff85f83a0a0772d37693f6f28f609eabefdf9413a80d75cad8e205",
+   "orig_bytes": 482232,
+   "opt": 1
   },
   "https://raw.githubusercontent.com/cocktailpeanut/hermes-mod/master/nous.png": {
-   "file": "_media/aec16b825a074935f414.png",
-   "bytes": 537891,
-   "type": "image/png"
+   "file": "_media/aec16b825a074935f414.webp",
+   "bytes": 126442,
+   "type": "image/webp",
+   "sha": "afeb23780791d61eabe0ac461de50b9520dfbebe6cbba7b4dee7414f1e6cb6f3",
+   "orig_bytes": 537891,
+   "opt": 1
   }
  },
  "failed": {}

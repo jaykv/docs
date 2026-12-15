@@ -16,6 +16,7 @@
 #   include     (llms) only URLs that start with one of these prefixes
 #   exclude     regexes; matching URLs (llms) or file paths (git) are skipped
 #   subdirs     (git) only copy these folders under `path` (plus root files)
+#   includes    (git) folder of Jekyll `{% include %}` snippets, kept in mirror/<slug>/_includes
 #   strip       (llms) URL prefix removed to build the local file path
 #   enabled     set to false to pause a source without deleting its mirror
 #   theme       folder in themes/ that styles this harness's site
@@ -115,6 +116,7 @@ harnesses:
     type: llms
     index: https://antigravity.google/llms.txt
     include: [https://antigravity.google/docs/]
+    exclude: ['llms(-full)?\.txt$']   # its llms.txt lists itself; a page there would clash with ours
     strip: https://antigravity.google/docs/
     theme: antigravity
     nav_start: https://antigravity.google/docs/getting-started
@@ -222,6 +224,7 @@ harnesses:
     repo: Aider-AI/aider
     ref: main
     path: aider/website/docs
+    includes: aider/website/_includes   # snippets the pages pull in with {% include %}
     nav_root: '#site-nav'
     nav_mode: single
     nav_keep_hidden: true
@@ -235,3 +238,46 @@ harnesses:
       path: HISTORY.md
       version_re: '^### Aider v(?P<version>\S+)\s*$'
       release_dates: true
+
+  fx:
+    name: fx
+    brand: {logo: "header svg.logo-fx"}
+    vendor: Vercel
+    homepage: https://fx.sh/docs
+    license: "© Vercel. All rights reserved (not openly licensed)"
+    type: llms
+    index: https://fx.sh/llms.txt
+    include: [https://fx.sh/docs/]          # the docs home is https://fx.sh/docs.md
+    exclude: ['llms(-full)?\.txt$']
+    strip: https://fx.sh/docs/
+    theme: fx
+    nav_start: https://fx.sh/docs
+    site_base: https://fx.sh/docs/
+    nav_root: 'aside.docs-sidebar-scroll nav'
+    nav_mode: tabs                           # fx and libfx each have their own sidebar
+    nav_tab_selector: "[aria-label='Documentation collections'] a"
+    changelog:
+      kind: github_file
+      repo: vercel-labs/fx
+      path: CHANGELOG.md
+      version_re: '^## (?P<version>\d+\.\d+\.\d+\S*)\s*$'
+      release_dates: true
+
+  t3code:
+    name: T3 Code
+    brand: {logo: "header[data-blume-header] a[href='https://t3.codes'] svg"}
+    vendor: T3 Tools
+    homepage: https://t3.codes/docs
+    license: MIT
+    type: git
+    repo: pingdotgg/t3code
+    ref: main
+    path: docs/user          # the pages published at t3.codes/docs (internals/ and operations/ are for contributors)
+    theme: t3code
+    nav_start: https://t3.codes/docs
+    site_base: https://t3.codes/docs/
+    nav_mode: single
+    changelog:
+      kind: github_releases
+      repo: pingdotgg/t3code
+      tag_re: '^v(?P<version>\d+\.\d+\.\d+)$'

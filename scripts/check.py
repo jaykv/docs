@@ -11,7 +11,7 @@ Each problem has a kind and a page. The kinds, worst first:
   error   broken-link     a link or asset inside the site points at nothing
   error   remote-asset    the page loads a script, style, font, image or video
                           from another site (breaks offline / air-gapped)
-  error   no-markdown     an HTML page without its Markdown twin (index.md)
+  error   no-markdown     an HTML page without its Markdown twin (<page>.md)
   error   missing-file    a site-level file is missing (llms.txt, changelog files)
   error   no-title        a page without an <h1> or <title>
   warn    empty-page      a page whose article has almost no text
@@ -176,8 +176,9 @@ def check_page(site: Site, page: str) -> tuple[list[tuple], list[tuple], set[str
                 probs.append(("raw-markup", page, m.group(0).strip()[:40]))
                 break
         if not page.startswith("changelog/") and page.endswith("index.html"):
-            md = posixpath.join(posixpath.dirname(page), "index.md")
-            links.append((md, "", page, "no-markdown"))
+            alt = soup.find("link", attrs={"rel": "alternate", "type": "text/markdown"})
+            md = target_of(page, alt["href"])[0] if alt and alt.get("href") else None
+            links.append((md or posixpath.join(posixpath.dirname(page), "index.md"), "", page, "no-markdown"))
 
     for tag, attr in (("a", "href"), ("link", "href"), ("script", "src"), ("img", "src"),
                       ("source", "src"), ("video", "src"), ("video", "poster"),

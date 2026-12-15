@@ -2,113 +2,163 @@
  "files": {
   "https://aider.chat/assets/aider-browser-social.mp4": {
    "file": "_media/5cd8363e2a3de917084b.mp4",
-   "bytes": 12945046,
-   "type": "video/mp4"
+   "bytes": 1437003,
+   "type": "video/mp4",
+   "sha": "3b64465e237312de7c377b57a73c699bb2d6c68ea050e2802b06c5fabfbcae26",
+   "orig_bytes": 12945046,
+   "opt": 1
   },
   "https://aider.chat/assets/azure-deployment.png": {
    "file": "_media/951c5c97d13447d0a72e.png",
    "bytes": 266096,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b24d85927a8c7f8d40d671843ef845c6b550f3b531401ad7cbfeb577a6014bf4",
+   "opt": 1
   },
   "https://aider.chat/assets/benchmarks-0125.svg": {
    "file": "_media/0c10b74553cca9f80f04.svg",
    "bytes": 39298,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "6a72de7b67bd695090029da4f8e4f46ce187d835bcfca140ae9b631001883a63",
+   "opt": 1
   },
   "https://aider.chat/assets/benchmarks-1106.svg": {
    "file": "_media/d36367ed3a171249f65d.svg",
    "bytes": 55076,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "53878147db4abd8b9e33aaa7bce4018d275e8b9554c3b816f4cdec8fe0a66092",
+   "opt": 1
   },
   "https://aider.chat/assets/benchmarks-speed-1106.svg": {
    "file": "_media/4cf73eeb6b6350aeb1df.svg",
    "bytes": 48157,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "370518e33dcee86acbbcfc746c3a4b7f1cdb8030dc36c71c81df147b867c6448",
+   "opt": 1
   },
   "https://aider.chat/assets/benchmarks-udiff.svg": {
    "file": "_media/d238fef8eac653399e31.svg",
    "bytes": 45258,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "81058ee05fedd129b0eeb95fe9cbb1a2011c8d51df29116d1b9ca364af00c50f",
+   "opt": 1
   },
   "https://aider.chat/assets/benchmarks.svg": {
    "file": "_media/1c41d4930976a83a897b.svg",
    "bytes": 59882,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "5379feda79f2b508379b194453f0bc1b38a786437ca1b6402e7a8c2b477cdf6b",
+   "opt": 1
   },
   "https://aider.chat/assets/browser.jpg": {
    "file": "_media/8d5862c7bfa269c19e90.jpg",
    "bytes": 406561,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "b727c504f9fc8d701383ffeeb76e856d44466a856666e24c1471571cd0d131fe",
+   "opt": 1
   },
   "https://aider.chat/assets/codespaces.jpg": {
    "file": "_media/5b0a3fe3caa30de1908b.jpg",
    "bytes": 139383,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "48303e7d762451d093c7c0369bf7432461519bb0af673c09faff262c61ad055b",
+   "opt": 1
   },
   "https://aider.chat/assets/codespaces.mp4": {
    "file": "_media/740a12a18aaaabccb8a3.mp4",
-   "bytes": 1793301,
-   "type": "video/mp4"
+   "bytes": 1277869,
+   "type": "video/mp4",
+   "sha": "c3161d5f1a6947388ba98356b9b1aa969cb79df46c6f53f3852c969ecb28252b",
+   "orig_bytes": 1793301,
+   "opt": 1
   },
   "https://aider.chat/assets/copypaste.jpg": {
    "file": "_media/fcede053700039718ef8.jpg",
    "bytes": 321735,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "27e325b452e00f5ff9ea985f14f5a1de17e17cbba051b5c923395b34138b9dc0",
+   "opt": 1
   },
   "https://aider.chat/assets/copypaste.mp4": {
    "file": "_media/fec5d59249cd8bfc8fbc.mp4",
-   "bytes": 13679407,
-   "type": "video/mp4"
+   "bytes": 5748641,
+   "type": "video/mp4",
+   "sha": "2662af552d354e584e9cafd9df50426181375b049d3b6160abc95fda16b2c1b0",
+   "orig_bytes": 13679407,
+   "opt": 1
   },
   "https://aider.chat/assets/llms.jpg": {
    "file": "_media/cb619530fe930d14d14f.jpg",
    "bytes": 113227,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "b3aa0255688a5dddad2caf93791caf8c0517318092addd666f4365042a2c9650",
+   "opt": 1
   },
   "https://aider.chat/assets/models-over-time.svg": {
    "file": "_media/e70c91c845e574993593.svg",
    "bytes": 60095,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "90425a7f175c9ab5b1082a018df18f55c0ae2dbd431da9a48f85e4417009ab4c",
+   "opt": 1
   },
   "https://aider.chat/assets/prompt-caching.jpg": {
    "file": "_media/c5a304bf80f56fbc09d4.jpg",
    "bytes": 314766,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "77d5a9ddca63f8c511aba6145097dfec0e816b0000f7f6571cac3cf3bd57d8fd",
+   "opt": 1
   },
   "https://aider.chat/assets/robot-ast.png": {
-   "file": "_media/77600abb0add30fd84eb.png",
-   "bytes": 686936,
-   "type": "image/png"
+   "file": "_media/77600abb0add30fd84eb.webp",
+   "bytes": 60606,
+   "type": "image/webp",
+   "sha": "edf6de0f9273a885182f9e51e5ba2eb9d4f717e84b293f8c7d1e0032043842ec",
+   "orig_bytes": 686936,
+   "opt": 1
   },
   "https://aider.chat/assets/robot-flowchart.png": {
-   "file": "_media/78fb034c0582f254a9b0.png",
-   "bytes": 716411,
-   "type": "image/png"
+   "file": "_media/78fb034c0582f254a9b0.webp",
+   "bytes": 39054,
+   "type": "image/webp",
+   "sha": "125308605b0a851296001af18843145464abf2a26cce2e43077b9870315dc440",
+   "orig_bytes": 716411,
+   "opt": 1
   },
   "https://aider.chat/assets/thinking.jpg": {
    "file": "_media/f33a678225b3086c0166.jpg",
    "bytes": 348914,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "b136ac583d2c15973ea9a2765d54ada8da1e8e2e6697bd8d5701fa86931ac1dc",
+   "opt": 1
   },
   "https://aider.chat/assets/watch.jpg": {
    "file": "_media/89cb50468505b2da939b.jpg",
    "bytes": 209071,
-   "type": "image/jpeg"
+   "type": "image/jpeg",
+   "sha": "1a4b682155b7d3370ed591278557b6bfb13d641961abe8f990ea8c88b03daaab",
+   "opt": 1
   },
   "https://aider.chat/assets/watch.mp4": {
    "file": "_media/931f3d6c83664e9d6538.mp4",
-   "bytes": 11339864,
-   "type": "video/mp4"
+   "bytes": 2490299,
+   "type": "video/mp4",
+   "sha": "0d5227cc52f00a93edfefaabf042912c937c4e167226fd116afe6569a0dc1594",
+   "orig_bytes": 11339864,
+   "opt": 1
   },
   "https://cdn.jsdelivr.net/npm/chart.js": {
    "file": "_media/459cd6d7de2fb24bcea6.js",
    "bytes": 222343,
-   "type": "application/javascript"
+   "type": "application/javascript",
+   "sha": "aa7281a46b2bee72d57d87f710ff7d4e085b6c44681b0eb79556dd2513c96ea8",
+   "opt": 1
   },
   "https://unpkg.com/patternomaly/dist/patternomaly.js": {
    "file": "_media/34c596c28c1b3572a3c4.js",
    "bytes": 28445,
-   "type": "text/javascript"
+   "type": "text/javascript",
+   "sha": "0b52658fa798f6c94e7e86b6cd8939e1b29cdad4c04b5a30d9017996f5259ccd",
+   "opt": 1
   }
  },
  "failed": {}

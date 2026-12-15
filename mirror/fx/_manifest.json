@@ -1,0 +1,562 @@
+{
+  "slug": "fx",
+  "type": "llms",
+  "source": "https://fx.sh/llms.txt",
+  "commit": null,
+  "updated": "2026-12-15T14:36:46+00:00",
+  "content_hash": "f22a19e444bd811ed58406d074c2ec3c9d3e31d8b3f5426eecdd1cf99c0cad35",
+  "pages": 50,
+  "failed": [],
+  "files": [
+    {
+      "path": "index.md",
+      "title": "Quick start",
+      "url": "https://fx.sh/docs.md",
+      "section": [
+        "getting started"
+      ],
+      "source": "https://fx.sh/docs.md",
+      "converted_from_html": false,
+      "sha256": "b3c324beb5d17e8ec99790e5f867f20da1af2c91b82188c363c3f64ba3366224"
+    },
+    {
+      "path": "getting-started/installation.md",
+      "title": "Installation",
+      "url": "https://fx.sh/docs/getting-started/installation.md",
+      "section": [
+        "getting started"
+      ],
+      "source": "https://fx.sh/docs/getting-started/installation.md",
+      "converted_from_html": false,
+      "sha256": "824d266f72c4fb1951e2b4a32f82a1de9ae78389f5268f2630d7409c44663ee6"
+    },
+    {
+      "path": "getting-started/authentication.md",
+      "title": "Authentication",
+      "url": "https://fx.sh/docs/getting-started/authentication.md",
+      "section": [
+        "getting started"
+      ],
+      "source": "https://fx.sh/docs/getting-started/authentication.md",
+      "converted_from_html": false,
+      "sha256": "5ad77be5d8070824ad34668b916e91b47fa0676fe57b63c75e9362b78fba3ffe"
+    },
+    {
+      "path": "stability.md",
+      "title": "Stability",
+      "url": "https://fx.sh/docs/stability.md",
+      "section": [
+        "getting started"
+      ],
+      "source": "https://fx.sh/docs/stability.md",
+      "converted_from_html": false,
+      "sha256": "04519642ed188e6e0994447571e6b446a5ce7063d1121cb6ee0c43476cc46618"
+    },
+    {
+      "path": "using-fx/working-with-fx.md",
+      "title": "Working with fx",
+      "url": "https://fx.sh/docs/using-fx/working-with-fx.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/working-with-fx.md",
+      "converted_from_html": false,
+      "sha256": "f6e10ec637fc3212bea8f4ab1e12b5ce189159862891c184fb09e9abdde97671"
+    },
+    {
+      "path": "using-fx/sessions.md",
+      "title": "Sessions",
+      "url": "https://fx.sh/docs/using-fx/sessions.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/sessions.md",
+      "converted_from_html": false,
+      "sha256": "69eec336d555671b9a8e44f595f152e61faa700a4c97edd1d42825d6731fa9a5"
+    },
+    {
+      "path": "using-fx/context-compaction.md",
+      "title": "Context compaction",
+      "url": "https://fx.sh/docs/using-fx/context-compaction.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/context-compaction.md",
+      "converted_from_html": false,
+      "sha256": "df5ff2aea60c2a3d3ee6c3d82fbec3ef770f952f5c75b70ab1fe80b81684f9f6"
+    },
+    {
+      "path": "capabilities/subagents.md",
+      "title": "Subagents",
+      "url": "https://fx.sh/docs/capabilities/subagents.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/subagents.md",
+      "converted_from_html": false,
+      "sha256": "11992a93bb778260d3a06f59dc326c1ca2720752a5b76ae31a7f38c1722b61b2"
+    },
+    {
+      "path": "using-fx/instances.md",
+      "title": "Instances",
+      "url": "https://fx.sh/docs/using-fx/instances.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/instances.md",
+      "converted_from_html": false,
+      "sha256": "15ff835ad78c190af7acf1e30be015484e48f4bf7ef07097e0207c6577180fbc"
+    },
+    {
+      "path": "capabilities/web-search.md",
+      "title": "Web search",
+      "url": "https://fx.sh/docs/capabilities/web-search.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/web-search.md",
+      "converted_from_html": false,
+      "sha256": "447052050e53e6285e63839922a993f9dc356d231320ca680b3c8479471e6c4a"
+    },
+    {
+      "path": "capabilities/vision.md",
+      "title": "Vision",
+      "url": "https://fx.sh/docs/capabilities/vision.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/vision.md",
+      "converted_from_html": false,
+      "sha256": "983f0ad9e58e7ae39e43eaba381e61f963050fd4c2ebf3b85305aabedceb1383"
+    },
+    {
+      "path": "configure-fx/models.md",
+      "title": "Models",
+      "url": "https://fx.sh/docs/configure-fx/models.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/models.md",
+      "converted_from_html": false,
+      "sha256": "a7383e8d5ef0a96f4e30c7aac7203451ad38050756c896345bed68d83e6312e6"
+    },
+    {
+      "path": "configure-fx/custom-model-connections.md",
+      "title": "Custom model connections",
+      "url": "https://fx.sh/docs/configure-fx/custom-model-connections.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/custom-model-connections.md",
+      "converted_from_html": false,
+      "sha256": "ec0bd438c212fdfeb2061c822ce2bab0f820dcdbb3eb69243a003860566f854b"
+    },
+    {
+      "path": "configure-fx/permissions.md",
+      "title": "Permissions",
+      "url": "https://fx.sh/docs/configure-fx/permissions.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/permissions.md",
+      "converted_from_html": false,
+      "sha256": "692ca29ba913c01abccb911bedca3c3ce33bdb9b48ed98b339a94919aba55035"
+    },
+    {
+      "path": "configure-fx/agent-profiles.md",
+      "title": "Agent profiles",
+      "url": "https://fx.sh/docs/configure-fx/agent-profiles.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/agent-profiles.md",
+      "converted_from_html": false,
+      "sha256": "a7984125fe924b3feb488ea0f033916e79717d8d005f7c1001440ad5412f20d3"
+    },
+    {
+      "path": "configure-fx/project-instructions.md",
+      "title": "Project instructions",
+      "url": "https://fx.sh/docs/configure-fx/project-instructions.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/project-instructions.md",
+      "converted_from_html": false,
+      "sha256": "f15d33907468e4af41888fa2f48ea6f59275a701467cfda26bdbee1982a30f1d"
+    },
+    {
+      "path": "configure-fx/additional-workspaces.md",
+      "title": "Additional workspaces",
+      "url": "https://fx.sh/docs/configure-fx/additional-workspaces.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/additional-workspaces.md",
+      "converted_from_html": false,
+      "sha256": "7c916195d2a220088d9050ca9c0609cf5de248e408e56439f7a76b2d8ca4ac5f"
+    },
+    {
+      "path": "configure-fx/themes.md",
+      "title": "Themes",
+      "url": "https://fx.sh/docs/configure-fx/themes.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/themes.md",
+      "converted_from_html": false,
+      "sha256": "6863c6f7eae2b80a8a0eb1b6582817c07d43209e8d28bb1303bef78ae41301eb"
+    },
+    {
+      "path": "capabilities/skills.md",
+      "title": "Skills",
+      "url": "https://fx.sh/docs/capabilities/skills.md",
+      "section": [
+        "extend fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/skills.md",
+      "converted_from_html": false,
+      "sha256": "7e03e84acbcc43d7b52d68482c9682414c8410fca4afa4ddafd1adecd224ada4"
+    },
+    {
+      "path": "capabilities/mcp.md",
+      "title": "MCP",
+      "url": "https://fx.sh/docs/capabilities/mcp.md",
+      "section": [
+        "extend fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/mcp.md",
+      "converted_from_html": false,
+      "sha256": "a745d962604e5a23ee2a99556a1ec920d5e343ef45d15f5d20ca1a04f08d1fe6"
+    },
+    {
+      "path": "using-fx/cli.md",
+      "title": "CLI commands",
+      "url": "https://fx.sh/docs/using-fx/cli.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/cli.md",
+      "converted_from_html": false,
+      "sha256": "0f28ce6aee6eae80cd14e05dd1a73c1c580844523265ff41138a5ea3e090e4d8"
+    },
+    {
+      "path": "using-fx/slash-commands.md",
+      "title": "Slash commands",
+      "url": "https://fx.sh/docs/using-fx/slash-commands.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/slash-commands.md",
+      "converted_from_html": false,
+      "sha256": "e113eee3e1eba1b89a328e6e594dd02b2bb4ad5a2c3a9d59ff430b99f298a7b1"
+    },
+    {
+      "path": "using-fx/keyboard-shortcuts.md",
+      "title": "Keyboard shortcuts",
+      "url": "https://fx.sh/docs/using-fx/keyboard-shortcuts.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/keyboard-shortcuts.md",
+      "converted_from_html": false,
+      "sha256": "7cac1e0fd24c8a39d495a2d40fbef325465914bf13b35e86cf94a9e946d1cde5"
+    },
+    {
+      "path": "configure-fx/configuration.md",
+      "title": "Configuration",
+      "url": "https://fx.sh/docs/configure-fx/configuration.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/configuration.md",
+      "converted_from_html": false,
+      "sha256": "210fee10be252bbfe5e350ae49c71503a3cfc707c523b9ba809aad641612b727"
+    },
+    {
+      "path": "configure-fx/context-limits.md",
+      "title": "Context limits",
+      "url": "https://fx.sh/docs/configure-fx/context-limits.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/context-limits.md",
+      "converted_from_html": false,
+      "sha256": "28bbde643cdb3b0763a109b89f02b2b13f905bc5e0788edb79843703ccaf8d64"
+    },
+    {
+      "path": "capabilities/tools.md",
+      "title": "Tools",
+      "url": "https://fx.sh/docs/capabilities/tools.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/capabilities/tools.md",
+      "converted_from_html": false,
+      "sha256": "4ac65846404e3e57046813b4da95a422949c48e372fa3d32dc5aaee3662b4c35"
+    },
+    {
+      "path": "capabilities/mcp/protocol.md",
+      "title": "MCP protocol reference",
+      "url": "https://fx.sh/docs/capabilities/mcp/protocol.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/capabilities/mcp/protocol.md",
+      "converted_from_html": false,
+      "sha256": "109fd141999eb089af0a30306bea29cf989e21886d59a60a5970e3815ff06b0e"
+    },
+    {
+      "path": "using-fx/fx-ask.md",
+      "title": "fx ask",
+      "url": "https://fx.sh/docs/using-fx/fx-ask.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/fx-ask.md",
+      "converted_from_html": false,
+      "sha256": "2e43805de6b1bc4cbe0feedaad89641bce5627831a4a21d849dd6ed571a81804"
+    },
+    {
+      "path": "using-fx/acp.md",
+      "title": "ACP server",
+      "url": "https://fx.sh/docs/using-fx/acp.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/acp.md",
+      "converted_from_html": false,
+      "sha256": "65b90b36282a9fbc367a58118dc93b72c008983016d24b46b8b1d58b6702d2d3"
+    },
+    {
+      "path": "using-fx/troubleshooting.md",
+      "title": "Troubleshooting",
+      "url": "https://fx.sh/docs/using-fx/troubleshooting.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "473ee3d0a5eb6f21469078b7f1b9b8c82069b83eabcb315ee35685cb6f84fb34"
+    },
+    {
+      "path": "using-fx/usage-and-costs.md",
+      "title": "Usage and costs",
+      "url": "https://fx.sh/docs/using-fx/usage-and-costs.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/usage-and-costs.md",
+      "converted_from_html": false,
+      "sha256": "4bcb2cfe805fbdbb778e21fe03a9ae283965c210397ab3000ab370943f2e8a46"
+    },
+    {
+      "path": "using-fx/data-and-privacy.md",
+      "title": "Data and privacy",
+      "url": "https://fx.sh/docs/using-fx/data-and-privacy.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/data-and-privacy.md",
+      "converted_from_html": false,
+      "sha256": "8302dd1b69e8c28c3e97f362063c01d28df6ff5a4743ae9ea0c40456f12028fd"
+    },
+    {
+      "path": "using-fx/share-feedback.md",
+      "title": "Share feedback",
+      "url": "https://fx.sh/docs/using-fx/share-feedback.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/share-feedback.md",
+      "converted_from_html": false,
+      "sha256": "a12f1936f3ec8b54e0d2c957f8eafecf4949755e78dab02e07dee7eb6a3e0197"
+    },
+    {
+      "path": "lib.md",
+      "title": "Overview",
+      "url": "https://fx.sh/docs/lib.md",
+      "section": [
+        "libfx / getting started"
+      ],
+      "source": "https://fx.sh/docs/lib.md",
+      "converted_from_html": false,
+      "sha256": "17abf921926b7b7101931ca9a0ddd8eaca02d9e3fb4838515b4d193cd8496ea5"
+    },
+    {
+      "path": "lib/quick-start.md",
+      "title": "Quick start",
+      "url": "https://fx.sh/docs/lib/quick-start.md",
+      "section": [
+        "libfx / getting started"
+      ],
+      "source": "https://fx.sh/docs/lib/quick-start.md",
+      "converted_from_html": false,
+      "sha256": "0e17c5a4998309b55cd48304c6bc5b7b9723bed90437615a1eeb7cce7254fed4"
+    },
+    {
+      "path": "lib/examples.md",
+      "title": "Examples",
+      "url": "https://fx.sh/docs/lib/examples.md",
+      "section": [
+        "libfx / getting started"
+      ],
+      "source": "https://fx.sh/docs/lib/examples.md",
+      "converted_from_html": false,
+      "sha256": "0e6314d495db87664e705c1e0841f56375cd743722bc8e37db312838bfe8e572"
+    },
+    {
+      "path": "lib/prompts.md",
+      "title": "Prompts and streaming",
+      "url": "https://fx.sh/docs/lib/prompts.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/prompts.md",
+      "converted_from_html": false,
+      "sha256": "d1d5c2f264d1f4b810e3852390b2c5b19b5352bd7565e70cb463b366929b9164"
+    },
+    {
+      "path": "lib/models.md",
+      "title": "Models",
+      "url": "https://fx.sh/docs/lib/models.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/models.md",
+      "converted_from_html": false,
+      "sha256": "14aedf66e5b3b167496b9bfc591f141fb4d2042d9dd7a298af9aafc8a70ca3f3"
+    },
+    {
+      "path": "lib/providers.md",
+      "title": "Providers",
+      "url": "https://fx.sh/docs/lib/providers.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/providers.md",
+      "converted_from_html": false,
+      "sha256": "0ccebf3ed0de57770be01cb540f7da3a18c8c8dd2807a80a80d490b8ebe1f154"
+    },
+    {
+      "path": "lib/tools.md",
+      "title": "Tools",
+      "url": "https://fx.sh/docs/lib/tools.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/tools.md",
+      "converted_from_html": false,
+      "sha256": "8dff733a531023c7e848ad5860a32fe4fe477288c91f218b950ffe757d81f344"
+    },
+    {
+      "path": "lib/images.md",
+      "title": "Images",
+      "url": "https://fx.sh/docs/lib/images.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/images.md",
+      "converted_from_html": false,
+      "sha256": "f69fbaba1b2999a931bde50ba9aabf13bd170bdb0c0b9cc018aab56122ff2286"
+    },
+    {
+      "path": "lib/steering.md",
+      "title": "Steering",
+      "url": "https://fx.sh/docs/lib/steering.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/steering.md",
+      "converted_from_html": false,
+      "sha256": "097b146d9b6f685cdbcb031821005aeb8f784c4fb44fd7528fe1a3db9122652a"
+    },
+    {
+      "path": "lib/checkpoints.md",
+      "title": "Save and restore",
+      "url": "https://fx.sh/docs/lib/checkpoints.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/checkpoints.md",
+      "converted_from_html": false,
+      "sha256": "feb89c16efc7abd667f43cb86774b30118ac5076226657e0fce2d45b751a31fb"
+    },
+    {
+      "path": "lib/durability.md",
+      "title": "Durability",
+      "url": "https://fx.sh/docs/lib/durability.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/durability.md",
+      "converted_from_html": false,
+      "sha256": "0d05500f3436c64b24a269df4323f6f128fe9dbfd008b9bf880a13bc3a63a163"
+    },
+    {
+      "path": "lib/mcp.md",
+      "title": "MCP",
+      "url": "https://fx.sh/docs/lib/mcp.md",
+      "section": [
+        "libfx / integrations"
+      ],
+      "source": "https://fx.sh/docs/lib/mcp.md",
+      "converted_from_html": false,
+      "sha256": "d8499b1221b64f95ec5ff11aaca071c5146bc0058f822ddb6ad3a6d513d6d37d"
+    },
+    {
+      "path": "lib/skills.md",
+      "title": "Skills",
+      "url": "https://fx.sh/docs/lib/skills.md",
+      "section": [
+        "libfx / integrations"
+      ],
+      "source": "https://fx.sh/docs/lib/skills.md",
+      "converted_from_html": false,
+      "sha256": "3d7d96ed3d8ffdbc8fbbf6738efc792c5f53b9f4c239594ce1a6e6f5b1e7b63b"
+    },
+    {
+      "path": "lib/node.md",
+      "title": "Node.js",
+      "url": "https://fx.sh/docs/lib/node.md",
+      "section": [
+        "libfx / runtimes"
+      ],
+      "source": "https://fx.sh/docs/lib/node.md",
+      "converted_from_html": false,
+      "sha256": "8c16ba98c3f7a9ffffe2adc6527d057a5d8742d48218cd1ef084143d997742a6"
+    },
+    {
+      "path": "lib/webassembly.md",
+      "title": "WebAssembly",
+      "url": "https://fx.sh/docs/lib/webassembly.md",
+      "section": [
+        "libfx / runtimes"
+      ],
+      "source": "https://fx.sh/docs/lib/webassembly.md",
+      "converted_from_html": false,
+      "sha256": "dafd4fe92c8f25a50d8288c288e7cb5872f3bc623c414f44b11d7aec561ead8b"
+    },
+    {
+      "path": "lib/terminal.md",
+      "title": "Terminal",
+      "url": "https://fx.sh/docs/lib/terminal.md",
+      "section": [
+        "libfx / runtimes"
+      ],
+      "source": "https://fx.sh/docs/lib/terminal.md",
+      "converted_from_html": false,
+      "sha256": "c3746165b72e103c0da26d60d62b2534cd98949423252f9b4fe9abfe4d0f6993"
+    },
+    {
+      "path": "lib/api.md",
+      "title": "API reference",
+      "url": "https://fx.sh/docs/lib/api.md",
+      "section": [
+        "libfx / reference"
+      ],
+      "source": "https://fx.sh/docs/lib/api.md",
+      "converted_from_html": false,
+      "sha256": "b2d6d2c7d2d063141fdff62e0eae0f34a43adc6fcff4a61ce854e139ba1d33e3"
+    }
+  ]
+}

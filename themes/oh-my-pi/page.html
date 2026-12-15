@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "nav.html" as navm %}
+{% import "nav.html" as navm with context %}
 {% import "brand.html" as brandm %}
 {% block brand %}{% if site.logo %}{{ brandm.logo(site, root, "omp") }}{% else %}<span class="omp-mark" aria-hidden="true">π</span>{% endif %}<span class="brand-name">omp</span>{% endblock %}
 {% block header_mid %}{% endblock %}

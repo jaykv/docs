@@ -197,8 +197,14 @@ function readTree() {
       const nextIdx = kids.findIndex((k, n) => n > i && !used.has(k) && hasLinks(k));
       const next = nextIdx >= 0 ? kids[nextIdx] : null;
       let immediate = next && nextIdx === i + 1 ? next : null;
-      // a list that carries its own toggle/summary is its own group, not ours
-      if (immediate && immediate.querySelector(':scope > [aria-controls], :scope > summary, :scope > details > summary, :scope > * > [aria-controls]')) immediate = null;
+      // a list that carries its own toggle/summary is its own group, not ours;
+      // a toggle placed after the list it controls ("Show more") titles nothing
+      if (immediate) {
+        const tg = immediate.querySelector(':scope > [aria-controls], :scope > summary, :scope > details > summary, :scope > * > [aria-controls]');
+        const panel = tg && tg.getAttribute('aria-controls') && document.getElementById(tg.getAttribute('aria-controls'));
+        const trailing = panel && (tg.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_PRECEDING);
+        if (tg && !trailing) immediate = null;
+      }
 
       const ctl = c.matches('[aria-controls]') ? c : c.querySelector(':scope > [aria-controls], :scope > * > [aria-controls]');
       if (ctl) {
@@ -258,11 +264,11 @@ function activeTab(tabSel) {
   const els = [...document.querySelectorAll(tabSel || 'a, button, [role="tab"]')].filter((e) => {
     const r = e.getBoundingClientRect();
     const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
-    return (tabSel || r.top >= 0 && r.top < 180) && r.height > 0 && r.width > 0 && t && t.length < 40 && !(root && root.contains(e));
+    return (tabSel || r.top >= 0 && r.top < 180) && r.height > 0 && r.width > 0 && t && t.length < 40 && (tabSel || !(root && root.contains(e)));
   });
   const txt = (e) => (e.innerText || '').replace(/\s+/g, ' ').trim();
   const marked = els.filter((e) =>
-    e.getAttribute('aria-current') === 'page' || e.getAttribute('aria-current') === 'true' ||
+    ['page', 'true', 'location'].includes(e.getAttribute('aria-current')) ||
     e.getAttribute('aria-selected') === 'true' || e.hasAttribute('data-active') && e.getAttribute('data-active') !== 'false' ||
     e.getAttribute('data-state') === 'active' || /(^|[\s_-])(active|current|selected|is-active)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : ''));
   const sig = (e) => { const cs = getComputedStyle(e); return [cs.fontWeight, cs.borderBottomWidth, cs.backgroundColor, cs.color].join('|'); };
@@ -304,6 +310,16 @@ function activeTab(tabSel) {
       }
     }
   }
+  if (!active && tabSel) {
+    // a given tab row with no marked item (e.g. just two links): the link whose
+    // address is the longest start of this page's address
+    const here = location.origin + location.pathname.replace(/\/$/, '');
+    let best = -1;
+    for (const e of els) {
+      const h = (e.href || '').split(/[?#]/)[0].replace(/\/$/, '');
+      if (h && (here === h || here.startsWith(h + '/')) && h.length > best) { best = h.length; active = e; }
+    }
+  }
   if (!active) return { title: null, row: [] };
   return { title: txt(active), row: rowOf(active).map(txt) };
 }
@@ -317,8 +333,10 @@ async function scrapeSidebar(page, url, rootSel, tabSel, keepHidden) {
   }
   await expandAll(page);
   if (keepHidden) await page.evaluate(() => { document.documentElement.dataset.hdKeepHidden = '1'; });
-  const tree = await page.evaluate(readTree);
   const tab = await page.evaluate(activeTab, tabSel || null);
+  // a tab switch drawn inside the sidebar (fx's "fx / libfx") is not part of the tree
+  if (tabSel) await page.evaluate((sel) => document.querySelectorAll(sel).forEach((e) => e.remove()), tabSel);
+  const tree = await page.evaluate(readTree);
   console.log(`    ${url}: root ${found.root}, ${count(tree)} links, tab ${JSON.stringify(tab.title)}  [${found.tried}]`);
   return { tree, root: found.root, tab };
 }
@@ -350,6 +368,14 @@ function mirroredUrls(slug, src) {
     const stem = f.path.replace(/\.(md|mdx|markdown)$/, '').replace(/(^|\/)(index|README)$/i, '');
     return base + (stem ? '/' + stem : '') + (/aider\.chat/.test(base) && stem ? '.html' : '');
   });
+}
+
+// share of links that lead to another host than the docs start page's
+function offSite(hrefs, start) {
+  const host = new URL(start).host;
+  let off = 0;
+  for (const h of hrefs) { try { if (new URL(h).host !== host) off++; } catch { off++; } }
+  return hrefs.size ? off / hrefs.size : 0;
 }
 
 function hrefsOf(tree) {
@@ -427,6 +453,9 @@ for (const [slug, src] of Object.entries(cfg)) {
           same.items = mergeTrees(same.items, r.tree);
           // keep the name that is really in the site's tab row
           if (r.tab.title && !tabRow.includes(same.title) && tabRow.includes(r.tab.title)) same.title = r.tab.title;
+        } else if (tabs.length && !r.tab.title && offSite(hrefs, src.nav_start) > 0.5) {
+          // a page that now shows another site's sidebar and no docs tab (e.g. a help centre)
+          console.log(`    skipped: most of its ${hrefs.size} links lead off the docs site`);
         } else if (tabs.length === 0 || fresh > 0) {
           const title = r.tab.title || (r.tree[0] && !r.tree[0].href && r.tree[0].title) || src.name;
           tabs.push({ title, href: next, items: r.tree, key, hsig });

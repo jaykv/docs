@@ -157,6 +157,13 @@ def url_to_path(url: str, strip: str) -> str:
     return u + ".md"
 
 
+def is_root(url: str, prefix: str) -> bool:
+    """`url` is the page at `prefix` itself: https://fx.sh/docs or its
+    Markdown twin https://fx.sh/docs.md, for the prefix https://fx.sh/docs/."""
+    u = re.sub(r"\.(md|mdx)$", "", url.split("?", 1)[0])
+    return u + "/" == prefix
+
+
 def md_candidates(url: str) -> list[str]:
     base = url.split("?", 1)[0]
     if base.endswith((".md", ".mdx", ".txt")):
@@ -645,7 +652,7 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     exc = [re.compile(p) for p in src.get("exclude") or []]
 
     def wanted(url: str) -> bool:
-        return ((not inc or any(url.startswith(i) or url + "/" == i for i in inc))
+        return ((not inc or any(url.startswith(i) or is_root(url, i) for i in inc))
                 and not any(e.search(url) for e in exc))
 
     pages = [p for p in pages if wanted(p["url"])]
@@ -692,7 +699,7 @@ def sync_llms(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
         if p.get("extra"):
             x = p["extra"]
             path = x["prefix"] + "/" + url_to_path(p["url"], x["strip"])
-        elif strip and p["url"] + "/" == strip:
+        elif strip and is_root(p["url"], strip):
             path = "index.md"
         else:
             path = url_to_path(p["url"], strip)
@@ -788,7 +795,8 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
         t = Path(tmp) / "repo"
         run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none",
              "--sparse", "--branch", ref, url, str(t)])
-        run(["git", "sparse-checkout", "set", "--no-cone", f"/{path}/"], cwd=t)
+        inc_dir = (src.get("includes") or "").strip("/")
+        run(["git", "sparse-checkout", "set", "--no-cone", f"/{path}/", *([f"/{inc_dir}/"] if inc_dir else [])], cwd=t)
         commit = run(["git", "rev-parse", "HEAD"], cwd=t)
         root = t / path
         if not root.is_dir():
@@ -818,9 +826,18 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
                     "url": f"https://github.com/{repo}/blob/{commit}/{path}/{rel}",
                     "sha256": sha256(data),
                 })
+        # snippets the pages pull in with {% include x.md %} (Jekyll's _includes),
+        # kept in _includes/ for the site build to put back in place
+        includes = []
+        if inc_dir and (t / inc_dir).is_dir():
+            for f in sorted((t / inc_dir).iterdir()):
+                if f.is_file() and f.suffix.lower() in (".md", ".markdown"):
+                    (out / "_includes").mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, out / "_includes" / f.name)
+                    includes.append({"path": f"_includes/{f.name}", "sha256": sha256(f.read_bytes())})
     if not files:
         raise RuntimeError("no Markdown files found")
-    return {"files": files, "commit": commit, "failed": []}
+    return {"files": files, "commit": commit, "failed": [], "includes": includes}
 
 
 # --------------------------------------------------------------------------
@@ -843,7 +860,8 @@ def sync_one(slug: str, src: dict) -> bool:
             prev = {}
     if src["type"] == "git" and not NO_CACHE and prev.get("type") == "git" and prev.get("commit") \
             and prev.get("source") == f"https://github.com/{src.get('repo')}" \
-            and prev.get("path") == src["path"].strip("/"):
+            and prev.get("path") == src["path"].strip("/") \
+            and prev.get("includes_path") == ((src.get("includes") or "").strip("/") or None):
         head = remote_commit(git_url(src), src.get("ref", "main"))
         if head and head == prev["commit"]:
             log(f"   ok {slug}: unchanged at {head[:7]} (cached, no clone)")
@@ -861,7 +879,7 @@ def sync_one(slug: str, src: dict) -> bool:
         log(f"   x {slug} failed: {e}  (keeping previous mirror)")
         return False
 
-    chash = content_hash(result["files"])
+    chash = content_hash(result["files"] + result.get("includes", []))
     old_manifest = dest / "_manifest.json"
     updated = now_iso()
     if old_manifest.exists():
@@ -875,6 +893,7 @@ def sync_one(slug: str, src: dict) -> bool:
         "source": src.get("index") or f"https://github.com/{src.get('repo')}",
         "commit": result.get("commit"),
         **({"path": src["path"].strip("/")} if src["type"] == "git" else {}),
+        **({"includes_path": src["includes"].strip("/")} if src.get("includes") else {}),
         "updated": updated,
         "content_hash": chash,
         "pages": len(result["files"]),

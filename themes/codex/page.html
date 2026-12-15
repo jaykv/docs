@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "nav.html" as navm %}
+{% import "nav.html" as navm with context %}
 {% import "brand.html" as brandm %}
 {% block brand %}{{ brandm.logo(site, root, "OpenAI") }}<span class="brand-name">Codex</span><span class="brand-sub">Docs</span>{% endblock %}
 {% block header_mid %}<nav class="topnav"><a class="on" href="{{ home_href }}">Docs</a>{% if hb and hb.has_changelog %}<a href="{{ top }}changelog/{{ site.slug }}/">Changelog</a>{% endif %}</nav>{% endblock %}
@@ -11,5 +11,5 @@
 {% block toc_title %}{% endblock %}
 {% block toc %}
 {% if page.toc %}<ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.html|safe }}</a></li>{% endfor %}</ul>{% endif %}
-<a class="copy-page" href="index.md">View as Markdown</a>
+<a class="copy-page" href="{{ md_url or 'index.md' }}">View as Markdown</a>
 {% endblock %}

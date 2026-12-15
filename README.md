@@ -18,6 +18,8 @@ The site **works with no internet** (it's made to be dropped into an air-gapped 
 | Oh My Pi | `/oh-my-pi/` | custom (Tailwind) | `llms.txt` |
 | Hermes Agent | `/hermes/` | Fumadocs | `llms.txt` |
 | Aider | `/aider/` | Jekyll just-the-docs | repo `aider/website/docs` |
+| fx | `/fx/` | Next.js (Vercel) | `llms.txt` |
+| T3 Code | `/t3code/` | Astro (Blume) | repo `docs/user` |
 
 Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 
@@ -55,7 +57,7 @@ sources.yaml
 - **Themes**: `themes/<slug>/` (template, CSS, fonts) on top of `themes/_shared/` (layout, search modal, copy buttons, TOC highlight, dark mode, mobile menu). Each header shows the agent's own logo (see Favicons and logos); proprietary fonts aren't copied, the nearest open fonts are used.
 - **Search**: Pagefind, one index per agent, opened with the search box, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>. A switch in the search box searches every agent at once; the front page's box does too (press Enter when no agent name matches).
 - **Offline**: `scripts/vendor_fonts.py` copies each theme's web fonts into `themes/<slug>/assets/fonts/` (run it again after changing a theme's fonts). `scripts/media.py` (in the sync job) saves every image and video the docs load from other sites into `mirror/<slug>/_media/`, and the build points pages at those copies. "Open original" buttons are gone; each page's footer shows its original address, with a Copy button.
-- **For agents**: every page has a Markdown copy at `<agent>/<page>.md` (and `<page>/index.md`), plus a "Copy page" button that copies it for pasting into an agent. `/llms.txt` lists the agents; `<agent>/llms.txt` lists every page with its summary; `<agent>/llms-full.txt` is all of them in one file. Changelogs: `/changelog/llms.txt` explains them, `/changelog/<agent>/llms.txt` lists every release, and each release is its own file, e.g. `/changelog/antigravity/antigravity-cli-v1.5.16.md`, with YAML front matter naming the `newer` and `older` files. `latest.md`, `<product>-latest.md` and `versions.json` sit beside them. All links are relative, so it works wherever the site is hosted.
+- **For agents**: every page has a Markdown copy at `<agent>/<page>.md` (`<agent>/index.md` for the first page), plus a "Copy page" button that copies it for pasting into an agent. `/llms.txt` lists the agents; `<agent>/llms.txt` lists every page with its summary; `<agent>/llms-full.txt` is all of them in one file. Changelogs: `/changelog/llms.txt` explains them, `/changelog/<agent>/llms.txt` lists every release, and each release is its own file, e.g. `/changelog/antigravity/antigravity-cli-v1.5.16.md`, with YAML front matter naming the `newer` and `older` files. `latest.md`, `<product>-latest.md` and `versions.json` sit beside them. All links are relative, so it works wherever the site is hosted.
 - **Favicons and logos**: `scripts/brand.py` (in the sync job, weekly, or with **fresh**) saves each agent's official favicon and header logo into `mirror/<slug>/_brand/`, from the selectors under `brand:` in `sources.yaml`. The build puts the favicon on the top bar and the logo in the theme's header, light and dark; an agent whose logo couldn't be saved keeps its text title, and `themes/_shared/hbar/fav/` is the fallback icon.
 - **Anchors**: `html_anchors: true` in `sources.yaml` reads each page's heading ids from the rendered page (only when its Markdown changed) into `mirror/<slug>/_anchors.json`, so links written against the original ids (`#delivery-mechanisms`) still land on the right heading.
 

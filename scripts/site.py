@@ -16,6 +16,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import mimetypes
 import os
 import posixpath
 import re
@@ -269,6 +270,13 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
                 img[attr] = local(urljoin(page_url, v))
         if img.name == "img":
             img["loading"] = "lazy"
+        # a saved copy may be a slimmer format than the original (.webm ->
+        # .mp4, .png -> .webp): a <source type> must name the copy's format
+        got = (img.get("src") or (img.get("srcset") or "").split(" ")[0]) if img.name == "source" else ""
+        if got and img.get("type") and "_media/" in got:
+            kind = mimetypes.guess_type(got.split("?")[0])[0]
+            if kind and kind != img["type"]:
+                img["type"] = kind
 
     # scripts a page loads from a CDN (e.g. a chart library): our saved copy
     for sc in soup.find_all("script", src=True):
@@ -300,8 +308,8 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
     for div in soup.select("div.highlight"):
         code = div.find("code")
         lang = ""
-        for c in (code.get("class") or []) if code else []:
-            if c.startswith("language-"):
+        for c in [*((code.get("class") or []) if code else []), *(div.get("class") or [])]:
+            if c.startswith("language-") and not lang:
                 lang = c[9:]
         div["data-lang"] = lang
         title = div.find("span", class_="filename")
@@ -375,7 +383,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         pic_re = re.compile(rf"<(?:{alt})\b[^<]*?/>", re.S)
     doc_paths = sorted(
         p.relative_to(mdir).as_posix() for p in mdir.rglob("*")
-        if p.is_file() and p.suffix.lower() in DOC_EXT and not p.name.startswith("_")
+        if p.is_file() and p.suffix.lower() in DOC_EXT
+        and not any(part.startswith("_") for part in p.relative_to(mdir).parts)
     )
     # the same official page mirrored twice (llms.txt and the sidebar sweep
     # found it under two URLs): keep the first, redirect the other to it
@@ -469,9 +478,12 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             if len(pic_re.findall(raw)) == len(pics):
                 it = iter(pics)
                 raw = pic_re.sub(lambda m: picture_html(next(it)) or m.group(0), raw)
+        if "{% include" in raw:
+            raw = jekyll_includes(raw, mdir / "_includes")
         if "{{ page." in raw or "{% if page." in raw:
             raw = liquid_page(raw, fm)
         raw = astro_base(raw, urlsplit(upstream_base or "").path)
+        raw = overview_landing(raw, src.get("site_base") or "")
         body = convert(raw, title=None)
         if src["type"] == "llms":
             body = make_rewriter(info.get("url", ""), rel, url_map)(body)
@@ -483,8 +495,13 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         if h1 and (not prefix or info.get("converted_from_html") or re.fullmatch(r"(<[^>]+>\s*)+", prefix)):
             title = re.sub(r"[*_`]|\{#[^}]*\}", "", h1.group(2)).strip() or title
             body = body[h1.end():]
-        # notes for AI agents some sites put at the top ("see llms.txt ...")
-        body = re.sub(r"\A\s*>[^\n]*(llms\.txt|Documentation Index)[^\n]*\n(>[^\n]*\n)*", "", body)
+        # notes for AI agents some sites put at the top ("see llms.txt ...", fx's
+        # "Dev channel note" that only its Markdown twins carry)
+        body = re.sub(r"\A\s*>[^\n]*(llms\.txt|Documentation Index|\*\*Dev channel note:\*\*)[^\n]*\n(>[^\n]*\n)*", "", body)
+        # fx marks dev-channel sections in the heading's own text; its site
+        # shows the plain heading, so the note moves to a line under it
+        body = re.sub(r"^(#{2,6}[ \t]+[^\n]*?)[ \t]+\((dev channel only[^)\n]*)\)[ \t]*$",
+                      lambda m: f"{m.group(1)}\n\n*{m.group(2)[0].upper()}{m.group(2)[1:]}.*", body, flags=re.M)
         # a leading "> summary" line (Mintlify) becomes the page description
         lead = re.match(r"\A\s*>\s*([^\n]+)\n(?!>)", body)
         if lead and not fm.get("description"):
@@ -508,7 +525,18 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         desc = fm.get("description") if isinstance(fm.get("description"), str) else ""
         if not desc and isinstance(fm.get("tagline"), str):
             desc = fm["tagline"]
-        content = usecase_panel(fm, md) + content
+        def panel_link(u: str) -> str:
+            # front-matter links are site-absolute on the original ("/codex/security/...",
+            # "/docs/security/..."): our page when we have it, else the original page
+            path, _, frag = u.partition("#")
+            m = re.match(r"^/(?:codex|docs)/(.+?)/?$", path)
+            if not m:
+                return u
+            for cand in (m.group(1) + ".md", m.group(1) + "/index.md"):
+                if cand in page_dirs:
+                    return rel_url(here, page_dirs[cand]) + ("#" + frag if frag else "")
+            return (src.get("site_base") or "").rstrip("/") + "/" + m.group(1) + ("#" + frag if frag else "")
+        content = usecase_panel(fm, md, panel_link) + content
         ti = page_tab.get(rel, 0)
         tab = tabs[ti] if tabs else {"items": []}
         flat = [n for n in walk_nodes(tab["items"]) if n.get("rel")]
@@ -550,16 +578,16 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             "top": up(here) + "../",        # landing page
             "theme_url": up(here) + "_theme/",
             "home_href": rel_url(here, home_dir),
+            "md_url": md_rel(here),         # this page's Markdown copy
         }
         html_out = env.get_template("page.html").render(**ctx)
         dest = site_out / here / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html_out, encoding="utf-8")
-        # the page as Markdown, for agents: <page>/index.md and <page>.md
+        # the page as Markdown, for agents: one copy, <page>.md beside the page's
+        # folder (index.md for the harness root), the address llms.txt lists
         md_text = page_markdown(title, desc, body, info.get("url") or manifest["source"], src["name"])
-        (dest.parent / "index.md").write_text(md_text, encoding="utf-8")
-        if here:
-            (site_out / (here.rstrip("/") + ".md")).write_text(md_text, encoding="utf-8")
+        (site_out / md_href(here)).write_text(md_text, encoding="utf-8")
         md_pages.append((rel, here, title, desc))
         pages.append(rel)
 
@@ -735,6 +763,12 @@ def alias_anchors(site_out: Path, upstream: dict | None = None) -> int:
         by_key: dict[str, str] = {}
         for i in _ID.findall(t):
             by_key.setdefault(_anchor_key(i), i)
+        # a heading with a note in brackets after its title ("Rename a session
+        # (dev channel only)") is linked by its title alone on the original site
+        for hm in re.finditer(r'<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h[1-6]>', t, flags=re.S):
+            bare = re.sub(r"\s*\([^()]*\)\s*$", "", re.sub(r"<[^>]+>", " ", hm.group(2)).strip())
+            if bare and _anchor_key(bare) != _heading_key(hm.group(2)):
+                by_key.setdefault(_anchor_key(bare), hm.group(1))
         for frag in sorted(frags):
             real = by_key.get(_anchor_key(frag))
             name = html.unescape(unquote(frag))
@@ -961,7 +995,61 @@ def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
     return out
 
 
-def usecase_panel(fm: dict, md) -> str:
+def overview_landing(raw: str, site_base: str) -> str:
+    """Codex section pages (Administration, Features, ...) are one
+    <CodexDocsOverviewLanding> component whose props hold the whole page: an
+    intro, a call to action and sections of linked pages. Write them out as
+    Markdown so the page isn't empty."""
+    m = re.search(r"<CodexDocsOverviewLanding\b(.*?)\n/>", raw, re.S)
+    if not m:
+        return raw
+    props = m.group(1)
+
+    def prop(name):
+        i = props.find(name + "={")
+        if i < 0:
+            s_ = re.search(name + r'="([^"]*)"', props)
+            return s_.group(1) if s_ else None
+        rest, depth = props[i + len(name) + 2:], 0
+        for k, ch in enumerate(rest):
+            if ch in "[{":
+                depth += 1
+            elif ch in "]}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return yaml.safe_load(rest[:k + 1])
+                    except yaml.YAMLError:
+                        return None
+        return None
+
+    def url(h):
+        h = str(h or "")
+        mm = re.match(r"^/(?:codex|docs)/(.*)$", h)
+        return (site_base.rstrip("/") + "/" + mm.group(1)) if mm and site_base else h
+
+    out = []
+    for key in ("description", "intro"):
+        v = prop(key)
+        if isinstance(v, str) and v.strip():
+            out.append(v.strip())
+    cta = prop("primaryCta")
+    if isinstance(cta, dict) and cta.get("href"):
+        out.append(f"[{cta.get('label') or 'Start here'}]({url(cta['href'])})")
+    for sec in prop("sections") or []:
+        if not isinstance(sec, dict):
+            continue
+        out.append(f"## {sec.get('title', '')}".rstrip())
+        if sec.get("description"):
+            out.append(str(sec["description"]).strip())
+        items = [f"- [{p_.get('title', '')}]({url(p_.get('href'))})" + (f": {str(p_['description']).strip()}" if p_.get("description") else "")
+                 for p_ in sec.get("pages") or [] if isinstance(p_, dict) and p_.get("href")]
+        if items:
+            out.append("\n".join(items))
+    return raw[:m.start()] + "\n\n".join(out) + "\n" + raw[m.end():]
+
+
+def usecase_panel(fm: dict, md, link=lambda u: u) -> str:
     """Use-case pages (learn.chatgpt.com) keep their substance in front matter:
     what it's best for, the plugins it uses and a starter prompt. The original
     page shows them, so we do too, as written."""
@@ -980,7 +1068,7 @@ def usecase_panel(fm: dict, md) -> str:
         for k in sk:
             if isinstance(k, dict):
                 name = esc(str(k.get("token", "")))
-                name = f'<a href="{esc(k["url"])}">{name}</a>' if k.get("url") else name
+                name = f'<a href="{esc(link(str(k["url"])))}">{name}</a>' if k.get("url") else name
                 lis.append(f"<li><code>{name}</code>" + (f" — {esc(str(k['description']))}" if k.get("description") else "") + "</li>")
         if lis:
             out.append("<h4>Plugins</h4><ul>" + "".join(lis) + "</ul>")
@@ -1163,6 +1251,21 @@ def rebuild_tabs(soup) -> None:
             i = j if j > i else i + 1
 
 
+def jekyll_includes(text: str, inc: Path, depth: int = 0) -> str:
+    """Put Jekyll's `{% include x.md %}` snippets (mirror/<slug>/_includes) back
+    in place. Snippets that are scripts or styles for a player we don't carry
+    are left out, as are ones we don't have."""
+    def one(m):
+        f = inc / m.group(1)
+        if depth > 4 or f.suffix.lower() not in (".md", ".markdown") or not f.is_file():
+            return ""
+        t = f.read_text(encoding="utf-8")
+        if "<script" in t:
+            return ""
+        return jekyll_includes(t, inc, depth + 1).strip("\n")
+    return re.sub(r"\{%-?\s*include\s+([\w./-]+)[^%]*-?%\}", one, text)
+
+
 def liquid_page(text: str, fm: dict) -> str:
     """The bits of Jekyll's Liquid that only read the page's own front matter:
     `{% if page.x %}...{% endif %}` (no else, no nesting) and `{{ page.x }}`,
@@ -1316,6 +1419,11 @@ def md_href(here: str) -> str:
     return here.rstrip("/") + ".md" if here else "index.md"
 
 
+def md_rel(here: str) -> str:
+    """link (relative to the page itself) to its Markdown copy."""
+    return "../" + here.rstrip("/").rsplit("/", 1)[-1] + ".md" if here else "index.md"
+
+
 def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict,
                md_pages: list, synced: str, has_changelog: bool) -> None:
     info = {rel: (here, title, desc) for rel, here, title, desc in md_pages}
@@ -1363,7 +1471,7 @@ def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict
     full = [f"# {src['name']} docs (all pages)", ""]
     for rel, here, title, desc in md_pages:
         full.append(f"<!-- page: {md_href(here)} -->")
-        full.append((site_out / here / "index.md").read_text(encoding="utf-8"))
+        full.append((site_out / md_href(here)).read_text(encoding="utf-8"))
     (site_out / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
 
 

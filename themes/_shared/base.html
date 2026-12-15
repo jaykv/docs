@@ -1,4 +1,4 @@
-{% import "nav.html" as navm %}
+{% import "nav.html" as navm with context %}
 <!doctype html>
 <html lang="en" data-theme="{{ site.default_mode or 'light' }}" class="t-{{ site.theme }}">
 <head>
@@ -11,7 +11,7 @@
 <script>try{var m=localStorage.getItem('hd-mode');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 {% if site.fonts_local %}<link rel="stylesheet" href="{{ theme_url }}fonts/fonts.css">
 {% endif %}
-<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">
+<link rel="alternate" type="text/markdown" href="{{ md_url or 'index.md' }}" title="This page as Markdown">
 <link rel="help" type="text/plain" href="{{ root }}llms.txt" title="Index of these docs for AI agents">
 <link rel="stylesheet" href="{{ theme_url }}base.css">
 <link rel="stylesheet" href="{{ theme_url }}pyg.css">
@@ -67,7 +67,7 @@
     {% block footer %}
     <footer class="mirror-note" data-pagefind-ignore>
       Unofficial mirror of the {{ site.name }} docs by {{ site.vendor }}{% if site.synced %}, synced {{ site.synced }}{% endif %}.
-      <a href="index.md">This page as Markdown</a> · <a href="{{ root }}llms.txt">llms.txt</a>
+      <a href="{{ md_url or 'index.md' }}">This page as Markdown</a> · <a href="{{ root }}llms.txt">llms.txt</a>
       <br>Original page: <a class="src-url" href="{{ page.upstream | replace('.md', '') }}" target="_blank" rel="noopener">{{ page.upstream | replace('.md', '') }}</a> <button class="src-copy" type="button" data-copy-text="{{ page.upstream | replace('.md', '') }}">Copy</button>
     </footer>
     {% endblock %}

@@ -3,537 +3,766 @@
   "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/add-google-drive-folder.webp": {
    "file": "_media/6b92de59baccec715e6e.webp",
    "bytes": 138290,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "6569b5f414851c7967f1759925eb0d1eaf0955f18a86654fa768425fe682c4e1",
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/connect-google-drive.webp": {
    "file": "_media/6e29be49d9bafa0ba864.webp",
    "bytes": 119166,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "5b89b0bf9029063006cd283cede2daf3ad4fa54b94c92e813b29299766c95165",
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/open-file-explorer.webp": {
    "file": "_media/56cad38b43999a0ba61d.webp",
    "bytes": 114018,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "60e365991e206f203dc782850cda1500163bb4519e3387fd7a625c7f8bd7e8bc",
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/runme-ai-tour-demo.webm": {
    "file": "_media/bc00400ac1d64d6b01f4.webm",
    "bytes": 448096,
-   "type": "video/webm"
+   "type": "video/webm",
+   "sha": "7cc5d99ef5c4697c8946974261ee035be95423795de904bbc37241746bdbefbe",
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/tour-demo-poster.webp": {
    "file": "_media/c502f7d1316d2fa76319.webp",
    "bytes": 78016,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "873e7f88529fe6e8692f819e46a95135afe3a3421fab153fafabb9712677e497",
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/build-plugins/create-plugin-2x-hq.webm": {
-   "file": "_media/de3dc96995b7030b907c.webm",
-   "bytes": 18253154,
-   "type": "video/webm"
+   "file": "_media/de3dc96995b7030b907c.mp4",
+   "bytes": 671442,
+   "type": "video/mp4",
+   "sha": "63c8d52b17fca2774b6dd32858f5dffbaaa4af94fbab4bd74dc79f36c70b5fde",
+   "orig_bytes": 18253154,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/01-what-transfers-hq.mp4": {
    "file": "_media/4cc9d05d34fcc124d8da.mp4",
-   "bytes": 4327034,
-   "type": "video/mp4"
+   "bytes": 1260186,
+   "type": "video/mp4",
+   "sha": "00a1806e0c66d4f2e1cc1b6efa3678676554b3573a120a77a99d8d5a05b53eb7",
+   "orig_bytes": 4327034,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/02-prioritize-workflows-hq.mp4": {
    "file": "_media/3b233cbf0d49fc92b4d2.mp4",
-   "bytes": 2623021,
-   "type": "video/mp4"
+   "bytes": 754665,
+   "type": "video/mp4",
+   "sha": "a0d529a661896cdf35ca603ed7e0298827a175588400b8af2e5c5fbb824d5089",
+   "orig_bytes": 2623021,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/03-migration-walkthrough-hq.mp4": {
    "file": "_media/795589b21af3259cd2e5.mp4",
-   "bytes": 5580870,
-   "type": "video/mp4"
+   "bytes": 1612054,
+   "type": "video/mp4",
+   "sha": "58ebcaaf10429d25aacc2660526212d3a0e7f8ae0f99cf2c0c82d7451c6af09a",
+   "orig_bytes": 5580870,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/04-test-and-share-hq.mp4": {
    "file": "_media/c6d65053c2ff3ac7e7f1.mp4",
-   "bytes": 1189422,
-   "type": "video/mp4"
+   "bytes": 323069,
+   "type": "video/mp4",
+   "sha": "213baeb2a165d12cbc72f04709f4a5975159f6dfbc2888d6a989d8befd5c46c3",
+   "orig_bytes": 1189422,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/codex/migrate-custom-gpts/invoke-plugin-hq.webm": {
-   "file": "_media/e6ef6ba4f2ce4e8427bd.webm",
-   "bytes": 9985051,
-   "type": "video/webm"
+   "file": "_media/e6ef6ba4f2ce4e8427bd.mp4",
+   "bytes": 216919,
+   "type": "video/mp4",
+   "sha": "a6ed584be8f545544cec355a8396a4e127a307d1a0eed65ce2b593d297c36a1e",
+   "orig_bytes": 9985051,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/dots/demos/dots-demo-codex-tasks-1080p-v1.webm": {
-   "file": "_media/086845a2e1740642dc1a.webm",
-   "bytes": 1738866,
-   "type": "video/webm"
+   "file": "_media/086845a2e1740642dc1a.mp4",
+   "bytes": 716758,
+   "type": "video/mp4",
+   "sha": "16ccb202471937d0582a632edad42425e0844f012e973f13095b3622d96826f2",
+   "orig_bytes": 1738866,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/docs/dots/demos/dots-demo-mobile-onboarding-1080p-v1.webm": {
-   "file": "_media/2057eafe32b5434bc99b.webm",
-   "bytes": 2054769,
-   "type": "video/webm"
+   "file": "_media/2057eafe32b5434bc99b.mp4",
+   "bytes": 1060593,
+   "type": "video/mp4",
+   "sha": "9556d9f8b4b092e603464b5bca2f7600276783c67f0df18c3f87ce4e6e351056",
+   "orig_bytes": 2054769,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/ask-a-question.webm": {
-   "file": "_media/77412773066cff1262ed.webm",
-   "bytes": 7891905,
-   "type": "video/webm"
+   "file": "_media/77412773066cff1262ed.mp4",
+   "bytes": 3028598,
+   "type": "video/mp4",
+   "sha": "6ac3bbec12ddda052e6b18698289cad43283d736069e4cf69141184229869607",
+   "orig_bytes": 7891905,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/connect-your-data.webm": {
-   "file": "_media/f5089549eda34902c79c.webm",
-   "bytes": 8277777,
-   "type": "video/webm"
+   "file": "_media/f5089549eda34902c79c.mp4",
+   "bytes": 4408731,
+   "type": "video/mp4",
+   "sha": "842426d2a00000912515ba51502341e9461f40c6d27ac4e7cb201e86006e00b2",
+   "orig_bytes": 8277777,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/create-a-dashboard.webm": {
-   "file": "_media/34a473afa836131e2bbf.webm",
-   "bytes": 7736258,
-   "type": "video/webm"
+   "file": "_media/34a473afa836131e2bbf.mp4",
+   "bytes": 2549614,
+   "type": "video/mp4",
+   "sha": "2e202f13e3ce3c749cf1160171698f28d1090ab21cf09323c76ed9512ed66a1d",
+   "orig_bytes": 7736258,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/meet-the-data-agent.webm": {
-   "file": "_media/a64a3c005cfdcaff5bdc.webm",
-   "bytes": 8307717,
-   "type": "video/webm"
+   "file": "_media/a64a3c005cfdcaff5bdc.mp4",
+   "bytes": 5059244,
+   "type": "video/mp4",
+   "sha": "e116d9d46f9183b69fd2692e7e5fe4249d8f361eb6c4788c419e454a2d89b752",
+   "orig_bytes": 8307717,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/data-agent/v1/share-a-report.webm": {
-   "file": "_media/4ded96b52e1f886acc7f.webm",
-   "bytes": 7090703,
-   "type": "video/webm"
+   "file": "_media/4ded96b52e1f886acc7f.mp4",
+   "bytes": 2225098,
+   "type": "video/mp4",
+   "sha": "b62458ea1556188e6a5765e2a2ecf7e4096fc3ea577c37c95c9b43dfca46751b",
+   "orig_bytes": 7090703,
+   "opt": 1
   },
   "https://cdn.openai.com/devhub/videos-learn/work-101/chatgpt-101-v35/getting-started.webm": {
-   "file": "_media/fd71ddf9ab8f1ab2e444.webm",
-   "bytes": 12054485,
-   "type": "video/webm"
+   "file": "_media/fd71ddf9ab8f1ab2e444.mp4",
+   "bytes": 6234498,
+   "type": "video/mp4",
+   "sha": "2f22ec160e1cf1f8f7f16ba3533d1bdb49b51dcc09ca78cc68832dc7fd17d1ce",
+   "orig_bytes": 12054485,
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/book-swap-flyer-example.webp": {
    "file": "_media/618f644b4a7c3e81137c.webp",
    "bytes": 98516,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "abcc463552325a7bce44e2408ce27ecc06ccacd247f71f0df937905ba07dbe75",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-1.webp": {
    "file": "_media/fd98b8effcdd8670ce92.webp",
    "bytes": 125574,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "5d579ef3c2bd0008b1e49b034899cb0e7a1468b60b3a4df7dab95ddd4927a671",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-2.webp": {
    "file": "_media/f8dad71a430de721e640.webp",
    "bytes": 119822,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "1fff68d2dcc4259939c2e8f5be545a27ea0d6e331c8c948a71e69d7328e0a2d4",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-3.webp": {
    "file": "_media/8565afc37b31080cd28c.webp",
    "bytes": 124048,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "7f7fcc044b88bad978a5d9ab6c9b2ce2eaba8331065505852beddd9637435515",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/discover-protein-folding-architectures-simplex.webp": {
    "file": "_media/baf959b2fef1f0e56efb.webp",
    "bytes": 57112,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "4523a18442f00f7b34e96c7ba944208c6e0bef5b3938b1165594ba2b70a00d8a",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-1.webp": {
    "file": "_media/ca07413569d956a7511e.webp",
    "bytes": 707976,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "adcb52f187c53b981bf26533beb27a2129c6fbf6e9a990f209cf46a70858ba71",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-2.webp": {
    "file": "_media/a736d9caa07d474cd311.webp",
    "bytes": 687250,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "4a41b839121d457014ac0013fd156d64e178f6c5538409c24952e1a1a727246c",
+   "opt": 1
   },
   "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-3.webp": {
    "file": "_media/e5f02c29e233df595bf6.webp",
    "bytes": 1051160,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "ca1f5a008fe08d8bf2836149117600675bf487cce36e1734911cac40005d555d",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/amazon-bedrock/cli-credential-options.webp": {
    "file": "_media/3838496432460193ea8e.webp",
    "bytes": 14424,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0f707649be080efdc824107bbc9fa1589b36f286c412ddbad9e577a3392461fc",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/amazon-bedrock/desktop-credential-options.webp": {
    "file": "_media/0f6b526dc5b93b40f0cf.webp",
    "bytes": 497916,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "27609e159546b7bd69b4ed3cc52466ea0c28f7afc02a39824f4e7e132c77a082",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/amazon-bedrock/desktop-provider-selection.webp": {
    "file": "_media/d2b5c0cb36c6f8a5c79d.webp",
    "bytes": 6792,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "6d5c9bea6458eb75335cb25314d947401e27663f11fec1aa0a6c9be39d89cc73",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/custom-mcp/how-a-request-works-poster.webp": {
    "file": "_media/b9f7fba1886542cce5f7.webp",
    "bytes": 12994,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "760b3bfde5aee50910bfeeefa46d29e86e2b2dab0926e20b56148522347b3b72",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/daybreak/daybreak-application-under-review-focused-v3.webp": {
    "file": "_media/8ebde5de895f7c856b3e.webp",
    "bytes": 15864,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "896099b07191b0a383255e4d1ff4c62bd62fde461797f734979206c44d32bc72",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/daybreak/daybreak-model-picker-v2.webp": {
    "file": "_media/5d3768d0647d98e63626.webp",
    "bytes": 318670,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c73663dd5b9e177f3e7808764e22587a4420a527d6033a0a07f34993be8abd70",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/daybreak/daybreak-models-roles.webp": {
    "file": "_media/16380371adc45f2e285b.webp",
    "bytes": 8224,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "9c3551d2986d1f8c41dd43da0abb85f1dcd38dfe5fe65420636c9f25909efe50",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/daybreak/daybreak-role-override.webp": {
    "file": "_media/a4dc4a2d4be1ac4e6472.webp",
    "bytes": 40652,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "e1b761cb82fcae78e22079fcd658f646e50cf8fef5230d0c8c32f75f54ff6828",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/daybreak/daybreak-workspace-trusted-access.webp": {
    "file": "_media/183a344258bb0939e462.webp",
    "bytes": 14024,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "10c417e112aa60a0d9210cdc6d33463fd888c28fbca135369e5e027e52e64fd1",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/dynamic-groups/create-dynamic-group.webp": {
    "file": "_media/389550d2d8b086984720.webp",
    "bytes": 16384,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "b552987cc261d210b97ae365b6dd2986a34176a62710e6a760a0be01d0630a41",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/dynamic-groups/group-settings.webp": {
    "file": "_media/56ecb89c16f17f444ed9.webp",
    "bytes": 26256,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "ec2025b782c1a2d0c13d2124e5dd2ad23b9aff31738ef6119bf15a2e2d4e9ba1",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/dynamic-groups/member-scim-attributes.webp": {
    "file": "_media/1adc9db6d701bf7da5a9.webp",
    "bytes": 41406,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "2507b2111fe7579667bbd31c8afea1360987078ab85e72815c0f606b3acde89c",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/dynamic-groups/membership-rules.webp": {
    "file": "_media/9aa065be0d40e6a5909b.webp",
    "bytes": 20262,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "68453a4da1023f493674e44b1790e6372560355cd381f5559dc5791e7b58be5a",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/dynamic-groups/resync-status.webp": {
    "file": "_media/2b29e090ce46ba139e39.webp",
    "bytes": 6436,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "7395fb7a1caef3b6c63c12730612ee5ca0aca98b1f8bbede0da42620f0115da8",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/chatgpt-gateway-before-after-header-light.webp": {
    "file": "_media/5575fe83a21cae5c0d05.webp",
    "bytes": 146758,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "8e1a9b83cfecbfb115a4f22aefbb13550c9e5c1e1da8a9ffc8983323e34513af",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/chatgpt-gateway-before-after-light.webp": {
    "file": "_media/216817a429ca7da3806a.webp",
    "bytes": 88078,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "da5cf17f6354ecf75f2f3f78ddbfca22b188be02dcc133d349fa0fc78259bccc",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/chatgpt-gateway-runtime-header-light.webp": {
    "file": "_media/815fc99b82a448b85c09.webp",
    "bytes": 21076,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "33c4baaa52b2877cfa99f927334d912183d9f8a9c2eecae40bec4f270958589d",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/chatgpt-gateway-runtime-light.webp": {
    "file": "_media/47f7f4944951496c7d26.webp",
    "bytes": 16048,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "24bb6a95904ba243ecb3a3842b2b983dfdf73e9cedc0a69df9f0c3b0f01655f2",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/cli-add-provider.webp": {
    "file": "_media/f5f2568a6138fb83a2f5.webp",
    "bytes": 15818,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "41dca5df146e738dab0333ff3f9259c7a6a7b325b13be92df1f13a2e310b1b88",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/cli-provider-list.webp": {
    "file": "_media/6768242004d1ea4e795f.webp",
    "bytes": 17892,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "5938029c45fc465fc0ac98f7814d62ca0bf20c58f3e3efc420a7bd2d3760a334",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/desktop-add-provider.webp": {
    "file": "_media/5f0290d3ed6e356caa57.webp",
    "bytes": 59230,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0db6e33781d8f65fd0dd7bdf0c6c46bb7f37184ebee6b4fb2382d79cca5fc38b",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/gateways/desktop-model-providers.webp": {
    "file": "_media/446126f0aea84fe62b3a.webp",
    "bytes": 39586,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "042f6af02ee3b66a10d1514396785bc50494b3eee7025934fc931bf9661dfa61",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/google-cloud/cli-project-setup.webp": {
    "file": "_media/73aeee04f8c9b0ecd867.webp",
    "bytes": 7418,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "258da9f3f80aa61251f4274c63caa37db9240668c756e77ebd4cc05529ae34ba",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/google-cloud/cli-provider-selection.webp": {
    "file": "_media/8bfe6777a81876a9ad55.webp",
    "bytes": 11612,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "b12b7d2320a67b145d3fe12dd0592bbd7d05bfc54e8525b555b24018b639038b",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/google-cloud/desktop-provider-selection.webp": {
    "file": "_media/0bddd73111e538dc4228.webp",
    "bytes": 27370,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "957e9dbece85e342f61344d679aba9ce1d768e120b6b7376e6e9f16bd0cc9a87",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/google-cloud/desktop-setup.webp": {
    "file": "_media/413191a564e30f610866.webp",
    "bytes": 34890,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "22f89b8c62ae4fa70495cb9d7ae99ef26cba1da7c20dcc60cd957599ded697d8",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/guides/build-ai-native-engineering-team.png": {
    "file": "_media/a7169ccfea2b2ac6a928.png",
    "bytes": 267801,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8ab536b1e0bcbcdd79d2017a81d09c8d14e08a4bce2ad70b78801f0cbd6e9c43",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/changes-scan.webp": {
    "file": "_media/489fa962d7f890152b02.webp",
    "bytes": 109810,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "423243b83ba0e21bc6acd987d50fd635b8a430d181fb7d0d589f15ba78ee7297",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/cloud-settings.webp": {
    "file": "_media/31167a7da4cb9985ff8f.webp",
    "bytes": 91928,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "a889b09ecbbc1c29e4416902e33861728955ddbb4e987ca98b45e37c46764d33",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/define-security-policy.webp": {
    "file": "_media/fd695bfe91e282757eba.webp",
    "bytes": 125716,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "a819b9b43ffd7260074588b5829aa13fcd44b977280c9f45236e9648fd5b1f1f",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/dependabot-ledger.webp": {
    "file": "_media/509525869e9c3d926db6.webp",
    "bytes": 200372,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "fbf968076febf08dc2cba4fd84b814d439faf3a6d0e8bcb72d8e40f62618b158",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/dependabot-triage.webp": {
    "file": "_media/e5f7b7c05d3444685130.webp",
    "bytes": 80922,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "bfd413afaac961eea6688cf0d472d541ff4e0864ead65a71c6202952d9ef26f5",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/desktop-review-prompt.webp": {
    "file": "_media/3318675de7250e8dbc74.webp",
    "bytes": 71988,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "2154f857fb0d1ceb08a518d7965cae565871f4c47402da3f101ca417719dfacf",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/github-review-finding.webp": {
    "file": "_media/ace9028cf81afc968fcd.webp",
    "bytes": 167016,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "a9fee26a18b7aa26dc64f7e27bdc2296c6e00db62444f8b5ae881c3cd8ef2af1",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/path-overrides.webp": {
    "file": "_media/43a4086bb9863419e548.webp",
    "bytes": 47598,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "d525e120c72ea129c03bab569f1bae3ea25b21a30bd1d7e5d7343541213c4eff",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/secure-sdlc/threat-model.webp": {
    "file": "_media/f1f41cfcb5b4ee8dfb55.webp",
    "bytes": 60350,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "1827e6ae516f4d063122327af1b6ff235570b1d8e2700aad8289061d728b8423",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/self-managed/direct-light.webp": {
    "file": "_media/db784a26c183255ecb32.webp",
    "bytes": 36120,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "8a3db89074a93148ac563d988e06dc430f397e33064083b47e4fdb4d7ee507cb",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/self-managed/gateway-light.webp": {
    "file": "_media/4721359a3689f1520c7e.webp",
    "bytes": 36778,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "ae87eb9eacf9977e22161d361bbc8b7c14e32e76578a22586f566d104422d441",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/calculator.webp": {
    "file": "_media/616b0de97680e27f89bc.webp",
    "bytes": 95630,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "98a723764924d305762f711d208d73aba92724386bfeb896628f6cd9b5ad26f6",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/controls.webp": {
    "file": "_media/322ea585e8654e1761a8.webp",
    "bytes": 144424,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "18ae1f3f74c4a4442b50886b4d2bf6a8a2ddbbb760f728eec218ca48107090c8",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/dashboard.webp": {
    "file": "_media/ef07cc66983665b8b4b5.webp",
    "bytes": 86980,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "217210ce299d3b1fef914d3f8ae06fe956499ece230bda22e6fd6f80e24fffb6",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/hub.webp": {
    "file": "_media/39b89d7480cf4240f4c2.webp",
    "bytes": 172206,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "386e3390d96707f1461ce65fc4b85d1a85c3ee8cdc3c5e470bd81125b8a3c593",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/intake.webp": {
    "file": "_media/49b72738c450f5cff0e3.webp",
    "bytes": 94642,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "015e0668e36756fc19710787d2f363fc6409c0e957fdf0ce6ced0e42e66a63f0",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/process.webp": {
    "file": "_media/2120e0f5677e48708d07.webp",
    "bytes": 78554,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "7639a4429925f6c382ea1916deb12176c702f2057e3b60cba85e202c1e77bc64",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/publishing.webp": {
    "file": "_media/ce0e217484b0d1e982d4.webp",
    "bytes": 120772,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0eb609ec5899a8fe433fca3f2f1b13ca1f2fbea78cbc04566c383a69795a18d4",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/sites/tracker.webp": {
    "file": "_media/a609d6a495ea082fb0fa.webp",
    "bytes": 80874,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "8a35de080f52aa2b625504bc885db58c70d49858528da650a4a9ba3918c1fab8",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/eruption-concept.webp": {
    "file": "_media/24dec5289f2f8eb9d567.webp",
    "bytes": 149038,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "1af159c5d34da21e513bd005954836b81ff56ebf781933efbf7d620923c56e9c",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/moth-icon.svg": {
    "file": "_media/ad53e867114e8b8b09da.svg",
    "bytes": 41279,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "22e511ffd7b9fec0aa5fab52a97723c53241b2e809edc27c7958608e12e2c5d3",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/museum-gallery.webp": {
    "file": "_media/ff844aac4ceef449004a.webp",
    "bytes": 160490,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c4fc22dc433c20c75d5bf6fd7a22d073534ebc64096f07e2dd054ced5d95856a",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/pelican.webp": {
    "file": "_media/f88b0758cd69641650b0.webp",
    "bytes": 83300,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "38dceaf22d882dd7e8213656cb3a4aa33971697f1a399935499b7869c752b7e8",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/tide-pool.webp": {
    "file": "_media/4703ae45ff544b360f51.webp",
    "bytes": 149768,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "1228b1b2ab45c6baddd937f10f248a5ef0181bb2ea910359245832b3447516fb",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/svg-3d-design/woodland.webp": {
    "file": "_media/104b0aba639d938f24a0.webp",
    "bytes": 126744,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "b14740c5bd2edaa805eb1fcd709c9a09ea8d3a845cf97d9c47c6d61cb0d776b4",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/use-cases/bug-automation-light.png": {
    "file": "_media/0e640ec652040c533757.png",
    "bytes": 84659,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8726ab3d8fd75e9f2b85f18dcf022b60c268030177176b5f76968481f315b7ba",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/use-cases/macos-sidebar-detail-inspector.png": {
-   "file": "_media/d76fe8368f1098585efc.png",
-   "bytes": 371727,
-   "type": "image/png"
+   "file": "_media/d76fe8368f1098585efc.webp",
+   "bytes": 26852,
+   "type": "image/webp",
+   "sha": "f943ebbd0af29774316c9ac0a4c6d2e27d541513dc9f6402978d11ec71e5e581",
+   "orig_bytes": 371727,
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-cloud/cloud-computer-permissions.webp": {
    "file": "_media/5133b6705dabf57415f3.webp",
    "bytes": 120328,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "564b7522746d6fc66c4faacd95e3b030c398d361d5335e01e4d98d162fd85188",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-codex-analytics/category-details.webp": {
    "file": "_media/fcc0104f085625492e3a.webp",
    "bytes": 46818,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c502e8ae91765c9df7d80e4d7c29749e7f70b1d3ff6d705da3522f746f8a2fde",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-codex-analytics/code-review-prs-reviewed.webp": {
    "file": "_media/a21b53d44af0efc9d513.webp",
    "bytes": 9744,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "b6b4232f3f6417076e348a042b4b81123bc7f3b34bb51bc9ba9275fce53b156c",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-codex-analytics/expanded-tasks.webp": {
    "file": "_media/b49042f1be73407b4d04.webp",
    "bytes": 38578,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "27dbf2df1416a73781a7c7896b81c5264fcafdc57d6941eadf12068ba05a3f99",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-codex-analytics/use-case-table.webp": {
    "file": "_media/1cd6d976897f5e5c901d.webp",
    "bytes": 35914,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "50fa1b0511a579edd47e4165d0a7aaca87a09fe99a82ca0bf21b031a170079ed",
+   "opt": 1
   },
   "https://developers.openai.com/images/codex/work-codex-analytics/use-cases-chart.webp": {
    "file": "_media/83400546c29540b45c29.webp",
    "bytes": 20864,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "2e29cf96ed1ac8b62afb796f49a84bd699bbd96d63ddfe17b1ace953dbf1a8c7",
+   "opt": 1
   },
   "https://developers.openai.com/images/training/data-agent/data-plugin.webp": {
    "file": "_media/ce28296ae6217c4563a6.webp",
    "bytes": 11810,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "5af4af784157b7bbb8e0987d38dd89d62a5a7324a7102361419dbb0086e01e88",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/deep-scan-progress-dark.Dn5ccGFf.webp": {
    "file": "_media/e7fc964497965c1ea796.webp",
    "bytes": 71582,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "e8b4f20f153aa3505a064c477bfdab95a477b7dc9954e51e03c18d3ada8f9d1e",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/deep-scan-progress.BlxbOwvb.webp": {
    "file": "_media/522af7d6e66465918677.webp",
    "bytes": 69076,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "9855a0fc51747a6a45546be4bcc8a6432af1c427f970b43b011d500b3ee5aa2a",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/export-findings-formats-dark.D9GdmkJi.webp": {
    "file": "_media/f008b0ce395cc9fb285f.webp",
    "bytes": 18754,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "493ce5a3a4166604b7b6d6c646e0b50ecce3d739f0767b81d989eb9e10e0b706",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/export-findings-formats.tLnnW2sO.webp": {
    "file": "_media/73acdabd476a43c406f8.webp",
    "bytes": 18190,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c3c4b8e9f204f85222203df9f70d6297ef18fbfa23173e83f130fc1b552cb106",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/export-findings-report-dark.DGbDluqs.webp": {
    "file": "_media/2fe8d2d4c6f1474284ec.webp",
    "bytes": 114232,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "6c602d385f724f667de62feed860e24cfd5c8b79a2d82944e91885822e6ae94d",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/export-findings-report.CBDMI-NT.webp": {
    "file": "_media/9f6e352dcc5a227ab8d9.webp",
    "bytes": 111324,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c706fec160ff4e725b1fef5ec490bc20a8d1646839cb34544f9c3f1b275140a5",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/finding-attack-path-dark.DtMysES8.webp": {
    "file": "_media/4e2d6bd8e27af3ffcd80.webp",
    "bytes": 70130,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "31658279e5045269a11a68a7574166a37216e249ad907e624287f8754482fd9e",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/finding-attack-path.CqCzT9ru.webp": {
    "file": "_media/1592b69ca26e6f2ae6da.webp",
    "bytes": 66968,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0137c7336531242378c2819d866081ee2fb0065100dc70de5077ba08409617b0",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/findings-workspace-dark.DMK43Kic.webp": {
    "file": "_media/44a0f4d57047061478fb.webp",
    "bytes": 153428,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0367e2b0649e31e6265b4797dee91ab1a14201c97bbdcefd1435faa4a1faba75",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/findings-workspace.CBRmmbMI.webp": {
    "file": "_media/b69dede0fd8968b1c4fd.webp",
    "bytes": 148616,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "8fa6a2ee2fad2bc8a9c8e165a7947206746d637b8ee86fb30eeacf842e44b32f",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/fix-finding-patch-dark.BpIR1TpT.webp": {
    "file": "_media/363116a4f7505ed1811f.webp",
    "bytes": 87074,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "3858c1b33d03f5d5f8e6fe7dba02e862dac88ee25b0e7199fa932cb3f5a88b32",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/fix-finding-patch.D2aYhnhH.webp": {
    "file": "_media/e5c1a4a1a669fc500ecb.webp",
    "bytes": 95970,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "0233b7a7afaf5bba4c58c21dbdd99181e4b695a35244a706abe7d2f588855169",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/scan-overview-dark.C7WLYB0s.webp": {
    "file": "_media/bffecdda77d3be5b7fdd.webp",
    "bytes": 90446,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "03208d29e66fa4d58ae511695e57069ff806923bbdf7f294cf6fa506376f5847",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/scan-overview.yP-kWp8o.webp": {
    "file": "_media/95b63c8f30fca7bf5463.webp",
    "bytes": 87036,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "e60bb018bcc59255fc68f482ebd5192bc6caf2f22af2634ed89a19909afa34b2",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/scan-setup-dark.DCLYP8U7.webp": {
    "file": "_media/9d3224d601b0706a22b0.webp",
    "bytes": 142338,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "402ba9e491900f47f8191d7af9af26f961050675c2ec42ea4acd6a76f3b23f3a",
+   "opt": 1
   },
   "https://learn.chatgpt.com/_astro/scan-setup.DU01oB7G.webp": {
    "file": "_media/821d3301ac4b2c0aa9fe.webp",
    "bytes": 139158,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "378102572b2de035c0c02b008933227bbab7ed60ec4b4cd5b04db7ebb570e917",
+   "opt": 1
   },
   "https://learn.chatgpt.com/images/learn/data-science-video-series/01-meet-data-agent.webp": {
    "file": "_media/18d896e66c8f1305e461.webp",
    "bytes": 64040,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "d0b218c6bf6dfb46ea5f57af430525f37a64bdd15122e3d246b68c6ab2473536",
+   "opt": 1
   },
   "https://learn.chatgpt.com/images/learn/data-science-video-series/02-connect-team-data.webp": {
    "file": "_media/6c3ba9776b92580c2ce3.webp",
    "bytes": 68242,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "a82af925cda5e158d1bdea49e78d6c432ce38f12432045bf5e886e65800a9c18",
+   "opt": 1
   },
   "https://player.vimeo.com/api/player.js": {
    "file": "_media/0ddeb186126302dc83da.js",
    "bytes": 24420,
-   "type": "application/javascript"
+   "type": "application/javascript",
+   "sha": "718e1ff73387fc5fd0455ca05339e322669afa1c952634094f5afb645cd52034",
+   "opt": 1
   }
  },
  "failed": {}

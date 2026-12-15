@@ -14,6 +14,12 @@ addresses for the saved copies when it builds the pages.
 Already-saved files are never fetched again; a file that failed is retried
 after a day; files no page uses any more are deleted.
 
+To keep the mirror small, each saved file is slimmed once: videos over 1 MB are
+re-encoded with ffmpeg (H.264, at most 1280 px wide), PNGs over 300 KB become
+WebP (Pillow), and addresses whose files are byte-for-byte the same share one
+copy. A slimmed copy is kept only when it is clearly smaller; the entry's
+"opt" marks it done, "sha" is the original download's hash.
+
 Usage: python scripts/media.py [slug ...]
 """
 from __future__ import annotations
@@ -23,6 +29,8 @@ import hashlib
 import json
 import mimetypes
 import re
+import shutil
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,6 +47,9 @@ MIRROR = ROOT / "mirror"
 MAX_BYTES = 25 * 1024 * 1024          # one file
 MAX_TOTAL = 200 * 1024 * 1024         # one harness
 RETRY_AFTER = dt.timedelta(days=1)
+VIDEO_MIN = 1024 * 1024               # re-encode videos bigger than this
+PNG_MIN = 300 * 1024                  # turn PNGs bigger than this into WebP
+OPT = 1                               # bump to slim every file again
 UA = "agent-docs-mirror/1.0 (+https://github.com/)"
 EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp",
        "image/svg+xml": ".svg", "image/avif": ".avif", "video/mp4": ".mp4", "video/webm": ".webm",
@@ -146,6 +157,99 @@ def fetch(session: requests.Session, url: str, dest_dir: Path) -> dict:
         return {"error": type(e).__name__}
 
 
+def sha_of(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def slim_video(p: Path) -> Path | None:
+    if not shutil.which("ffmpeg"):
+        return None
+    out = p.with_name(p.stem + ".slim.mp4")
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(p),
+           "-vf", "scale='trunc(min(1280,iw)/2)*2':-2", "-c:v", "libx264", "-crf", "28",
+           "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+           "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, check=True, timeout=900, capture_output=True)
+    except (subprocess.SubprocessError, OSError):
+        out.unlink(missing_ok=True)
+        return None
+    return out
+
+
+def slim_png(p: Path) -> Path | None:
+    try:
+        from PIL import Image
+        with Image.open(p) as im:
+            if getattr(im, "n_frames", 1) > 1:
+                return None   # animated: WebP would drop or bloat the frames
+            out = p.with_suffix(".webp")
+            im.save(out, "WEBP", quality=85, method=6)
+        return out
+    except Exception:
+        return None
+
+
+def slim(mdir: Path, m: dict) -> dict:
+    """the entry for a smaller copy of its file, or the same file marked done."""
+    p = mdir / m["file"]
+    size = p.stat().st_size
+    ext = p.suffix.lower()
+    out = None
+    if ext in (".mp4", ".webm", ".mov", ".m4v") and size > VIDEO_MIN:
+        out = slim_video(p)
+        kind, final = "video/mp4", p.with_suffix(".mp4")
+    elif ext == ".png" and size > PNG_MIN:
+        out = slim_png(p)
+        kind, final = "image/webp", p.with_suffix(".webp")
+    if out is None or not out.exists():
+        if ext in (".mp4", ".webm", ".mov", ".m4v") and size > VIDEO_MIN and not shutil.which("ffmpeg"):
+            return m   # try again where ffmpeg is installed
+        return {**m, "opt": OPT}
+    new = out.stat().st_size
+    if new > size * 0.9:
+        out.unlink()
+        return {**m, "opt": OPT}
+    out.replace(final)
+    if final != p:
+        p.unlink()
+    return {**m, "file": f"_media/{final.name}", "bytes": new, "type": kind,
+            "orig_bytes": m.get("orig_bytes", size), "opt": OPT}
+
+
+def slim_all(mdir: Path, files: dict) -> None:
+    """share one copy between identical downloads, then slim each copy once."""
+    for u, m in files.items():
+        if not m.get("sha") and not m.get("opt"):
+            files[u] = {**m, "sha": sha_of(mdir / m["file"])}
+    first: dict[str, str] = {}
+    # an already-slimmed copy wins, so a new address never undoes that work
+    for u in sorted(files, key=lambda u: (files[u].get("opt") != OPT, u)):
+        sha = files[u].get("sha")
+        if not sha:
+            continue
+        if sha in first:
+            files[u] = {k: v for k, v in files[first[sha]].items()}
+        else:
+            first[sha] = u
+    done: dict[str, dict] = {}
+    for u in sorted(files):
+        m = files[u]
+        if m.get("opt") == OPT:
+            continue
+        key = m["file"]
+        if key not in done:
+            try:
+                done[key] = slim(mdir, m)
+            except OSError:
+                done[key] = m
+        files[u] = {**done[key], "sha": m.get("sha", done[key].get("sha"))}
+
+
 def run_one(slug: str, src: dict, session: requests.Session) -> None:
     mdir = MIRROR / slug
     man = mdir / "_manifest.json"
@@ -207,6 +311,8 @@ def run_one(slug: str, src: dict, session: requests.Session) -> None:
                     (mdir / res["file"]).unlink(missing_ok=True)
                     res = {"error": "harness media budget used up"}
                 failed[u] = {"error": res["error"], "at": now.isoformat(timespec="seconds")}
+    slim_all(mdir, files)
+    total = sum(m.get("bytes", 0) for m in files.values())
     # delete copies nothing uses any more
     keep = {m["file"] for m in files.values()}
     if (mdir / "_media").is_dir():

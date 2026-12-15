@@ -3,7 +3,9 @@
   "https://opencode.ai/docs/assets/cli/settings.png": {
    "file": "_media/31f1b7f5de44681de59a.png",
    "bytes": 59814,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "0ccb90f6ef6928852fed0949c6118b7eee90de487f1d32f84eb4d0c9adad2984",
+   "opt": 1
   }
  },
  "failed": {}

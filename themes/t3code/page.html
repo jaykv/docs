@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm with context %}
+{% import "brand.html" as brandm %}
+{% block brand %}{% if site.logo %}{{ brandm.logo(site, root, "T3") }}<span class="t3-word">Code</span>{% else %}<span class="t3-logo" aria-label="T3 Code"><b>T3</b> Code</span>{% endif %}{% endblock %}
+{% block header_mid %}{% endblock %}
+{% block header_end %}<a class="t3-dl" href="https://t3.codes/download" target="_blank" rel="noopener">Download</a>{{ navm.search_button(site, "Search", "⌘ K") }}{{ navm.mode_toggle() }}{% endblock %}
+{% block page_head %}
+{% if page.section %}<p class="t3-crumb">{{ page.section }}</p>{% endif %}
+<h1 class="title">{{ page.title }}</h1>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+{% endblock %}
+{% block toc %}
+{% if page.toc %}
+<div class="toc-title">On this page</div>
+<ul>{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.html|safe }}</a></li>{% endfor %}</ul>
+{% endif %}
+<div class="t3-toc-links">
+<a href="https://github.com/{{ site.repo }}/edit/{{ site.ref or 'main' }}/{{ site.path }}/{{ page.path }}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Edit on GitHub</a>
+{{ navm.copy_page("t3-copy", "Copy as Markdown") }}
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function () {
+  // code blocks: the language as the block's title, as on t3.codes
+  var names = {bash: 'Bash', sh: 'Shell', shell: 'Shell', zsh: 'Zsh', console: 'Terminal', powershell: 'PowerShell', ps1: 'PowerShell', json: 'JSON', jsonc: 'JSON', yaml: 'YAML', yml: 'YAML', toml: 'TOML', ts: 'TypeScript', typescript: 'TypeScript', js: 'JavaScript', javascript: 'JavaScript', tsx: 'TSX', html: 'HTML', css: 'CSS', md: 'Markdown', markdown: 'Markdown', ini: 'INI', text: 'Text', txt: 'Text', diff: 'Diff', python: 'Python', py: 'Python'};
+  document.querySelectorAll('.prose div.highlight').forEach(function (d) {
+    var l = (d.dataset.lang || '').toLowerCase();
+    if (!d.dataset.title && l && l !== 'text') d.dataset.title = names[l] || l.charAt(0).toUpperCase() + l.slice(1);
+  });
+  // long sidebar groups show five links and a "Show more" button, as on t3.codes
+  document.querySelectorAll('.sidebar ul.nav-l1').forEach(function (ul) {
+    var items = Array.prototype.filter.call(ul.children, function (li) { return li.tagName === 'LI'; });
+    if (items.length <= 5) return;
+    var extra = items.slice(5);
+    var open = extra.some(function (li) { return li.querySelector('.active'); });
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 't3-more';
+    var set = function (o) {
+      extra.forEach(function (x) { x.hidden = !o; });
+      b.setAttribute('aria-expanded', o ? 'true' : 'false');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + (o ? 'Show less' : 'Show more');
+    };
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    set(open);
+    li.appendChild(b); ul.appendChild(li);
+  });
+})();
+</script>{% endblock %}

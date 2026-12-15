@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm with context %}
+{% import "brand.html" as brandm %}
+{% set lib = page.tab == 'libfx' %}
+{% block brand %}<svg class="fx-tri" viewBox="0 0 115 100" width="21" height="18" aria-hidden="true"><path d="M57.5 0 115 100H0z" fill="currentColor"/></svg><span class="fx-slash" aria-hidden="true">/</span>{% if site.logo %}{{ brandm.logo(site, root, "fx docs") }}{% else %}<span class="fx-logo" aria-label="fx docs">fx</span>{% endif %}{% endblock %}
+{% block header_mid %}<nav class="fx-links" aria-label="fx">
+<a href="{{ home_href }}"{% if not lib %} class="on"{% endif %}>docs</a>
+<a href="{{ root }}using-fx/cli/"{% if page.path == 'using-fx/cli.md' %} class="on"{% endif %}>cli</a>
+<a href="{{ root }}lib/"{% if lib %} class="on"{% endif %}>lib</a>
+<a href="https://fx.sh/try" target="_blank" rel="noopener">try</a>
+<a href="https://github.com/vercel-labs/fx" target="_blank" rel="noopener">source</a>
+</nav>{% endblock %}
+{% block header_end %}{{ navm.search_button(site, "search", "⌘ K") }}<button class="fx-install" type="button" data-fx-install="curl -fsSL https://fx.sh/setup.sh | bash" aria-label="Copy install command"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>install</span></button>{{ navm.mode_toggle() }}{% endblock %}
+{% block tabs %}{% endblock %}
+{% block sidebar_top %}{% if top_tabs %}<nav class="fx-coll" aria-label="Documentation collections">{% for t in top_tabs %}{% if not loop.first %}<span aria-hidden="true">/</span>{% endif %}<a href="{{ t.href }}"{% if t.active %} aria-current="location"{% endif %}>{{ t.title }}</a>{% endfor %}</nav>{% endif %}{% endblock %}
+{% block page_head %}
+<div class="fx-titlerow"><h1 class="title">{{ page.title }}</h1>{{ navm.copy_page("fx-copy", "") }}</div>
+{% endblock %}
+{% block toc_title %}on this page{% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('[data-fx-install]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var s = b.querySelector('span');
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.fxInstall).then(function () { s.textContent = 'copied'; setTimeout(function () { s.textContent = 'install'; }, 1400); }, function () {});
+  });
+});
+</script>{% endblock %}

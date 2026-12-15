@@ -81,6 +81,9 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
         run: |
+          # ffmpeg re-encodes new videos smaller (media.py skips that without it)
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; } \
+            || echo "::warning::No ffmpeg; new videos stay at full size"
           # shellcheck disable=SC2086
           python scripts/media.py $(echo "$ONLY" | tr -cd 'a-z0-9- ') \
             || echo "::warning::Saving images failed; pages keep the last saved copies"

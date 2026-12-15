@@ -1,0 +1,289 @@
+{
+ "slug": "t3code",
+ "start": "https://t3.codes/docs",
+ "scraped": "2026-12-15T14:41:02.085Z",
+ "pages_key": "507b0e4dbd5f29e2",
+ "tabs": [
+  {
+   "title": "T3 Code",
+   "href": "https://t3.codes/docs",
+   "items": [
+    {
+     "title": "T3 Code User Guide",
+     "href": "https://t3.codes/docs"
+    },
+    {
+     "title": "Getting started",
+     "children": [
+      {
+       "title": "Install T3 Code",
+       "href": "https://t3.codes/docs/install"
+      },
+      {
+       "title": "Welcome page",
+       "href": "https://t3.codes/docs/welcome-page"
+      },
+      {
+       "title": "FAQ",
+       "href": "https://t3.codes/docs/faq"
+      },
+      {
+       "title": "Threads from older T3 Code versions",
+       "href": "https://t3.codes/docs/thread-migration"
+      }
+     ]
+    },
+    {
+     "title": "Everyday workflow",
+     "children": [
+      {
+       "title": "Working with threads",
+       "href": "https://t3.codes/docs/thread-sidebar"
+      },
+      {
+       "title": "Messages and context",
+       "href": "https://t3.codes/docs/composer"
+      },
+      {
+       "title": "Permission modes",
+       "href": "https://t3.codes/docs/permission-modes"
+      },
+      {
+       "title": "Diffs and workspace files",
+       "href": "https://t3.codes/docs/diffs"
+      },
+      {
+       "title": "Source control",
+       "href": "https://t3.codes/docs/source-control"
+      },
+      {
+       "title": "Activity log",
+       "href": "https://t3.codes/docs/activity-log"
+      },
+      {
+       "title": "Subagents and delegation",
+       "href": "https://t3.codes/docs/subagents"
+      },
+      {
+       "title": "Context in portable handoffs",
+       "href": "https://t3.codes/docs/portable-handoffs"
+      },
+      {
+       "title": "Files in question answers",
+       "href": "https://t3.codes/docs/question-attachments"
+      },
+      {
+       "title": "Terminal",
+       "href": "https://t3.codes/docs/terminal"
+      }
+     ]
+    },
+    {
+     "title": "Workspace tools & media",
+     "children": [
+      {
+       "title": "Built-in browser",
+       "href": "https://t3.codes/docs/browser"
+      },
+      {
+       "title": "Import browser sessions",
+       "href": "https://t3.codes/docs/browser-import"
+      },
+      {
+       "title": "Use T3 Code as your default browser",
+       "href": "https://t3.codes/docs/default-browser"
+      },
+      {
+       "title": "Devices",
+       "href": "https://t3.codes/docs/devices"
+      },
+      {
+       "title": "Visual replies and MCP apps",
+       "href": "https://t3.codes/docs/html-renders"
+      },
+      {
+       "title": "SnapShots",
+       "href": "https://t3.codes/docs/snap-shot"
+      },
+      {
+       "title": "Voice input",
+       "href": "https://t3.codes/docs/voice-input"
+      },
+      {
+       "title": "Prompt links",
+       "href": "https://t3.codes/docs/prompt-links"
+      }
+     ]
+    },
+    {
+     "title": "Projects, automation & customization",
+     "children": [
+      {
+       "title": "Settings and project overrides",
+       "href": "https://t3.codes/docs/project-settings"
+      },
+      {
+       "title": "Project configuration (t3.json) and actions",
+       "href": "https://t3.codes/docs/t3-json"
+      },
+      {
+       "title": "Projects with several repositories",
+       "href": "https://t3.codes/docs/multi-repo-projects"
+      },
+      {
+       "title": "Workflows",
+       "href": "https://t3.codes/docs/workflows"
+      },
+      {
+       "title": "Text generation models",
+       "href": "https://t3.codes/docs/text-generation"
+      },
+      {
+       "title": "MCP servers and skills",
+       "href": "https://t3.codes/docs/tools"
+      },
+      {
+       "title": "Appearance and themes",
+       "href": "https://t3.codes/docs/appearance"
+      },
+      {
+       "title": "Custom frontends on desktop",
+       "href": "https://t3.codes/docs/custom-frontends"
+      },
+      {
+       "title": "Keybindings",
+       "href": "https://t3.codes/docs/keybindings"
+      },
+      {
+       "title": "Keyboard focus",
+       "href": "https://t3.codes/docs/keyboard-focus"
+      }
+     ]
+    },
+    {
+     "title": "Providers",
+     "children": [
+      {
+       "title": "Codex",
+       "href": "https://t3.codes/docs/providers-codex"
+      },
+      {
+       "title": "Claude",
+       "href": "https://t3.codes/docs/providers-claude"
+      },
+      {
+       "title": "Grok Build",
+       "href": "https://t3.codes/docs/providers-grok"
+      },
+      {
+       "title": "Antigravity",
+       "href": "https://t3.codes/docs/providers-antigravity"
+      },
+      {
+       "title": "OpenCode",
+       "href": "https://t3.codes/docs/providers-opencode"
+      },
+      {
+       "title": "Kiro",
+       "href": "https://t3.codes/docs/providers-kiro"
+      },
+      {
+       "title": "Pi",
+       "href": "https://t3.codes/docs/providers-pi"
+      },
+      {
+       "title": "Muse Code",
+       "href": "https://t3.codes/docs/providers-muse"
+      },
+      {
+       "title": "fx",
+       "href": "https://t3.codes/docs/providers-fx"
+      },
+      {
+       "title": "ACP providers",
+       "href": "https://t3.codes/docs/providers-acp"
+      }
+     ]
+    },
+    {
+     "title": "Remote, mobile & integrations",
+     "children": [
+      {
+       "title": "Remote access",
+       "href": "https://t3.codes/docs/remote-access"
+      },
+      {
+       "title": "T3 Connect troubleshooting",
+       "href": "https://t3.codes/docs/t3-connect-troubleshooting"
+      },
+      {
+       "title": "Mobile notifications",
+       "href": "https://t3.codes/docs/mobile-notifications"
+      },
+      {
+       "title": "Guest links",
+       "href": "https://t3.codes/docs/guest-links"
+      },
+      {
+       "title": "Outside agents",
+       "href": "https://t3.codes/docs/outside-agents"
+      },
+      {
+       "title": "Secrets",
+       "href": "https://t3.codes/docs/secrets"
+      },
+      {
+       "title": "1Password service account on a remote server",
+       "href": "https://t3.codes/docs/secrets-1password-service-account"
+      },
+      {
+       "title": "1Password Connect on a remote server",
+       "href": "https://t3.codes/docs/secrets-1password-connect"
+      }
+     ]
+    },
+    {
+     "title": "Operations, monitoring & admin",
+     "children": [
+      {
+       "title": "Running T3 Code in the background",
+       "href": "https://t3.codes/docs/background-service"
+      },
+      {
+       "title": "Updating T3 Code",
+       "href": "https://t3.codes/docs/updating"
+      },
+      {
+       "title": "Usage and limits",
+       "href": "https://t3.codes/docs/usage"
+      },
+      {
+       "title": "Maintenance, power, and diagnostics",
+       "href": "https://t3.codes/docs/diagnostics"
+      },
+      {
+       "title": "CLI reference (t3)",
+       "href": "https://t3.codes/docs/cli"
+      },
+      {
+       "title": "Product usage data and diagnostics",
+       "href": "https://t3.codes/docs/telemetry"
+      },
+      {
+       "title": "Triage an issue",
+       "href": "https://t3.codes/docs/triage"
+      },
+      {
+       "title": "Managed policy",
+       "href": "https://t3.codes/docs/managed-policy"
+      },
+      {
+       "title": "Open source licenses",
+       "href": "https://t3.codes/docs/open-source-licenses"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "page": "https://t3.codes/docs",
+ "config": {
+  "logo": "header[data-blume-header] a[href='https://t3.codes'] svg"
+ },
+ "favicon": {
+  "file": "favicon.ico",
+  "from": "https://t3.codes/docs/favicon.ico"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-15T14:55:37+00:00"
+}

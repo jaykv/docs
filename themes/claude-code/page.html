@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "nav.html" as navm %}
+{% import "nav.html" as navm with context %}
 {% import "brand.html" as brandm %}
 {% block brand %}{% if site.logo %}{{ brandm.logo(site, root, site.name ~ " Docs") }}{% else %}<span class="brand-name">{{ site.name }} Docs</span>{% endif %}{% endblock %}
 {% block header_mid %}{{ navm.search_button(site, "Search...", "Ctrl K") }}{% endblock %}

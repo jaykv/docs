@@ -1,0 +1,15 @@
+{
+ "page": "https://fx.sh/docs",
+ "config": {
+  "logo": "header svg.logo-fx"
+ },
+ "favicon": {
+  "file": "favicon.png",
+  "from": "https://fx.sh/favicon.png"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "inline": true
+ },
+ "fetched": "2026-12-15T14:55:37+00:00"
+}

@@ -39,6 +39,8 @@ body { padding-top: var(--hb-h); }
 .hb-h-oh-my-pi { --hb-acc: oklch(70% .24 340); }
 .hb-h-hermes { --hb-acc: #c9a400; }
 .hb-h-aider { --hb-acc: #7253ed; }
+.hb-h-fx { }
+.hb-h-t3code { }
 
 @media (max-width: 640px) {
   :root { --hb-h: 48px; }

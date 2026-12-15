@@ -1,0 +1,266 @@
+{
+ "slug": "fx",
+ "start": "https://fx.sh/docs",
+ "scraped": "2026-12-15T14:55:32.773Z",
+ "pages_key": "7c62776ede9f7222",
+ "tabs": [
+  {
+   "title": "fx",
+   "href": "https://fx.sh/docs",
+   "items": [
+    {
+     "title": "getting started",
+     "children": [
+      {
+       "title": "Quick start",
+       "href": "https://fx.sh/docs"
+      },
+      {
+       "title": "Installation",
+       "href": "https://fx.sh/docs/getting-started/installation"
+      },
+      {
+       "title": "Authentication",
+       "href": "https://fx.sh/docs/getting-started/authentication"
+      },
+      {
+       "title": "Stability",
+       "href": "https://fx.sh/docs/stability"
+      }
+     ]
+    },
+    {
+     "title": "using fx",
+     "children": [
+      {
+       "title": "Working with fx",
+       "href": "https://fx.sh/docs/using-fx/working-with-fx"
+      },
+      {
+       "title": "Sessions",
+       "href": "https://fx.sh/docs/using-fx/sessions"
+      },
+      {
+       "title": "Context compaction",
+       "href": "https://fx.sh/docs/using-fx/context-compaction"
+      },
+      {
+       "title": "Subagents",
+       "href": "https://fx.sh/docs/capabilities/subagents"
+      },
+      {
+       "title": "Instances",
+       "href": "https://fx.sh/docs/using-fx/instances"
+      },
+      {
+       "title": "Web search",
+       "href": "https://fx.sh/docs/capabilities/web-search"
+      },
+      {
+       "title": "Vision",
+       "href": "https://fx.sh/docs/capabilities/vision"
+      }
+     ]
+    },
+    {
+     "title": "configure fx",
+     "children": [
+      {
+       "title": "Models",
+       "href": "https://fx.sh/docs/configure-fx/models"
+      },
+      {
+       "title": "Custom model connections",
+       "href": "https://fx.sh/docs/configure-fx/custom-model-connections"
+      },
+      {
+       "title": "Permissions",
+       "href": "https://fx.sh/docs/configure-fx/permissions"
+      },
+      {
+       "title": "Agent profiles",
+       "href": "https://fx.sh/docs/configure-fx/agent-profiles"
+      },
+      {
+       "title": "Project instructions",
+       "href": "https://fx.sh/docs/configure-fx/project-instructions"
+      },
+      {
+       "title": "Additional workspaces",
+       "href": "https://fx.sh/docs/configure-fx/additional-workspaces"
+      },
+      {
+       "title": "Themes",
+       "href": "https://fx.sh/docs/configure-fx/themes"
+      }
+     ]
+    },
+    {
+     "title": "extend fx",
+     "children": [
+      {
+       "title": "Skills",
+       "href": "https://fx.sh/docs/capabilities/skills"
+      },
+      {
+       "title": "MCP",
+       "href": "https://fx.sh/docs/capabilities/mcp"
+      }
+     ]
+    },
+    {
+     "title": "reference",
+     "children": [
+      {
+       "title": "CLI commands",
+       "href": "https://fx.sh/docs/using-fx/cli"
+      },
+      {
+       "title": "Slash commands",
+       "href": "https://fx.sh/docs/using-fx/slash-commands"
+      },
+      {
+       "title": "Keyboard shortcuts",
+       "href": "https://fx.sh/docs/using-fx/keyboard-shortcuts"
+      },
+      {
+       "title": "Configuration",
+       "href": "https://fx.sh/docs/configure-fx/configuration"
+      },
+      {
+       "title": "Context limits",
+       "href": "https://fx.sh/docs/configure-fx/context-limits"
+      },
+      {
+       "title": "Tools",
+       "href": "https://fx.sh/docs/capabilities/tools"
+      },
+      {
+       "title": "MCP protocol reference",
+       "href": "https://fx.sh/docs/capabilities/mcp/protocol"
+      },
+      {
+       "title": "fx ask",
+       "href": "https://fx.sh/docs/using-fx/fx-ask"
+      },
+      {
+       "title": "ACP server",
+       "href": "https://fx.sh/docs/using-fx/acp"
+      }
+     ]
+    },
+    {
+     "title": "help",
+     "children": [
+      {
+       "title": "Troubleshooting",
+       "href": "https://fx.sh/docs/using-fx/troubleshooting"
+      },
+      {
+       "title": "Usage and costs",
+       "href": "https://fx.sh/docs/using-fx/usage-and-costs"
+      },
+      {
+       "title": "Data and privacy",
+       "href": "https://fx.sh/docs/using-fx/data-and-privacy"
+      },
+      {
+       "title": "Share feedback",
+       "href": "https://fx.sh/docs/using-fx/share-feedback"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "libfx",
+   "href": "https://fx.sh/docs/lib",
+   "items": [
+    {
+     "title": "getting started",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://fx.sh/docs/lib"
+      },
+      {
+       "title": "Quick start",
+       "href": "https://fx.sh/docs/lib/quick-start"
+      },
+      {
+       "title": "Examples",
+       "href": "https://fx.sh/docs/lib/examples"
+      }
+     ]
+    },
+    {
+     "title": "build an agent",
+     "children": [
+      {
+       "title": "Prompts and streaming",
+       "href": "https://fx.sh/docs/lib/prompts"
+      },
+      {
+       "title": "Models",
+       "href": "https://fx.sh/docs/lib/models"
+      },
+      {
+       "title": "Providers",
+       "href": "https://fx.sh/docs/lib/providers"
+      },
+      {
+       "title": "Tools",
+       "href": "https://fx.sh/docs/lib/tools"
+      },
+      {
+       "title": "Images",
+       "href": "https://fx.sh/docs/lib/images"
+      },
+      {
+       "title": "Steering",
+       "href": "https://fx.sh/docs/lib/steering"
+      },
+      {
+       "title": "Save and restore",
+       "href": "https://fx.sh/docs/lib/checkpoints"
+      },
+      {
+       "title": "Durability",
+       "href": "https://fx.sh/docs/lib/durability"
+      }
+     ]
+    },
+    {
+     "title": "integrations",
+     "children": [
+      {
+       "title": "MCP",
+       "href": "https://fx.sh/docs/lib/mcp"
+      },
+      {
+       "title": "Skills",
+       "href": "https://fx.sh/docs/lib/skills"
+      }
+     ]
+    },
+    {
+     "title": "runtimes",
+     "children": [
+      {
+       "title": "Node.js",
+       "href": "https://fx.sh/docs/lib/node"
+      },
+      {
+       "title": "WebAssembly",
+       "href": "https://fx.sh/docs/lib/webassembly"
+      }
+     ]
+    },
+    {
+     "title": "API reference",
+     "href": "https://fx.sh/docs/lib/api"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "nav.html" as navm %}
+{% import "nav.html" as navm with context %}
 {% import "brand.html" as brandm %}
 {% block brand %}{% if site.logo %}{{ brandm.logo(site, root, "Pi docs") }}{% else %}<span class="pi-logo" aria-label="Pi docs">PI <span>DOCS</span></span>{% endif %}{% endblock %}
 {% block header_mid %}{% endblock %}
@@ -7,7 +7,7 @@
 {% block sidebar_top %}{{ navm.search_button(site, "Search docs", "⌘ K") }}<hr class="side-rule">{% endblock %}
 {% block page_head %}
 <h1 class="title">{{ page.title }}</h1>
-<div class="page-actions"><a href="index.md"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 16V4h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> View Markdown</a></div>
+<div class="page-actions"><a href="{{ md_url or 'index.md' }}"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 16V4h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> View Markdown</a></div>
 {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
 {% endblock %}
 {% block toc_title %}{% endblock %}

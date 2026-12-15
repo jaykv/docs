@@ -29,3 +29,12 @@ pairs:
   aider:
     - { original: https://aider.chat/docs/,                      ours: aider/ }
     - { original: https://aider.chat/docs/config/options.html,   ours: aider/config/options/ }
+  fx:
+    - { original: https://fx.sh/docs,                            ours: fx/ }
+    - { original: https://fx.sh/docs/configure-fx/permissions,   ours: fx/configure-fx/permissions/ }
+    - { original: https://fx.sh/docs/using-fx/acp,               ours: fx/using-fx/acp/ }
+    - { original: https://fx.sh/docs/lib/tools,                  ours: fx/lib/tools/ }
+  t3code:
+    - { original: https://t3.codes/docs,                         ours: t3code/ }
+    - { original: https://t3.codes/docs/install,                 ours: t3code/install/ }
+    - { original: https://t3.codes/docs/terminal,                ours: t3code/terminal/ }

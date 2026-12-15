@@ -1,0 +1,8 @@
+default_mode: dark
+fonts:
+  - https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " - "
+title_suffix: T3 Code Docs (mirror)
+collapsible_groups: false

@@ -3,1112 +3,1592 @@
   "https://antigravity.google/assets/image/blog/android-studio-extension-marketplace.png?v=22f845fd": {
    "file": "_media/618edc9aec0a9cf4aaed.png",
    "bytes": 125745,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "22f845fdecb9c2ac8764def40134a7b5c4c71ef324f375a384e22c78288b9254",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/antigravity-knowledge-work-vs-software-engineering.png": {
    "file": "_media/0db396c0fb7e105a0876.png",
    "bytes": 227083,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "f0823ddfe184c08e6d83689212698f3a8acac1cabeee27a05449c11573f4f838",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png": {
-   "file": "_media/a2453ece7e78f85a0228.png",
-   "bytes": 746281,
-   "type": "image/png"
+   "file": "_media/a2453ece7e78f85a0228.webp",
+   "bytes": 169992,
+   "type": "image/webp",
+   "sha": "f6fde823e1f251fdfb2f2203894185a2164fd1721fe1262e7db379df41e4c5d7",
+   "orig_bytes": 746281,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png?v=f6fde823": {
-   "file": "_media/0f8d16d40de1fab14644.png",
-   "bytes": 746281,
-   "type": "image/png"
+   "file": "_media/a2453ece7e78f85a0228.webp",
+   "bytes": 169992,
+   "type": "image/webp",
+   "sha": "f6fde823e1f251fdfb2f2203894185a2164fd1721fe1262e7db379df41e4c5d7",
+   "orig_bytes": 746281,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/marketplace-logos/google-cloud-developer.svg": {
    "file": "_media/c861716891597d1b8aa7.svg",
    "bytes": 1254,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "c2790158f77df106a523639cef09bd263a9ae747b9004ac214ace25dd0d4cbd7",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/marketplace-logos/science.svg": {
    "file": "_media/6631da7dab61ef8d648d.svg",
    "bytes": 996,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "064ee57d86863af3d3510bbe32353c181b4944f4cb6baf55ef6134dba3f0197d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/marketplace-logos/vercel.svg": {
    "file": "_media/431edf36449c7d48a455.svg",
    "bytes": 176,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "fb7573552cda4e2e93f8e3bd51f8b918bb846aeca7ac0abebaf0b021ba6fd4b4",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/teamwork-multi-agent-architecture.svg": {
    "file": "_media/e99f7c48e88a1e741819.svg",
    "bytes": 7325,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "c16e664b1989f5529eab3a96d4b42d73a7a5ae964d4202222018b5191d296a28",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/visual-studio-extension-marketplace.png": {
-   "file": "_media/1472601988bc91dcf6bc.png",
-   "bytes": 718471,
-   "type": "image/png"
+   "file": "_media/1472601988bc91dcf6bc.webp",
+   "bytes": 161340,
+   "type": "image/webp",
+   "sha": "9dac4bd0304b5897d58bfad92acd913c6577aa6df03bdec8be8de07c958aba0b",
+   "orig_bytes": 718471,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/visual-studio-extension-marketplace.png?v=df21f46c": {
    "file": "_media/e5da4182d3811566b4ed.png",
    "bytes": 227686,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "df21f46c684729b4f5081adcc7bdec325e565aa112da3e250939a3f7eed0f238",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/vscode-extension-marketplace.png": {
-   "file": "_media/9f5a87bd20abd94d59da.png",
-   "bytes": 686576,
-   "type": "image/png"
+   "file": "_media/9f5a87bd20abd94d59da.webp",
+   "bytes": 180702,
+   "type": "image/webp",
+   "sha": "1c2434dbb2851c590f7ac5bf2a7fea8a17f7107115113a8036acf94d950668c7",
+   "orig_bytes": 686576,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/vscode-extension-marketplace.png?v=1c2434db": {
-   "file": "_media/5d7b0a65f6dbfa8ee2ce.png",
-   "bytes": 686576,
-   "type": "image/png"
+   "file": "_media/9f5a87bd20abd94d59da.webp",
+   "bytes": 180702,
+   "type": "image/webp",
+   "sha": "1c2434dbb2851c590f7ac5bf2a7fea8a17f7107115113a8036acf94d950668c7",
+   "orig_bytes": 686576,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/xcode-extension-marketplace.png": {
-   "file": "_media/ea6859a4ac3ce42265a4.png",
-   "bytes": 816531,
-   "type": "image/png"
+   "file": "_media/ea6859a4ac3ce42265a4.webp",
+   "bytes": 105034,
+   "type": "image/webp",
+   "sha": "904a3f18885c84a23cbd908effe916afa521a1bbfd82c7cdc0deda417ad11f86",
+   "orig_bytes": 816531,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/xcode-extension-marketplace.png?v=6b889a1b": {
-   "file": "_media/460505edab1f8b5270a0.png",
-   "bytes": 660720,
-   "type": "image/png"
+   "file": "_media/460505edab1f8b5270a0.webp",
+   "bytes": 105034,
+   "type": "image/webp",
+   "sha": "6b889a1b91381513dbbb8ac4d49c94bf78f7450b1af9f57a4518a1b19cbe09c2",
+   "orig_bytes": 660720,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/zed-extension-marketplace.png": {
-   "file": "_media/dc0bef9980c3d586453f.png",
-   "bytes": 830214,
-   "type": "image/png"
+   "file": "_media/dc0bef9980c3d586453f.webp",
+   "bytes": 210552,
+   "type": "image/webp",
+   "sha": "e61d6346eab5415fde0f1e46582b9f6280eef24b908100a302c7ef5c6069b14b",
+   "orig_bytes": 830214,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/blog/zed-extension-marketplace.png?v=e61d6346": {
-   "file": "_media/297a412d461fbe0af574.png",
-   "bytes": 830214,
-   "type": "image/png"
+   "file": "_media/dc0bef9980c3d586453f.webp",
+   "bytes": 210552,
+   "type": "image/webp",
+   "sha": "e61d6346eab5415fde0f1e46582b9f6280eef24b908100a302c7ef5c6069b14b",
+   "orig_bytes": 830214,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/agent/settings-review-policy-manual.png": {
    "file": "_media/d57939da77dbcacdb7db.png",
    "bytes": 37479,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "56117138085790862593e2a8d70617f6f2ee32ebb074e708136cbbeb5102f9ee",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/agent/settings-review-policy-proceed.png": {
    "file": "_media/e3e88ff5d3cfbac2171f.png",
    "bytes": 35236,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "943c5d5ad5613a4b07863af4456dd0d0cb1c4d8e9e072cb551c5aba06458e466",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-comments.png": {
-   "file": "_media/c8c22bdcbbb5d6c6aef9.png",
-   "bytes": 500135,
-   "type": "image/png"
+   "file": "_media/c8c22bdcbbb5d6c6aef9.webp",
+   "bytes": 204130,
+   "type": "image/webp",
+   "sha": "5e96f087a0d038e21f09bad67258eb8f673354f9c5fab3e6b07ff5fe113f3d76",
+   "orig_bytes": 500135,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-proceed.png": {
    "file": "_media/d74d7f729d91199ff3fa.png",
    "bytes": 64946,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a07939c6632318142df7c28df6d91704b529d362c7e0556dba95b9b852ab11b1",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-proceeded.png": {
-   "file": "_media/408ff1cb0fd4362cc5d1.png",
-   "bytes": 524107,
-   "type": "image/png"
+   "file": "_media/408ff1cb0fd4362cc5d1.webp",
+   "bytes": 217428,
+   "type": "image/webp",
+   "sha": "5087fb8c9802173c90efb5b22ad64ad02aa2cd3504e13d4a04427dbf26f7506f",
+   "orig_bytes": 524107,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-submit-comments.png": {
-   "file": "_media/2db9a8f2d10667537236.png",
-   "bytes": 520240,
-   "type": "image/png"
+   "file": "_media/2db9a8f2d10667537236.webp",
+   "bytes": 211506,
+   "type": "image/webp",
+   "sha": "1fc38e0c5e4812dd4164110949b2c55a9084137f11aa310d2e7e5480a763071c",
+   "orig_bytes": 520240,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan.png": {
-   "file": "_media/bfa0290bf2d47b1538db.png",
-   "bytes": 470873,
-   "type": "image/png"
+   "file": "_media/bfa0290bf2d47b1538db.webp",
+   "bytes": 196984,
+   "type": "image/webp",
+   "sha": "7666f094a769d7115b43604e0d2c63256d4a5b6ed373d43f0832ecc7bc675b48",
+   "orig_bytes": 470873,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-walkthrough-browser-2-29.png": {
    "file": "_media/9926d7864b1f66deec70.png",
    "bytes": 217849,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "010ec90a25a1f8f5ebb1b01220ee380195df13ace2d2590f44517ea4092b8999",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-walkthrough.png": {
-   "file": "_media/0ca3f89abbf8b49141c4.png",
-   "bytes": 490238,
-   "type": "image/png"
+   "file": "_media/0ca3f89abbf8b49141c4.webp",
+   "bytes": 193304,
+   "type": "image/webp",
+   "sha": "ba7d48b353fd4168a0bcd0b9eebf838f6371779f40dad81152c6424ca415a0d1",
+   "orig_bytes": 490238,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/browser-screenshot-comment-2-29.png": {
-   "file": "_media/507b90d4fd3312fff118.png",
-   "bytes": 618871,
-   "type": "image/png"
+   "file": "_media/507b90d4fd3312fff118.webp",
+   "bytes": 57150,
+   "type": "image/webp",
+   "sha": "6fda3bd2bad0672f4405133be81fe3fc21e2d72e7e2a16b1598d717f9067a1a2",
+   "orig_bytes": 618871,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/artifacts/browser-screenshot-tool-2-29.png": {
    "file": "_media/7de35d0e7f9a4b870d63.png",
    "bytes": 161628,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "003d7ef7ab795ab935e94c2f2752ded3b6f5d8a13a7174f19f510799493b05e6",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/at-mentions/app-mention-menu.png": {
    "file": "_media/5b88ac9a4bf4e1ceafe2.png",
    "bytes": 80806,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b1356e127a59bd72c7e92ddf5e26b90e01c8a91aee7bf5ff070d2ab30a44bc81",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/at-mentions/app-quote-selection.png": {
    "file": "_media/f6c67c5a9f4dcca0d9b2.png",
    "bytes": 107775,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a331d6e97e4bdac68c53426c2f0ceb799aacf0a0e87ad2aa8db3f079a0f790b9",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/at-mentions/cli-mention-suggestions.png": {
    "file": "_media/0bb800c962522dafd9f5.png",
    "bytes": 55451,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "e0cc79173eafbfdf15d76d4a0539f0d7c9481c72fefde912817dc2d4f03dd260",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/browser/browser-actuation-permissions.png": {
    "file": "_media/2acac60137c5ad739631.png",
    "bytes": 154640,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4aa42b51d31cdf7ddbe36c0c7c1e910051914bc1ac1396126ced58c12c320c88",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/browser/browser-settings.png": {
    "file": "_media/cf4efb3164172d07cef4.png",
    "bytes": 222126,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a6fe21b6bdee5ed7500bea9cb4c0aafca357e39f56eb93548c3496ce9bb726c2",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/browser/browser-use-antigravity-site.webp": {
    "file": "_media/ff9ec21058b6305e97da.webp",
    "bytes": 89734,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "10421fb3db3b51e23064c260309538a4de19714bcbd7e0d719bc18ccefe75e15",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/browser/built-in-browser.png": {
-   "file": "_media/c6548076ea7bc2882e98.png",
-   "bytes": 1964216,
-   "type": "image/png"
+   "file": "_media/c6548076ea7bc2882e98.webp",
+   "bytes": 156900,
+   "type": "image/webp",
+   "sha": "0d7b02c33477175d888fd3e43cd391fe782b84973ef0153e5f8387ef6156ddb5",
+   "orig_bytes": 1964216,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cheatsheet/app-settings-shortcuts.png": {
    "file": "_media/dca2cb8c388e9f13bf6b.png",
    "bytes": 56657,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "73f3e353de9efe153eb9e2f7314670e5d21d8ea3b40d16d9b383897d25403d8a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cheatsheet/cli-shortcuts-panel.png": {
    "file": "_media/891e28ccd867661a16d3.png",
    "bytes": 162491,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "1a8c38b11bcea25a7744631a0eb7db9d6ba42a8ad4dfd937ae4f8640580afcef",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-jetbrains-permission.png": {
    "file": "_media/83d1e02702efa098b314.png",
    "bytes": 221463,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "bdb40c916b30b4d3255e6a063fc7957c9cc70b363c52adddeb5acf97a54e50ef",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-vscode-config.png": {
    "file": "_media/5f0759e801c5d5899e12.png",
    "bytes": 158046,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ffc2954819db1bde4afbc66e7a98b0ea60b3758452f007ee4789419b44d8c736",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-zed-config.png": {
    "file": "_media/27632cde126a5a4ff9c5.png",
    "bytes": 155990,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "225db9a07288b9c5bdad9a512c416fccf414284c86621a156d1bc6b452d569f3",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-zed-new-thread.png": {
    "file": "_media/543932908676d5c1ff15.png",
    "bytes": 100481,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "6688a7d633a0d195755b46d8fa884cd7eed61269ca070735de4628eeec66f7a4",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-zed-permission.png": {
    "file": "_media/b28982e5a6136e6a5672.png",
    "bytes": 126629,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4f15547639a6aaa367eecc9453f27576e1d839c58c05daec109584aca4c589f5",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/acp-zed-result.png": {
    "file": "_media/929cf9583fe8551088aa.png",
    "bytes": 260557,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9e755530bde2c09bd974caea6f9ee19796519f2de9f1d6f7cec9985bbc9257cd",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/agents-panel.png": {
    "file": "_media/f59fa8b0b14137ad8a67.png",
    "bytes": 44202,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4748cd8dfdc257bc660c87c2f546dd8ca2764cbace19b4826e237a0430d4144e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/codesearch-comment-send.png": {
    "file": "_media/72e6df0ff7015262bf93.png",
    "bytes": 35237,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ba958a38ef588debaebec814bc4a6d89522d54c16e44df8fd14345b2d46d919d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/codesearch-comment.png": {
    "file": "_media/894f4be6390dc93fa440.png",
    "bytes": 32718,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8d4a4032288b3e25494e8f2500d1ca44bddaf11da82405c719d386010aca423a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/codesearch-filter.png": {
    "file": "_media/1291bf723f3ecd17bdb5.png",
    "bytes": 54675,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "905a39acff584116dae9a8c8d56d2be37a0587c095d7d45648857740a2dceb73",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/codesearch-results.png": {
    "file": "_media/dc3aa43416b9f5e2b7a9.png",
    "bytes": 58324,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "24461e2521f42d6fd0152fc5d7cb260b0ac95e89a3e2f6c2739295f84a20cdff",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-comment.png": {
    "file": "_media/8438c007cba905562090.png",
    "bytes": 45491,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9b79066750152bba5257babb484b39a18e8e6dfca6ef79deda5e5aa937c51760",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-commit-detail.png": {
    "file": "_media/d467f379e5c1724b0649.png",
    "bytes": 44552,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "16aa04ef12dc0a62790f28f9b475ffa09c776a1e4cd71ace9d35625455af4bc0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-commit-list.png": {
    "file": "_media/00f6f3abc0beb28743bb.png",
    "bytes": 71970,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ca23c9a07a89689fdcebb43e89f80d5759bc5af6529375834fcb8e8259229e5f",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-detail.png": {
    "file": "_media/fb32330d968f31f6c638.png",
    "bytes": 46092,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "3208e176fe7e1c77448a8973c7481fb98b3a5b6c031bd27470d632e84539098c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-turn-list.png": {
    "file": "_media/7775c57f9fc1148a97bb.png",
    "bytes": 50472,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "efc492d4f63c5d2e682a8474f4fd8efa3363d419decd1816e750014ffe72010a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-vcs-list.png": {
    "file": "_media/9169b0a1167e2a2a2340.png",
    "bytes": 40853,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7732b2a78c80a3a7d181193161bc2b0cbfe91b7d4eb0293c81ced6d2d678e5da",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/install-gemini-api-key.png": {
    "file": "_media/b3b8718a3426f3bcf942.png",
    "bytes": 16738,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "36d3d40a2fe113fb9fa10461563a00a68e2656e2b253c4f0878fa9e6124cb34c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-accept-edits-status.png": {
    "file": "_media/7cdcd3a88381cf60e11d.png",
    "bytes": 62269,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "88389abd1f62db30b6f8181a7e116ce80dc47df05a15b10d99e4fc2af205619e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-auto-status.png": {
    "file": "_media/f0d25dae53f9a0a9de75.png",
    "bytes": 64790,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8fdd2c4a3e4cece45d5ff8a229ae6cf9ddd8d27024693f9ed8f4bcae34ab014d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-create-file-preview.png": {
    "file": "_media/7541f1023c7be067cc25.png",
    "bytes": 82091,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4380fbec086268d968fe6d0a6ea79b77360e6baa3b5f356b58daef361a7ef3fc",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-edit-file-preview.png": {
    "file": "_media/1c7cf3b5fdd99d9f5bf7.png",
    "bytes": 59302,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "977018c35c89040922d3bcfac35e2253895fb73e39e0cbbd31d74363f18dddbb",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-plan-execution.png": {
    "file": "_media/b028101f5a60e093d95c.png",
    "bytes": 71798,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "f305ff661765da491b72ffb76c1771b39dc70db9d82d25a721dace3c242b7946",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/modes-settings-auto.png": {
    "file": "_media/e994bf71707c6348dde7.png",
    "bytes": 54584,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "27a11c9bb35eead4d71561762097ea16196b1d911c3953221a778457c42a585f",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/permissions-add-typed.png": {
    "file": "_media/d03d257f87c42ead6857.png",
    "bytes": 31201,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "48ff6fcb84f84f4c3f1ca42294e108b36860875e41e65865475605bd9503bdd0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/permissions-add.png": {
    "file": "_media/1c0c6ba40d649ce0b071.png",
    "bytes": 29345,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "bd4c71a2ee5f280cfd2a964816cd31d59438fc52c97952a777b2ea8e0d8423c1",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/permissions-scope.png": {
    "file": "_media/a0c7d3c61b6729c82645.png",
    "bytes": 35748,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7fc2e0325b4ea05e1d0e9e36dd5c7f6fa24af8db91be695081a1f90c5137241d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/permissions-viewer-with-rule.png": {
    "file": "_media/3fede03e96a57a9bf241.png",
    "bytes": 34951,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a5a391afa0e0c1a61a5befbae25faa2cd1739cbc849b496fe682026cbdfc9132",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/permissions-viewer.png": {
    "file": "_media/1c9c3cb434c61d5790e2.png",
    "bytes": 32944,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "0ec48d3894a6c76f2d1f03514bd689d709af30ebe2ebfa44414c32677bdc91a2",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/resume-antigravity.png": {
    "file": "_media/aed1438549e3cb4911ca.png",
    "bytes": 74674,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "253556f092798fcdb913bf9e0b1ccd3afe8eb5a40b09e72a21b129ea2bde37ab",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/resume-delete.png": {
    "file": "_media/7b4a0b2dac757b7bc1b8.png",
    "bytes": 110964,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "5d7d714990017f8430884590de2c316ee0aa7a49b4678a971c5ea83b137bfcef",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/resume-navigate.png": {
    "file": "_media/b0a85dfcb888ff5c44c6.png",
    "bytes": 108822,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "219f022f0fa76defe6b37102f88c50b1dd2829bdafc4fc68a92a6d6e214d41d4",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/resume-rename.png": {
    "file": "_media/4f32b512fda9f074ae03.png",
    "bytes": 107779,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "e4617aecdec22531fcb6fa13777a763c4cfd18abaed5424c6154492ee7b66527",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/settings-error-invalid-value.png": {
    "file": "_media/9e653adac59676ee2095.png",
    "bytes": 27110,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "d62a40b28e47a659095750161fba1f432f933c5a9df0c5d780e291a2e1b2ac81",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/settings-interactive-panel.png": {
    "file": "_media/eb9d347696e069e34936.png",
    "bytes": 52640,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "360a8bfb3a39a47f15f08594c94525f2ba4d15dee997ef6c40474f40e6541a1a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/statusline-custom-script.png": {
    "file": "_media/fe3ddde5050500fa4b79.png",
    "bytes": 61020,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "24c22f2d03ece8c3b529ca50ab2ba07f20952a20f6c6486ea482432b08442c63",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/usage-indicators-settings.png": {
    "file": "_media/212b6656bc6c52894096.png",
    "bytes": 47601,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "fc74e3b0543a3de4526716f3898d7edb480eb3728eb8b81ceed47debae1347cc",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/usage-indicators-statusline.png": {
    "file": "_media/2d425cba316c14163e56.png",
    "bytes": 28207,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ced4f85595dbe88432a8f02de036ff5a59455cea1e83d780a1324c524e9e21d1",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/usage-tui.png": {
    "file": "_media/b777e286059e7b5b5c77.png",
    "bytes": 46849,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "741d32bea4c3a2fad5b0413afaf69ab5e28a5d926b14ba458e15bc11f354bc24",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/commands/generative-ui-artifact-panel.png": {
    "file": "_media/c944b80e91a49262c224.png",
    "bytes": 90469,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "0799fd57b43779b9008f358d5788adfa876eaa6d2c3b35aa1676948b0e2d1b2f",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/commands/generative-ui-inline-widget.png": {
    "file": "_media/fd2aca64dc60c8d71181.png",
    "bytes": 77519,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9d62add4c4f8198b1d1ccc05109e677d6ae815ea91838b9c1445da445247f637",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/commands/grill-me-app-question.png": {
    "file": "_media/164dfa81db8e7078735b.png",
    "bytes": 114392,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ef60cb2fae1e01398cef7d35df20f8a354d2b0ec704e34f0f40beb342c39b9e2",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/commands/grill-me-cli-question.png": {
    "file": "_media/5bddf0b2ff2f5fb47bb5.png",
    "bytes": 62330,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9986da24e440ac379bcd4b5989e9ed1989bcc8e7c4a81474352222a3c4ed6087",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/customization-discovery/app-installed-source-tooltip.png": {
    "file": "_media/81791530753bac924613.png",
    "bytes": 114891,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4beb3993221fdb5d18386cbdd8d184a413bf3d0159d0aeca82209ed40c7c4427",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/customization-discovery/app-project-customizations.png": {
    "file": "_media/54ba5e31d5046c338c89.png",
    "bytes": 129234,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "cefa762ff8208a7bf64cad3d1fec3c4ee45d7fbbeca45be6784a99a1eab38a70",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/customization-discovery/cli-skills-panel.png": {
    "file": "_media/e19d503c67fae7eba26f.png",
    "bytes": 221580,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "79af697e488ef16621b3096e9034ba5d4d0e6018791df1aedd894af3ad08e9d2",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/dynamic-workflows/app-approve-workflow-script-v3.png": {
    "file": "_media/4d241833403c3f86097f.png",
    "bytes": 115165,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "2445a9f9d33045c49a55ac724a0096d8319a1a4b89a1e1a1e80dd8f2b1707ae6",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/dynamic-workflows/app-workflow-agent-panel-v3.png": {
-   "file": "_media/b8d634102ca5b89d3370.png",
-   "bytes": 354498,
-   "type": "image/png"
+   "file": "_media/b8d634102ca5b89d3370.webp",
+   "bytes": 154706,
+   "type": "image/webp",
+   "sha": "1c531a4648a85444942d0d6f4709c1393c909f3da8dc8aaca7ac1e1d1f7345a0",
+   "orig_bytes": 354498,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/dynamic-workflows/app-workflow-step-v3.png": {
-   "file": "_media/80de7052298949e60c5f.png",
-   "bytes": 349087,
-   "type": "image/png"
+   "file": "_media/80de7052298949e60c5f.webp",
+   "bytes": 47656,
+   "type": "image/webp",
+   "sha": "13fb7a101a2ee8bf1d8c3e76e1410473074d3d635cb36f1e1b151d8b243c138f",
+   "orig_bytes": 349087,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/dynamic-workflows/cli-workflow-phase-tree-v3.png": {
-   "file": "_media/66443fa4a427ddcb69ea.png",
-   "bytes": 718895,
-   "type": "image/png"
+   "file": "_media/66443fa4a427ddcb69ea.webp",
+   "bytes": 163816,
+   "type": "image/webp",
+   "sha": "527d7ee94c520c8c63b5885e269692ee73ccaca0ed215e785372adf1aa3e6881",
+   "orig_bytes": 718895,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor-open-agent-manager.png": {
    "file": "_media/36cfb1eebbf5ef55e104.png",
    "bytes": 104783,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "595ea28e03fb0db557644fbe24c058d4904f99524f136a18a1eb8ab760d29d24",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor/agent_panel_toolbar.png": {
-   "file": "_media/2f7f1c1895f5e44d862c.png",
-   "bytes": 760229,
-   "type": "image/png"
+   "file": "_media/2f7f1c1895f5e44d862c.webp",
+   "bytes": 315446,
+   "type": "image/webp",
+   "sha": "9803927e0af3e1c5bb9758546e8909e98c86835ced13ab7b66b6c621d45f89fd",
+   "orig_bytes": 760229,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor/editor_agent_panel.png": {
-   "file": "_media/106f6ed16a3b34299d6d.png",
-   "bytes": 571040,
-   "type": "image/png"
+   "file": "_media/106f6ed16a3b34299d6d.webp",
+   "bytes": 234462,
+   "type": "image/webp",
+   "sha": "9df33621d78f55aa13671110d7127e100b8582712a857d666669104d88eb141c",
+   "orig_bytes": 571040,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor/review_changes_editor.png": {
-   "file": "_media/d25bf0c824748a5a7a59.png",
-   "bytes": 691400,
-   "type": "image/png"
+   "file": "_media/d25bf0c824748a5a7a59.webp",
+   "bytes": 282634,
+   "type": "image/webp",
+   "sha": "3646fb8c1cc91f3cb01cae43bb82c0b421e95a1118277006c4fc5140b24e73fb",
+   "orig_bytes": 691400,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor/supercomplete.png": {
    "file": "_media/ab102c3acd2f6632a7d3.png",
    "bytes": 39482,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "34fe6becdaf187093b012b758c9c147ac570223133a3935625b49c34b312040a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/editor/tab_to_jump.png": {
    "file": "_media/7fb8f756665f1920c7e4.png",
    "bytes": 62972,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9ac0504784d37b66fde0df4eb9031c23ffb669e9bba07609c14b4ccf5f38c2af",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/fork/fork-cli-video-poster.png": {
    "file": "_media/dffbd133d9d125663b8c.png",
    "bytes": 178862,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "53016828ab95a9bab7cd2d5fb2cb1a0a078c70a8f24763ab7224582f4b987232",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png?v=41ffc0be": {
-   "file": "_media/c7c39f0f24a27b5923f9.png",
-   "bytes": 347855,
-   "type": "image/png"
+   "file": "_media/c7c39f0f24a27b5923f9.webp",
+   "bytes": 76138,
+   "type": "image/webp",
+   "sha": "41ffc0be3510542b86b42e2bb197ee3aaee0dfc425e1e1e6d5d088d4072fef4f",
+   "orig_bytes": 347855,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e2db9eff": {
    "file": "_media/e12a3643af18df093240.png",
    "bytes": 141990,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "e2db9effbbedfe783e63017f585a7eded01cf23ded7934702b6e77c4ebb7254a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/app-side-panel.png?v=a2f33eb0": {
    "file": "_media/4c537791789f38a23f21.png",
    "bytes": 228544,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a2f33eb027874b19e6680ba1b8460c715b3070b564f600b331e1e46456c77fa9",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/app-swarm-board.png?v=d43361ae": {
    "file": "_media/c912ac42b424a484b3a5.png",
    "bytes": 220311,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "d43361ae0e0247794b6404a9c33fcd6f4500f2f140c70bc49a8babf4fe5e19bb",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-interactive-session.png?v=8a0e25b6": {
    "file": "_media/574a1d1c372193902293.png",
    "bytes": 222566,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8a0e25b60762414c9e868067c9bf6a5df205e9afa8e095d48eb00493ff1ac9b5",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/cli-swarm-board.png?v=de1690c0": {
    "file": "_media/58e276bc0b8846a2cfd5.png",
    "bytes": 197807,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "de1690c0382351a4394e46f7b39d76a15e46a35ce3c4ccaa91a3fa808b3eeb9a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-agent-panel.png?v=a84e24f4": {
    "file": "_media/411191e07656ae402907.png",
    "bytes": 199476,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a84e24f40b9419a1228ff49eaa7067f18ffa3ef90ea88ed01f6426949c415adc",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png?v=a62e4ca3": {
    "file": "_media/2f2f15585ab03f5582b4.png",
    "bytes": 173393,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a62e4ca392d18f0c6de0fe22d05e7dc982d18b9f034e6d4fc3cd005a8479fd6e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/ide-inline-diff.png?v=68019cbe": {
    "file": "_media/5d995b493b27a883b6fc.png",
    "bytes": 233407,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "68019cbee1a054a58bfad388a17442c7cb7805df8cbe922107a2712fc205ce7d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.png?v=20bef171": {
    "file": "_media/f2190a87b7937323f9e5.png",
    "bytes": 53560,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "20bef1710bd7f334bbf43e71d73529d6a542d1781d027d294b22efa77dfc212b",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-cloud-workspace.webp": {
    "file": "_media/afa5ba6dfd3ffac031f7.webp",
    "bytes": 18888,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "a17efbc10f6d9cc555e8033df57c8130dd5de325644f0b1e8235861fb759dfa6",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.png?v=a39ca907": {
    "file": "_media/8b216e5b5a639bc5d928.png",
    "bytes": 61766,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a39ca90716e8c103bfa573feb5a0367dfbe7d17cd8ff73db62c89b0f33c862cd",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-create-project.webp": {
    "file": "_media/cc0e4af8a7e8f35801a4.webp",
    "bytes": 19790,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "17cbc6a7506469b1d818963ccee769783f41708ead929cd44c3383efefeebdfa",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png?v=5979116c": {
    "file": "_media/e9fb826203afbfdfe8d0.png",
    "bytes": 205030,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "5979116ca46f9e973ad5b9b89408a31e2979929212a121669298b081a86ee5f3",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/web-plugins-marketplace.webp": {
    "file": "_media/ccddb489b77f115d3b6f.webp",
    "bytes": 58926,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "543c989742e38092fdabcbeff6b76bf0374666fcbf6601d7863b6b299c1ece48",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/ide-update-badge-linux.png": {
    "file": "_media/82cedd86ddb529ec4fd5.png",
    "bytes": 14939,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "abf499651bc6f2135771612774f4b4cba487c1a90e95c57da40977b86750aa1d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/jupyter-notebooks/notebook-viewer.png": {
-   "file": "_media/8869b39960fba341eb5f.png",
-   "bytes": 450916,
-   "type": "image/png"
+   "file": "_media/8869b39960fba341eb5f.webp",
+   "bytes": 193290,
+   "type": "image/webp",
+   "sha": "fefe126ff9ff1503ab4ad52c8c4731b69cd9a6e50cc548d91a4a470dff66f096",
+   "orig_bytes": 450916,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/agent-pattern-boost-v2.svg": {
    "file": "_media/f7004875e3bcb14d3d47.svg",
    "bytes": 7769,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "48f07eafa3cc56af7d0a3aa5c650a724de04240deb9506487d57f1b46484ab9e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/agent-pattern-orchestrator-v2.svg": {
    "file": "_media/3815cd9e0c8888f7721f.svg",
    "bytes": 6637,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "8667fcdf015116da3e4eaff82f7dfc032eea5208b39d5cb164b4e4764f88ca64",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/agent-pattern-single-v2.svg": {
    "file": "_media/6aa656608f80d0c00ddf.svg",
    "bytes": 6996,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "307e3695496a61ca86ecd3ab05d36d5b29abcffc05dc7fea1a01d4c186ab30c1",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/agent-pattern-swarm-v2.svg": {
    "file": "_media/d50992903ba2a01f6209.svg",
    "bytes": 8731,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "c16d91f36cea209389d0dedfab9a27b19dca0060de1c91847718f60138c26312",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/agent-pattern-workflow.svg": {
    "file": "_media/9447862e1bcbfaddd76d.svg",
    "bytes": 8355,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "14108feec2e20e9c8a57b0589367de5a7ea453057f4ca3b1f1ddd2935e9f5d7e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/app-artifact-comment.png": {
    "file": "_media/00408c1add6a4d54a51d.png",
    "bytes": 269849,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b68fca1f3b01c638e56a9e6ec616259f47979ca33b8c58b7d1ef42e8af14b1c6",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-browser-world-poster.webp": {
    "file": "_media/8577de8e7809f6ca43e9.webp",
    "bytes": 73042,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "caaf90822108d1ba5321a56ef441b98a7125f7ff2c266863490344f612c1a1e8",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-poster.webp": {
    "file": "_media/870d85703e3c9885bc41.webp",
    "bytes": 37892,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "6bf7a816324408ab65f225cda7b7ca04c73d720b45876bd2293af5acff5d055c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-rewind-app.webp": {
    "file": "_media/c21544d6924306a70968.webp",
    "bytes": 54254,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "2eeae238564abe104eed1f10ca28dc7a5bc58f700c5d7b57c6168c330cf790f7",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-pop-out-poster-studio-rewind-cli.webp": {
    "file": "_media/7bf3e1f90e33cdb788f4.webp",
    "bytes": 77806,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "87b4376f1c39f37e9f0c6b6d8738708a1b5b4adfb3c732eee3e5e71bce3284c0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-swarm-board.webp": {
    "file": "_media/91c1906824aa97e4699b.webp",
    "bytes": 162136,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "68ec46d806d58dbc142c42a1c9acb69c84f175844329ecab101c3c249a300901",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-3d-swarm-cli-board.webp": {
    "file": "_media/4d3226c7235922899a6e.webp",
    "bytes": 188794,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c6851793d48faf812421cf040a446d93e8ad8028707145aea92880222a74df77",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-odds-game-poster.webp": {
    "file": "_media/0cd253ec2185dde787c9.webp",
    "bytes": 43190,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "4e92331cb7432daf9ae96712e5b45201d88ba60bcb9dc7c554ab5a4211ad1c8e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-plan-app.webp": {
    "file": "_media/35e25e16a5e61b340cab.webp",
    "bytes": 121642,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "c3a1d09da5a574304d833d6dbab871601270981c1e2438b65bef26517c2a4f5e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-plan-cli.webp": {
    "file": "_media/11aa9d5a6c87effa821d.webp",
    "bytes": 97554,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "7e6930891a470d4a80faa0b2a7c5567e17fe58c2a2188c820901fe7aa901ae6a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/cli-modes-auto-learn.png": {
    "file": "_media/4f306f250f71ce033109.png",
    "bytes": 38270,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b52ffb5351bb5bb7002a533b29514552b9e18c2d1872e9d7f8010f2707b04132",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/draft-a-launch-brief-poster.webp": {
    "file": "_media/25edb1be0c15ed411e43.webp",
    "bytes": 88120,
-   "type": "image/webp"
+   "type": "image/webp",
+   "sha": "85faf7ee246566fda94300cd7c13b44fb552fc231f4f55a41e22334180611a5b",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/extension-map-v2.svg": {
    "file": "_media/bdaa80934e082a05e019.svg",
    "bytes": 11135,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "e1f52b9b25eae4bead0aa46d0335a7e7ec95530368bbb51312402f7c00399fac",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/interface-layout-knowledge-work.png": {
    "file": "_media/24a2c96dded74dd788f6.png",
    "bytes": 300612,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a253a1a57c5d8a360342b7fbc2d41f3fee951c260f1943a31ccffa30be34b15b",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/kw-artifact-comment.png": {
-   "file": "_media/5a4ad7d31357799cc140.png",
-   "bytes": 345183,
-   "type": "image/png"
+   "file": "_media/5a4ad7d31357799cc140.webp",
+   "bytes": 169536,
+   "type": "image/webp",
+   "sha": "1e7cc5c6f673e6ed0627f6cb5f38337813a574fe5aa9bf0ef6ec1d17c66cd02c",
+   "orig_bytes": 345183,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/kw-artifact-export-menu.png": {
    "file": "_media/3d94c73b713d493c2a9e.png",
    "bytes": 290651,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "32e4c613c392f239adfbe39bfde1e14d8fb57341a1e7a4ab9cc0443f568693ec",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/kw-learn-proposal.png": {
    "file": "_media/42d8651003805c771539.png",
    "bytes": 260318,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "dbc71209637e89cb810ee3f7bdda6d4fab20b5e667b338178a84471617ecf910",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/kw-step1-pdf-folders.png": {
    "file": "_media/a63e7c352ef9cd2331a3.png",
    "bytes": 256255,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "414b21a6a81df6d906ec3591f38276329843f105ee6d77fd968470e0ff8d80c9",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/permissions-picker-learn.png": {
    "file": "_media/b29a9978d5be2bcb9f21.png",
    "bytes": 134220,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ed08f7a9456d049c0a1a00f3d0c64c1f8729e4f125dc6e298bc12b5fd2d926ec",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/remote-modes-map-v2.svg": {
    "file": "_media/b7a20c3fb613ffc4e1bc.svg",
    "bytes": 10188,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "a731de8f2fd84e6a91dbc01821a12cb5421e04679fce7194f259885055128321",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/surfaces-shared-vs-separate-v2.svg": {
    "file": "_media/253c4ac23c00998907ab.svg",
    "bytes": 9790,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "0e029c7390d07804b788228856f31b82e0c098ddb043d1e288b7304e1fbb0b64",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/learn/vscode-extension-side-panel.png": {
    "file": "_media/2b061ba56c0bba25112b.png",
    "bytes": 188050,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "c08b9a0710dbc220aade04141aaacd8e105141415ff46482bc0f2b6166cfdf30",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-file-viewer.png": {
    "file": "_media/3c7c3a7d7996f0ed9b84.png",
    "bytes": 265567,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "1fcb37f962068f7b468ea3384f75926aa57ad354d0d884c1d56cf6331783406e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-full-page.png": {
    "file": "_media/5440081e0906664e768b.png",
    "bytes": 287475,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "88da7b989bccf66829cf907a388d197eb5f68e9589836313ce06c2e5144e4516",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-inline-chat.png": {
    "file": "_media/aa028978252570720acf.png",
    "bytes": 219848,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "eb8687bdd4b3ba217324a24a497dd8a660b869b370b9eb40c2593c9d240a817e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/mcp-apps/mcp-apps-side-panel.png": {
    "file": "_media/dd8e3d0efa2533ad97db.png",
    "bytes": 273391,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ac92f940da7eb0ea96e35737306952414c4f645d1d5fe7db0057b58bf35dd5ee",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/models/byok-api-keys-settings.png": {
    "file": "_media/c15d101c24fcf93550dd.png",
    "bytes": 139068,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "adf00293c6e188771477cee5f5eb5efc77efcfa282109b44bcb8bdb98f3877ba",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/models/byok-model-selector.png": {
    "file": "_media/33c0f44d20680549b4be.png",
    "bytes": 48123,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7b8e7e30092b628d4e0e80a3b2f2323545f584a5668dfc39ca88a22001de644a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/models/orchestrator-settings-v3.png": {
    "file": "_media/4ccc31558703fa28cca8.png",
    "bytes": 161372,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4015220735399d035d062d5f7646b6159dbe446f8f455226846538714f0d0b56",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/onboarding-role-selection.png": {
-   "file": "_media/995d13740c1f7359506f.png",
-   "bytes": 349315,
-   "type": "image/png"
+   "file": "_media/995d13740c1f7359506f.webp",
+   "bytes": 31796,
+   "type": "image/webp",
+   "sha": "70e3c502af014ab937b68b7f8da95b2904cf595e78df6d8690b6b7cc498d1fb2",
+   "orig_bytes": 349315,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/onboarding-starter-suggestions.png": {
    "file": "_media/d0e9a0f76fddad9181d1.png",
    "bytes": 49378,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8a1148bc63221f2ce932bde4b02f11535e705bc314b6c140eb9db3ec001a6504",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/pdf/pdf-viewer.png": {
    "file": "_media/d85b67228a21a24c70ae.png",
    "bytes": 142742,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "4d59f217551d7d31770849033ae24b647df9c4eec86086d524efd2e1264209d7",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/permissions-composer-picker.png": {
    "file": "_media/b4dd7da8d0efa2b8061a.png",
    "bytes": 85092,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "1c3ad4f2a4ee4ee71f896df3baf2d89df061479d904e09c95e01f44619fb4745",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/permissions-preset-settings.png": {
    "file": "_media/59ab124025d18a9479aa.png",
    "bytes": 118816,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "23e6bfaa5ae1240ae8ad8ab9ef0443a4007e99f4cb2afa2dd50781a2ac4d9599",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/customization-tab.png": {
    "file": "_media/70c1c6d94b207e20aec6.png",
    "bytes": 21916,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9b10cd7b9a95757cd1f96e4480fd2a86c7cd726e040b51d56862c684dfdc433c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/installed-plugins.png": {
    "file": "_media/d81a773f9418cb6529f3.png",
    "bytes": 265207,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "f62328dc294b92820c6177d1869b14beb63207985badaed3b9c067909b16a4c6",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/marketplace-plugins.png": {
-   "file": "_media/348881eb1b9bac97c7b0.png",
-   "bytes": 379321,
-   "type": "image/png"
+   "file": "_media/348881eb1b9bac97c7b0.webp",
+   "bytes": 71180,
+   "type": "image/webp",
+   "sha": "e285d33aacb8858bc0a4e7acff9a61f44ba6b24d0b032eb3394d3a7aa2d49f56",
+   "orig_bytes": 379321,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/plugin-agents-tab.png": {
    "file": "_media/1764a818c1bcf7caf6ba.png",
    "bytes": 142340,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ee12cd2b9a6b85f3c617d93f9ad9d3515984d1eee7ea34d5ae827e3cfb24bf19",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/plugin-card.png": {
    "file": "_media/58f9500a9a0cfe14df5c.png",
    "bytes": 239597,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "6d50626c660e9fe67bfae2ee41d84b458600b9f07d2b896ea860d6d1a6dfa83c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/plugin-discover-tab.png": {
-   "file": "_media/72660d586339c75f263a.png",
-   "bytes": 329220,
-   "type": "image/png"
+   "file": "_media/72660d586339c75f263a.webp",
+   "bytes": 179636,
+   "type": "image/webp",
+   "sha": "9d756c67ac0666328c86914ab24706b5619e3c636af74927828d52c5ea038fd0",
+   "orig_bytes": 329220,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/plugin-mcp-tab.png": {
    "file": "_media/31dff1fba5745112890a.png",
    "bytes": 128451,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "e28e50a6743bd182acf4daea1a1fc932883bf12ee9746df5fe967e181dd2ae57",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/plugins/plugin-rules-tab.png": {
    "file": "_media/eb6b8994d1ac174f236c.png",
    "bytes": 139213,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "34d2aab01eb647544a96c72aadaf57c22ed80cfa4b1727d9623ca7f141bba425",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/app-create-remote-project.png": {
    "file": "_media/7f1b85d61124783f61a1.png",
    "bytes": 43129,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8e556d001efbd3eee8d1b1ede02bca7add17942d9ac894c3745210498f5e6d93",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/app-permissions-remote.png": {
    "file": "_media/838cffecdead48cd3b2c.png",
    "bytes": 38791,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "148fef016cfa13f3c9e0feaa0da0acc79a4e7fa4604fc62faa4b76d70dd3c67a",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/app-runtime-switcher.png": {
    "file": "_media/09702c8fe46f6b0b68b9.png",
    "bytes": 52807,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "2e6eae86dc4567151df0726a27776a218653bf3d0604f97e800b58c80f84b669",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/cli-config-remote-agent.png": {
    "file": "_media/8b11a6c4bf44a7345eb0.png",
    "bytes": 75026,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "e05351f790dffbd90e4d4be4533e0390f2acdfe1dcbc8b966e64b6a09929d00e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/cli-projects-connections.png": {
    "file": "_media/42dc6462b174719e68f6.png",
    "bytes": 45579,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "488293eb0ff0c115ee0fa4b159f5307c6faf7b8aa3d48a98321ccad10855083d",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/remote-agents/environment-settings.png": {
    "file": "_media/51dd7400729eefb099d0.png",
    "bytes": 78317,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "5ee8b52fb4723fc32b3b4a63a9ddcb87ffba9987f68602ff3605193739aae465",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-comment.png": {
    "file": "_media/34b6e85cc36582c6cd72.png",
    "bytes": 103678,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "1107badc791b03f0684ec70134279212c5138315b64ad6a656191ce4ddb41098",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-commit.png": {
    "file": "_media/642540710793480224e1.png",
    "bytes": 52992,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "5524a65f2bec54e33d01e79b494779d9d88fa85c9a535738e39ca1009053f0c2",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-pane.png": {
    "file": "_media/ad19add07017e89e0efd.png",
    "bytes": 188647,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "ef3c248de5bb790c8da1817f7c21073e16d4e98a68a5fb8ac13ba1d41741ac74",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/sandbox-filesystem-denied.png": {
    "file": "_media/5efb27aec7a72ae37a31.png",
    "bytes": 41119,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "417b1891818d90702729064562ecddac854b1e92e6da419cc63cc8da229f53f0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/sandbox-network-denied.png": {
    "file": "_media/86c49e3ad62c2a1fb21b.png",
    "bytes": 39548,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "5b678112a58415b80c56fd8f295a912dde27453c9d1b9c860c4c5fb93c579737",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/sandbox-secure-mode-settings.png": {
    "file": "_media/c010ada48dbae6472972.png",
    "bytes": 65518,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "05aa465b057d7a3c954369a9578770291a46a73c1bda2a85205f027da4b348d3",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/sandbox-settings-toggle.png": {
    "file": "_media/d4129d39afc5b284455f.png",
    "bytes": 61823,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "edc6276d9589557bfe8c7481cc3d39d035e422e8e1fdf023474cfd9047d3c033",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/search/commands-palette.png": {
    "file": "_media/b4d4088b5dca3403162e.png",
    "bytes": 84854,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b49d35b03901781daa279a50fc0ca2855f913780205c54b095f37c359b34ec97",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/search/conversation-search-results.png": {
    "file": "_media/f474664a190097ef50f1.png",
    "bytes": 134234,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "624526019a7df2c09dd94b09d33683b66ae2127cd8467ac133bcba7c3703f4b0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/settings-context-quota-indicator.png": {
    "file": "_media/c1e8731f075210115102.png",
    "bytes": 80435,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "fb68598085b132182f6c783e9d50f7da7bceda267b74eba2fbdad4e00a9bbba5",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/settings-interface-layout.png": {
    "file": "_media/9046e615383be12b3de8.png",
    "bytes": 135322,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "84e2aa62741376d685eb9f83dd29de2303edb2d3417e38512c1a9b1e3326b23e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/side-panel/overview-customize-sections.png": {
    "file": "_media/49fb8a3068fd054e0262.png",
    "bytes": 55308,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "78e2b4df8f03c1e95b449fd5ad0afdd4b4ad49b88998f9278a6fd3fc6e3709ae",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/side-panel/overview-panel.png": {
    "file": "_media/84df94c3e5a57a69a238.png",
    "bytes": 231260,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7bb4788cbe70dc83b5d781f05a1a937f2491451cc0340b3127777055c09dc410",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/side-panel/side-panel-new-tab.png": {
-   "file": "_media/bdbe453741827a0dde7f.png",
-   "bytes": 401470,
-   "type": "image/png"
+   "file": "_media/bdbe453741827a0dde7f.webp",
+   "bytes": 152814,
+   "type": "image/webp",
+   "sha": "c070ff7380affdd6b8b62b0c1db5e700747a57debeeaa1dc89fd07fdcae90ab2",
+   "orig_bytes": 401470,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/swarm/swarm-app-board-v4.png": {
-   "file": "_media/43df4c1e2905ec449ad0.png",
-   "bytes": 706111,
-   "type": "image/png"
+   "file": "_media/43df4c1e2905ec449ad0.webp",
+   "bytes": 282390,
+   "type": "image/webp",
+   "sha": "9d10737496ffa2476de65406a6c3403cb66f5f8fe6a6d5ae22b90803b862d730",
+   "orig_bytes": 706111,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/swarm/swarm-app-graph-v4.png": {
-   "file": "_media/626045e5b83b05f53130.png",
-   "bytes": 494905,
-   "type": "image/png"
+   "file": "_media/626045e5b83b05f53130.webp",
+   "bytes": 200622,
+   "type": "image/webp",
+   "sha": "7ef416416910cbd18fa920c636a4bbe5fcf54088be570bf9517aef16b8783064",
+   "orig_bytes": 494905,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/swarm/swarm-cli-board-v4.png": {
-   "file": "_media/06c9747afaa86bdb07c2.png",
-   "bytes": 596850,
-   "type": "image/png"
+   "file": "_media/06c9747afaa86bdb07c2.webp",
+   "bytes": 361390,
+   "type": "image/webp",
+   "sha": "9b2d22de85e7f7a201f0fca5387ecadb989f1661889c7ea758f3097ba138bd3f",
+   "orig_bytes": 596850,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/swarm/swarm-cli-status-line-v4.png": {
-   "file": "_media/81f49b9225c591ad9e6b.png",
-   "bytes": 476470,
-   "type": "image/png"
+   "file": "_media/81f49b9225c591ad9e6b.webp",
+   "bytes": 324850,
+   "type": "image/webp",
+   "sha": "90ceb5744625619174791cd231103a2f6b6e65ebf28178a0c0afd16956fc14a8",
+   "orig_bytes": 476470,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/task-group/task-group-clicked-pill.png": {
-   "file": "_media/8c4f2735438cd601eb81.png",
-   "bytes": 590105,
-   "type": "image/png"
+   "file": "_media/8c4f2735438cd601eb81.webp",
+   "bytes": 181808,
+   "type": "image/webp",
+   "sha": "6b4d90d833b816a9c98a80834cd13d48ce35ffcbd85e601f08aa1665134e67db",
+   "orig_bytes": 590105,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/task-group/task-group-expanded.png": {
    "file": "_media/213f86303163581ce05e.png",
    "bytes": 279200,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a9258860be3fda68165c13af5876745ae4b4c3f77fd2f381a38603fd10862f4c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/task-group/task-group-pending.png": {
    "file": "_media/525e89af0fbcc3ff6638.png",
    "bytes": 107979,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a9cc9ebc165d033bf577fcd908732cd4350c71debb7b6be5492bb5e3dbb17160",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/tools/mcp-oauth-authenticate.png": {
    "file": "_media/8843b2b60278e6654e22.png",
    "bytes": 24091,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "68d722fe738f54607325e4105d592447c559e8cba9d293129c4fc2d40a88a6ba",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/tools/mcp-oauth-authenticated.png": {
    "file": "_media/db1963d757a699353aa8.png",
    "bytes": 18418,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "0829eff07e7736960898397fb9a75a31d11283b61a54b0fe6dcaef9e974fa730",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/tools/mcp-oauth-copy-code.png": {
-   "file": "_media/b2190632c1ae75a65ec2.png",
-   "bytes": 456735,
-   "type": "image/png"
+   "file": "_media/b2190632c1ae75a65ec2.webp",
+   "bytes": 86352,
+   "type": "image/webp",
+   "sha": "21e4c23d42c66e22ee3193341bd480e18717cdf5a58e62e4f38424c883eeb910",
+   "orig_bytes": 456735,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/tools/mcp-oauth-paste-code.png": {
    "file": "_media/427227420973f95546d3.png",
    "bytes": 38323,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "d5cb1728f2f99dbbcb8395f0af77cce6bc863714586f9cc800c9f48a7da2abfb",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-active-call.png": {
    "file": "_media/8071463c5e8566085176.png",
    "bytes": 131936,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "8da11a9790f0d6cd26b215c952194c7e6f405cdf55b4178e61e1a00b8aa051e9",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-cli-call.png": {
-   "file": "_media/a2967c726f40ac72ae85.png",
-   "bytes": 481564,
-   "type": "image/png"
+   "file": "_media/a2967c726f40ac72ae85.webp",
+   "bytes": 110844,
+   "type": "image/webp",
+   "sha": "9815019ffae71e765701c91c773950296a2e22804ba246227f4465e1f7b5d0d5",
+   "orig_bytes": 481564,
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-dock.png": {
    "file": "_media/63c3bdb05c60af00370a.png",
    "bytes": 25888,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "a927f010a83b42a0d297a99753cca398320039b37d94714a95e2ba3b575bf2dd",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-settings-voice.png": {
    "file": "_media/4df2a68f8fb5ae01106c.png",
    "bytes": 50686,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "791c6fc3728a9435a603576dd0dbb445e3a12463c486ffaf4484fa3171c8f76c",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-start-button.png": {
    "file": "_media/97ade455533c6527cb28.png",
    "bytes": 32635,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "b553df15b107c9f19cd0b756ff8fe933b59a549005932c114748b788537272c0",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-transcript-pane.png": {
    "file": "_media/2f887d464512fc1c36d2.png",
    "bytes": 75999,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "3f8e0ae5da612b4a34bcf48957522c672912cf8c39499131e61ece48fb42db40",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-transcript.png": {
    "file": "_media/332c0bb8af2470fe55f3.png",
    "bytes": 22403,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "d889f21823581e712fa270eb55212c6a011605b0052f045771acfe6e4e77a307",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/docs/voice-mode/voice-mode-voice-picker.png": {
    "file": "_media/635ad61454fc430de5a1.png",
    "bytes": 150786,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "1c130c98de4ab9a737040e03f0a424c31541c911d62baaf69c2c1efbeea8697e",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/icons/models/claude.svg": {
    "file": "_media/99ac42db0d87d6980fc2.svg",
    "bytes": 1141,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "e6e082a1f7fb6b097ef6b231e962331ac0ef4958a7294743f60a6029d7e19372",
+   "opt": 1
   },
   "https://antigravity.google/assets/image/icons/models/gemini.png": {
    "file": "_media/e609759bc6ef71ea27c3.png",
    "bytes": 3640,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "c06ce65d066317430b029874274bb7de73bc350a44ef29b679dc0ae50e813414",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/logos/antigravity-icon__full-color.png": {
    "file": "_media/4a83ae6b02c4b61c1d38.png",
    "bytes": 60362,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7e2dc5f5eb436ab5a7d8a6dbf15928430de01fa7e6e3c0dfa9a9e08e5b38d7a8",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins-partners/datadog/assets/logo.png?v=7bf6bcac5c85": {
    "file": "_media/cf4a7ab42c06e2b3aae8.png",
    "bytes": 23346,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "7bf6bcac5c851c334d7e918018f987676892ae3022a40636771377b4385561de",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins-partners/figma/Figma_Icon_Full-color_.svg?v=de6902d8745a": {
    "file": "_media/f6c22aed878e49b21810.svg",
    "bytes": 631,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "de6902d8745ab0d69af57dbd9cc64c52b43c0519fe170ff7e2c57492e392ea85",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins-partners/linear/assets/logo.svg?v=c39ac980c40c": {
    "file": "_media/fe1d344a384aca7d1fca.svg",
    "bytes": 10910,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "c39ac980c40cc7da948ff585f58950f06bc36e81513d6055f8f4e968ca3d30b5",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins-partners/notion/logo.svg?v=76d090749b28": {
    "file": "_media/fec98bca2a5d8be856ed.svg",
    "bytes": 2287,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "76d090749b280759926bc89500b150f1914ad58e8ea045fd05bf59675c881947",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins-partners/stripe/assets/logo.svg?v=e0002d0b4bd9": {
    "file": "_media/f9bdc72d250f6f816bb8.svg",
    "bytes": 707,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "e0002d0b4bd954f05e8e7fcf41d1910c7acdff8c06db953de073922fc194a9d9",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7": {
    "file": "_media/18f80fdfd192e72b32ae.png",
    "bytes": 34424,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "9d8234ff50a7e897dc49e936d609f4cd2a5e5daf8ac693541317eb63ade60f66",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins/dak/assets/logo.svg?v=057413350267": {
    "file": "_media/cda50be68893967640bd.svg",
    "bytes": 23598,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "0574133502670575f3809f474fc8a9a3ac624848b608504b9c8c1872d98e316e",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins/looker/assets/logo.svg?v=dd9ffd6d5c61": {
    "file": "_media/b0f002b9736c37f73843.svg",
    "bytes": 860,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "dd9ffd6d5c619613669db2ec9affe78551b8a881511f21380f1c531cc9f04c12",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins/modern-web-guidance-plugin/assets/logo.svg?v=60a9c11e4177": {
    "file": "_media/4b2a8a942f3c440f89f2.svg",
    "bytes": 5532,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "60a9c11e4177f749f078992de582a783b0c358a99d9e1aba12ea2bc1c65a78bd",
+   "opt": 1
   },
   "https://www.gstatic.com/antigravity/plugins/robotics/assets/logo.svg?v=247c28138ebf": {
    "file": "_media/52c812a8cb9a7798ec22.svg",
    "bytes": 1946,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "247c28138ebfaed8a15981189d42bbc926ff9cfc7c8f4bd702253fb0a31e5f74",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg": {
    "file": "_media/ed077fc37f279aa7cc8a.svg",
    "bytes": 3330,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "7f55cd877b2261948168db3d2e9468c0cf3f07766789489e853a0f9931dff8ea",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg": {
    "file": "_media/436fb1eb565bbd3a3d79.svg",
    "bytes": 1744,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "fd81c596fa7acb383d8f1e1d0b7789f51ce25dcc9d7ca470f7549f3492c8dcf7",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/docs_2026/v2/web/192px.svg": {
    "file": "_media/1776a343a2f9e6afe18f.svg",
    "bytes": 2033,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "ce8a250ed67fa813f00e2f2be6fcf515b284dbd0c7fa29aab254b1ba8310258c",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/drive_2026/v2/web/192px.svg": {
    "file": "_media/54781dd911a92069e2e8.svg",
    "bytes": 1293,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "60a6496d705d8bf010ce126469be89889db331622b14d8ae1645a38c2aaa23f5",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/firebase/v9/192px.svg": {
    "file": "_media/4e2c1dfed0243f4dd17b.svg",
    "bytes": 943,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "2b187d4fbbc799a278fc3b8d7ccd97fbe72bee81fff82f723a795703d79f477a",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/flutter/v6/192px.svg": {
    "file": "_media/f456de74595bd48a563f.svg",
    "bytes": 7944,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "b86db00c6c9b671a992e10cbaed94ef96455004320c1559e0a6b8f54f5cf9b2b",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/gemini_2026/v1/web-96dp/logo_gemini_2026_color_2x_web_96dp.png": {
    "file": "_media/b3be9f0dee477485b1b2.png",
    "bytes": 17712,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "f6fb59688b764de4e418acc15844a2a743c3628102d7ae2f1fcf1e1da1e7d59b",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/gmail_2020q4/v11/192px.svg": {
    "file": "_media/6d1c562e58e933e5ca4c.svg",
    "bytes": 616,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "4a255e631f5e08a0426ec385148d216eb5fe42c82ffa8097b7e44622c6862a6e",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/google_developers/v8/192px.svg": {
    "file": "_media/d5c2169284e5142fd805.svg",
    "bytes": 929,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "faa3af73731f1166cda932f0ab8051bf76ff7acb83d62ecc1b0627d3dc7fdc9b",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/google_home/v6/192px.svg": {
    "file": "_media/05f5c826268ad1054d7b.svg",
    "bytes": 2143,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "556ecf692149333c1812d09e85714c65b125cb4470560b46b3b45948ae7ec186",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/maps_2025/v1/web-96dp/logo_maps_2025_color_2x_web_96dp.png": {
    "file": "_media/a2c3458d50f8d989583a.png",
    "bytes": 18305,
-   "type": "image/png"
+   "type": "image/png",
+   "sha": "842c060e1d2d6e9f7ca9604e356bc8a53c21849603c685beed53f147598e43f6",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/sheets_2026/v2/web/192px.svg": {
    "file": "_media/b8bb9ebe4adc6b8be2bc.svg",
    "bytes": 1476,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "359fd2a4237e2d3526fe7a95e44d0505e6321b2356698512bbb8873b786598f5",
+   "opt": 1
   },
   "https://www.gstatic.com/images/branding/productlogos/slides_2026/v2/web/192px.svg": {
    "file": "_media/70dda24bb92d6fb8895b.svg",
    "bytes": 2622,
-   "type": "image/svg+xml"
+   "type": "image/svg+xml",
+   "sha": "3ad971447ab6fc537eb8bb5eae651a0473b137ee70acbbb073a231b84235c0e6",
+   "opt": 1
   }
  },
  "failed": {}
