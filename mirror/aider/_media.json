@@ -8,6 +8,13 @@
    "orig_bytes": 12945046,
    "opt": 1
   },
+  "https://aider.chat/assets/asciinema/asciinema-player.min.js": {
+   "file": "_media/62234355f0274355e31d.js",
+   "bytes": 193531,
+   "type": "application/javascript",
+   "sha": "e98fb59b935a5a466540146857fdeaa62d760deb51c69723e0ff1f2217dcb1e5",
+   "opt": 1
+  },
   "https://aider.chat/assets/azure-deployment.png": {
    "file": "_media/951c5c97d13447d0a72e.png",
    "bytes": 266096,
@@ -151,6 +158,20 @@
    "bytes": 222343,
    "type": "application/javascript",
    "sha": "aa7281a46b2bee72d57d87f710ff7d4e085b6c44681b0eb79556dd2513c96ea8",
+   "opt": 1
+  },
+  "https://cdn.jsdelivr.net/npm/chartjs-adapter-moment": {
+   "file": "_media/e8bc2a2c47515fa86ff1.js",
+   "bytes": 1376,
+   "type": "application/javascript",
+   "sha": "4ca6ddbc16c438c7decc60f16fbee9639d37277af609390f7794eb2729addb55",
+   "opt": 1
+  },
+  "https://cdn.jsdelivr.net/npm/moment": {
+   "file": "_media/0b6a1f33b8d67dcb0ac9.js",
+   "bytes": 62570,
+   "type": "application/javascript",
+   "sha": "4110dce5837df9b4ca5559565330b2c467e4bbc2df31225940d43ef83ba6b159",
    "opt": 1
   },
   "https://unpkg.com/patternomaly/dist/patternomaly.js": {

@@ -68,12 +68,18 @@
 - [Overview](https://opencode.ai/docs/build/sdk/)
 - [Cloudflare](https://opencode.ai/docs/build/sdk/cloudflare/)
 
+### AI
+
+- [Overview](https://opencode.ai/docs/build/ai/)
+- [Rust](https://opencode.ai/docs/build/ai/rust/)
+
 ### Effect
 
 - [Plugins](https://opencode.ai/docs/build/plugins/effect/)
 - [RPC](https://opencode.ai/docs/build/plugins/effect/rpc/)
 - [Client](https://opencode.ai/docs/build/client/effect/)
 - [SDK](https://opencode.ai/docs/build/sdk/effect/)
+- [AI](https://opencode.ai/docs/build/ai/effect/)
 
 ### Server
 
@@ -101,6 +107,9 @@
 - [Overview](https://opencode.ai/docs/console/api/)
 - [Models](https://opencode.ai/docs/console/api/models/)
 - [Inference](https://opencode.ai/docs/console/api/inference/)
+- [Responses WebSocket](https://opencode.ai/docs/console/api/responses-websocket/)
+- [Images](https://opencode.ai/docs/console/api/images/)
+- [Videos](https://opencode.ai/docs/console/api/videos/)
 - [Batches](https://opencode.ai/docs/console/api/batches/)
 - [AI SDK](https://opencode.ai/docs/console/api/ai-sdk/)
 - [Providers](https://opencode.ai/docs/console/api/providers/)

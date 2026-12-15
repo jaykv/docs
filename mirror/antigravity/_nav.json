@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-15T06:42:02.377Z",
- "pages_key": "1ec263928e855e0c",
+ "scraped": "2026-12-15T15:35:38.247Z",
+ "pages_key": "71b26c7e98a83b41",
  "tabs": [
   {
    "title": "Get started",
@@ -155,6 +155,10 @@
       {
        "title": "FAQ",
        "href": "https://antigravity.google/docs/faq/"
+      },
+      {
+       "title": "App troubleshooting",
+       "href": "https://antigravity.google/docs/troubleshooting/"
       }
      ]
     }

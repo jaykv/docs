@@ -12319,74 +12319,6 @@
 ],
 "sha256": "c0eb7e492e44bbc006871f9cf62ef3b9aec0a9eaace0c068443c425adbd4af84"
 },
-"get-started-with-work.md": {
-"anchors": [
-[
-"What to try first",
-[
-"what-to-try-first"
-]
-],
-[
-"Create a presentation",
-[
-"create-a-presentation"
-]
-],
-[
-"Create a comparison spreadsheet",
-[
-"create-a-comparison-spreadsheet"
-]
-],
-[
-"Set up a recurring update",
-[
-"set-up-a-recurring-update"
-]
-],
-[
-"Best practices for using ChatGPT",
-[
-"best-practices-for-using-chatgpt",
-"best-practices-for-using-chatgpt-work",
-"best-practices-for-using-work",
-"best-practices-for-using-work-mode",
-"describe-the-task"
-]
-],
-[
-"Connect the apps you use",
-[
-"add-plugins-for-more-context-and-better-outputs",
-"connect-the-apps-you-use"
-]
-],
-[
-"Choose how long ChatGPT thinks",
-[
-"choose-how-long-chatgpt-thinks",
-"match-effort-to-the-task",
-"use-chatgpt-work-efficiently",
-"use-work-mode-efficiently"
-]
-],
-[
-"Continue a chat across devices",
-[
-"continue-a-chat-across-devices",
-"continue-work-across-devices"
-]
-],
-[
-"More use cases",
-[
-"more-use-cases"
-]
-]
-],
-"sha256": "9cd1310baac818b190357d5dd9adf0ec621b2f9341fd1641b9a396acd0fa69af"
-},
 "github-action.md": {
 "anchors": [
 [
@@ -12890,23 +12822,6 @@
 ]
 ],
 "sha256": "495052471e5856d8958c76d70896d40b86513046115355faf4ff8660b5ff8261"
-},
-"index.md": {
-"anchors": [
-[
-"Overview",
-[
-"codex-overview-title"
-]
-],
-[
-"What\u2019s new",
-[
-"codex-whats-new-title"
-]
-]
-],
-"sha256": "0540017503ab746b113bf5a42d10a70db1160d095559050c17423e36760edd41"
 },
 "integrated-terminal.md": {
 "anchors": [
@@ -22766,93 +22681,6 @@
 ]
 ],
 "sha256": "9cd1310baac818b190357d5dd9adf0ec621b2f9341fd1641b9a396acd0fa69af"
-},
-"use-chatgpt.md": {
-"anchors": [
-[
-"Go from idea to useful result",
-[
-"go-from-idea-to-useful-result"
-]
-],
-[
-"Choose how you want to work",
-[
-"choose-how-you-want-to-work"
-]
-],
-[
-"Delegate a task",
-[
-"delegate-a-task",
-"what-chatgpt-work-can-do"
-]
-],
-[
-"Where your task runs",
-[
-"choose-cloud-or-local-work",
-"where-your-task-runs"
-]
-],
-[
-"Compare ChatGPT and Codex on desktop",
-[
-"compare-chatgpt-and-codex-on-desktop",
-"compare-chatgpt-work-and-codex-on-desktop",
-"compare-work-mode-and-codex-on-desktop"
-]
-],
-[
-"Talk to ChatGPT naturally",
-[
-"talk-to-chatgpt-naturally"
-]
-],
-[
-"Bring the right context into ChatGPT",
-[
-"bring-the-right-context-into-chatgpt"
-]
-],
-[
-"Keep related work in a project",
-[
-"keep-related-work-in-a-project"
-]
-],
-[
-"Attach files",
-[
-"attach-files"
-]
-],
-[
-"Connect tools with plugins",
-[
-"connect-tools-with-plugins"
-]
-],
-[
-"Share a read-only snapshot of a Codex thread",
-[
-"share-a-read-only-snapshot-of-a-codex-thread"
-]
-],
-[
-"Make the result ready to use",
-[
-"make-the-result-ready-to-use"
-]
-],
-[
-"Next steps",
-[
-"next-steps"
-]
-]
-],
-"sha256": "c0eb7e492e44bbc006871f9cf62ef3b9aec0a9eaace0c068443c425adbd4af84"
 },
 "visualizations.md": {
 "anchors": [

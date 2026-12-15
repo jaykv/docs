@@ -5,7 +5,8 @@ applications, integrations, and agent experiences without starting from
 scratch.
 
 We also offer Effect APIs for [plugins](/build/plugins/effect),
-[clients](/build/client/effect), and [embedded apps](/build/sdk/effect).
+[clients](/build/client/effect), [embedded apps](/build/sdk/effect), and
+[model calls](/build/ai/effect).
 
 <CardGroup cols={1}>
   <Card title="Extend OpenCode" href="/build/plugins">
@@ -19,5 +20,9 @@ We also offer Effect APIs for [plugins](/build/plugins/effect),
   <Card title="Embed it" href="/build/sdk">
     Embed OpenCode directly into your application and build a completely custom agent, interface, or developer product
     around it.
+  </Card>
+  <Card title="Call models directly" href="/build/ai">
+    Call text, image, speech, and video models from 38 providers through one API, in TypeScript or Rust, without running
+    OpenCode.
   </Card>
 </CardGroup>

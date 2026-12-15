@@ -6,9 +6,24 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
-### [v2.41.0](/releases?tab=hub&version=2.41.0 "View release 2.41.0")
+### [v2.41.1](/releases?tab=hub&version=2.41.1 "View release 2.41.1")
 
 Latest
+
+December 15, 2026
+
+### Reduced background disk writes
+
+This release reduces background disk I/O during active sessions and long-running background commands, and includes 2 fixes.
+
+**Fixes:**
+
+*   Fixed an issue where background command logs were rewritten in full on every update by appending new output incrementally.
+*   Fixed an issue where redundant local database writes occurred on unchanged conversation step state.
+
+---
+
+### [v2.41.0](/releases?tab=hub&version=2.41.0 "View release 2.41.0")
 
 December 15, 2026
 

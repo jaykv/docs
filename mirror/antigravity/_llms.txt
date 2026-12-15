@@ -224,5 +224,8 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 ### FAQ
 - [FAQ](https://antigravity.google/docs/faq/): Personal Google Accounts (such as @gmail.com addresses) can use Google Antigravity on any plan, including the free tier.
 
+### Troubleshooting
+- [App troubleshooting](https://antigravity.google/docs/troubleshooting/): Fix common Antigravity App startup, update, sign-in, proxy, and chat errors.
+
 ### Changelog
 - [Changelog](https://antigravity.google/docs/changelog/): Track new features, model releases, improvements, and bug fixes across the Antigravity App, CLI, IDE extensions, and SDK.

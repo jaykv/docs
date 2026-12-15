@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-15T06:39:06+00:00",
-  "content_hash": "4ba80ad5422c4553fcbf6d0751b4b257332e6d1b90cd0ab8559846223bf342f2",
+  "updated": "2026-12-15T15:32:50+00:00",
+  "content_hash": "ff72b3fb5b6af19ad11d5ee8fcf049f9b36545a3a3949adb0c4df33b9364e072",
   "pages": 150,
   "failed": [],
   "files": [
@@ -17,7 +17,7 @@
       ],
       "source": "https://antigravity.google/docs/changelog.md",
       "converted_from_html": false,
-      "sha256": "06e8b532c540a5935bc44497351669b74011a9b3c5981b007c75c9ef4e5fc001"
+      "sha256": "d17c2bcd318d8aec1d30fcdde80012db6b938d3ff47a89537b174dbe4169812f"
     },
     {
       "path": "ide/extensions.md",
@@ -31,17 +31,6 @@
       "sha256": "054df4cb848f36e8448b11daf9d546f4e736c0c31f25c1fb0564b35587c44d43"
     },
     {
-      "path": "llms.txt.md",
-      "title": "Docs-only LLMs index",
-      "url": "https://antigravity.google/docs/llms.txt",
-      "section": [
-        "Machine-readable APIs"
-      ],
-      "source": "https://antigravity.google/docs/llms.txt",
-      "converted_from_html": false,
-      "sha256": "4001a07437068a28c850708089d705561c66f85272bbb7cf610321e146745783"
-    },
-    {
       "path": "getting-started.md",
       "title": "Doc Markdown",
       "url": "https://antigravity.google/docs/getting-started.md",
@@ -50,7 +39,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "bf7aeb7d74b9d77fef514d0963b2de3eaf3dff6d68903a124d55e2cbbd96bd8a"
+      "sha256": "caf73c11267a4703ef571b2b0048730577f4fbd0731455d8b685264662ce91af"
     },
     {
       "path": "overview.md",
@@ -74,7 +63,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "bf7aeb7d74b9d77fef514d0963b2de3eaf3dff6d68903a124d55e2cbbd96bd8a"
+      "sha256": "caf73c11267a4703ef571b2b0048730577f4fbd0731455d8b685264662ce91af"
     },
     {
       "path": "install.md",
@@ -1779,6 +1768,18 @@
       "source": "https://antigravity.google/docs/faq.md",
       "converted_from_html": false,
       "sha256": "b29231646a44d504f8b1103f3e4b9888d0a268fabed3483bfac1ef28d1b2d01b"
+    },
+    {
+      "path": "troubleshooting.md",
+      "title": "App troubleshooting",
+      "url": "https://antigravity.google/docs/troubleshooting/",
+      "section": [
+        "Documentation",
+        "Troubleshooting"
+      ],
+      "source": "https://antigravity.google/docs/troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "b397276876314cbff7ff81e9c4a97793ad87a78f528cfbb770bef4581cb461a2"
     },
     {
       "path": "agent.md",

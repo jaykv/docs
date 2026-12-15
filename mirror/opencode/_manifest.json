@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-13T01:10:24+00:00",
-  "content_hash": "0ccc18efd474d69510de80b4a9dc075bd5eb1826791c3ff71e92dbb02cb07551",
-  "pages": 77,
+  "updated": "2026-12-15T15:32:54+00:00",
+  "content_hash": "59f5e8997165cb6825e6e6a42c3bf814a800415667534ae184c3649ff7711596",
+  "pages": 83,
   "failed": [],
   "files": [
     {
@@ -28,7 +28,7 @@
       ],
       "source": "https://opencode.ai/docs/config.md",
       "converted_from_html": false,
-      "sha256": "715508a5611b2173e9c008bf29ca1113314a4f200fb89143af7df3045eed1cff"
+      "sha256": "8d5deb98f4778570659c4c25afb2d5bc48ec06fb19fe8ba17946a658ebb9c143"
     },
     {
       "path": "migrate-v1.md",
@@ -50,7 +50,7 @@
       ],
       "source": "https://opencode.ai/docs/enterprise.md",
       "converted_from_html": false,
-      "sha256": "7f5725c5976cb1832ad354334d57cc00b0da8edd3fff63ab1885660d676ddde4"
+      "sha256": "3e4b616b50c94d30de92644f59a13d8963fa6bfba80d3411f1d4ffbefee2f709"
     },
     {
       "path": "troubleshooting.md",
@@ -145,7 +145,7 @@
       ],
       "source": "https://opencode.ai/docs/providers.md",
       "converted_from_html": false,
-      "sha256": "2f790f7aa52ce4dd58c81ecfef6ebfbdebdd8fa9e5a864777fe765ac65166cf7"
+      "sha256": "2ad163aa636588b08a256f23187e2071cc0477020146d4f7274036d384c1cab3"
     },
     {
       "path": "websearch.md",
@@ -422,7 +422,7 @@
       ],
       "source": "https://opencode.ai/docs/build.md",
       "converted_from_html": false,
-      "sha256": "984ac01dbdc67dfd27edc7c999613bcf4368362416e7baf59c1b95d3e49efa3b"
+      "sha256": "bee321cf8a117d2cd0e7db710d0735f7976942ba1ded31139d0923bf43edf206"
     },
     {
       "path": "build/plugins.md",
@@ -533,6 +533,30 @@
       "sha256": "c95cc0cd0ae35b4e80af7800256f630a4d27ba602b8f46f1735319f26890ec37"
     },
     {
+      "path": "build/ai.md",
+      "title": "Overview",
+      "url": "https://opencode.ai/docs/build/ai/",
+      "section": [
+        "Build",
+        "AI"
+      ],
+      "source": "https://opencode.ai/docs/build/ai.md",
+      "converted_from_html": false,
+      "sha256": "1815b7dabfdd18e31ba3d0e88d7a4b06bc98e016758e89d63db8f603626ff6d7"
+    },
+    {
+      "path": "build/ai/rust.md",
+      "title": "Rust",
+      "url": "https://opencode.ai/docs/build/ai/rust/",
+      "section": [
+        "Build",
+        "AI"
+      ],
+      "source": "https://opencode.ai/docs/build/ai/rust.md",
+      "converted_from_html": false,
+      "sha256": "62c0bc4216e90b29a1553f2e7abcdee38c3452d56b0914467de40ad97b2f64a8"
+    },
+    {
       "path": "build/plugins/effect.md",
       "title": "Plugins",
       "url": "https://opencode.ai/docs/build/plugins/effect/",
@@ -581,6 +605,18 @@
       "sha256": "937aba8b0df9f6b228ebac0605f3a554820efb3b2c678f0d0be35a5828109466"
     },
     {
+      "path": "build/ai/effect.md",
+      "title": "AI",
+      "url": "https://opencode.ai/docs/build/ai/effect/",
+      "section": [
+        "Build",
+        "Effect"
+      ],
+      "source": "https://opencode.ai/docs/build/ai/effect.md",
+      "converted_from_html": false,
+      "sha256": "ba60b96719c2a02f7998ee20c7ba635fcf185a25ebe6a14ec3a8087b4823bb07"
+    },
+    {
       "path": "build/api.md",
       "title": "API",
       "url": "https://opencode.ai/docs/build/api/",
@@ -591,7 +627,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "07ee0f8fba3848dbe59ab4bbf7f8afff97aba1003a790b7d602d4b7ce634e8e6"
+      "sha256": "b96bb3e939b12180fc353086132eb68dd58f3dc4c28cf23589f27743fe98c6d3"
     },
     {
       "path": "console.md",
@@ -613,7 +649,7 @@
       ],
       "source": "https://opencode.ai/docs/console/models.md",
       "converted_from_html": false,
-      "sha256": "dae3948eed6ebbc128986e9adaef253ac9df45ffaeba679e9231f00653b1ad8e"
+      "sha256": "19d443af7972a2cfec960da9eb9a40ba00d658a7a1d69d3574c2b8b809229207"
     },
     {
       "path": "console/providers.md",
@@ -730,7 +766,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api.md",
       "converted_from_html": false,
-      "sha256": "6426182a52cfbbe3659ce7a2aac924c7ec754c16f8c998fcb362f0684cadc413"
+      "sha256": "746050cd151e595c7152f8cdff5663d6b6fc41c77e1eacf310b065a449ec4e68"
     },
     {
       "path": "console/api/models.md",
@@ -754,7 +790,43 @@
       ],
       "source": "https://opencode.ai/docs/console/api/inference.md",
       "converted_from_html": false,
-      "sha256": "e7c5ff9ce310d36f85c8e2dc226833bae4dfc5c6042952aed05254c1d5dd1f56"
+      "sha256": "5aa4c8fb63eb141d746b2510c94c444b313fb381c7de56319385407af39a5487"
+    },
+    {
+      "path": "console/api/responses-websocket.md",
+      "title": "Responses WebSocket",
+      "url": "https://opencode.ai/docs/console/api/responses-websocket/",
+      "section": [
+        "Console",
+        "API"
+      ],
+      "source": "https://opencode.ai/docs/console/api/responses-websocket.md",
+      "converted_from_html": false,
+      "sha256": "5b8341a940810cff17c10ed0e7d764092f2cd4e5822c9a9b9b3d6cd9ea161de4"
+    },
+    {
+      "path": "console/api/images.md",
+      "title": "Images",
+      "url": "https://opencode.ai/docs/console/api/images/",
+      "section": [
+        "Console",
+        "API"
+      ],
+      "source": "https://opencode.ai/docs/console/api/images.md",
+      "converted_from_html": false,
+      "sha256": "75e01b4c25edcacd6997e77a613d7b74823882290f843bbbce20d54426c65cf1"
+    },
+    {
+      "path": "console/api/videos.md",
+      "title": "Videos",
+      "url": "https://opencode.ai/docs/console/api/videos/",
+      "section": [
+        "Console",
+        "API"
+      ],
+      "source": "https://opencode.ai/docs/console/api/videos.md",
+      "converted_from_html": false,
+      "sha256": "fa7d9616cc3e11c9d36e7cfbeba451e159822146695af015eeb1b4b7d6f84ac7"
     },
     {
       "path": "console/api/batches.md",
@@ -766,7 +838,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api/batches.md",
       "converted_from_html": false,
-      "sha256": "00ccdbfd16a1d2624cced8175382e9fd2f50946cf4024b630e292945d8985731"
+      "sha256": "7d4913627a56e120cded233a1b9d79ea1d231fd09c0881ebd41bb966e457d422"
     },
     {
       "path": "console/api/ai-sdk.md",

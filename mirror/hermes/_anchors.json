@@ -4564,7 +4564,7 @@
 ]
 ]
 ],
-"sha256": "033335f0c25144d4b98d301cc8ec455a96f4ceb474c822ccd62808d39f30f25c"
+"sha256": "f151c7bb5c23fa3504622c750147e845e4eef5678bbbfbf69bf1ca8b4f365ca7"
 },
 "developer-guide/plugin-llm-access.md": {
 "anchors": [
@@ -14616,7 +14616,7 @@
 ]
 ]
 ],
-"sha256": "3cfe2d4087b884db3a0ff01056c20d7a726928cf8884cab71993bca9261866ce"
+"sha256": "927d2f69861499e572b4295903e61bbad305317ee94351075ca6e0319fa71c48"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -14902,7 +14902,7 @@
 ]
 ]
 ],
-"sha256": "1d87a9889a3b36ae2be64103520cff30ddf5eff9c3c9261bd98862f7d4136e7b"
+"sha256": "7a3c5d881ab24b50c82dbc70069faba5aacc3f9cfb8d9312479ad4f89cc7f47f"
 },
 "reference/faq.md": {
 "anchors": [
@@ -18305,7 +18305,7 @@
 ]
 ]
 ],
-"sha256": "8052236df801792dfc51dd076a9d4972ad11d51ee85722e3840afa502a10b05b"
+"sha256": "38ab7cb9dd65cd012cc27a94cda3e3aad53634b10aaf612ec956b2978a93cd31"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -21137,7 +21137,7 @@
 ]
 ]
 ],
-"sha256": "d3b4039ecdab4626e695211e493017792c193628dcf94c42c3674f615a7d5c3f"
+"sha256": "87919d500d3fb5132c2a1ff573348d089fb931a0064bab3f7bdc1d2967c530dc"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -22860,7 +22860,7 @@
 ]
 ]
 ],
-"sha256": "79107646e2db91d81485a5b02ba0acda4049b3ec6da337674a868551e6045532"
+"sha256": "429ffa04f389472a6cc313e71c9683a104ef38617162cc803fb2ec6ddb68697a"
 },
 "user-guide/features/image-generation.md": {
 "anchors": [
@@ -26167,6 +26167,12 @@
 ]
 ],
 [
+"Choose which agents use an app Copy Anchor Link",
+[
+"choose-which-agents-use-an-app"
+]
+],
+[
 "Configuration reference Copy Anchor Link",
 [
 "configuration-reference"
@@ -26239,7 +26245,7 @@
 ]
 ]
 ],
-"sha256": "c7bf80810446b4f86d86e3c3546dfce9f5bcbd0965c4c645915e89f7d43f0b3b"
+"sha256": "4fbd755cf61913cb5d0424503de377c48ea8718f52ce11a1b20a8e409596f6e3"
 },
 "user-guide/features/tool-search.md": {
 "anchors": [
@@ -38908,7 +38914,7 @@
 ]
 ]
 ],
-"sha256": "0494c6fcaac0bcb0d1ab60d1a6bc3c95fd98738c9f7c35770ac6040d4edf12a3"
+"sha256": "eec6e36ca589800105b4a9b2e87e7daf4b3bff13962e47f611f87400b30a99c0"
 },
 "user-guide/skills/bundled/productivity/productivity-pdf.md": {
 "anchors": [
@@ -39615,6 +39621,12 @@
 ]
 ],
 [
+"Reports: Read State, Source Limitations, Input Receipt Copy Anchor Link",
+[
+"reports-read-state-source-limitations-input-receipt"
+]
+],
+[
 "Pitfalls Copy Anchor Link",
 [
 "pitfalls"
@@ -39627,7 +39639,7 @@
 ]
 ]
 ],
-"sha256": "4206e8020de6124d71fee864b3411ce1f375e2dac6913f6b6050220079aaa3f6"
+"sha256": "0de0244aa4d6f066f45a3c52a7c8914ec2d801421dfa63b41d2a32d8a74796f9"
 },
 "user-guide/skills/bundled/social-media/social-media-xurl.md": {
 "anchors": [
@@ -55875,6 +55887,12 @@
 ]
 ],
 [
+"Wide study (same questions across a fixed cohort) Copy Anchor Link",
+[
+"wide-study-same-questions-across-a-fixed-cohort"
+]
+],
+[
 "Error handling and exit codes Copy Anchor Link",
 [
 "error-handling-and-exit-codes"
@@ -55893,7 +55911,7 @@
 ]
 ]
 ],
-"sha256": "dc2391882a7b472cbdbed439f1a9e8df9fda54947cc8f5fcb4a38df15cef22d1"
+"sha256": "064595531e666b495199d2cd796273e171d62c52b62b84f519e7302a962332f9"
 },
 "user-guide/skills/optional/research/research-qmd.md": {
 "anchors": [

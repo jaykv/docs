@@ -1,8 +1,8 @@
 {
  "slug": "opencode",
  "start": "https://opencode.ai/docs/",
- "scraped": "2026-12-12T02:48:38.261Z",
- "pages_key": "c03108dbec85835e",
+ "scraped": "2026-12-15T15:35:58.120Z",
+ "pages_key": "56a3a0f53040347b",
  "tabs": [
   {
    "title": "Overview",
@@ -233,6 +233,19 @@
      ]
     },
     {
+     "title": "AI",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://opencode.ai/docs/build/ai/"
+      },
+      {
+       "title": "Rust",
+       "href": "https://opencode.ai/docs/build/ai/rust/"
+      }
+     ]
+    },
+    {
      "title": "Effect",
      "children": [
       {
@@ -250,6 +263,10 @@
       {
        "title": "SDK",
        "href": "https://opencode.ai/docs/build/sdk/effect/"
+      },
+      {
+       "title": "AI",
+       "href": "https://opencode.ai/docs/build/ai/effect/"
       }
      ]
     },
@@ -335,6 +352,18 @@
       {
        "title": "Inference",
        "href": "https://opencode.ai/docs/console/api/inference/"
+      },
+      {
+       "title": "Responses WebSocket",
+       "href": "https://opencode.ai/docs/console/api/responses-websocket/"
+      },
+      {
+       "title": "Images",
+       "href": "https://opencode.ai/docs/console/api/images/"
+      },
+      {
+       "title": "Videos",
+       "href": "https://opencode.ai/docs/console/api/videos/"
       },
       {
        "title": "Batches",

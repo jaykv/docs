@@ -91,7 +91,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes memory` | Configure external memory provider. Plugin-specific subcommands (e.g. `hermes honcho`) register automatically when their provider is active. |
 | `hermes acp` | Run Hermes as an ACP server for editor integration. |
 | `hermes mcp` | Manage MCP server configurations. Running Hermes as an MCP server is the [mcp-serve plugin](/docs/user-guide/features/mcp#running-hermes-as-an-mcp-server). |
-| `hermes connectors` | List, connect, rename and disconnect hosted connector accounts. |
+| `hermes connectors` | List, connect, rename and disconnect hosted connector accounts, and turn apps on or off per agent. |
 | `hermes plugins` | Manage Hermes Agent plugins (install, enable, disable, remove). |
 | `hermes portal` | Nous Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](/docs/user-guide/features/tool-gateway). |
 | `hermes tools` | Configure enabled tools per platform. |
@@ -959,6 +959,8 @@ hermes project <create|list|show|add-folder|remove-folder|rename|set-primary|use
 
 Projects are human-named workspaces that can span multiple folders / repos. They anchor desktop session grouping, and a kanban task linked to a project (`hermes kanban create --project <slug>`, or a board bound to the project in the kanban dashboard) gets a deterministic worktree + branch under the project's primary folder by default (when the project has one). State is per-agent.
 
+A chat belongs to the project whose folder contains its working directory. A linked git worktree counts as part of the clone it was made from, wherever it lives (`git worktree add ../app-feature` included), so the project keeps naming those chats and removing the worktree changes nothing in the project. A folder registered directly around the worktree takes precedence. Otherwise, the deepest matching folder in the main checkout wins, even if a parent was registered through a longer symlink. With `git init --separate-git-dir`, register the checkout itself (or a folder inside it), not the Git metadata directory. Project identity is local to this machine: another clone of the same remote is a separate folder and joins a project only through `add-folder`. When you move a project's folder, relink it with `hermes project add-folder <project> <new path> --primary`.
+
 | Subcommand | Description |
 | --- | --- |
 | `create` | Create a new project. |
@@ -1752,6 +1754,7 @@ Manage hosted connector accounts (apps such as Gmail reached through the Nous to
 | `connect <app> [--alias NAME] [--reconnect [--force]]` | Print the link to connect an account, then wait until it is connected or the deadline passes. Ctrl-C stops waiting. `--alias` names the account; a new name adds another account. `--reconnect` repairs the named account and deletes nothing; on an account that is already connected it says so and does nothing unless `--force` is given. |
 | `rename <app> <name-or-label> --to <new>` | Rename an account. An unnamed account is matched by its app label. |
 | `disconnect <app> [--alias NAME] [--yes]` | Remove an account. Asks to confirm unless you pass `--yes`. |
+| `enable <app>` / `disable <app>` | Turn an app on or off for this agent (profile) only; other agents keep it. Local setting, no sign-in needed. Use `hermes -p <agent> connectors disable gmail` for another agent. See [Choose which agents use an app](/docs/user-guide/features/tool-gateway#choose-which-agents-use-an-app). |
 
 Rename needs a Nous Portal version that supports it. Until then it reports "This Nous Portal cannot rename connector accounts yet."
 

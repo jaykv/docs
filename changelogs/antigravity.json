@@ -6,8 +6,16 @@
   "url": "https://antigravity.google/docs/changelog/",
   "label": "the official changelog page"
  },
- "cache": "f8e881877558d914",
+ "cache": "432e531963e6548b",
  "versions": [
+  {
+   "version": "2.41.1",
+   "date": "2026-12-15",
+   "title": "Reduced background disk writes",
+   "group": "Antigravity App",
+   "url": "https://antigravity.google/releases?tab=hub&version=2.41.1",
+   "md": "This release reduces background disk I/O during active sessions and long-running background commands, and includes 2 fixes.\n\n**Fixes:**\n\n*   Fixed an issue where background command logs were rewritten in full on every update by appending new output incrementally.\n*   Fixed an issue where redundant local database writes occurred on unchanged conversation step state.\n\n---"
+  },
   {
    "version": "2.41.0",
    "date": "2026-12-15",
@@ -2377,5 +2385,5 @@
    "md": "The original launch of Google Antigravity, with a fully-featured AI-powered IDE, new Agent Manager view, an integrated experience with Chrome, broad variety of rich Artifacts, user feedback flows, knowledge management, and much more. The vision for what development looks like in an agent-first paradigm.\n\n**Improvements:**\n\n*   Google Antigravity\n\n---"
   }
  ],
- "updated": "2026-12-15T06:42:12Z"
+ "updated": "2026-12-15T15:36:23Z"
 }

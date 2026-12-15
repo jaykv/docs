@@ -99,6 +99,7 @@ translates. See [Base URLs](/console/harnesses#base-urls) for the full set.
 | Qwen3.6 Plus                | qwen3.6-plus                | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Qwen3.5 Plus                | qwen3.5-plus                | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | DeepSeek V4.1 Flash Ultra Fast | deepseek-v4.1-flash-ultra-fast | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| DeepSeek V4.1 Flash Fast    | deepseek-v4.1-flash-fast    | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4.1 Flash         | deepseek-v4.1-flash         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4 Pro             | deepseek-v4-pro             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | MiniMax M3                  | minimax-m3                  | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
@@ -265,7 +266,8 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ```
 
 Google takes its native `contents` and `generationConfig`, and xAI its native options such as `resolution` and
-`quality`. OpenAI Images and xAI Images also accept edits at `/images/edits`.
+`quality`. OpenAI Images and xAI Images also accept edits at `/images/edits`. See the [Images API](/console/api/images)
+for request and edit examples.
 
 The `seedream-5.5` endpoint is `https://opencode.ai/inference/openrouter/api/v1/images`; a compatibility endpoint is
 also available at `https://opencode.ai/inference/openrouter/api/v1/images/generations`. It accepts up to 10
@@ -283,7 +285,8 @@ The `@opencode/ai/providers/xai/videos` package drives the create and poll from 
 A create posts to `https://opencode.ai/inference/xai/v1/videos/generations` and answers a `request_id`. Poll
 `https://opencode.ai/inference/xai/v1/videos/<request_id>` for `status` and `progress`, and once the job is done, for
 `video.url` and `usage`. xAI offers no cancel for a running job, so a job finishes on its own. xAI retains these
-requests for 30 days, as [Privacy](#privacy) notes.
+requests for 30 days, as [Privacy](#privacy) notes. See the [Videos API](/console/api/videos) for request and response
+examples.
 
 ### Embedding models
 
@@ -353,6 +356,7 @@ video models priced per second where noted.
 | Qwen3.6 Plus                        | $0.50           | $3.00             | $0.05              | $0.625       |
 | Qwen3.5 Plus                        | $0.20           | $1.20             | $0.02              | $0.25        |
 | DeepSeek V4.1 Flash Ultra Fast      | $1.20           | $4.80             | $0.024             | -            |
+| DeepSeek V4.1 Flash Fast            | $0.60           | $2.40             | $0.012             | -            |
 | DeepSeek V4.1 Flash (60% off)       | ~~$0.30~~ $0.12 | ~~$1.20~~ $0.48   | ~~$0.006~~ $0.0024 | -            |
 | DeepSeek V4 Pro                     | $1.74           | $3.48             | $0.145             | -            |
 | Claude Fable 5.2                    | $8.00           | $40.00            | $0.20              | $10.00       |
@@ -436,6 +440,8 @@ video models priced per second where noted.
 **Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash:** The 50% discount applies through December 31, 2026.
 
 **DeepSeek V4.1 Flash Ultra Fast:** This ultra-fast version is temporary and only available for a limited time.
+
+**DeepSeek V4.1 Flash Fast:** This fast version is temporary and only available for a limited time.
 
 You may notice [low-cost models](/models), such as Haiku, Nano, or Flash, in your usage history. OpenCode uses these
 models to generate session titles.
