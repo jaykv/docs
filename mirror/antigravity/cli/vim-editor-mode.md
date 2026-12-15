@@ -296,6 +296,8 @@ echo "$input" | jq -r '.model.display_name'
 
 > **Note:** `vim.mode` reports `NORMAL`, unlike the built-in badge, which renders nothing in that mode. A script that prints every mode shows a `-- NORMAL --` badge the built-in line never displays.
 
+## Quick reference
+
 ## Next steps
 
 Explore the following guides to further customize your editing experience:

@@ -1,5 +1,30 @@
 {
  "files": {
+  "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/add-google-drive-folder.webp": {
+   "file": "_media/6b92de59baccec715e6e.webp",
+   "bytes": 138290,
+   "type": "image/webp"
+  },
+  "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/connect-google-drive.webp": {
+   "file": "_media/6e29be49d9bafa0ba864.webp",
+   "bytes": 119166,
+   "type": "image/webp"
+  },
+  "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/open-file-explorer.webp": {
+   "file": "_media/56cad38b43999a0ba61d.webp",
+   "bytes": 114018,
+   "type": "image/webp"
+  },
+  "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/runme-ai-tour-demo.webm": {
+   "file": "_media/bc00400ac1d64d6b01f4.webm",
+   "bytes": 448096,
+   "type": "video/webm"
+  },
+  "https://cdn.openai.com/devhub/codex-use-cases/build-an-ai-tour-guide/tour-demo-poster.webp": {
+   "file": "_media/c502f7d1316d2fa76319.webp",
+   "bytes": 78016,
+   "type": "image/webp"
+  },
   "https://cdn.openai.com/devhub/docs/codex/build-plugins/create-plugin-2x-hq.webm": {
    "file": "_media/de3dc96995b7030b907c.webm",
    "bytes": 18253154,
@@ -65,14 +90,49 @@
    "bytes": 7090703,
    "type": "video/webm"
   },
-  "https://cdn.openai.com/devhub/videos-learn/selectnoonboarding.mp4": {
-   "file": "_media/d26a9aa37af6ba520ad0.mp4",
-   "bytes": 24779057,
-   "type": "video/mp4"
+  "https://cdn.openai.com/devhub/videos-learn/work-101/chatgpt-101-v35/getting-started.webm": {
+   "file": "_media/fd71ddf9ab8f1ab2e444.webm",
+   "bytes": 12054485,
+   "type": "video/webm"
   },
   "https://developers.openai.com/codex/use-cases/book-swap-flyer-example.webp": {
    "file": "_media/618f644b4a7c3e81137c.webp",
    "bytes": 98516,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-1.webp": {
+   "file": "_media/fd98b8effcdd8670ce92.webp",
+   "bytes": 125574,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-2.webp": {
+   "file": "_media/f8dad71a430de721e640.webp",
+   "bytes": 119822,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/bulk-rna-seq-fastq-qc-screenshot-3.webp": {
+   "file": "_media/8565afc37b31080cd28c.webp",
+   "bytes": 124048,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/discover-protein-folding-architectures-simplex.webp": {
+   "file": "_media/baf959b2fef1f0e56efb.webp",
+   "bytes": 57112,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-1.webp": {
+   "file": "_media/ca07413569d956a7511e.webp",
+   "bytes": 707976,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-2.webp": {
+   "file": "_media/a736d9caa07d474cd311.webp",
+   "bytes": 687250,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/codex/use-cases/scrna-seq-post-count-qc-screenshot-3.webp": {
+   "file": "_media/e5f02c29e233df595bf6.webp",
+   "bytes": 1051160,
    "type": "image/webp"
   },
   "https://developers.openai.com/images/codex/amazon-bedrock/cli-credential-options.webp": {
@@ -90,24 +150,34 @@
    "bytes": 6792,
    "type": "image/webp"
   },
-  "https://developers.openai.com/images/codex/cloud-browser-auth/browser-data.webp": {
-   "file": "_media/50f5af36662698c2d4d5.webp",
-   "bytes": 180598,
-   "type": "image/webp"
-  },
-  "https://developers.openai.com/images/codex/cloud-browser-auth/sign-in.webp": {
-   "file": "_media/9f123ae54e22e36cd82b.webp",
-   "bytes": 404416,
-   "type": "image/webp"
-  },
-  "https://developers.openai.com/images/codex/cloud-browser-auth/website-permissions.webp": {
-   "file": "_media/9b577c8eb7006ac004a6.webp",
-   "bytes": 191730,
-   "type": "image/webp"
-  },
   "https://developers.openai.com/images/codex/custom-mcp/how-a-request-works-poster.webp": {
    "file": "_media/b9f7fba1886542cce5f7.webp",
    "bytes": 12994,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/daybreak/daybreak-application-under-review-focused-v3.webp": {
+   "file": "_media/8ebde5de895f7c856b3e.webp",
+   "bytes": 15864,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/daybreak/daybreak-model-picker-v2.webp": {
+   "file": "_media/5d3768d0647d98e63626.webp",
+   "bytes": 318670,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/daybreak/daybreak-models-roles.webp": {
+   "file": "_media/16380371adc45f2e285b.webp",
+   "bytes": 8224,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/daybreak/daybreak-role-override.webp": {
+   "file": "_media/a4dc4a2d4be1ac4e6472.webp",
+   "bytes": 40652,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/daybreak/daybreak-workspace-trusted-access.webp": {
+   "file": "_media/183a344258bb0939e462.webp",
+   "bytes": 14024,
    "type": "image/webp"
   },
   "https://developers.openai.com/images/codex/dynamic-groups/create-dynamic-group.webp": {
@@ -200,6 +270,51 @@
    "bytes": 267801,
    "type": "image/png"
   },
+  "https://developers.openai.com/images/codex/secure-sdlc/changes-scan.webp": {
+   "file": "_media/489fa962d7f890152b02.webp",
+   "bytes": 109810,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/cloud-settings.webp": {
+   "file": "_media/31167a7da4cb9985ff8f.webp",
+   "bytes": 91928,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/define-security-policy.webp": {
+   "file": "_media/fd695bfe91e282757eba.webp",
+   "bytes": 125716,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/dependabot-ledger.webp": {
+   "file": "_media/509525869e9c3d926db6.webp",
+   "bytes": 200372,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/dependabot-triage.webp": {
+   "file": "_media/e5f7b7c05d3444685130.webp",
+   "bytes": 80922,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/desktop-review-prompt.webp": {
+   "file": "_media/3318675de7250e8dbc74.webp",
+   "bytes": 71988,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/github-review-finding.webp": {
+   "file": "_media/ace9028cf81afc968fcd.webp",
+   "bytes": 167016,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/path-overrides.webp": {
+   "file": "_media/43a4086bb9863419e548.webp",
+   "bytes": 47598,
+   "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/secure-sdlc/threat-model.webp": {
+   "file": "_media/f1f41cfcb5b4ee8dfb55.webp",
+   "bytes": 60350,
+   "type": "image/webp"
+  },
   "https://developers.openai.com/images/codex/self-managed/direct-light.webp": {
    "file": "_media/db784a26c183255ecb32.webp",
    "bytes": 36120,
@@ -279,6 +394,16 @@
    "file": "_media/104b0aba639d938f24a0.webp",
    "bytes": 126744,
    "type": "image/webp"
+  },
+  "https://developers.openai.com/images/codex/use-cases/bug-automation-light.png": {
+   "file": "_media/0e640ec652040c533757.png",
+   "bytes": 84659,
+   "type": "image/png"
+  },
+  "https://developers.openai.com/images/codex/use-cases/macos-sidebar-detail-inspector.png": {
+   "file": "_media/d76fe8368f1098585efc.png",
+   "bytes": 371727,
+   "type": "image/png"
   },
   "https://developers.openai.com/images/codex/work-cloud/cloud-computer-permissions.webp": {
    "file": "_media/5133b6705dabf57415f3.webp",
@@ -411,10 +536,5 @@
    "type": "application/javascript"
   }
  },
- "failed": {
-  "https://cdn.openai.com/devhub/superapp-video-v1.mp4": {
-   "error": "too big (70 MB)",
-   "at": "2026-12-13T15:39:44+00:00"
-  }
- }
+ "failed": {}
 }

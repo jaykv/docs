@@ -41,7 +41,7 @@ Start with a question in your own words, then follow up on what you find. Compar
 
 If Data is available in your workspace, open **Plugins** in ChatGPT, find **Data**, and install it if needed. Start a chat with **@Data** and attach a spreadsheet or choose an available data source. Follow any prompts to connect or sign in.
 
-If Data or a source is unavailable, ask your workspace admin to check access. Admins can follow [chapter 2: Connect your team’s data](https://developers.openai.com/training/data-agent/connect-your-data).
+If Data or a source is unavailable, ask your workspace admin to check access. Admins can follow [chapter 2: Connect your team’s data](https://developers.openai.com/training/walkthroughs/data-analysis/connect-your-data).
 
 Check a familiar number against the source using the same dates and filters before relying on the analysis.
 
@@ -67,7 +67,7 @@ Here is an example:
 
   
 
-Chapter 4 of 5 in the [Data Agent training series](https://developers.openai.com/training/data-agent).
+Chapter 4 of 5 in the [Data Agent training series](https://developers.openai.com/training/walkthroughs/data-analysis).
 
 
 </figure>

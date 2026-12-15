@@ -20,8 +20,6 @@ starterPrompt:
     anything missing, including any required business purpose. Leave the
     filled-in form open for me to review. Do not submit it.
 relatedLinks:
-  - label: Using your computer and browser
-    url: /training/walkthroughs/using-your-computer-and-browser
   - label: Computer Use
     url: /docs/computer-use
 ---

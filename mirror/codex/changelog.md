@@ -1,13 +1,7 @@
 <!-- converted from HTML: https://learn.chatgpt.com/docs/changelog -->
 
-```
-$ npm install -g @openai/codex@0.177.4
-```
+You can now ask a question, create a file, and take action on the web in the same ChatGPT conversation. Start on **Instant** and let ChatGPT switch to higher reasoning for complex tasks, or select the model name in the message box to choose a level yourself.
 
-  View details 
+The update is rolling out on the web, desktop, and mobile for Plus, Pro, and Business users. On these plans, ChatGPT and Codex now share a usage allowance. Text replies on Instant don’t count toward it.
 
-## Changelog
-
-Full Changelog: [rust-v0.177.3...rust-v0.177.4](https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4)
-
-[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+[See what’s changing in ChatGPT](/codex/whats-new/chat-and-work).

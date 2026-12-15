@@ -1,8 +1,8 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-12T02:48:18.406Z",
- "pages_key": "fd8602ea5191f536",
+ "scraped": "2026-12-15T06:41:27.954Z",
+ "pages_key": "78711b9f985dc619",
  "tabs": [
   {
    "title": "Overview",
@@ -20,12 +20,12 @@
        "href": "https://learn.chatgpt.com/docs/quickstart"
       },
       {
-       "title": "Use ChatGPT",
-       "href": "https://learn.chatgpt.com/docs/use-chatgpt"
+       "title": "Get started with ChatGPT",
+       "href": "https://learn.chatgpt.com/docs/get-started-with-chatgpt"
       },
       {
-       "title": "Get started with Work",
-       "href": "https://learn.chatgpt.com/docs/get-started-with-work"
+       "title": "Use ChatGPT for work",
+       "href": "https://learn.chatgpt.com/docs/use-chatgpt-for-work"
       },
       {
        "title": "Meet dots",
@@ -190,6 +190,10 @@
       {
        "title": "Computer use",
        "href": "https://learn.chatgpt.com/docs/computer-use"
+      },
+      {
+       "title": "Skydive",
+       "href": "https://learn.chatgpt.com/docs/features/skydive"
       },
       {
        "title": "Voice",
@@ -934,7 +938,7 @@
      ]
     },
     {
-     "title": "ChatGPT Work",
+     "title": "ChatGPT",
      "children": [
       {
        "title": "Overview",

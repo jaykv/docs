@@ -52,21 +52,26 @@ Learn more about authentication and entitlements:
 
 Open the Antigravity chat by clicking the Antigravity icon in the Activity Bar, or press Cmd + L (macOS) or Ctrl + L (Windows and Linux) in the default **VS Code Default** keybinding scheme:
 
-*   **Attach a selection**: Select code in the editor and press Cmd + L (macOS) or Ctrl + L (Windows and Linux), or right-click and choose **Antigravity** > **Add Selection to Chat**.
-*   **Attach a file or folder**: Press Cmd + L / Ctrl + L in an editor with no selection to attach the active file, or right-click a file, folder, or editor tab and choose **Antigravity: Add to Antigravity Chat** (`antigravity.addFileToChat`). You can also drag and drop local or remote files, folders, or images into the chat input while holding Shift.
-*   **Customize the send shortcut**: By default, Enter sends your message and Shift + Enter inserts a new line. To send with Cmd + Enter (macOS) or Ctrl + Enter (Windows and Linux) so Enter inserts a new line, open Antigravity **Settings** > **General** > **Input Box** and change **Send message**.
-*   **Quick-access menus**: Click **Antigravity** in the status bar (or run **Antigravity: Show Menu**) for Chat, Review, Settings, Help, and Account actions. Right-click inside an editor for the **Antigravity** submenu, or use the **New Conversation** and **More Actions…** controls in the Antigravity panel title bar.
+| Action | How to trigger | Shortcut |
+| --- | --- | --- |
+| Attach a code selection | Select code, or right-click and choose **Antigravity** > **Add Selection to Chat** | Cmd + L (macOS) / Ctrl + L (Windows and Linux) |
+| Attach the active file | With no selection in an editor, or right-click a file, folder, or tab and choose **Antigravity: Add to Antigravity Chat** (`antigravity.addFileToChat`) | Cmd + L (macOS) / Ctrl + L (Windows and Linux) |
+| Drag and drop files or images | Hold Shift while dragging local or remote files, folders, or images into the chat input | — |
+| Send a message or add a new line | Customize in Antigravity **Settings** > **General** > **Input Box** > **Send message** to swap Enter with Cmd + Enter / Ctrl + Enter | Enter (send) / Shift + Enter (new line) |
+| Open quick-access menus | Click **Antigravity** in the status bar, run **Antigravity: Show Menu**, right-click inside an editor for the **Antigravity** submenu, or use **New Conversation** and **More Actions…** in the panel title bar | — |
 
 ### Attach terminal output (`@terminal`)
 
 Type `@terminal` in the chat prompt to attach one of your open VS Code terminals to the prompt. Each mention includes that terminal’s working directory, its last command and exit code, and about the last 8,000 characters of its output, so the agent can diagnose a failing build or test run without you copying the output. This feature relies on VS Code’s [terminal shell integration](https://code.visualstudio.com/docs/terminal/shell-integration).
 
-To attach output from the terminal itself, right-click in the terminal and choose **Add Terminal Selection or Output to Chat**. If you have text selected, only the selection is attached; otherwise, the terminal’s recent output is attached. While the terminal is focused, you can also press:
+To attach output from the terminal itself, right-click in the terminal and choose **Add Terminal Selection or Output to Chat** (or run **Antigravity: Add Terminal Selection or Output to Chat** from the Command Palette). While the terminal is focused, you can also use these shortcuts:
 
-*   **macOS**: Cmd + L (or Cmd + I in the **Antigravity (AGY) Style** keybinding scheme) with or without a selection.
-*   **Windows and Linux**: Ctrl + L (or Ctrl + I in **Antigravity (AGY) Style**) when text is selected, or Ctrl + Alt + L with or without a selection.
+| Platform | Selected terminal text | Recent terminal output (no selection) |
+| --- | --- | --- |
+| **macOS** | Cmd + L (Cmd + I in **Antigravity Style**) | Cmd + L (Cmd + I in **Antigravity Style**) |
+| **Windows and Linux** | Ctrl + L (Ctrl + I in **Antigravity Style**) | Ctrl + Alt + L |
 
-In the Command Palette, the same command appears as **Antigravity: Add Terminal Selection or Output to Chat**. Clicking an attached terminal context pill in the chat composer focuses the originating terminal.
+Clicking an attached terminal context pill in the chat composer focuses the originating terminal.
 
 ### Comment on code for the agent
 
@@ -89,10 +94,14 @@ Voice dictation isn’t available in remote workspaces (such as Remote-SSH, Dev 
 
 When the agent edits files, its changes appear as inline diffs in the editor:
 
-*   **Per-change review**: Use the **Accept** and **Reject** CodeLens actions above each change, run **Antigravity: Accept Focused Change** or **Antigravity: Reject Focused Change**, or press Option + Enter (macOS) or Alt + Enter (Windows and Linux) to accept the focused change and Option + Shift + Enter or Alt + Shift + Enter to reject it.
-*   **Batch review**: Use **Accept Changes in Current File** / **Reject Changes in Current File** in the editor title bar or context menu to resolve one file, or **Accept Changes in All Files** / **Reject Changes in All Files** to resolve every pending file at once.
-*   **Undo a decision**: Press Cmd + Z or Ctrl + Z to undo an individual or file-level **Accept** or **Reject** decision, and Cmd + Shift + Z (macOS) or Ctrl + Y / Ctrl + Shift
-    *   Z (Windows and Linux) to redo it.
+| Action | Menu or button | macOS | Windows and Linux |
+| --- | --- | --- | --- |
+| Accept focused change | **Accept** CodeLens or **Antigravity: Accept Focused Change** | Option + Enter | Alt + Enter |
+| Reject focused change | **Reject** CodeLens or **Antigravity: Reject Focused Change** | Option + Shift + Enter | Alt + Shift + Enter |
+| Resolve current file | **Accept Changes in Current File** / **Reject Changes in Current File** in the editor title bar or context menu | — | — |
+| Resolve all pending files | **Accept Changes in All Files** / **Reject Changes in All Files** | — | — |
+| Undo a review decision | Undo an individual or file-level **Accept** or **Reject** | Cmd + Z | Ctrl + Z |
+| Redo a review decision | Redo an undone **Accept** or **Reject** | Cmd + Shift + Z | Ctrl + Y / Ctrl + Shift + Z |
 
 To review changes in a side-by-side diff tab instead, turn off `antigravity.enableInlineDiff`. The diff tab’s title bar then shows **Accept Changes in Current File** and **Reject Changes in Current File** buttons.
 
@@ -106,10 +115,23 @@ By default, sending a new or queued chat message accepts pending changes in back
 
 Choose between two built-in keybinding schemes in Antigravity **Settings** > **Shortcuts** (or by setting `antigravity.keybindingScheme`):
 
-*   **VS Code Default** (`"vscode"`, default): Uses VS Code-friendly shortcuts that avoid colliding with built-in VS Code commands.
-*   **Antigravity (AGY) Style** (`"agy"`): Matches standalone Antigravity chords (Cmd + I / Ctrl + I to focus chat or attach code, Cmd + Shift + O / Ctrl + Shift + O for a new conversation, Cmd + K / Ctrl + K to pick a conversation in chat, Cmd + , / Ctrl + , for Antigravity Settings, and Cmd + \[ / Cmd + \] or Ctrl + \[ / Ctrl + \] for conversation history). This scheme replaces VS Code’s **Go to Symbol in Editor** and **Trigger Suggest** shortcuts, and rebinds VS Code Settings to Cmd + Option + , (macOS) or Ctrl + Alt + , (Windows and Linux).
+*   **VS Code Default** (`"vscode"`, default): Keeps VS Code’s built-in shortcuts intact and uses non-conflicting shortcuts for Antigravity.
+*   **Antigravity Style** (`"agy"`): Uses the same keyboard shortcuts as the standalone Antigravity App for chat, settings, and conversation history.
 
-Select **Open Keyboard Shortcuts** on the **Shortcuts** page to inspect or override any binding in VS Code’s native Keyboard Shortcuts editor filtered to `antigravity.` commands.
+When you choose **Antigravity Style**, these shortcuts replace the defaults:
+
+| Action | macOS | Windows and Linux |
+| --- | --- | --- |
+| Focus chat or attach code | Cmd + I | Ctrl + I |
+| Start a new conversation | Cmd + Shift + O | Ctrl + Shift + O |
+| Pick a conversation in chat | Cmd + K | Ctrl + K |
+| Open Antigravity Settings | Cmd + , | Ctrl + , |
+| Previous or next conversation in history | Cmd + \[ / Cmd + \] | Ctrl + \[ / Ctrl + \] |
+| Open VS Code Settings (rebound) | Cmd + Option + , | Ctrl + Alt + , |
+
+Note
+
+**Antigravity Style** replaces VS Code’s built-in **Go to Symbol in Editor** and **Trigger Suggest** shortcuts. Select **Open Keyboard Shortcuts** on the **Shortcuts** page to inspect or override any binding in VS Code’s native Keyboard Shortcuts editor filtered to `antigravity.` commands.
 
 ### Default shortcuts
 
@@ -149,7 +171,7 @@ Configure the extension in VS Code’s **Settings** editor (search for `antigrav
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `antigravity.keybindingScheme` | String | `"vscode"` | Keybinding scheme for Antigravity shortcuts in VS Code: `"vscode"` (**VS Code Default**) or `"agy"` (**Antigravity (AGY) Style**). Application scope. |
+| `antigravity.keybindingScheme` | String | `"vscode"` | Keybinding scheme for Antigravity shortcuts in VS Code: `"vscode"` (**VS Code Default**) or `"agy"` (**Antigravity Style**). Application scope. |
 | `antigravity.enableInlineDiff` | Boolean | `true` | Shows agent changes as inline diffs with **Accept** and **Reject** CodeLens actions. When `false`, changes open in a side-by-side diff tab with **Accept Changes in Current File** and **Reject Changes in Current File** buttons in the tab title bar. |
 | `antigravity.autoAcceptOnChat` | Boolean | `true` | When you send a new or queued chat message, accepts pending changes in background files while keeping the active file’s inline diff open. When `false`, pending reviews accumulate across turns and later edits to the same file merge into one cumulative diff. |
 | `antigravity.autoOpenFiles` | Boolean | `false` | Opens files in the editor automatically when the agent proposes edits. |

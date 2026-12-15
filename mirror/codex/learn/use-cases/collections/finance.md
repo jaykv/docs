@@ -17,7 +17,7 @@ Build, review, and report from financial models and operating data.
 - [Consolidate spreadsheets](https://developers.openai.com/codex/use-cases/consolidate-spreadsheets)
 - [Prepare a leadership reporting pack](https://developers.openai.com/codex/use-cases/cfo-board-reporting-pack)
 
-Use ChatGPT Work or Codex to turn approved workbooks, dashboards, models, and
+Use ChatGPT or Codex to turn approved workbooks, dashboards, models, and
 owner context into reviewable analysis and reporting artifacts. ChatGPT can
 keep formulas, sources, assumptions, and open questions visible so finance
 owners can apply judgment before anything is shared.

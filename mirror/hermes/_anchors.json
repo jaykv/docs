@@ -1276,7 +1276,7 @@
 ]
 ]
 ],
-"sha256": "8911f56323f33bb6630f8a2dfb12bf955c2b536a93ecfac754b8d90a3e5718a7"
+"sha256": "f65a07e5b367f8b98b95b88a4e35d17b9a98bfbd6f1068eb149a0bba90cf3399"
 },
 "developer-guide/cli-internals.md": {
 "anchors": [
@@ -2381,6 +2381,12 @@
 ]
 ],
 [
+"Chat overlays Copy Anchor Link",
+[
+"chat-overlays"
+]
+],
+[
 "Composer extensions Copy Anchor Link",
 [
 "composer-extensions"
@@ -2639,7 +2645,7 @@
 ]
 ]
 ],
-"sha256": "5544ec9d472b24f387edc56b4278dc7eee5816acf13f58adb1982db82cb1e130"
+"sha256": "ef6100f01b6aa04275f713260961b44472f0e8e13c4b848c8059f1917c45a6b1"
 },
 "developer-guide/desktop-rig.md": {
 "anchors": [
@@ -3315,7 +3321,7 @@
 ]
 ]
 ],
-"sha256": "bf56652004e5b5cdfe37fe896b6153dda285d7bc4cb08c69a5c239b2a5f1caa4"
+"sha256": "898dd012fe4ba8f65ef3fad3b0891a41f0c1669d56d46d04076513b842680f9d"
 },
 "developer-guide/gateway-session-lifecycle.md": {
 "anchors": [
@@ -5435,7 +5441,7 @@
 ]
 ]
 ],
-"sha256": "6c1afdd029a237664efb9dbabd57fe4201d6918064b044ab428e016419b8623b"
+"sha256": "0c7eb02583aa1e98808386b18ef68fd3310a1a5ad09943f71737eb04880cbc90"
 },
 "developer-guide/pm-audit-status.md": {
 "anchors": [
@@ -5601,7 +5607,7 @@
 ]
 ]
 ],
-"sha256": "88040f219fd493b59105db055e9e46c2fd7b1449e1a01ca33466525bb4afa4c9"
+"sha256": "12686665912d731ed51aa4133007f6a1003a056a2ca0cba02b792e967085ba08"
 },
 "developer-guide/prompt-assembly.md": {
 "anchors": [
@@ -16154,7 +16160,7 @@
 ]
 ]
 ],
-"sha256": "8328c4834dcd0594ed95771b91813edea5304e68852cd271e58030d469fbc256"
+"sha256": "9828bb618236798ccd817148e1c2f04ea3e00b117c2cf4027429181869fa598f"
 },
 "reference/tools-reference.md": {
 "anchors": [
@@ -16594,7 +16600,7 @@
 ]
 ]
 ],
-"sha256": "df79030077508eeb51acba81d6f03376a54bb51fb000f6e99340c4baa8ff0141"
+"sha256": "92193cca18aa5b63e50fc5173b1e7812344292723eda2bdebf863526c89db748"
 },
 "user-guide/checkpoints-and-rollback.md": {
 "anchors": [
@@ -16948,6 +16954,12 @@
 "Runtime Limits Copy Anchor Link",
 [
 "runtime-limits"
+]
+],
+[
+"Emergency disk reserve Copy Anchor Link",
+[
+"emergency-disk-reserve"
 ]
 ],
 [
@@ -17755,7 +17767,7 @@
 ]
 ]
 ],
-"sha256": "a0f618aded4d280a41db7b3b7e585000ad3fe98b16d8ade60af73cdbfc823a48"
+"sha256": "49df6b29f601d7c7e9f69dae9a6468b85ea9635fa76442905135f4914213e900"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -18293,7 +18305,7 @@
 ]
 ]
 ],
-"sha256": "b95ba21c3f057fe1ca615550871e3e82dd26b3d4b11ce1c4e223f62ab93b77fe"
+"sha256": "8052236df801792dfc51dd076a9d4972ad11d51ee85722e3840afa502a10b05b"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -22173,7 +22185,7 @@
 ]
 ]
 ],
-"sha256": "a17ceb34a1b7f8180e4471978b10bbdc2086f4fc6f56335454c97c582c75ac7d"
+"sha256": "31be91ab4ba6084511675a0b5ac3416f5b3c54bbdf13e224fec3f11d39d43897"
 },
 "user-guide/features/heartbeat.md": {
 "anchors": [
@@ -23587,7 +23599,7 @@
 ]
 ]
 ],
-"sha256": "d53f75552dd9faeb3181c27ad687b7cbd963062be5654fc36fa147ad232c358c"
+"sha256": "442416d944c43aa1cef0ac1d6b3f20cf08eccd5debb327d1e49ba43e02e44f7b"
 },
 "user-guide/features/language-packs.md": {
 "anchors": [
@@ -24636,7 +24648,7 @@
 ]
 ]
 ],
-"sha256": "6ef9464df9fa79762fadd4aea32bc3840f4754db96acb77af4432285ebb3daf9"
+"sha256": "bcdf1364cb3874249c0d255c109eb6dc64426fa229223e27de12f83c4364229f"
 },
 "user-guide/features/overview.md": {
 "anchors": [
@@ -26757,6 +26769,12 @@
 ]
 ],
 [
+"Audio files and videos Copy Anchor Link",
+[
+"audio-files-and-videos"
+]
+],
+[
 "vision_analyze has the same dual behavior Copy Anchor Link",
 [
 "vision_analyze-has-the-same-dual-behavior"
@@ -26781,7 +26799,7 @@
 ]
 ]
 ],
-"sha256": "78b89adbdff4f502b1fbe81217f42697ef213f3ed3661d528f330f92b376f66b"
+"sha256": "4344a0353ea227a8e727031ff36655083510ae8f60807fb04e36078187901c54"
 },
 "user-guide/features/voice-mode.md": {
 "anchors": [
@@ -26909,6 +26927,12 @@
 "Subscription or API key Copy Anchor Link",
 [
 "subscription-or-api-key"
+]
+],
+[
+"GPT-Live on Nous credits Copy Anchor Link",
+[
+"gpt-live-on-nous-credits"
 ]
 ],
 [
@@ -27116,7 +27140,7 @@
 ]
 ]
 ],
-"sha256": "c37b7677e4a4b5e6740fd4c894ff8f5000fabba87f80f7166c3f4ba12b5c0a0a"
+"sha256": "d5042ee111ac6a8ff3f734fb008321a7c38a11e014a1a86e7e77ae71e893a4f5"
 },
 "user-guide/features/wake-word.md": {
 "anchors": [
@@ -28154,6 +28178,12 @@
 ]
 ],
 [
+"When the disk is nearly full Copy Anchor Link",
+[
+"when-the-disk-is-nearly-full"
+]
+],
+[
 "Leaving a session with unfinished work Copy Anchor Link",
 [
 "leaving-a-session-with-unfinished-work"
@@ -28163,6 +28193,12 @@
 "Stale worktree sweep and restore Copy Anchor Link",
 [
 "stale-worktree-sweep-and-restore"
+]
+],
+[
+"Emergency reclaim on a full disk Copy Anchor Link",
+[
+"emergency-reclaim-on-a-full-disk"
 ]
 ],
 [
@@ -28178,7 +28214,7 @@
 ]
 ]
 ],
-"sha256": "4508175be14396aa892052094dc12a43f895857cdb7c6d9afc8e6998bed6424c"
+"sha256": "ebc6367fe8227790d581428f9a4f76cf3b8e2e7d3cdb25cfb1785ca1ae9079a9"
 },
 "user-guide/import-from-other-agents.md": {
 "anchors": [
@@ -28714,7 +28750,7 @@
 ]
 ]
 ],
-"sha256": "2dbe87a76e3291277d5b491b2051f5bf2f6dd061dc2ca2baaf37de6b949d9136"
+"sha256": "0bfc8b815936280b2348e66a0aea06bb0f9f56cadcf413bc7ff806ad2a684ac0"
 },
 "user-guide/messaging/a2a.md": {
 "anchors": [
@@ -29477,7 +29513,7 @@
 ]
 ]
 ],
-"sha256": "a8d31d58b8d2331faaa1ed7dfd93abd299ca390f6c03f1873ce3aef4da1926e9"
+"sha256": "631843e4498468e6d688b5947e6e42f0b3b4732f5d296dfbe869ac80032bf91a"
 },
 "user-guide/messaging/email.md": {
 "anchors": [
@@ -32455,7 +32491,7 @@
 ]
 ]
 ],
-"sha256": "46d46e93aefcaaba0b31a8cf2b2ce4862fedc303f949832465a779457ff165eb"
+"sha256": "6dc8bb0731f987db79f5a1ceabf6785eb1a777ea0c37b9f0f3417982c1693e6b"
 },
 "user-guide/messaging/webhooks.md": {
 "anchors": [
@@ -39323,6 +39359,12 @@
 ]
 ],
 [
+"Metadata lookup Copy Anchor Link",
+[
+"metadata-lookup"
+]
+],
+[
 "Helper Script Copy Anchor Link",
 [
 "helper-script"
@@ -39407,7 +39449,7 @@
 ]
 ]
 ],
-"sha256": "02c0e6d92ed0b3055824c90703c16ae0c81d4c1af6cc0bc476308f3b850a9529"
+"sha256": "8983806bd461bec5daf8f6f9e831ebcc2e4d4902af1111451e90a83ea4461e82"
 },
 "user-guide/skills/bundled/research/research-competitor-news-monitor.md": {
 "anchors": [

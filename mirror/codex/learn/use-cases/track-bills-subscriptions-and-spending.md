@@ -1,9 +1,8 @@
 ---
 name: Track bills, subscriptions, and spending
 tagline: Review the last 30 days and stay ahead of anything unusual.
-summary: Connect your financial accounts or email to ChatGPT Work to review your
-  spending, track subscriptions, and get notified when something needs
-  attention.
+summary: Connect your financial accounts or email to ChatGPT to review spending,
+  track subscriptions, and get notified when something needs attention.
 skills:
   - token: finances
     url: https://help.openai.com/en/articles/20001222
@@ -59,7 +58,7 @@ As a follow-up, ask for daily alerts when something needs attention and a short 
 
 In ChatGPT, open **Settings** > **Plugins**, choose **Gmail** or **Outlook Email**, and connect the account where you receive bills and receipts. Available email apps depend on your plan, region, and workspace.
 
-Try this prompt in ChatGPT Work to find monthly and annual subscriptions without connecting a bank account.
+Use this prompt in ChatGPT to find monthly and annual subscriptions in your email without connecting a bank account.
 
 
 

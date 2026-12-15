@@ -1,87 +1,57 @@
-# Get started with ChatGPT Work
+# Use ChatGPT for work
 
 > For the complete documentation index, see [llms.txt](https://learn.chatgpt.com/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-<VideoPlayer src="https://cdn.openai.com/devhub/superapp-video-v1.mp4" />
-
 <a id="introducing-work-mode"></a>
+<a id="introducing-chatgpt-work"></a>
 
-## Introducing ChatGPT Work
+<a id="start-with-an-outcome"></a>
 
-ChatGPT Work is a way to delegate real work to ChatGPT.
+<a id="what-is-chatgpt"></a>
 
-Use Chat when you want an answer, explanation, brainstorm, or short draft.
-Use ChatGPT Work when you want ChatGPT to complete a task with a clear outcome, such as a
-brief, deck, analysis, recurring update, workflow, or file you can review and
-use. Learn more about [using Chat and ChatGPT Work together](https://learn.chatgpt.com/docs/use-chatgpt).
-
-ChatGPT Work can use your files, plugins, and approved tools to retrieve information,
-create finished files, run workflows, and complete work that is ready for you to
-review. You can follow progress, answer questions, change direction, and
-approve important actions.
-
-On the [desktop app](https://learn.chatgpt.com/docs/app), ChatGPT Work can also use local files, apps, and the
-browser when those tools are available.
-
-If you have used Codex for non-coding work, you can stay in Codex or use
-ChatGPT Work instead. ChatGPT Work gives you the same core capabilities with
-an experience designed for everyday work.
+ChatGPT started as an AI assistant you could have a conversation with. Today,
+you can also ask it to take on bigger tasks, including at work. For example,
+you can give ChatGPT a set of customer interviews and ask it to find recurring
+themes, write a report, or put together slides for your team.
+If you’re new to ChatGPT, see [Get started with ChatGPT](https://learn.chatgpt.com/docs/get-started-with-chatgpt).
 
 
 
-    {"For general usage and availability, see "}
-    [{"ChatGPT Work and Codex"}](https://help.openai.com/articles/20001275)
-    {" in the Help Center."}
-  
+[Watch Get started with ChatGPT](https://cdn.openai.com/devhub/videos-learn/work-101/chatgpt-101-v35/getting-started.webm)
+
+
+
+[Follow ChatGPT walkthroughs](https://developers.openai.com/training/walkthroughs/getting-started)
+
+Connect your apps and try a prompt with a project of your own.
+
 
 
 ## What to try first
 
-<VideoPlayer src="https://cdn.openai.com/devhub/videos-learn/selectnoonboarding.mp4" />
+Open ChatGPT [on the web](https://chatgpt.com), in the [desktop app](https://learn.chatgpt.com/docs/app),
+or on your phone. If you need help setting up, see [Quickstart](https://learn.chatgpt.com/docs/quickstart).
 
-First, switch to **Work**. Then choose your first task.
-Good tasks have a clear outcome, a few source materials, and an output you can
-review.
+Try it with notes from a meeting you attended. Even a few rough bullet points will do.
 
-### Continue Work across devices
+<WorkflowSteps>
 
-If your workspace gives you Work Cloud and local computer access, sign in with
-ChatGPT using the same account and workspace on each device. In the desktop app,
-select **Cloud** in the composer and start a new Work task. You can continue
-that conversation on desktop, mobile, or web.
-Enterprise workspaces keep their existing Local/Cloud selector and default.
+1. Paste your notes into a chat and ask, “What did we decide, and what’s still open?”
+2. Read the answer. If ChatGPT mistook a suggestion for a decision, correct it in the same chat. For example, “Friday was just a suggestion. We haven’t picked a date yet.”
+3. Ask, “Can you turn that into a short email for the people who missed the meeting?” Check the names, dates, and next steps before you send it.
 
-For example, start a task with an approved folder on your laptop, then review the
-results from your phone. The cloud coordinates the task. Keep the laptop online
-and connected for steps that need its files or tools.
+</WorkflowSteps>
 
-- **Older tasks:** Tasks created before your workspace enabled local computer
-  access keep their original mode, including tasks in projects.
-- **Computer offline:** If the computer is unavailable at the start of a new turn,
-  an eligible task can continue in a cloud container. The container cannot use
-  the computer's files or tools or enforce its local execution requirements.
-  A running turn cannot switch from local to cloud execution.
-- **Access turned off:** Turning off local computer access interrupts running
-  turns. If you still have Work access, send a new message in the existing cloud
-  conversation to continue without local files.
-
-Without local computer access for Work Cloud, choose **Local** for tasks that need
-your computer. Choose **Cloud** for tasks that can run without it, such as a
-scheduled website check.
-
-Workspace owners can follow the [setup and policy checks](https://learn.chatgpt.com/docs/enterprise/cloud-local-access#how-to-set-up-local-computer-access).
-
-Here are three common use cases you can get started with:
+Here are a few more things to try. You can edit any of the prompts to fit your own project.
 
 ### Create a presentation
 
-Use ChatGPT Work to turn notes, docs, research, or meeting materials into a structured
-deck.
+Have a report you need to present? Attach it and tell ChatGPT who’ll be in the room and how much time you have.
 
 
   
 
-> Illustration: A presentation created in ChatGPT Work
+> Illustration: A presentation created in ChatGPT
 
 
 
@@ -91,18 +61,17 @@ deck.
 **Example prompt:**
 
 ```text
-Review the attached source materials and create an eight-slide presentation for [audience]. Focus on the main themes, include supporting evidence, and flag anything that needs human review. Return a draft for my review.
+I have five minutes to walk my team through this report. Make three slides about what changed this quarter. Include the figures that explain the biggest change and put the source page in the speaker notes.
 ```
 
 ### Create a comparison spreadsheet
 
-Use ChatGPT Work to turn notes, files, or research into a spreadsheet that compares
-options and helps you make a decision.
+When quotes arrive in different formats, it can be hard to see what each one includes. Attach the quotes and ask ChatGPT to put them side by side.
 
 
   
 
-> Illustration: A comparison spreadsheet created in ChatGPT Work
+> Illustration: A comparison spreadsheet created in ChatGPT
 
 
 
@@ -112,18 +81,17 @@ options and helps you make a decision.
 **Example prompt:**
 
 ```text
-Create a spreadsheet comparing the options for [decision]. Use the attached notes and source materials. Include the most important criteria, score each option, flag risks or missing information, and add a summary tab with a recommendation and next steps.
+Make a spreadsheet comparing these quotes. Give each vendor a row and show the upfront cost, monthly cost, and cancellation terms. If a quote leaves something out, mark it “Not specified” so I know what to ask.
 ```
 
 ### Set up a recurring update
 
-Use scheduled tasks when you want ChatGPT Work to repeat, monitor, or refresh something
-over time.
+If you pull together the same update every week, tell ChatGPT when you need it and where to look. For this example, [connect Slack and Google Drive](#connect-the-apps-you-use) first.
 
 
   
 
-> Illustration: A recurring update scheduled in ChatGPT Work
+> Illustration: A recurring update scheduled in ChatGPT
 
 
 
@@ -141,83 +109,89 @@ Learn more about [scheduled tasks](https://learn.chatgpt.com/docs/automations?su
 <a id="best-practices-for-using-work"></a>
 <a id="best-practices-for-using-work-mode"></a>
 
-## Best practices for using ChatGPT Work
+<a id="best-practices-for-using-chatgpt-work"></a>
 
-Use ChatGPT Work when you want ChatGPT to complete a task, create a file, or manage work
-over time. Use it for tasks that:
+<a id="describe-the-task"></a>
 
-- Use multiple sources, plugins, tools, or steps.
-- Would take meaningful time to complete manually.
-- Produce an output you will review, edit, or reuse.
-- Need to be repeated, monitored, or updated over time.
+## Best practices for using ChatGPT
 
-To get a better result, tell ChatGPT the outcome you need, the sources or plugins
-to use, any constraints to follow, what good looks like, and when to stop for
-review or approval.
+- **Say who it’s for.** “Explain this to a new teammate” and “Help me brief our finance lead” give ChatGPT different starting points, even with the same report.
+- **Show it an example.** If you liked the format of last week’s update, attach it and ask ChatGPT to use the same headings.
+- **Be specific about revisions.** “Keep the chart, but replace the second paragraph with the three biggest changes” tells ChatGPT what to keep as well as what to redo.
+- **Ask for sources.** Ask ChatGPT to link to the document or page behind each figure. Check the figures you’ll rely on against the originals.
+- **Set a stopping point.** If you want to review something before ChatGPT takes action, say so. For example, “Draft the reply and wait for my approval before sending it.”
 
-**Instead of:** Make me a presentation about our customer research.
+See more [prompting examples](https://learn.chatgpt.com/docs/prompting#prompting-for-work).
 
+<a id="add-plugins-for-more-context-and-better-outputs"></a>
 
+## Connect the apps you use
 
-**Example prompt:**
-
-```text
-Review the attached interview notes and survey results. Create an eight-slide presentation for the product leadership meeting. Focus on the three most common customer problems, include supporting evidence, separate findings from recommendations, and flag any claims that are not well supported. Use @Google Drive for the source docs. Return a draft for my review before treating it as final.
-```
-
-Learn more about [prompting for ChatGPT Work](https://learn.chatgpt.com/docs/prompting#prompting-for-work).
-
-## Add plugins for more context and better outputs
+With a [plugin](https://learn.chatgpt.com/docs/plugins), ChatGPT can find a file in Google Drive or look up a conversation in Slack. The plugins you can use depend on your plan and workspace.
 
 
   
 
-> Illustration: The plugins library in ChatGPT Work
+> Illustration: The plugins library in ChatGPT
 
 
 
 
-Plugins connect ChatGPT Work to tools your team uses, like Slack, Google Drive,
-SharePoint, email, calendars, customer relationship management systems, and
-project trackers.
+1. Select **Customize**, then **Plugins**, in the sidebar.
+2. Install the plugin you want and connect your account if prompted.
+3. Type `@` in the chat and select the plugin. For example, ask “Can you find the latest project brief in @Google Drive?”
 
-- Select **Customize**, then **Plugins**, in the left navigation to view the plugins library.
-- Install the plugins most relevant to your work.
-- To point ChatGPT to a specific tool, type `@` and the plugin name in your prompt.
-
-Learn more about [plugins](https://learn.chatgpt.com/docs/plugins). To make a workflow reusable,
-[create and edit a plugin](https://learn.chatgpt.com/docs/build-plugins) through a conversation with ChatGPT.
+You can also [create your own plugin](https://learn.chatgpt.com/docs/build-plugins) for a task you repeat.
 
 <a id="use-work-mode-efficiently"></a>
 
-## Use ChatGPT Work efficiently
+<a id="use-chatgpt-work-efficiently"></a>
 
-For demanding work that needs careful reasoning, visual judgment, or a polished
-final file, choose [GPT-6.3 Astra](https://learn.chatgpt.com/docs/models?surface=app#app-gpt-63-astra)
-from the model picker. Choose [GPT-6.2 Sol](https://learn.chatgpt.com/docs/models?surface=app#app-gpt-62-sol)
-for everyday coding and writing, or Luna for simpler tasks.
-Check [plan usage](https://learn.chatgpt.com/docs/pricing) before starting a large task.
+<a id="match-effort-to-the-task"></a>
 
-ChatGPT Work is best for substantial tasks that involve multiple steps, sources, or
-tools, or require a completed deliverable. Longer or more complex tasks may use
-more credits because ChatGPT is doing more on your behalf. Focus on the value of
-the completed result, rather than the number of prompts.
+## Choose how long ChatGPT thinks
 
-Keep the task focused by setting useful boundaries. For example: “use only
-these sources,” “compare the top five options,” or “stop before sending
-anything.”
+For a quick question or a short rewrite, try **Instant**. ChatGPT may spend
+more time reasoning through a complex request. You can also choose a higher
+setting yourself, for example when you want ChatGPT to check figures across
+several spreadsheets.
 
-Use Chat instead for quick questions, short rewrites, and decisions where you
-only need advice.
+Try GPT-6.2 Sol for everyday writing and coding. If GPT-6.3 Astra is available,
+try it for a task that needs careful visual judgment, like turning a sketch into
+a working app. See [Models](https://learn.chatgpt.com/docs/models?surface=web) for more options and
+[Pricing](https://learn.chatgpt.com/docs/pricing) for how they count toward your plan’s usage.
 
-Learn more about [working efficiently](https://learn.chatgpt.com/docs/prompting#prompting-for-work).
+
+
+> Illustration: An example of choosing a model and reasoning level in ChatGPT on the web.
+
+
 
 If a task pauses for a safety review, follow the notice and review any available
 findings before continuing. See [safety monitoring and paused tasks](https://learn.chatgpt.com/docs/agent-approvals-security#safety-monitoring-and-paused-tasks).
 
-## More use cases
+<a id="continue-work-across-devices"></a>
 
-Explore practical ChatGPT Work workflows for common teams and tasks.
+## Continue a chat across devices
+
+To pick up a cloud chat on another device, sign in to the same ChatGPT account
+and workspace. For example, you can start a report on your laptop and review
+the draft on your phone.
+
+If a task needs files on your computer, start a new chat in the desktop app
+and choose the folder ChatGPT can use. Keep the computer online and the app
+open while ChatGPT uses those files.
+
+In a workspace with both **Work Cloud** and **Work Local** enabled, new tasks
+run in the cloud. To use files on your computer, your admin also needs to
+enable **Allow local computer access** under **Work Cloud**. If you only have
+**Work Local**, your tasks stay on your computer.
+
+If a task loses access to your files, see what to do when
+[your computer goes offline](https://learn.chatgpt.com/docs/reference/troubleshooting#a-synced-task-cannot-use-the-computers-files-or-tools)
+or [your admin turns off access](https://learn.chatgpt.com/docs/reference/troubleshooting#a-turn-stopped-after-local-computer-access-was-turned-off).
+
+## More use cases
 
 <CodexCollectionList
   slugs={[

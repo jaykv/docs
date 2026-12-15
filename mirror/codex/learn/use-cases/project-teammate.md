@@ -1,8 +1,8 @@
 ---
 name: Set up a project teammate
 tagline: Keep one project moving with a dedicated, context-aware teammate.
-summary: Give ChatGPT Work a dedicated task for one project or workstream. It
-  can review relevant messages, documents, decisions, and deadlines; track
+summary: Give ChatGPT a dedicated task for one project or workstream. It can
+  review relevant messages, documents, decisions, and deadlines; track
   meaningful changes on a schedule; prepare the next step; and wait for approval
   before taking action.
 skills:
@@ -81,7 +81,7 @@ relatedLinks:
 
 ## What to expect
 
-Give ChatGPT Work one project to focus on. A dedicated teammate can check the messages, documents, meetings, decisions, and open questions that affect that project, then help you decide what to do next. Add a scheduled check when you want it to keep watching the project.
+Start a chat in ChatGPT for one project. A dedicated teammate can check the messages, documents, meetings, decisions, and open questions that affect that project, then help you decide what to do next. Add a scheduled check when you want it to keep watching the project.
 
 Unlike a [work chief of staff](https://developers.openai.com/codex/use-cases/daily-work-brief), which watches across your priorities, a project teammate stays focused on a specific launch, customer account, initiative, or event.
 

@@ -2,8 +2,8 @@
 name: Get your email to inbox zero
 tagline: Clear the backlog, draft replies in your voice, and stay on top of new email.
 summary: Clear an overloaded inbox and see which messages need a reply, a
-  decision, or your attention. ChatGPT Work can suggest a cleanup, draft replies
-  in your voice, and check for new email on a schedule.
+  decision, or your attention. ChatGPT can suggest a cleanup, draft replies in
+  your voice, and check for new email on a schedule.
 skills:
   - token: gmail
     url: https://github.com/openai/plugins/tree/main/plugins/gmail
@@ -23,7 +23,7 @@ starterPrompt:
     Review my connected email from the last 90 days, including sent mail. If I
     have multiple accounts, review each separately. If none are connected,
     explain how to connect Gmail or Outlook Email from the Plugins tab in
-    ChatGPT Work.
+    ChatGPT.
 
 
     Infer whether the inbox is work or personal and identify the people,
@@ -82,7 +82,7 @@ relatedLinks:
 
 ## Before you start
 
-You can run this in ChatGPT Work in the browser or desktop app. Before you start:
+Open ChatGPT on the web or in the desktop app. Before you start:
 
 - **Connect your email.** Install the [Gmail or Outlook Email plugin](https://developers.openai.com/docs/plugins). You can also connect Slack, Google Drive, and your calendar to give ChatGPT more context when drafting replies.
 - **Choose where scheduled checks run.** Start in the browser if you want checks to continue when your laptop is off. On desktop, keep your computer on and the ChatGPT desktop app running. Voice chats don't support [scheduled tasks](https://developers.openai.com/docs/automations), so set up or manage them in chat instead.
@@ -146,7 +146,7 @@ context:
 **Prompt:**
 
 ```text
-Start by reviewing my connected work email account. If you can't access my email, tell me how to connect Gmail or Outlook Email from the Plugins tab in ChatGPT Work.
+Start by reviewing my connected work email account. If you can't access my email, tell me how to connect Gmail or Outlook Email from the Plugins tab in ChatGPT.
 
 Review the last 90 days. Keep direct human emails, active conversations, requests, deadlines, approvals, security alerts, HR tasks, and renewals visible. Group recurring project updates, calendar changes, meeting notes, and system notifications so they're easy to find but don't crowd the inbox. Surface newsletters, promotions, and expired reminders for review.
 
@@ -167,7 +167,7 @@ packages, travel, appointments, and account alerts:
 **Prompt:**
 
 ```text
-Start by reviewing my connected personal email account. If you can't access my email, tell me how to connect Gmail or Outlook Email from the Plugins tab in ChatGPT Work.
+Start by reviewing my connected personal email account. If you can't access my email, tell me how to connect Gmail or Outlook Email from the Plugins tab in ChatGPT.
 
 Review the last 90 days. Keep messages from people I know, bills, renewals, receipts, packages and delivery updates, travel and reservations, appointments, security alerts, and anything time-sensitive visible. Group useful records like order confirmations and account activity so they're easy to find. Surface newsletters, promotions, expired reminders, and recurring subscriptions for review.
 

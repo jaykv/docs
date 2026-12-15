@@ -5,6 +5,11 @@
    "bytes": 125745,
    "type": "image/png"
   },
+  "https://antigravity.google/assets/image/blog/antigravity-knowledge-work-vs-software-engineering.png": {
+   "file": "_media/0db396c0fb7e105a0876.png",
+   "bytes": 227083,
+   "type": "image/png"
+  },
   "https://antigravity.google/assets/image/blog/jetbrains-extension-marketplace.png": {
    "file": "_media/a2453ece7e78f85a0228.png",
    "bytes": 746281,
@@ -625,6 +630,11 @@
    "bytes": 38270,
    "type": "image/png"
   },
+  "https://antigravity.google/assets/image/docs/learn/draft-a-launch-brief-poster.webp": {
+   "file": "_media/25edb1be0c15ed411e43.webp",
+   "bytes": 88120,
+   "type": "image/webp"
+  },
   "https://antigravity.google/assets/image/docs/learn/extension-map-v2.svg": {
    "file": "_media/bdaa80934e082a05e019.svg",
    "bytes": 11135,
@@ -633,6 +643,26 @@
   "https://antigravity.google/assets/image/docs/learn/interface-layout-knowledge-work.png": {
    "file": "_media/24a2c96dded74dd788f6.png",
    "bytes": 300612,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/kw-artifact-comment.png": {
+   "file": "_media/5a4ad7d31357799cc140.png",
+   "bytes": 345183,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/kw-artifact-export-menu.png": {
+   "file": "_media/3d94c73b713d493c2a9e.png",
+   "bytes": 290651,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/kw-learn-proposal.png": {
+   "file": "_media/42d8651003805c771539.png",
+   "bytes": 260318,
+   "type": "image/png"
+  },
+  "https://antigravity.google/assets/image/docs/learn/kw-step1-pdf-folders.png": {
+   "file": "_media/a63e7c352ef9cd2331a3.png",
+   "bytes": 256255,
    "type": "image/png"
   },
   "https://antigravity.google/assets/image/docs/learn/permissions-picker-learn.png": {

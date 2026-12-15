@@ -19,7 +19,7 @@ now, GPT-Rosalind is available as a
 [research preview](https://openai.com/form/life-sciences-access/) in ChatGPT,
 Codex, and the API for qualified users through our trusted access program.
 
-Use ChatGPT Work or Codex for scientific research and analysis. ChatGPT can
+Use ChatGPT or Codex for scientific research and analysis. ChatGPT can
 apply GPT-Rosalind and scientific plugins to shared research workflows; use
 Codex when the work requires code, a repository, benchmarks, or iterative
 software experiments.

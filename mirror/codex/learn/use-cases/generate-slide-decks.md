@@ -32,7 +32,7 @@ starterPrompt:
   suggestedModel: gpt-6.3-astra
   suggestedEffort: medium
 relatedLinks:
-  - label: Create and edit files with ChatGPT Work
+  - label: Create and edit files with ChatGPT
     url: https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work
   - label: ChatGPT for PowerPoint
     url: https://help.openai.com/en/articles/20001242
@@ -123,8 +123,8 @@ Identify which slides need to change, update the relevant claims and visuals, an
 
 Template Creator saves a personal template backed by the original presentation, so you can reuse the same format in a future task. Template matching and advanced chart, shape, formatting, or slide-management edits can still need manual refinement. Confirm the final layout and claims before sharing.
 
-See [Create and edit files with ChatGPT
-  Work](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work)
+See [Create and edit files with
+  ChatGPT](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work)
   for the current Google Workspace workflow and supported file types, or use
   [ChatGPT for PowerPoint](https://help.openai.com/en/articles/20001242) to work
   directly in an open PowerPoint presentation.

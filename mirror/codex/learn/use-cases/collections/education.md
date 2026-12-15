@@ -26,7 +26,7 @@ Turn teaching, learning, and academic work into review-ready artifacts.
 - [Revise a lesson package](https://developers.openai.com/codex/use-cases/revise-lesson-package)
 - [Build an interactive lesson resource](https://developers.openai.com/codex/use-cases/build-interactive-lesson-resource)
 
-Use ChatGPT Work or Codex to turn distributed course materials, academic
+Use ChatGPT or Codex to turn distributed course materials, academic
 requirements, schedules, feedback, and project context into editable,
 review-ready work. ChatGPT can preserve source evidence, make uncertainty
 visible, and keep faculty, teachers, students, and school teams responsible for

@@ -13,7 +13,7 @@ Turn account context and deal signals into pipeline actions.
 - [Refresh a strategic account plan](https://developers.openai.com/codex/use-cases/strategic-account-plan)
 - [Diagnose a stalled deal](https://developers.openai.com/codex/use-cases/stalled-deal-diagnosis)
 
-Use ChatGPT Work or Codex to bring together account records, customer
+Use ChatGPT or Codex to bring together account records, customer
 conversations, pipeline signals, and open risks. ChatGPT can turn approved
 context into briefs, follow-ups, forecast reviews, and account plans while
 keeping sourced facts separate from inferred opportunity or risk.

@@ -41,7 +41,7 @@ Caution
 
 Frontmatter requirements depend on the file type:
 
-1.  **`AGENTS.md` and `GEMINI.md` do not use frontmatter.** Antigravity treats its entire content as plain Markdown and keeps it continuously active (`always_on`).
+1.  **`AGENTS.md` and `GEMINI.md` don’t require frontmatter.** Antigravity keeps standalone `AGENTS.md` and `GEMINI.md` files continuously active (`always_on`). You can optionally add a leading YAML frontmatter block with a `description` (or `summary` as a fallback) field so Antigravity can display a concise summary and use it as fallback context if the rule is demoted under the 20,000-token rules budget. Missing or malformed frontmatter fails open without modifying the rule content.
 2.  **Every `.md` file inside `rules/` must start with YAML frontmatter** declaring a valid `trigger`.
 
 Caution
@@ -143,7 +143,7 @@ To share rules stored outside `.agents/rules/` or to include nested subdirectori
 }
 ```
 
-Directory entries in `rules.json` follow the same one-level scan depth as `.agents/rules/`, so use `include_only` to point to nested files. You can also create `~/.gemini/config/rules.json` to load shared rules across all projects, or configure `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user rules from a shared repository. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) and [Personal folders in a shared repository](/docs/customization-discovery#personal-folders-in-a-shared-repository) for full details.
+Directory entries in `rules.json` follow the same one-level scan depth as `.agents/rules/`, so use `include_only` to point to nested files. Paths starting with `~` or `~/` (`~\` on Windows) expand to your home directory. You can also create `~/.gemini/config/rules.json` to load shared rules across all projects, or configure `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user rules from a shared repository. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) and [Personal folders in a shared repository](/docs/customization-discovery#personal-folders-in-a-shared-repository) for full details.
 
 ### Size limits and token budgets
 

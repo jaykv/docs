@@ -101,9 +101,15 @@
           icon: "computerUse",
         },
         {
-          title: "ChatGPT Voice",
+          title: "Skydive",
           description:
-            "Try voice in Chat, Work, and Codex in the ChatGPT desktop app.",
+            "Control your Mac by voice and steer ChatGPT as it works.",
+          href: "/codex/features/skydive",
+          icon: "computerUse",
+        },
+        {
+          title: "ChatGPT Voice",
+          description: "Talk to ChatGPT or Codex in the desktop app.",
           href: "/codex/features/voice",
           icon: "chat",
         },

@@ -119,7 +119,7 @@ The following table summarizes some settings available for configuring Codex. Re
 
 Keep `untrusted` in `allowed_approval_policies` to preserve the stricter
 approval policy Codex derives for projects with `trust_level = "untrusted"`.
-Don't set `approval_policy = "untrusted"` directly; Codex and ChatGPT Work no longer
+Don't set `approval_policy = "untrusted"` directly; Codex and ChatGPT no longer
 support that setting. See [Migrate from the retired `untrusted` approval
 policy](https://learn.chatgpt.com/docs/agent-approvals-security#migrate-from-the-retired-untrusted-approval-policy).
 
