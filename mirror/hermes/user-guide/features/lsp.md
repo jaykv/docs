@@ -559,5 +559,3 @@ yet initialized, run `git init` to enable LSP diagnostics. Otherwise the
 in-process syntax-only fallback applies.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
-
-Last updated on

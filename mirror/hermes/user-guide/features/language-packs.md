@@ -153,5 +153,3 @@ on the next start or the next `display.language` change.
   its translations in-app), so a pack for one of those only needs the keys it wants to override.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
-
-Last updated on

@@ -117,5 +117,3 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/yolo` | control | HermesCLI.\_toggle\_yolo | config.set | action: yolo | slash.exec | per-session setting (gateway handler) |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)
-
-Last updated on

@@ -207,7 +207,7 @@ Chain skills together for complex scheduled tasks. Skills are loaded in order be
 From the tool directly:
 
 ```
-cronjob(
+cronjob_manage(
     action="create",
     skills=["arxiv", "obsidian"],
     prompt="Search arXiv for papers on 'language model reasoning' from the past day. Save the top 3 as Obsidian notes.",
@@ -302,5 +302,3 @@ Things to know:
 *For the complete cron reference — all parameters, edge cases, and internals — see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron).*
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
-
-Last updated on

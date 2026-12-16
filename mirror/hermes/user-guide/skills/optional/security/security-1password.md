@@ -182,5 +182,3 @@ avoid interactive `op signin`. Service accounts require CLI v2.18.0+. Neither re
 - <https://developer.1password.com/docs/service-accounts/>
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
-
-Last updated on

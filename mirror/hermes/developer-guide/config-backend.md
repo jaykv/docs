@@ -53,5 +53,3 @@ as one CAS write, so a lock on any of them refuses all of them.
   `# config-reader: ok — <why>` on the line.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
-
-Last updated on

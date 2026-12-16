@@ -125,5 +125,3 @@ Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with
 - [Skins & Themes](/docs/user-guide/features/skins) — which glyphs and colors you can customize
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-symbols.md)
-
-Last updated on

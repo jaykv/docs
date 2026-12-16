@@ -196,5 +196,3 @@ docker compose exec gateway \
 - [docker-compose.yml](https://github.com/NousResearch/hermes-agent/blob/main/docker-compose.yml) — default compose configuration
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/network-isolation.md)
-
-Last updated on

@@ -232,5 +232,3 @@ with a name allows that one name only.
 | `hermes_cli.config_effective` | `RootConfigUnavailable` | plugins/index.md § Read the root Hermes home's config |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)
-
-Last updated on

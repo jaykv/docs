@@ -554,5 +554,3 @@ creation) and is tuned for small corpora. Use this skill when you want agent-in-
 use llmwiki when you want batch compile of a source directory.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-llm-wiki.md)
-
-Last updated on

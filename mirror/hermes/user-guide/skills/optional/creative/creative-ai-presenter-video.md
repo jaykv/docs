@@ -202,5 +202,3 @@ machine; `preflight.py` correctly blocked on unreviewed inputs, flipped to
 delivery-report JSON, and a 9-frame contact sheet, exit 0.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
-
-Last updated on

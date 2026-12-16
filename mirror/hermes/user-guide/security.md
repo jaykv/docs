@@ -1201,5 +1201,3 @@ See [Package management](/docs/reference/package-management) for installation
 ownership, diagnostics, and command boundaries.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
-
-Last updated on

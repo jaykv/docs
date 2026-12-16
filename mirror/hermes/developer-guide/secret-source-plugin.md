@@ -191,5 +191,3 @@ It checks the rules that break other people when violated: never-raises on malfo
 | `INTERNAL` | Anything else (bug, unexpected shape) |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
-
-Last updated on

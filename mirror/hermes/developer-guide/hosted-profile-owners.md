@@ -65,5 +65,3 @@ automatically replayed as new work. The canonical workspace currently handles te
 and execution controls; attachment publication remains a separate room capability.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/hosted-profile-owners.md)
-
-Last updated on

@@ -167,5 +167,3 @@ diagnostics and garbage collection rather than deleting the shared data root.
   the data home. A source checkout is not a read-only view of that home.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
-
-Last updated on

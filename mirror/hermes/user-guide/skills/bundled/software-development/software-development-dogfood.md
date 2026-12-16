@@ -189,5 +189,3 @@ All browser actions are `browser_exec` calls; these are the helpers and idioms u
 - When reporting screenshots to the user, include `MEDIA:<screenshot_path>` so they can see the evidence inline.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
-
-Last updated on

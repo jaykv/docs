@@ -184,5 +184,3 @@ HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 - **[Configuration](/docs/user-guide/configuration)** — the complete `config.yaml` reference
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/secure-hermes-on-a-work-machine.md)
-
-Last updated on

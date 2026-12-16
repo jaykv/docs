@@ -209,5 +209,3 @@ certificate trust, and production services remained unchanged during that audit.
 That audit did not publish a release; this is not a statement about later runs.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
-
-Last updated on

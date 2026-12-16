@@ -710,6 +710,19 @@ slack:
     - "hermes,"
 ```
 
+Each of these keys also has an environment variable for the agent's `.env`, and a few more Slack switches exist only as config key + env pair:
+
+| Config key (`slack:`) | Environment variable | Effect |
+| --- | --- | --- |
+| `strict_mention` | `SLACK_STRICT_MENTION` | See above |
+| `thread_require_mention` | `SLACK_THREAD_REQUIRE_MENTION` | See the table below |
+| `ignore_other_user_mentions` | `SLACK_IGNORE_OTHER_USER_MENTIONS` | See below |
+| `require_mention_channels` | `SLACK_REQUIRE_MENTION_CHANNELS` | See above |
+| `mention_patterns` | `SLACK_MENTION_PATTERNS` | JSON list, or newline/comma-separated regexes |
+| `disable_dms` | `SLACK_DISABLE_DMS` | `true` ignores 1:1 direct messages to the bot |
+| `ignored_channels` | `SLACK_IGNORED_CHANNELS` | Comma-separated channel IDs the bot never responds in |
+| `reactions` | `SLACK_REACTIONS` | `false` turns off the `:eyes:` / outcome reactions (default `true`) |
+
 > [!TIP]
 >
 > **When to use `strict_mention`**
@@ -1155,5 +1168,3 @@ If the bot isn't working in channels, verify **all** of the following:
 - Socket Mode means no public endpoint is exposed — one less attack surface
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/slack.md)
-
-Last updated on

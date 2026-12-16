@@ -253,5 +253,3 @@ build's row to `<workspace>/FINGERPRINTS.md`.
   vendored in this port; see the upstream repository if you want them.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
-
-Last updated on

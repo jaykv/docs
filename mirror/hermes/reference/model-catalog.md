@@ -123,5 +123,3 @@ Then PR both generated copies, `apps/docs/public/api/model-catalog.json` and `we
 You can also hand-edit the JSON directly for fine-grained metadata changes that don't belong in the in-repo snapshot — the generator script is a convenience, not the single source of truth.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/model-catalog.md)
-
-Last updated on

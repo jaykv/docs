@@ -59,5 +59,3 @@ If an installer, download, image, or "portal" is hosted anywhere other than the 
 Hermes Agent is MIT-licensed and free to self-host. Nobody legitimate will ever ask you to pay for the open-source agent itself, claim "your account has credits waiting", or DM you an alternate download link.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/official-domains.md)
-
-Last updated on

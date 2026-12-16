@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://fx.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-15T14:36:46+00:00",
-  "content_hash": "f22a19e444bd811ed58406d074c2ec3c9d3e31d8b3f5426eecdd1cf99c0cad35",
+  "updated": "2026-12-16T19:29:06+00:00",
+  "content_hash": "08e440fc43425d0b79aac4ee99bd046f9dcc012868ef64dd1c324cddc7270c94",
   "pages": 50,
   "failed": [],
   "files": [
@@ -270,7 +270,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/configuration.md",
       "converted_from_html": false,
-      "sha256": "210fee10be252bbfe5e350ae49c71503a3cfc707c523b9ba809aad641612b727"
+      "sha256": "abcaa677cc71874987ac81ec9cbe7a77a9f72e420b0d0517e0d8fd3d6615ada2"
     },
     {
       "path": "configure-fx/context-limits.md",

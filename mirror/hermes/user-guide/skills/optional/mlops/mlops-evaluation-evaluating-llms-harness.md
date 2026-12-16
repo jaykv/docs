@@ -532,5 +532,3 @@ code execution.
 - Leaderboard: <https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard> (uses this harness)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md)
-
-Last updated on

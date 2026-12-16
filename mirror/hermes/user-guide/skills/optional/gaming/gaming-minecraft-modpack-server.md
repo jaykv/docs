@@ -226,5 +226,3 @@ Add hourly cron:
 - Test connection: player adds server IP in Multiplayer
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md)
-
-Last updated on

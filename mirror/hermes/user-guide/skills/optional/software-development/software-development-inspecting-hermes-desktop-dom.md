@@ -173,5 +173,3 @@ also want the perf harness.
   `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
-
-Last updated on

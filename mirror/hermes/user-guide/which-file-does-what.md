@@ -57,5 +57,3 @@ If the agent saved your name to memory, the save worked — check with the `memo
 - [Context Files](/docs/user-guide/features/context-files) — AGENTS.md, `.hermes.md`, progressive discovery, security scanning
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/which-file-does-what.md)
-
-Last updated on

@@ -494,5 +494,3 @@ class CustomRewardModel:
 - **Examples**: See `examples/` directory for 14+ worked examples
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md)
-
-Last updated on

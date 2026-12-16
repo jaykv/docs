@@ -305,5 +305,3 @@ tests exist, tests pass, no regressions.
 - **Auto-fix introduces new issues** — counts as a new failure, cycle continues
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
-
-Last updated on

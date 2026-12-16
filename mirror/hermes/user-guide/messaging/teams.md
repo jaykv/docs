@@ -295,5 +295,3 @@ Make sure the public HTTPS endpoint is reachable from the internet and uses a va
 - [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
-
-Last updated on

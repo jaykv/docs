@@ -290,5 +290,3 @@ publication, OFAC public data). However:
   ethical implications. The skill produces evidence chains, not accusations.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
-
-Last updated on

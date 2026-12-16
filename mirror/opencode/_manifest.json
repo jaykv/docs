@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-15T15:32:54+00:00",
-  "content_hash": "59f5e8997165cb6825e6e6a42c3bf814a800415667534ae184c3649ff7711596",
+  "updated": "2026-12-16T19:27:41+00:00",
+  "content_hash": "7252ff1b30994bd2b7a938e1f2e6b0a7575e8cb6df78e2fea583cdee1a5da16a",
   "pages": 83,
   "failed": [],
   "files": [
@@ -50,7 +50,7 @@
       ],
       "source": "https://opencode.ai/docs/enterprise.md",
       "converted_from_html": false,
-      "sha256": "3e4b616b50c94d30de92644f59a13d8963fa6bfba80d3411f1d4ffbefee2f709"
+      "sha256": "249d5b77cd2990d80d5686681b78b082c937716a2e3e6c7b0c7985f34ff7a841"
     },
     {
       "path": "troubleshooting.md",
@@ -145,7 +145,7 @@
       ],
       "source": "https://opencode.ai/docs/providers.md",
       "converted_from_html": false,
-      "sha256": "2ad163aa636588b08a256f23187e2071cc0477020146d4f7274036d384c1cab3"
+      "sha256": "bf40f05c5d293add33876abcd95c5b2486aeab4e9ba07f84006b7311f6f355fc"
     },
     {
       "path": "websearch.md",
@@ -253,7 +253,7 @@
       ],
       "source": "https://opencode.ai/docs/mcp-servers.md",
       "converted_from_html": false,
-      "sha256": "c72e6c8b8cee89d7014f5f16581b0ddb8060527f4eeb3df692e7b67b328a43e9"
+      "sha256": "f781366c9b7b5b44e7cd9c9bd47cab28bc579ab00dbeeffaa169eb9126a1d7dd"
     },
     {
       "path": "permissions.md",
@@ -323,7 +323,7 @@
       ],
       "source": "https://opencode.ai/docs/cli/tui.md",
       "converted_from_html": false,
-      "sha256": "6f0ceaf26c03f6312c2ff58a00b044ea330e48e1dcb0b620df5ccd5b659eaeb2"
+      "sha256": "44d7ad5f99a6246d612280154d485e3bea3e19791b79febfa9062060c64c50a9"
     },
     {
       "path": "cli/config.md",
@@ -334,7 +334,7 @@
       ],
       "source": "https://opencode.ai/docs/cli/config.md",
       "converted_from_html": false,
-      "sha256": "a6d520b2b77d808cbbbb7231d02cba0a2748b669b28b5ce4b8288cb0c8ef171f"
+      "sha256": "82755a0977fd8815cc41d78fbcba4b2dad19028aaf540ad399344d35ffdf9d3a"
     },
     {
       "path": "cli/web.md",
@@ -356,7 +356,7 @@
       ],
       "source": "https://opencode.ai/docs/cli/providers.md",
       "converted_from_html": false,
-      "sha256": "6b380647483c06d25eaae8bf163a50d392bd14cb4a8aca043a70586577afc40b"
+      "sha256": "efeb4519c214cde6e8c8cdd1b189077b8f1e096262836cbe3c2d2db0862dc712"
     },
     {
       "path": "cli/commands.md",
@@ -627,7 +627,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "b96bb3e939b12180fc353086132eb68dd58f3dc4c28cf23589f27743fe98c6d3"
+      "sha256": "824b750c73247836b73b58282fe18951985deaf6ccc9d3b09c310bddc0d2e462"
     },
     {
       "path": "console.md",
@@ -649,7 +649,7 @@
       ],
       "source": "https://opencode.ai/docs/console/models.md",
       "converted_from_html": false,
-      "sha256": "19d443af7972a2cfec960da9eb9a40ba00d658a7a1d69d3574c2b8b809229207"
+      "sha256": "f88346981b4ce08b5676e0ee8309136b5ebad0efc57ac291592517ae4ea6233a"
     },
     {
       "path": "console/providers.md",
@@ -682,7 +682,7 @@
       ],
       "source": "https://opencode.ai/docs/console/go.md",
       "converted_from_html": false,
-      "sha256": "039d9b56d3bc84460cef60a56ba5cf37fe62056fc1a84b59446c47736e3bdfe3"
+      "sha256": "490329b264f6982ffb097c86968704d13ec07a7c61d5cfa110d4e0bb26cca4c6"
     },
     {
       "path": "console/workspaces.md",
@@ -778,7 +778,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api/models.md",
       "converted_from_html": false,
-      "sha256": "9b4a65e9488ae611e10160657020a8aee7d6aedcae5998f13828172f40ea36d5"
+      "sha256": "cf6e0f5642ae17e45dfa14071dff2844060a9e8c2c59303ad1c6cda93327ba85"
     },
     {
       "path": "console/api/inference.md",
@@ -790,7 +790,7 @@
       ],
       "source": "https://opencode.ai/docs/console/api/inference.md",
       "converted_from_html": false,
-      "sha256": "5aa4c8fb63eb141d746b2510c94c444b313fb381c7de56319385407af39a5487"
+      "sha256": "af0b7fa566d5ffe89a27e1ec4676b841ed4c27d826ac735a98c9f77af009ad11"
     },
     {
       "path": "console/api/responses-websocket.md",

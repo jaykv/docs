@@ -117,5 +117,3 @@ Use one object, an array of objects, or `{ "listings": [...] }` for a comparison
   readable Markdown fallback with the same facts and links.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
-
-Last updated on

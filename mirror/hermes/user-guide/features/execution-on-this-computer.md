@@ -131,5 +131,3 @@ the legacy sidecar; it uses the same routes and tools, with the requests sent th
 server-request registry (`tui_gateway/user_device_sidecar.py`).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/execution-on-this-computer.md)
-
-Last updated on

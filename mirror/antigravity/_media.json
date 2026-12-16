@@ -1455,6 +1455,27 @@
    "sha": "1c130c98de4ab9a737040e03f0a424c31541c911d62baaf69c2c1efbeea8697e",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/workspace-trust/project-settings-trust.png": {
+   "file": "_media/03f96f8749cc1fbdacd1.png",
+   "bytes": 14657,
+   "type": "image/png",
+   "sha": "d64cc1bb55344626ccf87559af37931c02eddfe5c3e403954fbb4a0fd97aaf51",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/workspace-trust/restricted-mode-banner.png": {
+   "file": "_media/b5284e007768c18f7334.png",
+   "bytes": 18607,
+   "type": "image/png",
+   "sha": "f27661fa756f54cecf0fc4ab4030d8b51b91cc217d08f7942d8aa020dcae2f46",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/workspace-trust/trust-dialog.png": {
+   "file": "_media/983ceeda1c7cf96dc407.png",
+   "bytes": 28613,
+   "type": "image/png",
+   "sha": "b8f2398a28b52928ee921bba7542b55a4877e206bfec64e8d06cb6f02f13e930",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/icons/models/claude.svg": {
    "file": "_media/99ac42db0d87d6980fc2.svg",
    "bytes": 1141,

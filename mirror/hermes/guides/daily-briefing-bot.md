@@ -252,7 +252,7 @@ Or ask conversationally:
 Remove my morning briefing cron job.
 ```
 
-Hermes will use `cronjob(action="list")` to find it and `cronjob(action="remove")` to delete it.
+Hermes will use `cronjob_manage(action="list")` to find it and `cronjob_manage(action="remove")` to delete it.
 
 ### Check Gateway Status
 
@@ -287,5 +287,3 @@ You've built a working daily briefing bot. Here are some directions to explore n
 > The briefing bot pattern works for anything: competitor monitoring, GitHub repo summaries, weather forecasts, portfolio tracking, server health checks, or even a daily joke. If you can describe it in a prompt, you can schedule it.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/daily-briefing-bot.md)
-
-Last updated on

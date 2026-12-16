@@ -977,5 +977,3 @@ The source CI call does not inherit deployment secrets. Configure the existing
 release-signing and container-publish environments before running this pipeline.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/stable-releases.md)
-
-Last updated on

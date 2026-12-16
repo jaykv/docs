@@ -204,5 +204,3 @@ your parameter, and `agent.subagents.spawn.delegate_task(...)` hands each child 
 `tests/tools/test_delegation_backends.py` in the Hermes repo is a complete example.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/delegation-provider-plugin.md)
-
-Last updated on

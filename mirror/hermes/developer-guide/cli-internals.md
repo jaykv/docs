@@ -237,5 +237,3 @@ Agent-safe coding rules are in the root `AGENTS.md`; multiplex secret-scope rule
 `gateway/AGENTS.md`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cli-internals.md)
-
-Last updated on

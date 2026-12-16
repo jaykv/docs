@@ -227,5 +227,3 @@ protocol level (Anthropic Messages API, for example) would need a
 transformation layer, which is out of scope for the current shape.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
-
-Last updated on

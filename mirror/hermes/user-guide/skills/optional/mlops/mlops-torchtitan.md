@@ -414,5 +414,3 @@ Create seed checkpoint first (see Workflow 4, Step 1).
 - PyTorch Forum: <https://discuss.pytorch.org/c/distributed/torchtitan/44>
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md)
-
-Last updated on

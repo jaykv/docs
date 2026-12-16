@@ -33,7 +33,7 @@ Hermes Agent includes a rich set of capabilities that extend far beyond basic ch
 - **[Wake Word](/docs/user-guide/features/wake-word)** — Hands-free "Hey Hermes" trigger for the CLI, TUI, and desktop app. An on-device hotword listener starts a voice session when you speak the wake phrase.
 - **[Browser Automation](/docs/user-guide/features/browser)** — Full browser automation with multiple backends: Browserbase cloud, Browser Use cloud, local Chrome/Brave/Chromium/Edge via CDP, or local Chromium. Navigate websites, fill forms, and extract information.
 - **[Vision & Image Paste](/docs/user-guide/features/vision)** — Multimodal vision support. Paste images from your clipboard into the CLI and ask the agent to analyze, describe, or work with them using any vision-capable model.
-- **[Image Generation](/docs/user-guide/features/image-generation)** — Generate images from text prompts using FAL.ai. Eleven models supported (FLUX 2 Klein/Pro, GPT-Image 1.5/2, Nano Banana Pro, Ideogram V3, Recraft V4 Pro, Qwen, Z-Image Turbo, Krea V2 Medium/Large); pick one via `hermes tools`.
+- **[Image Generation](/docs/user-guide/features/image-generation)** — Generate images from text prompts using FAL.ai. Supported models include FLUX 2 Klein/Pro, GPT Image 2, Nano Banana Pro, Ideogram V3, Recraft V4 Pro, Qwen, Z-Image Turbo, Krea V2 Medium/Large; pick one via `hermes tools`.
 - **[Voice & TTS](/docs/user-guide/features/tts)** — Text-to-speech output and voice message transcription across all messaging platforms, with ten native provider options: Edge TTS (free), ElevenLabs, OpenAI TTS, MiniMax, Mistral Voxtral, Google Gemini, xAI, NeuTTS, KittenTTS, and Piper — plus custom command providers for any local TTS CLI.
 
 ## Integrations
@@ -55,5 +55,3 @@ Hermes Agent includes a rich set of capabilities that extend far beyond basic ch
 - **[Plugins](/docs/user-guide/features/plugins)** — Add custom tools, hooks, and integrations without modifying core code. Three plugin types: general plugins (tools/hooks), memory providers (cross-session knowledge), and context engines (alternative context management). Managed via the unified `hermes plugins` interactive UI.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/overview.md)
-
-Last updated on

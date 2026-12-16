@@ -53,7 +53,7 @@ The same subscription unlocks the [Tool Gateway](/docs/user-guide/features/tool-
 | Tool | Partner | What it does |
 | --- | --- | --- |
 | **Web search & extract** | Nous-managed | Agent-grade search and full-page extraction. No search API key, no rate limit babysitting. |
-| **Image generation** | FAL | Nine models under one endpoint: FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 1.5, GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image. |
+| **Image generation** | FAL | Models include FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image. |
 | **Text-to-speech** | OpenAI TTS | High-quality TTS without a separate OpenAI key. Enables [voice mode](/docs/user-guide/features/voice-mode) across messaging platforms. |
 | **Cloud browser automation** | Browser Use | Headless cloud Chromium sessions that `browser_exec` drives over CDP. No Browserbase account needed. |
 | **Cloud terminal sandbox** | Modal | Serverless terminal sandboxes for code execution (optional add-on). |
@@ -77,9 +77,9 @@ Nous Research's own **Hermes 4** family (Hermes-4-70B, Hermes-4-405B) is availab
 They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is tuned for chat and reasoning, not the rapid-fire tool-calling loop the agent relies on. Use them for research workflows or via the [subscription proxy](/docs/user-guide/features/subscription-proxy) from other tooling — but for agent work, pick a frontier agentic model from the catalog instead:
 
 ```
-/model anthropic/claude-sonnet-4.6     # best general-purpose agentic model
-/model openai/gpt-5.5-pro              # strong reasoning + tool calling
-/model google/gemini-3-pro-preview     # huge context window
+/model anthropic/claude-sonnet-5.5     # best general-purpose agentic model
+/model openai/gpt-6.2-sol              # strong reasoning + tool calling
+/model google/gemini-3.8-flash         # huge context window
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
@@ -161,9 +161,9 @@ hermes portal open       # open the subscription management page in your browser
 Inside a session:
 
 ```
-/model anthropic/claude-sonnet-4.6
-/model openai/gpt-5.5-pro
-/model google/gemini-3-pro-preview
+/model anthropic/claude-sonnet-5.5
+/model openai/gpt-6.2-sol
+/model google/gemini-3.8-flash
 ```
 
 Or open the picker:
@@ -207,7 +207,7 @@ After `hermes setup --portal`, `~/.hermes/config.yaml` will look like:
 ```
 model:
   provider: nous
-  default: anthropic/claude-sonnet-4.6     # or whatever model you picked
+  default: anthropic/claude-sonnet-5.5     # or whatever model you picked
   base_url: https://inference-api.nousresearch.com/v1
 ```
 
@@ -267,7 +267,7 @@ Your Portal refresh token was invalidated (password change, manual revoke, or se
 The Portal routes each model to a suitable backend — some through OpenRouter, others through proprietary or secondary providers — so most models OpenRouter supports are generally available. If a specific model isn't appearing in `/model`, try the OpenRouter-style slug directly:
 
 ```
-/model anthropic/claude-opus-4.6
+/model anthropic/claude-opus-5.5
 ```
 
 If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.
@@ -286,5 +286,3 @@ Check `hermes portal info` first — if it shows you're using a different provid
 - **[Agents](/docs/user-guide/profiles)** — Multiple Hermes agents sharing one Portal login
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nous-portal.md)
-
-Last updated on

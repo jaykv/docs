@@ -836,5 +836,3 @@ is now an unsupported Hermes Labs plugin. Your config, data directory and keys s
 See the [Developer Guide: Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) for how to create your own.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory-providers.md)
-
-Last updated on

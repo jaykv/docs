@@ -409,5 +409,3 @@ unchanged and the turn completes normally. It can degrade, but it shouldn't be
 able to break a session.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/micro-compaction.md)
-
-Last updated on

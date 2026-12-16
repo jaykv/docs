@@ -233,5 +233,3 @@ are ported from [pixel-art-studio](https://github.com/Synero/pixel-art-studio)
 (MIT). See `ATTRIBUTION.md` in this skill directory for details.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pixel-art.md)
-
-Last updated on

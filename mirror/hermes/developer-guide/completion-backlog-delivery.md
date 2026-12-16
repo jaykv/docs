@@ -49,5 +49,3 @@ results, foreign ownership, and watches/delegations interleaved with completions
 It measures turn admission at the notification boundary, not model token savings.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/completion-backlog-delivery.md)
-
-Last updated on

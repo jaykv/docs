@@ -34,7 +34,10 @@ By default, agents ask before sensitive actions and limit their file access to y
 ### Antigravity App
 
 *   **Interactive approvals**: By default, commands run inside the isolated [Terminal sandbox](/docs/sandbox) without prompting, and agents request your explicit permission before running terminal commands outside it. Under the **Auto** preset, commands outside the sandbox are evaluated automatically so safe, reversible commands proceed while risky or irreversible actions ask for your approval. With the [previous permission settings](/docs/agent-settings#previous-permission-settings), agents ask before running any terminal command.
+    
 *   **Bounded access**: By default, your agent can only read and write within the provided folders of a project. If you broaden your permission settings (for example, by choosing the **Turbo** preset), the agent has read and write access over your full machine.
+    
+*   **Workspace trust**: Unfamiliar local repositories open in Restricted Mode, blocking repository-defined MCP servers, hooks, custom agents, Python workflows, executable plugin components, and workspace environment variables until you explicitly trust every folder in the project.
 
 ### Antigravity CLI
 
@@ -42,7 +45,7 @@ By default, agents ask before sensitive actions and limit their file access to y
 *   **Terminal sandbox**: The [terminal sandbox](/docs/sandbox) is off by default. Turn it on with `enableTerminalSandbox` in `settings.json` or the `--sandbox` flag. `auto` mode turns it on automatically.
 *   **Files outside your workspace**: In `auto` mode (`v1.5.14+`), the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
 
-[Learn more about permissions](/docs/permissions) and [the terminal sandbox](/docs/sandbox).
+[Learn more about permissions](/docs/permissions), [the terminal sandbox](/docs/sandbox), and [workspace trust](/docs/workspace-trust).
 
 ### Orchestrator
 

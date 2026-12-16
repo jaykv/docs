@@ -234,5 +234,3 @@ summary — WCAG findings are the most load-bearing reason to use the CLI.
   the spec itself is Apache-2.0.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
-
-Last updated on

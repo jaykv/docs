@@ -655,6 +655,19 @@ completely bare `hermes sessions prune` keeps the 90-day cutoff. Every
 non-`--yes` run shows the match count plus the oldest and newest matching
 session before asking for confirmation.
 
+Pinned sessions are protected: `prune` skips them unless you pass
+`--include-pinned`, an explicit override that deletes matching pinned sessions
+too. `--include-archived` likewise opts archived sessions in.
+
+`--never-active` selects something different: gateway routing rows that were
+opened and never used (no messages, tokens, tool calls, or title) and are older
+than the age bound (`--older-than`, default 30 days). Ordinary prune only ever
+selects ended sessions, so it never reaches these rows.
+
+```
+hermes sessions prune --never-active --dry-run
+```
+
 Archived sessions are skipped by default; pass `--include-archived` to
 delete them too.
 
@@ -702,6 +715,14 @@ A chat hidden by the `sessions.auto_archive` idle sweep comes back on its own
 once it is live again — when it is resumed, or when new activity compresses it
 into a fresh continuation. A chat you archived yourself (sidebar, API, or
 `hermes sessions archive`) stays archived until you unarchive it.
+
+The idle sweep is off by default. Turn it on with `sessions.auto_archive: true`;
+it then hides (never deletes) sessions with no activity for
+`sessions.auto_archive_days` (default 3). Pinned sessions are exempt.
+
+Subagent runs started by `delegate_task` are left out of session lists by
+default. Set `sessions.show_subagents: true` to list them in the Desktop
+sidebar and dashboard, nested under the session that started them.
 
 ### Session Statistics
 
@@ -1189,7 +1210,7 @@ The SQLite database uses WAL mode for concurrent readers and a single writer, wh
 > platform you'll see only those (e.g. `agent:main:whatsapp:dm:...`).
 >
 > This is **expected** and does **not** mean your CLI sessions are missing.
-> `hermes sessions list`, `/sessions`, and the dashboard all read `state.db`,
+> `hermes sessions list`, `/resume`, and the dashboard all read `state.db`,
 > which holds **every** session (CLI, TUI, and gateway). The `/save` snapshots
 > under `~/.hermes/sessions/saved/*.json` are convenience exports, not the index.
 >
@@ -1344,5 +1365,3 @@ hermes sessions prune --older-than 30 --yes
 > Auto-prune is **off by default**, and Hermes asks you once when the disk holding `state.db` runs low (see [Automatic Cleanup](#automatic-cleanup) above). When on, ended sessions inactive for `sessions.retention_days` (default 90) are removed at startup and active sessions are never touched. Session history powers `session_search` recall across past conversations, so the choice is yours: `/autoprune on|off`, or `sessions.auto_prune` in `config.yaml`. With auto-prune off, `hermes sessions prune` remains available for one-off cleanup (observed failure mode without any pruning: a 384 MB `state.db` with ~1000 sessions slowing down FTS5 inserts and `/resume` listing).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/sessions.mdx)
-
-Last updated on

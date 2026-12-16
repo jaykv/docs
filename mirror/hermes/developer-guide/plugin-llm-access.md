@@ -1072,5 +1072,3 @@ own model call — for any reason, structured or not — `ctx.llm`.
   [Provider Runtime](/docs/developer-guide/provider-runtime).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
-
-Last updated on

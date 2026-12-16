@@ -795,5 +795,3 @@ Override these on your provider class for richer integration:
 See `agent/transcription_provider.py` for the full ABC including docstrings.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tts.md)
-
-Last updated on

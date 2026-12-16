@@ -68,5 +68,3 @@ The adapter automatically spawns `raft agent bridge` as a child process, passing
 | `RAFT_PROFILE` | Raft agent profile slug — auto-enables the adapter when set | *(required)* |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/raft.md)
-
-Last updated on

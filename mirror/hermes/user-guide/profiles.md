@@ -262,12 +262,14 @@ Also note:
 
 ## Running gateways
 
-Each agent runs its own gateway as a separate process with its own bot token:
+One gateway per machine serves every agent. Run it from the default agent; it connects each agent's own bot tokens and keeps each agent's sessions, memory and config separate:
 
 ```
-coder gateway start           # starts coder's gateway
-assistant gateway start       # starts assistant's gateway (separate process)
+hermes gateway start          # the host gateway: serves default, coder, assistant, ...
+hermes gateway status
 ```
+
+A named agent does not get a gateway of its own: `coder gateway start` or `coder gateway install` is refused and points you at the host gateway. If an older install still runs one gateway per agent, fold them onto one with `hermes gateway migrate --multiplex`. See [Running many gateways at once](/docs/user-guide/multi-profile-gateways#no-new-per-profile-gateways) for the details and the remaining exceptions.
 
 ### Different bot tokens
 
@@ -288,11 +290,10 @@ If two agents accidentally use the same bot token, the second gateway will be bl
 ### Persistent services
 
 ```
-coder gateway install         # creates hermes-gateway-coder systemd/launchd service
-assistant gateway install     # creates hermes-gateway-assistant service
+hermes gateway install        # creates the hermes-gateway systemd/launchd service (Scheduled Task on Windows)
 ```
 
-Each agent gets its own service name. They run independently.
+That one service serves every agent. A separate per-agent service (`hermes-gateway-<name>`) is only for a fleet split across UNIX users or a `HERMES_HOME` outside `profiles/`, and needs `--force`: `hermes -p coder gateway install --force`.
 
 > [!NOTE]
 >
@@ -359,11 +360,11 @@ hermes profile show coder     # detailed info for one profile
 hermes profile rename coder dev-bot   # rename (updates alias; removes the old name's gateway service)
 hermes profile migrate-identity coder dev-bot   # retry a rename's identity migration
 hermes profile purge-identity dev-bot   # retry a delete's identity purge
-hermes profile export coder   # pack into coder.tar.gz (shareable; keys stripped)
+hermes profile export coder   # pack into ~/.hermes/profile-exports/coder-<timestamp>.tar.gz (shareable; keys stripped)
 hermes profile import coder.tar.gz   # install an archive as a new profile
 ```
 
-In chat, the same two live as `/export` and `/import` — and in the desktop app as **⌘K → Export agent…** / **Import agent…**. See [Sharing an agent](#sharing-a-profile).
+In chat, the same two live as `/backup export` and `/backup import` — and in the desktop app as **⌘K → Export agent…** / **Import agent…**. See [Sharing an agent](#sharing-a-profile).
 
 ### Naming the default agent
 
@@ -448,7 +449,7 @@ The default agent is simply `~/.hermes` itself. No migration needed — existing
 
 An agent you built on one machine can go to another — your own workstation, a teammate's laptop, or the community. Two paths:
 
-**Send a file.** `/export` packs the agent into one `.tar.gz` — skills, memory, persona, crons, plugins, settings, and (from the desktop) your theme and layout. API keys are stripped. The recipient runs `/import`.
+**Send a file.** `/backup export` packs the agent into one `.tar.gz` — skills, memory, persona, crons, plugins, settings, and (from the desktop) your theme and layout. API keys are stripped. The recipient runs `/backup import`.
 
 Machine-specific PM state is not portable. Export, import, and distribution
 install exclude `installs/`, `tools/`, and `cache/` at an agent's root.
@@ -460,7 +461,7 @@ through [PM](/docs/reference/package-management), rather than copying environmen
 
 ```
 # In chat, run /export, hand over the file, and they run /import on it
-hermes profile export coder
+hermes profile export coder -o ./coder.tar.gz
 hermes profile import ./coder.tar.gz --name coder
 ```
 
@@ -477,5 +478,3 @@ hermes profile update research-bot
 Use an export file for a one-time handoff or a move; use a distribution for an agent you'll keep shipping. See **[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)** for both — the comparison table, authoring, publishing, update semantics, and the security model.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profiles.md)
-
-Last updated on

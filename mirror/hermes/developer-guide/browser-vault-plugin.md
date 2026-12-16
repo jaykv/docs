@@ -144,5 +144,3 @@ and the registration is refused under `plugins.isolation: host`, because the fil
 credential and must stay in the Hermes process.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-vault-plugin.md)
-
-Last updated on

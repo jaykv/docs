@@ -399,5 +399,3 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 - PyTorch docs: <https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html>
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
-
-Last updated on

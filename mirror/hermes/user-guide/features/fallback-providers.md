@@ -46,7 +46,8 @@ fallback:
 | `fallback.min_switch_reset_seconds` | `0` (off) | A rate-limited primary whose declared reset is sooner than this many seconds is not swapped for a fallback; the retry backoff waits out the window instead. |
 
 Gemini fallback entries accept `gemini`, `google`, `google-gemini`, and
-`google-ai-studio`. On Google's native API endpoint, all use the native Gemini
+`google-ai-studio` (provided by the official `google` plugin, which new installs
+get by default; run `hermes plugins install google` if it is missing). On Google's native API endpoint, all use the native Gemini
 client, including its `generationConfig.thinkingConfig` translation. A custom
 OpenAI-compatible base URL continues to use the compatible client instead.
 
@@ -89,7 +90,7 @@ The command exits with status 1 when any entry is not ready, so cron jobs and CI
 | Upstage Solar | `upstage` (alias `solar`) | `UPSTAGE_API_KEY` (optional: `UPSTAGE_BASE_URL`) |
 | StepFun | `stepfun` | `STEPFUN_API_KEY` (optional: `STEPFUN_BASE_URL`) |
 | Ollama Cloud | `ollama-cloud` | `OLLAMA_API_KEY` |
-| Google AI Studio | `gemini` | `GOOGLE_API_KEY` (alias: `GEMINI_API_KEY`) |
+| Google AI Studio (official `google` plugin) | `gemini` | `GOOGLE_API_KEY` (alias: `GEMINI_API_KEY`) |
 | xAI (Grok) | `xai` (alias `grok`) | `XAI_API_KEY` (optional: `XAI_BASE_URL`) |
 | xAI Grok OAuth (SuperGrok) | `xai-oauth` (alias `grok-oauth`) | `hermes model` → xAI Grok OAuth (browser login; SuperGrok subscription) |
 | AWS Bedrock | `bedrock` | Standard boto3 auth (`AWS_REGION` + `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`) |
@@ -188,11 +189,11 @@ fallback_providers:
 ```
 model:
   provider: openrouter
-  default: anthropic/claude-opus-4
+  default: anthropic/claude-opus-5.5
 
 fallback_providers:
   - provider: nous
-    model: nous-hermes-3
+    model: anthropic/claude-sonnet-5.5
 ```
 
 **Local model as fallback for cloud:**
@@ -380,14 +381,14 @@ auxiliary:
     model: glm-4v-flash
     fallback_chain:
       - provider: openrouter
-        model: google/gemini-3-flash-preview
+        model: google/gemini-3.8-flash
       - provider: nous
-        model: anthropic/claude-sonnet-4
+        model: anthropic/claude-sonnet-5.5
 
   compression:
     provider: openrouter
     fallback_chain:
-      - provider: openai
+      - provider: openai-api
         model: gpt-4o-mini
         timeout: 240            # optional — this candidate's own deadline (seconds)
 ```
@@ -480,5 +481,3 @@ To keep fallback for a job, leave it unpinned and choose its model with `cron.mo
 | Cron jobs | Unpinned jobs inherit the configured `fallback_providers` chain; a job with its own `provider` / `model` / `base_url` never falls back to it | Per-job `provider` / `model`, or `cron.model` / `cron.model_provider` |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
-
-Last updated on

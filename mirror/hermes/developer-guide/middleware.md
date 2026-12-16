@@ -271,5 +271,3 @@ and system configuration, or through an explicit `plugins.toml` selected with
   only when a plugin needs to alter or wrap behavior.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/middleware.md)
-
-Last updated on

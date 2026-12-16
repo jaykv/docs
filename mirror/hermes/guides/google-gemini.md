@@ -9,6 +9,16 @@ Hermes Agent lets you run **Gemini models from Google** in two ways:
 
 For enterprise Google Cloud billing using service accounts or Application Default Credentials (ADC), see the [Google Vertex AI guide](/docs/guides/google-vertex).
 
+> [!NOTE]
+>
+> **Provided by the official `google` plugin**
+>
+> Gemini support (the `gemini` and `google-ai-ultra` providers, including the `google`, `google-gemini` and `google-ai-studio` aliases) ships as the official `google` plugin and is updated with plugin releases. New installs get it by default, and existing Gemini users are migrated automatically. If `hermes model` doesn't offer Google, install it with:
+>
+> ```
+> hermes plugins install google
+> ```
+
 ## Choose an Authentication Path
 
 | Feature | Google AI Ultra plan | Gemini API key |
@@ -16,7 +26,7 @@ For enterprise Google Cloud billing using service accounts or Application Defaul
 | **Sign-in / credential** | `Sign in with Google (AI Ultra)` in your system browser | `GOOGLE_API_KEY` or `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey) |
 | **Billing** | Covered by an eligible [Google AI Ultra](https://ai.dev/ultra) subscription (no Google Cloud project needed) | Pay-as-you-go via a billing-enabled Google Cloud project |
 | **Data governance** | [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) — prompts, code context, tool calls, and outputs are logged for model improvement and human review; **not** Zero Data Retention | [Gemini API Paid Services Terms](https://ai.google.dev/gemini-api/terms) when on a billing-enabled project |
-| **Models** | Four release model families (`Gemini 4 Hydrogen`, `Gemini 4 Neon`, `Gemini 4 Carbon`, `Gemini 3.5 Flash-Lite`, `Gemini Flash-Lite (Latest)`) | Full Gemini and Gemma catalog, including long decode |
+| **Models** | Supported release models (`Gemini 4 Hydrogen`, `Gemini 4 Neon`, `Gemini 4 Carbon`, `Gemini 3.5 Flash-Lite`, `Gemini Flash-Lite (Latest)`) | Full Gemini and Gemma catalog, including long decode |
 | **Allowance** | Included monthly allowance pooled across all supported Gemini models in third-party apps (separate from AI Studio and Antigravity), with cached input tokens discounted | Project-level API rate limits |
 | **Session lifetime** | Re-sign in every 7 days | Until rotated or revoked |
 
@@ -159,7 +169,7 @@ Use a **Gemini API key** from Google AI Studio (or a Vertex AI express-mode key)
 
 - **Gemini API key** — create one at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 - **Billing-enabled Google Cloud project** — strongly recommended for agent use. Gemini API free-tier quotas are too small for long-running agent sessions because Hermes makes multiple model calls per user turn.
-- **Hermes installed** — no extra Python package is required for the native Gemini provider.
+- **Hermes installed** with the official `google` plugin (included by default) — no extra Python package is required for the native Gemini provider.
 
 > [!TIP]
 >
@@ -480,5 +490,3 @@ Upgrade Hermes and rerun `hermes model`. The native Gemini adapter sanitizes too
 - [AWS Bedrock](/docs/guides/aws-bedrock) — native cloud-provider integration using AWS credentials
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
-
-Last updated on

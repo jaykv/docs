@@ -411,5 +411,3 @@ exporters and execution middleware; see
 [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/observer-hooks.md)
-
-Last updated on

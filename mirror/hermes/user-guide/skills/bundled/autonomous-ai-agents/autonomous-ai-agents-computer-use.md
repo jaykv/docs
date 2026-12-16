@@ -368,5 +368,3 @@ Those files describe the driver's OWN MCP tools (`get_window_state`,
 calling the Hermes actions from this file — the wrapper does the translation.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
-
-Last updated on

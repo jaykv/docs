@@ -252,5 +252,3 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
-
-Last updated on

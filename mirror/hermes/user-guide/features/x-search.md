@@ -168,5 +168,3 @@ Causes worth checking:
 - [Tools Reference](/docs/reference/tools-reference) — full tool catalog
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/x-search.md)
-
-Last updated on

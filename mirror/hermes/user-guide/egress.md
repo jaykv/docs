@@ -7,5 +7,3 @@ Optional outbound credential-injection firewall for remote terminal sandboxes. T
 - [iron-proxy](/docs/user-guide/egress/iron-proxy) — single-binary TLS-intercepting proxy from [ironsh/iron-proxy](https://github.com/ironsh/iron-proxy), lazy-installed and managed by `hermes egress`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/index.md)
-
-Last updated on

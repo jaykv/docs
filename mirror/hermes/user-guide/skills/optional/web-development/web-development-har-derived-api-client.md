@@ -175,5 +175,3 @@ with `q` and `limit` params and a JSON `pages` response — then replay it with 
 Procedure snippet and confirm matching titles come back over plain HTTP.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
-
-Last updated on

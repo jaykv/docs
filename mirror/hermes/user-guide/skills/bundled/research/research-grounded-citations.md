@@ -306,5 +306,3 @@ exit code is 0 — uncited registered sources usually mean a claim lost its
 attribution during editing.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)
-
-Last updated on

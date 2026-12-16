@@ -142,5 +142,3 @@ account. Never ask for a Reddit password or browser cookies.
 `active_backend: oauth` and `thread …` output shows numeric scores.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
-
-Last updated on

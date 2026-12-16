@@ -254,5 +254,3 @@ declared shared hub, and it replays the real classifier's output through the rea
 workflow files so a set lane always reaches its job. Related: [macOS bundle updates](/docs/developer-guide/macos-bundle-updates).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/source-update-completion.md)
-
-Last updated on

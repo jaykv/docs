@@ -520,5 +520,3 @@ mask_generator = SamAutomaticMaskGenerator(
 - **HuggingFace**: <https://huggingface.co/facebook/sam-vit-huge>
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)
-
-Last updated on

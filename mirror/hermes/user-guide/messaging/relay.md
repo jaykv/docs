@@ -226,5 +226,3 @@ connector for your platform did not advertise that operation in its handshake
 rather than sending an op the connector can't handle.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
-
-Last updated on

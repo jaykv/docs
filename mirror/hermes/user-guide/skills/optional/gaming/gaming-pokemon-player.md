@@ -266,5 +266,3 @@ Then hold B to speed through attack animations and text.
 - The tunnel URL changes each time you restart it
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-pokemon-player.md)
-
-Last updated on

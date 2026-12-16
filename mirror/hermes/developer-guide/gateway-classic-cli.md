@@ -123,5 +123,3 @@ as cwd parity. Both client and daemon use isolated test homes; this option does
 not install a service or alter the selected checkout.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-classic-cli.md)
-
-Last updated on

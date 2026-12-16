@@ -430,5 +430,3 @@ The auth code is single-use and short-lived (typically a few minutes). Send
   token is owned by exactly one user; revoke is scoped to that user.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
-
-Last updated on

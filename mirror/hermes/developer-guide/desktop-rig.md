@@ -125,5 +125,3 @@ homes always point at the fake model. Packaged-build legs (DMG, MSIX, AppImage) 
 use the release smoke jobs for those.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-rig.md)
-
-Last updated on

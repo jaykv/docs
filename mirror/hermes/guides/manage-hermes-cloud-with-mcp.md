@@ -176,5 +176,3 @@ The OAuth browser callback runs on the machine where Hermes is running. On a rem
 - **[OAuth over SSH](/docs/guides/oauth-over-ssh)** — logging in from remote or browser-only environments
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/manage-hermes-cloud-with-mcp.md)
-
-Last updated on

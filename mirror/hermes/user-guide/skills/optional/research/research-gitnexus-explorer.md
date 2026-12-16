@@ -243,5 +243,3 @@ rm -rf .claude/
   repos, start serve once, and the web UI lets you switch between them.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
-
-Last updated on

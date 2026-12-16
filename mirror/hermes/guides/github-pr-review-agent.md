@@ -312,5 +312,3 @@ GitHub allows 5,000 API requests/hour for authenticated users. Each PR review us
 - **[Fallback Providers](/docs/user-guide/features/fallback-providers)** — ensure reviews run even when one provider is down
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/github-pr-review-agent.md)
-
-Last updated on

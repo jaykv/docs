@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-16T04:20:09+00:00",
-  "content_hash": "d1c7af16cac43d6980e0f74c2e38dce822ec260130d5de77a022ffa450d3f21d",
+  "updated": "2026-12-16T19:27:37+00:00",
+  "content_hash": "d6db7177b2e0d7daf9832b65b71be027cb0c7bfe57e61e0a780b9804c3b27cb5",
   "pages": 159,
   "failed": [],
   "files": [
@@ -123,7 +123,7 @@
       ],
       "source": "https://antigravity.google/docs/features.md",
       "converted_from_html": false,
-      "sha256": "70c422f9cf98f61b8b8d452119c52d15741f84c861cc383267ca7b779d99a672"
+      "sha256": "c5ad56791761acd00054c2571da8042a021eaf7a6d1fc04cafb5684cb809ba44"
     },
     {
       "path": "at-mentions.md",
@@ -171,7 +171,7 @@
       ],
       "source": "https://antigravity.google/docs/projects.md",
       "converted_from_html": false,
-      "sha256": "d497796ba7b1c6f5102bcc085a3f5d045ed162984df6ca4fdfb124e84961891b"
+      "sha256": "ae2537ed1ba67d8cd5cc58bea19d0637f5de8ca2eff8426518f5f98f5a8dd115"
     },
     {
       "path": "fork.md",
@@ -291,7 +291,7 @@
       ],
       "source": "https://antigravity.google/docs/customization-discovery.md",
       "converted_from_html": false,
-      "sha256": "265008c2cae3c155aa7dbfb13bc33b698820b7efe7da0af6c070147115e2cb29"
+      "sha256": "53427039aa1474caace66c2803f270156b1548e6b933acdad249d0f72288ce28"
     },
     {
       "path": "mcp.md",
@@ -303,7 +303,7 @@
       ],
       "source": "https://antigravity.google/docs/mcp.md",
       "converted_from_html": false,
-      "sha256": "2bec02ef31b0ccca4210b0a4f718e9e8f79a1b5b6c9c10c270dc31a56b1a0508"
+      "sha256": "47422ca3008ee7ad53d685cd7ba311c2f5ac46fad7f85b3eebda2bbf4e7be18c"
     },
     {
       "path": "mcp-apps.md",
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "82f7d9e1766f7162c5a6b6aa19009fd372e81c14fc656c9b4513b970c589ce17"
+      "sha256": "35a5c457f562164e15f3edbd23cd0435671d7ad16c690072e49f3cb008c42e07"
     },
     {
       "path": "plugins.md",
@@ -387,7 +387,7 @@
       ],
       "source": "https://antigravity.google/docs/hooks.md",
       "converted_from_html": false,
-      "sha256": "70315a7497e909bb4476785c7da0e7230ce6416518c0fbe88b1b3925e0c38c53"
+      "sha256": "1ae4956f83c4461a468c273f97763bc86e8e89cee8bc1209c23219bd84b1a738"
     },
     {
       "path": "sidecars.md",
@@ -411,7 +411,7 @@
       ],
       "source": "https://antigravity.google/docs/permissions.md",
       "converted_from_html": false,
-      "sha256": "47c6b73ab4a8e150ccee7429c9bec1422ec6ea9b89b77bfa3c80373c3cec7aed"
+      "sha256": "5b008015e108722805f7bfb625c498ea0ea2646bb0dd3f4e5febf1d1fd467e78"
     },
     {
       "path": "sandbox.md",
@@ -424,6 +424,18 @@
       "source": "https://antigravity.google/docs/sandbox.md",
       "converted_from_html": false,
       "sha256": "6f20b4f8299522554cf911d427f5677c8085186295e042bf9b1867702fb8270a"
+    },
+    {
+      "path": "workspace-trust.md",
+      "title": "Workspace trust",
+      "url": "https://antigravity.google/docs/workspace-trust/",
+      "section": [
+        "Documentation",
+        "Antigravity App"
+      ],
+      "source": "https://antigravity.google/docs/workspace-trust.md",
+      "converted_from_html": false,
+      "sha256": "95c52952b98254136291e19874ec986606ce2b3f9e34b9613aefd86d41ab190a"
     },
     {
       "path": "review-changes.md",
@@ -1803,7 +1815,7 @@
       ],
       "source": "https://antigravity.google/docs/business/security.md",
       "converted_from_html": false,
-      "sha256": "d1d4df14b3fe7120bb72c63acb7b599865ee96fca9667b3e7431eb7134170745"
+      "sha256": "cfa2193f152f17fbe3064d0ab0c77fdf61a7727fd62c8ef88c6541bd0c2f1337"
     },
     {
       "path": "business/models.md",
@@ -1876,19 +1888,6 @@
       "source": "https://antigravity.google/docs/troubleshooting.md",
       "converted_from_html": false,
       "sha256": "5f41fd1ec4ba3ce35a03929e0002cc8f53d0d95c2b367447627ead6b9a5f8a7f"
-    },
-    {
-      "path": "pay-as-you-go.md",
-      "title": "Pay as you go",
-      "url": "https://antigravity.google/docs/pay-as-you-go/",
-      "section": [
-        "Get started",
-        "Plans and billing"
-      ],
-      "source": "https://antigravity.google/docs/pay-as-you-go/",
-      "converted_from_html": true,
-      "converter": 7,
-      "sha256": "9c2c55b3b761ea05a74d95d9868ba50b2cdcbe8e5fc1adfb4aa5f84abf4cdd7a"
     },
     {
       "path": "agent.md",

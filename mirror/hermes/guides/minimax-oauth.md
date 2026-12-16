@@ -136,10 +136,10 @@ model:
 All of the following resolve to `minimax-oauth`:
 
 ```
-hermes --provider minimax-oauth    # canonical
-hermes --provider minimax-portal   # alias
-hermes --provider minimax-global   # alias
-hermes --provider minimax_oauth    # alias (underscore form)
+hermes chat --provider minimax-oauth    # canonical
+hermes chat --provider minimax-portal   # alias
+hermes chat --provider minimax-global   # alias
+hermes chat --provider minimax_oauth    # alias (underscore form)
 ```
 
 ## Environment Variables
@@ -154,7 +154,7 @@ The `minimax-oauth` provider does **not** use `MINIMAX_API_KEY` or `MINIMAX_BASE
 To use `minimax-oauth` as the active provider, set `model.provider: minimax-oauth` in `config.yaml` (use `hermes setup` for the guided flow), or pass `--provider minimax-oauth` for a single invocation:
 
 ```
-hermes --provider minimax-oauth
+hermes chat --provider minimax-oauth
 ```
 
 ## Models
@@ -228,5 +228,3 @@ hermes auth logout minimax-oauth
 - [hermes doctor](/docs/reference/cli-commands)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/minimax-oauth.md)
-
-Last updated on

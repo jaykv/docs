@@ -190,5 +190,3 @@ image paths. Check `out_dir` and `unavailable` in the JSON result; add
   `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
-
-Last updated on

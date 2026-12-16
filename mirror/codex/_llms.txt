@@ -301,7 +301,7 @@ Use this as a compact map of ChatGPT docs for Codex. Each page has a Markdown tw
 
 ## Sandboxing
 - [Sandbox](https://learn.chatgpt.com/docs/sandboxing.md): How sandboxing works across ChatGPT and Codex clients
-- [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review.md): How Codex reviews approval requests and how to configure the reviewer's policy
+- [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review.md): How Approve for me works, when Codex still asks you, and how to set workspace rules
 
 ## Security
 - [Codex Security](https://learn.chatgpt.com/docs/security.md): Scan code, investigate findings, and review fixes with Codex Security.

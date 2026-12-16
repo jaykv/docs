@@ -109,5 +109,3 @@ truncated or the first paragraph only.
 `discover https://simonwillison.net/` prints an `/atom/` URL.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
-
-Last updated on

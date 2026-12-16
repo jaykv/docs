@@ -377,5 +377,3 @@ Enable with `--contribute` flag. No personal data is collected — only model na
 - **huggingface-tokenizers** — Work with model tokenizers
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)
-
-Last updated on

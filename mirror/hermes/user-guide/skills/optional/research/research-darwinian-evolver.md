@@ -214,5 +214,3 @@ echo "darwinian-evolver: OK"
 - [PromptBreeder](https://arxiv.org/abs/2309.16797)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-darwinian-evolver.md)
-
-Last updated on

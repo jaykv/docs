@@ -349,5 +349,3 @@ platforms:
 - **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/webhook-github-pr-review.md)
-
-Last updated on

@@ -369,5 +369,3 @@ if __name__ == "__main__":
 - **Discord**: <https://discord.gg/modal>
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md)
-
-Last updated on

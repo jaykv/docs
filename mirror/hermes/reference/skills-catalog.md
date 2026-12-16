@@ -112,5 +112,3 @@ If a skill is missing from this list but present in the repo, the catalog is reg
 | [`blocked-page-recovery`](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery) | Use when a fetch fails: 403/429, paywall, WAF, bot wall. | `web/blocked-page-recovery` |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/skills-catalog.md)
-
-Last updated on

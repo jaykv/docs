@@ -382,5 +382,3 @@ Your engine must therefore assume:
 - [Plugins](/docs/user-guide/features/plugins) — general plugin system overview
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
-
-Last updated on

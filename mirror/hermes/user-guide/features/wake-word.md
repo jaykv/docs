@@ -397,5 +397,3 @@ hermes config set wake_word.input_device null
   false triggers, lower if it misses you.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
-
-Last updated on

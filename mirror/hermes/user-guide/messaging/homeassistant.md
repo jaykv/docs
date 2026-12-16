@@ -325,5 +325,3 @@ running Hermes — `curl -H "Authorization: Bearer <token>" <url>/api/` should
 return `{"message": "API running."}`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
-
-Last updated on

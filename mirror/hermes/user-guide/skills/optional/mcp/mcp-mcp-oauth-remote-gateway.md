@@ -373,5 +373,3 @@ tools. Refresh happens automatically before `expires_in` elapses.
 - `mcporter` — the external CLI bridge, for ad-hoc MCP calls outside of Hermes' config.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway.md)
-
-Last updated on

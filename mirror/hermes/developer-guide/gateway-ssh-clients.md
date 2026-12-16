@@ -191,5 +191,3 @@ a client must not log them either.
    connection.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
-
-Last updated on

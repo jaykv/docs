@@ -241,5 +241,3 @@ live Chromium-family browser and run the dialog/frame test cases described
 above.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
-
-Last updated on

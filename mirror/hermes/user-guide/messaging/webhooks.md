@@ -102,7 +102,7 @@ platforms:
             URL: {pull_request.html_url}
             Diff URL: {pull_request.diff_url}
             Action: {action}
-          skills: ["github-code-review"]
+          skills: ["requesting-code-review"]
           deliver: "github_comment"
           deliver_extra:
             repo: "{repository.full_name}"
@@ -731,5 +731,3 @@ platforms:
 | `WEBHOOK_SECRET` | Global HMAC secret (used as fallback when routes don't specify their own) | *(none)* |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
-
-Last updated on

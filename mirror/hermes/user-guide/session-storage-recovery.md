@@ -108,6 +108,15 @@ behind all of this are in the developer guide:
 [State DB recovery](/docs/developer-guide/state-db-recovery) and
 [Session storage](/docs/developer-guide/session-storage).
 
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
+## Recovering readable rows from a damaged database
 
-Last updated on
+An old log handle is not evidence of corruption. Try the steps above first. If the database itself is damaged, stop writers and keep the original database and its sidecars together. Work offline on a preserved copy:
+
+```
+hermes sessions recover --source saved/state.db --inspect-only
+hermes sessions recover --source saved/state.db --output recovered.db
+```
+
+If normal recovery fails, `hermes sessions recover --source saved/state.db --output partial.db --allow-partial` attempts to salvage readable ranges. Use a **new output path**. Check `partial.db.recovery.json` for skipped ranges before relying on the result: a verified output can still be missing data. Recovery does not replace the active database. `--allow-partial` cannot be combined with `--inspect-only`.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)

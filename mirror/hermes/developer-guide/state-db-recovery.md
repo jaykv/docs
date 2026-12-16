@@ -107,5 +107,3 @@ both the live database and the reported backup; never delete canonical rows to
 make a derived-index error disappear.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
-
-Last updated on

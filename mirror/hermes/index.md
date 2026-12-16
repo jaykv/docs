@@ -94,5 +94,3 @@ It's not a coding copilot tethered to an IDE or a chatbot wrapper around a singl
 - [Full documentation](https://hermesagent.com/docs/llms-full.txt) combines the pages into one Markdown file.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/index.mdx)
-
-Last updated on

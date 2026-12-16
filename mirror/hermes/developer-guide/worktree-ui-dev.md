@@ -170,5 +170,3 @@ _hermes_link_deps() {
 - [Environment Variables](/docs/reference/environment-variables) — every `HERMES_*` variable Hermes reads
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/worktree-ui-dev.md)
-
-Last updated on

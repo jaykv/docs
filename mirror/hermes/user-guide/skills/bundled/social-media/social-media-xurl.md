@@ -462,5 +462,3 @@ xurl --app staging /2/users/me             # one-off against staging
 - Hermes adaptation: reformatted for Hermes skill conventions; safety guardrails preserved verbatim.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/social-media/social-media-xurl.md)
-
-Last updated on

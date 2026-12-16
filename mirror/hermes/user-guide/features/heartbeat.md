@@ -32,5 +32,3 @@ A heartbeat saved before the change keeps firing, uncapped, on its old schedule.
 See [Recurring Loops](/docs/user-guide/features/loops) for everything `/loop` does, and [`hermes cron`](/docs/user-guide/features/cron) for durable schedules that run outside a conversation.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/heartbeat.md)
-
-Last updated on

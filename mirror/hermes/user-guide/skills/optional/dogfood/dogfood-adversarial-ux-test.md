@@ -212,5 +212,3 @@ These are starting points — customize for your specific product:
 - One persona, one session, one report
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md)
-
-Last updated on

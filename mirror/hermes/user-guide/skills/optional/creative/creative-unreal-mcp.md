@@ -269,5 +269,3 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
   user told exactly what was created/changed and where
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
-
-Last updated on

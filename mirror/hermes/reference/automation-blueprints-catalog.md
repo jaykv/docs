@@ -45,5 +45,3 @@ with `ctx.register_automation_blueprint()`; see
 [Build a Plugin → Add Automation Blueprints](/docs/developer-guide/plugins#add-automation-blueprints).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/automation-blueprints-catalog.mdx)
-
-Last updated on

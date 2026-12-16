@@ -458,5 +458,3 @@ Use the existing acceptance checks in `tests/install/BUNDLED_UPDATES.md`,
 device acceptance. No build-pass claim follows from this document.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
-
-Last updated on

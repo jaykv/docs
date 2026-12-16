@@ -97,7 +97,7 @@ Restart fx after editing a settings file by hand. The profile also accepts the [
 | `providers` | Named [custom model connections](https://fx.sh/docs/configure-fx/custom-model-connections.md). | Object stored only at the top level of the private profile. |
 | `models` | Saved model ID for each provider or connection. | Object keyed by provider, such as `{"gateway": "moonshotai/kimi-k3"}`. |
 | `permission_mode` | How fx handles tool calls that need permission. | `"ask"`, `"auto"`, or `"full-access"`; legacy `"yolo"` is also accepted. Default: `"auto"`. |
-| `experimental.respond_style_short` (dev channel only, ships in v0.0.21) | Ask for shorter replies. fx adds `respond simply` to each of your messages in the model request, including earlier messages and follow-ups you send while fx works. Your saved messages stay unchanged. | Boolean. Default: `false`. |
+| `experimental.respond_style_short` (dev channel only, ships in v0.0.21) | Ask for shorter replies. fx adds `simple` to each of your messages in the model request, including earlier messages and follow-ups you send while fx works. Your saved messages stay unchanged. | Boolean. Default: `false`. |
 | `first_call_tool_choice` | Tool choice for the first model request of each turn; required vision fallback takes precedence. | `"auto"` or `"none"`. Default: `"auto"`. |
 | `review_model` | AI Gateway reviewer used by Auto mode. | An AI Gateway model ID or `"typesafeai/jev"`. See [review models](https://fx.sh/docs/configure-fx/permissions.md#auto-mode). |
 | `fast_mode` | Use faster inference when supported. | Boolean. Default: `false`. |

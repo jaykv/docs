@@ -214,5 +214,3 @@ Selecting a local model as your main model uses the standard
   adapters and speculative-decoding companions.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/local-models.md)
-
-Last updated on

@@ -52,3 +52,5 @@ Within the boundaries set by your administrator, developers can layer local `Den
 [Agent permissions](/docs/permissions)Full syntax and precedence rules for allow, ask, and deny access lists in the App and CLI.
 
 [Terminal sandbox](/docs/sandbox)How OS-level sandboxing isolates shell commands, filesystem paths, and outbound network traffic.
+
+[Workspace trust](/docs/workspace-trust)How Restricted Mode blocks untrusted repository customizations in the Antigravity App while keeping organization-managed customizations active.

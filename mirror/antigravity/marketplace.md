@@ -1760,6 +1760,18 @@ Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser an
 
 [Docs](https://www.testmuai.com/mcp/ "Docs / repository")
 
+### Tiiny Host
+
+Partner
+
+Cloud Hosting & Deployment
+
+Publish files made with Antigravity as live websites on Tiiny Host with a shareable link, and list, update or delete your Tiiny Host sites.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/tiiny-host "Open Tiiny Host in the Antigravity App")
+
+[Docs](https://tiiny.host/ "Docs / repository")
+
 ### Tolstoy
 
 Partner

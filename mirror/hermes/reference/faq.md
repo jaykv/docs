@@ -859,7 +859,7 @@ After changing this, **restart the gateway** (`hermes gateway restart` or kill a
 
 ```
 # On the source machine
-hermes profile export work ./work-backup.tar.gz
+hermes profile export work -o ./work-backup.tar.gz
 
 # Copy the file to the target machine, then:
 hermes profile import ./work-backup.tar.gz work
@@ -964,5 +964,3 @@ If your issue isn't covered here:
 3. **File a bug report:** Include your OS, Python version (`python3 --version`), Hermes version (`hermes --version`), and the full error message
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
-
-Last updated on

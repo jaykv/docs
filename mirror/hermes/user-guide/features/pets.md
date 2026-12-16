@@ -232,5 +232,3 @@ Common gotchas:
   `references/petdex.md`).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/pets.md)
-
-Last updated on

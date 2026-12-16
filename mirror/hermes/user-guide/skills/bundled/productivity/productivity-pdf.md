@@ -177,5 +177,3 @@ python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments di
 - For anything visual (watermarks, flattened forms), render and inspect with `vision_analyze`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)
-
-Last updated on

@@ -192,5 +192,3 @@ All commands return JSON. Key fields per service:
 | `ModuleNotFoundError` | Run setup script with `--install-deps` |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/google-workspace.md)
-
-Last updated on

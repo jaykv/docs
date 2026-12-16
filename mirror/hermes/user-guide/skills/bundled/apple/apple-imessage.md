@@ -114,5 +114,3 @@ imsg send --to "+1555123456" --text "I'll be late"
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-imessage.md)
-
-Last updated on

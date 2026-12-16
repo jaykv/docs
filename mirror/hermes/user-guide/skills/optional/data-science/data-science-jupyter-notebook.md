@@ -190,5 +190,3 @@ operations, pass `--timeout 120`. Use generous timeouts (60+) for initial
 setup or heavy computation.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/data-science/data-science-jupyter-notebook.md)
-
-Last updated on

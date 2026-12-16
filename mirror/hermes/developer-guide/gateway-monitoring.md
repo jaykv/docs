@@ -310,8 +310,8 @@ test so the contract is asserted, not frozen as a count.
 
 ### Adding a content-free attribute to an existing event/span
 
-Add the key to the emitter's per-kind `keep_by_kind` allowlist in
-`agent/monitoring/otlp_exporter.py::_span_attrs` (unlisted keys are dropped), run
+Add the key to the per-kind `_KEEP_BY_KIND` allowlist in
+`agent/monitoring/otlp_exporter.py` (applied by `_span_attrs`; unlisted keys are dropped), run
 it through redaction if it is ever string-shaped, and — as with metrics — if the
 deployment's collector has a span-attribute `keep_keys(...)` allowlist, add the
 attribute there too or it is stripped in transit.
@@ -427,5 +427,3 @@ without touching any content-bearing signal. The telemetry surface may be
 reorganized as that lands.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-monitoring.md)
-
-Last updated on

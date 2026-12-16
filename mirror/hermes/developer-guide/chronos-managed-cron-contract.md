@@ -277,5 +277,3 @@ per-job NAS-minted cron-key can replace the NAS-JWT verifier with **no change to
 the webhook handler**. NAS-mediated (this contract) is the default.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
-
-Last updated on

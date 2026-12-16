@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-16T04:21:41.075Z",
- "pages_key": "383dc0fc43484c5e",
+ "scraped": "2026-12-16T19:30:17.268Z",
+ "pages_key": "20b84a1ae03e55b1",
  "tabs": [
   {
    "title": "Get started",
@@ -294,6 +294,10 @@
       {
        "title": "Terminal sandbox",
        "href": "https://antigravity.google/docs/sandbox/"
+      },
+      {
+       "title": "Workspace trust",
+       "href": "https://antigravity.google/docs/workspace-trust/"
       },
       {
        "title": "Settings",
