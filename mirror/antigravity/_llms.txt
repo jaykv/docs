@@ -32,7 +32,7 @@
 
 ## Use cases
 
-- [Enterprise](https://antigravity.google/use-cases/enterprise/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
+- [Enterprise](https://antigravity.google/business/): Tailored for corporate teams, secure permissions, and cloud-scale collaboration.
 - [Frontend](https://antigravity.google/use-cases/frontend/): Browser-in-the-loop verification, UI screenshotting, and visual feedback loops.
 - [Fullstack](https://antigravity.google/use-cases/fullstack/): Grounding development in verifiable artifacts, tasks, and editor handoffs.
 - [Science](https://antigravity.google/use-cases/science/): Specialized workflows integrated with major scientific databases and frontier models like AlphaGenome.
@@ -209,20 +209,24 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Firebase Studio migration](https://antigravity.google/docs/firebase-studio-migration/): Antigravity is Google's next-generation, agent-first platform. It's designed to be the primary home for high-velocity, autonomous development workflows.
 - [Workflows to skills migration](https://antigravity.google/docs/migration/workflows-to-skills/): Learn how to migrate your legacy Antigravity workflows to modern, standard Agent skills.
 
-### Enterprise
-- [Enterprise](https://antigravity.google/docs/enterprise/): Card, CardGrid, LinkCard, Steps, Tabs, TabItem, } from '@astrojs/starlight/components';
-
-### Workspace
-- [Google Workspace accounts](https://antigravity.google/docs/workspace/): Options for using Google Antigravity with a Google Workspace work or school account, including a personal Google Account, your own Google Cloud project, or Gemini Enterprise.
-
-### Pay as you go
-- [Pay as you go](https://antigravity.google/docs/pay-as-you-go/): Use Google Antigravity with your own Google Cloud project and pay per token through Gemini Enterprise Agent Platform, without a Gemini Enterprise license.
+### Business
+- [Business overview](https://antigravity.google/docs/business/): Deploy Google Antigravity across your team or organization using Gemini Team plans, Pay as you go with prepaid credits, Gemini Enterprise, or Google Cloud API keys.
+- [Gemini API](https://antigravity.google/docs/gemini-api/): Use Google Antigravity on a $0-seat-fee token billing basis through the Gemini Platform API (Google Cloud project or Cloud API key) or a personal Gemini API key (Google AI Studio).
+- [Google Workspace accounts](https://antigravity.google/docs/workspace/): Use Antigravity with Google Workspace @yourcompany.com accounts via pay-as-you-go prepaid credits in the Gemini Admin Console or Gemini Team plans.
+- [Gemini Team plans](https://antigravity.google/docs/teams/): Set up Gemini Team plans (Team Standard and Team Premium) for up to 200 seats in the Gemini Admin Console with no Google Cloud project required.
+- [Gemini Enterprise plans](https://antigravity.google/docs/enterprise/): Deploy Google Antigravity with Gemini Enterprise Standard, Plus, or Pay-as-you-go licenses—either in the Gemini Admin Console (no GCP setup) or in the Google Cloud console for full Cloud governance.
+- [Gemini admin console](https://antigravity.google/docs/business/gemini-admin-console/): Configure Antigravity permission presets, browser and MCP policies, Remote Control, Hosted remote agents, allowed models, and prepaid credits in the Gemini Admin Console.
+- [Enterprise authentication](https://antigravity.google/docs/business/authentication/): Authenticate Google Antigravity with Google Cloud SSO, Bring Your Own Identity (BYOID) via Workforce Identity Federation, Application Default Credentials (ADC), or API keys.
+- [Google Cloud console](https://antigravity.google/docs/business/security/): Configure Gemini Enterprise AI developer tools policies, human-in-the-loop permissions, MCP allowlists, audit logging, and VPC Service Controls for Google Antigravity.
+- [Models and hybrid execution](https://antigravity.google/docs/business/models/): Compare supported first-party Gemini models (including Gemini Enterprise–only models), administrator-enabled Anthropic Claude models, thinking levels, and hybrid execution across business and enterprise plans.
+- [Networking and endpoints](https://antigravity.google/docs/business/networking/): Configure regional deployment endpoints (global, us, eu), firewall and mTLS allowlists, and Private Service Connect (PSC) for Google Antigravity.
+- [Business troubleshooting](https://antigravity.google/docs/business/troubleshooting/): Resolve sign-in issues, missing plans or licenses, prepaid credit and billing alerts, IAM errors, regional PSC TLS mismatches, and collect support diagnostic logs.
 
 ### Plans
-- [Plans](https://antigravity.google/docs/plans/): Google Antigravity is available to individual accounts under terms derived from Google's Terms of Service, and to teams under Google Cloud terms in Gemini…
+- [Plans](https://antigravity.google/docs/plans/): Google Antigravity is available to individual accounts under terms derived from Google's Terms of Service.
 
 ### FAQ
-- [FAQ](https://antigravity.google/docs/faq/): Personal Google Accounts (such as @gmail.com addresses) can use Google Antigravity on any plan, including the free tier.
+- [FAQ](https://antigravity.google/docs/faq/): Personal Google Accounts (such as @gmail.com addresses) can use Google Antigravity on any individual plan, including the free tier (business plans such as…
 
 ### Troubleshooting
 - [App troubleshooting](https://antigravity.google/docs/troubleshooting/): Fix common Antigravity App startup, update, sign-in, proxy, and chat errors.

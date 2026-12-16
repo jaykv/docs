@@ -792,6 +792,18 @@ General guidance for licensed professionals facing licensing-board complaints, i
 
 [Docs](https://boardwise.online/mcp "Docs / repository")
 
+### Braintrust
+
+Partner
+
+Developer Tools
+
+Explore Braintrust traces, investigate agent failures, manage prompts and datasets, and run evaluations from your Antigravity workspace.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/braintrust "Open Braintrust in the Antigravity App")
+
+[Docs](https://docs.braintrust.dev/integrations/developer-tools/mcp "Docs / repository")
+
 ### Browserbase
 
 Partner
@@ -984,6 +996,18 @@ Research U.S. case law, statutes, regulations, and court rules. Find authorities
 
 [Docs](https://descrybe.com/user-guide/open-connector "Docs / repository")
 
+### Designkit
+
+Partner
+
+Design, Creative & Media
+
+Create product images, marketing visuals, videos and presentations with Designkit. Revise existing designs and export presentation files.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/designkit "Open Designkit in the Antigravity App")
+
+[Docs](https://www.designkit.com/ "Docs / repository")
+
 ### DirectCase Legal Search
 
 Partner
@@ -1101,6 +1125,18 @@ The AI notepad for meetings. Connect to your meeting history and use your conver
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/granola "Open Granola in the Antigravity App")
 
 [Docs](https://granola.ai/ "Docs / repository")
+
+### Graphify
+
+Partner
+
+Developer Tools
+
+Shared codebase context for Antigravity: search indexed code, trace callers and dependencies, check change impact, and recall team Memory.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/graphify "Open Graphify in the Antigravity App")
+
+[Docs](https://graphify.com/ "Docs / repository")
 
 ### Harness
 

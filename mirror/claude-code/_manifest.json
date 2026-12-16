@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://code.claude.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-15T15:32:43+00:00",
-  "content_hash": "30cf577b113cc724e0cf73b24674889f8c23ebe25d848ff1ecc2adee94380172",
-  "pages": 228,
+  "updated": "2026-12-16T04:20:01+00:00",
+  "content_hash": "1c1a60e82f717df040f93017e60e52dec4eedc60df17628c53ceff63a87dac3f",
+  "pages": 231,
   "failed": [],
   "files": [
     {
@@ -45,7 +45,7 @@
       ],
       "source": "https://code.claude.com/docs/en/changelog.md",
       "converted_from_html": false,
-      "sha256": "234077cc57d7833e044af413985c555c4e4b0e44d61b84094567973bcc1a23f4"
+      "sha256": "a993d9537275921bdd820d99d030d58ef88e633d37c3fb04d32cf55973db59e8"
     },
     {
       "path": "how-claude-code-works.md",
@@ -58,7 +58,7 @@
       ],
       "source": "https://code.claude.com/docs/en/how-claude-code-works.md",
       "converted_from_html": false,
-      "sha256": "ef20b16d842c0538b094e9b22ac115620a306d2c57983f98940e03f3c8c1832f"
+      "sha256": "ec905916cdd453954371c69848e9eec00559c21654516caddc343cd1904a20de"
     },
     {
       "path": "features-overview.md",
@@ -110,7 +110,7 @@
       ],
       "source": "https://code.claude.com/docs/en/prompt-caching.md",
       "converted_from_html": false,
-      "sha256": "766ac10e2232f5fa8bd0d073526f0371c40e17f23de971a5f926ae76d1b68a43"
+      "sha256": "187e7117f897c76f1645a689d6844f4da41254161eaa6307ef03a09ba413f826"
     },
     {
       "path": "memory.md",
@@ -123,7 +123,7 @@
       ],
       "source": "https://code.claude.com/docs/en/memory.md",
       "converted_from_html": false,
-      "sha256": "1457d50e5c2a85947fc1ec90610b2c807e4383f1cd953685959a32e567f0925a"
+      "sha256": "534a15134f7d9c40be25a275b21d490cdd29243e6e2dd2752ac509d5ee5477d3"
     },
     {
       "path": "sessions.md",
@@ -149,7 +149,7 @@
       ],
       "source": "https://code.claude.com/docs/en/common-workflows.md",
       "converted_from_html": false,
-      "sha256": "413827305b202d1fc2bc3d72000cef8a3801e482a917eae984129996bc11a46d"
+      "sha256": "0f433051c6fa49c4edc111f21c647c66cdbfcc9d30385cdfc9707604cfcf31b3"
     },
     {
       "path": "prompt-library.md",
@@ -188,7 +188,7 @@
       ],
       "source": "https://code.claude.com/docs/en/platforms.md",
       "converted_from_html": false,
-      "sha256": "95451c26edb9b081753c894015ae89b0a8f0b0eb28fd2fd39d3a3820cd2fd9ba"
+      "sha256": "7863734d77416d517c240851b82854c688d4e70fbe6c86a4b44b2bb7513c6a57"
     },
     {
       "path": "remote-control.md",
@@ -201,7 +201,7 @@
       ],
       "source": "https://code.claude.com/docs/en/remote-control.md",
       "converted_from_html": false,
-      "sha256": "65f4f82601a013e83dd37b9550ee2d081b2009f11d905188a3966699de319670"
+      "sha256": "6c3dc64acf12ce0af0bf8cf065ac9a4818124a3300334d701312d8f7351f8945"
     },
     {
       "path": "claude-projects.md",
@@ -240,7 +240,7 @@
       ],
       "source": "https://code.claude.com/docs/en/chrome.md",
       "converted_from_html": false,
-      "sha256": "b520ac77af55669670be590e1e3fd4d2d87bb17a4a93971ae40eda8ccd2af427"
+      "sha256": "b1d9d7e2a93d88144b59c69dd7401d5188527942f30fbed10cdf7d78aef28800"
     },
     {
       "path": "computer-use.md",
@@ -280,7 +280,7 @@
       "source": "https://code.claude.com/docs/en/claude-tag.md",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e0f6aaad189b7c7b653bf3fc34ba8d2c3e0c3b92e4797f1befc6f2b676727140"
+      "sha256": "548b1b95214a03e715660b85875c6f2fbc1cc0cfc4ef74c00ffa33e30afb3668"
     },
     {
       "path": "web-quickstart.md",
@@ -308,7 +308,7 @@
       ],
       "source": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
       "converted_from_html": false,
-      "sha256": "d41bb70bab1cb807e94e056f7464af4af2549c3bbf9ccfd747b8ace7868d3255"
+      "sha256": "0e2c7252717f78533551542407f261ef06401aa792a8c2bcac4ac0510148e4e2"
     },
     {
       "path": "share-sessions.md",
@@ -322,7 +322,7 @@
       ],
       "source": "https://code.claude.com/docs/en/share-sessions.md",
       "converted_from_html": false,
-      "sha256": "08d72087ed0fd8f8c489c29ae8bc933c84726690be56e38beff01f811722a414"
+      "sha256": "05860d773deed3c9423b8b9e202c4d088bea67e1d07abb1060b30ad7fad220e5"
     },
     {
       "path": "routines.md",
@@ -336,7 +336,7 @@
       ],
       "source": "https://code.claude.com/docs/en/routines.md",
       "converted_from_html": false,
-      "sha256": "260430b15f0a3b84861f39e3ee89efb21b3e19e3a5a2591b3d5c1af6baf2b887"
+      "sha256": "4ca1dad241073c13a4fcfa9db0299a42cf9484e56bad3cac8403f6df944f4a65"
     },
     {
       "path": "desktop-quickstart.md",
@@ -350,7 +350,7 @@
       ],
       "source": "https://code.claude.com/docs/en/desktop-quickstart.md",
       "converted_from_html": false,
-      "sha256": "e771040cf1fca3d7119119e9fbad9e1ff5a0e2088387c6f9f464f475596adc72"
+      "sha256": "7fb4b3c380be2cc558559f3760e1149daab68044d028bf2c000409337ebcc01d"
     },
     {
       "path": "desktop.md",
@@ -364,7 +364,49 @@
       ],
       "source": "https://code.claude.com/docs/en/desktop.md",
       "converted_from_html": false,
-      "sha256": "4124e708d6dea2660347f56caad394db14a414702cbdfa9a635c29ce8a86dbf8"
+      "sha256": "c32fbdd5674cb2087e8fd774cb736fed513380907ac97247678a7c026e5fd27f"
+    },
+    {
+      "path": "desktop-ssh.md",
+      "title": "SSH sessions in Claude Desktop",
+      "url": "https://code.claude.com/docs/en/desktop-ssh.md",
+      "section": [
+        "Getting started",
+        "Overview",
+        "Platforms and integrations",
+        "Claude Code on desktop"
+      ],
+      "source": "https://code.claude.com/docs/en/desktop-ssh.md",
+      "converted_from_html": false,
+      "sha256": "fa7be65ef058f4f8629e565ce6be41301a8af2f6cab3f41d1caf89af03df3e5b"
+    },
+    {
+      "path": "desktop-ssh-troubleshooting.md",
+      "title": "Troubleshoot SSH sessions in Claude Desktop",
+      "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md",
+      "section": [
+        "Getting started",
+        "Overview",
+        "Platforms and integrations",
+        "Claude Code on desktop"
+      ],
+      "source": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md",
+      "converted_from_html": false,
+      "sha256": "583bb87ab4e5562c541aa59fbe4d8069ba4463f41ab2eaa7ccbed7de8823608b"
+    },
+    {
+      "path": "desktop-ssh-admin.md",
+      "title": "Manage SSH sessions for your organization",
+      "url": "https://code.claude.com/docs/en/desktop-ssh-admin.md",
+      "section": [
+        "Getting started",
+        "Overview",
+        "Platforms and integrations",
+        "Claude Code on desktop"
+      ],
+      "source": "https://code.claude.com/docs/en/desktop-ssh-admin.md",
+      "converted_from_html": false,
+      "sha256": "bcf4d41201ede28674a64140d05803f5bd2955a494ac066b27aa708715c8ef7d"
     },
     {
       "path": "desktop-linux.md",
@@ -420,7 +462,7 @@
       ],
       "source": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
       "converted_from_html": false,
-      "sha256": "867343c5b9ecfae177218caeeddb000f19ce31699a222f077d87547ea9f91e23"
+      "sha256": "bc74a020dbb0e120d538fc3ea3e4b105a8c2348cf60dbf08f48de174c7a8db80"
     },
     {
       "path": "vs-code.md",
@@ -448,7 +490,7 @@
       ],
       "source": "https://code.claude.com/docs/en/vs-code-guide.md",
       "converted_from_html": false,
-      "sha256": "cdf3d8a3dc4543c34b069421c062d6b709e87026aacae5b42fcab6500443e984"
+      "sha256": "44de43798d776657b23d567bb3bbad0a2a93cdbae88f947fad2084df2f4b0455"
     },
     {
       "path": "vs-code-settings.md",
@@ -462,7 +504,7 @@
       ],
       "source": "https://code.claude.com/docs/en/vs-code-settings.md",
       "converted_from_html": false,
-      "sha256": "fc14df51a2ceec51e0ef4b8745813133607f5d939163fed054bbd196a4caa25c"
+      "sha256": "4b5f8686cf8fd59593b5a676127a95a2ee9250c2f861e5792eb83d39949d271d"
     },
     {
       "path": "vs-code-troubleshooting.md",
@@ -628,7 +670,7 @@
       ],
       "source": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
       "converted_from_html": false,
-      "sha256": "8d2c50037ba63c36852e2a088c93c72298c561bd37e80c1e1ed278f1b7451b47"
+      "sha256": "ac43d21e040fef441d1c72c82763e44ee2d08b0bf6b900c9d9a42a715c5dcf87"
     },
     {
       "path": "pr-steward-security.md",
@@ -796,7 +838,7 @@
       ],
       "source": "https://code.claude.com/docs/en/code-review-local.md",
       "converted_from_html": false,
-      "sha256": "d0ecdf610994c5b95797aa29ce6cc0f9a87a34cc779a19bd9a6f8f7355c0b9eb"
+      "sha256": "ac9c82c28fbb4168a62b2996bb615ed7de4309ac4d55ccc7e53b6ff1caab4fac"
     },
     {
       "path": "eval-builder.md",
@@ -824,7 +866,7 @@
       ],
       "source": "https://code.claude.com/docs/en/ultrareview.md",
       "converted_from_html": false,
-      "sha256": "47e2eb4a028084032664f1fd669bb64af29fffe20c8a1ca060164bddd9daf20b"
+      "sha256": "53690c08a5230f18961ac507d4e6bfad42ce2ffb689985282e6cae920e78cbb4"
     },
     {
       "path": "security-guidance.md",
@@ -838,7 +880,7 @@
       ],
       "source": "https://code.claude.com/docs/en/security-guidance.md",
       "converted_from_html": false,
-      "sha256": "82d2c6bb8c1249a65ff67aa2a6ec8c81f1c54c5419b6a2fbf067348a2226b5da"
+      "sha256": "7599c277a66ffd0b9d744109d0f6be8e0ff368bc2bc7983fe525cf3f4aad916b"
     },
     {
       "path": "claude-security.md",
@@ -880,7 +922,7 @@
       ],
       "source": "https://code.claude.com/docs/en/github-actions-cloud-providers.md",
       "converted_from_html": false,
-      "sha256": "0943d5e812a5af8c6d9726d4e8130dd2ec86d98a7688e9e8bf485c753245b7f0"
+      "sha256": "aa7eb27a16c87683bc4a3b70347bdb997cf59b6da229d2e47d53fdaede1dbfb4"
     },
     {
       "path": "gitlab-ci-cd.md",
@@ -920,7 +962,7 @@
       ],
       "source": "https://code.claude.com/docs/en/sub-agents.md",
       "converted_from_html": false,
-      "sha256": "33791adc95fbcbfc824b62fb75fddf72517ea086cd467dc6fc2b979c98c31fd2"
+      "sha256": "d915459043d8c5889f5ac5163e1962504e1fecb91a5056296a7cf1ea4486dc15"
     },
     {
       "path": "agent-view.md",
@@ -933,7 +975,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-view.md",
       "converted_from_html": false,
-      "sha256": "b6b32a271efd4a0338630e752114b6249c0c0a4eed24fac8c042ff531ea7b1dd"
+      "sha256": "cb3a99112e8bb5dbb256f4a8cdaa9ce8b2c74afd72623c1cf7ee1e68077e3f31"
     },
     {
       "path": "agent-teams.md",
@@ -946,7 +988,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-teams.md",
       "converted_from_html": false,
-      "sha256": "637ae5463d00e4edbff5aac9c06873537c07a463d650938558de0f0993cd8fa2"
+      "sha256": "9f13beae0f6390b664905e3fc551e75836be9991d0e1c03f4e50538fbbb60536"
     },
     {
       "path": "cross-session-messaging.md",
@@ -985,7 +1027,7 @@
       ],
       "source": "https://code.claude.com/docs/en/worktrees.md",
       "converted_from_html": false,
-      "sha256": "ead128bc89f5273eefb4cb39e5582b7c353de5614a2a5bff3cf7c65e16ac5320"
+      "sha256": "f99406627bb0c80d565023293700c37067700238a765a213639d17514b8cd32d"
     },
     {
       "path": "mcp-quickstart.md",
@@ -1011,7 +1053,7 @@
       ],
       "source": "https://code.claude.com/docs/en/mcp.md",
       "converted_from_html": false,
-      "sha256": "1858cebd6f524a00c48290583ef21cb8a56203def7a2f26a8bb2622df2e7b1fa"
+      "sha256": "d0b3cdf449f7c5272b91c4dbdfc33fa85d50fbb7d7b0da3629e181555beeb214"
     },
     {
       "path": "skills.md",
@@ -1024,7 +1066,7 @@
       ],
       "source": "https://code.claude.com/docs/en/skills.md",
       "converted_from_html": false,
-      "sha256": "ff6a17a53790c00533cbe9c810123231e1a4e65e57a62cfa68960f98d9895c85"
+      "sha256": "e7e56ff8b615b83f32d87ddf68ab60f462e88574f3e09c60167c8f0c14dd012d"
     },
     {
       "path": "artifacts.md",
@@ -1037,7 +1079,7 @@
       ],
       "source": "https://code.claude.com/docs/en/artifacts.md",
       "converted_from_html": false,
-      "sha256": "38e0e6ba7e3e79d291071d58ca6af3ebab0b9fc6ee50b8d9ae1a4cd6f5b44c07"
+      "sha256": "03045aacc2f6342fe8aedd9b13d82e4c4d4333a4af43729f22f1616e77c2b560"
     },
     {
       "path": "hooks-guide.md",
@@ -1063,7 +1105,7 @@
       ],
       "source": "https://code.claude.com/docs/en/channels.md",
       "converted_from_html": false,
-      "sha256": "0493f749724f5ebad4219bbe0896f31a97f44a1cf390779d50a15aa5f6f71e3f"
+      "sha256": "8ec22de947c2cf904071e370f671c48c05490a7bc885c5c2ebfe01a99cc170d2"
     },
     {
       "path": "scheduled-tasks.md",
@@ -1102,7 +1144,7 @@
       ],
       "source": "https://code.claude.com/docs/en/headless.md",
       "converted_from_html": false,
-      "sha256": "9641e15dd4458a747e496343d61df6f72480a1909121387e2b64104d3ae6226f"
+      "sha256": "8a58c5eb039bfdd1b054660e656ac2835a6e561ee5ede81a7a605864cba71f8a"
     },
     {
       "path": "deep-links.md",
@@ -1115,7 +1157,7 @@
       ],
       "source": "https://code.claude.com/docs/en/deep-links.md",
       "converted_from_html": false,
-      "sha256": "f4bff996b1d2989a3d28c839d76d520bdb38361719fed711aaf48c9fa5aea95f"
+      "sha256": "801c9cab403bb29b1ce37b257c692cc14867a72be71d27322e1616b080918507"
     },
     {
       "path": "large-codebases.md",
@@ -1141,7 +1183,7 @@
       ],
       "source": "https://code.claude.com/docs/en/troubleshoot-install.md",
       "converted_from_html": false,
-      "sha256": "b110817df7b2b9e89a118464cc6fd35f6e195e439f87e79a54bf8793c145ff17"
+      "sha256": "03a5d0183eea7835fb3e71e6a0096bae577f1ade40630ff54ef82f2a8abd28ff"
     },
     {
       "path": "troubleshooting.md",
@@ -1154,7 +1196,7 @@
       ],
       "source": "https://code.claude.com/docs/en/troubleshooting.md",
       "converted_from_html": false,
-      "sha256": "52e0702f10142c6a44011166ae56ee339a5bd39b2cb0e4e37731809396f114a3"
+      "sha256": "2ffbc60409af52213dedca4dd85ef888abf22a32783e3bbabe147ed1fec64874"
     },
     {
       "path": "debug-your-config.md",
@@ -1180,7 +1222,7 @@
       ],
       "source": "https://code.claude.com/docs/en/errors.md",
       "converted_from_html": false,
-      "sha256": "df083a14b63e65fc3c3400caa18bdb5441f23f49c2030f22bdc0a8662b4150f4"
+      "sha256": "4740ced4e70b1dc652cb5fa5bd4d1c99f8492ee3a9e71c2ea564cc7625bb6edc"
     },
     {
       "path": "plugins/overview.md",
@@ -1232,7 +1274,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/code-intelligence.md",
       "converted_from_html": false,
-      "sha256": "e2bd9992c7f19460b68d70f26cee8a7185582ae97d0c2c2ffc39360f08c65fe3"
+      "sha256": "4d154470695d088211a0cd348da527a0bb14756f58d304717aa99da30e920eee"
     },
     {
       "path": "plugins/security.md",
@@ -1245,7 +1287,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/security.md",
       "converted_from_html": false,
-      "sha256": "a4dbf958b147374c4c573f34a6c0e38665c9a17db5699d5b6bd45e6e16a39841"
+      "sha256": "67dbf147c82244a3edd2609f5b73fa5ca3e8915ac5c7c498123aba75ac092c22"
     },
     {
       "path": "plugins/create.md",
@@ -1349,7 +1391,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/mods/overview.md",
       "converted_from_html": false,
-      "sha256": "3b1c67ddfdb94c64f906d56221222e67ae7ef3f5f109c05ef60d769e0ace3849"
+      "sha256": "d16a3a899ee8c633909d7bb7c83818081b94aa79570b7d5b6822e49f8afaf751"
     },
     {
       "path": "plugins/mods/create.md",
@@ -1485,7 +1527,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/host-marketplace.md",
       "converted_from_html": false,
-      "sha256": "dfcc1205ea6988a6eed65d6c8508378a2661e74f109e7f19b814565db97366c0"
+      "sha256": "8c9b0a5d5440c1a4d26204162cc7abc7135a6908723f22959dd2f58d2e1b9269"
     },
     {
       "path": "plugins/relevance.md",
@@ -1511,7 +1553,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/org.md",
       "converted_from_html": false,
-      "sha256": "3bf94e486452dfd104cb184d3a73fc5f7b3df08566da1b25fb8b40f91ece8db1"
+      "sha256": "8681112c997745d35584d6a39fd9bcf062e45e4e1d84c584b2ccd2f8a6ffc187"
     },
     {
       "path": "plugins/mods/admin.md",
@@ -1576,7 +1618,7 @@
       ],
       "source": "https://code.claude.com/docs/en/plugins/marketplace-reference.md",
       "converted_from_html": false,
-      "sha256": "ad014020c483328158f158bf3f4d6e57437b0eb52621d999e2d39fc8438416f5"
+      "sha256": "8e0ad11b3d287acd0e064d6ea22c9e9022a03abfe90b6342451bef31c387f37d"
     },
     {
       "path": "plugins/cli-reference.md",
@@ -1602,7 +1644,7 @@
       ],
       "source": "https://code.claude.com/docs/en/admin-setup.md",
       "converted_from_html": false,
-      "sha256": "9e3f3d0c4eea363476038873f1b1aaf0e199b3183e6feea8844585bf85140c52"
+      "sha256": "13543ff9bbb30d61f892d4c70f3f741ca55a7b640d8c02b3471c8516f30da518"
     },
     {
       "path": "setup.md",
@@ -1615,7 +1657,7 @@
       ],
       "source": "https://code.claude.com/docs/en/setup.md",
       "converted_from_html": false,
-      "sha256": "f873791dfaa79076641d6ddff7aacc760ece4f95c532aed06ea7ba40985cc71e"
+      "sha256": "b0e0a4643dd706097db89e30f19ca191757a8fbd301542d7cc263bc5a2b0acbb"
     },
     {
       "path": "authentication.md",
@@ -1641,7 +1683,7 @@
       ],
       "source": "https://code.claude.com/docs/en/managed-settings.md",
       "converted_from_html": false,
-      "sha256": "14934ef8d376c8eadd2e1d8b1e159bf3cfdc7f69c3febe0ac90d7317dc658a2b"
+      "sha256": "eb8bf8a20da1eda17e682b8579dcecaf2cce6d83d5d4349652eee3c2a53d6c6f"
     },
     {
       "path": "server-managed-settings.md",
@@ -1719,7 +1761,7 @@
       ],
       "source": "https://code.claude.com/docs/en/feature-availability.md",
       "converted_from_html": false,
-      "sha256": "fea92ef21e92628055e2a50a0ae1c7c710579bcfd8809e62d92a3f3d3817faea"
+      "sha256": "fe5a9b2dbc048ea58c17a7c84defeee8cd222a1e84882660161138da6b9d9db4"
     },
     {
       "path": "amazon-bedrock.md",
@@ -1732,7 +1774,7 @@
       ],
       "source": "https://code.claude.com/docs/en/amazon-bedrock.md",
       "converted_from_html": false,
-      "sha256": "7ab224f2a3990d3c1eeb6818c66cb6fd7304bbdd5752e77730b5feb9a9dea971"
+      "sha256": "bf21050b6e1346d6eba84d66ad92d707bace69a29425b28303eed70a03b96e7f"
     },
     {
       "path": "claude-platform-on-aws.md",
@@ -1771,7 +1813,7 @@
       ],
       "source": "https://code.claude.com/docs/en/google-vertex-ai.md",
       "converted_from_html": false,
-      "sha256": "90d40db14a63ae1654526d404721d00284e8c44c594481dba91cf242c024ed87"
+      "sha256": "a6afeed72fe01ed1000849250861095567a3bcbee0f71349628496d95e7088d7"
     },
     {
       "path": "microsoft-foundry.md",
@@ -1797,7 +1839,7 @@
       ],
       "source": "https://code.claude.com/docs/en/network-config.md",
       "converted_from_html": false,
-      "sha256": "3a7a406a8698e40ecf18e8a5bbc4e26cd536e5c040a8bf1e8b330a48fb1b5e72"
+      "sha256": "1583f0a2061ca5ab28fe6656ab38216688288a7394bff38572010c4f01d0340e"
     },
     {
       "path": "corporate-launcher.md",
@@ -1850,7 +1892,7 @@
       ],
       "source": "https://code.claude.com/docs/en/claude-apps-gateway.md",
       "converted_from_html": false,
-      "sha256": "2119e52a178ec0ce116682a99291bcb7451462e15ff3accd83986cee4d0089cc"
+      "sha256": "584b3124d710fae6a4abdd122cd2a2bbf2182325cc96a592e67a4db057a66b88"
     },
     {
       "path": "claude-apps-gateway-config.md",
@@ -1864,7 +1906,7 @@
       ],
       "source": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
       "converted_from_html": false,
-      "sha256": "c3c7d600807a6e121c5d0b9344acd160a8e682015df3df761cca472942e5723a"
+      "sha256": "c806306b8189ad65bfdcad8f47e65caa8faef4e13bd9515922308fb8801761ea"
     },
     {
       "path": "claude-apps-gateway-spend-limits.md",
@@ -1892,7 +1934,7 @@
       ],
       "source": "https://code.claude.com/docs/en/claude-apps-gateway-deploy.md",
       "converted_from_html": false,
-      "sha256": "ab7f45441e48fea084c44fd9621a20c812f308c1f7586b34ce37b61e615cfc6d"
+      "sha256": "42cb571fb3a77a6412faae17e963012a577989f577391008d3f5bcb0e9dff906"
     },
     {
       "path": "claude-apps-gateway-on-aws.md",
@@ -1948,7 +1990,7 @@
       ],
       "source": "https://code.claude.com/docs/en/llm-gateway-connect.md",
       "converted_from_html": false,
-      "sha256": "d7d9c99688a2e567f01d2c52fa0075dc8d754fa6f92baec03ad84c4fd15ba3eb"
+      "sha256": "18facb2dad88bc0aa72598a76d123f80a69aa96d8e2c935254457b49e71c5382"
     },
     {
       "path": "llm-gateway-rollout.md",
@@ -1976,7 +2018,7 @@
       ],
       "source": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
       "converted_from_html": false,
-      "sha256": "52213c01ac749c6e6ffe96197f3db5e2bc1ce471c0f76f16280a614f27639eea"
+      "sha256": "70c3353a77abbfe8386b9e52d2823d36f95584be66cd2f19798b3d5ce0dfc0f4"
     },
     {
       "path": "monitoring-usage.md",
@@ -1989,7 +2031,7 @@
       ],
       "source": "https://code.claude.com/docs/en/monitoring-usage.md",
       "converted_from_html": false,
-      "sha256": "a73c6e8b6042f94f0ea0abc34ac5a9013a9eb48904bd81e54307a37df8361aaa"
+      "sha256": "ef3c7e4f74b96cbc9db54618545e363e9ca1040342645989206f772f6d4ae5af"
     },
     {
       "path": "costs.md",
@@ -2002,7 +2044,7 @@
       ],
       "source": "https://code.claude.com/docs/en/costs.md",
       "converted_from_html": false,
-      "sha256": "590f44a3fd00188190a62486c535b98f32ab6bb6fdc4c8c12a9fa6ccb225a677"
+      "sha256": "34a62131ac8cfad8b76113026718694caaf059c9366d5f3d7f9ca87dc1073d95"
     },
     {
       "path": "analytics.md",
@@ -2067,7 +2109,7 @@
       ],
       "source": "https://code.claude.com/docs/en/hipaa-setup.md",
       "converted_from_html": false,
-      "sha256": "79ae1e9ad153ca21359906f3ad4b5388ba79de144f00ccb76bb3eead328c8dc5"
+      "sha256": "99b708e5c398ffdc9df8ceb6df48ab0e4690aaf2cc06b96680d5edd9368a7d78"
     },
     {
       "path": "champion-kit.md",
@@ -2080,7 +2122,7 @@
       ],
       "source": "https://code.claude.com/docs/en/champion-kit.md",
       "converted_from_html": false,
-      "sha256": "d9ac9536ab3c57653ea19a898ea0103aa4872c4b7bf50f27a49bb2b8b671e745"
+      "sha256": "808f2a172e5149968cb3a4ed63f4616019317e8e3c68542308d3e77effa85798"
     },
     {
       "path": "settings.md",
@@ -2093,7 +2135,7 @@
       ],
       "source": "https://code.claude.com/docs/en/settings.md",
       "converted_from_html": false,
-      "sha256": "387cf0278f1b1b2787881392bea0ae60f63d051ad3053cf4d882e896eaa63913"
+      "sha256": "63e45fbd2d3980dcdd7f30b601d47ecfd51f4a2af741c6d3a89f265fd9684da6"
     },
     {
       "path": "settings-reference.md",
@@ -2106,7 +2148,7 @@
       ],
       "source": "https://code.claude.com/docs/en/settings-reference.md",
       "converted_from_html": false,
-      "sha256": "9b8ca067f90edb02bdc8b3c12029c8f43121bcebed565b20d27abb9c7e9d4c5b"
+      "sha256": "d5c54d09692bedc96fddbf8c0668de86ba7dee3d9896602fab1de8dd6967065c"
     },
     {
       "path": "settings-example.md",
@@ -2145,7 +2187,7 @@
       ],
       "source": "https://code.claude.com/docs/en/permission-modes.md",
       "converted_from_html": false,
-      "sha256": "f3a0f8e84d479353e544452041fe164bab0e070f429f03c6cebd57d0270e9a32"
+      "sha256": "f96e75129bfa6f2468078de965a9383b5ed16f2a1f24e2902b6c1be6141a2586"
     },
     {
       "path": "auto-mode-classifier-billing.md",
@@ -2171,7 +2213,7 @@
       ],
       "source": "https://code.claude.com/docs/en/sandbox-environments.md",
       "converted_from_html": false,
-      "sha256": "b9976b291d0266202dd709c80ac99e3836545bd82e3a759b1ae4d8b49ea7d627"
+      "sha256": "db6274a4ba7232b68d90add47b43a93914965276658cb3fe9e411b7c3b0e52a0"
     },
     {
       "path": "sandboxing.md",
@@ -2282,7 +2324,7 @@
       ],
       "source": "https://code.claude.com/docs/en/self-hosted-environments-deploy.md",
       "converted_from_html": false,
-      "sha256": "adce0ff83c82cb41a237afb451653cec884bfbd458e43036fe06ff6b3cef11be"
+      "sha256": "6ce729e067c8d5b745ae792094efddc1ef05d88c10d67dfe913bf567b6419c56"
     },
     {
       "path": "self-hosted-environments-configuration.md",
@@ -2296,7 +2338,7 @@
       ],
       "source": "https://code.claude.com/docs/en/self-hosted-environments-configuration.md",
       "converted_from_html": false,
-      "sha256": "36a362d8c8a008fcee2fdd0404f0a7c1c4dffabc43402e04f0cf1882fccd3419"
+      "sha256": "9b354bc8f75dfc0ef3094b9d040aef2059d6ec56a52887f55fb9fb818a13cf40"
     },
     {
       "path": "self-hosted-environments-testing.md",
@@ -2324,7 +2366,7 @@
       ],
       "source": "https://code.claude.com/docs/en/self-hosted-environments-reference.md",
       "converted_from_html": false,
-      "sha256": "cce6df9fb4728f8e099ae744b95c0a0e5c05bc1edf86e9e01269961bb5fe032a"
+      "sha256": "f3ca7254a2a7b6f1baf8f99ef19a65b1af37cfe2606fbe26160ea43da152158b"
     },
     {
       "path": "self-hosted-environments-identity.md",
@@ -2351,7 +2393,7 @@
       ],
       "source": "https://code.claude.com/docs/en/model-config.md",
       "converted_from_html": false,
-      "sha256": "5c6a6b60d1cb7fa1653b6131c6194ccfb3dc406274b057186e1e353a381fbe86"
+      "sha256": "8bdfa9865e025963e807d8bc427ac5a7bac6033f80c32cc7cac32524257f4b8b"
     },
     {
       "path": "fast-mode.md",
@@ -2364,7 +2406,7 @@
       ],
       "source": "https://code.claude.com/docs/en/fast-mode.md",
       "converted_from_html": false,
-      "sha256": "665e55212c8784bc06113ceff2fb604ae43f1fb6ecb449c3dc6ad1a43915a18c"
+      "sha256": "41dad4a254e94b8477cfc330be508299776b4b082966477e58b7f1565882640d"
     },
     {
       "path": "advisor.md",
@@ -2390,7 +2432,7 @@
       ],
       "source": "https://code.claude.com/docs/en/code-mode.md",
       "converted_from_html": false,
-      "sha256": "37ea6e2d05a57ded157c591fa886428b7dc9428a03b25c5ea04f588d904971fd"
+      "sha256": "b323fba95ba851bd30586c1f012b69a1338130de7072d3bb39f018370f368e7f"
     },
     {
       "path": "output-styles.md",
@@ -2416,7 +2458,7 @@
       ],
       "source": "https://code.claude.com/docs/en/terminal-config.md",
       "converted_from_html": false,
-      "sha256": "301d44cf509ef17c79d3f0cfc29a2655a48b2040a296c750415d2bc5595c5f2a"
+      "sha256": "611988f80f4e1e313ff87033ed4eed7a7886daf626b5b4184fd338d4e19864bc"
     },
     {
       "path": "fullscreen.md",
@@ -2429,7 +2471,7 @@
       ],
       "source": "https://code.claude.com/docs/en/fullscreen.md",
       "converted_from_html": false,
-      "sha256": "0ddccf81154c5eef715e153dd929611f56eda7001c31d43950848dbc2496891c"
+      "sha256": "7f34366c00e56fac6420f0a78e5334613cfd36902614180252148b68a01d26bb"
     },
     {
       "path": "accessibility.md",
@@ -2468,7 +2510,7 @@
       ],
       "source": "https://code.claude.com/docs/en/statusline.md",
       "converted_from_html": false,
-      "sha256": "38a4cddd20897937fd4a5c96f192b04d537c8f8dec441a52e729b177de75c919"
+      "sha256": "261483c97d45bba07f2cd9dfb86f85c23d5823c7f11214b1605c1f16d01b93bd"
     },
     {
       "path": "keybindings.md",
@@ -2481,7 +2523,7 @@
       ],
       "source": "https://code.claude.com/docs/en/keybindings.md",
       "converted_from_html": false,
-      "sha256": "933220e09c6bab2827e27dcf856e1c1a96eb897fa4a2034ea5f386f066f07ff1"
+      "sha256": "96b1075669ece4c5356b586bff53aa7444aa7e7c7cd72a4d830e33a9b31cd43a"
     },
     {
       "path": "cli-reference.md",
@@ -2494,7 +2536,7 @@
       ],
       "source": "https://code.claude.com/docs/en/cli-reference.md",
       "converted_from_html": false,
-      "sha256": "d2085dccb7837cbd82b859204517c956389978afbd0a3123b6aa24c15cecefcc"
+      "sha256": "314e872fb25f30364190421b8b6d2e14627bd92fa33a9298e9a9a1cf6a498c2a"
     },
     {
       "path": "commands.md",
@@ -2507,7 +2549,7 @@
       ],
       "source": "https://code.claude.com/docs/en/commands.md",
       "converted_from_html": false,
-      "sha256": "73967ce89c367ecff90fdfaad38f568d115bc69969a48d68f546bc7218f67cdb"
+      "sha256": "a728db09a3fba36b79f85c6d3bbf7b6e52595d525c7b04df444a32cc4aab7ea5"
     },
     {
       "path": "env-vars.md",
@@ -2520,7 +2562,7 @@
       ],
       "source": "https://code.claude.com/docs/en/env-vars.md",
       "converted_from_html": false,
-      "sha256": "1db1480cb14b74761191b3b65bb8ee5a8ed2601be9ae06c033c0300dbd90756c"
+      "sha256": "4b8e7ae701f5eb8b7714ef1f28ea7403be4c68aef431d559f7d97a9cea8ef062"
     },
     {
       "path": "tools-reference.md",
@@ -2533,7 +2575,7 @@
       ],
       "source": "https://code.claude.com/docs/en/tools-reference.md",
       "converted_from_html": false,
-      "sha256": "196976dcb5706712c8e2706b287ea4b2aca1ae8d75fc5bd793839f5d11bbeddd"
+      "sha256": "5d8a44bf02272967409bbcffa7723eeaf719514d01b10b53f384e8895c0a1617"
     },
     {
       "path": "interactive-mode.md",
@@ -2546,7 +2588,7 @@
       ],
       "source": "https://code.claude.com/docs/en/interactive-mode.md",
       "converted_from_html": false,
-      "sha256": "ddbc8a764add411a7418e9b3ae05fa44a7b37081fa88795693e758e08a5d1274"
+      "sha256": "1c43ae4d4f9b15922923d29c911459824bf2e8920c2f25d4957529bda53ee374"
     },
     {
       "path": "checkpointing.md",
@@ -2572,7 +2614,7 @@
       ],
       "source": "https://code.claude.com/docs/en/hooks.md",
       "converted_from_html": false,
-      "sha256": "3613bb776d16289125699c39a1b14dd82db3195d391432aa186bd0fcebf06928"
+      "sha256": "143858af8e8831f1379710694d9c89ddbde804090ea8c4aa6c201bd129f519cd"
     },
     {
       "path": "channels-reference.md",
@@ -2585,7 +2627,7 @@
       ],
       "source": "https://code.claude.com/docs/en/channels-reference.md",
       "converted_from_html": false,
-      "sha256": "baefc86f8964fdcc2f023eb5dce4dc6c798e6cefcdfd75d4d530ce6994b3daca"
+      "sha256": "9dbc2cd66248a2890165be73565eb001b522a838f8b1fa75a02733f103bc0d82"
     },
     {
       "path": "glossary.md",
@@ -2598,7 +2640,7 @@
       ],
       "source": "https://code.claude.com/docs/en/glossary.md",
       "converted_from_html": false,
-      "sha256": "64990da25472795c14ad6f8bf24b8a7754245715fcd8825192e8269670569ea9"
+      "sha256": "b120a7b6542c7327368eea798f91b3dc7513051d79dbc25db0d28edebf449f32"
     },
     {
       "path": "agent-sdk/overview.md",
@@ -2754,7 +2796,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
       "converted_from_html": false,
-      "sha256": "ad5a4e180e33eaea231f83497b8900ad06e3e3b70f6747541b4479898bbbc0dd"
+      "sha256": "f3383530b35ea667fe98f63a4c75a5a20b0bc6dfa3c2e79d1a855e41a01ce72b"
     },
     {
       "path": "agent-sdk/streaming-output.md",
@@ -2884,7 +2926,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
       "converted_from_html": false,
-      "sha256": "8e7b4d16baa117e9bb46daffb702d5df4dcc799f8c7719449ca1ffd5afc13683"
+      "sha256": "9f89fd47a61fbe765b1135b3e0915f3d50b37a6c12c2d9c09605535e2dad4672"
     },
     {
       "path": "agent-sdk/hooks.md",
@@ -2910,7 +2952,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing.md",
       "converted_from_html": false,
-      "sha256": "806d30d344026e8bb3ae6fd5992952f40493058899c6b7cf82718ed260ee0973"
+      "sha256": "3dee7ab62aece6c5a4c2662da2726b6c6abde1e574b261c626deced92c90c716"
     },
     {
       "path": "agent-sdk/cost-tracking.md",
@@ -2936,7 +2978,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/observability.md",
       "converted_from_html": false,
-      "sha256": "1e060ced6bba1983ccf69f97202474b37f3cda5aefac97092f6b71b6bf527586"
+      "sha256": "c4d94f38c11f1238164d306167258374b323efd9ac947b8f33835b9450b25e82"
     },
     {
       "path": "agent-sdk/todo-tracking.md",
@@ -2962,7 +3004,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/hosting.md",
       "converted_from_html": false,
-      "sha256": "70541e1a89a4e7c2026a97c1a067e88835df5eed39a9214bb5adc824e2e77910"
+      "sha256": "e184fb9873a8d54bb20ef17b8616e43b7ac82098d3f3e9742f890419a44c15e0"
     },
     {
       "path": "agent-sdk/secure-deployment.md",
@@ -2988,7 +3030,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
       "converted_from_html": false,
-      "sha256": "924e9c25865dc02df2bc7126ddad88401f8b317f89d9875ac29c557dd286d75b"
+      "sha256": "48aa960ef144cc727aa45e3c56ab28ec502c20abfd294b5f6c8d292a06397e51"
     },
     {
       "path": "agent-sdk/typescript-v2-preview.md",
@@ -3014,7 +3056,7 @@
       ],
       "source": "https://code.claude.com/docs/en/agent-sdk/python.md",
       "converted_from_html": false,
-      "sha256": "c01b4a8ed5d8246934bd972c10aff907fee73f0565dd4d95d291c0ded08d9409"
+      "sha256": "ab6685b639ead1eea1f11716c939b2ca3bdbf8fbc978dca4a5f6e208306b939b"
     },
     {
       "path": "legal-and-compliance.md",

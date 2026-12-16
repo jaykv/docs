@@ -19,6 +19,8 @@ pip install google-antigravity
 export GEMINI_API_KEY="your_api_key_here"
 ```
 
+On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
+
 ```python
 import asyncio
 from google.antigravity import Agent, LocalAgentConfig
@@ -76,6 +78,10 @@ npx skills add Google-Antigravity/antigravity-sdk-python --skill google-antigrav
 # Or install with the Context7 skills CLI
 npx ctx7 skills install /Google-Antigravity/antigravity-sdk-python google-antigravity-sdk
 ```
+
+Note
+
+Setting `vertex=True` (or `GOOGLE_GENAI_USE_VERTEXAI=True`) configures the SDK to route requests through the Gemini Platform API (`aiplatform.googleapis.com`) using Google Cloud credentials.
 
 * * *
 

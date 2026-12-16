@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-15T15:35:38.247Z",
- "pages_key": "71b26c7e98a83b41",
+ "scraped": "2026-12-16T04:21:41.075Z",
+ "pages_key": "383dc0fc43484c5e",
  "tabs": [
   {
    "title": "Get started",
@@ -130,18 +130,6 @@
       {
        "title": "Plans",
        "href": "https://antigravity.google/docs/plans/"
-      },
-      {
-       "title": "Enterprise",
-       "href": "https://antigravity.google/docs/enterprise/"
-      },
-      {
-       "title": "Google Workspace accounts",
-       "href": "https://antigravity.google/docs/workspace/"
-      },
-      {
-       "title": "Pay as you go",
-       "href": "https://antigravity.google/docs/pay-as-you-go/"
       },
       {
        "title": "CLI AI credits",
@@ -808,6 +796,66 @@
       {
        "title": "Examples",
        "href": "https://antigravity.google/docs/sdk/examples/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Business",
+   "href": "https://antigravity.google/docs/business/",
+   "items": [
+    {
+     "title": "Overview",
+     "href": "https://antigravity.google/docs/business/"
+    },
+    {
+     "title": "Access options",
+     "children": [
+      {
+       "title": "Gemini Team plans",
+       "href": "https://antigravity.google/docs/teams/"
+      },
+      {
+       "title": "Google Workspace accounts",
+       "href": "https://antigravity.google/docs/workspace/"
+      },
+      {
+       "title": "Gemini Enterprise plans",
+       "href": "https://antigravity.google/docs/enterprise/"
+      },
+      {
+       "title": "Gemini API",
+       "href": "https://antigravity.google/docs/gemini-api/"
+      }
+     ]
+    },
+    {
+     "title": "Administration and security",
+     "children": [
+      {
+       "title": "Gemini admin console",
+       "href": "https://antigravity.google/docs/business/gemini-admin-console/"
+      },
+      {
+       "title": "Authentication",
+       "href": "https://antigravity.google/docs/business/authentication/"
+      },
+      {
+       "title": "Google Cloud console",
+       "href": "https://antigravity.google/docs/business/security/"
+      },
+      {
+       "title": "Models and hybrid execution",
+       "href": "https://antigravity.google/docs/business/models/"
+      },
+      {
+       "title": "Networking and endpoints",
+       "href": "https://antigravity.google/docs/business/networking/"
+      },
+      {
+       "title": "Troubleshooting",
+       "href": "https://antigravity.google/docs/business/troubleshooting/"
       }
      ]
     }

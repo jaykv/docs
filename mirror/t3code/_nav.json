@@ -1,8 +1,8 @@
 {
  "slug": "t3code",
  "start": "https://t3.codes/docs",
- "scraped": "2026-12-15T14:41:02.085Z",
- "pages_key": "507b0e4dbd5f29e2",
+ "scraped": "2026-12-16T04:21:45.174Z",
+ "pages_key": "8b4844536e70a9e4",
  "tabs": [
   {
    "title": "T3 Code",
@@ -219,6 +219,10 @@
       {
        "title": "Mobile notifications",
        "href": "https://t3.codes/docs/mobile-notifications"
+      },
+      {
+       "title": "Home Screen widgets",
+       "href": "https://t3.codes/docs/home-screen-widgets"
       },
       {
        "title": "Guest links",

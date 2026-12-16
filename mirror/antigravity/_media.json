@@ -666,6 +666,53 @@
    "sha": "9ac0504784d37b66fde0df4eb9031c23ffb669e9bba07609c14b4ccf5f38c2af",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/enterprise/business-account-sign-in.png": {
+   "file": "_media/5ffe6f70c04cf0ed6c2b.webp",
+   "bytes": 28280,
+   "type": "image/webp",
+   "sha": "a640f3ff297db594cc51b0a564b766c934db815828c4cd9e3f62b52f47138194",
+   "orig_bytes": 479536,
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/enterprise/business-account-wif-sso.png": {
+   "file": "_media/af97f6fd344047b446e1.webp",
+   "bytes": 55986,
+   "type": "image/webp",
+   "sha": "7f0123e5c9213d8981aeb6984637d937230d37829a880c8bcc48186f5210340d",
+   "orig_bytes": 503445,
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/enterprise/select-billing-model-paygo.png": {
+   "file": "_media/2a6a1effd3a1318336b8.webp",
+   "bytes": 64620,
+   "type": "image/webp",
+   "sha": "3239370e52dd3ed6062c5e1ea4cb9df2acf926f0261ce55f5cba372090c65c6f",
+   "orig_bytes": 1292238,
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/enterprise/select-billing-model-subscription.png": {
+   "file": "_media/3f19eea2bc454ed6cb60.webp",
+   "bytes": 45874,
+   "type": "image/webp",
+   "sha": "62f53b415eccb9cc5657041d32fa363abea36c3dd5031fd7c8281d000910ac77",
+   "orig_bytes": 1252629,
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/enterprise/workspace-gac-paygo.png": {
+   "file": "_media/0ebdc91c784de424e09e.png",
+   "bytes": 91279,
+   "type": "image/png",
+   "sha": "014bac65cdf66ae76209b54a174fcbc04c1ef21ba080d1eb6d24731b79cff82d",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/enterprise/workspace-no-plan-found.png": {
+   "file": "_media/bb3ee24d05ee1f981c48.webp",
+   "bytes": 42374,
+   "type": "image/webp",
+   "sha": "b99c5a10b9b9350ef720b814fe74b53bc98a418558b17a82663b03af3a5a32ea",
+   "orig_bytes": 1366762,
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/fork/fork-cli-video-poster.png": {
    "file": "_media/dffbd133d9d125663b8c.png",
    "bytes": 178862,

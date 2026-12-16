@@ -3348,7 +3348,7 @@
 ]
 ]
 ],
-"sha256": "bd7d5ac0262f664cef9df472a7a8b0104af030e8742dadfd06c766be62132301"
+"sha256": "def84cf869fd5bf9cdd72dfe70e7e494364290a847fa76f0cd4c27bac8a2e2bb"
 },
 "chrome-extension.md": {
 "anchors": [
@@ -6682,6 +6682,12 @@
 ]
 ],
 [
+"Model defaults when Chat and Work come together",
+[
+"model-defaults-when-chat-and-work-come-together"
+]
+],
+[
 "Set up Local computer access with Work Cloud",
 [
 "set-up-local-computer-access",
@@ -6736,7 +6742,7 @@
 ]
 ]
 ],
-"sha256": "8be9aa2282edf4f13a96d9398ed6df304f707c710f96789968105b8aab0a83ea"
+"sha256": "7d46a3c0a035f4cad3dbdf7271a58db1480456bef412d1e25817ac2f13a6aa66"
 },
 "enterprise/agent-security.md": {
 "anchors": [
@@ -7411,6 +7417,12 @@
 ]
 ],
 [
+"Explain usage in the combined composer",
+[
+"explain-usage-in-the-combined-composer"
+]
+],
+[
 "When usage affects your bill",
 [
 "when-usage-affects-your-bill"
@@ -7447,7 +7459,7 @@
 ]
 ]
 ],
-"sha256": "8b24687f12d168d6a566e07e37034c80a9104843fd77658bf202e0bbef042100"
+"sha256": "bcd8b7aaba74ab70ff9f355ed00c27e24696f91be29f8da8b04433df0eb8023e"
 },
 "enterprise/cloud-local-access.md": {
 "anchors": [
@@ -11194,6 +11206,12 @@
 ]
 ],
 [
+"Read Chat and Work usage in the combined view",
+[
+"read-chat-and-work-usage-in-the-combined-view"
+]
+],
+[
 "Review Codex analytics",
 [
 "review-codex-analytics"
@@ -11206,7 +11224,7 @@
 ]
 ]
 ],
-"sha256": "554430da87c7faa3d6e5d7154545c49d3b3b3b3480327f74ae0f411cbadaf289"
+"sha256": "2e4bc4ddd3eebf90972636575e15ea790118cb9d4b25cbb304170a5a56135e24"
 },
 "enterprise/workspace-model-availability.md": {
 "anchors": [
@@ -12189,7 +12207,7 @@
 ]
 ]
 ],
-"sha256": "d98102af3aa24cf0b693b5d8cb34db15c00321efbee954f563f81f89bf3335d3"
+"sha256": "f0394430b6d88b10a968c82958dc079fb85b9f21be7e0c9d9fd5c5c58bde4624"
 },
 "features/voice.md": {
 "anchors": [
