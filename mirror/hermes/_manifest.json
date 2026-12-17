@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-17T07:01:53+00:00",
-  "content_hash": "26d485d6dbc85c8b800055c0809e3322767b65b0d0512fc25685f395596d0a77",
+  "updated": "2026-12-17T15:50:02+00:00",
+  "content_hash": "d7061e875e084971af83f6383e25edfa61aa13a342fdb27702651f3e687aa0df",
   "pages": 445,
   "failed": [],
   "files": [
@@ -136,7 +136,7 @@
       "source": "https://hermesagent.com/docs/user-guide/cli",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "62fb69d6ab4917348af7e40c2ddf3cbbdbdf32177f5bccaf44d07d7f7cb90d79"
+      "sha256": "090759b2be711643774f77d713420e4817d7492ee6dc7fe468072e13674081b0"
     },
     {
       "path": "user-guide/tui.md",
@@ -148,7 +148,7 @@
       "source": "https://hermesagent.com/docs/user-guide/tui",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "141e072b827899679a84923a6905218700841695855586c44c438f0651ad3a95"
+      "sha256": "9c4d42f53db0e141584fc823937e9d8eab2ed72d57004d08a1812d9e61881974"
     },
     {
       "path": "user-guide/configuration.md",
@@ -160,7 +160,7 @@
       "source": "https://hermesagent.com/docs/user-guide/configuration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "d424cac9adb6a9559a2edaa1903d0a367fd89e3c90e2421e3678a0f6d8ee886f"
+      "sha256": "f93728c079525e5960ea63f7aaaff0de05d9fbb29c6549669c3b62250e747704"
     },
     {
       "path": "user-guide/configuring-models.md",
@@ -280,7 +280,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "7e006a72890d5e5af45f677c5259a8fb1711b6219dd53e30cd7a150d0292f881"
+      "sha256": "da10a0783dab513c418b70d5086377ea1e119e369f660d2b7a334d637f9fef67"
     },
     {
       "path": "user-guide/egress.md",
@@ -2187,7 +2187,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/context-compression-and-caching",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "cbe0e80c83f6efdaeed735840320c8c9c3d162cb81f957cdfb7169f1576d12d1"
+      "sha256": "9419c9458fc5d7e146bed1ab5af00b2215b07385eb7027c2f6e547583fc826be"
     },
     {
       "path": "developer-guide/gateway-internals.md",
@@ -2631,7 +2631,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/model-provider-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "0eed728cb587ef1615fdcf784f5c66d2c034e9ad043983cd8b2b3234dff7dfb5"
+      "sha256": "4731db20acb4c89ff5d0f33a792e6fb04abbb75eb7d8d45641c3ff5573c71ab1"
     },
     {
       "path": "developer-guide/multiplexing-gateway.md",
