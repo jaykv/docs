@@ -33,6 +33,7 @@ import concurrent.futures as cf
 import json
 import posixpath
 import re
+import time
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -70,15 +71,32 @@ class Site:
             self.http = requests.Session()
             self.http.headers["User-Agent"] = "agent-docs-check"
 
+    def _get(self, path: str, head: bool = False):
+        """One request, tried up to three times: under many parallel requests
+        GitHub Pages now and then answers a page that exists with an error
+        or nothing at all, which would read as a missing page."""
+        r = None
+        for k in range(3):
+            if k:
+                time.sleep(2 * k)
+            try:
+                if head:
+                    r = self.http.head(self.base + path, timeout=30, allow_redirects=True)
+                else:
+                    r = self.http.get(self.base + path, timeout=30)
+            except Exception:
+                r = None
+                continue
+            if r.status_code == 200:
+                break
+        return r
+
     def read(self, path: str) -> bytes | None:
         if path in self._cache:
             return self._cache[path]
         if self.web:
-            try:
-                r = self.http.get(self.base + path, timeout=30)
-                data = r.content if r.status_code == 200 else None
-            except Exception:
-                data = None
+            r = self._get(path)
+            data = r.content if r is not None and r.status_code == 200 else None
         else:
             f = Path(self.base) / path
             data = f.read_bytes() if f.is_file() else None
@@ -90,11 +108,8 @@ class Site:
             return self._cache[path] is not None
         if not self.web:
             return (Path(self.base) / path).is_file()
-        try:
-            r = self.http.head(self.base + path, timeout=30, allow_redirects=True)
-            ok = r.status_code == 200
-        except Exception:
-            ok = False
+        r = self._get(path, head=True)
+        ok = r is not None and r.status_code == 200
         if not ok:
             self._cache[path] = None
         return ok

@@ -1,0 +1,25 @@
+name: probe (temporary)
+on:
+  push:
+    branches: [claude/probe-fx-t3]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: |
+          mkdir -p probe-out
+          for u in hermes/developer-guide/gateway-classic-cli/ hermes/developer-guide/tools-runtime/ codex/learn/use-cases/code-migrations.md codex/learn/use-cases/code-migrations/ antigravity/_media/70dda24bb92d6fb8895b.svg herdr/ herdr/config-reference/ _stamp.json; do
+            echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://jaykv.github.io/docs/$u)"; done | tee probe-out/curl.txt
+          python scripts/check.py https://jaykv.github.io/docs/ --show 10 2>&1 | tee probe-out/check.txt || true
+      - name: commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe-out
+          git commit -qm "probe results" && git push
