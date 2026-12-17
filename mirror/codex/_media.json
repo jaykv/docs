@@ -266,6 +266,20 @@
    "sha": "10c417e112aa60a0d9210cdc6d33463fd888c28fbca135369e5e027e52e64fd1",
    "opt": 1
   },
+  "https://developers.openai.com/images/codex/dots/activity-list.webp": {
+   "file": "_media/a5bd5c5e2196aff992fa.webp",
+   "bytes": 53936,
+   "type": "image/webp",
+   "sha": "16ca88431c256b97f04497a04b6e1298ada2e28d94f3b521559e589452f0d697",
+   "opt": 1
+  },
+  "https://developers.openai.com/images/codex/dots/activity-progress.webp": {
+   "file": "_media/5dd877fb69eab401e689.webp",
+   "bytes": 44000,
+   "type": "image/webp",
+   "sha": "91707a2500f16d4eac99a295b2f104d3551c5fde0eb513fa2165437ed403e5c9",
+   "opt": 1
+  },
   "https://developers.openai.com/images/codex/dynamic-groups/create-dynamic-group.webp": {
    "file": "_media/389550d2d8b086984720.webp",
    "bytes": 16384,

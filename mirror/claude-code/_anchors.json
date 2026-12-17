@@ -133,7 +133,7 @@
 ]
 ]
 ],
-"sha256": "13543ff9bbb30d61f892d4c70f3f741ca55a7b640d8c02b3471c8516f30da518"
+"sha256": "5b6670ac221750c3cab72035945f7384b577d98a2c4f729503b8a7a68c706eec"
 },
 "advisor.md": {
 "anchors": [
@@ -377,7 +377,7 @@
 ]
 ]
 ],
-"sha256": "bb3f754bcd6d3d1f8d8977cdc021772aa08410515e380b1c9c02f123e769d1d7"
+"sha256": "a51d1bf3547a06bf725b5718a4d65108337c63682e9df2b805bac4e465fb6b13"
 },
 "agent-sdk/claude-code-features.md": {
 "anchors": [
@@ -436,7 +436,7 @@
 ]
 ]
 ],
-"sha256": "38bdba45c644b55f37c8ff21d43fe12a6f682f707baacfcfb107d6ba7e589f04"
+"sha256": "dce912e95624b7665d9259490cbafd735e46c887e600b3c4b962347103c582ee"
 },
 "agent-sdk/configuration.md": {
 "anchors": [
@@ -584,7 +584,7 @@
 ]
 ]
 ],
-"sha256": "7b8f9c2117e28ff35cac44310461630e0282e4a8122b18f2bf8caf94ced88545"
+"sha256": "924496c827e703db20b615b51459b7167de6506757e8b9c70ba3e6966425568d"
 },
 "agent-sdk/custom-tools.md": {
 "anchors": [
@@ -2889,6 +2889,12 @@
 ]
 ],
 [
+"Working directories you don\u2019t trust",
+[
+"working-directories-you-dont-trust"
+]
+],
+[
 "Security principles",
 [
 "security-principles"
@@ -3015,7 +3021,7 @@
 ]
 ]
 ],
-"sha256": "3ed4289fa7422c57f2d9fcf6d6fc1ab4d2c2e436c43c078d6fa37bb26f28d3e7"
+"sha256": "1e7e872d97c8b2333c7d253bf8769b5c9e2896c072d14847f6f0af3ee49ea4cc"
 },
 "agent-sdk/session-storage.md": {
 "anchors": [
@@ -3518,6 +3524,12 @@
 ]
 ],
 [
+"Subagent reports",
+[
+"subagent-reports"
+]
+],
+[
 "Invoke subagents",
 [
 "invoke-subagents"
@@ -3620,7 +3632,7 @@
 ]
 ]
 ],
-"sha256": "5cb7b54d5e72f136d9085290d0e06cf5fd9209edd5a14b65fb25a603de0880cb"
+"sha256": "f114a2f6efd55d7bd18ebd8c7eb37ca72d313c889f5ac119fc0a26b654cd8d1d"
 },
 "agent-sdk/todo-tracking.md": {
 "anchors": [
@@ -4605,6 +4617,12 @@
 ]
 ],
 [
+"Render a peer message",
+[
+"render-a-peer-message"
+]
+],
+[
 "Hook Types",
 [
 "hook-types"
@@ -5535,6 +5553,12 @@
 ]
 ],
 [
+"Task notification notices",
+[
+"task-notification-notices"
+]
+],
+[
 "SDKToolUseSummaryMessage",
 [
 "sdktoolusesummarymessage"
@@ -5697,7 +5721,7 @@
 ]
 ]
 ],
-"sha256": "ba775d7c217e4eb2ff665b6a6c347953237c90cb6bd58c186c4337fad392c56b"
+"sha256": "26e955e42c49a08f1e210f70e9caadf26af1466c4c45e31ad224b36f9bf681f1"
 },
 "agent-sdk/user-input.md": {
 "anchors": [
@@ -6436,7 +6460,7 @@
 ]
 ]
 ],
-"sha256": "31cc3d5d3b91ca13286d9bc1f178a889b708fcd2f815cb930b55e7ee9ceb17c3"
+"sha256": "69c87d7dcc4c2511f35e5a139925b1505fbf337c38fa1102df8dbd5df36ca999"
 },
 "agents.md": {
 "anchors": [
@@ -7771,7 +7795,7 @@
 ]
 ]
 ],
-"sha256": "40b8e98a004f97865aeddd70491ef737053044f8d6639f6bf8b50bbbb6b5baae"
+"sha256": "c30feae37f202139a28171699e42255cb2d1f0162bda6c49c55f0542e3acc663"
 },
 "authentication.md": {
 "anchors": [
@@ -7815,6 +7839,12 @@
 "Sign in without an API key",
 [
 "sign-in-without-an-api-key"
+]
+],
+[
+"Turn off sign-ins without an API key",
+[
+"turn-off-sign-ins-without-an-api-key"
 ]
 ],
 [
@@ -7884,7 +7914,7 @@
 ]
 ]
 ],
-"sha256": "f5127ddd088a384c83b0ec1038dc4a0a4f5c06088efb88659065f8718ccc1bac"
+"sha256": "b8669bd61ce1a7a8d694e40305226ff9f48c9456dd2bade2e36ede2a9f5e5793"
 },
 "auto-mode-classifier-billing.md": {
 "anchors": [
@@ -8304,7 +8334,7 @@
 },
 "changelog.md": {
 "anchors": [],
-"sha256": "a993d9537275921bdd820d99d030d58ef88e633d37c3fb04d32cf55973db59e8"
+"sha256": "b139b655d664e1ea138b06d53a94738540ea868aba3b541b7a0a766ca425488b"
 },
 "channels-reference.md": {
 "anchors": [
@@ -8559,7 +8589,7 @@
 ]
 ]
 ],
-"sha256": "58384937b1aed7902b2f74d76db983c6474bcd990d346b1aa2c4d1084a6978fc"
+"sha256": "cb304f522cce1402a2c49e15e803095d01db0d93c98fda17d1a716ffc1b2ec97"
 },
 "chrome.md": {
 "anchors": [
@@ -8738,7 +8768,7 @@
 ]
 ]
 ],
-"sha256": "b1d9d7e2a93d88144b59c69dd7401d5188527942f30fbed10cdf7d78aef28800"
+"sha256": "cb0aa83a8e383b6c6472f5c50ee534159e4517ed11d4369d0be0897c60276015"
 },
 "claude-apps-gateway-config.md": {
 "anchors": [
@@ -9597,7 +9627,7 @@
 ]
 ]
 ],
-"sha256": "73c438acfe6c39852d108c54266c417c2f65e3712247d3f67e8feac3276358d2"
+"sha256": "fb242adc3f43c3c62907aca0b374ff37beae8ecf2bf8efa652ca9d3ffefe8bb1"
 },
 "claude-apps-gateway.md": {
 "anchors": [
@@ -9746,7 +9776,7 @@
 ]
 ]
 ],
-"sha256": "277012d192232ad31592b1027469b6bf7d55d47162f51de9274ff8e73b9fd408"
+"sha256": "86966593524e69cf06af3f98d5dd5f6b3f6dee66896068f5058c08266a48dc2a"
 },
 "claude-code-on-the-web.md": {
 "anchors": [
@@ -10011,7 +10041,7 @@
 ]
 ]
 ],
-"sha256": "7a87e1f9ced519582f9d7879ddf6b335531808c0f0fdee786e6daa6354d093a5"
+"sha256": "73ed50d902ee7f5c5f7ad44dd90a2edc98cd22cfbffb4e19f55db58679963cc2"
 },
 "claude-directory.md": {
 "anchors": [
@@ -10112,7 +10142,7 @@
 ]
 ]
 ],
-"sha256": "bb8288080171719596b8eb94f0b9b75da05b5ec4d111481dabe792c04e4a31a0"
+"sha256": "7516398db6d7da569d4945f2221193ce313703b53865083758cf88774e4618fc"
 },
 "claude-models-on-google-cloud-anthropic-managed.md": {
 "anchors": [
@@ -10625,7 +10655,7 @@
 ]
 ]
 ],
-"sha256": "b06484e95b82d037923670fad96f56258da3ea0eca19ca366ef93015e0d8db52"
+"sha256": "3031924c0bd17c5d0e0db1dc885311bfb46bbbf62c5c443e1dcff3b88eeecc6a"
 },
 "claude-security.md": {
 "anchors": [
@@ -11227,7 +11257,7 @@
 ]
 ]
 ],
-"sha256": "7907b5c78b9c381396214f5977f066fb42d72632660edf68592367e29d718901"
+"sha256": "5825d4b1b2de40c3406be90cc17d1211ed9e010a4e3b5b145f1302154b15f986"
 },
 "code-mode.md": {
 "anchors": [
@@ -11418,7 +11448,7 @@
 ]
 ]
 ],
-"sha256": "d6090828a464829af40c22e4e3b39934cbe65f6efe105ed677d730926cc89c5d"
+"sha256": "7c3ca68454f38a31a9d6902a4b965cf43476d558c9a4e07ff8ea5ff8ee20f212"
 },
 "code-review-costs.md": {
 "anchors": [
@@ -11631,7 +11661,7 @@
 ]
 ]
 ],
-"sha256": "404828d064ead3aa7f58c50638f696d90622a3ff4616d3accfc8508915a5e108"
+"sha256": "290cc403ab6f2bb5b186dbe35c1e393e27e318b9144e57ec22994e9a20d45837"
 },
 "code-review-pull-requests.md": {
 "anchors": [
@@ -11980,7 +12010,7 @@
 ]
 ]
 ],
-"sha256": "4a6273ef4283370028182325f26f5926cfd1601dec24f6b665e40ee69e91c6a5"
+"sha256": "61419834a17ccc49087a28eb72893ae7a2a4ef9d832ef0c7fd644985b491b680"
 },
 "common-workflows.md": {
 "anchors": [
@@ -12533,7 +12563,7 @@
 ]
 ]
 ],
-"sha256": "34a62131ac8cfad8b76113026718694caaf059c9366d5f3d7f9ca87dc1073d95"
+"sha256": "a9f3ee4e8bfc3996b74096be685e3d021e4ab6af2df6b4aa7d985ddbe89021a7"
 },
 "cross-session-messaging.md": {
 "anchors": [
@@ -12741,7 +12771,7 @@
 ]
 ]
 ],
-"sha256": "89c7c82a987f70fbabe87960f66735b693232fc90af2cd62273e8dc5475ffdf7"
+"sha256": "16ee3cb6be24edb2e6e0290ec29c3de317d6244e087c33c8eeb292347022d14b"
 },
 "debug-your-config.md": {
 "anchors": [
@@ -12788,7 +12818,7 @@
 ]
 ]
 ],
-"sha256": "81d54af36f0d9a3895652ec1fa4ebc863fb4006e79774d43f70442ab090a67ea"
+"sha256": "6109afc369c287e278984e82e02754fd2b733df9317d848df8cbf000ff5aa4b0"
 },
 "deep-links.md": {
 "anchors": [
@@ -13168,7 +13198,7 @@
 ]
 ]
 ],
-"sha256": "7fb4b3c380be2cc558559f3760e1149daab68044d028bf2c000409337ebcc01d"
+"sha256": "f921b857e15e3587a4859bd8106faf29ddc8516de788562c61528cc855d20c72"
 },
 "desktop-scheduled-tasks.md": {
 "anchors": [
@@ -13443,7 +13473,7 @@
 ]
 ]
 ],
-"sha256": "bcf4d41201ede28674a64140d05803f5bd2955a494ac066b27aa708715c8ef7d"
+"sha256": "724a7d75004ba2f25f4da11d261638c96ddb9f5aff9e358d2a79e9db9d3564f4"
 },
 "desktop-ssh-troubleshooting.md": {
 "anchors": [
@@ -13571,6 +13601,12 @@
 ]
 ],
 [
+"No route to host on a Mac\u2019s local network",
+[
+"no-route-to-host-on-a-macs-local-network"
+]
+],
+[
 "API, proxy, and certificate errors",
 [
 "api-proxy-and-certificate-errors",
@@ -13625,7 +13661,7 @@
 ]
 ]
 ],
-"sha256": "583bb87ab4e5562c541aa59fbe4d8069ba4463f41ab2eaa7ccbed7de8823608b"
+"sha256": "392c6c2bcf3696622dc0baac17339070242ad64b65480ffe5ab8b2cfdebeba93"
 },
 "desktop-ssh.md": {
 "anchors": [
@@ -13719,7 +13755,7 @@
 ]
 ]
 ],
-"sha256": "fa7be65ef058f4f8629e565ce6be41301a8af2f6cab3f41d1caf89af03df3e5b"
+"sha256": "43b5ffd1139bf5048303de75a01ac09273086577909f58fcb1190fa599c363c4"
 },
 "desktop-wsl.md": {
 "anchors": [
@@ -13763,6 +13799,12 @@
 "Start a session",
 [
 "start-a-session"
+]
+],
+[
+"Start a session from a centered prompt box",
+[
+"start-a-session-from-a-centered-prompt-box"
 ]
 ],
 [
@@ -14289,6 +14331,12 @@
 ]
 ],
 [
+"Stop Claude from using Desktop\u2019s own tools",
+[
+"stop-claude-from-using-desktop\u2019s-own-tools"
+]
+],
+[
 "Device management policies",
 [
 "device-management-policies"
@@ -14463,7 +14511,7 @@
 ]
 ]
 ],
-"sha256": "1629aaaafc29b464f39019f63399155c2390d6142a1e9cab9b28816d3d1f25ef"
+"sha256": "a5e3c149283747c7992aa1f7f97aa4044bb750f4be0e4dfa4ed6555a9d9a8c37"
 },
 "devcontainer.md": {
 "anchors": [
@@ -14571,7 +14619,7 @@
 ]
 ]
 ],
-"sha256": "51e70c4a1d12153dbc7dce95391edaf10be8517c4df75f5ad3960f1d5b0e3b5b"
+"sha256": "7cfb8b0776a32c95f28012c807cdf81b7df7ec883f2294f2a1d316ac52d8f83f"
 },
 "errors.md": {
 "anchors": [
@@ -15143,12 +15191,6 @@
 "Couldn\u2019t send feedback",
 [
 "couldnt-send-feedback"
-]
-],
-[
-"Feedback payload too large",
-[
-"feedback-payload-too-large"
 ]
 ],
 [
@@ -16304,7 +16346,7 @@
 ]
 ],
 [
-"Claude Code needs a recent sign-in",
+"Sign in again to continue in the Code tab",
 [
 "claude-code-needs-a-recent-sign-in"
 ]
@@ -16574,7 +16616,7 @@
 ]
 ]
 ],
-"sha256": "57e16b457bcddf6cf9dbd0611c08350503f35f428795ddb6671de4a164ac916b"
+"sha256": "88326d2ba74acf0a61addb68f9587f02274c463b2848a83907c808079380381b"
 },
 "eval-builder.md": {
 "anchors": [
@@ -16823,7 +16865,7 @@
 ]
 ]
 ],
-"sha256": "fe5a9b2dbc048ea58c17a7c84defeee8cd222a1e84882660161138da6b9d9db4"
+"sha256": "1505150bcddaf296811bd17a1a27c8c0114a9db8997e4514911c2a502074e1e7"
 },
 "features-overview.md": {
 "anchors": [
@@ -17013,7 +17055,7 @@
 ]
 ]
 ],
-"sha256": "7f34366c00e56fac6420f0a78e5334613cfd36902614180252148b68a01d26bb"
+"sha256": "71988f5f39c40dfc14e5a0b83817c17be9105470a3271f03644f2fafb14770fa"
 },
 "gateways.md": {
 "anchors": [
@@ -18070,7 +18112,7 @@
 ]
 ]
 ],
-"sha256": "b120a7b6542c7327368eea798f91b3dc7513051d79dbc25db0d28edebf449f32"
+"sha256": "48007459e52da66eb61c1d25e4e35207da482ce12eb2970f5e9f0d875783f477"
 },
 "goal.md": {
 "anchors": [
@@ -18576,6 +18618,12 @@
 ]
 ],
 [
+"Restrict what Claude Code can reach from a developer\u2019s computer",
+[
+"restrict-what-claude-code-can-reach-from-a-developer\u2019s-computer"
+]
+],
+[
 "Manage local session data",
 [
 "manage-local-session-data"
@@ -18618,7 +18666,7 @@
 ]
 ]
 ],
-"sha256": "072da23f014dca364ffdf844fc60b84b226c146a35019a1a83a0de328d37aeec"
+"sha256": "e195dd9ef7c516688e22a206f848559b9288f44f306b4df3352607672189ee53"
 },
 "hooks-guide.md": {
 "anchors": [
@@ -19888,7 +19936,7 @@
 ]
 ]
 ],
-"sha256": "0ddb4b265aea93fbd109332126538bd315476e49fc597658aca85745a2e6fe26"
+"sha256": "0edad4472e513e90681a9e11228f9bc0e38060dcee22a281f928d066868ae028"
 },
 "how-claude-code-works.md": {
 "anchors": [
@@ -20396,7 +20444,7 @@
 ]
 ]
 ],
-"sha256": "11690ab5134f72066bbf22028cde24e47c63ba7036745423d3623ed8687598b2"
+"sha256": "fe2304b0e30580532c74b182d061f8e316e8d9786757c983aea73c62b6b8a79a"
 },
 "jetbrains.md": {
 "anchors": [
@@ -21340,6 +21388,12 @@
 ]
 ],
 [
+"Update Claude Code for custom model names",
+[
+"update-claude-code-for-custom-model-names"
+]
+],
+[
 "Model discovery",
 [
 "model-discovery"
@@ -21370,7 +21424,7 @@
 ]
 ]
 ],
-"sha256": "0b7d94d387eaffa5befab656eb340f6c32d022fef6e78f489cb452f2663c706c"
+"sha256": "1486f1e66f791bb06bc3ee7ea347bc35364310673585fbdde421867570935782"
 },
 "llm-gateway-rollout.md": {
 "anchors": [
@@ -21697,7 +21751,7 @@
 ]
 ]
 ],
-"sha256": "259453bf815f874e34fbf810916d52307c6ca863d9075c7b47934c45eaeef336"
+"sha256": "78f27fe606b015241750f39718a6bed4cd1059f7e64a55a2a139845fe074d959"
 },
 "managed-settings.md": {
 "anchors": [
@@ -22731,7 +22785,7 @@
 ]
 ]
 ],
-"sha256": "a8c75cb53e350d22d2a8c9c86d480ca21b45a592c1c159ee580b3e1ec861a487"
+"sha256": "b6d0c3a1f541d7aeb473b3507a6a7a427e72d80804d8640feaa5ce0c9c7cc0a7"
 },
 "memory.md": {
 "anchors": [
@@ -22982,7 +23036,7 @@
 ]
 ]
 ],
-"sha256": "10bace856c400b38bbb389cc196e0df30134cadce432071ad69b69ce9e3635cf"
+"sha256": "227b7c4908fffc1e91bd659df6cb17112bb2593f110b53b70278752e19410dc9"
 },
 "microsoft-foundry.md": {
 "anchors": [
@@ -24106,7 +24160,7 @@
 ]
 ]
 ],
-"sha256": "b7719a38e4098eb14e50f27d256d60c51b927fec922093e313718137e6486fd9"
+"sha256": "9ea7bf5339bbbe3f3a047bd51980aac96e42755d236be9567bc22fce8e49e724"
 },
 "network-config.md": {
 "anchors": [
@@ -24144,6 +24198,12 @@
 "mTLS authentication",
 [
 "mtls-authentication"
+]
+],
+[
+"Network variables in cloud and Claude Desktop sessions",
+[
+"network-variables-in-cloud-and-claude-desktop-sessions"
 ]
 ],
 [
@@ -24225,7 +24285,7 @@
 ]
 ]
 ],
-"sha256": "1583f0a2061ca5ab28fe6656ab38216688288a7394bff38572010c4f01d0340e"
+"sha256": "4a11730cae2a89fa368f3bd2c6d91c8505c3cdb5d1ecc8b4cebee00d993431e9"
 },
 "output-styles.md": {
 "anchors": [
@@ -24643,7 +24703,7 @@
 ]
 ]
 ],
-"sha256": "a6328ef5b14aa9739789c589a404b43a08b44ae383b7eeee4b5e65c888e1040c"
+"sha256": "da15ddd96fc1cfae3afad82c194687fd097607965fc4ed1ac3074fe468ee2cd3"
 },
 "permissions.md": {
 "anchors": [
@@ -24955,7 +25015,7 @@
 ]
 ]
 ],
-"sha256": "71bec36d1e6c8fd4631141f313367b056878f81ca53f9c9ef798284bfb9ce3b8"
+"sha256": "e8f4022c4ae71011a6e15ea8bb30156027946d7153f2478e57bc8d58fe15a4b6"
 },
 "platforms.md": {
 "anchors": [
@@ -25706,7 +25766,7 @@
 ]
 ]
 ],
-"sha256": "306d39c6bccc2f1989cb40357339adc0e2629313258850719b8f37ec7c92eb47"
+"sha256": "aca9277f923dabdeb1fa39b7f59ee6eead9b706309ecebd71cf3dd4bc4c50cdd"
 },
 "plugins/code-intelligence.md": {
 "anchors": [
@@ -26167,7 +26227,7 @@
 ]
 ]
 ],
-"sha256": "edaf7aa9291c94b934f3e552ed1ed4c2029751a86b92c6315665aa3fbb8b882c"
+"sha256": "253d507ff0005e552af2151bfc0e700428da9687210ed0a5828111e04ef1425c"
 },
 "plugins/dependencies.md": {
 "anchors": [
@@ -26453,7 +26513,7 @@
 ]
 ]
 ],
-"sha256": "4c9f28637af5157d97a3a9c2af63fd848320aa9cbd28d962c53376c6061bcb80"
+"sha256": "c603b8153c331a9a0780c54b69ba01e7cc7a3de943bf39a08c825fef6faa22bb"
 },
 "plugins/install.md": {
 "anchors": [
@@ -26632,7 +26692,7 @@
 ]
 ]
 ],
-"sha256": "2dcd7659c173f3083b5928f902a35c4af3c011e47949927a5ed162e2f08519f5"
+"sha256": "320a3181ee46f00b286f4a110bcb6c4bee383d3e7eebcc18c9a7888d2dc62b7f"
 },
 "plugins/loading.md": {
 "anchors": [
@@ -26847,7 +26907,7 @@
 ]
 ]
 ],
-"sha256": "1d1238480f4588f89b22739bdcc86221b6eef2d13bc06fd28f3638d25e8b2ee6"
+"sha256": "8fe0c7c728020da772085226a6e446591f6b70be5db6ecabc5d613584fdf7b2c"
 },
 "plugins/manifest-reference.md": {
 "anchors": [
@@ -27241,7 +27301,7 @@
 ]
 ]
 ],
-"sha256": "ebc95d686538e98d83cce416c1fd9bb0bdaf785dc3a1c068aec013d443dce7ff"
+"sha256": "e8400d2bef0cea9c16c695a5fd36bc09e36057b200e369fe40405e005b709296"
 },
 "plugins/measure.md": {
 "anchors": [
@@ -27419,7 +27479,7 @@
 ]
 ]
 ],
-"sha256": "8cced1dc3fd62ccc497ce0871bb29e226673b987f95cad22db8a01f73fda74cf"
+"sha256": "c566c837555c38b96c7b8dcb8f4ec0f76910000234e5ef901cad56698b29bcd7"
 },
 "plugins/mods/api.md": {
 "anchors": [
@@ -27574,7 +27634,7 @@
 ]
 ]
 ],
-"sha256": "a10a610c05edf59a15bae4068883fba9feac3bdfccd7b03a8f2c649525e0d315"
+"sha256": "fa1dc95b61a0995c1a0753fe1725fe94ef8ce40f1630060592e19c82b3848a70"
 },
 "plugins/mods/create.md": {
 "anchors": [
@@ -27854,7 +27914,7 @@
 ]
 ]
 ],
-"sha256": "a1f497e619bfdc391fb11d0f5f950be16af4b8d9397be23566ca74777546c03b"
+"sha256": "15579e2454286153b315ee22c429b6523c851f095e7edfe8879803686b8c39a8"
 },
 "plugins/mods/gallery.md": {
 "anchors": [
@@ -28302,7 +28362,7 @@
 ]
 ]
 ],
-"sha256": "e3a717cd75d1bc3831750bcfdbb648dd5cd8e1e208566eb38da028f944089d35"
+"sha256": "c4d1d653e0bb44757d12dbb3c021a8646b6ee4a672a65114be00a2b5e0dee733"
 },
 "plugins/mods/overview.md": {
 "anchors": [
@@ -28415,7 +28475,7 @@
 ]
 ]
 ],
-"sha256": "734ddc44e4165904599f401886335627eeaab5fd6d61f12a691932137cd7bb68"
+"sha256": "cd14edcde640216daed2b492500d71f479d8851851f8d1ded07ff43665a7c4f8"
 },
 "plugins/mods/reference.md": {
 "anchors": [
@@ -28551,7 +28611,7 @@
 ]
 ]
 ],
-"sha256": "d3437620103281d8e4deb401c16eadf1d0f090c8ee134508fcf63188471ba9d8"
+"sha256": "603dd0e8cdf61d3240dae1580b55c2638b35bc2b2808137be3d5fa0d43c538d7"
 },
 "plugins/mods/test.md": {
 "anchors": [
@@ -30144,7 +30204,7 @@
 ]
 ]
 ],
-"sha256": "ac43d21e040fef441d1c72c82763e44ee2d08b0bf6b900c9d9a42a715c5dcf87"
+"sha256": "f9f1347f119d38420d42cc41d65f566fabef04e18330521f3d902d354f1f32ea"
 },
 "pr-steward-security.md": {
 "anchors": [
@@ -30697,7 +30757,7 @@
 ]
 ]
 ],
-"sha256": "9aebbfcbaad15c0089dcd79510cd546d873c0535b1f741e203ec5ab8d3935256"
+"sha256": "ab7d68a9b9dfa84f075ea4480f627f56d6603b5767d8c1693d2f7adbc52bac34"
 },
 "prompt-library.md": {
 "anchors": [
@@ -31084,7 +31144,7 @@
 ]
 ]
 ],
-"sha256": "02808ff18d069e9f0045dc55328c3e46abc8d63f6933e59e5bc3fc5c143451dd"
+"sha256": "2b8abab8bd9c98e1dd21667821967347e9f305208834bfeac5db09c05eb4cc24"
 },
 "routines.md": {
 "anchors": [
@@ -31357,7 +31417,7 @@
 ]
 ]
 ],
-"sha256": "1073fe30a0024640895f72fcd790511e9f6fe2d1d521374654858b21e35215b0"
+"sha256": "a69b24cbe802f1c593fc3a3342792506a7e3e956d8612ec51cd479638503b717"
 },
 "sandbox-environments.md": {
 "anchors": [
@@ -31654,7 +31714,7 @@
 ]
 ]
 ],
-"sha256": "09718a8be9810539f22df7c0c42e0ed649db2f7567cd261f7f49e7111bf2b4b8"
+"sha256": "3c6152879b4ca023a0904742533d9ac29643a23cfa2c74728bf03ce3b7547954"
 },
 "sandbox-troubleshooting.md": {
 "anchors": [
@@ -32504,7 +32564,7 @@
 ]
 ]
 ],
-"sha256": "9b354bc8f75dfc0ef3094b9d040aef2059d6ec56a52887f55fb9fb818a13cf40"
+"sha256": "57a1d22acdf81a7c6ca33c058003b42dfb7241480beb76cb5560ea491045e115"
 },
 "self-hosted-environments-deploy.md": {
 "anchors": [
@@ -33038,7 +33098,7 @@
 ]
 ]
 ],
-"sha256": "96e95eb9a8ba2e2b38e655a55fd37ed3e11432beda5dd0d64e578041e9d79159"
+"sha256": "6db11b668c12a7c569385122791e5a4dcaa9bd2d63904c0b7c919bfd0932a0df"
 },
 "self-hosted-environments-reference.md": {
 "anchors": [
@@ -33151,7 +33211,7 @@
 ]
 ]
 ],
-"sha256": "f3ca7254a2a7b6f1baf8f99ef19a65b1af37cfe2606fbe26160ea43da152158b"
+"sha256": "9990e7eeb233c1ea9c7f364f477217cf744725b3cf17142a9ec87126d610d830"
 },
 "self-hosted-environments-testing.md": {
 "anchors": [
@@ -33305,7 +33365,7 @@
 ]
 ]
 ],
-"sha256": "ec09735e43fb3cc7c53c0ca75970a74eeb6686c0dd0730f66b33248bd5742fd2"
+"sha256": "0d92ea5a2f20c9aeb09832c5245999b1ee62214b970ce9f36b004959b2c8da9a"
 },
 "server-managed-settings.md": {
 "anchors": [
@@ -33591,7 +33651,7 @@
 ]
 ]
 ],
-"sha256": "faa1ff2acbc65b553e49568a16ae790b5b2efcb150d11c98f8ee22749dc49ea4"
+"sha256": "3927afdeb448b73c563657ccc2bc7d2dad47353a03a566b21443253e24c5a1f3"
 },
 "settings-example.md": {
 "anchors": [
@@ -35349,6 +35409,12 @@
 ]
 ],
 [
+"Set the claude.ai Project for a session",
+[
+"set-the-claude-ai-project-for-a-session"
+]
+],
+[
 "Usage through a Claude apps gateway",
 [
 "usage-through-a-claude-apps-gateway"
@@ -35579,7 +35645,7 @@
 ]
 ]
 ],
-"sha256": "1d6210db5748615b992fd1b3c747848be0c6b09dcf03ee00fa07d4a6abfcef0e"
+"sha256": "463af94a4b560b1057e9aa0efbf5b0c9dd7b93824d7c313aaa73aad1cdad8393"
 },
 "settings.md": {
 "anchors": [
@@ -37061,7 +37127,7 @@
 ]
 ]
 ],
-"sha256": "7b6067b36adbbff5b55ab955c46db2bc26d2f7081d091e745155e9b00320df7f"
+"sha256": "523cc34c16cd34617c2177e1f85f8bacebb9c796164fe862fb0c7e64c0dca410"
 },
 "sub-agents.md": {
 "anchors": [
@@ -37909,42 +37975,6 @@
 ]
 ],
 [
-"What you see when Claude drafts",
-[
-"what-you-see-when-claude-drafts"
-]
-],
-[
-"Review and edit a draft",
-[
-"review-and-edit-a-draft"
-]
-],
-[
-"Send a draft",
-[
-"send-a-draft"
-]
-],
-[
-"Discard or keep a draft",
-[
-"discard-or-keep-a-draft"
-]
-],
-[
-"Turn Claude-drafted feedback off",
-[
-"turn-claude-drafted-feedback-off"
-]
-],
-[
-"Sessions without Claude-drafted feedback",
-[
-"sessions-without-claude-drafted-feedback"
-]
-],
-[
 "Task tool availability",
 [
 "task-tool-availability"
@@ -38059,7 +38089,7 @@
 ]
 ]
 ],
-"sha256": "7501103e8f1e95a878ab8a938d1423ac0738c230a869d65de77287dc478c71e2"
+"sha256": "80bd8cf6fdf737236c71f1b62a55831e1896bf9794f56e4fca1971be6579e6e5"
 },
 "troubleshoot-install.md": {
 "anchors": [
@@ -39832,7 +39862,7 @@
 ]
 ]
 ],
-"sha256": "f99406627bb0c80d565023293700c37067700238a765a213639d17514b8cd32d"
+"sha256": "c1952c6c7b127a5a04fc859629f5f0ce17db3b2a4b71b3cd50e94c5b1fddbde6"
 },
 "zero-data-retention.md": {
 "anchors": [

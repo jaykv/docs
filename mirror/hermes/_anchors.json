@@ -5372,7 +5372,7 @@
 ]
 ]
 ],
-"sha256": "21d5c74d91f180df7776fecbb61e3046ff7bf306c3c0b6062fd3baecb6559dc5"
+"sha256": "a01f10e29a498ef0a6b6f832cfe74a0136bd37f7767e398e0024411581682158"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -5454,7 +5454,7 @@
 ]
 ]
 ],
-"sha256": "d880c6a6a14324725631929fd9246f6613bec0445f03182c70af2d6735c33c29"
+"sha256": "d00df8a5429cef3b8651a1522c28aa0d86822162e8e70b2485edb7af95766744"
 },
 "developer-guide/plugins/public-api.md": {
 "anchors": [
@@ -8014,7 +8014,7 @@
 ]
 ]
 ],
-"sha256": "544cc6b207ff198701412aca5ed2752f49824d8e93abcc1e0d9c0090830d8c95"
+"sha256": "118546b0cebf7ff631ba3de8437446b93e9cf4c4fa4572ad10be7a58f2790352"
 },
 "getting-started/official-domains.md": {
 "anchors": [
@@ -14817,7 +14817,7 @@
 ]
 ]
 ],
-"sha256": "dca3ab096f028a38885043f96fa1dec4de9b2c2afa822aa19bd1d4fec5d808cc"
+"sha256": "62ec6ead69c69ddf11d7f1f6a646b906bb2b7c01ae80fff8b63a2e6b7e133a3b"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -17998,7 +17998,7 @@
 ]
 ]
 ],
-"sha256": "fd51ea9e0d299c71de92440e486cf1fe196bcdd19cb8a23257e04509dc5db6f1"
+"sha256": "d424cac9adb6a9559a2edaa1903d0a367fd89e3c90e2421e3678a0f6d8ee886f"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -18536,7 +18536,7 @@
 ]
 ]
 ],
-"sha256": "d38df30458d45f417e50dca1f4ff91d90eac2b136d30e5784b4bd7d38008cf87"
+"sha256": "7e006a72890d5e5af45f677c5259a8fb1711b6219dd53e30cd7a150d0292f881"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -18841,7 +18841,7 @@
 ]
 ]
 ],
-"sha256": "a6a567be85be499aad2f8a6f0077fe35ea9d8c1adcbd16034e5561baf6ecfd14"
+"sha256": "580d5af9c791444fd5f930ee889c26faae0d2c2dfeb97bd78cf74ebfbabac0f5"
 },
 "user-guide/egress.md": {
 "anchors": [
@@ -27693,7 +27693,7 @@
 ]
 ],
 [
-"Planning a move to the gateway (dry run) Copy Anchor Link",
+"Previewing a move to the gateway Copy Anchor Link",
 [
 "planning-a-move-to-the-gateway-dry-run"
 ]
@@ -27933,7 +27933,7 @@
 ]
 ]
 ],
-"sha256": "c26fc400643512edb791827b08975e5dd6ec16b221a18c5a9bc4c6e9bac039a5"
+"sha256": "cff42af87daffb9353afd24bbd4da5b40bf0eaa54edafb170b62fb22cab6b98f"
 },
 "user-guide/features/web-search.md": {
 "anchors": [
@@ -28315,7 +28315,7 @@
 ]
 ]
 ],
-"sha256": "7c7d1158784e36ccdf4915520339bca8a4b322a7aa9d4680c695260c21d69c1a"
+"sha256": "f76c2b1c6a5d80d979660d377c21b581b5e07094893f50a44065560580f44ea6"
 },
 "user-guide/features/x-search.md": {
 "anchors": [
@@ -31220,7 +31220,7 @@
 ]
 ]
 ],
-"sha256": "3224386571f0dc81f0dc0cc6788daa55e75f5df0eec58c9c6306a036bdeeb6a0"
+"sha256": "71d424d036b03e1cbe6e67a18b117dd0c135d8eebd525a370954f5ee4f94976b"
 },
 "user-guide/messaging/qqbot.md": {
 "anchors": [
@@ -33654,9 +33654,69 @@
 [
 "troubleshooting"
 ]
+],
+[
+"FAQ Copy Anchor Link",
+[
+"faq"
 ]
 ],
-"sha256": "e1356e72d16739db3903afa5a55ac55f5a7d19bd8f89e392ce048977b6c67ce8"
+[
+"Where do I download the official Hermes Mobile app? Copy Anchor Link",
+[
+"where-do-i-download-the-official-hermes-mobile-app"
+]
+],
+[
+"Which phones, OS versions, and regions are supported? Copy Anchor Link",
+[
+"which-phones-os-versions-and-regions-are-supported"
+]
+],
+[
+"Do I need a subscription to use Hermes Mobile with a self-hosted Hermes Agent? Copy Anchor Link",
+[
+"do-i-need-a-subscription-to-use-hermes-mobile-with-a-self-hosted-hermes-agent"
+]
+],
+[
+"Are Device Access integrations (Calendar, Health, etc.) available? Copy Anchor Link",
+[
+"are-device-access-integrations-calendar-health-etc-available"
+]
+],
+[
+"Do lock-screen push notifications show message content? Copy Anchor Link",
+[
+"do-lock-screen-push-notifications-show-message-content"
+]
+],
+[
+"How do I cancel or restore a mobile subscription? Copy Anchor Link",
+[
+"how-do-i-cancel-or-restore-a-mobile-subscription"
+]
+],
+[
+"Why are my existing plan or credits missing, or why is the mobile shop hidden? Copy Anchor Link",
+[
+"why-are-my-existing-plan-or-credits-missing-or-why-is-the-mobile-shop-hidden"
+]
+],
+[
+"What are the policies on refunds, account sharing, privacy, and age? Copy Anchor Link",
+[
+"what-are-the-policies-on-refunds-account-sharing-privacy-and-age"
+]
+],
+[
+"Need help? Copy Anchor Link",
+[
+"need-help"
+]
+]
+],
+"sha256": "2bc0065f95d02cecc355bfeabc8ebcdb0b9d2852f23237d51867e7192a54a631"
 },
 "user-guide/multi-connection-desktop.md": {
 "anchors": [
@@ -36678,7 +36738,7 @@
 ]
 ]
 ],
-"sha256": "27000a24fe6b0cae960a4b731fe6804df47324f5b3496dfffa389ad8e235029e"
+"sha256": "45a5a28bf69034dc2e5180a0738d9b03df58c02ed99835b9b09f7889029499a8"
 },
 "user-guide/skills/bundled/creative/creative-architecture-diagram.md": {
 "anchors": [
@@ -60520,7 +60580,7 @@
 ]
 ]
 ],
-"sha256": "f196b882230ac1729b1b8140e4e932a723c5c7046052f096b5ee6d3102caa6f1"
+"sha256": "94e8b6c13a8a4b2459ed27601187fc1e6304e5ce593d7df226f328468b2ee9a9"
 },
 "user-guide/windows-wsl-quickstart.md": {
 "anchors": [

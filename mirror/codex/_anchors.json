@@ -574,7 +574,7 @@
 ]
 ]
 ],
-"sha256": "c1d1a879f11dbd81c555443f96e49c1b5f73fc7f1c496bb743ccda6a19cf0995"
+"sha256": "4ecf1c02c89ac469b62f0e99a7ca906685051eaa0a670404819dc471e331c581"
 },
 "annotations-extensibility.md": {
 "anchors": [
@@ -6211,7 +6211,7 @@
 ]
 ]
 ],
-"sha256": "09809238f9eed84ed83250b93e9e516b91ecc80d121c52819b0974ae0315108a"
+"sha256": "3ba4ae71824b89d3d42baad0c3a009e716dd4254971cabe89092b6685ce790ab"
 },
 "dots/channels.md": {
 "anchors": [
@@ -6372,7 +6372,7 @@
 ]
 ]
 ],
-"sha256": "74bcbda26f099c52f61fc915c13373bfc15fc021638ddf3144951f000bb05ca6"
+"sha256": "1448d568d6a6601c6c73ff61a4335d8c7b044411f1c97716af5cab1adca826f5"
 },
 "dots/getting-started.md": {
 "anchors": [
@@ -6421,7 +6421,7 @@
 ]
 ]
 ],
-"sha256": "36a835661f5fe8602aa58bd3099be16e70e17f4cbdcb9d15cf5d0520957c2f07"
+"sha256": "d94424a9a023ee48a398ff859b99f2ba2a27aa3d3cbb70c843454ffbc4b388a2"
 },
 "dots/tasks-and-memory.md": {
 "anchors": [
@@ -6474,7 +6474,7 @@
 ]
 ]
 ],
-"sha256": "34ea1a1f9dd743d9e539447948bdcd6a651ab86358b54f801d8f9cce1f8d4905"
+"sha256": "58aa2bab5d80c545a80c0ff8c6f1e846adc019acb635acb5db1e2dfa8c7a2617"
 },
 "enterprise/access-tokens.md": {
 "anchors": [

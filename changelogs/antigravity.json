@@ -6,8 +6,16 @@
   "url": "https://antigravity.google/docs/changelog/",
   "label": "the official changelog page"
  },
- "cache": "6cc891167761e13b",
+ "cache": "a060b9f7ee0352ef",
  "versions": [
+  {
+   "version": "2.41.2",
+   "date": "2026-12-15",
+   "title": "Fixes an issue that could cause unexpected sign-outs",
+   "group": "Antigravity App",
+   "url": "https://antigravity.google/releases?tab=hub&version=2.41.2",
+   "md": "Antigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.\n\n**Fixes:**\n\n*   Fixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions.\n\n---"
+  },
   {
    "version": "2.41.1",
    "date": "2026-12-15",
@@ -2377,5 +2385,5 @@
    "md": "The original launch of Google Antigravity, with a fully-featured AI-powered IDE, new Agent Manager view, an integrated experience with Chrome, broad variety of rich Artifacts, user feedback flows, knowledge management, and much more. The vision for what development looks like in an agent-first paradigm.\n\n**Improvements:**\n\n*   Google Antigravity\n\n---"
   }
  ],
- "updated": "2026-12-16T04:22:06Z"
+ "updated": "2026-12-17T07:02:23Z"
 }
