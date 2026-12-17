@@ -1,0 +1,54 @@
+{
+ "files": {
+  "https://herdr.dev/assets/agent-icons/command-code.svg": {
+   "file": "_media/5bd35af42d5831820604.svg",
+   "bytes": 877,
+   "type": "image/svg+xml",
+   "sha": "0b3090f6e9194f32520e5b98ea43c5bc1a0f04644c94d1bade69fab7413e1531",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/agent-icons/crush.svg": {
+   "file": "_media/94bce37de4d461ea0f0d.svg",
+   "bytes": 1189,
+   "type": "image/svg+xml",
+   "sha": "5f2cfea3d8ab14b8e86fdfa7d84e5db993712e8daf40860547e1a06de98f3fbe",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/agent-icons/kiro-mask.svg": {
+   "file": "_media/ecf3d1890bef2e670696.svg",
+   "bytes": 1179,
+   "type": "image/svg+xml",
+   "sha": "a9d31eb0daf803e8a7bd30c9fa57931d03f49471b37593d410d3163b14b7e0a7",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/agent-icons/muse-code.svg": {
+   "file": "_media/251f3967c1282de228c0.svg",
+   "bytes": 1735,
+   "type": "image/svg+xml",
+   "sha": "805ef9a35305393eb5a89be46b0708c9b119b3308ca44aaedd1457ff04857060",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/agent-icons/prime-agent.svg": {
+   "file": "_media/52a07c30043742bdea30.svg",
+   "bytes": 18671,
+   "type": "image/svg+xml",
+   "sha": "5dc9a3f60d22cda35611830b0886e8d20370178f4fb861502a51720fad1580d7",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/mobile-agent-session-v2.jpeg": {
+   "file": "_media/1611b49afbe6b6054f44.jpg",
+   "bytes": 150793,
+   "type": "image/jpeg",
+   "sha": "1ff5affd49c6d51b55f7f5e508f530fae82e25e3a248c32b1f7e67e9b5971fd4",
+   "opt": 1
+  },
+  "https://herdr.dev/assets/mobile-switch-menu-v2.jpeg": {
+   "file": "_media/422d9eb94469974ea89a.jpg",
+   "bytes": 105386,
+   "type": "image/jpeg",
+   "sha": "1fecb0ace21abba47eb36b58a0c6e6c552d52b038f23d987887c09ee6805684e",
+   "opt": 1
+  }
+ },
+ "failed": {}
+}

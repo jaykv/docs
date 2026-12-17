@@ -796,7 +796,9 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
         run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none",
              "--sparse", "--branch", ref, url, str(t)])
         inc_dir = (src.get("includes") or "").strip("/")
-        run(["git", "sparse-checkout", "set", "--no-cone", f"/{path}/", *([f"/{inc_dir}/"] if inc_dir else [])], cwd=t)
+        data_dir = (src.get("data") or "").strip("/")
+        run(["git", "sparse-checkout", "set", "--no-cone", f"/{path}/",
+             *[f"/{d}/" for d in (inc_dir, data_dir) if d]], cwd=t)
         commit = run(["git", "rev-parse", "HEAD"], cwd=t)
         root = t / path
         if not root.is_dir():
@@ -835,6 +837,14 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
                     (out / "_includes").mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, out / "_includes" / f.name)
                     includes.append({"path": f"_includes/{f.name}", "sha256": sha256(f.read_bytes())})
+        # data files a component renders (herdr's <ConfigReference /> reads a
+        # JSON file outside the docs folder), kept in _data/
+        if data_dir and (t / data_dir).is_dir():
+            for f in sorted((t / data_dir).iterdir()):
+                if f.is_file() and f.suffix.lower() in (".json", ".yml", ".yaml"):
+                    (out / "_data").mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, out / "_data" / f.name)
+                    includes.append({"path": f"_data/{f.name}", "sha256": sha256(f.read_bytes())})
     if not files:
         raise RuntimeError("no Markdown files found")
     return {"files": files, "commit": commit, "failed": [], "includes": includes}
@@ -861,7 +871,8 @@ def sync_one(slug: str, src: dict) -> bool:
     if src["type"] == "git" and not NO_CACHE and prev.get("type") == "git" and prev.get("commit") \
             and prev.get("source") == f"https://github.com/{src.get('repo')}" \
             and prev.get("path") == src["path"].strip("/") \
-            and prev.get("includes_path") == ((src.get("includes") or "").strip("/") or None):
+            and prev.get("includes_path") == ((src.get("includes") or "").strip("/") or None) \
+            and prev.get("data_path") == ((src.get("data") or "").strip("/") or None):
         head = remote_commit(git_url(src), src.get("ref", "main"))
         if head and head == prev["commit"]:
             log(f"   ok {slug}: unchanged at {head[:7]} (cached, no clone)")
@@ -894,6 +905,7 @@ def sync_one(slug: str, src: dict) -> bool:
         "commit": result.get("commit"),
         **({"path": src["path"].strip("/")} if src["type"] == "git" else {}),
         **({"includes_path": src["includes"].strip("/")} if src.get("includes") else {}),
+        **({"data_path": src["data"].strip("/")} if src.get("data") else {}),
         "updated": updated,
         "content_hash": chash,
         "pages": len(result["files"]),

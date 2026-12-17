@@ -38,3 +38,8 @@ pairs:
     - { original: https://t3.codes/docs,                         ours: t3code/ }
     - { original: https://t3.codes/docs/install,                 ours: t3code/install/ }
     - { original: https://t3.codes/docs/terminal,                ours: t3code/terminal/ }
+  herdr:
+    - { original: https://herdr.dev/tui/docs/,                       ours: herdr/ }
+    - { original: https://herdr.dev/tui/docs/quick-start/,           ours: herdr/quick-start/ }
+    - { original: https://herdr.dev/tui/docs/agents/,                ours: herdr/agents/ }
+    - { original: https://herdr.dev/tui/docs/config-reference/,      ours: herdr/config-reference/ }

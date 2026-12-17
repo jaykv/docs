@@ -20,6 +20,7 @@ The site **works with no internet** (it's made to be dropped into an air-gapped 
 | Aider | `/aider/` | Jekyll just-the-docs | repo `aider/website/docs` |
 | fx | `/fx/` | Next.js (Vercel) | `llms.txt` |
 | T3 Code | `/t3code/` | Astro (Blume) | repo `docs/user` |
+| Herdr | `/herdr/` | Astro Starlight | repo `docs/next/website/src/content/docs` |
 
 Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 

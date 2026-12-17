@@ -14,6 +14,7 @@ This repository is an unofficial, automated mirror. It is not affiliated with or
 | Aider | Aider-AI | Apache-2.0 |
 | fx | Vercel | Not openly licensed — © Vercel |
 | T3 Code | T3 Tools | MIT |
+| Herdr | herdr | Apache-2.0 |
 
 For the openly licensed docs, the upstream license applies to the mirrored files.
 

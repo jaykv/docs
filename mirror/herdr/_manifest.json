@@ -1,0 +1,124 @@
+{
+  "slug": "herdr",
+  "type": "git",
+  "source": "https://github.com/herdrdev/herdr",
+  "commit": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+  "path": "docs/next/website/src/content/docs",
+  "data_path": "docs/next/website/src/data",
+  "updated": "2026-12-17T06:41:17+00:00",
+  "content_hash": "d3b421ef442944ae13b5346d51e79c29547d8864df9820f39dabe6f3474cd93c",
+  "pages": 22,
+  "failed": [],
+  "files": [
+    {
+      "path": "add-herdr-support.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/add-herdr-support.mdx",
+      "sha256": "8e3d60189734d0eac485a2668dde89019d8b7717e7aa2813a593ffb6890a40ad"
+    },
+    {
+      "path": "agent-automation.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/agent-automation.mdx",
+      "sha256": "dd6c5a1435d36b12cad07aa9ba185d1bb3ead424bc7daccbb34527ba6f0f0808"
+    },
+    {
+      "path": "agent-skill.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/agent-skill.mdx",
+      "sha256": "f30f9f4b35cc5618975ae2cfb21eba7a66e6fba66b5ca14430e6618eb3d5a777"
+    },
+    {
+      "path": "agents.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/agents.mdx",
+      "sha256": "c119ece87db6dc2520204583723f6b655b13810bbea4a179c1a803a0b87b0f3c"
+    },
+    {
+      "path": "cli-reference.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/cli-reference.mdx",
+      "sha256": "13a5bb49452bf47759f9a85c2f5c7e5b540aa52388c52d59859b0a84d076a8fc"
+    },
+    {
+      "path": "concepts.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/concepts.mdx",
+      "sha256": "b179d11399a840ed5ee5d8495d7d28d8f095d0672a9bc1767478f3c0abbacb56"
+    },
+    {
+      "path": "config-reference.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/config-reference.mdx",
+      "sha256": "2a1e7016bb0f4944f2b1087283cdf87a59637ca4354744baab70e7670d55d8d3"
+    },
+    {
+      "path": "configuration.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/configuration.mdx",
+      "sha256": "518d388234dbc59628bbefeba4303925fbb1d296ce6d4f68be3d3f340731efb9"
+    },
+    {
+      "path": "connecting-machines.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/connecting-machines.mdx",
+      "sha256": "f88b681889d750d7a3ef4c7d226b2ef808c6ae6384fe2b33ff1db0894de22bec"
+    },
+    {
+      "path": "how-to-work.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/how-to-work.mdx",
+      "sha256": "c75674e4eebcafd4f734eea0fe6206317ff92a7cd3b0a85bf3e976dccf052b9c"
+    },
+    {
+      "path": "index.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/index.mdx",
+      "sha256": "2bbf7c2149a1b9b3a1699c3ad505afdb0996203d64b0359762a101153c3f57e4"
+    },
+    {
+      "path": "install.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/install.mdx",
+      "sha256": "9cd23cb6791ebdfdb815f73e4989ad62a099badaeebfa2c07d81f479766a6eee"
+    },
+    {
+      "path": "integrations.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/integrations.mdx",
+      "sha256": "90378dc6e53c9b1f8c23456c285d6e9f210ae2aeb6578c77a9f72b3b3c2889ed"
+    },
+    {
+      "path": "keyboard.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/keyboard.mdx",
+      "sha256": "d495106599b1b766bd27182ca5f07c2d6d8bf6c014b802301bae9712d1aa5561"
+    },
+    {
+      "path": "marketplace.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/marketplace.mdx",
+      "sha256": "9ed9a2ef82577ae78ed92f9d81772d73832745d1fd0f3768a7d23b44074cd464"
+    },
+    {
+      "path": "persistence-remote.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/persistence-remote.mdx",
+      "sha256": "e86aca5eb273634ce0a68ce3d335f5be00d89598ceac48fab041c8c37505e478"
+    },
+    {
+      "path": "plugins.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/plugins.mdx",
+      "sha256": "ee9ef20dd41762f33c73ecaa1a194d42f6acf3d92bd35258d586bd79e9fccfea"
+    },
+    {
+      "path": "quick-start.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/quick-start.mdx",
+      "sha256": "ad3600c3fb4d4aa608bf1bab6048429bb06b5502c1ff9c21d19a326b54957ab1"
+    },
+    {
+      "path": "session-state.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/session-state.mdx",
+      "sha256": "7d79023cd42d3cdfc39bbba9d875a935bea82c7f5338343089d393f2c7224970"
+    },
+    {
+      "path": "socket-api.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/socket-api.mdx",
+      "sha256": "1b92d7810e56ae6310f41e318bd771f926e6e8b6a2ce4189e9dfeb4bce9e3d15"
+    },
+    {
+      "path": "troubleshooting.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/troubleshooting.mdx",
+      "sha256": "f0219c6ab8b1612170c62e512b8c9c4ac97e9394f6d5fc7c22829ace815080d0"
+    },
+    {
+      "path": "windows-beta.mdx",
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/windows-beta.mdx",
+      "sha256": "8630377ce26963373cac62d20c700c6d19060671cc2d8096650e0196d67b549b"
+    }
+  ]
+}

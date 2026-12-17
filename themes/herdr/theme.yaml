@@ -1,0 +1,7 @@
+fonts:
+  - https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " | "
+title_suffix: herdr (mirror)
+card_grids: true

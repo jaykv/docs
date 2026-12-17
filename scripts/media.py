@@ -69,6 +69,8 @@ COMPONENT = re.compile(r"<[A-Z][\w.]*\b[^<>]*?/?>", re.S)
 MEDIA_EXT = re.compile(r"\.(?:png|jpe?g|gif|webp|avif|svg|mp4|webm|mov|m4v|ogv)(?:[?#]|$)", re.I)
 ATTR = re.compile(r"\b(src|poster|srcset)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*[\"']([^\"']*)[\"']\s*\})", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
+# a picture drawn from CSS in the page (`style={{ '--logo': "url('/a.svg')" }}`)
+CSS_URL = re.compile(r"""url\(\s*['"]?([^'")\s]+)['"]?\s*\)""")
 
 
 def log(m: str) -> None:
@@ -91,6 +93,7 @@ def refs(text: str) -> list[str]:
             v = m.group(2) or m.group(3) or m.group(4) or ""
             if m.group(1).lower() in ("src", "poster") and MEDIA_EXT.search(v):
                 out.append(v)
+    out += [u for u in CSS_URL.findall(text) if MEDIA_EXT.search(u)]
     for t in TAG.finditer(text):
         for m in ATTR.finditer(t.group(0)):
             v = m.group(2) or m.group(3) or m.group(4) or ""

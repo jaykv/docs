@@ -1,0 +1,46 @@
+{# Sidebar tree, search button and mode toggle. Themes can ship their own
+   nav.html to change the markup; most only restyle these classes. #}
+
+{# herdr.dev (Starlight): every group is a collapsible section, open by default #}
+{% macro tree(items, level=0) -%}
+<ul class="nav-list nav-l{{ level }}">
+{% for it in items %}
+  {% if it.children %}
+  <li class="nav-group{% if level == 0 %} nav-top{% endif %}">
+    <details open>
+      <summary class="nav-sub{% if it.active %} active{% endif %}">
+        {% if it.href %}<a href="{{ it.href }}"{% if it.active %} aria-current="page"{% endif %}>{{ it.title }}</a>{% else %}<span>{{ it.title }}</span>{% endif %}
+        <svg class="caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      {{ tree(it.children, level + 1) }}
+    </details>
+  </li>
+  {% else %}
+  <li><a class="nav-link{% if it.active %} active{% endif %}" href="{{ it.href }}"{% if it.active %} aria-current="page"{% endif %}{% if it.external %} target="_blank" rel="noopener"{% endif %}><span>{{ it.title }}</span>{% if it.external %} <span class="ext">↗</span>{% endif %}</a></li>
+  {% endif %}
+{% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro search_button(site, label="Search...", kbd="Ctrl K") -%}
+<button class="search-btn" type="button" data-search aria-label="Search {{ site.name }} docs">
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <span class="search-label">{{ site.search_label or label }}</span>
+  <kbd class="search-kbd">{{ site.search_kbd or kbd }}</kbd>
+</button>
+{%- endmacro %}
+
+{% macro mode_toggle() -%}
+<button class="mode-btn" type="button" data-mode aria-label="Toggle dark mode">
+  <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+</button>
+{%- endmacro %}
+
+{# Copies the page's Markdown source (written beside it as <page>.md) to the
+   clipboard, ready to paste into an agent; falls back to opening the file. #}
+{% macro copy_page(cls="hdr-link", label="Copy page") -%}
+<button class="{{ cls }} copy-md" type="button" data-copy-md="{{ md_url or 'index.md' }}" title="Copy this page as Markdown"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-copy-label>{{ label }}</span></button>
+{%- endmacro %}
+
+{# The harness's own logo, saved by scripts/brand.py; nothing when none was saved. #}

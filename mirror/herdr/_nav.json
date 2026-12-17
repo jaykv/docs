@@ -1,0 +1,136 @@
+{
+ "slug": "herdr",
+ "start": "https://herdr.dev/tui/docs/install/",
+ "scraped": "2026-12-17T06:57:30.140Z",
+ "pages_key": "22fd3f650ae22903",
+ "tabs": [
+  {
+   "title": "Herdr",
+   "href": "https://herdr.dev/tui/docs/install/",
+   "items": [
+    {
+     "title": "Start here",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://herdr.dev/tui/docs/"
+      },
+      {
+       "title": "Install",
+       "href": "https://herdr.dev/tui/docs/install/"
+      },
+      {
+       "title": "Quick start",
+       "href": "https://herdr.dev/tui/docs/quick-start/"
+      },
+      {
+       "title": "Concepts",
+       "href": "https://herdr.dev/tui/docs/concepts/"
+      },
+      {
+       "title": "Keyboard",
+       "href": "https://herdr.dev/tui/docs/keyboard/"
+      }
+     ]
+    },
+    {
+     "title": "Using Herdr",
+     "children": [
+      {
+       "title": "How to work with Herdr",
+       "href": "https://herdr.dev/tui/docs/how-to-work/"
+      },
+      {
+       "title": "Agents",
+       "href": "https://herdr.dev/tui/docs/agents/"
+      },
+      {
+       "title": "Agent automation",
+       "href": "https://herdr.dev/tui/docs/agent-automation/"
+      },
+      {
+       "title": "Session state and restore",
+       "href": "https://herdr.dev/tui/docs/session-state/"
+      },
+      {
+       "title": "Persistence and remote access",
+       "href": "https://herdr.dev/tui/docs/persistence-remote/"
+      },
+      {
+       "title": "Connecting machines",
+       "href": "https://herdr.dev/tui/docs/connecting-machines/"
+      }
+     ]
+    },
+    {
+     "title": "Configure",
+     "children": [
+      {
+       "title": "Configuration",
+       "href": "https://herdr.dev/tui/docs/configuration/"
+      },
+      {
+       "title": "Config reference",
+       "href": "https://herdr.dev/tui/docs/config-reference/"
+      },
+      {
+       "title": "Plugins",
+       "href": "https://herdr.dev/tui/docs/plugins/"
+      },
+      {
+       "title": "Marketplace",
+       "href": "https://herdr.dev/tui/docs/marketplace/"
+      }
+     ]
+    },
+    {
+     "title": "Reference",
+     "children": [
+      {
+       "title": "CLI reference",
+       "href": "https://herdr.dev/tui/docs/cli-reference/"
+      },
+      {
+       "title": "Socket API",
+       "href": "https://herdr.dev/tui/docs/socket-api/"
+      },
+      {
+       "title": "Integrations",
+       "href": "https://herdr.dev/tui/docs/integrations/"
+      },
+      {
+       "title": "Agent skill file",
+       "href": "https://herdr.dev/tui/docs/agent-skill/"
+      },
+      {
+       "title": "Windows support",
+       "href": "https://herdr.dev/tui/docs/windows-beta/"
+      }
+     ]
+    },
+    {
+     "title": "Build for Herdr",
+     "children": [
+      {
+       "title": "Add Herdr support to your agent",
+       "href": "https://herdr.dev/tui/docs/add-herdr-support/"
+      }
+     ]
+    },
+    {
+     "title": "Help",
+     "children": [
+      {
+       "title": "Troubleshooting",
+       "href": "https://herdr.dev/tui/docs/troubleshooting/"
+      },
+      {
+       "title": "Preview docs",
+       "href": "https://herdr.dev/tui/docs/preview/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -17,10 +17,15 @@
 #   exclude     regexes; matching URLs (llms) or file paths (git) are skipped
 #   subdirs     (git) only copy these folders under `path` (plus root files)
 #   includes    (git) folder of Jekyll `{% include %}` snippets, kept in mirror/<slug>/_includes
+#   data        (git) folder of JSON/YAML that components render (e.g. herdr's
+#               <ConfigReference />), kept in mirror/<slug>/_data
 #   strip       (llms) URL prefix removed to build the local file path
 #   enabled     set to false to pause a source without deleting its mirror
 #   theme       folder in themes/ that styles this harness's site
 #   site_base   URL prefix of pages on the official site (maps their links to our pages)
+#   site_suffix (git) how a page's address ends on that site: "/" (default) or ".html"
+#   link_base   another base path the pages' own links use for the docs (herdr's
+#               "/docs/x/", served at /tui/docs/x/)
 #   nav_start   official page whose sidebar (and header tabs) we copy for our nav
 #   nav_root    CSS selector of that sidebar, when it can't be found on its own
 #   nav_mode    tabs: each section has its own sidebar (header tabs); single: one sidebar
@@ -232,6 +237,7 @@ harnesses:
     theme: aider
     nav_start: https://aider.chat/docs/
     site_base: https://aider.chat/docs/
+    site_suffix: .html
     changelog:
       kind: github_file
       repo: Aider-AI/aider
@@ -281,3 +287,26 @@ harnesses:
       kind: github_releases
       repo: pingdotgg/t3code
       tag_re: '^v(?P<version>\d+\.\d+\.\d+)$'
+
+  herdr:
+    name: Herdr
+    vendor: herdr
+    homepage: https://herdr.dev/tui/docs/
+    license: Apache-2.0
+    type: git
+    repo: herdrdev/herdr
+    ref: master
+    path: docs/next/website/src/content/docs   # the pages published at herdr.dev/tui/docs
+    exclude: ['^(ja|zh-cn)/']                 # translations
+    data: docs/next/website/src/data          # JSON the <ConfigReference /> page renders
+    theme: herdr
+    nav_start: https://herdr.dev/tui/docs/install/
+    site_base: https://herdr.dev/tui/docs/
+    link_base: /docs/                         # the pages link to each other as /docs/<page>/
+    nav_mode: single
+    changelog:
+      kind: github_file
+      repo: herdrdev/herdr
+      path: docs/next/CHANGELOG.md
+      version_re: '^## \[(?P<version>[^\]]+)\](?:\s*-\s*(?P<date>\d{4}-\d{2}-\d{2}))?'
+      skip: ['(?i)^unreleased$']

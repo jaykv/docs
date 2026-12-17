@@ -174,7 +174,8 @@ def picture_html(pic: dict | None) -> str:
 
 def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
              assets: set[str], upstream_base: str, media: dict[str, str] | None = None,
-             page_url: str = "", retabify: bool = False, repo_file_url: str = "") -> str:
+             page_url: str = "", retabify: bool = False, repo_file_url: str = "",
+             link_base: str = "") -> str:
     media = media or {}
     soup = BeautifulSoup(body, "lxml")
     src_dir = posixpath.dirname(src_rel)
@@ -203,6 +204,20 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
             continue
         path, _, frag = href.partition("#")
         path = path.split("?", 1)[0]
+        if path.startswith("/") and not path.startswith("//") and upstream_base:
+            # site-absolute ("/docs/quick-start/"): under the docs' own base path
+            # it is one of our pages; anywhere else it is the original site's
+            up = urlsplit(upstream_base)
+            bases = ["/" + b.strip("/") + "/" if b.strip("/") else "/" for b in (up.path, link_base) if b]
+            bp = next((b for b in bases if (path.rstrip("/") + "/").startswith(b)), None)
+            if bp:
+                path = path[len(bp):] if len(path) > len(bp) else "index"
+                path = "/".join([".."] * src_dir.count("/") + ([".."] if src_dir else []) + [path])
+            else:
+                a["href"] = f"{up.scheme}://{up.netloc}{href}"
+                a["target"] = "_blank"
+                a["rel"] = "noopener"
+                continue
         target = resolve(path) if path else None
         if target is None:
             if path and repo_file_url:
@@ -416,7 +431,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
 
     assets = set()
     for p in mdir.rglob("*"):
-        if p.is_file() and p.suffix.lower() not in DOC_EXT and not p.name.startswith("_"):
+        if p.is_file() and p.suffix.lower() not in DOC_EXT and not p.name.startswith("_") \
+                and p.relative_to(mdir).parts[0] != "_data":   # read at build time, not served
             rel = p.relative_to(mdir).as_posix()
             assets.add(rel)
             dest = site_out / rel
@@ -484,6 +500,11 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
             raw = liquid_page(raw, fm)
         raw = astro_base(raw, urlsplit(upstream_base or "").path)
         raw = overview_landing(raw, src.get("site_base") or "")
+        raw = css_var_images(raw)
+        if tmeta.get("card_grids"):
+            raw = card_markers(raw)
+        if "<ConfigReference" in raw:
+            raw = config_reference(raw, mdir / "_data" / "config-reference.json")
         body = convert(raw, title=None)
         if src["type"] == "llms":
             body = make_rewriter(info.get("url", ""), rel, url_map)(body)
@@ -514,7 +535,14 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
         content = fix_html(content, rel, here, page_dirs, assets, upstream_base, media,
                            info.get("url", "") if src["type"] == "llms" else "",
                            retabify=bool(tmeta.get("rebuild_tabs")),
-                           repo_file_url=info.get("url", "") if src["type"] == "git" else "")
+                           repo_file_url=info.get("url", "") if src["type"] == "git" else "",
+                           link_base=src.get("link_base") or "")
+        if "@@hd-cfg-filter@@" in content:
+            content = config_keys_html(content)
+            body = re.sub(r"@@hd-cfg-filter@@\n+", "", body)
+        if "@@hd-card" in content:
+            content = cards_html(content)
+            body = re.sub(r"[ \t]*@@/?hd-cards?@@[ \t]*\n+", "", body)
         if 'class="hd-inline-toc"' in content:   # kramdown {:toc}: the page's own heading list
             def tree(tokens):
                 return "<ul>" + "".join(f'<li><a href="#{t["id"]}">{t.get("html") or t["name"]}</a>' + (tree(t["children"]) if t.get("children") else "") + "</li>" for t in tokens) + "</ul>"
@@ -564,10 +592,10 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
                      "tab": tab.get("title", "") if len(tabs) > 1 else "",
                      "nav_title": next((n["title"] for n in walk_nodes(tab["items"]) if n.get("rel") == rel), title),
                      "trail": trail_to(tab["items"], rel) or ([section] if section else []),
-                     "upstream": info.get("url") or manifest["source"],
+                     "upstream": site_page_url(src, rel) or info.get("url") or manifest["source"],
                      "converted": info.get("converted_from_html", False),
                      "prev": prev_, "next": nxt, "section": section, "path": rel,
-                     "is_home": here == "" },
+                     "is_home": here == "", "hero": splash_hero(fm, panel_link) },
             "nav": render_nodes(tab["items"], here, page_dirs, collapsible=tmeta.get("collapsible_groups") or False),
             "top_tabs": [
                 {"title": t["title"], "href": rel_url(here, page_dirs[t["first"]]) if t.get("first") else t.get("url", "#"),
@@ -993,6 +1021,134 @@ def mk_to_nodes(mk: list, slug: str, doc_paths: list[str]) -> list[dict]:
             if rel:
                 out.append({"title": title, "rel": rel})
     return out
+
+
+CSS_VAR_IMG_RE = re.compile(
+    r"""<span\s+class="([^"]*)"\s+style=\{\{\s*['"]--[\w-]+['"]\s*:\s*["']url\(\s*['"]?([^'")\s]+)['"]?\s*\)["']\s*\}\}([^>]*)>\s*</span>""")
+
+
+def site_page_url(src: dict, rel: str) -> str:
+    """a git source's page on the docs site itself (its repo file is no page to
+    read): site_base + the page's path, ending in `site_suffix` ("/" by
+    default, ".html" for Jekyll's aider.chat)."""
+    base = src.get("site_base")
+    if src.get("type") != "git" or not base:
+        return ""
+    stem = rel.rsplit(".", 1)[0]
+    if posixpath.basename(stem).lower() in ("index", "readme"):
+        stem = posixpath.dirname(stem)
+        return base.rstrip("/") + "/" + (stem + "/" if stem else "")
+    return base.rstrip("/") + "/" + stem + src.get("site_suffix", "/")
+
+
+CARD_OPEN_RE = re.compile(r"^([ \t]*)<(CardGrid|Card)\b[^>]*?(/?)>", re.M)
+CARD_CLOSE_RE = re.compile(r"^([ \t]*)</(CardGrid|Card)>", re.M)
+
+
+def card_markers(raw: str) -> str:
+    """Starlight <CardGrid>/<Card>: marker lines around them, which the
+    converter passes through and cards_html turns into a card grid (the
+    Markdown copy drops them). Code fences are left alone."""
+    parts = re.split(r"(^[ \t]*```.*?^[ \t]*```[ \t]*$)", raw, flags=re.M | re.S)
+    for k in range(0, len(parts), 2):
+        t = parts[k]
+        t = CARD_OPEN_RE.sub(lambda m: m.group(0) if m.group(3) else
+                             f"{m.group(1)}@@hd-{'cards' if m.group(2) == 'CardGrid' else 'card'}@@\n\n{m.group(0)}", t)
+        t = CARD_CLOSE_RE.sub(lambda m: f"{m.group(0)}\n\n{m.group(1)}@@/hd-{'cards' if m.group(2) == 'CardGrid' else 'card'}@@", t)
+        parts[k] = t
+    return "".join(parts)
+
+
+def cards_html(content: str) -> str:
+    content = re.sub(r"(?:<p>)?\s*@@hd-cards@@\s*(?:</p>)?", '<div class="hd-cards">', content)
+    content = re.sub(r"(?:<p>)?\s*@@/hd-cards@@\s*(?:</p>)?", "</div>", content)
+    content = re.sub(r"(?:<p>)?\s*@@hd-card@@\s*(?:</p>)?", '<div class="hd-card">', content)
+    return re.sub(r"(?:<p>)?\s*@@/hd-card@@\s*(?:</p>)?", "</div>", content)
+
+
+def splash_hero(fm: dict, link) -> dict | None:
+    """Starlight's `template: splash` home page: its hero (tagline and buttons)."""
+    hero = fm.get("hero") if fm.get("template") == "splash" else None
+    if not isinstance(hero, dict):
+        return None
+    acts = [{"text": a.get("text", ""), "href": link(a.get("link", "#")),
+             "variant": a.get("variant", "primary")}
+            for a in hero.get("actions") or [] if isinstance(a, dict)]
+    return {"tagline": hero.get("tagline", ""), "actions": acts}
+
+
+def css_var_images(raw: str) -> str:
+    """`<span class="agent-logo" style={{ '--logo': "url('/a.svg')" }}></span>` (a
+    picture drawn from a CSS variable, herdr's agent list) -> an <img>, so the
+    saved copy is used and the picture shows without the site's own CSS."""
+    return CSS_VAR_IMG_RE.sub(lambda m: f'<img class="{m.group(1)}" src="{m.group(2)}" alt=""{m.group(3).rstrip()}>', raw)
+
+
+def config_reference(raw: str, data: Path) -> str:
+    """herdr's <ConfigReference /> lists every config.toml key from a JSON file:
+    one section per group, each key with its type, default and description."""
+    try:
+        sections = json.loads(data.read_text())["sections"]
+    except (OSError, ValueError, KeyError):
+        return raw
+    cell = lambda t: str(t if t is not None else "").replace("|", "\\|").replace("\n", " ").strip()
+    out = ["@@hd-cfg-filter@@", ""]
+    for sec in sections:
+        out += [f"## {sec.get('title') or sec.get('id')}", ""]
+        if sec.get("description"):
+            out += [cell(sec["description"]), ""]
+        out += ["| Key | Type | Default | Description |", "| --- | --- | --- | --- |"]
+        for k in sec.get("keys") or []:
+            vals = k.get("values") or k.get("allowed") or []
+            desc = cell(k.get("description"))
+            if vals:
+                desc += " Allowed: " + ", ".join(f"`{cell(v)}`" for v in vals) + "."
+            out.append(f"| `{cell(k.get('key'))}` | {cell(k.get('type'))} | `{cell(k.get('default'))}` | {desc} |")
+        out.append("")
+    return re.sub(r"<ConfigReference\b[^>]*/>", lambda m: "\n".join(out), raw)
+
+
+def config_keys_html(content: str) -> str:
+    """The key tables config_reference wrote, shown as herdr.dev shows them: one
+    entry per key (name, type, default, then the description) under a box that
+    filters them (themes/herdr/page.html)."""
+    soup = BeautifulSoup(content, "lxml")
+    n = 0
+    for t in soup.find_all("table"):
+        if [th.get_text(strip=True) for th in t.find_all("th")] != ["Key", "Type", "Default", "Description"]:
+            continue
+        box = soup.new_tag("div", attrs={"class": "hd-cfg"})
+        for tr in t.find_all("tr")[1:]:
+            key, typ, dflt, desc = tr.find_all("td")
+            item = soup.new_tag("div", attrs={"class": "hd-cfg-key"})
+            head = soup.new_tag("p", attrs={"class": "hd-cfg-head"})
+            for c in key.contents:
+                head.append(c)
+            if typ.get_text(strip=True):
+                tag = soup.new_tag("span", attrs={"class": "hd-cfg-type"})
+                tag.string = typ.get_text(strip=True)
+                head.append(" ")
+                head.append(tag)
+            if dflt.get_text(strip=True):
+                d = soup.new_tag("span", attrs={"class": "hd-cfg-def"})
+                d.append("default ")
+                for c in list(dflt.contents):
+                    d.append(c)
+                head.append(" ")
+                head.append(d)
+            item.append(head)
+            p = soup.new_tag("p")
+            for c in list(desc.contents):
+                p.append(c)
+            item.append(p)
+            box.append(item)
+            n += 1
+        (t.find_parent("div", class_="table-wrap") or t).replace_with(box)
+    html_ = "".join(str(x) for x in (soup.body or soup).contents)
+    flt = ('<div class="hd-cfg-filter"><input type="search" data-cfg-filter aria-label="Filter keys" '
+           'placeholder="filter keys, e.g. sidebar, prefix, sound…">'
+           f'<span data-cfg-count data-total="{n}">{n} keys</span></div>')
+    return re.sub(r"<p>@@hd-cfg-filter@@</p>", flt, html_, count=1)
 
 
 def overview_landing(raw: str, site_base: str) -> str:
