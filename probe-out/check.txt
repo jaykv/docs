@@ -1,0 +1,30 @@
+https://jaykv.github.io/docs/: 1572 pages, 328 problems
+
+                raw-markup remote-embed stale-anchor
+aider                    3                          
+antigravity                                       31
+claude-code                                      112
+codex                                 2          101
+hermes                                            79
+
+raw-markup (warn), 3:
+  aider/leaderboards/edit/index.html  {{ row.model }}
+  aider/leaderboards/index.html  {{ row.model }}
+  aider/leaderboards/refactor/index.html  {{ row.model }}
+
+remote-embed (warn), 2:
+  codex/enterprise/apps-and-connectors/index.html  https://player.vimeo.com/video/1238920850?badge=0&autopause=0&player_id=0&app_id=58479
+  codex/enterprise/roles-and-workspace-permissions/index.html  https://player.vimeo.com/video/1215495812
+
+stale-anchor (info), 323:
+  claude-code/agent-sdk/cost-tracking/index.html  -> claude-code/agent-sdk/cost-tracking/index.html#estimates-not-billing
+  claude-code/agent-sdk/custom-tools/index.html  -> claude-code/agent-sdk/permissions/index.html#calls-an-allow-rule-never-approves
+  claude-code/agent-sdk/custom-tools/index.html  -> claude-code/agent-sdk/custom-tools/index.html#structured-content-in-python
+  claude-code/agent-sdk/observability/index.html  -> claude-code/monitoring-usage/index.html#tool-output-span-event
+  claude-code/agent-sdk/observability/index.html  -> claude-code/monitoring-usage/index.html#new-context-gates
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/agent-sdk/permissions/index.html#rules-in-settings-files
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/agent-sdk/permissions/index.html#calls-an-allow-rule-never-approves
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/sandbox-setup/index.html#auto-allow-mode
+  claude-code/agent-sdk/python/index.html  -> claude-code/agent-sdk/cost-tracking/index.html#estimates-not-billing
+  claude-code/agent-sdk/python/index.html  -> claude-code/sandbox-setup/index.html#the-unsandboxed-retry-escape-hatch
+  ... and 313 more
