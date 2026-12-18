@@ -364,6 +364,13 @@
    "sha": "808d11aa29ff4596b3e3b4a093dc5accf0c3a8b2c39a9087be5af5b080d117b2",
    "opt": 1
   },
+  "https://mintcdn.com/claude-code/h0dn5eMdlA7RD-he/images/permission-prompt-bash-light.png?fit=max&auto=format&n=h0dn5eMdlA7RD-he&q=85&s=46e1c20ab454411e4e0577bf3102fa90": {
+   "file": "_media/62936278eb5c6a9d2bb5.png",
+   "bytes": 17405,
+   "type": "image/png",
+   "sha": "9cf00b5d3b830c3465a0c8237814fd02835f74a53b3e2f31f19cef8f0acccec6",
+   "opt": 1
+  },
   "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-loop-diagram.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=1c6e8f28d80dba14a7287419656f1237": {
    "file": "_media/00f6cede4c86922d5cfe.svg",
    "bytes": 2334,
@@ -502,13 +509,6 @@
    "bytes": 218673,
    "type": "image/png",
    "sha": "c1c669d7c7fc6fab3ced80dda99ad5bd2103442aa749ceed2ccce9a9466ab393",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/oPEcZp0Gyh2Ue0nL/images/permission-prompt-bash-light.png?fit=max&auto=format&n=oPEcZp0Gyh2Ue0nL&q=85&s=3dc1954415fa4dc29f00729cf5b2b29c": {
-   "file": "_media/41fcdb862a3ca14f8755.png",
-   "bytes": 17438,
-   "type": "image/png",
-   "sha": "ca7ec464298155e08198b30c5f801465081cd435556f3cdbf6facdb541607418",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/qq7LHDi_F0aeFHgk/images/plugin-eval-report.png?fit=max&auto=format&n=qq7LHDi_F0aeFHgk&q=85&s=106eb6e6a70a6565f891ea3a4564f87d": {

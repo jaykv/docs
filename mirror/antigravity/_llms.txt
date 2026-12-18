@@ -163,6 +163,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Build a live bouncing-ball odds game](https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game/): Build BounceOdds, a live bouncing-ball prediction market game in Node.js and HTML5 Canvas with zero npm dependencies, using /plan to lock down architecture and /browser for a targeted smoke check.
 - [Build a 3D pop-out poster studio](https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio/): Build a zero-dependency Node.js and browser 3D Pop-Out Poster Studio powered by Nano Banana 3 layer splitting, using /rewind to snap visual experiments back cleanly and /copy btw to paste tailored layer-swap prompts.
 - [Draft a launch brief from messy files](https://antigravity.google/docs/learn/draft-a-launch-brief/): Turn four messy launch files into a polished one-page brief in the Antigravity App using side-by-side drafts, inline comments, and team-ready sharing.
+- [Build an interactive quarterly review hub](https://antigravity.google/docs/learn/build-interactive-quarterly-review/): Connect the official Google Drive (@drive), Google Sheets, and Gmail plugins in the Antigravity App to turn scattered quarterly files into a clickable 4-tab review hub with /generative_ui, save team formatting rules with /learn, and stage an unsent Gmail pre-read draft.
 
 ### Antigravity SDK
 - [Antigravity SDK overview](https://antigravity.google/docs/sdk/overview/): Build autonomous Python agents with the Google Antigravity SDK, including local runtime orchestration, safety policies, tools, MCP, and subagents.
@@ -207,7 +208,8 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Migrate from Claude Code](https://antigravity.google/docs/migration/claude-code/): Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.
 - [Migrate from Codex](https://antigravity.google/docs/migration/codex/): Import your Codex config.toml MCP servers, skills, custom prompts, and AGENTS.md instructions into Google Antigravity in one reversible plugin.
 - [Migrate from Cursor](https://antigravity.google/docs/migration/cursor/): Import your Cursor MCP servers and .cursor/rules/*.mdc files into Google Antigravity as one reversible plugin, or use Antigravity directly inside Cursor.
-- [Firebase Studio migration](https://antigravity.google/docs/firebase-studio-migration/): Antigravity is Google's next-generation, agent-first platform. It's designed to be the primary home for high-velocity, autonomous development workflows.
+- [Migrate from Jules](https://antigravity.google/docs/migration/jules/): Export your Jules settings, memories, setup scripts, and scheduled tasks before December 31, 2026, and move your projects to Google Antigravity.
+- [Firebase Studio migration](https://antigravity.google/docs/firebase-studio-migration/): Antigravity is Google's agent-first development platform. It is built for local, autonomous development workflows, bringing AI-assisted coding and…
 - [Workflows to skills migration](https://antigravity.google/docs/migration/workflows-to-skills/): Learn how to migrate your legacy Antigravity workflows to modern, standard Agent skills.
 
 ### Business

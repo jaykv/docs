@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://fx.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-16T19:29:06+00:00",
-  "content_hash": "08e440fc43425d0b79aac4ee99bd046f9dcc012868ef64dd1c324cddc7270c94",
+  "updated": "2026-12-18T15:46:44+00:00",
+  "content_hash": "98db1eb7398ae8713c773651622d3413bd03f31ce26a2abe271e6b139a72b7f8",
   "pages": 50,
   "failed": [],
   "files": [
@@ -369,7 +369,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/share-feedback.md",
       "converted_from_html": false,
-      "sha256": "a12f1936f3ec8b54e0d2c957f8eafecf4949755e78dab02e07dee7eb6a3e0197"
+      "sha256": "8ef4f995387a345b724786a241ee6d20e83778057b93b4b5e1d8ae40a2eed3bb"
     },
     {
       "path": "lib.md",

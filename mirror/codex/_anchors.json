@@ -1469,7 +1469,7 @@
 ]
 ]
 ],
-"sha256": "67d3f0c64897ea26b48e62a634ced7dbd2763a47104e12a0923cc528986de588"
+"sha256": "8db00f9799441cae41118a95c43bf874684e3156451687922df9b669293ad203"
 },
 "automations.md": {
 "anchors": [
@@ -3348,7 +3348,7 @@
 ]
 ]
 ],
-"sha256": "def84cf869fd5bf9cdd72dfe70e7e494364290a847fa76f0cd4c27bac8a2e2bb"
+"sha256": "dbee08bbbc7011be64dda4e6ca28da257f313f144f6ab2f488334ba9fa0f7173"
 },
 "chrome-extension.md": {
 "anchors": [
@@ -4307,7 +4307,7 @@
 ]
 ]
 ],
-"sha256": "40b14bece669dd88da0589de57e172d13164638ad3b6a2f46ac7436744c5e895"
+"sha256": "6e8b5d16eb14126367ddc6d05fafe2f0fb847db126cdadc01a98919b19791856"
 },
 "config-file/config-sample.md": {
 "anchors": [],
@@ -6222,6 +6222,30 @@
 ]
 ],
 [
+"Use your dot on Apple Watch",
+[
+"use-your-dot-on-apple-watch"
+]
+],
+[
+"Set up your watch",
+[
+"set-up-your-watch"
+]
+],
+[
+"Add your dot to your watch face",
+[
+"add-your-dot-to-your-watch-face"
+]
+],
+[
+"Notifications",
+[
+"notifications"
+]
+],
+[
 "Email your dot",
 [
 "email-your-dot"
@@ -6270,7 +6294,7 @@
 ]
 ]
 ],
-"sha256": "d4dd937c2ade2da1968f03dc6c496ea2e1787e333d3ecb41abeb60c0f8fcf1ed"
+"sha256": "4566ed09f3319a7747be44282a49b5df432e615b15381d2bb301041ae80953b3"
 },
 "dots/computers-and-apps.md": {
 "anchors": [
@@ -6900,6 +6924,20 @@
 ]
 ],
 [
+"Managed authorization for plugins (beta)",
+[
+"managed-authentication-beta",
+"managed-authorization-for-plugins",
+"managed-authorization-for-plugins-beta"
+]
+],
+[
+"Does ChatGPT support EMA and ID-JAG?",
+[
+"does-chatgpt-support-ema-and-id-jag"
+]
+],
+[
 "Manage dynamic tools",
 [
 "manage-dynamic-tools"
@@ -6980,7 +7018,7 @@
 ]
 ]
 ],
-"sha256": "56f098862144d5bbccd629e93cfd0a867ad3184eced9e964a16002c8a25d58d7"
+"sha256": "cb42c65559ca21bf2a24ceb3519b295ab606530fde92775d2547f65bcc72d8a6"
 },
 "enterprise/chatgpt-slack-and-teams.md": {
 "anchors": [
@@ -7764,6 +7802,12 @@
 ]
 ],
 [
+"Configure how credentials are sent to the gateway",
+[
+"configure-how-credentials-are-sent-to-the-gateway"
+]
+],
+[
 "Handle credentials at the gateway",
 [
 "handle-credentials-at-the-gateway",
@@ -7825,7 +7869,7 @@
 ]
 ]
 ],
-"sha256": "9511f51631488186b2195ff7bf95ead8f8101faa8cce72f667ed30a1364f40cb"
+"sha256": "b7294b6eb62e47464e9a0171fa1ca45cf98f8d28463fcee600bb979f0f72e7d9"
 },
 "enterprise/connect-to-vertex-ai.md": {
 "anchors": [
@@ -9606,7 +9650,7 @@
 ]
 ]
 ],
-"sha256": "bb6aff1f8f7593f3b6c49dd80d708e61e07c76f9def9ea4f3675f188356fe33a"
+"sha256": "5e352e7562c2573b210d7d98d89649a910952b8f92576f09d3158f000fce6382"
 },
 "enterprise/security-cookbook.md": {
 "anchors": [
@@ -11459,6 +11503,12 @@
 ]
 ],
 [
+"Limit GitHub repository access",
+[
+"limit-github-repository-access"
+]
+],
+[
 "Private networking (VPN)",
 [
 "connect-to-private-services-with-tailscale",
@@ -11574,7 +11624,7 @@
 ]
 ]
 ],
-"sha256": "0f9819199bba791e5b9a56f32c9e7a0f1db756f1c76aff1d6da489d6f5e55e83"
+"sha256": "1a22356c00a837ff8e80df52f76dfe3ab355db4049f9ecda63b85e7f4f650d9f"
 },
 "environments/dev-box.md": {
 "anchors": [
@@ -12347,7 +12397,7 @@
 ]
 ]
 ],
-"sha256": "c0eb7e492e44bbc006871f9cf62ef3b9aec0a9eaace0c068443c425adbd4af84"
+"sha256": "e560e258c72dcf4e95bc1e6a9f392416a1f8d88dd661c3ccaa3ec2013a932660"
 },
 "github-action.md": {
 "anchors": [
@@ -12403,9 +12453,22 @@
 "hipaa-configuration.md": {
 "anchors": [
 [
-"Who\u2019s this for",
+"Who this guide is for",
 [
+"who-this-guide-is-for",
 "whos-this-for"
+]
+],
+[
+"Scope",
+[
+"scope"
+]
+],
+[
+"Overview",
+[
+"overview"
 ]
 ],
 [
@@ -12421,9 +12484,10 @@
 ]
 ],
 [
-"Codex sign-in",
+"Sign-in and workspace access",
 [
-"codex-sign-in"
+"codex-sign-in",
+"sign-in-and-workspace-access"
 ]
 ],
 [
@@ -12433,15 +12497,12 @@
 ]
 ],
 [
-"Enable Codex",
+"Configure workspace access and permissions",
 [
+"configure-role-based-access-control",
+"configure-workspace-access-and-permissions",
+"enable-access",
 "enable-codex"
-]
-],
-[
-"Configure role-based access control",
-[
-"configure-role-based-access-control"
 ]
 ],
 [
@@ -12458,8 +12519,9 @@
 ]
 ],
 [
-"Example 1: Enable the Google Drive plugin",
+"Example 1: Configure the Google Drive connector",
 [
+"example-1-configure-the-google-drive-connector",
 "example-1-enable-the-google-drive-app",
 "example-1-enable-the-google-drive-plugin"
 ]
@@ -12489,7 +12551,7 @@
 ]
 ]
 ],
-"sha256": "d98def4866816d34ab192e7ce339a71b053ca92bf2d59edd40cda23484f234ce"
+"sha256": "90d58cda754882b06f0a51c472e922306f0102d928d5208af3e8f6213f952060"
 },
 "hooks.md": {
 "anchors": [
@@ -12775,7 +12837,7 @@
 ]
 ]
 ],
-"sha256": "44bc6988e0557448dc99f8529c04afeae5213af5fb453d631459956600f9b8ff"
+"sha256": "7753c14c5aff09bb0369f5ebb0a4c6533131291b9820f521990e37fc1174cfa4"
 },
 "image-inputs.md": {
 "anchors": [
@@ -19728,7 +19790,7 @@
 ]
 ]
 ],
-"sha256": "2b7f96386a069c0c769b44ab1a6e17089c04caf6589550e685fd0dfd93231a82"
+"sha256": "08c68ef43d699cfcb2b116afd956a3ae9747ddac651dfdad9b433e815b2ed9ed"
 },
 "security/cli.md": {
 "anchors": [
@@ -20478,6 +20540,41 @@
 ]
 ],
 "sha256": "3170e1da62db726d1f3a46187c95d59e29a3ee066f76ba1e49aa2fcbaefa9976"
+},
+"security/daybreak-red-team.md": {
+"anchors": [
+[
+"Install the plugins",
+[
+"install-the-plugins"
+]
+],
+[
+"Prepare a campaign",
+[
+"prepare-a-campaign"
+]
+],
+[
+"Relay best practices",
+[
+"relay-best-practices"
+]
+],
+[
+"Review and run the campaign",
+[
+"review-and-run-the-campaign"
+]
+],
+[
+"Follow the campaign",
+[
+"follow-the-campaign"
+]
+]
+],
+"sha256": "f7d26cd226c318c369235baa98514ddeb3dc30dc1d5119b4c13367ba89d533f7"
 },
 "security/faq.md": {
 "anchors": [
@@ -22112,7 +22209,7 @@
 ]
 ]
 ],
-"sha256": "8e9b74d9ae17519d2b32611fa7a82f354662d7fa71b11bc023b0793b3800c094"
+"sha256": "9568a53651062580957ba27edb91eecb646cd3a52e0177bfca7bdea0dcf111a3"
 },
 "space.md": {
 "anchors": [
@@ -22892,6 +22989,24 @@
 },
 "whats-new.md": {
 "anchors": [
+[
+"December 14\u201318, 2026",
+[
+"december-1418-2026"
+]
+],
+[
+"Use your dot on Apple Watch",
+[
+"use-your-dot-on-apple-watch"
+]
+],
+[
+"Give your dot its own email address",
+[
+"give-your-dot-its-own-email-address"
+]
+],
 [
 "December 14, 2026",
 [
@@ -23793,7 +23908,7 @@
 ]
 ]
 ],
-"sha256": "a633bc712d45db88aee60a1a1d16994d2fbe765e707cebcbac76962a3af2718d"
+"sha256": "7689f5cac0b92a7e0151457f16393a7a2642a981f78fa392d0d9127d955bf377"
 },
 "whats-new/chat-and-work.md": {
 "anchors": [
@@ -24486,6 +24601,6 @@
 ]
 ]
 ],
-"sha256": "93659399917d7ba905ae0a175a8124803f63771374c6cbfe6a68f3feb8ae83a0"
+"sha256": "83a93321404105baba7555c5f0aa8840507922c2e923b664f3a2a960b8f165ff"
 }
 }

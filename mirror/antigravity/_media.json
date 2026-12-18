@@ -925,6 +925,41 @@
    "sha": "c6851793d48faf812421cf040a446d93e8ad8028707145aea92880222a74df77",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/learn/build-interactive-quarterly-review-learn-menu.webp": {
+   "file": "_media/5badba5c66c47a4a0340.webp",
+   "bytes": 32618,
+   "type": "image/webp",
+   "sha": "eb8497026e50e7ea1f58456f95257e09054d38d46389a41fb125a20c5b8a36f3",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-interactive-quarterly-review-learn-proposal.webp": {
+   "file": "_media/f7472fa0e43d94f8caf5.webp",
+   "bytes": 118966,
+   "type": "image/webp",
+   "sha": "5c863a0e3dbe25b8c8fd63cbd7eeb003c37d860939f5634a2e6d601e1181cf43",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-interactive-quarterly-review-poster.webp": {
+   "file": "_media/5726ee1a78290d9b76c9.webp",
+   "bytes": 16116,
+   "type": "image/webp",
+   "sha": "d6dd63b76bd6368de00f6f51dd9bc8c500eb5fb34ef3c0e29b7d7c69e708d2f6",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-interactive-quarterly-review-summary.webp": {
+   "file": "_media/443484108087fe9cefe8.webp",
+   "bytes": 74790,
+   "type": "image/webp",
+   "sha": "ae821f7fae5a05965a474ec6264939d9c15b3048e4f9c302b760f4a285c914a7",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/learn/build-interactive-quarterly-review-voice.webp": {
+   "file": "_media/fb36b9489c36a1b6a50d.webp",
+   "bytes": 76552,
+   "type": "image/webp",
+   "sha": "67e9f48f56976fb0445a6bee756e48f256b7973d60d8ce3608c13df7d3c7a240",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/learn/build-live-bouncing-ball-odds-game-poster.webp": {
    "file": "_media/0cd253ec2185dde787c9.webp",
    "bytes": 43190,

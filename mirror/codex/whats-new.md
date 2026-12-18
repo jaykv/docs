@@ -6,6 +6,30 @@ For every versioned update, bug fix, and minor improvement, see the [ChatGPT and
 
 
 
+## December 14–18, 2026
+
+
+
+
+### Use your dot on Apple Watch
+
+[Read messages, dictate replies, or call your dot](https://learn.chatgpt.com/docs/dots/channels#use-your-dot-on-apple-watch) without taking out your iPhone. Add shortcuts to your watch face to reach your dot with a tap.
+
+Rolling out to eligible Plus, Pro, and Business users with watchOS 26 or later.
+
+
+
+
+### Give your dot its own email address
+
+Email your dot a task, forward it a message, or CC it on a thread and tell it how to help.
+
+Your dot can also email other people from its own address and read their replies. For example, ask it to get a revised quote from a vendor and compare it with the original. Only you can give your dot instructions.
+
+To [set up email](https://learn.chatgpt.com/docs/dots/channels#email-your-dot), open your dot’s profile and go to **Customize** > **Contact info**. Select **Set up** next to **Email**.
+
+Available on Pro and Business, and rolling out on Plus.
+
 ## December 14, 2026
 
 

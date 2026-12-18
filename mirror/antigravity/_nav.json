@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-16T19:30:17.268Z",
- "pages_key": "20b84a1ae03e55b1",
+ "scraped": "2026-12-18T15:48:21.920Z",
+ "pages_key": "2b1d276f5d4118a5",
  "tabs": [
   {
    "title": "Get started",
@@ -113,6 +113,10 @@
       {
        "title": "Gemini CLI",
        "href": "https://antigravity.google/docs/cli/gcli-migration/"
+      },
+      {
+       "title": "Jules",
+       "href": "https://antigravity.google/docs/migration/jules/"
       },
       {
        "title": "Firebase Studio",
@@ -697,6 +701,10 @@
       {
        "title": "Draft a launch brief from messy files",
        "href": "https://antigravity.google/docs/learn/draft-a-launch-brief/"
+      },
+      {
+       "title": "Interactive quarterly review hub",
+       "href": "https://antigravity.google/docs/learn/build-interactive-quarterly-review/"
       }
      ]
     }

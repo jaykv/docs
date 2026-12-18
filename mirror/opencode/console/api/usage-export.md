@@ -1,8 +1,8 @@
 # Usage export API
 
 `GET https://opencode.ai/console/api/v2/usage/export` returns a workspace's usage as CSV, with one row per UTC day,
-member or service account, provider, and model. It's the same file the **Export usage** button downloads from
-**Activity › Usage**.
+member or service account, provider, and model. To download usage for a single person instead, open their
+[member page](/console/members#member-details) in the Console and click **Export usage**.
 
 ```bash
 curl --fail-with-body "https://opencode.ai/console/api/v2/usage/export?range=30d" \
