@@ -1,0 +1,182 @@
+[
+  {
+    "href": "https://code.claude.com/docs/llms.txt",
+    "text": "/docs/llms.txt"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/hooks-guide",
+    "text": "Skip to main content"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/overview",
+    "text": "Claude Code Docs home page"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/legal-and-compliance",
+    "text": "Resources"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agents",
+    "text": "Overview"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/sub-agents",
+    "text": "Create custom subagents"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-view",
+    "text": "Agent view"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-teams",
+    "text": "Run agent teams"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/cross-session-messaging",
+    "text": "Cross-session messaging"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/workflows",
+    "text": "Dynamic workflows"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/worktrees",
+    "text": "Isolate sessions with worktrees"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/mcp-quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/mcp",
+    "text": "Reference"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/skills",
+    "text": "Extend Claude with skills"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/artifacts",
+    "text": "Share session output as artifacts"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/channels",
+    "text": "Push external events to Claude"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/scheduled-tasks",
+    "text": "Run prompts on a schedule"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/goal",
+    "text": "Goals"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/headless",
+    "text": "Programmatic usage"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/deep-links",
+    "text": "Launch sessions from links"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/large-codebases",
+    "text": "Monorepos and large repos"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/troubleshoot-install",
+    "text": "Troubleshoot installation and login"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/troubleshooting",
+    "text": "Troubleshoot performance and stability"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/debug-your-config",
+    "text": "Debug configuration"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/errors",
+    "text": "Error reference"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/plugins/overview",
+    "text": "plugins"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/hooks",
+    "text": "Hooks reference"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/security-guidance",
+    "text": "how the security-guidance plugin integrates with Claude Code"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/sandbox-setup",
+    "text": "network request"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/authentication",
+    "text": "credential storage"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/auto-mode-classifier-billing",
+    "text": "classifier request charges"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/interactive-mode",
+    "text": "model-setting exception"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/settings-reference",
+    "text": "autoContinueAtUsageLimit"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/plugins/mods/api",
+    "text": "mod"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/permissions",
+    "text": "Edit deny rule"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/memory",
+    "text": "CLAUDE.md"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/cli-reference",
+    "text": "restricted mode"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+    "text": "tools an Agent SDK app marks always_ask"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-sdk/typescript",
+    "text": "permission mode approves the call"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/glossary",
+    "text": "system reminder"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/permission-modes",
+    "text": "dontAsk mode"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/settings",
+    "text": "managed settings"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/managed-mcp",
+    "text": "managed-mcp.json file"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/plugins/mods/overview",
+    "text": "mod"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/env-vars",
+    "text": "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP"
+  }
+]

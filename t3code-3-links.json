@@ -1,0 +1,266 @@
+[
+  {
+    "href": "https://t3.codes/docs/terminal",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://t3.codes/",
+    "text": "Code"
+  },
+  {
+    "href": "https://t3.codes/download",
+    "text": "Download"
+  },
+  {
+    "href": "https://t3.codes/docs",
+    "text": "T3 Code User Guide"
+  },
+  {
+    "href": "https://t3.codes/docs/install",
+    "text": "Install T3 Code"
+  },
+  {
+    "href": "https://t3.codes/docs/welcome-page",
+    "text": "Welcome page"
+  },
+  {
+    "href": "https://t3.codes/docs/faq",
+    "text": "FAQ"
+  },
+  {
+    "href": "https://t3.codes/docs/thread-migration",
+    "text": "Threads from older T3 Code versions"
+  },
+  {
+    "href": "https://t3.codes/docs/thread-sidebar",
+    "text": "Working with threads"
+  },
+  {
+    "href": "https://t3.codes/docs/composer",
+    "text": "Messages and context"
+  },
+  {
+    "href": "https://t3.codes/docs/permission-modes",
+    "text": "Permission modes"
+  },
+  {
+    "href": "https://t3.codes/docs/diffs",
+    "text": "Diffs and workspace files"
+  },
+  {
+    "href": "https://t3.codes/docs/source-control",
+    "text": "Source control"
+  },
+  {
+    "href": "https://t3.codes/docs/activity-log",
+    "text": "Activity log"
+  },
+  {
+    "href": "https://t3.codes/docs/subagents",
+    "text": "Subagents and delegation"
+  },
+  {
+    "href": "https://t3.codes/docs/portable-handoffs",
+    "text": "Context in portable handoffs"
+  },
+  {
+    "href": "https://t3.codes/docs/question-attachments",
+    "text": "Files in question answers"
+  },
+  {
+    "href": "https://t3.codes/docs/browser",
+    "text": "Built-in browser"
+  },
+  {
+    "href": "https://t3.codes/docs/browser-import",
+    "text": "Import browser sessions"
+  },
+  {
+    "href": "https://t3.codes/docs/default-browser",
+    "text": "Use T3 Code as your default browser"
+  },
+  {
+    "href": "https://t3.codes/docs/devices",
+    "text": "Devices"
+  },
+  {
+    "href": "https://t3.codes/docs/html-renders",
+    "text": "Visual replies and MCP apps"
+  },
+  {
+    "href": "https://t3.codes/docs/snap-shot",
+    "text": "SnapShots"
+  },
+  {
+    "href": "https://t3.codes/docs/voice-input",
+    "text": "Voice input"
+  },
+  {
+    "href": "https://t3.codes/docs/prompt-links",
+    "text": "Prompt links"
+  },
+  {
+    "href": "https://t3.codes/docs/project-settings",
+    "text": "Settings and project overrides"
+  },
+  {
+    "href": "https://t3.codes/docs/t3-json",
+    "text": "Project configuration (t3.json) and actions"
+  },
+  {
+    "href": "https://t3.codes/docs/multi-repo-projects",
+    "text": "Projects with several repositories"
+  },
+  {
+    "href": "https://t3.codes/docs/workflows",
+    "text": "Workflows"
+  },
+  {
+    "href": "https://t3.codes/docs/text-generation",
+    "text": "Text generation models"
+  },
+  {
+    "href": "https://t3.codes/docs/tools",
+    "text": "MCP servers and skills"
+  },
+  {
+    "href": "https://t3.codes/docs/appearance",
+    "text": "Appearance and themes"
+  },
+  {
+    "href": "https://t3.codes/docs/custom-frontends",
+    "text": "Custom frontends on desktop"
+  },
+  {
+    "href": "https://t3.codes/docs/keybindings",
+    "text": "Keybindings"
+  },
+  {
+    "href": "https://t3.codes/docs/keyboard-focus",
+    "text": "Keyboard focus"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-codex",
+    "text": "Codex"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-claude",
+    "text": "Claude"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-grok",
+    "text": "Grok Build"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-antigravity",
+    "text": "Antigravity"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-opencode",
+    "text": "OpenCode"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-kiro",
+    "text": "Kiro"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-pi",
+    "text": "Pi"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-muse",
+    "text": "Muse Code"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-fx",
+    "text": "fx"
+  },
+  {
+    "href": "https://t3.codes/docs/providers-acp",
+    "text": "ACP providers"
+  },
+  {
+    "href": "https://t3.codes/docs/remote-access",
+    "text": "Remote access"
+  },
+  {
+    "href": "https://t3.codes/docs/t3-connect-troubleshooting",
+    "text": "T3 Connect troubleshooting"
+  },
+  {
+    "href": "https://t3.codes/docs/mobile-notifications",
+    "text": "Mobile notifications"
+  },
+  {
+    "href": "https://t3.codes/docs/home-screen-widgets",
+    "text": "Home Screen widgets"
+  },
+  {
+    "href": "https://t3.codes/docs/guest-links",
+    "text": "Guest links"
+  },
+  {
+    "href": "https://t3.codes/docs/outside-agents",
+    "text": "Outside agents"
+  },
+  {
+    "href": "https://t3.codes/docs/secrets",
+    "text": "Secrets"
+  },
+  {
+    "href": "https://t3.codes/docs/secrets-1password-service-account",
+    "text": "1Password service account on a remote server"
+  },
+  {
+    "href": "https://t3.codes/docs/secrets-1password-connect",
+    "text": "1Password Connect on a remote server"
+  },
+  {
+    "href": "https://t3.codes/docs/background-service",
+    "text": "Running T3 Code in the background"
+  },
+  {
+    "href": "https://t3.codes/docs/updating",
+    "text": "Updating T3 Code"
+  },
+  {
+    "href": "https://t3.codes/docs/usage",
+    "text": "Usage and limits"
+  },
+  {
+    "href": "https://t3.codes/docs/diagnostics",
+    "text": "Maintenance, power, and diagnostics"
+  },
+  {
+    "href": "https://t3.codes/docs/cli",
+    "text": "CLI reference (t3)"
+  },
+  {
+    "href": "https://t3.codes/docs/telemetry",
+    "text": "Product usage data and diagnostics"
+  },
+  {
+    "href": "https://t3.codes/docs/triage",
+    "text": "Triage an issue"
+  },
+  {
+    "href": "https://t3.codes/docs/managed-policy",
+    "text": "Managed policy"
+  },
+  {
+    "href": "https://t3.codes/docs/open-source-licenses",
+    "text": "Open source licenses"
+  },
+  {
+    "href": "https://t3.codes/terms-of-service",
+    "text": "Terms"
+  },
+  {
+    "href": "https://t3.codes/privacy-policy",
+    "text": "Privacy"
+  },
+  {
+    "href": "https://t3.codes/security-policy",
+    "text": "Security"
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "href": "https://hermesagent.com/docs",
+    "text": "Hermes Agent"
+  },
+  {
+    "href": "https://hermesagent.com/marketplace?kind=skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://hermesagent.com/marketplace?kind=plugins",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://hermesagent.com/",
+    "text": "Download"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-stories",
+    "text": "User Stories & Use Cases"
+  },
+  {
+    "href": "https://hermesagent.com/marketplace",
+    "text": "Browse the Marketplace"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/overview",
+    "text": "Overview"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/tool-gateway",
+    "text": "Tool Gateway"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/cron",
+    "text": "Scheduled Tasks (Cron)"
+  },
+  {
+    "href": "https://hermesagent.com/docs/reference/automation-blueprints-catalog",
+    "text": "Automation Blueprints Catalog"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/delegation",
+    "text": "Subagent Delegation"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/kanban",
+    "text": "Kanban (Multi-Agent Board)"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/codex-app-server-runtime",
+    "text": "Codex App-Server Runtime"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/kanban-tutorial",
+    "text": "Kanban tutorial"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes",
+    "text": "Kanban worker lanes"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway",
+    "text": "Kanban Multi-Gateway Deployment"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/goals",
+    "text": "Persistent Goals"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/heartbeat",
+    "text": "Session Heartbeats"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/loops",
+    "text": "Recurring Loops"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/code-execution",
+    "text": "Code Execution"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/hooks",
+    "text": "Event Hooks"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/batch-processing",
+    "text": "Batch Processing"
+  },
+  {
+    "href": "https://hermesagent.com/compare",
+    "text": "Compare Hermes Agent"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/features/plugins",
+    "text": "plugin"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/multi-profile-gateways",
+    "text": "multi-agent gateways"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/security",
+    "text": "Trusted-by-placement extension points"
+  },
+  {
+    "href": "https://hermesagent.com/docs/developer-guide/plugin-llm-access",
+    "text": "ctx.side_question"
+  },
+  {
+    "href": "https://hermesagent.com/docs/developer-guide/plugins",
+    "text": "Build a Plugin guide"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/bot-mode",
+    "text": "Group Chat"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/configuration",
+    "text": "stt.prompt"
+  },
+  {
+    "href": "https://hermesagent.com/docs/user-guide/messaging/webhooks",
+    "text": "inbound webhook platform"
+  }
+]

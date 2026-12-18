@@ -1,0 +1,94 @@
+[
+  {
+    "href": "https://fx.sh/",
+    "text": ""
+  },
+  {
+    "href": "https://fx.sh/docs",
+    "text": "docs"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/cli",
+    "text": "cli"
+  },
+  {
+    "href": "https://fx.sh/docs/lib",
+    "text": "lib"
+  },
+  {
+    "href": "https://fx.sh/try",
+    "text": "try"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/quick-start",
+    "text": "Quick start"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/examples",
+    "text": "Examples"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/prompts",
+    "text": "Prompts and streaming"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/models",
+    "text": "Models"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/providers",
+    "text": "Providers"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/tools",
+    "text": "Tools"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/images",
+    "text": "Images"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/steering",
+    "text": "Steering"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/checkpoints",
+    "text": "Save and restore"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/durability",
+    "text": "Durability"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/mcp",
+    "text": "MCP"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/node",
+    "text": "Node.js"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/webassembly",
+    "text": "WebAssembly"
+  },
+  {
+    "href": "https://fx.sh/docs/lib/api",
+    "text": "API reference"
+  },
+  {
+    "href": "https://fx.sh/changelog",
+    "text": "changelog"
+  },
+  {
+    "href": "https://fx.sh/privacy",
+    "text": "privacy"
+  },
+  {
+    "href": "https://fx.sh/terms",
+    "text": "terms"
+  }
+]
