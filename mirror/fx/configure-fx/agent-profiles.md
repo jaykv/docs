@@ -3,12 +3,10 @@ title: "Agent profiles"
 description: "Limit what fx or a subagent can use, and set its model and prompt."
 canonical_url: https://fx.sh/docs/configure-fx/agent-profiles
 markdown_url: https://fx.sh/docs/configure-fx/agent-profiles.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Agent profiles
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 An agent profile is a saved setup for one agent: the tools and MCP servers it can use, its permission mode, its model and reasoning effort, and instructions of its own. What a profile sets is what the agent gets. What it leaves out comes from the agent that started it. Run fx in a profile, or ask fx to start a [subagent](https://fx.sh/docs/capabilities/subagents.md) in one.
 
@@ -60,9 +58,9 @@ Profile names use lowercase letters, digits, `-`, and `_`, and are at most 64 ch
 
 In `tools` and `mcp_servers`, `"*"` stands for every tool or server fx has, and `"!name"` removes one. `["*", "!shell"]` allows every tool except `shell`, and `[]` allows none.
 
-Listing [`toolbox`](https://fx.sh/docs/capabilities/tools.md#how-the-agent-finds-skills-and-mcp-tools) lets the agent search for skills and tools, open them, and run them. Opening a skill also counts as `skill`: a profile that lists `skill` without `toolbox` can only open skills, and `["*", "!skill"]` lets the agent search and run but not read skills. A profile that lists a tool offered on demand, such as one set to `on_demand` (dev channel only, ships in v0.0.21) with [`tool_placement`](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand), gets `toolbox` to run it. `!toolbox` leaves `toolbox` out, whatever else the profile lists.
+Listing [`toolbox`](https://fx.sh/docs/capabilities/tools.md#how-the-agent-finds-skills-and-mcp-tools) lets the agent search for skills and tools, open them, and run them. Opening a skill also counts as `skill`: a profile that lists `skill` without `toolbox` can only open skills, and `["*", "!skill"]` lets the agent search and run but not read skills. A profile that lists a tool offered on demand, such as one set to `on_demand` with [`tool_placement`](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand), gets `toolbox` to run it. `!toolbox` leaves `toolbox` out, whatever else the profile lists.
 
-fx 0.0.20 and earlier also take `capability_search` and `mcp_select_tool` here. fx still reads them as before, with a warning to write `toolbox` (dev channel only, ships in v0.0.21). fx also warns about an entry it ignores (dev channel only, ships in v0.0.21): a name no tool has, a pattern such as `read_*`, `!*` (write `[]` to give the agent none of fx's tools), and an `mcp_` name, since MCP tools follow `mcp_servers`. The warnings show when fx starts with the profile or you start an [instance](https://fx.sh/docs/using-fx/instances.md) in it, and in `fx doctor config`.
+fx 0.0.20 and earlier also take `capability_search` and `mcp_select_tool` here. fx still reads them as before, with a warning to write `toolbox`. fx also warns about an entry it ignores: a name no tool has, a pattern such as `read_*`, `!*` (write `[]` to give the agent none of fx's tools), and an `mcp_` name, since MCP tools follow `mcp_servers`. The warnings show when fx starts with the profile or you start an [instance](https://fx.sh/docs/using-fx/instances.md) in it, and in `fx doctor config`.
 
 fx ignores keys it doesn't know. A value it can't use, such as an unknown effort, stops the profile from loading.
 

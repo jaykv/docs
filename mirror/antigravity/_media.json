@@ -1209,6 +1209,13 @@
    "sha": "34d2aab01eb647544a96c72aadaf57c22ed80cfa4b1727d9623ca7f141bba425",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/plugins/plugin-sidecar-permissions-review.png": {
+   "file": "_media/9d32eeb786e9ba82bddb.png",
+   "bytes": 121465,
+   "type": "image/png",
+   "sha": "98325510498997d3ce6fd523ef0c2b0d72f2f431b13d8ad50bc5234f90115cc6",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/remote-agents/app-create-remote-project.png": {
    "file": "_media/7f1b85d61124783f61a1.png",
    "bytes": 43129,
@@ -1404,6 +1411,77 @@
    "sha": "a9cc9ebc165d033bf577fcd908732cd4350c71debb7b6be5492bb5e3dbb17160",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/themes/themes-app-active-chat.png": {
+   "file": "_media/5e3d8df90aaf09d3f42c.webp",
+   "bytes": 178826,
+   "type": "image/webp",
+   "sha": "6132aa59a519a86f0f297c28ab560f5da56c42a860903bb39342318e28897c74",
+   "orig_bytes": 1707908,
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-app-greenhouse.png": {
+   "file": "_media/5fa0f943d5700d3fbc17.png",
+   "bytes": 182454,
+   "type": "image/png",
+   "sha": "0bc7c7f74feaf4d79a8d2f119aec045f9e82338d0ff09be20c0d9232737ff3dc",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-app-plugin-card.png": {
+   "file": "_media/37d533f0b5517e57d9b4.png",
+   "bytes": 110036,
+   "type": "image/png",
+   "sha": "3129155c421ad735c06e4a4932c7add94bf664e0e944d6a24a37c87a00ac7bb0",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-app-settings-preset.png": {
+   "file": "_media/43876052df2b8fcd149d.png",
+   "bytes": 215136,
+   "type": "image/png",
+   "sha": "1b87f5bbbe4608b96429398fa9f73418fc2096420d09846bc2efa22824639e3b",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-cli-active.png": {
+   "file": "_media/53d4760aa365e5de5c96.png",
+   "bytes": 41543,
+   "type": "image/png",
+   "sha": "646150cf84bef622f47fba5f1ce4af6ab8d7c4fafdf8acdc0dfa556c4b26eeda",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-cli-gruvbox-light.png": {
+   "file": "_media/2461a5e2681e7d7e0158.png",
+   "bytes": 45528,
+   "type": "image/png",
+   "sha": "693e5d75fcf84afd2e41aa23b8aad0c6bb061cfbebafdc188befe1a6a2241d93",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-cli-new-custom.png": {
+   "file": "_media/6613a35daf42200dcb68.png",
+   "bytes": 31777,
+   "type": "image/png",
+   "sha": "c47cfb6c164b9358ce5bebed40c81570e8367573e37565b29b79656ce4722dbf",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-cli-picker.png": {
+   "file": "_media/b1f0119aee98a4eb283f.png",
+   "bytes": 84441,
+   "type": "image/png",
+   "sha": "f3101f52e1fa78648cd9a987bacc7618607c02a1509f812a538575c853206219",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/themes/themes-cli-rose-pine.png": {
+   "file": "_media/f6bf6587c3010f8a99b6.png",
+   "bytes": 58407,
+   "type": "image/png",
+   "sha": "c4910eaa3fe32b36f982c75bd490478abcf5cb477adf269873289842af366810",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/tools/mcp-add-custom-server.png": {
+   "file": "_media/a8c99407a933b2f9dea0.png",
+   "bytes": 50085,
+   "type": "image/png",
+   "sha": "c844ec8dd4169b0a0e016df717db82fe8ffdc3167b44418488bde6a94b64935b",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/tools/mcp-oauth-authenticate.png": {
    "file": "_media/8843b2b60278e6654e22.png",
    "bytes": 24091,
@@ -1595,8 +1673,8 @@
    "sha": "60a9c11e4177f749f078992de582a783b0c358a99d9e1aba12ea2bc1c65a78bd",
    "opt": 1
   },
-  "https://www.gstatic.com/antigravity/plugins/robotics/assets/logo.svg?v=247c28138ebf": {
-   "file": "_media/52c812a8cb9a7798ec22.svg",
+  "https://www.gstatic.com/antigravity/plugins/robotics-overview/assets/logo.svg?v=247c28138ebf": {
+   "file": "_media/7bb5f9432a6e9a797827.svg",
    "bytes": 1946,
    "type": "image/svg+xml",
    "sha": "247c28138ebfaed8a15981189d42bbc926ff9cfc7c8f4bd702253fb0a31e5f74",

@@ -3,19 +3,17 @@ title: "Providers"
 description: "Run on AI Gateway, Google Gemini, a ChatGPT or Grok plan, or an OpenAI-compatible server."
 canonical_url: https://fx.sh/docs/lib/providers
 markdown_url: https://fx.sh/docs/lib/providers.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Providers
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 An agent runs on AI Gateway unless you choose another provider:
 
 | Provider | `provider` | Credentials |
 | --- | --- | --- |
 | [AI Gateway](#ai-gateway) | omitted, or `'gateway'` | An API key, or the deployment's OIDC token on Vercel |
-| [Google Gemini](#google-gemini) | `'google'` | A Gemini API key or, with `googlePlan: true` (dev channel only, ships in v0.0.21), a plan access token from `credentials()` |
+| [Google Gemini](#google-gemini) | `'google'` | A Gemini API key or, with `googlePlan: true`, a plan access token from `credentials()` |
 | [ChatGPT plan](#chatgpt-plans) | `'codex'` | The user's ChatGPT credentials, from `libfx/chatgpt` |
 | [Grok plan](#grok-plans) | `'grok'` | The user's Grok credentials, from `libfx/grok` |
 | [Custom provider](#custom-providers) | `{ name, baseUrl, models }` | An API key, or none |
@@ -50,7 +48,7 @@ const agent = createFxAgent({
 
 Name a Gemini model such as `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`, or `gemini-3.5-flash-lite`, here or in `agent.session(id, { model })`. Requests go to `/v1beta/interactions` with `x-goog-api-key`. Keys aren't refreshed, so `onCredentials` and `refreshLock` don't apply.
 
-For a local app with its own approved Google desktop client, set `googlePlan: true` (dev channel only, ships in v0.0.21) to use the user's Google AI Ultra allowance instead. The app signs the user in and supplies a current access token for each request. In this example, `tokens.load` reads the token for the session's user from your app's own store.
+For a local app with its own approved Google desktop client, set `googlePlan: true` to use the user's Google AI Ultra allowance instead. The app signs the user in and supplies a current access token for each request. In this example, `tokens.load` reads the token for the session's user from your app's own store.
 
 ```js
 const agent = createFxAgent({

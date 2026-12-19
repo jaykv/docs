@@ -3,12 +3,10 @@ title: "ACP server"
 description: "Run fx from editors and clients that support Agent Client Protocol."
 canonical_url: https://fx.sh/docs/using-fx/acp
 markdown_url: https://fx.sh/docs/using-fx/acp.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # ACP server
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 `fx acp` connects fx to editors that support Agent Client Protocol (ACP). The editor sends prompts and displays replies and tool activity; fx runs the agent.
 
@@ -45,7 +43,7 @@ Global workspace flags such as `--add-dir`, `--no-additional-dirs`, and `--conte
 
 [Connect a provider](https://fx.sh/docs/getting-started/authentication.md) before starting the client. ACP uses your fx provider settings and credentials.
 
-For `fx acp --provider google`, clients that set `clientCapabilities.auth.terminal` to `true` can offer terminal sign-in (dev channel only, ships in v0.0.21). Read `authMethods` from `initialize`. If `session/new` returns `-32000`, run the selected terminal method in a separate terminal. Append its `args` to the configured launch command. After it exits successfully, retry `session/new` on the same connection. Don't send the API key or the browser callback URL over ACP.
+For `fx acp --provider google`, clients that set `clientCapabilities.auth.terminal` to `true` can offer terminal sign-in. Read `authMethods` from `initialize`. If `session/new` returns `-32000`, run the selected terminal method in a separate terminal. Append its `args` to the configured launch command. After it exits successfully, retry `session/new` on the same connection. Don't send the API key or the browser callback URL over ACP.
 
 Project instructions and personal settings also apply when you use fx through an editor. MCP servers follow the [client-specific rules](#mcp-servers) below.
 
@@ -70,7 +68,7 @@ Each connection runs one session and one prompt at a time. Wait for the prompt r
 
 ### Google plan usage
 
-When `agentCapabilities._meta.fx.sessionUsage` is `true`, call `_fx/session/usage` (dev channel only, ships in v0.0.21) with the active Google AI Ultra session's `sessionId` between turns. The response uses the same format as [`fx usage --json`](https://fx.sh/docs/using-fx/usage-and-costs.md#check-your-google-ai-ultra-allowance). The standard `usage_update` notification measures conversation context, not your remaining allowance.
+When `agentCapabilities._meta.fx.sessionUsage` is `true`, call `_fx/session/usage` with the active Google AI Ultra session's `sessionId` between turns. The response uses the same format as [`fx usage --json`](https://fx.sh/docs/using-fx/usage-and-costs.md#check-your-google-ai-ultra-allowance). The standard `usage_update` notification measures conversation context, not your remaining allowance.
 
 ## Sessions, models, and permissions
 
@@ -121,13 +119,13 @@ To add session instructions, supply `systemPrompt` as text content blocks with `
 
 ### Compact context
 
-fx lists the `compact` and `rename` (dev channel only, ships in v0.0.21) commands in `available_commands_update` when it opens a session: after the `session/new` response, and before the `session/load` and `session/resume` responses. `fx status --json` lists the same commands under `commands`, so a client can check for it before it opens a session. Embedded libfx and WebAssembly hosts list no commands.
+fx lists the `compact` and `rename` commands in `available_commands_update` when it opens a session: after the `session/new` response, and before the `session/load` and `session/resume` responses. `fx status --json` lists the same commands under `commands`, so a client can check for it before it opens a session. Embedded libfx and WebAssembly hosts list no commands.
 
 Send a `session/prompt` whose only content is the text `/compact` to [compact the conversation](https://fx.sh/docs/using-fx/context-compaction.md) into a fresh context window right away. Unlike the terminal app, fx writes its own summary at once on every model, also on models whose provider writes the compaction in the terminal app. fx doesn't save `/compact` as a turn, and the response has `stopReason: "end_turn"` and, when fx asked the model for a summary, its token usage. On an OpenAI or Anthropic model, fx first says that compaction can drop the model's saved thinking, as a notice for clients that set `session.notices` and as message text for others.
 
 A `/compact` with more text, another content block, or `freshOutput` or `rerun` in `_meta.fx` runs as an ordinary prompt. A `/compact` that finds nothing to compact, or that a `PreCompact` hook blocks, fails with `-32600`, and a summary request that fails ends it with `-32603`. In each case the history stays as it was. `PreCompact` and `PostCompact` hooks get `trigger: "manual"`. `/compact` can't steer a running turn, and a steering message sent while it runs fails with `-32600`. `session/cancel` stops it and leaves the history as it was.
 
-### Rename a session (dev channel only, ships in v0.0.21)
+### Rename a session
 
 Send a `session/prompt` whose only content is `/rename <title>` to name the session `title`, or `/rename` alone to have fx name it again from its newest messages with the session's title model, as in the [terminal app](https://fx.sh/docs/using-fx/sessions.md#session-titles). fx saves the title as your own, sends a `session_info_update` with it, and adds a short note, such as `Renamed to "Release checklist".`, as a notice for clients that set `session.notices` and as message text for others. fx doesn't save `/rename` as a turn, and the response has `stopReason: "end_turn"`. When `/rename` alone gets no title, the title stays and a warning note says why. A title that is empty, longer than 240 bytes, more than one line, or not printable text fails with `-32602`. `session/cancel` stops the title request. Embedded libfx and WebAssembly hosts run `/rename` as an ordinary prompt.
 
@@ -143,7 +141,7 @@ Clients receive streamed messages, tool activity, permission requests, session t
 | `tool_call_update` | Tool progress, completion, or failure. |
 | `session_info_update` | Session title after a prompt or when loading history. While fx retries a model request, `_meta.fx.modelResponseRecovery` carries its `state`, `attempt`, the `cause` of the last failure fx retried or waited on, and status `message`; `null` clears it. |
 | `usage_update` | Provider-confirmed context usage when the context window is known. |
-| `available_commands_update` | The slash commands fx runs from a prompt, in `availableCommands`: `compact` and `rename` (dev channel only, ships in v0.0.21) in a native session, and none on embedded libfx and WebAssembly hosts. See [Compact context](#compact-context) and [Rename a session](#rename-a-session). |
+| `available_commands_update` | The slash commands fx runs from a prompt, in `availableCommands`: `compact` and `rename` in a native session, and none on embedded libfx and WebAssembly hosts. See [Compact context](#compact-context) and [Rename a session](#rename-a-session). |
 | `notice` | Context notices, such as content left out to fit a [context limit](https://fx.sh/docs/configure-fx/context-limits.md), for clients that set `session.notices` in `clientCapabilities`. Other clients receive them as message text. The startup notes that fx shows at launch, such as an ignored proxy warning, come as warning or info notices once, on the first session, and only to clients that set `session.notices`. |
 
 When the agent starts [subagents](https://fx.sh/docs/capabilities/subagents.md), the `session/prompt` response waits until each one reports. A report completes the subagent's tool call and then runs as another turn of the same prompt.

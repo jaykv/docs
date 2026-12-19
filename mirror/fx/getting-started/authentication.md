@@ -3,12 +3,10 @@ title: "Authentication"
 description: "Connect an account or API key for model requests."
 canonical_url: https://fx.sh/docs/getting-started/authentication
 markdown_url: https://fx.sh/docs/getting-started/authentication.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Authentication
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Connect the account or API key fx should use for model requests.
 
@@ -41,7 +39,7 @@ Google checks your plan when you sign in. If your plan ends later, fx says that 
 
 All Gemini models share your plan's monthly allowance. When you use it up, fx stops the turn and shows when the allowance resets, if Google says. Another Gemini model doesn't help until then. To keep working, switch to a Gemini API key with `/provider google api-key`.
 
-To check your remaining [monthly allowance](https://fx.sh/docs/using-fx/usage-and-costs.md#check-your-google-ai-ultra-allowance), open `/usage` (dev channel only, ships in v0.0.21). Earlier versions only tell you when you reach the limit.
+To check your remaining [monthly allowance](https://fx.sh/docs/using-fx/usage-and-costs.md#check-your-google-ai-ultra-allowance), open `/usage`. Earlier versions only tell you when you reach the limit.
 
 fx's [privacy policy](https://fx.sh/privacy) doesn't change: fx sends requests directly from your computer to Google, not through Vercel, and collects no telemetry. What Google does with your requests is covered by its [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), including how long it keeps them and how it uses them. Google may use prompts and responses to improve its products, and human reviewers may read them, so this connection doesn't offer zero data retention.
 

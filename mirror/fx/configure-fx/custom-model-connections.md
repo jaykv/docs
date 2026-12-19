@@ -3,7 +3,7 @@ title: "Custom model connections"
 description: "Connect fx to Ollama, vLLM, OpenRouter, and compatible endpoints."
 canonical_url: https://fx.sh/docs/configure-fx/custom-model-connections
 markdown_url: https://fx.sh/docs/configure-fx/custom-model-connections.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Custom model connections

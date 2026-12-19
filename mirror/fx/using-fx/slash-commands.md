@@ -3,12 +3,10 @@ title: "Slash commands"
 description: "Reference for commands inside the interactive shell."
 canonical_url: https://fx.sh/docs/using-fx/slash-commands
 markdown_url: https://fx.sh/docs/using-fx/slash-commands.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Slash commands
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Type `/` in fx to browse commands. For commands you run from your terminal, see [CLI commands](https://fx.sh/docs/using-fx/cli.md).
 
@@ -23,7 +21,7 @@ Type after the `/` to filter the menu. It matches a command or alias in any lett
 | `/reset` | Start a fresh conversation and stop workspace background processes. |
 | `/resume` | Open the saved-session picker. |
 | `/fork` | Start a new conversation from before a chosen prompt, with that prompt in the composer to edit. See [Fork a conversation](https://fx.sh/docs/using-fx/sessions.md#fork-a-conversation). |
-| `/rename [title]` | Rename the current conversation. Without a title, fx names it again from its newest messages (dev channel only, ships in v0.0.21). |
+| `/rename [title]` | Rename the current conversation. Without a title, fx names it again from its newest messages. |
 | `/launch [profile]` | Start another fx [instance](https://fx.sh/docs/using-fx/instances.md), optionally in an [agent profile](https://fx.sh/docs/configure-fx/agent-profiles.md), and show it. |
 | `/close` | Close the instance on screen. Closing the last one exits fx. |
 | `/agents` | List the open agents and switch to one. |

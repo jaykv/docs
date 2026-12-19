@@ -3,7 +3,7 @@ title: "Overview"
 description: "Run the fx agent from JavaScript in Node.js or the browser."
 canonical_url: https://fx.sh/docs/lib
 markdown_url: https://fx.sh/docs/lib.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Overview
@@ -68,7 +68,7 @@ Follow the [Quick start](https://fx.sh/docs/lib/quick-start.md) to install libfx
 
 ## Version compatibility
 
-These guides use libfx 0.0.20. To upgrade from 0.0.19, see [Migrating from 0.0.19](https://fx.sh/docs/lib/node.md#migrating-from-0019). For earlier versions, see [Migrating from 0.0.18](https://fx.sh/docs/lib/node.md#migrating-from-0018), [Migrating from 0.0.17](https://fx.sh/docs/lib/node.md#migrating-from-0017), [Migrating from 0.0.16](https://fx.sh/docs/lib/node.md#migrating-from-0016), [Migrating from 0.0.15](https://fx.sh/docs/lib/node.md#migrating-from-0015) and [Migrating from 0.0.14](https://fx.sh/docs/lib/node.md#migrating-from-0014). In 0.0.13 and earlier, `createFxAgent()` created what is now `createFxEngine()`. See [Migrating from 0.0.13](https://fx.sh/docs/lib/node.md#migrating-from-0013).
+These guides use libfx 0.0.21. To upgrade from 0.0.20, see [Migrating from 0.0.20](https://fx.sh/docs/lib/node.md#migrating-from-0020). For earlier versions, see [Migrating from 0.0.19](https://fx.sh/docs/lib/node.md#migrating-from-0019), [Migrating from 0.0.18](https://fx.sh/docs/lib/node.md#migrating-from-0018), [Migrating from 0.0.17](https://fx.sh/docs/lib/node.md#migrating-from-0017), [Migrating from 0.0.16](https://fx.sh/docs/lib/node.md#migrating-from-0016), [Migrating from 0.0.15](https://fx.sh/docs/lib/node.md#migrating-from-0015) and [Migrating from 0.0.14](https://fx.sh/docs/lib/node.md#migrating-from-0014). In 0.0.13 and earlier, `createFxAgent()` created what is now `createFxEngine()`. See [Migrating from 0.0.13](https://fx.sh/docs/lib/node.md#migrating-from-0013).
 
 ---
 

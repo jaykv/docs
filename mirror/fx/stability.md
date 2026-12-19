@@ -3,7 +3,7 @@ title: "Stability"
 description: "What changes between fx releases, and what auto mode lets fx do without asking."
 canonical_url: https://fx.sh/docs/stability
 markdown_url: https://fx.sh/docs/stability.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Stability

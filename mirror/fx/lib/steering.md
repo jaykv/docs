@@ -3,7 +3,7 @@ title: "Steering"
 description: "Send follow-up instructions while the agent works."
 canonical_url: https://fx.sh/docs/lib/steering
 markdown_url: https://fx.sh/docs/lib/steering.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Steering

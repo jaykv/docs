@@ -3,12 +3,10 @@ title: "MCP protocol reference"
 description: "Transports, protocol coverage, schema handling, and isolation for the fx MCP client."
 canonical_url: https://fx.sh/docs/capabilities/mcp/protocol
 markdown_url: https://fx.sh/docs/capabilities/mcp/protocol.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # MCP protocol reference
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 fx connects to MCP servers over stdio or Streamable HTTP. For setup commands and examples, see [MCP](https://fx.sh/docs/capabilities/mcp.md).
 
@@ -175,12 +173,12 @@ All `oauth` fields are optional:
 | --- | --- |
 | `client_id` | ID for a registered OAuth client. |
 | `client_secret_env` | Environment variable holding the client secret; requires `client_id`. |
-| `client_metadata_url` | Client ID Metadata Document URL, used when the server supports it and no `client_id` is set. Defaults to fx's own document, `https://fx.sh/oauth/client-metadata.json` (dev channel only, ships in v0.0.21). |
+| `client_metadata_url` | Client ID Metadata Document URL, used when the server supports it and no `client_id` is set. Defaults to fx's own document, `https://fx.sh/oauth/client-metadata.json`. |
 | `callback_port` | Port for localhost callbacks, from `1` to `65535`. Omit to use an available port. |
 | `resource` | The protected resource to request tokens for, when it must be written differently from the server's own, such as with a trailing slash. |
 | `scopes` | An array of scopes to ask for instead of the ones the server lists. Scopes the server requests when it rejects a token still take precedence. |
 
-fx picks how it identifies itself to the server's authorization server in this order: your `client_id`, then a Client ID Metadata Document when the authorization server supports them, then Dynamic Client Registration. The metadata document is the one `client_metadata_url` names, or fx's own (dev channel only, ships in v0.0.21), whose URL is its client ID. An authorization server that accepts only clients it approved needs that URL on its list before the sign-in works. Without `scopes`, fx asks for the scopes the server lists or requests. If the server rejects a token refresh, the server needs a new sign-in: its row says `needs login · renewal refused`, and `fx mcp show` and its JSON `error` give the server's error code and the local time it happened. fx keeps that reason across restarts, in a file beside your saved logins that holds no tokens. Temporary refresh failures keep the saved login. When several fx windows use one server, one window refreshes its sign-in at a time and the others use the login it saved. If fx can't save a new login, it says so: the login keeps working in that window, and the server needs a new sign-in after fx restarts.
+fx picks how it identifies itself to the server's authorization server in this order: your `client_id`, then a Client ID Metadata Document when the authorization server supports them, then Dynamic Client Registration. The metadata document is the one `client_metadata_url` names, or fx's own, whose URL is its client ID. An authorization server that accepts only clients it approved needs that URL on its list before the sign-in works. Without `scopes`, fx asks for the scopes the server lists or requests. If the server rejects a token refresh, the server needs a new sign-in: its row says `needs login · renewal refused`, and `fx mcp show` and its JSON `error` give the server's error code and the local time it happened. fx keeps that reason across restarts, in a file beside your saved logins that holds no tokens. Temporary refresh failures keep the saved login. When several fx windows use one server, one window refreshes its sign-in at a time and the others use the login it saved. If fx can't save a new login, it says so: the login keeps working in that window, and the server needs a new sign-in after fx restarts.
 
 Slack uses fx's own Slack app unless you set `client_id`. Its sign-in returns to `http://localhost:3118/callback`, and fx asks for the scopes the app has. Slack renews this login without the app's secret while fx uses it; after 30 days without a renewal, sign in again.
 

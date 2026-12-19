@@ -3,7 +3,7 @@ title: "Tools"
 description: "Give the agent JavaScript functions to call."
 canonical_url: https://fx.sh/docs/lib/tools
 markdown_url: https://fx.sh/docs/lib/tools.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Tools

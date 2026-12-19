@@ -3,12 +3,10 @@ title: "Configuration"
 description: "Reference for fx settings, scopes, defaults, and environment variables."
 canonical_url: https://fx.sh/docs/configure-fx/configuration
 markdown_url: https://fx.sh/docs/configure-fx/configuration.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Configuration
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Use [`/settings`](https://fx.sh/docs/using-fx/slash-commands.md#inspection-and-settings) to change your preferences in fx, or `fx config set` from a terminal or script:
 
@@ -97,14 +95,14 @@ Restart fx after editing a settings file by hand. The profile also accepts the [
 | `providers` | Named [custom model connections](https://fx.sh/docs/configure-fx/custom-model-connections.md). | Object stored only at the top level of the private profile. |
 | `models` | Saved model ID for each provider or connection. | Object keyed by provider, such as `{"gateway": "moonshotai/kimi-k3"}`. |
 | `permission_mode` | How fx handles tool calls that need permission. | `"ask"`, `"auto"`, or `"full-access"`; legacy `"yolo"` is also accepted. Default: `"auto"`. |
-| `experimental.respond_style_short` (dev channel only, ships in v0.0.21) | Ask for shorter replies. fx adds `simple` to each of your messages in the model request, including earlier messages and follow-ups you send while fx works. Your saved messages stay unchanged. | Boolean. Default: `false`. |
+| `experimental.respond_style_short` | Ask for shorter replies. fx adds `simple` to each of your messages in the model request, including earlier messages and follow-ups you send while fx works. Your saved messages stay unchanged. | Boolean. Default: `false`. |
 | `first_call_tool_choice` | Tool choice for the first model request of each turn; required vision fallback takes precedence. | `"auto"` or `"none"`. Default: `"auto"`. |
 | `review_model` | AI Gateway reviewer used by Auto mode. | An AI Gateway model ID or `"typesafeai/jev"`. See [review models](https://fx.sh/docs/configure-fx/permissions.md#auto-mode). |
 | `fast_mode` | Use faster inference when supported. | Boolean. Default: `false`. |
 | `ultrafast_mode` | Request the higher-priced [OpenAI Ultrafast tier](https://fx.sh/docs/configure-fx/models.md#ultrafast-mode) for an eligible AI Gateway model. Cannot be set by project `.fx.json`. | Boolean. Default: `false`. |
 | `effort` | Reasoning effort for the selected model. | `"auto"` or an effort name supported by the model; `null` resets to auto. Default: `"auto"`. |
 | `auto_compact_percent` | Start automatic compaction at this percentage of usable input capacity. | Integer from `10` to `80`. Default: `80`. |
-| `tool_placement` | When the agent gets each built-in tool: `always` sends it with every request, and `on_demand` lets the agent [find it when it needs it](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand). Cannot be set by project `.fx.json`. | Object mapping a tool name to `"always"` or `"on_demand"` (dev channel only, ships in v0.0.21); the older `"direct"` and `"toolbox"` still work. Default: `install_skill` on demand, and `monitor` on demand too (dev channel only, ships in v0.0.21); the rest always. |
+| `tool_placement` | When the agent gets each built-in tool: `always` sends it with every request, and `on_demand` lets the agent [find it when it needs it](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand). Cannot be set by project `.fx.json`. | Object mapping a tool name to `"always"` or `"on_demand"`; the older `"direct"` and `"toolbox"` still work. Default: `install_skill` on demand, and `monitor` on demand too; the rest always. |
 | `cache_warming` | Keep a waiting Claude conversation's [prompt cache](https://fx.sh/docs/using-fx/usage-and-costs.md#cache-warming) alive through AI Gateway for up to 30 minutes after its last request. | Boolean. Default: `true`. |
 
 For `context_limits`, see [Context limits](https://fx.sh/docs/configure-fx/context-limits.md). For `permission` rules, see [Permissions](https://fx.sh/docs/configure-fx/permissions.md). For `skill_symlink_authorities`, see [Skills](https://fx.sh/docs/capabilities/skills.md#discovery-roots).

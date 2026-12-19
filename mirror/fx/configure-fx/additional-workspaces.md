@@ -3,7 +3,7 @@ title: "Additional workspaces"
 description: "Give fx access to additional directories while keeping one primary workspace."
 canonical_url: https://fx.sh/docs/configure-fx/additional-workspaces
 markdown_url: https://fx.sh/docs/configure-fx/additional-workspaces.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Additional workspaces

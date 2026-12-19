@@ -3,16 +3,14 @@ title: "API reference"
 description: "Interfaces, options, methods, return types, and events for libfx."
 canonical_url: https://fx.sh/docs/lib/api
 markdown_url: https://fx.sh/docs/lib/api.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 <span id="libfx-api-reference" />
 
 # API reference
 
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
-
-JavaScript API reference for `libfx@0.0.20`. Most interfaces below are exported as TypeScript types with an `Fx` prefix, such as `FxAgentOptions` for [AgentOptions](#agentoptions). A few have other names: [TerminalRuntime](#terminalruntime) is `FxTerminal`, [CustomProvider](#customprovider) is `FxCustomProviderDefinition`, and `Durability`, `Persistence`, and the types from `libfx/mcp`, `libfx/skills`, and the durability modules have no prefix. The declarations that ship in the package are the exact contract. Start with [Quick start](https://fx.sh/docs/lib/quick-start.md), or see [WebAssembly](https://fx.sh/docs/lib/webassembly.md) for browser setup.
+JavaScript API reference for `libfx@0.0.21`. Most interfaces below are exported as TypeScript types with an `Fx` prefix, such as `FxAgentOptions` for [AgentOptions](#agentoptions). A few have other names: [TerminalRuntime](#terminalruntime) is `FxTerminal`, [CustomProvider](#customprovider) is `FxCustomProviderDefinition`, and `Durability`, `Persistence`, and the types from `libfx/mcp`, `libfx/skills`, and the durability modules have no prefix. The declarations that ship in the package are the exact contract. Start with [Quick start](https://fx.sh/docs/lib/quick-start.md), or see [WebAssembly](https://fx.sh/docs/lib/webassembly.md) for browser setup.
 
 ## API index
 
@@ -224,7 +222,7 @@ interface AgentOptions {
 | `checkpoint` | Bytes from a checkpoint. Every new session starts from this history. | Empty history |
 | `apiKey` | AI Gateway credential. | In Node, `AI_GATEWAY_API_KEY`, then the durability's [`gatewayKey()`](#world), which is the deployment's OIDC token on `vercel()`, then `VERCEL_OIDC_TOKEN`. None in browsers. |
 | `provider` | `'google'`, `'codex'`, `'grok'`, or a [custom provider](#customprovider) instead of AI Gateway. | AI Gateway |
-| `googlePlan` (dev channel only, ships in v0.0.21) | With `provider: 'google'`, use a [Google AI Ultra plan](https://fx.sh/docs/lib/providers.md#google-gemini) instead of a Gemini API key. The local app supplies only `{ accessToken }` through `credentials` and handles renewal. | `false` |
+| `googlePlan` | With `provider: 'google'`, use a [Google AI Ultra plan](https://fx.sh/docs/lib/providers.md#google-gemini) instead of a Gemini API key. The local app supplies only `{ accessToken }` through `credentials` and handles renewal. | `false` |
 | `credentials` | Returns the provider's credentials, called in whichever process runs the turn. Required for `'google'`, `'codex'`, and `'grok'`. | None |
 | `onCredentials` | Receives credentials libfx refreshed, so you can save them. ChatGPT and Grok plans only. | None |
 | `refreshLock` | Runs `refresh` while you hold a lock on the account. ChatGPT and Grok plans only. | None |
@@ -336,7 +334,7 @@ On Node.js, `createFxAgent()` calls `agent.handOff({ within: 250 })` by itself w
 agent.close(): Promise<void>
 ```
 
-Waits for the turns this process is running, then lets their sessions go. Once you call it, the agent's `session()` and `prompt()`, and the `prompt()` and `resume()` of its session objects, throw. Closing an agent doesn't close MCP clients or World instances you created.
+Waits for the turns this process is running, then lets their sessions go. From the call on, the agent and every session it opened refuse new calls with an error whose message contains "agent is closed", and a handler from `wakeHandler()` rejects the same way when it's called. `handOff()` and another `close()` resolve. Closing an agent doesn't close MCP clients or World instances you created.
 
 ## Session
 
@@ -352,7 +350,7 @@ interface Session {
 }
 ```
 
-`session.id` is `null` for a new session until its first prompt is accepted. Every method works from any process with the agent.
+`session.id` is `null` for a new session until the session is first used, as by its first prompt. Every method works from any process with the agent.
 
 ### session.prompt
 
@@ -387,7 +385,7 @@ A session stores the prompt as JSON before it runs, so image `data` is a base64 
 
 | Option | Description |
 | --- | --- |
-| `messageId` | The turn's id, so a retried request reaches the same turn. A prompt with an id the session already accepted runs nothing and reports that turn, with `repeated: true`. Same rule as `memory()` session ids. |
+| `messageId` | The turn's id, so a retried request reaches the same turn. A prompt with an id the session already accepted runs nothing and follows that turn. Once that turn has started, its result and its `readable`'s `turn_end` have `repeated: true`; a repeat sent while the turn still waits to start follows the same turn without it. Same rule as `memory()` session ids. |
 | `signal` | Cancels this prompt's turn when it aborts, whether it runs or still waits, and never a later turn. |
 
 ### session.resume
@@ -414,7 +412,7 @@ Returns the session's [lines](#streamline) after `cursor` as NDJSON, then stays 
 session.steer(input: SessionPromptInput, options?: { messageId?: string }): Promise<{ messageId: string }>
 ```
 
-Stores guidance for a running or waiting turn. Text steering cuts a streamed response short and continues the turn; during a tool call it waits for the tool. A steer with images or resources can't join a turn, so the running turn ends at its next safe point and the steer runs next. With no running or waiting turn, the steer becomes the next turn.
+Stores guidance for a running or waiting turn. Text steering cuts a streamed response short and continues the turn; during a tool call it waits for the tool. A steer with images or resources can't join a turn, so the running turn ends at its next safe point and the steer runs next. With no running or waiting turn, the steer becomes the next turn. A steer is guidance for the model, whatever it says: one such as "stop it" doesn't cancel the turn; use [`session.cancel()`](#sessioncancel).
 
 Resolves with its `messageId` once stored. Reusing a steer's id adds nothing; using a prompt's id rejects with `FX_MESSAGE_ID_IN_USE`. The input, context, and settings share the prompt's 8 MiB limit; oversized input rejects with `FX_INPUT_TOO_LARGE`, and nothing is stored. See [Steering](https://fx.sh/docs/lib/steering.md).
 
@@ -424,7 +422,7 @@ Resolves with its `messageId` once stored. Reusing a steer's id adds nothing; us
 session.cancel(): Promise<void>
 ```
 
-Cancels the running turn. Its result has the stop reason `'cancelled'`. Cancellation can't undo tool actions that already finished. The cancel is stored in the session's log, so a worker that finds it for the open turn ends that turn as cancelled, even after the process that took it stopped.
+Cancels the turn that runs when the cancel is stored, and only that turn: a prompt waiting behind it still runs next, once. To stop one prompt whether it runs or waits, abort the `signal` passed to its `prompt()`. The cancelled turn's result has the stop reason `'cancelled'`. Cancellation can't undo tool actions that already finished. The cancel is stored in the session's log, so a worker that finds it for the open turn ends that turn as cancelled, even after the process that took it stopped.
 
 ### session.checkpoint
 
@@ -450,7 +448,7 @@ A view of one turn. Dropping it cancels nothing: the turn runs to the end whethe
 | Member | Description |
 | --- | --- |
 | `messageId` | The turn's id, which libfx chooses unless the prompt passed one. `null` on a resumed turn until known. |
-| `accepted` | Resolves once the prompt is stored, or at once for a prompt whose signal had already aborted. |
+| `accepted` | Resolves once the prompt is stored. A prompt whose signal aborts before libfx sends it is never stored: `accepted` still resolves with its ids, and `result` resolves with `stopReason: 'cancelled'`. |
 | `result` | Resolves when the turn ends. |
 | `readable` | The same turn as NDJSON, ready to return from a route. Each line is a [StreamLine](#streamline). |
 
@@ -730,7 +728,7 @@ When the turn has crashed the engine three times, `resume()` doesn't continue it
 engine.followUp(input: string | { type: 'text'; text: string }[]): Promise<EngineTurn> & { id: string; accepted: Promise<{ id: string }> }
 ```
 
-Queues text to run as its own turn once the current turn ends, or at once when none is running. `accepted` resolves once it's stored.
+Queues text to run as its own turn once the current turn ends, or at once when none is running. `accepted` resolves once it's stored. When no turn can start for it, because `close()` began, the core exited, or a journal write failed, it rejects with that error, and so does `accepted` unless a journal stored it already.
 
 ### engine.checkpoint
 
@@ -765,7 +763,7 @@ An engine turn has one event consumer. Breaking out of its iterator cancels the 
 
 ### turn.steer
 
-While the model streams a reply, steering cuts it short, keeps the text written so far, and continues the turn with your instructions. While a tool call streams or a tool runs, steering waits for it to finish. Each steer holds up to 64 KiB of UTF-8 text; up to 64 steers, 1 MiB in total, can wait. The returned promise carries the steer's `id` at once and resolves when it's accepted, or with `withdrawn: true` when you withdrew it first. It rejects when the turn has already ended.
+While the model streams a reply, steering cuts it short, keeps the text written so far, and continues the turn with your instructions. While a tool call streams or a tool runs, steering waits for it to finish. Each steer holds up to 64 KiB of UTF-8 text; up to 64 steers, 1 MiB in total, can wait. The returned promise carries the steer's `id` at once. It resolves to `{ id }` once the turn takes the steer, and with `persistence` once its acceptance is stored too, or to `{ id, withdrawn: true }` when you withdrew it first. When the turn ends first, as a cancel or an abort ends it, the model never saw the steer, and it rejects with "the turn ended before it took the steer". A steer sent while a tool runs waits for that tool, so don't await it inside the tool. An `id` names one steer of the turn: reusing the `id` of an earlier steer in the turn rejects at once with "Invalid or repeated input id".
 
 ### turn.withdraw
 
@@ -1075,7 +1073,7 @@ Reads one file as UTF-8 with Node's `readFile`, or the function you supply. It r
 listModels(options: { apiKey: string; fetch?: Fetch }): Promise<string[]>
 ```
 
-Returns AI Gateway's chat model ids, sorted and unique, from one catalog request: its language models and its routers, such as `vercel/auto`. It works without creating an agent or loading an engine. Rejects on invalid options, a failed HTTP response, malformed catalog data, or a catalog over 4 MiB or 10,000 entries.
+Returns AI Gateway's chat model ids, sorted and unique, from one catalog request: its language models, its routers, such as `vercel/auto`, and your team's virtual models, such as `vmc/<name>`. It works without creating an agent or loading an engine. Rejects on invalid options, a failed HTTP response, malformed catalog data, or a catalog over 4 MiB or 10,000 entries.
 
 ### getBackendInfo
 

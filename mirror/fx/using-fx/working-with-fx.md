@@ -3,7 +3,7 @@ title: "Working with fx"
 description: "Send a prompt, steer fx, and review the result."
 canonical_url: https://fx.sh/docs/using-fx/working-with-fx
 markdown_url: https://fx.sh/docs/using-fx/working-with-fx.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Working with fx

@@ -3,7 +3,7 @@ title: "Terminal"
 description: "Embed the fx terminal and connect storage, login, and workspace adapters."
 canonical_url: https://fx.sh/docs/lib/terminal
 markdown_url: https://fx.sh/docs/lib/terminal.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 <span id="terminal-embedding" />
@@ -17,7 +17,7 @@ latest_stable: v0.0.20
 Install `libfx` and check the [WebAssembly runtime requirements](https://fx.sh/docs/lib/webassembly.md#check-runtime-support) before loading the terminal.
 
 ```sh
-npm install libfx@0.0.20
+npm install libfx@0.0.21
 ```
 
 ## Embed the terminal

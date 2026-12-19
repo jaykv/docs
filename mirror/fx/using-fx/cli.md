@@ -3,12 +3,10 @@ title: "CLI commands"
 description: "Reference for top-level fx commands and global flags."
 canonical_url: https://fx.sh/docs/using-fx/cli
 markdown_url: https://fx.sh/docs/using-fx/cli.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # CLI commands
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Run `fx` to start an interactive session, or `fx "<prompt>"` to start one with a first prompt. Use `fx <command> --help` for command options, or see [Slash commands](https://fx.sh/docs/using-fx/slash-commands.md) for commands inside fx.
 
@@ -178,7 +176,7 @@ Place these flags before the command. When you start or resume an interactive se
 | `--add-dir <path>` | Add a directory for this run. Repeat for more directories. |
 | `--no-additional-dirs` | Ignore saved additional directories for this run. |
 | `--context-limit <name=bytes\|off>` | Override a context limit. Repeat for more limits. |
-| `--tool-placement <tool=always\|on_demand>` (dev channel only, ships in v0.0.21) | Send a built-in tool with every request, or [offer it on demand](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand), for this run. Repeat for more tools. The older `direct` and `toolbox` work with a warning until fx 0.0.24. |
+| `--tool-placement <tool=always\|on_demand>` | Send a built-in tool with every request, or [offer it on demand](https://fx.sh/docs/capabilities/tools.md#choose-which-tools-are-offered-on-demand), for this run. Repeat for more tools. The older `direct` and `toolbox` work with a warning until fx 0.0.24. |
 
 These flags work with interactive sessions, `ask`, `pr`, `issue`, and `acp`. See [Additional workspaces](https://fx.sh/docs/configure-fx/additional-workspaces.md) and [Context limits](https://fx.sh/docs/configure-fx/context-limits.md).
 

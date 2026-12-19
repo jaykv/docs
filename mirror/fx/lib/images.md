@@ -3,7 +3,7 @@ title: "Images"
 description: "Send images alongside a prompt."
 canonical_url: https://fx.sh/docs/lib/images
 markdown_url: https://fx.sh/docs/lib/images.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Images

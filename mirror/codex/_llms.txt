@@ -190,7 +190,7 @@ Use this as a compact map of ChatGPT docs for Codex. Each page has a Markdown tw
 - [ChatGPT Voice](https://learn.chatgpt.com/docs/features/voice.md): Talk to ChatGPT or Codex in the desktop app.
 - [Codex Micro](https://learn.chatgpt.com/docs/features/codex-micro.md): Your command center for Codex chats.
 - [Composer Predictions](https://learn.chatgpt.com/docs/features/composer-predictions.md): Get suggestions for your next message.
-- [Skydive](https://learn.chatgpt.com/docs/features/skydive.md): Control your Mac by voice and steer ChatGPT as it works.
+- [Skydive](https://learn.chatgpt.com/docs/features/skydive.md): Control your Mac or Windows PC by voice and steer ChatGPT as it works.
 
 ## Get Started With Chatgpt
 - [Get started with ChatGPT](https://learn.chatgpt.com/docs/get-started-with-chatgpt.md): Choose thinking effort for a quick answer or a longer task, add context, and refine the result.

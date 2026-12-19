@@ -3,7 +3,7 @@ title: "Quick start"
 description: "Install fx and send your first prompt."
 canonical_url: https://fx.sh/docs
 markdown_url: https://fx.sh/docs.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Quick start

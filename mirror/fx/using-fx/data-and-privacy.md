@@ -3,7 +3,7 @@ title: "Data and privacy"
 description: "Understand what leaves your machine and what fx stores locally."
 canonical_url: https://fx.sh/docs/using-fx/data-and-privacy
 markdown_url: https://fx.sh/docs/using-fx/data-and-privacy.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Data and privacy

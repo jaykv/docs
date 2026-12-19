@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-18T15:48:21.920Z",
- "pages_key": "2b1d276f5d4118a5",
+ "scraped": "2026-12-19T15:02:13.347Z",
+ "pages_key": "33b609119ac23a27",
  "tabs": [
   {
    "title": "Get started",
@@ -283,6 +283,10 @@
        "href": "https://antigravity.google/docs/skills/"
       },
       {
+       "title": "Build MCP servers",
+       "href": "https://antigravity.google/docs/build-mcp-servers/"
+      },
+      {
        "title": "Build plugins",
        "href": "https://antigravity.google/docs/build-plugins/"
       }
@@ -466,16 +470,16 @@
        "href": "https://antigravity.google/docs/commands/goal/"
       },
       {
-       "title": "Deep reasoning /boost",
-       "href": "https://antigravity.google/docs/boost/"
-      },
-      {
        "title": "Swarms /swarm",
        "href": "https://antigravity.google/docs/swarm/"
       },
       {
-       "title": "Agent teams /teamwork",
-       "href": "https://antigravity.google/docs/teamwork/"
+       "title": "Automations /automation",
+       "href": "https://antigravity.google/docs/commands/automation/"
+      },
+      {
+       "title": "Custom themes /theme",
+       "href": "https://antigravity.google/docs/themes/"
       },
       {
        "title": "Dynamic workflows /run-workflow",
@@ -541,6 +545,10 @@
       {
        "title": "/teamwork",
        "href": "https://antigravity.google/docs/teamwork/"
+      },
+      {
+       "title": "/theme",
+       "href": "https://antigravity.google/docs/themes/"
       }
      ]
     },

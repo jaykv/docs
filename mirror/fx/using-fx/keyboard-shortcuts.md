@@ -3,7 +3,7 @@ title: "Keyboard shortcuts"
 description: "Reference for keyboard shortcuts in the interactive shell."
 canonical_url: https://fx.sh/docs/using-fx/keyboard-shortcuts
 markdown_url: https://fx.sh/docs/using-fx/keyboard-shortcuts.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Keyboard shortcuts

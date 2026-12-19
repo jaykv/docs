@@ -3,7 +3,7 @@ title: "Vision"
 description: "Give fx screenshots, diagrams, and other images to work with."
 canonical_url: https://fx.sh/docs/capabilities/vision
 markdown_url: https://fx.sh/docs/capabilities/vision.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Vision

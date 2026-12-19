@@ -3,12 +3,10 @@ title: "Share feedback"
 description: "Report an fx problem and collect private diagnostics for terminal issues."
 canonical_url: https://fx.sh/docs/using-fx/share-feedback
 markdown_url: https://fx.sh/docs/using-fx/share-feedback.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Share feedback
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Report a problem with `/feedback`. For rendering or interaction bugs, you can include a trace or terminal recording to help reproduce it.
 
@@ -69,7 +67,7 @@ Information that has a list comes as a summary record followed by one record for
 | `model_catalog`, `model_catalog_event`, `failed_model_catalog_event` | The model catalog's state, the selected model's capabilities, recent catalog events, and the session's newest 32 failed catalog events |
 | `compaction`, `compaction_event`, `failed_compaction_event` | Context compaction decisions and failures, and the session's newest 32 failed compaction events |
 | `last_shutdown`, `interrupted_turn`, `session_title` | How the last run ended, a turn you interrupted, and how the session got its title |
-| `key_stops`, `key_stop` (dev channel only, ships in v0.0.21) | Each Ctrl+C or Esc in the composer that stopped work: the key, the time between the two presses of a double Esc, what it stopped, the subagent whose screen took it, and the `turn_id` of the turn it stopped. Only these keys are recorded, so a turn with no `key_stop` can still have been stopped by a key, such as Esc or Ctrl+C on an approval prompt |
+| `key_stops`, `key_stop` | Each Ctrl+C or Esc in the composer that stopped work: the key, the time between the two presses of a double Esc, what it stopped, the subagent whose screen took it, and the `turn_id` of the turn it stopped. Only these keys are recorded, so a turn with no `key_stop` can still have been stopped by a key, such as Esc or Ctrl+C on an approval prompt |
 | `last_crash`, `last_crash_record` | The crash report that fx saved in the past 24 hours, with its error or panic message and each of its lines |
 | `subagents`, `subagent`, `subagent_turn` | The subagents the session started, each with its name, session ID, state, and task, and their recent turns |
 | `permissions`, `permission_grant` | The permissions granted in this session |

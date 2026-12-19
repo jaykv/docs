@@ -3,7 +3,7 @@ title: "Prompts and streaming"
 description: "Send prompts, read events, and continue a conversation."
 canonical_url: https://fx.sh/docs/lib/prompts
 markdown_url: https://fx.sh/docs/lib/prompts.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Prompts and streaming

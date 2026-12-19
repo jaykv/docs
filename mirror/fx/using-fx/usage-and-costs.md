@@ -3,12 +3,10 @@ title: "Usage and costs"
 description: "Check usage, spend, and plan limits from your provider."
 canonical_url: https://fx.sh/docs/using-fx/usage-and-costs
 markdown_url: https://fx.sh/docs/using-fx/usage-and-costs.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Usage and costs
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Use `/usage` to see the usage your provider reports for the account you use with fx. The numbers come from the provider, so they include requests from other devices and applications that use the same account. A Gemini API key and [custom connections](https://fx.sh/docs/configure-fx/custom-model-connections.md) have no usage report, so `/usage` says that provider's usage isn't shown.
 
@@ -29,9 +27,9 @@ AI Gateway can take a few minutes to include a new request in its reports, so th
 
 ## Check your Google AI Ultra allowance
 
-With your [Google AI Ultra plan](https://fx.sh/docs/getting-started/authentication.md#use-your-google-ai-ultra-plan) selected, open `/usage` or run `fx usage` (dev channel only, ships in v0.0.21) to see how much of the shared monthly allowance you've used and how much remains. A model's percentage is its share of what you've used, not a separate limit. For example, if you've used 20% and Hydrogen accounts for half of that usage, Hydrogen used 10% of the allowance.
+With your [Google AI Ultra plan](https://fx.sh/docs/getting-started/authentication.md#use-your-google-ai-ultra-plan) selected, open `/usage` or run `fx usage` to see how much of the shared monthly allowance you've used and how much remains. A model's percentage is its share of what you've used, not a separate limit. For example, if you've used 20% and Hydrogen accounts for half of that usage, Hydrogen used 10% of the allowance.
 
-For scripts, `fx usage --json` (dev channel only, ships in v0.0.21) identifies the source as `google`. Check `status` before reading `google.remaining_percent`. An unavailable report doesn't mean your allowance is exhausted. A Gemini API key uses separate billing.
+For scripts, `fx usage --json` identifies the source as `google`. Check `status` before reading `google.remaining_percent`. An unavailable report doesn't mean your allowance is exhausted. A Gemini API key uses separate billing.
 
 ## Check Codex and Grok plan usage
 
@@ -108,7 +106,7 @@ These features can make requests in addition to the main conversation:
 | [Subagents](https://fx.sh/docs/capabilities/subagents.md) | Each subagent makes its own model requests. |
 | [Vision fallback](https://fx.sh/docs/capabilities/vision.md#how-vision-works) | AI Gateway analyzes images for a model without image input. |
 | [Context compaction](https://fx.sh/docs/using-fx/context-compaction.md) | fx summarizes older context automatically or through `/compact`. |
-| [Session titles](https://fx.sh/docs/using-fx/sessions.md#session-titles) | fx generates a title from the first prompt, and again when you run `/rename` without a title (dev channel only, ships in v0.0.21). |
+| [Session titles](https://fx.sh/docs/using-fx/sessions.md#session-titles) | fx generates a title from the first prompt, and again when you run `/rename` without a title. |
 | [Cache warming](#cache-warming) | A Claude conversation through AI Gateway waits for your next message or a long tool run. |
 | [Resent replies](https://fx.sh/docs/using-fx/troubleshooting.md#a-reply-runs-out-of-output-tokens) | A reply runs out of output tokens, and fx asks the model to go on, or the provider stops a reply for another reason before any text or tool call, and fx asks the model once more. |
 

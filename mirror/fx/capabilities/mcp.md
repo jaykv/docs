@@ -3,7 +3,7 @@ title: "MCP"
 description: "Connect fx to MCP servers, sign in, and use their tools."
 canonical_url: https://fx.sh/docs/capabilities/mcp
 markdown_url: https://fx.sh/docs/capabilities/mcp.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # MCP

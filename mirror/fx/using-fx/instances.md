@@ -3,7 +3,7 @@ title: "Instances"
 description: "Run several fx conversations in one terminal and switch between them."
 canonical_url: https://fx.sh/docs/using-fx/instances
 markdown_url: https://fx.sh/docs/using-fx/instances.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Instances

@@ -3,12 +3,10 @@ title: "Permissions"
 description: "Control tool execution with modes, rules, and session grants."
 canonical_url: https://fx.sh/docs/configure-fx/permissions
 markdown_url: https://fx.sh/docs/configure-fx/permissions.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Permissions
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Permission settings control whether fx can change files, run commands, and access paths outside your workspace.
 
@@ -133,7 +131,7 @@ Permission rules are stored in `~/.fx/settings.json`, either globally or under t
 
 Shell commands use the `bash` key, and `write_file` and `edit_file` use `edit`. `read_file`, `glob_files`, and `grep_files` use `read`, `glob`, and `grep`. `install_skill` and opening a skill use `skill`, and other tools use their own name.
 
-A search of skills and tools and an open of an MCP server or tool need no rule. fx 0.0.20 and earlier name them `capability_search` and `mcp_select_tool`. A deny or ask rule written with those names still holds, with no end date. An allow written with them grants nothing on its own, but it still undoes an earlier deny or ask for what both rules match, such as a deny of `mcp_select_tool` for `*` followed by an allow of it for `mcp_files_read`. `fx permissions`, `/permissions`, and `fx doctor config` warn (dev channel only, ships in v0.0.21) about each such rule, and about a rule that names no fx tool. To keep one MCP tool from the agent, deny it by its name, such as `mcp_files_*`.
+A search of skills and tools and an open of an MCP server or tool need no rule. fx 0.0.20 and earlier name them `capability_search` and `mcp_select_tool`. A deny or ask rule written with those names still holds, with no end date. An allow written with them grants nothing on its own, but it still undoes an earlier deny or ask for what both rules match, such as a deny of `mcp_select_tool` for `*` followed by an allow of it for `mcp_files_read`. `fx permissions`, `/permissions`, and `fx doctor config` warn about each such rule, and about a rule that names no fx tool. To keep one MCP tool from the agent, deny it by its name, such as `mcp_files_*`.
 
 Rules use wildcard matching, and the last matching rule wins. A command allow rule matches only a command with no chaining or substitution, so `git *` doesn't allow `git status && rm -rf build`. A deny rule also matches a command chained with others.
 

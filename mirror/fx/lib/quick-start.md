@@ -3,7 +3,7 @@ title: "Quick start"
 description: "Install libfx and stream your first reply."
 canonical_url: https://fx.sh/docs/lib/quick-start
 markdown_url: https://fx.sh/docs/lib/quick-start.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Quick start
@@ -15,7 +15,7 @@ Run an agent from Node.js with an AI Gateway key. For browser setup, see [WebAss
 Use Node.js 20.19 or later in the 20.x line, or Node.js 22.12 or later (`^20.19.0 || >=22.12.0`):
 
 ```sh
-npm install libfx@0.0.20
+npm install libfx@0.0.21
 ```
 
 ## Connect a model

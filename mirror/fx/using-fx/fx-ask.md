@@ -3,12 +3,10 @@ title: "fx ask"
 description: "Run noninteractive requests, return JSON, and continue saved sessions."
 canonical_url: https://fx.sh/docs/using-fx/fx-ask
 markdown_url: https://fx.sh/docs/using-fx/fx-ask.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # fx ask
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 `fx ask` runs one noninteractive request and exits. [Connect an account](https://fx.sh/docs/getting-started/authentication.md), then run it from your project directory:
 
@@ -78,7 +76,7 @@ Repeat `--config` for each setting. If a key appears twice, the last value wins.
 
 In a terminal, `fx ask` starts with a single header line showing the fx version, active model (plus effort and speed mode when set), and `fx ask --help`. It does not repeat your prompt back.
 
-While waiting for the model to reply or run tools, `fx ask` shows a temporary `• Working` (dev channel only, ships in v0.0.21) line. When the provider signals that the model is reasoning, the line changes to `• Thinking`. `fx ask` clears the line before printing output, tool progress, an error, or exit status. Output appends directly to scrollback without clearing or repainting earlier lines when the terminal resizes.
+While waiting for the model to reply or run tools, `fx ask` shows a temporary `• Working` line. When the provider signals that the model is reasoning, the line changes to `• Thinking`. `fx ask` clears the line before printing output, tool progress, an error, or exit status. Output appends directly to scrollback without clearing or repainting earlier lines when the terminal resizes.
 
 `fx ask` never plays notification sounds or rings the terminal bell, even when `sound` settings are enabled for interactive sessions.
 

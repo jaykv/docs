@@ -3,7 +3,7 @@ title: "MCP"
 description: "Connect MCP server tools to a libfx agent."
 canonical_url: https://fx.sh/docs/lib/mcp
 markdown_url: https://fx.sh/docs/lib/mcp.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # MCP
@@ -15,7 +15,7 @@ latest_stable: v0.0.20
 Install the MCP client alongside libfx:
 
 ```sh
-npm install libfx@0.0.20 @modelcontextprotocol/sdk@1
+npm install libfx@0.0.21 @modelcontextprotocol/sdk@1
 ```
 
 Set `MCP_SERVER_URL` to your server's Streamable HTTP endpoint. This example uses a server that accepts unauthenticated connections:

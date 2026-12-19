@@ -49,6 +49,27 @@
    "sha": "cddb75955efd01212a05c9c2c8e9966e6593a61c7bca01963e76c6a16463b71c",
    "opt": 1
   },
+  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-data-flow.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=72f1aac3ded755b4ca8ff9e131d58b40": {
+   "file": "_media/d468a61be89706a16fbc.svg",
+   "bytes": 12671,
+   "type": "image/svg+xml",
+   "sha": "7772afa1a1062f6d2bc622f570f5b291734cdbb7044e2b1d663891d52c9f9ffb",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-network-rules.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=b5143e8bf9e54a745fa683507e54aafa": {
+   "file": "_media/ee1377d9c5d92cc3770e.svg",
+   "bytes": 11649,
+   "type": "image/svg+xml",
+   "sha": "69ee87b7b6a5e5a9971b95862fac80afa9a275f8cf2b7307a03722547a169d82",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-pieces.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=53e747968fbd715910f74a365fdcda5c": {
+   "file": "_media/ef110b6b646591a46280.svg",
+   "bytes": 4973,
+   "type": "image/svg+xml",
+   "sha": "96808cc69fb225841bbf0eb48d479508f25d337745c617aa1abc5358e05cbd5d",
+   "opt": 1
+  },
   "https://mintcdn.com/claude-code/4KnY2PXVwLx7T7zv/images/voice-call-icon.svg?fit=max&auto=format&n=4KnY2PXVwLx7T7zv&q=85&s=43f4ee93a8165ece34f8b98e1d32860c": {
    "file": "_media/974e1a0ea5d6a04df1ec.svg",
    "bytes": 315,

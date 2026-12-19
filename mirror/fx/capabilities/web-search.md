@@ -3,7 +3,7 @@ title: "Web search"
 description: "Search current public information or read a known URL."
 canonical_url: https://fx.sh/docs/capabilities/web-search
 markdown_url: https://fx.sh/docs/capabilities/web-search.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Web search

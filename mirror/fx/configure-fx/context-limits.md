@@ -3,7 +3,7 @@ title: "Context limits"
 description: "Adjust how much text fx loads from instructions, skills, MCP tools, and image analysis."
 canonical_url: https://fx.sh/docs/configure-fx/context-limits
 markdown_url: https://fx.sh/docs/configure-fx/context-limits.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Context limits

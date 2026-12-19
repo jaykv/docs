@@ -3,7 +3,7 @@ title: "Themes"
 description: "Change the colors fx uses with a theme fx ships, a theme file of your own, a VS Code theme, or your terminal's own colors."
 canonical_url: https://fx.sh/docs/configure-fx/themes
 markdown_url: https://fx.sh/docs/configure-fx/themes.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Themes

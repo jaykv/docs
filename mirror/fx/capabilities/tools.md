@@ -3,12 +3,10 @@ title: "Tools"
 description: "Built-in tools available to the fx agent."
 canonical_url: https://fx.sh/docs/capabilities/tools
 markdown_url: https://fx.sh/docs/capabilities/tools.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Tools
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 fx uses tools to read and edit files, run commands, and gather information. Describe what you need in your prompt; fx chooses the tools and shows their results in the conversation.
 
@@ -58,7 +56,7 @@ The menu stays as fx first sent it for the rest of the conversation, for as long
 
 ### Choose which tools are offered on demand
 
-By default, `install_skill` is offered on demand and the other built-in tools on this page are sent with every request. Use `tool_placement` in `~/.fx/settings.json` to change a tool: `always` (dev channel only, ships in v0.0.21) sends it with every request, and `on_demand` (dev channel only, ships in v0.0.21) leaves it in the menu, for the agent to find when it needs it:
+By default, `install_skill` is offered on demand and the other built-in tools on this page are sent with every request. Use `tool_placement` in `~/.fx/settings.json` to change a tool: `always` sends it with every request, and `on_demand` leaves it in the menu, for the agent to find when it needs it:
 
 ```json
 {
@@ -71,15 +69,15 @@ By default, `install_skill` is offered on demand and the other built-in tools on
 
 Tools you don't name keep their default. You can move `glob_files`, `grep_files`, `read_file`, `write_file`, `edit_file`, `web_fetch`, `web_search`, `shell`, `install_skill`, `subagent`, `ask_user_question`, and `read_tool_result`. A [workspace entry](https://fx.sh/docs/configure-fx/configuration.md#workspace-entries) can set `tool_placement` for one project; a project `.fx.json` can't.
 
-fx 0.0.20 and earlier write these values as `direct` and `toolbox`. fx still reads those words (dev channel only, ships in v0.0.21): in a settings file they keep working, with a note that names the newer word, and on the command line they work with a warning until fx 0.0.24. `fx config set` saves the word you type, so a file you share with an older fx stays readable there.
+fx 0.0.20 and earlier write these values as `direct` and `toolbox`. fx still reads those words: in a settings file they keep working, with a note that names the newer word, and on the command line they work with a warning until fx 0.0.24. `fx config set` saves the word you type, so a file you share with an older fx stays readable there.
 
-To change one tool from the command line (dev channel only, ships in v0.0.21):
+To change one tool from the command line:
 
 ```bash
 fx config set tool_placement.web_search on_demand
 ```
 
-`fx config unset tool_placement.web_search` restores the default, and `fx config get --show-origin tool_placement.web_search` shows how the tool is offered and which setting chose it. To change a tool for one run without saving it, put `--tool-placement` before the command, once for each tool (dev channel only, ships in v0.0.21):
+`fx config unset tool_placement.web_search` restores the default, and `fx config get --show-origin tool_placement.web_search` shows how the tool is offered and which setting chose it. To change a tool for one run without saving it, put `--tool-placement` before the command, once for each tool:
 
 ```bash
 fx --tool-placement web_search=on_demand --tool-placement shell=on_demand

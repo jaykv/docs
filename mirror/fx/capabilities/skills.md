@@ -3,7 +3,7 @@ title: "Skills"
 description: "Discover, load, install, and create reusable agent instructions."
 canonical_url: https://fx.sh/docs/capabilities/skills
 markdown_url: https://fx.sh/docs/capabilities/skills.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Skills

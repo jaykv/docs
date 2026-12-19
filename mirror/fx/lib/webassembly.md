@@ -3,7 +3,7 @@ title: "WebAssembly"
 description: "Run a libfx agent in the browser through WebAssembly."
 canonical_url: https://fx.sh/docs/lib/webassembly
 markdown_url: https://fx.sh/docs/lib/webassembly.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # WebAssembly
@@ -13,7 +13,7 @@ Run the fx agent in the browser with your own interface, or use the [fx terminal
 For a complete HTML page and server route, start with the [browser example](https://fx.sh/docs/lib/examples.md#browser-agent). On Node.js, use the [native SDK](https://fx.sh/docs/lib/node.md).
 
 ```sh
-npm install libfx@0.0.20
+npm install libfx@0.0.21
 ```
 
 ## Check runtime support

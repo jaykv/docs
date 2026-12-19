@@ -3,7 +3,7 @@ title: "Context compaction"
 description: "Understand when fx compacts a conversation and what it keeps."
 canonical_url: https://fx.sh/docs/using-fx/context-compaction
 markdown_url: https://fx.sh/docs/using-fx/context-compaction.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Context compaction

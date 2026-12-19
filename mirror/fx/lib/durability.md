@@ -3,7 +3,7 @@ title: "Durability"
 description: "Keep sessions running through crashes, deploys, and function timeouts."
 canonical_url: https://fx.sh/docs/lib/durability
 markdown_url: https://fx.sh/docs/lib/durability.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Durability

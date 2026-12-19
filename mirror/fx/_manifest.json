@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://fx.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-18T15:46:44+00:00",
-  "content_hash": "98db1eb7398ae8713c773651622d3413bd03f31ce26a2abe271e6b139a72b7f8",
+  "updated": "2026-12-19T15:00:57+00:00",
+  "content_hash": "114a0cc081550ac989447fc6c8a2cdfc88181ea7b8c918f357e89d884116f6ff",
   "pages": 50,
   "failed": [],
   "files": [
@@ -17,7 +17,7 @@
       ],
       "source": "https://fx.sh/docs.md",
       "converted_from_html": false,
-      "sha256": "b3c324beb5d17e8ec99790e5f867f20da1af2c91b82188c363c3f64ba3366224"
+      "sha256": "caad91ac6a9d733bb552132bc918e74921148c45a76453b6141335f80281621b"
     },
     {
       "path": "getting-started/installation.md",
@@ -28,7 +28,7 @@
       ],
       "source": "https://fx.sh/docs/getting-started/installation.md",
       "converted_from_html": false,
-      "sha256": "824d266f72c4fb1951e2b4a32f82a1de9ae78389f5268f2630d7409c44663ee6"
+      "sha256": "40ceaf08028618018027b40c199be105ff6626f1393afca502312dab168494db"
     },
     {
       "path": "getting-started/authentication.md",
@@ -39,7 +39,7 @@
       ],
       "source": "https://fx.sh/docs/getting-started/authentication.md",
       "converted_from_html": false,
-      "sha256": "5ad77be5d8070824ad34668b916e91b47fa0676fe57b63c75e9362b78fba3ffe"
+      "sha256": "9c87d0f40a144ba71b5294ff8d8d9b3f411f8999c8b20c229e67829c6f5ef1fe"
     },
     {
       "path": "stability.md",
@@ -50,7 +50,7 @@
       ],
       "source": "https://fx.sh/docs/stability.md",
       "converted_from_html": false,
-      "sha256": "04519642ed188e6e0994447571e6b446a5ce7063d1121cb6ee0c43476cc46618"
+      "sha256": "bf749a2ddfa9f480c6471850deb2deb0ead0121101ccef9c639d02298305623c"
     },
     {
       "path": "using-fx/working-with-fx.md",
@@ -61,7 +61,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/working-with-fx.md",
       "converted_from_html": false,
-      "sha256": "f6e10ec637fc3212bea8f4ab1e12b5ce189159862891c184fb09e9abdde97671"
+      "sha256": "ad61acc2bb06c7df9e70361137437f386a11d64b24994df014cbc38e56aceb4b"
     },
     {
       "path": "using-fx/sessions.md",
@@ -72,7 +72,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/sessions.md",
       "converted_from_html": false,
-      "sha256": "69eec336d555671b9a8e44f595f152e61faa700a4c97edd1d42825d6731fa9a5"
+      "sha256": "6f387fa646511e3e9ddfccf1ab7645390e070800a439de1b7d55b851bdfca915"
     },
     {
       "path": "using-fx/context-compaction.md",
@@ -83,7 +83,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/context-compaction.md",
       "converted_from_html": false,
-      "sha256": "df5ff2aea60c2a3d3ee6c3d82fbec3ef770f952f5c75b70ab1fe80b81684f9f6"
+      "sha256": "11da073bfed20863f69aba28c9c3497c3a09e3ce93a04a9963a1bc08e57f9f24"
     },
     {
       "path": "capabilities/subagents.md",
@@ -94,7 +94,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/subagents.md",
       "converted_from_html": false,
-      "sha256": "11992a93bb778260d3a06f59dc326c1ca2720752a5b76ae31a7f38c1722b61b2"
+      "sha256": "f21b82c6afbc17f50df249ad8dcc283187681282ab82157ba4b10c81912d73fc"
     },
     {
       "path": "using-fx/instances.md",
@@ -105,7 +105,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/instances.md",
       "converted_from_html": false,
-      "sha256": "15ff835ad78c190af7acf1e30be015484e48f4bf7ef07097e0207c6577180fbc"
+      "sha256": "cd1d6a2f98b28ea8bc8aaa368820f7f6af3a8541b4a8ff42e79b07f0fcbc634f"
     },
     {
       "path": "capabilities/web-search.md",
@@ -116,7 +116,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/web-search.md",
       "converted_from_html": false,
-      "sha256": "447052050e53e6285e63839922a993f9dc356d231320ca680b3c8479471e6c4a"
+      "sha256": "f868d58b147ccaa04b1c64d21d262767cfbd3e422643cfa4742f1c441f4b50c5"
     },
     {
       "path": "capabilities/vision.md",
@@ -127,7 +127,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/vision.md",
       "converted_from_html": false,
-      "sha256": "983f0ad9e58e7ae39e43eaba381e61f963050fd4c2ebf3b85305aabedceb1383"
+      "sha256": "ec5c2150b2658441dc49633a0e8c8c9b728b2b7a3ece9ab3749dc6d4f48007ec"
     },
     {
       "path": "configure-fx/models.md",
@@ -138,7 +138,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/models.md",
       "converted_from_html": false,
-      "sha256": "a7383e8d5ef0a96f4e30c7aac7203451ad38050756c896345bed68d83e6312e6"
+      "sha256": "7ac2bc2581fae8bdd66fea00d7cd950f0bddc769d687e4c3f0adb6365b660608"
     },
     {
       "path": "configure-fx/custom-model-connections.md",
@@ -149,7 +149,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/custom-model-connections.md",
       "converted_from_html": false,
-      "sha256": "ec0bd438c212fdfeb2061c822ce2bab0f820dcdbb3eb69243a003860566f854b"
+      "sha256": "8b5e196e2b13dded7046626804e97d7957976a8feb5fd290fa8cd8fcfae0735b"
     },
     {
       "path": "configure-fx/permissions.md",
@@ -160,7 +160,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/permissions.md",
       "converted_from_html": false,
-      "sha256": "692ca29ba913c01abccb911bedca3c3ce33bdb9b48ed98b339a94919aba55035"
+      "sha256": "852bd613f82b020fb7ee8488e8051cb64c5c6deadadab408ad7fd6dba5bb245b"
     },
     {
       "path": "configure-fx/agent-profiles.md",
@@ -171,7 +171,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/agent-profiles.md",
       "converted_from_html": false,
-      "sha256": "a7984125fe924b3feb488ea0f033916e79717d8d005f7c1001440ad5412f20d3"
+      "sha256": "3f20344ce2e70fa9f8b243e7b55563089ff0a80576a8011ba188b98757f062ec"
     },
     {
       "path": "configure-fx/project-instructions.md",
@@ -182,7 +182,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/project-instructions.md",
       "converted_from_html": false,
-      "sha256": "f15d33907468e4af41888fa2f48ea6f59275a701467cfda26bdbee1982a30f1d"
+      "sha256": "67c934cd0432d943e2bb2a4a1325c697389c4d34c75d9d947b0e677bcc3b2018"
     },
     {
       "path": "configure-fx/additional-workspaces.md",
@@ -193,7 +193,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/additional-workspaces.md",
       "converted_from_html": false,
-      "sha256": "7c916195d2a220088d9050ca9c0609cf5de248e408e56439f7a76b2d8ca4ac5f"
+      "sha256": "e470e8e10f4890b63796748e898d7f0d4b45cd79592aa1adffcea4c4a73cee65"
     },
     {
       "path": "configure-fx/themes.md",
@@ -204,7 +204,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/themes.md",
       "converted_from_html": false,
-      "sha256": "6863c6f7eae2b80a8a0eb1b6582817c07d43209e8d28bb1303bef78ae41301eb"
+      "sha256": "be072d879e526f1b69f48bbc5d135abc89bac7fc98f1c327aa8dbab5ae85d72d"
     },
     {
       "path": "capabilities/skills.md",
@@ -215,7 +215,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/skills.md",
       "converted_from_html": false,
-      "sha256": "7e03e84acbcc43d7b52d68482c9682414c8410fca4afa4ddafd1adecd224ada4"
+      "sha256": "b94a6edeedbcf1bda7d61bbec24fcf1244e91bcfd56bbc4973c25032ecf6a0d4"
     },
     {
       "path": "capabilities/mcp.md",
@@ -226,7 +226,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/mcp.md",
       "converted_from_html": false,
-      "sha256": "a745d962604e5a23ee2a99556a1ec920d5e343ef45d15f5d20ca1a04f08d1fe6"
+      "sha256": "777c6f9d8f4b83cedf898445befc51175f0506ff6af764fe9488caa50b237bf7"
     },
     {
       "path": "using-fx/cli.md",
@@ -237,7 +237,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/cli.md",
       "converted_from_html": false,
-      "sha256": "0f28ce6aee6eae80cd14e05dd1a73c1c580844523265ff41138a5ea3e090e4d8"
+      "sha256": "a958c3e88627aa1c636c9c8fa4b9425396ef6d79de8edc02140a8e2c52883e92"
     },
     {
       "path": "using-fx/slash-commands.md",
@@ -248,7 +248,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/slash-commands.md",
       "converted_from_html": false,
-      "sha256": "e113eee3e1eba1b89a328e6e594dd02b2bb4ad5a2c3a9d59ff430b99f298a7b1"
+      "sha256": "a7ad5b6f7fecde8d3729ac595beb54ab653b704924aac4ad0e2e03343f946c86"
     },
     {
       "path": "using-fx/keyboard-shortcuts.md",
@@ -259,7 +259,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/keyboard-shortcuts.md",
       "converted_from_html": false,
-      "sha256": "7cac1e0fd24c8a39d495a2d40fbef325465914bf13b35e86cf94a9e946d1cde5"
+      "sha256": "e1891770bcdda6a731fdc799561780ba271d7bd9e487f95c8a808507ae218713"
     },
     {
       "path": "configure-fx/configuration.md",
@@ -270,7 +270,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/configuration.md",
       "converted_from_html": false,
-      "sha256": "abcaa677cc71874987ac81ec9cbe7a77a9f72e420b0d0517e0d8fd3d6615ada2"
+      "sha256": "06bd163191d146f457e51cc9ca667b3532b03fd6ade4aaf70ec6e01416de844d"
     },
     {
       "path": "configure-fx/context-limits.md",
@@ -281,7 +281,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/context-limits.md",
       "converted_from_html": false,
-      "sha256": "28bbde643cdb3b0763a109b89f02b2b13f905bc5e0788edb79843703ccaf8d64"
+      "sha256": "bf813d9fd09fea3865dc4b5386fb358a3f3d992b4386ef8c7a95254563bbb17f"
     },
     {
       "path": "capabilities/tools.md",
@@ -292,7 +292,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/tools.md",
       "converted_from_html": false,
-      "sha256": "4ac65846404e3e57046813b4da95a422949c48e372fa3d32dc5aaee3662b4c35"
+      "sha256": "889ec11bf597d852aac343d156bf658cbb30265e658ae3e6749fb1077fdade74"
     },
     {
       "path": "capabilities/mcp/protocol.md",
@@ -303,7 +303,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/mcp/protocol.md",
       "converted_from_html": false,
-      "sha256": "109fd141999eb089af0a30306bea29cf989e21886d59a60a5970e3815ff06b0e"
+      "sha256": "ce3b95013cd20ed1c23e06c4f62b59f3aa9692cd49231049b24c9edee4fabf06"
     },
     {
       "path": "using-fx/fx-ask.md",
@@ -314,7 +314,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/fx-ask.md",
       "converted_from_html": false,
-      "sha256": "2e43805de6b1bc4cbe0feedaad89641bce5627831a4a21d849dd6ed571a81804"
+      "sha256": "9e20345f929bd6012de27332d1ef319e6ec68a875513e6b68e59c3e3e402ad90"
     },
     {
       "path": "using-fx/acp.md",
@@ -325,7 +325,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/acp.md",
       "converted_from_html": false,
-      "sha256": "65b90b36282a9fbc367a58118dc93b72c008983016d24b46b8b1d58b6702d2d3"
+      "sha256": "d2c675264403ba89ca3cf6260c69e10d24d6252fb78175ee3380853bfb450552"
     },
     {
       "path": "using-fx/troubleshooting.md",
@@ -336,7 +336,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/troubleshooting.md",
       "converted_from_html": false,
-      "sha256": "473ee3d0a5eb6f21469078b7f1b9b8c82069b83eabcb315ee35685cb6f84fb34"
+      "sha256": "3e9489ed547fa34267d73d47f4dece1e6426576d441a26d653f7370fdf8f6160"
     },
     {
       "path": "using-fx/usage-and-costs.md",
@@ -347,7 +347,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/usage-and-costs.md",
       "converted_from_html": false,
-      "sha256": "4bcb2cfe805fbdbb778e21fe03a9ae283965c210397ab3000ab370943f2e8a46"
+      "sha256": "3e7b06cb23f22591b2628c8a23888d609e24b708bb56855f66fa2b5d7c68779a"
     },
     {
       "path": "using-fx/data-and-privacy.md",
@@ -358,7 +358,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/data-and-privacy.md",
       "converted_from_html": false,
-      "sha256": "8302dd1b69e8c28c3e97f362063c01d28df6ff5a4743ae9ea0c40456f12028fd"
+      "sha256": "5b3b46365f027b8b9573955a1e758628c158a0e06174494990bd54de5dee1094"
     },
     {
       "path": "using-fx/share-feedback.md",
@@ -369,7 +369,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/share-feedback.md",
       "converted_from_html": false,
-      "sha256": "8ef4f995387a345b724786a241ee6d20e83778057b93b4b5e1d8ae40a2eed3bb"
+      "sha256": "83145cb010add7e4e86ab9a958844cb0f42878b37b37bb855ccaafd848726025"
     },
     {
       "path": "lib.md",
@@ -380,7 +380,7 @@
       ],
       "source": "https://fx.sh/docs/lib.md",
       "converted_from_html": false,
-      "sha256": "17abf921926b7b7101931ca9a0ddd8eaca02d9e3fb4838515b4d193cd8496ea5"
+      "sha256": "1928d57f31d418ef99443d0ee34ab8dabeedd6b5baf853dcc87acef02b29d1cd"
     },
     {
       "path": "lib/quick-start.md",
@@ -391,7 +391,7 @@
       ],
       "source": "https://fx.sh/docs/lib/quick-start.md",
       "converted_from_html": false,
-      "sha256": "0e17c5a4998309b55cd48304c6bc5b7b9723bed90437615a1eeb7cce7254fed4"
+      "sha256": "f8f4cf191df95c73f1232ca16c826a7c3655eb007eaa31ddb86c104f28cf3276"
     },
     {
       "path": "lib/examples.md",
@@ -402,7 +402,7 @@
       ],
       "source": "https://fx.sh/docs/lib/examples.md",
       "converted_from_html": false,
-      "sha256": "0e6314d495db87664e705c1e0841f56375cd743722bc8e37db312838bfe8e572"
+      "sha256": "73c6e232a1e67df76f7d47ca24893f1983daa0178ce482f4dc7a5a1cf0663028"
     },
     {
       "path": "lib/prompts.md",
@@ -413,7 +413,7 @@
       ],
       "source": "https://fx.sh/docs/lib/prompts.md",
       "converted_from_html": false,
-      "sha256": "d1d5c2f264d1f4b810e3852390b2c5b19b5352bd7565e70cb463b366929b9164"
+      "sha256": "d8a278c806eb6ba2132dd717df68a4e62a9232258444379c1b716c78d40a1758"
     },
     {
       "path": "lib/models.md",
@@ -424,7 +424,7 @@
       ],
       "source": "https://fx.sh/docs/lib/models.md",
       "converted_from_html": false,
-      "sha256": "14aedf66e5b3b167496b9bfc591f141fb4d2042d9dd7a298af9aafc8a70ca3f3"
+      "sha256": "3ff8651aee872be1c2ca9317bd0db36f964642731536c19b8dd30b7b5dda9396"
     },
     {
       "path": "lib/providers.md",
@@ -435,7 +435,7 @@
       ],
       "source": "https://fx.sh/docs/lib/providers.md",
       "converted_from_html": false,
-      "sha256": "0ccebf3ed0de57770be01cb540f7da3a18c8c8dd2807a80a80d490b8ebe1f154"
+      "sha256": "7343c85a57708fbce55c48cbb78518832ddcd2eddff2d3658083a951ffbdb31d"
     },
     {
       "path": "lib/tools.md",
@@ -446,7 +446,7 @@
       ],
       "source": "https://fx.sh/docs/lib/tools.md",
       "converted_from_html": false,
-      "sha256": "8dff733a531023c7e848ad5860a32fe4fe477288c91f218b950ffe757d81f344"
+      "sha256": "30f75addd118b14cec6cc173ab7791bbe34ba13341f88b8712722a0449e02fc9"
     },
     {
       "path": "lib/images.md",
@@ -457,7 +457,7 @@
       ],
       "source": "https://fx.sh/docs/lib/images.md",
       "converted_from_html": false,
-      "sha256": "f69fbaba1b2999a931bde50ba9aabf13bd170bdb0c0b9cc018aab56122ff2286"
+      "sha256": "a5121f7f69b027d6f1e220ff7d48017435e533a220e5c72618890dd29340bf0a"
     },
     {
       "path": "lib/steering.md",
@@ -468,7 +468,7 @@
       ],
       "source": "https://fx.sh/docs/lib/steering.md",
       "converted_from_html": false,
-      "sha256": "097b146d9b6f685cdbcb031821005aeb8f784c4fb44fd7528fe1a3db9122652a"
+      "sha256": "747e7ad18449ffab2d50e821c77a6cc8924c7a0622d7e7a11b822ccfa201520a"
     },
     {
       "path": "lib/checkpoints.md",
@@ -479,7 +479,7 @@
       ],
       "source": "https://fx.sh/docs/lib/checkpoints.md",
       "converted_from_html": false,
-      "sha256": "feb89c16efc7abd667f43cb86774b30118ac5076226657e0fce2d45b751a31fb"
+      "sha256": "738058479002a98b85fbcf084b19098324449d10723539ea316d50b15e767af0"
     },
     {
       "path": "lib/durability.md",
@@ -490,7 +490,7 @@
       ],
       "source": "https://fx.sh/docs/lib/durability.md",
       "converted_from_html": false,
-      "sha256": "0d05500f3436c64b24a269df4323f6f128fe9dbfd008b9bf880a13bc3a63a163"
+      "sha256": "033d87dc8f5456eb50dbb0b734bef45295bfba8ebd2d6843967f29d2ce6d09ee"
     },
     {
       "path": "lib/mcp.md",
@@ -501,7 +501,7 @@
       ],
       "source": "https://fx.sh/docs/lib/mcp.md",
       "converted_from_html": false,
-      "sha256": "d8499b1221b64f95ec5ff11aaca071c5146bc0058f822ddb6ad3a6d513d6d37d"
+      "sha256": "aae49d490dd68a6658c1608f53ad5fd5f0fc2b9458a710cabab6bd8f0c7a1810"
     },
     {
       "path": "lib/skills.md",
@@ -512,7 +512,7 @@
       ],
       "source": "https://fx.sh/docs/lib/skills.md",
       "converted_from_html": false,
-      "sha256": "3d7d96ed3d8ffdbc8fbbf6738efc792c5f53b9f4c239594ce1a6e6f5b1e7b63b"
+      "sha256": "41fdbd0e1a2743ebec00a408839ee3879271ff172972e3644e4af0b100449c67"
     },
     {
       "path": "lib/node.md",
@@ -523,7 +523,7 @@
       ],
       "source": "https://fx.sh/docs/lib/node.md",
       "converted_from_html": false,
-      "sha256": "8c16ba98c3f7a9ffffe2adc6527d057a5d8742d48218cd1ef084143d997742a6"
+      "sha256": "6f69addf22db0f575f8656e88bcdb9c5849edf5ef09465e4b06b12fa6b36d477"
     },
     {
       "path": "lib/webassembly.md",
@@ -534,7 +534,7 @@
       ],
       "source": "https://fx.sh/docs/lib/webassembly.md",
       "converted_from_html": false,
-      "sha256": "dafd4fe92c8f25a50d8288c288e7cb5872f3bc623c414f44b11d7aec561ead8b"
+      "sha256": "7141853c91f0415db4e6bb2047ed4b7bfaa0559a4f084b46a734debe1840804e"
     },
     {
       "path": "lib/terminal.md",
@@ -545,7 +545,7 @@
       ],
       "source": "https://fx.sh/docs/lib/terminal.md",
       "converted_from_html": false,
-      "sha256": "c3746165b72e103c0da26d60d62b2534cd98949423252f9b4fe9abfe4d0f6993"
+      "sha256": "405d2cc9bc48498a943022d3505bc880e416f6a8aed20386dc4603e68f4e1f51"
     },
     {
       "path": "lib/api.md",
@@ -556,7 +556,7 @@
       ],
       "source": "https://fx.sh/docs/lib/api.md",
       "converted_from_html": false,
-      "sha256": "b2d6d2c7d2d063141fdff62e0eae0f34a43adc6fcff4a61ce854e139ba1d33e3"
+      "sha256": "4dedd92b551293f1468165664f887080c988eb8d9fcd0ea16bba1ebadf407204"
     }
   ]
 }

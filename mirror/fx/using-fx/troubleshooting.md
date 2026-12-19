@@ -3,7 +3,7 @@ title: "Troubleshooting"
 description: "Diagnose install, authentication, model, permission, session, and terminal problems."
 canonical_url: https://fx.sh/docs/using-fx/troubleshooting
 markdown_url: https://fx.sh/docs/using-fx/troubleshooting.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Troubleshooting

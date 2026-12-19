@@ -87,7 +87,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Marketplace](https://antigravity.google/docs/marketplace/): Discover, install, and manage plugins across the Google Antigravity App and the Antigravity CLI using the Antigravity Marketplace.
 - [Plugins](https://antigravity.google/docs/plugins/): Install, configure, use, and manage Antigravity plugins that bundle reusable skills, MCP servers, custom agents, rules, and lifecycle hooks.
 - [Hooks](https://antigravity.google/docs/hooks/): Configure lifecycle hooks in hooks.json to run custom scripts and shell commands during agent execution for linting, checks, and logging.
-- [Sidecars](https://antigravity.google/docs/sidecars/): Sidecars are background processes that run alongside Antigravity.
+- [Sidecars](https://antigravity.google/docs/sidecars/): Configure background sidecars, scheduled automations, plugin-bundled sidecars, and declared agent permission reviews in Antigravity.
 - [Permissions](https://antigravity.google/docs/permissions/): Control agent tool access with Deny, Ask, and Allow policy rules across local workspaces, CLI sessions, and Remote Agents in Antigravity.
 - [Terminal sandbox](https://antigravity.google/docs/sandbox/): Isolate agent shell commands inside OS-level terminal sandbox boundaries that protect sensitive local files and restrict network access.
 - [Workspace trust](https://antigravity.google/docs/workspace-trust/): Protect your computer when opening unfamiliar repositories in the Antigravity App by running untrusted folders in Restricted Mode.
@@ -111,10 +111,12 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Schedule command (/schedule)](https://antigravity.google/docs/commands/schedule/): Use the /schedule slash command in the Google Antigravity App, the Antigravity CLI, and the Antigravity IDE to set one-shot timers or recurring cron schedules that wake the agent within the current conversation.
 - [Swarm (/swarm)](https://antigravity.google/docs/swarm/): Run a swarm of named agents in Google Antigravity that split a task, work in parallel, and coordinate on a shared message board, with a verifier that checks their work.
 - [Teamwork agent teams (/teamwork)](https://antigravity.google/docs/teamwork/): Deploy collaborative multi-agent teams in Google Antigravity to tackle large projects, multi-file refactors, and complex research.
+- [Custom themes](https://antigravity.google/docs/themes/): Customize colors, syntax highlighting, and wallpapers in Antigravity App using theme plugins, and import or author custom color schemes in Antigravity CLI.
 - [Artifacts](https://antigravity.google/docs/artifacts/): Review structured agent deliverables including implementation plans, walkthroughs, diffs, diagrams, and screenshots across App and CLI.
 - [Plan](https://antigravity.google/docs/implementation-plan/): The agent uses the implementation plan artifact to architect changes within your codebase to accomplish a task.
 - [Walkthrough](https://antigravity.google/docs/walkthrough/): A walkthrough is a Markdown artifact (walkthrough.md) that the agent writes after completing and verifying a task.
 - [Screenshots](https://antigravity.google/docs/screenshots/): The browser subagent can take a screenshot of the visible page or of a single element on it, for example to check how a page rendered.
+- [Build MCP servers](https://antigravity.google/docs/build-mcp-servers/): Build local stdio and remote Streamable HTTP Model Context Protocol (MCP) servers for Google Antigravity, including OAuth (DCR and CIMD), dynamic tool updates, and packaging.
 - [Build plugins](https://antigravity.google/docs/build-plugins/): Build, validate, and publish Antigravity plugins that bundle skills, MCP servers, custom agents, rules, and lifecycle hooks.
 
 ### Antigravity CLI

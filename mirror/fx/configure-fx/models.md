@@ -3,7 +3,7 @@ title: "Models"
 description: "Choose a model and adjust its reasoning effort."
 canonical_url: https://fx.sh/docs/configure-fx/models
 markdown_url: https://fx.sh/docs/configure-fx/models.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Models

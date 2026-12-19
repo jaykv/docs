@@ -3,12 +3,10 @@ title: "Sessions"
 description: "Return to a conversation, recover interrupted work, and manage context."
 canonical_url: https://fx.sh/docs/using-fx/sessions
 markdown_url: https://fx.sh/docs/using-fx/sessions.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Sessions
-
-> **Dev channel note:** Latest stable release is v0.0.20. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.20 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 fx saves conversations in `~/.fx/sessions/`. Start `fx` for a new conversation, or use `fx -c` to reopen the one remembered for the current workspace.
 
@@ -90,7 +88,7 @@ If the conversation had subagents at the chosen prompt, fx asks whether to bring
 
 ## Session titles
 
-fx creates a short title from the first usable prompt so conversations are easier to find. An untitled conversation can still receive a title after you resume it. Run `/rename <title>` to set a title yourself. Run `/rename` alone to have fx name the conversation again from its newest messages, such as when the first prompt was only a link or the conversation moved on to something else (dev channel only, ships in v0.0.21). fx sends at most the last 12 messages, cut to 4 KiB, to the same model that writes automatic titles. If no title comes back, such as when the provider has no title model or refuses the request, the conversation keeps its title and fx says why. An automatic title never replaces one you set or one `/rename` made. Turn automatic titles off with `session_titles: false` in your profile settings or through `/settings`; `/rename` alone still asks for a title. See [Usage and costs](https://fx.sh/docs/using-fx/usage-and-costs.md#additional-model-requests) for the separate model request it uses.
+fx creates a short title from the first usable prompt so conversations are easier to find. An untitled conversation can still receive a title after you resume it. Run `/rename <title>` to set a title yourself. Run `/rename` alone to have fx name the conversation again from its newest messages, such as when the first prompt was only a link or the conversation moved on to something else. fx sends at most the last 12 messages, cut to 4 KiB, to the same model that writes automatic titles. If no title comes back, such as when the provider has no title model or refuses the request, the conversation keeps its title and fx says why. An automatic title never replaces one you set or one `/rename` made. Turn automatic titles off with `session_titles: false` in your profile settings or through `/settings`; `/rename` alone still asks for a title. See [Usage and costs](https://fx.sh/docs/using-fx/usage-and-costs.md#additional-model-requests) for the separate model request it uses.
 
 ## Recover interrupted work
 

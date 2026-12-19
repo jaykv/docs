@@ -3,7 +3,7 @@ title: "Models"
 description: "Choose a model, reasoning effort, and fast mode."
 canonical_url: https://fx.sh/docs/lib/models
 markdown_url: https://fx.sh/docs/lib/models.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Models
@@ -22,7 +22,7 @@ const models = await listModels({ apiKey })
 console.log(models)
 ```
 
-`listModels()` returns AI Gateway's chat model ids, sorted: its language models and its routers, such as `vercel/auto`. Pass one as `model`:
+`listModels()` returns AI Gateway's chat model ids, sorted: its language models, its routers, such as `vercel/auto`, and your team's virtual models, such as `vmc/<name>`. Pass one as `model`:
 
 ```js
 createFxAgent({ model: 'anthropic/claude-haiku-5.5' })

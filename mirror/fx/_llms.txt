@@ -2,7 +2,7 @@
 
 > fx is a coding agent for your terminal. libfx runs the fx agent from JavaScript in Node.js or the browser.
 
-> Latest stable release: v0.0.20. Features marked `(dev channel only, ships in vX.Y.Z)` are not in v0.0.20 yet and require the dev channel (`fx upgrade --channel dev`). Check the installed version and channel with `fx --version` before using them.
+> Latest stable release: v0.0.21. Features marked `(dev channel only, ships in vX.Y.Z)` are not in v0.0.21 yet and require the dev channel (`fx upgrade --channel dev`). Check the installed version and channel with `fx --version` before using them.
 
 Each link below opens a Markdown version of the documentation.
 

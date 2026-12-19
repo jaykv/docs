@@ -3,7 +3,7 @@ title: "Installation"
 description: "Install and update fx on macOS or Linux."
 canonical_url: https://fx.sh/docs/getting-started/installation
 markdown_url: https://fx.sh/docs/getting-started/installation.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Installation

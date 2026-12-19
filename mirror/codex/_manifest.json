@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://learn.chatgpt.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-18T15:45:51+00:00",
-  "content_hash": "c0fd609eed5d99332eaa091e285854e78cb19cc4de8c8ce91b6c020aeb447229",
+  "updated": "2026-12-19T14:59:21+00:00",
+  "content_hash": "65da7f64e0871a97e0c81a8944de37848bfefd407fcbe8500cab180d64f4eae9",
   "pages": 351,
   "failed": [
     "https://learn.chatgpt.com/docs.md",
@@ -208,7 +208,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/browser.md",
       "converted_from_html": false,
-      "sha256": "ceb66581f7f51d3c80630fac62e71c1b4eebfc1c45ad50772f75e43648e09575"
+      "sha256": "e2002b43a54d5aadcec3fbde6e22c93efb5fa820f1f0c441fb2bba9f92840926"
     },
     {
       "path": "build-plugins.md",
@@ -494,7 +494,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/dots.md",
       "converted_from_html": false,
-      "sha256": "3ba4ae71824b89d3d42baad0c3a009e716dd4254971cabe89092b6685ce790ab"
+      "sha256": "e333df8dfa3374445299bf8add00d979304ea9f11a2a99bc120040537cf1f7e8"
     },
     {
       "path": "dots/computers-and-apps.md",
@@ -505,7 +505,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/dots/computers-and-apps.md",
       "converted_from_html": false,
-      "sha256": "5b7eefce2cee9554e098547de08d54b00f543b5d3d72753a31d3df52101a800d"
+      "sha256": "80d0ed900af4080bce01545901a63c20471595113ee191c0a132735bae662df1"
     },
     {
       "path": "dots/controls.md",
@@ -538,7 +538,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/dots/channels.md",
       "converted_from_html": false,
-      "sha256": "4566ed09f3319a7747be44282a49b5df432e615b15381d2bb301041ae80953b3"
+      "sha256": "35b39329f74e04f08391c6b42b38178a81c7515f514b9c23d79c6a5e88fa4eaa"
     },
     {
       "path": "dots/tasks-and-memory.md",
@@ -923,7 +923,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/enterprise/dots-security.md",
       "converted_from_html": false,
-      "sha256": "d511e0dabe8cabfdfabaf5f33c2808f58cfb52a2bc49becace4729cd41756e70"
+      "sha256": "9df0d2c6e613f652ae8e32a143f599495d51cb2991b1be08401e7b315de8c5b5"
     },
     {
       "path": "enterprise/configuration-server.md",
@@ -1187,7 +1187,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/features.md",
       "converted_from_html": false,
-      "sha256": "950a419aa0da29ba7f1a483e886fd903f77cca1500445bb75f6792df5933a6d3"
+      "sha256": "6ffba4715438f9bc59bce3dcb37677ebd305bf784d9ec055c7c0f050711bfad8"
     },
     {
       "path": "features/voice.md",
@@ -1231,7 +1231,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/features/skydive.md",
       "converted_from_html": false,
-      "sha256": "f0394430b6d88b10a968c82958dc079fb85b9f21be7e0c9d9fd5c5c58bde4624"
+      "sha256": "6de49635634ed4e8fb5af0f2b0b2c82ce109fe3fd18a15a0b2a6e29034a91a6d"
     },
     {
       "path": "get-started-with-chatgpt.md",
@@ -2177,7 +2177,7 @@
       ],
       "source": "https://learn.chatgpt.com/docs/whats-new.md",
       "converted_from_html": false,
-      "sha256": "7689f5cac0b92a7e0151457f16393a7a2642a981f78fa392d0d9127d955bf377"
+      "sha256": "03b7e36c283cc1143d79828048e253fbc58550a2da46f4d720b1915500529200"
     },
     {
       "path": "whats-new/chat-and-work.md",

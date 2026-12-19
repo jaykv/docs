@@ -1650,6 +1650,12 @@
 ]
 ],
 [
+"Sign in with 1Password",
+[
+"sign-in-with-1password"
+]
+],
+[
 "Use the secure sign-in form",
 [
 "use-the-secure-sign-in-form"
@@ -1693,7 +1699,7 @@
 ]
 ]
 ],
-"sha256": "ceb66581f7f51d3c80630fac62e71c1b4eebfc1c45ad50772f75e43648e09575"
+"sha256": "e2002b43a54d5aadcec3fbde6e22c93efb5fa820f1f0c441fb2bba9f92840926"
 },
 "build-plugins.md": {
 "anchors": [
@@ -6211,7 +6217,7 @@
 ]
 ]
 ],
-"sha256": "3ba4ae71824b89d3d42baad0c3a009e716dd4254971cabe89092b6685ce790ab"
+"sha256": "e333df8dfa3374445299bf8add00d979304ea9f11a2a99bc120040537cf1f7e8"
 },
 "dots/channels.md": {
 "anchors": [
@@ -6258,6 +6264,12 @@
 ]
 ],
 [
+"Use your dot from the Mac menu bar",
+[
+"use-your-dot-from-the-mac-menu-bar"
+]
+],
+[
 "Reply and share on iOS",
 [
 "reply-and-share-on-ios"
@@ -6294,7 +6306,7 @@
 ]
 ]
 ],
-"sha256": "4566ed09f3319a7747be44282a49b5df432e615b15381d2bb301041ae80953b3"
+"sha256": "35b39329f74e04f08391c6b42b38178a81c7515f514b9c23d79c6a5e88fa4eaa"
 },
 "dots/computers-and-apps.md": {
 "anchors": [
@@ -6346,9 +6358,15 @@
 [
 "connect-apps"
 ]
+],
+[
+"Use Contacts, Reminders, Apple Home, and Alarms on iPhone",
+[
+"use-contacts-reminders-apple-home-and-alarms-on-iphone"
+]
 ]
 ],
-"sha256": "5b7eefce2cee9554e098547de08d54b00f543b5d3d72753a31d3df52101a800d"
+"sha256": "80d0ed900af4080bce01545901a63c20471595113ee191c0a132735bae662df1"
 },
 "dots/controls.md": {
 "anchors": [
@@ -8322,7 +8340,7 @@
 ]
 ]
 ],
-"sha256": "d511e0dabe8cabfdfabaf5f33c2808f58cfb52a2bc49becace4729cd41756e70"
+"sha256": "9df0d2c6e613f652ae8e32a143f599495d51cb2991b1be08401e7b315de8c5b5"
 },
 "enterprise/dynamic-groups.md": {
 "anchors": [
@@ -12127,7 +12145,7 @@
 },
 "features.md": {
 "anchors": [],
-"sha256": "950a419aa0da29ba7f1a483e886fd903f77cca1500445bb75f6792df5933a6d3"
+"sha256": "6ffba4715438f9bc59bce3dcb37677ebd305bf784d9ec055c7c0f050711bfad8"
 },
 "features/codex-micro.md": {
 "anchors": [
@@ -12269,7 +12287,7 @@
 ]
 ]
 ],
-"sha256": "f0394430b6d88b10a968c82958dc079fb85b9f21be7e0c9d9fd5c5c58bde4624"
+"sha256": "6de49635634ed4e8fb5af0f2b0b2c82ce109fe3fd18a15a0b2a6e29034a91a6d"
 },
 "features/voice.md": {
 "anchors": [
@@ -23008,6 +23026,18 @@
 ]
 ],
 [
+"Open your dot from the Mac menu bar",
+[
+"open-your-dot-from-the-mac-menu-bar"
+]
+],
+[
+"Use your iPhone apps with your dot",
+[
+"use-your-iphone-apps-with-your-dot"
+]
+],
+[
 "December 14, 2026",
 [
 "december-14-2026"
@@ -23908,7 +23938,7 @@
 ]
 ]
 ],
-"sha256": "7689f5cac0b92a7e0151457f16393a7a2642a981f78fa392d0d9127d955bf377"
+"sha256": "03b7e36c283cc1143d79828048e253fbc58550a2da46f4d720b1915500529200"
 },
 "whats-new/chat-and-work.md": {
 "anchors": [

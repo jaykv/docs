@@ -3,7 +3,7 @@ title: "Save and restore"
 description: "Save a conversation and continue it in a new agent."
 canonical_url: https://fx.sh/docs/lib/checkpoints
 markdown_url: https://fx.sh/docs/lib/checkpoints.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Save and restore

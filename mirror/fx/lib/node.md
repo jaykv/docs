@@ -3,7 +3,7 @@ title: "Node.js"
 description: "Run libfx with a native addon or WebAssembly in Node.js."
 canonical_url: https://fx.sh/docs/lib/node
 markdown_url: https://fx.sh/docs/lib/node.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Node.js
@@ -15,7 +15,7 @@ The Node.js entry point runs the agent through a native addon, with WebAssembly 
 Use Node.js 20.19 or later in the 20.x line, or Node.js 22.12 or later (`^20.19.0 || >=22.12.0`):
 
 ```sh
-npm install libfx@0.0.20
+npm install libfx@0.0.21
 ```
 
 Bun runs libfx as Node.js does. For the WebAssembly backend, use Bun 1.4.2 or later.
@@ -85,6 +85,17 @@ console.log(info.attempts)
 When the package for your platform isn't installed, for example because optional dependencies were omitted or the lockfile came from another platform, `backend: 'auto'` uses WebAssembly instead. `getBackendInfo()` reports the native attempt as `LIBFX_NATIVE_ARTIFACT_MISSING`, with a message that names the package, such as `the native addon package @libfx/libfx-linux-x64-gnu for linux-x64 is not installed`. Install that package, or reinstall without `--omit=optional`, to use the native backend.
 
 `LIBFX_JSPI_REQUIRED` means the WebAssembly path needs JSPI. If the platform package is missing, the error names it. On Node versions that need a flag, start with `node --experimental-wasm-jspi agent.mjs`. With `backend: 'native'`, `LIBFX_NATIVE_UNAVAILABLE` means the native addon can't provide the requested agent or terminal. The attempts from [`getBackendInfo()`](https://fx.sh/docs/lib/api.md#getbackendinfo) tell missing files, unsupported platforms, and other loading failures apart.
+
+## Migrating from 0.0.20
+
+There are no breaking API changes. Update the version in `package.json` to `0.0.21`. Check these behaviors:
+
+- `provider: 'google'` with `googlePlan: true` runs on a user's Google AI Ultra plan with an access token your local app supplies. See [Providers](https://fx.sh/docs/lib/providers.md#google-gemini).
+- `listModels()` also returns your team's AI Gateway virtual models, such as `vmc/<name>`.
+- `session.cancel()` cancels only the turn that runs when the cancel is stored. A prompt that waits behind it still runs; abort that prompt's `signal` to stop it.
+- After `agent.close()`, the agent and its sessions reject new calls with an error whose message contains "agent is closed", and so does a `wakeHandler()` handler.
+- An engine turn's `steer()` rejects with "the turn ended before it took the steer" when the turn ends first, and at once for an `id` the turn already used. `engine.followUp()` rejects when no turn can start for it.
+- A prompt whose `signal` aborts before libfx sends it is never stored; its `accepted` resolves and its `result` is `cancelled`.
 
 ## Migrating from 0.0.19
 

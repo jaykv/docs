@@ -3,7 +3,7 @@ title: "Examples"
 description: "Build with libfx in Node.js, the browser, Next.js, and Nuxt."
 canonical_url: https://fx.sh/docs/lib/examples
 markdown_url: https://fx.sh/docs/lib/examples.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Examples

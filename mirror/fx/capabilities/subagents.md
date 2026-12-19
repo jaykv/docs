@@ -3,7 +3,7 @@ title: "Subagents"
 description: "Delegate work to named agents that run alongside the main agent and report back."
 canonical_url: https://fx.sh/docs/capabilities/subagents
 markdown_url: https://fx.sh/docs/capabilities/subagents.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Subagents

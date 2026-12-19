@@ -3,7 +3,7 @@ title: "Skills"
 description: "Load skill instructions into an agent."
 canonical_url: https://fx.sh/docs/lib/skills
 markdown_url: https://fx.sh/docs/lib/skills.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Skills

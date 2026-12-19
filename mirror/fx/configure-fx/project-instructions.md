@@ -3,7 +3,7 @@ title: "Project instructions"
 description: "Give fx the commands and conventions it needs for your project."
 canonical_url: https://fx.sh/docs/configure-fx/project-instructions
 markdown_url: https://fx.sh/docs/configure-fx/project-instructions.md
-latest_stable: v0.0.20
+latest_stable: v0.0.21
 ---
 
 # Project instructions
