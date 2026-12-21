@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-20T15:16:07+00:00",
-  "content_hash": "9844f24ef9fe6c5936ddc3ab3bf109b0c5c5f043b718a57252dd0cd7457e4e81",
+  "updated": "2026-12-21T07:43:54+00:00",
+  "content_hash": "a9bf37661100d3a87b248800f92ce68fbc780c8f0b6f5c2d614cb13e3ce77a0f",
   "pages": 445,
   "failed": [],
   "files": [
@@ -160,7 +160,7 @@
       "source": "https://hermesagent.com/docs/user-guide/configuration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "af80333c5afc873357940f38b8c8433fbd64d5f1b79b91e18412ac06c7a166e9"
+      "sha256": "28d9a9052d3d9b6dcf12dcf49c56a425a16d41cfe5f896fb2ef5b0e6f247a6d1"
     },
     {
       "path": "user-guide/configuring-models.md",
@@ -232,7 +232,7 @@
       "source": "https://hermesagent.com/docs/user-guide/security",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e3b71a4db9c57468211439871d7d12e72a073f8c9a0476a9deb6d9a80dc42204"
+      "sha256": "9bc5d88e6ba3c39b5232bc19c8462816caf7e1f102257507435273ef8c258307"
     },
     {
       "path": "user-guide/checkpoints-and-rollback.md",
@@ -280,7 +280,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "fd0402ee26bb8f3088409b5c28d35e0a39c4904ba09dac00b78f6a9f8f2b0ebb"
+      "sha256": "c786aafe68fda9fd09879cca4c9273baf2c4dde70fbcff0542b25f5b49d477b4"
     },
     {
       "path": "user-guide/egress.md",
@@ -699,7 +699,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/computer-use",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "37c311cd7f630df83b1678aa7abd08bd0807c3b68ac734c856e9de98f5fd1dc0"
+      "sha256": "66d73a606d0b49ffe0f0f38c1d5e83dd5d4cbeb8d05eaeb1e45568c4af98969d"
     },
     {
       "path": "user-guide/features/credential-vault.md",
@@ -747,7 +747,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/execution-on-this-computer",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "843f97912f0d7253cc3aa45691dec2da6846fc989e6a5d3d56f611cd01082b05"
+      "sha256": "9dea6d8b4403698659d5a5a6f3a75d5f64e9d168e0fdf9f0216f57e9a81ebb65"
     },
     {
       "path": "user-guide/features/extending-the-dashboard.md",
@@ -1095,7 +1095,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/voice-mode",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "6ce3ca63827bbf7ef8d17baa033978a2e9386daf9e0dece8cf7ffee8f2153694"
+      "sha256": "2f88f387fbc34769178e59c2d3c84f30161f1f2e2db2075400fa00ab69cd617a"
     },
     {
       "path": "user-guide/features/browser.md",
@@ -2739,7 +2739,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/programmatic-integration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "643b534c12fc52c0e3031114cc1d3cb6de830a049a5f05f2cc3abad69cf50ef0"
+      "sha256": "16bcf4cb14477d405f941abfccc732403eae0963d75e9af000ae2d910005c0ba"
     },
     {
       "path": "developer-guide/relay-connector-contract.md",
@@ -2931,7 +2931,7 @@
       "source": "https://hermesagent.com/docs/reference/cli-commands",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "bf61fb1bfa13be573c6b5e04cdb97208fd7665a8d0baa033a1a85508cb48bb2c"
+      "sha256": "16fdfe7ddaf0ee7258729e6f0a2a22bc613ded648d488f9b9cbe9cde954666c7"
     },
     {
       "path": "reference/slash-commands.md",
@@ -2943,7 +2943,7 @@
       "source": "https://hermesagent.com/docs/reference/slash-commands",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "36c7e457dfcfb2a186290ed5559148ce61297d8b622f8426982b4bb30c0ca23d"
+      "sha256": "3ce7112cf12c2f443f17548be0fa09084217d276ebc11ab8183038a1c571ffdd"
     },
     {
       "path": "reference/profile-commands.md",
@@ -3027,7 +3027,7 @@
       "source": "https://hermesagent.com/docs/reference/skills-catalog",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "9f101638d0ea4c7747cd6436ddd47447c53a0c8ead943719b70dcc52c032ce01"
+      "sha256": "18a4005a4f6297a6d65ad8f59131a8579448c0bfc3935416d6f87b834c02a2f3"
     },
     {
       "path": "reference/optional-skills-catalog.md",
@@ -3234,7 +3234,7 @@
       "source": "https://hermesagent.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "5a2b562846317b1d81b188805ef6d242ef7e651e9c3121e7ab1027e654d364cb"
+      "sha256": "2661b3a5b88ca2d0a38455a786e8bce82e8daa012f449c44a648a5f33b0d3ae3"
     },
     {
       "path": "user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md",
