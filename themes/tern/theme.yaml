@@ -1,0 +1,6 @@
+default_mode: dark
+pygments_light: default
+pygments_dark: github-dark
+title_sep: " - "
+title_suffix: Tern Plugin SDK (mirror)
+toc_depth: 2-3

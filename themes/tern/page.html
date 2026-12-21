@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "nav.html" as navm with context %}
+{# docs.stencil.so/tern (mdBook, Tern's own theme): a frosted menu bar over the
+   page with the sidebar and search buttons on the left, the book's title with
+   Tern's mark, and the page actions on the right; the chapter's part as a mono
+   kicker over the title; no right-hand contents (the page's headings sit
+   under its link in the sidebar). #}
+{% block header %}
+<header class="hdr">
+  <div class="hdr-row">
+    <button class="menu-btn icon-btn" type="button" aria-label="Menu" title="Chapters" data-menu><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2"/><path d="M6 2.75v10.5"/></svg></button>
+    {{ navm.mode_toggle() }}
+    {{ navm.search_button(site) }}
+    <a class="brand" href="{{ home_href }}"><span class="tn-mark" aria-hidden="true"></span><span class="brand-name">Tern Plugin SDK</span></a>
+    <div class="hdr-end">{{ navm.copy_page("hdr-link tn-action", "Copy page") }}<a class="hdr-link tn-action" href="{{ md_url or 'index.md' }}" title="This page as Markdown">.md</a></div>
+  </div>
+</header>
+{% endblock %}
+{% block page_head %}
+{% if page.section %}<div class="tn-kicker">{{ page.section }}</div>{% endif %}
+<h1 class="title">{{ page.title }}</h1>
+{% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+{% endblock %}
+{% block toc %}{% endblock %}

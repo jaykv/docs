@@ -1,0 +1,79 @@
+name: probe (temporary)
+on:
+  push:
+    branches: [claude/probe-fx-t3]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt pillow
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: npm i --no-save playwright@latest yaml@2
+      - name: sync tern
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p probe-out
+          { python scripts/sync.py tern; python scripts/media.py tern; python scripts/brand.py tern; python scripts/changelogs.py tern; } 2>&1 | tee probe-out/sync.txt
+      - name: fonts
+        run: |
+          cd themes/tern/assets/fonts
+          while read -r sha name; do
+            curl -fsSL -o "$name" "https://cdn.stencil.so/tern/assets/$sha"
+            echo "$sha  $name" | sha256sum -c -
+          done <<'LIST'
+          9b62d678732966ececfabd2712146dcb6166ff10a002419b4e0c43914e0f9606 Geist.woff2
+          1bfef3f8a2beb9db6e5483f3ea1b3a10229c3c03b26149c7bfc282a011c2378e IoskeleyMonoTerm-Medium.woff2
+          bce493267b42888e5d946793edb3020874bf93a5e9a715c246d682fe55bc4270 IoskeleyMonoTerm-Regular.woff2
+          LIST
+          ls -l
+      - name: build and check (this branch and main)
+        run: |
+          python tests/test_mdx.py && python tests/test_convert.py
+          python scripts/site.py --out out
+          git worktree add ../base origin/main
+          (cd ../base && python scripts/site.py --out out >/dev/null && python scripts/check.py out --save ../base-check.json >/dev/null || true)
+          python scripts/check.py out --show 8 2>&1 | tee probe-out/check.txt || true
+          python scripts/check.py out --since ../base-check.json --show 20 2>&1 | tee probe-out/check-since-main.txt || true
+          du -sh out/tern mirror/tern | tee probe-out/size.txt
+      - name: screenshots
+        run: |
+          (cd out && python -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 2
+          node scripts/shots.mjs screens.yaml probe-out/shots http://localhost:8000 tern 2>&1 | tail -20
+          python scripts/compare.py probe-out/shots || true
+          node -e "
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch({ channel: 'chrome' });
+            for (const scheme of ['dark', 'light']) {
+              const p = await b.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: scheme });
+              for (const [n, u] of [['data', 'tern/elements/data/'], ['home', 'tern/']]) {
+                await p.goto('http://localhost:8000/' + u, { waitUntil: 'networkidle' });
+                await p.evaluate((s) => { try { localStorage.setItem('hd-mode', s); } catch (e) {} }, scheme);
+                await p.reload({ waitUntil: 'networkidle' });
+                await p.evaluate(() => document.querySelectorAll('img').forEach((i) => i.loading = 'eager'));
+                await p.waitForTimeout(800);
+                await p.screenshot({ path: 'probe-out/ours-' + n + '-' + scheme + '.png', fullPage: n === 'data' ? false : false });
+                if (n === 'data') {
+                  const f = await p.\$('figure.tn-figure');
+                  if (f) { await f.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await f.screenshot({ path: 'probe-out/fig-' + scheme + '.png' }); }
+                }
+              }
+            }
+            await b.close();
+          })();
+          "
+          ls probe-out probe-out/shots
+      - name: commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe-out mirror/tern changelogs themes/tern
+          git commit -qm "probe results" && git push

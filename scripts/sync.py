@@ -34,6 +34,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -791,6 +792,7 @@ def git_url(src: dict) -> str:
 def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
     repo, ref, path = src["repo"], src.get("ref", "main"), src["path"].strip("/")
     url = git_url(src)
+    mirror_dest = dest
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp) / "repo"
         run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none",
@@ -803,6 +805,14 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
         root = t / path
         if not root.is_dir():
             raise RuntimeError(f"{path} not found in {repo}@{ref}")
+        # mdBook books: files outside the docs folder that pages pull in with
+        # {{#include}}, and the asset manifest naming the figures git leaves out
+        book_includes = mdbook_include_paths(root, path)
+        manifest_path = (src.get("assets_manifest") or "").strip("/")
+        extra = sorted(book_includes) + ([manifest_path] if manifest_path else [])
+        if extra:
+            run(["git", "sparse-checkout", "add", *[f"/{p}" for p in extra]], cwd=t)
+        summary = (src.get("summary") or "").strip("/")
         subdirs = [d.strip("/") for d in src.get("subdirs") or []]
         exc = [re.compile(x) for x in src.get("exclude") or []]
         files = []
@@ -816,7 +826,7 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
             if ext in DOC_EXT:   # images are kept from any folder; docs link into them
                 if subdirs and "/" in rel and rel.split("/", 1)[0] not in subdirs:
                     continue
-                if any(e.search(rel) for e in exc):
+                if any(e.search(rel) for e in exc) or rel == summary:
                     continue
             dest = out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -845,9 +855,162 @@ def sync_git(slug: str, src: dict, out: Path, dest: Path, prev: dict) -> dict:
                     (out / "_data").mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, out / "_data" / f.name)
                     includes.append({"path": f"_data/{f.name}", "sha256": sha256(f.read_bytes())})
+        # mdBook's {{#include path}}: the file, kept at its repo path under
+        # _includes/ for the site build to put back in place
+        for p in sorted(book_includes):
+            f = t / p
+            if f.is_file():
+                (out / "_includes" / p).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, out / "_includes" / p)
+                includes.append({"path": f"_includes/{p}", "sha256": sha256(f.read_bytes())})
+            else:
+                log(f"   ! {{{{#include}}}} target {p} not in {repo}")
+        # the book's sidebar is its SUMMARY.md: read it here, no browser needed
+        if summary and (root / summary).is_file():
+            nav = summary_nav(slug, src, (root / summary).read_text(encoding="utf-8"))
+            (out / "_nav.json").write_text(json.dumps(nav, indent=1) + "\n")
+        failed = []
+        if manifest_path and (t / manifest_path).is_file():
+            failed = manifest_assets(src, (t / manifest_path).read_text(encoding="utf-8"),
+                                     path, out, mirror_dest)
     if not files:
         raise RuntimeError("no Markdown files found")
-    return {"files": files, "commit": commit, "failed": [], "includes": includes}
+    return {"files": files, "commit": commit, "failed": failed, "includes": includes}
+
+
+INCLUDE_RE = re.compile(r"(?<!\\)\{\{#(?:include|rustdoc_include)\s+([^}\s:]+)(?::[^}\s]*)?\s*\}\}")
+
+
+def mdbook_include_paths(root: Path, path: str) -> set[str]:
+    """Repo paths of the files mdBook pages pull in with {{#include x}}
+    (relative to the page's own folder). Only paths inside the repo."""
+    found = set()
+    for f in root.rglob("*"):
+        if not f.is_file() or f.suffix.lower() not in DOC_EXT:
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if "{{#" not in text:
+            continue
+        page_dir = posixpath.join(path, f.relative_to(root).parent.as_posix())
+        for m in INCLUDE_RE.finditer(text):
+            p = posixpath.normpath(posixpath.join(page_dir, m.group(1)))
+            if not p.startswith("../") and p != ".." and not p.startswith("/"):
+                found.add(p)
+    return found
+
+
+SUMMARY_LINK = re.compile(r"^(\s*)[-*]\s+\[([^\]]+)\]\(([^)]*)\)\s*$")
+SUMMARY_PREFIX = re.compile(r"^\[([^\]]+)\]\(([^)]*)\)\s*$")
+
+
+def summary_nav(slug: str, src: dict, text: str) -> dict:
+    """mdBook's SUMMARY.md as a _nav.json tree (the format navscrape.mjs
+    writes): `# Part` titles become groups, nested `- [x](y.md)` items their
+    children, a prefix chapter (a link before the first list) a top-level link."""
+    base = src["site_base"].rstrip("/") + "/"
+    suffix = src.get("site_suffix", "/")
+
+    def href(link: str) -> str | None:
+        link = link.strip()
+        if not link:
+            return None          # a draft chapter: no page yet
+        stem = re.sub(r"\.md$", "", link)
+        if stem == "index" or stem.endswith("/index"):
+            stem = stem[:-5]
+            return base + stem
+        return base + stem + suffix
+
+    def item(title: str, link: str) -> dict:
+        h = href(link)
+        return {"title": title, **({"href": h} if h else {})}
+
+    top: list[dict] = []
+    group = None          # the current part
+    stack: list[tuple[int, dict]] = []
+    for line in text.splitlines():
+        if not line.strip() or line.strip() == "---":
+            continue
+        h = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+        if h:
+            if h.group(1).strip().lower() == "summary" and not top and group is None:
+                continue
+            group = {"title": h.group(1).strip(), "children": []}
+            top.append(group)
+            stack = []
+            continue
+        m = SUMMARY_LINK.match(line)
+        if m:
+            indent = len(m.group(1).expandtabs(4))
+            node = item(m.group(2).strip(), m.group(3))
+            while stack and stack[-1][0] >= indent:
+                stack.pop()
+            if stack:
+                stack[-1][1].setdefault("children", []).append(node)
+            else:
+                (group["children"] if group is not None else top).append(node)
+            stack.append((indent, node))
+            continue
+        p = SUMMARY_PREFIX.match(line.strip())
+        if p:     # prefix / suffix chapter, outside any list
+            node = item(p.group(1).strip(), p.group(2))
+            (group["children"] if group is not None else top).append(node)
+    return {
+        "slug": slug,
+        "start": src.get("nav_start") or base,
+        "from": "SUMMARY.md",
+        "scraped": now_iso(),
+        "tabs": [{"title": src.get("name", slug), "href": base, "items": top}],
+    }
+
+
+def manifest_assets(src: dict, manifest: str, path: str, out: Path, dest: Path) -> list[str]:
+    """Figures a repo keeps out of git and lists in a manifest
+    (`<sha256>\\t<size>\\t<repo path>`, Tern's tools/assets/manifest.tsv),
+    downloaded from `assets_url` + sha256 and checked against it. Files the
+    previous mirror already holds with the same hash are reused."""
+    base = src["assets_url"].rstrip("/") + "/"
+    todo = []
+    for line in manifest.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) != 3 or not parts[2].startswith(path + "/"):
+            continue
+        digest, size, p = parts[0].strip().lower(), int(parts[1]), parts[2].strip()
+        rel = p[len(path) + 1:]
+        if Path(rel).suffix.lower() not in ASSET_EXT or ".." in rel.split("/"):
+            continue
+        todo.append((digest, size, rel))
+
+    def work(item):
+        digest, size, rel = item
+        target = out / rel
+        old = dest / rel
+        if old.is_file() and old.stat().st_size == size and sha256(old.read_bytes()) == digest:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(old, target)
+            return rel, "kept"
+        r = get(base + digest)
+        if r is None or r.status_code != 200 or sha256(r.content) != digest:
+            if old.is_file():   # keep the last good copy
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(old, target)
+            return rel, "failed"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(r.content)
+        return rel, "new"
+
+    counts = {"kept": 0, "new": 0, "failed": 0}
+    failed = []
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        for rel, how in pool.map(work, todo):
+            counts[how] += 1
+            if how == "failed":
+                failed.append(rel)
+    log(f"   assets from {base}: {counts['new']} new, {counts['kept']} unchanged, {counts['failed']} failed")
+    for rel in failed[:10]:
+        log(f"   ! could not fetch asset {rel}")
+    return failed
 
 
 # --------------------------------------------------------------------------
@@ -916,7 +1079,7 @@ def sync_one(slug: str, src: dict) -> bool:
     # the sidebar copy (navscrape.mjs), saved images (media.py) and the favicon
     # and logo (brand.py) aren't ours: keep them
     for keep in ("_nav.json", "_media.json", "_brand.json"):
-        if (dest / keep).exists():
+        if (dest / keep).exists() and not (tmp / keep).exists():   # sync wrote a SUMMARY.md sidebar
             shutil.copy2(dest / keep, tmp / keep)
     for keep in ("_media", "_brand"):
         if (dest / keep).is_dir() and not (tmp / keep).exists():

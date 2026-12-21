@@ -19,6 +19,12 @@
 #   includes    (git) folder of Jekyll `{% include %}` snippets, kept in mirror/<slug>/_includes
 #   data        (git) folder of JSON/YAML that components render (e.g. herdr's
 #               <ConfigReference />), kept in mirror/<slug>/_data
+#   summary     (git) an mdBook's SUMMARY.md, under `path`: read as the sidebar
+#               (mirror/<slug>/_nav.json) instead of opening the site; not a page.
+#               Files the pages pull in with {{#include}} are kept in mirror/<slug>/_includes
+#   assets_manifest  (git) a file in the repo listing figures git leaves out
+#               (`<sha256>\t<size>\t<path>`); those under `path` are downloaded
+#               from `assets_url` + sha256 and checked against it
 #   strip       (llms) URL prefix removed to build the local file path
 #   enabled     set to false to pause a source without deleting its mirror
 #   theme       folder in themes/ that styles this harness's site
@@ -310,3 +316,27 @@ harnesses:
       path: docs/next/CHANGELOG.md
       version_re: '^## \[(?P<version>[^\]]+)\](?:\s*-\s*(?P<date>\d{4}-\d{2}-\d{2}))?'
       skip: ['(?i)^unreleased$']
+
+  tern:
+    name: Tern
+    vendor: Stencil Labs
+    homepage: https://docs.stencil.so/tern/
+    license: MIT
+    type: git
+    repo: stencil-hq/tern
+    ref: main
+    path: docs/src                            # the mdBook published at docs.stencil.so/tern
+    summary: SUMMARY.md                       # the book's sidebar (read by sync.py, not a page)
+    assets_manifest: tools/assets/manifest.tsv   # figures git leaves out, by sha256 ...
+    assets_url: https://cdn.stencil.so/tern/assets/   # ... served from here (tools/assets/assets.py)
+    theme: tern
+    nav_start: https://docs.stencil.so/tern/
+    site_base: https://docs.stencil.so/tern/
+    site_suffix: .html
+    nav_mode: single
+    changelog:
+      kind: github_file
+      repo: stencil-hq/tern
+      path: app/tern/CHANGELOG.md
+      version_re: '^## (?P<version>\d+\.\d+\.\d+\S*)\s*$'
+      release_dates: true

@@ -1,0 +1,40 @@
+{# Sidebar tree, search button and mode toggle (mdBook's chapter list as
+   docs.stencil.so/tern draws it: part titles over their chapters, sub-chapters
+   always shown, the open page's headings under its link). #}
+
+{% macro tree(items, level=0) -%}
+<ul class="nav-list nav-l{{ level }}">
+{% for it in items %}
+  {% if it.children and not it.href and level == 0 %}
+  <li class="nav-group nav-top"><div class="nav-group-label">{{ it.title }}</div>{{ tree(it.children, level + 1) }}</li>
+  {% else %}
+  <li class="nav-item{% if it.children %} has-kids{% endif %}">
+    {% if it.href %}<a class="nav-link{% if it.active %} active{% endif %}" href="{{ it.href }}"{% if it.active %} aria-current="page"{% endif %}{% if it.external %} target="_blank" rel="noopener"{% endif %}><span>{{ it.title }}</span>{% if it.external %} <span class="ext">↗</span>{% endif %}</a>
+    {% else %}<span class="nav-link nav-draft">{{ it.title }}</span>{% endif %}
+    {% if it.active and page.toc %}<ul class="on-this-page">{% for t in page.toc %}<li class="toc-l{{ t.level }}"><a href="#{{ t.id }}">{{ t.html|safe }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if it.children %}{{ tree(it.children, level + 1) }}{% endif %}
+  </li>
+  {% endif %}
+{% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro search_button(site, label="Search", kbd="/") -%}
+<button class="search-btn" type="button" data-search aria-label="Search {{ site.name }} docs" title="Search (/)">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+  <span class="search-label">{{ site.search_label or label }}</span>
+</button>
+{%- endmacro %}
+
+{% macro mode_toggle() -%}
+<button class="mode-btn" type="button" data-mode aria-label="Toggle dark mode" title="Light or dark">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5c.6 0 1.05-.47 1.05-1.07 0-.28-.11-.53-.28-.72a1 1 0 0 1-.28-.71c0-.59.47-1.06 1.06-1.06h1.27a3.53 3.53 0 0 0 3.53-3.54C14.35 4.3 11.5 1.75 8 1.75z"/><circle cx="5" cy="7.6" r=".55"/><circle cx="6.6" cy="4.75" r=".55"/><circle cx="9.7" cy="4.75" r=".55"/></svg>
+</button>
+{%- endmacro %}
+
+{# Copies the page's Markdown source (written beside it as <page>.md) to the
+   clipboard, ready to paste into an agent; falls back to opening the file. #}
+{% macro copy_page(cls="hdr-link", label="Copy page") -%}
+<button class="{{ cls }} copy-md" type="button" data-copy-md="{{ md_url or 'index.md' }}" title="Copy this page as Markdown"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.5"/><path d="M10.75 5.25v-1.5a1.5 1.5 0 0 0-1.5-1.5h-5.5a1.5 1.5 0 0 0-1.5 1.5v5.5a1.5 1.5 0 0 0 1.5 1.5h1.5"/></svg><span data-copy-label>{{ label }}</span></button>
+{%- endmacro %}
+{# The harness's own logo, saved by scripts/brand.py; nothing when none was saved. #}
