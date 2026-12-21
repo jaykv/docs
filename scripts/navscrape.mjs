@@ -415,6 +415,7 @@ function readNav(slug) {
 for (const [slug, src] of Object.entries(cfg)) {
   if (only.length && !only.includes(slug)) continue;
   if (src.enabled === false || !src.nav_start) continue;
+  if (src.summary) continue;   // an mdBook: sync.py reads its SUMMARY.md sidebar
   let pages = [];
   try { pages = mirroredUrls(slug, src); } catch (e) { console.log(`!   ${slug}: unreadable manifest (${e})`); }
   const pagesKey = crypto.createHash('sha256')

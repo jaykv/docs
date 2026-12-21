@@ -1,0 +1,25 @@
+/* tern: the faces docs.stencil.so/tern draws with, copied from Tern's own book
+   (stencil-hq/tern docs/theme/fonts, fetched from cdn.stencil.so/tern/assets by
+   sha256 as tools/assets/manifest.tsv lists them). Geist and Ioskeley Mono Term
+   are under the SIL Open Font License 1.1: Geist-OFL.txt and IoskeleyMono-OFL.txt here. */
+@font-face {
+  font-family: 'Geist';
+  src: url(Geist.woff2) format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 600;
+}
+@font-face {
+  font-family: 'Ioskeley Mono Term';
+  src: url(IoskeleyMonoTerm-Regular.woff2) format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Ioskeley Mono Term';
+  src: url(IoskeleyMonoTerm-Medium.woff2) format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+}

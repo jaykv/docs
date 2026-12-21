@@ -1,0 +1,528 @@
+{
+  "slug": "tern",
+  "type": "git",
+  "source": "https://github.com/stencil-hq/tern",
+  "commit": "5803524438263d8d76024bfbcf373c4b27eaf4f1",
+  "path": "docs/src",
+  "updated": "2026-12-21T07:19:02+00:00",
+  "content_hash": "5fef9deb89c970779806e637c799ad4a6daafdbd3724a28114f4eb54384fafc5",
+  "pages": 103,
+  "failed": [],
+  "files": [
+    {
+      "path": "concepts/architecture.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/architecture.md",
+      "sha256": "870e8195122edb00fed61b66b39c866433f6d950a770c5c289e57a1b1616e0dc"
+    },
+    {
+      "path": "concepts/lifecycle.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/lifecycle.md",
+      "sha256": "f434e4f04f6e56a4c76ea9898192c51f51ff4bd3fa4a395a7fb3e4cf0ecd8109"
+    },
+    {
+      "path": "concepts/packages.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/packages.md",
+      "sha256": "95d469a5966d2b45c2b7d61156d33ab6a90950f905ab064034bf45ff342554a3"
+    },
+    {
+      "path": "concepts/runtime.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/runtime.md",
+      "sha256": "3a7fd1e7ffb7aade05287565eb5666268116e61365c5115b5f42f2ea238a0b20"
+    },
+    {
+      "path": "concepts/security.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/security.md",
+      "sha256": "0f5b495fad9a8865c3d56a050a3e2072f9e52f59ba41c68dd25104b92c729761"
+    },
+    {
+      "path": "concepts/support-matrix.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/concepts/support-matrix.md",
+      "sha256": "5176a33d7393d6e8b6495c0612971ae3b1c4ed3c0f75a0e1fea79448180bf4e9"
+    },
+    {
+      "path": "elements/chrome.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/chrome.md",
+      "sha256": "ed35b933c9b7b590634c4f75476f5d17bbb96d6c3b1c31d808183cd0d91d3c67"
+    },
+    {
+      "path": "elements/data.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/data.md",
+      "sha256": "f6152c8b2127436ea2d2d64c99d92b440dc85227b91ac3e6a8e9ee766bfe661b"
+    },
+    {
+      "path": "elements/el.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/el.md",
+      "sha256": "188b22623f9f915d414cc32d3ff6ada636ff0d648370edf9f469743823ef5db7"
+    },
+    {
+      "path": "elements/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/index.md",
+      "sha256": "ca507da75e02c6c662d0123d966c05cb33c9f40e871a30186d21b21bfdfd4beb"
+    },
+    {
+      "path": "elements/input.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/input.md",
+      "sha256": "374b4361e488f995e7c1146c3c348e93c7a38dcc8210f1278bdd5f38d82f4a4f"
+    },
+    {
+      "path": "elements/layout.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/layout.md",
+      "sha256": "0ffc9f27874898992b8d5389015fb8f87697522e092584b8b404ec991691abe5"
+    },
+    {
+      "path": "elements/lists.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/lists.md",
+      "sha256": "21ded193950285419937414e280a1544f5a83b5612384d6c8d81463c2a3f929c"
+    },
+    {
+      "path": "elements/motion.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/motion.md",
+      "sha256": "f21bc048e59a837e9041352b47c8179cb019888529e0b0a4b864fe51955c394b"
+    },
+    {
+      "path": "elements/text.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/text.md",
+      "sha256": "d6c7e754e212dd06b9aba6714c0e05ea36c225e9ffa37d89c62910964fc77d4a"
+    },
+    {
+      "path": "elements/work.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/elements/work.md",
+      "sha256": "c82d959fb531431a3730247f87b11b0107aec877471f070f2d0286f6a2b7a645"
+    },
+    {
+      "path": "examples/dirvars.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/dirvars.md",
+      "sha256": "296b2c4ff2879e106cca65218800746543a0efe3948afa4ed7f2c56291364447"
+    },
+    {
+      "path": "examples/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/index.md",
+      "sha256": "3c84373e7f412dfa73878b4786043cf8ba50c9439d07602fa00b844df36def0b"
+    },
+    {
+      "path": "examples/jsonx.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/jsonx.md",
+      "sha256": "b045e5b3c40dbd22cc1bcd3b65ff41439cd80e5eef9e15c14c73f4781d22b649"
+    },
+    {
+      "path": "examples/longrun.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/longrun.md",
+      "sha256": "9302e94230d79e057263770ee736cd38ce77ce2c06907e284a5f83f869c29a36"
+    },
+    {
+      "path": "examples/review-queue.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/review-queue.md",
+      "sha256": "748da9332580956994a9358b2dbf59578ed12f265c1955aa94e1fa5cbbaef51a"
+    },
+    {
+      "path": "examples/terraform.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/terraform.md",
+      "sha256": "21e41e9a95bc29b37cabaa1c06012dafba40277bc017f31268c792f9ce16605a"
+    },
+    {
+      "path": "examples/workspaces.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/examples/workspaces.md",
+      "sha256": "f600c114a71148d2e4fb1ce8cff9ca061b2035e7f0b6407b9c9079e08047ed4a"
+    },
+    {
+      "path": "guide/agents.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/agents.md",
+      "sha256": "dba1e776260c52f547eeeba4797fca57803d0f423e7346d8115f66cdac3c544b"
+    },
+    {
+      "path": "guide/blocks.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/blocks.md",
+      "sha256": "eb8b735a02bdd89f7572e727e4cdf384c6b7db12e5a61222642e6abac754eea6"
+    },
+    {
+      "path": "guide/files.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/files.md",
+      "sha256": "126bccb84f46a6b83d51bf25cd5f94238147380136f4029ae51752af3d096cbf"
+    },
+    {
+      "path": "guide/getting-started.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/getting-started.md",
+      "sha256": "6de80f1b968817a1de75e6766c08de4162c4f952b23e3675a1d3d93f0cac29cb"
+    },
+    {
+      "path": "guide/git.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/git.md",
+      "sha256": "98b65ef87e40fcacd12cab9922764e1e1caecd8b9adcae594c172c080925186d"
+    },
+    {
+      "path": "guide/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/index.md",
+      "sha256": "dae0b132524411228efc9e6e5b81ef0dbe3e1e5eeb22bf317d1fedf58e7fd7fe"
+    },
+    {
+      "path": "guide/remote.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/remote.md",
+      "sha256": "7db1382cf038d21ce6fac94c03209dc8d711acd469d1f5b9e5ead6f9196da983"
+    },
+    {
+      "path": "guide/settings.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/settings.md",
+      "sha256": "3741fdc183818dcf6093af3afa0e01f4c779df3077eab58393e14d681151c3fc"
+    },
+    {
+      "path": "guide/tabs-panes-sessions.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/tabs-panes-sessions.md",
+      "sha256": "a9c5c608eac6cce8ed0737f518fb2190d33e9eb433329d85b0ea5e992b2e977e"
+    },
+    {
+      "path": "guide/terminal.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/terminal.md",
+      "sha256": "0fe7242c30b7cc9b1817acfc0b5fc59c73e5229ea8e63acb3ee2787bc10358d9"
+    },
+    {
+      "path": "guide/troubleshooting.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guide/troubleshooting.md",
+      "sha256": "64656e6318c0aef013f7660e897db2ca1281e68bc96f1c7dc542c52106ff178e"
+    },
+    {
+      "path": "guides/blocks.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/blocks.md",
+      "sha256": "8c765425f7f472252f6017ac33922be27fbca44f0207da71b516c27005f2a4f1"
+    },
+    {
+      "path": "guides/carly.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/carly.md",
+      "sha256": "f2f23cb2a353cb006ab2fc7b282231bf985be1d83f72deb8127e299e6f1797a2"
+    },
+    {
+      "path": "guides/chrome.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/chrome.md",
+      "sha256": "6f6b111b983b935e0d765ede88656b201581215eb720074a47fe407fdfae9d50"
+    },
+    {
+      "path": "guides/commands.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/commands.md",
+      "sha256": "75b9c1aa7c8340ec44e9d7a4b9e83f1a76f6270cd60897410005164a9959015f"
+    },
+    {
+      "path": "guides/debugging.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/debugging.md",
+      "sha256": "fb60676bc6e69ac1de3c7fcebaec3ab8ec65af1b9f10f869cad921bc083199e0"
+    },
+    {
+      "path": "guides/design.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/design.md",
+      "sha256": "9b673c8b0501f5bbb22e5844be16a8c9afc86835fdb5d42f4e97006776d2f402"
+    },
+    {
+      "path": "guides/distribution.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/distribution.md",
+      "sha256": "8e3882a3c4fa81f603f1525771de8b06dd27d60911607689ed1b488dbbf8e551"
+    },
+    {
+      "path": "guides/getting-started.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/getting-started.md",
+      "sha256": "febc34ce89881a47182472bed6b78b3d9e15ad6953e88ec43c19a693b2c69a6a"
+    },
+    {
+      "path": "guides/hooks.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/hooks.md",
+      "sha256": "ef2750b435ad946ea34459d56bb0fadc75ddbe0373593523f545ea3b5a370a1f"
+    },
+    {
+      "path": "guides/io.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/io.md",
+      "sha256": "57aa6be60e1722c827456c363476ad37fc9b5f009c246efb312e1ad212df0e10"
+    },
+    {
+      "path": "guides/layout.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/layout.md",
+      "sha256": "b74aa04e457670c34c83fc441d89dfa547ea6276b3ee602fbc212526f011f9f5"
+    },
+    {
+      "path": "guides/lenses.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/lenses.md",
+      "sha256": "56fca3363f889f2ca63eecc473e8cc34c944f56f93e23f86145c70f10a170544"
+    },
+    {
+      "path": "guides/mobile.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/mobile.md",
+      "sha256": "61487e762936d815fcf7382b9904ca0b5d3bfcf954b70a86791bc472dce68100"
+    },
+    {
+      "path": "guides/routing.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/routing.md",
+      "sha256": "d7bb3d806ca529b45468befb2af680216201909cc761e42103def887cd112cfb"
+    },
+    {
+      "path": "guides/shell.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/shell.md",
+      "sha256": "1c352fbb8a41855e426ea8a455dc010f65dbea319e6ad23ecd625551104cc056"
+    },
+    {
+      "path": "guides/syntaxes.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/syntaxes.md",
+      "sha256": "c78aa88acb20708d428e1312b41738b8a37484ba6af3b54331a3465a2aae69d4"
+    },
+    {
+      "path": "guides/themes.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/themes.md",
+      "sha256": "589c0705cd1d3ac090288cce7ab4c342cf789121e54dad582ec8fac02bb55c0f"
+    },
+    {
+      "path": "guides/tmux.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/tmux.md",
+      "sha256": "30d23f6bb02e0529b8679b8c6bef878b39e9e25c9de8633a17c4c13fac495ec7"
+    },
+    {
+      "path": "guides/views.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/guides/views.md",
+      "sha256": "79bbd519bfc79c2972aa4f2396237d95933ab8df32027071d9a07f80416a0601"
+    },
+    {
+      "path": "index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/index.md",
+      "sha256": "60593aa65b44fc769c0b5011abfe9868b68795717c8d23550c1444b55c6a4c06"
+    },
+    {
+      "path": "protocol/documents.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/documents.md",
+      "sha256": "6f8969eae14fa5ff609f15b673685989dc6994ef54d2ec2d0763e7e0459545c2"
+    },
+    {
+      "path": "protocol/handshake.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/handshake.md",
+      "sha256": "8dbd8980a8ba7b663637be2ecb6913f8cb9038537b91502b4c63f4b1f177e451"
+    },
+    {
+      "path": "protocol/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/index.md",
+      "sha256": "cc233ae4535263ac64691b569350337462515748ebb7f4c3b7d9a3cedf7da75a"
+    },
+    {
+      "path": "protocol/input.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/input.md",
+      "sha256": "a1ea2ad3dd583a3738f7925788bfec5a318e11d7b048ed1e2486873e27cb33ab"
+    },
+    {
+      "path": "protocol/live-audio.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/live-audio.md",
+      "sha256": "1ca130f4edb698d2495b744339daccbc8fda4a292b8cbc2d639a62567a33b30e"
+    },
+    {
+      "path": "protocol/operations.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/operations.md",
+      "sha256": "4a2534a90438ec4c8a8f17da50da93a8fc0ccecab5e5eb3645d93e5a2836431d"
+    },
+    {
+      "path": "protocol/sdks.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/sdks.md",
+      "sha256": "dd92555465d1bfa92ccfaf4dd9279332036f9ea4c2e348b9881474c75da73db7"
+    },
+    {
+      "path": "protocol/surfaces.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/surfaces.md",
+      "sha256": "22316b87c3a60aa80a3bfeed484992777741b5e253aed0a702d0ad9cd8de9b37"
+    },
+    {
+      "path": "protocol/theme.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/theme.md",
+      "sha256": "ccc3b7161ef0a71344df63b7270944623d6986fcd25b45422a55ab44bc05c922"
+    },
+    {
+      "path": "protocol/transport.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/protocol/transport.md",
+      "sha256": "01f9a5233830fba5ee35dfd812e3d92e0af648c82e7c11d35ebee7f1cef958a6"
+    },
+    {
+      "path": "reference/actions.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/actions.md",
+      "sha256": "b8691ce8b9c7ed007888352d2ca5e65062f33d2949686269107e345658e9d3fc"
+    },
+    {
+      "path": "reference/api-host.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/api-host.md",
+      "sha256": "a9b5cea6803dd2f22d387a45bcee5c1faf19993ad89d825d4d37c7cfdbfee86e"
+    },
+    {
+      "path": "reference/api-shared.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/api-shared.md",
+      "sha256": "f9f08871afb374b13b11582aac83e589903ba4adb21a42aeb52b74f0b93e6562"
+    },
+    {
+      "path": "reference/api-window.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/api-window.md",
+      "sha256": "69ab01647e874f79ffe755cf5240eb99edd74af11b6b85f64aea21fc1d4fb16d"
+    },
+    {
+      "path": "reference/api.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/api.md",
+      "sha256": "7cda16fc000b7555a1a7ac182c4ae9851b63d696041d485b5548124f644ad233"
+    },
+    {
+      "path": "reference/cli.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/cli.md",
+      "sha256": "c03f7f987d51954f6ee3979ba1f2aa95cc59561defddc9e3b940c484982df4d8"
+    },
+    {
+      "path": "reference/errors.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/errors.md",
+      "sha256": "8ae66df9bba4b6e6103c737fdc449bffbb7f8d220497f52567318c76cdcf738f"
+    },
+    {
+      "path": "reference/events.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/events.md",
+      "sha256": "583d9bd0514e81e66346e0513b0afea7cd54315a077c8e38c04544f637c748be"
+    },
+    {
+      "path": "reference/glossary.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/glossary.md",
+      "sha256": "8be28b32ea5daffd3164035d28e5daf246fe6f6dab4662f62eb06b660ed0e223"
+    },
+    {
+      "path": "reference/limits.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/limits.md",
+      "sha256": "653b6427c66ab90a0516d00bf4f8d08220bbf1ecedb65a99a2ef630fbf5e63a7"
+    },
+    {
+      "path": "reference/manifest.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/manifest.md",
+      "sha256": "35ddd1185217cb3de338ff3467726eb85d1943abe1c2609753a1b1446bf40ee7"
+    },
+    {
+      "path": "reference/ui.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/reference/ui.md",
+      "sha256": "8776f4a20384daa0ece7f627029271f96ce00d8937e3efb343b9c12ecd3d1d32"
+    },
+    {
+      "path": "scripts/board.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/board.md",
+      "sha256": "cdd7cb8723333944b5f90202c5fb19df939ceab4e9ec26e09c31bda0e19e2467"
+    },
+    {
+      "path": "scripts/browser.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/browser.md",
+      "sha256": "025a2adeeac365990787fa85bf06474ea7d9ed21f162b7700bd82e4da4122282"
+    },
+    {
+      "path": "scripts/canvas.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/canvas.md",
+      "sha256": "257fea2c28c3fc41d898ece9898ab9fbda1c1b2bf6ee3715d2991368104b7ed7"
+    },
+    {
+      "path": "scripts/carly.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/carly.md",
+      "sha256": "d3d4e976a396fbe615e75bb5fddf2b1b0a099a3ac42abbceb1226b06041c3211"
+    },
+    {
+      "path": "scripts/control.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/control.md",
+      "sha256": "055a42ca32b432ef3da8d03f6ee6246a9e223d212cdde6473c81ee5594d492a4"
+    },
+    {
+      "path": "scripts/file.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/file.md",
+      "sha256": "918f07111ae6731fd83082a7a6b910f23df2df76e0ba6a3eef3dd8afadfae22b"
+    },
+    {
+      "path": "scripts/files.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/files.md",
+      "sha256": "e193de5faf5f3e6b367857ba7ed1899c3748d9169ceea91492d31ddd6c03d6c8"
+    },
+    {
+      "path": "scripts/git.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/git.md",
+      "sha256": "3cad9403fd905bfe549e11b72a93390b28649d1a853679fffd8377b331ffe388"
+    },
+    {
+      "path": "scripts/harness.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/harness.md",
+      "sha256": "aba37d103cd5bc9ff2fd2e86ff56402480c74ec06055747d86fb7ff35086b946"
+    },
+    {
+      "path": "scripts/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/index.md",
+      "sha256": "553d1b7d7df6684303f5b63aa7470f411766b4cf1d058e7758be40e998ec2cf1"
+    },
+    {
+      "path": "scripts/navigation.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/navigation.md",
+      "sha256": "957914243d09d0ead4fc83188fac933d8034d151c7bbc041b5e7ea7510a225b3"
+    },
+    {
+      "path": "scripts/notebook.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/notebook.md",
+      "sha256": "1adfb9a7149389fbbddd4ca9d3d463f9c3b2592efadcb92722947f05e4c85798"
+    },
+    {
+      "path": "scripts/pip.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/pip.md",
+      "sha256": "2a3c268237e075ea0890cf3de8b5efbbac5fbe962c646b050560ee8e8e8bdb16"
+    },
+    {
+      "path": "scripts/prefs.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/prefs.md",
+      "sha256": "11992bf60f12f8569d2f4f14a28f1f2b14ad9ac44645c2edef6cb5d5af479070"
+    },
+    {
+      "path": "scripts/procs.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/procs.md",
+      "sha256": "c4b6d250ff7577b7c96b4b9c568adcc4e6ced1632aa81b07d4396825fb8ee3ae"
+    },
+    {
+      "path": "scripts/profile.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/profile.md",
+      "sha256": "1e3240f97e7a884a46b402274558e26bf3c7fddd8689dfd2736b78b7bc9a39e6"
+    },
+    {
+      "path": "scripts/remote.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/remote.md",
+      "sha256": "0b2fee93647379284988f90bc98c9a8b7960494ad9807eefcd195fa6dc8af7c8"
+    },
+    {
+      "path": "scripts/screen.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/screen.md",
+      "sha256": "818c7671c98f487303077a507261b7cf296cde308d4c30b09ee5baaecd0b7004"
+    },
+    {
+      "path": "scripts/sessions.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/sessions.md",
+      "sha256": "4bc1773699845c098cbc82708506bc2d258037d16a0290505ec74b5f6a010d83"
+    },
+    {
+      "path": "scripts/sqlite.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/sqlite.md",
+      "sha256": "1bfe8aeedcaa1b80c15a87b80972c47a05c3ce90f88f82ce60b72cdcf5bfedac"
+    },
+    {
+      "path": "scripts/status.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/status.md",
+      "sha256": "e84f4f8c80784cc52805ccdeded275a24f250cf0b791c1e891c8d8d3a7d6c2a8"
+    },
+    {
+      "path": "scripts/terminal.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/terminal.md",
+      "sha256": "e9f4afa0ade16df690b6c40b1913f10736cbb0bc871664a84a76fa54c02d905d"
+    },
+    {
+      "path": "scripts/workplane.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/scripts/workplane.md",
+      "sha256": "2f85e453214c3639bbd3ba1cd8162ac07afc423466b50c9c8b1a9576eb440b58"
+    },
+    {
+      "path": "styles/css-summary.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/styles/css-summary.md",
+      "sha256": "ce2b15e8b6ca15f4ea4b1cd2054320c761d356379aa0b910b47e5730293ee4e0"
+    },
+    {
+      "path": "styles/css.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/styles/css.md",
+      "sha256": "050d589ff4713abb7d09e83bed2556dd39977d7ed53e92a408970e1f75570a1d"
+    },
+    {
+      "path": "styles/index.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/styles/index.md",
+      "sha256": "a2bceabd629796bea1d50a3ab96dcf1caf80c48c6e5f8a5897104630dc5ee2d3"
+    },
+    {
+      "path": "styles/variables.md",
+      "url": "https://github.com/stencil-hq/tern/blob/5803524438263d8d76024bfbcf373c4b27eaf4f1/docs/src/styles/variables.md",
+      "sha256": "325d726b816e97df5d44dad527480e6fd2af13288fe0feee6390714f809f6521"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ The site **works with no internet** (it's made to be dropped into an air-gapped 
 | fx | `/fx/` | Next.js (Vercel) | `llms.txt` |
 | T3 Code | `/t3code/` | Astro (Blume) | repo `docs/user` |
 | Herdr | `/herdr/` | Astro Starlight | repo `docs/next/website/src/content/docs` |
+| Tern | `/tern/` | mdBook | repo `docs/src` (sidebar from its `SUMMARY.md`, figures from Stencil's CDN by the repo's asset list) |
 
 Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 
@@ -52,6 +53,7 @@ sources.yaml
 
 - **Content**: `mirror/` holds the docs exactly as each project publishes them. `scripts/mdx.py` turns Mintlify/Starlight/Docusaurus components (callouts, tabs, steps, cards) into plain Markdown at build time.
 - **Navigation**: the sync job opens each official site in Chrome, opens every collapsed group and copies the sidebar tree and header tabs, so ours keeps the same order and grouping. Pages that exist in the mirror but not in the official sidebar go under **More pages**; sidebar links to pages we don't mirror go to the original site (marked ↗).
+- **mdBook (Tern)**: the sidebar is the book's own `SUMMARY.md`, read by `sync.py` (no browser). Files the pages pull in with `{{#include}}` are kept in `mirror/<slug>/_includes/` and put back at build time. The book's figures aren't in git: `assets_manifest` names the repo's list of them (sha256, size, path), and each is downloaded from `assets_url` and checked against its hash.
 - **Missing pieces**: pages the official sidebar links to but `llms.txt` leaves out are mirrored too. Where a Markdown twin drops a component's data (Codex's `<ConfigTable>` flag tables), the tables are read from the rendered page into `mirror/<slug>/_fills.json` and put back at build time; Codex's per-surface blocks (App / Web / CLI / IDE) become tabs. Codex screenshots whose picture is a build-time import (`<CodexScreenshot>`) are found on the rendered page by their alt text (`html_images`), and `<VideoPlayer>` components and links to video files play as videos, all from saved copies.
 - **Changelogs**: [`/changelog/`](https://jaykv.github.io/docs/changelog/) has every agent's release notes, with a version list, a "Jump to" menu and newer/older links (or `j`/`k`). Each comes from where its makers publish it, set under `changelog:` in `sources.yaml`: GitHub releases (Codex, OpenCode, Oh My Pi, Hermes), a changelog file in the repo (Pi, Aider) or the changelog page this repo already mirrors (Claude Code, Antigravity). `scripts/changelogs.py` splits them into one entry per version in `changelogs/<slug>.json`.
 - **Caching**: each sync asks for every page where it was found last time, with the last `ETag`/`Last-Modified` (kept in an Actions cache, not the repo), so unchanged pages come back as `304`s; git sources are skipped when `git ls-remote` shows the same commit. A sidebar is only re-read when that agent's page list changes, or once it's a week old. A run that finds nothing new commits nothing and publishes no release. Run the workflow by hand with **fresh** ticked to ignore all of this.

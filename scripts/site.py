@@ -255,7 +255,14 @@ def fix_html(body: str, src_rel: str, here: str, page_dirs: dict[str, str],
             if attr == "srcset":
                 # keep the first candidate that we have a copy of
                 cands = [c.strip().split(" ")[0] for c in v.split(",") if c.strip()]
-                for c in cands:
+                descs = [" ".join(c.strip().split()[1:]) for c in v.split(",") if c.strip()]
+                for c, d in zip(cands, descs):
+                    # a git source's own image beside the page (mdBook's "../figures/x.png 2x"),
+                    # keeping its density so it draws at the original size
+                    t = resolve(c) if not page_url and not re.match(r"^([a-z]+:|/)", c) else None
+                    if t and t in assets:
+                        img[attr] = posixpath.relpath(t, here or ".") + (" " + d if d else "")
+                        break
                     absu = urljoin(page_url or upstream_base, c) if not re.match(r"^[a-z]+:", c) else c
                     if local(absu):
                         img[attr] = local(absu)
@@ -432,7 +439,7 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
     assets = set()
     for p in mdir.rglob("*"):
         if p.is_file() and p.suffix.lower() not in DOC_EXT and not p.name.startswith("_") \
-                and p.relative_to(mdir).parts[0] != "_data":   # read at build time, not served
+                and p.relative_to(mdir).parts[0] not in ("_data", "_includes"):   # read at build time, not served
             rel = p.relative_to(mdir).as_posix()
             assets.add(rel)
             dest = site_out / rel
@@ -496,6 +503,8 @@ def build_harness(slug: str, src: dict, out: Path, built_at: str, hb_items: list
                 raw = pic_re.sub(lambda m: picture_html(next(it)) or m.group(0), raw)
         if "{% include" in raw:
             raw = jekyll_includes(raw, mdir / "_includes")
+        if "{{#" in raw and src["type"] == "git":
+            raw = mdbook_includes(raw, mdir / "_includes", posixpath.dirname(src["path"].strip("/") + "/" + rel))
         if "{{ page." in raw or "{% if page." in raw:
             raw = liquid_page(raw, fm)
         raw = astro_base(raw, urlsplit(upstream_base or "").path)
@@ -794,6 +803,10 @@ def alias_anchors(site_out: Path, upstream: dict | None = None) -> int:
         # a heading with a note in brackets after its title ("Rename a session
         # (dev channel only)") is linked by its title alone on the original site
         for hm in re.finditer(r'<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h[1-6]>', t, flags=re.S):
+            # the heading's own words, where our slugger dropped some
+            # ("[ui.<name>]" -> #ui; mdBook spells it #uiname)
+            if _heading_key(hm.group(2)):
+                by_key.setdefault(_heading_key(hm.group(2)), hm.group(1))
             bare = re.sub(r"\s*\([^()]*\)\s*$", "", re.sub(r"<[^>]+>", " ", hm.group(2)).strip())
             if bare and _anchor_key(bare) != _heading_key(hm.group(2)):
                 by_key.setdefault(_anchor_key(bare), hm.group(1))
@@ -1420,6 +1433,46 @@ def jekyll_includes(text: str, inc: Path, depth: int = 0) -> str:
             return ""
         return jekyll_includes(t, inc, depth + 1).strip("\n")
     return re.sub(r"\{%-?\s*include\s+([\w./-]+)[^%]*-?%\}", one, text)
+
+
+MDBOOK_INCLUDE_RE = re.compile(r"(\\?)\{\{#(?:include|rustdoc_include)\s+([^}\s:]+)(?::([^}\s]*))?\s*\}\}")
+
+
+def mdbook_includes(text: str, inc: Path, page_dir: str) -> str:
+    """Put mdBook's `{{#include path}}` files (kept by sync.py at their repo
+    path under mirror/<slug>/_includes) back in place, as mdBook does: the
+    path is relative to the page's folder in the repo; `:N`, `:N:M` pick lines
+    and `:name` the lines between `ANCHOR: name` and `ANCHOR_END: name`. A
+    file we don't have keeps the directive as it was."""
+    def one(m):
+        if m.group(1):          # \{{#include}}: mdBook prints it literally
+            return m.group(0)[1:]
+        p = posixpath.normpath(posixpath.join(page_dir, m.group(2)))
+        f = inc / p
+        if p.startswith("..") or not f.is_file():
+            return m.group(0)
+        t = f.read_text(encoding="utf-8", errors="replace")
+        sel = m.group(3)
+        if sel:
+            lines = t.split("\n")
+            if re.fullmatch(r"\d*(:\d*)?", sel):
+                a, _, b = sel.partition(":")
+                lo = int(a) - 1 if a else 0
+                hi = (int(b) if b else len(lines)) if ":" in sel else lo + 1
+                lines = lines[lo:hi]
+            else:
+                out, on = [], False
+                for ln in lines:
+                    if re.search(rf"ANCHOR_END:\s*{re.escape(sel)}\b", ln):
+                        on = False
+                    elif re.search(rf"ANCHOR:\s*{re.escape(sel)}\b", ln):
+                        on = True
+                    elif on and not re.search(r"ANCHOR(_END)?:", ln):
+                        out.append(ln)
+                lines = out
+            t = "\n".join(lines)
+        return t.rstrip("\n")
+    return MDBOOK_INCLUDE_RE.sub(one, text)
 
 
 def liquid_page(text: str, fm: dict) -> str:

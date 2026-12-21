@@ -161,6 +161,9 @@ def tab_quotes(text: str) -> str:
     return "\n".join(out)
 
 
+TABLE_THEN_HEADING_RE = re.compile(r"^([ \t]*\|[^\n]*\|[ \t]*\n)(?=[ \t]{0,3}#{1,6}[ \t])", re.M)
+
+
 def strip_outside_fences(text: str) -> str:
     """Drop HTML comments, kramdown attribute lines, `{:toc}` lists and
     HTML-converted heading anchors, leaving code fences untouched."""
@@ -175,6 +178,9 @@ def strip_outside_fences(text: str) -> str:
         part = KRAMDOWN_IAL_RE.sub("", part)
         part = HEADING_LINK_RE.sub(r"\1 \2", part)
         part = HANGING_CALLOUT_RE.sub(hanging_callout, part)
+        # a heading straight under a table ends it (CommonMark), where
+        # Python-Markdown would read the heading as one more row
+        part = TABLE_THEN_HEADING_RE.sub(r"\1\n", part)
         if "[tab]" in part:
             part = tab_quotes(part)
         out.append(part)

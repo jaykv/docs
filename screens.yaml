@@ -43,3 +43,8 @@ pairs:
     - { original: https://herdr.dev/tui/docs/quick-start/,           ours: herdr/quick-start/ }
     - { original: https://herdr.dev/tui/docs/agents/,                ours: herdr/agents/ }
     - { original: https://herdr.dev/tui/docs/config-reference/,      ours: herdr/config-reference/ }
+  tern:
+    - { original: https://docs.stencil.so/tern/,                        ours: tern/ }
+    - { original: https://docs.stencil.so/tern/guide/getting-started.html, ours: tern/guide/getting-started/ }
+    - { original: https://docs.stencil.so/tern/elements/data.html,      ours: tern/elements/data/ }
+    - { original: https://docs.stencil.so/tern/examples/terraform.html, ours: tern/examples/terraform/ }

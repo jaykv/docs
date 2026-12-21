@@ -15,6 +15,7 @@ This repository is an unofficial, automated mirror. It is not affiliated with or
 | fx | Vercel | Not openly licensed — © Vercel |
 | T3 Code | T3 Tools | MIT |
 | Herdr | herdr | Apache-2.0 |
+| Tern | Stencil Labs | MIT (fonts Geist and Ioskeley Mono: SIL OFL 1.1, `themes/tern/assets/fonts/`) |
 
 For the openly licensed docs, the upstream license applies to the mirrored files.
 
