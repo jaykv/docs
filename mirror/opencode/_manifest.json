@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-21T07:42:35+00:00",
-  "content_hash": "69a4da4eac0dfec847b87180cc18d871191ba6735ffd7a1125d7a72f2e3d9c19",
+  "updated": "2026-12-21T18:56:07+00:00",
+  "content_hash": "b72a5eab75a63802ef52362524a611b9f56ac03e96b37c95c893d79f2dfadb67",
   "pages": 83,
   "failed": [],
   "files": [
@@ -50,7 +50,7 @@
       ],
       "source": "https://opencode.ai/docs/enterprise.md",
       "converted_from_html": false,
-      "sha256": "5a2269e2b7230eac1b49cb04b6e0d20e5c14899b9851a0b7f93beae015ab4658"
+      "sha256": "5097d197b3e91db9dee57bc939c43bda79c9e36886112139d40f92782f3f7490"
     },
     {
       "path": "troubleshooting.md",
@@ -145,7 +145,7 @@
       ],
       "source": "https://opencode.ai/docs/providers.md",
       "converted_from_html": false,
-      "sha256": "bf40f05c5d293add33876abcd95c5b2486aeab4e9ba07f84006b7311f6f355fc"
+      "sha256": "cb3f249dedb76d7f5588e7c93b4d97f03fa950d7d0f3861eae0a7406e4b5f646"
     },
     {
       "path": "websearch.md",
@@ -627,7 +627,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "7647c7ee1b472740b41ea9a176143899dc530abcba62e115760632f8a9a66d8a"
+      "sha256": "37a5d555291702408c96e25db1736521118f278d0947d7ae9dc13af3fddabb46"
     },
     {
       "path": "console.md",

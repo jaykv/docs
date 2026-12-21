@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-19T15:02:13.347Z",
- "pages_key": "33b609119ac23a27",
+ "scraped": "2026-12-21T18:58:03.400Z",
+ "pages_key": "c6b53b6dec067b38",
  "tabs": [
   {
    "title": "Get started",
@@ -34,6 +34,23 @@
       {
        "title": "Command cheat sheet",
        "href": "https://antigravity.google/docs/cheatsheet/"
+      }
+     ]
+    },
+    {
+     "title": "Antigravity Mobile",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://antigravity.google/docs/mobile/overview/"
+      },
+      {
+       "title": "Get started",
+       "href": "https://antigravity.google/docs/mobile/getting-started/"
+      },
+      {
+       "title": "Workflows and UI",
+       "href": "https://antigravity.google/docs/mobile/workflows/"
       }
      ]
     },

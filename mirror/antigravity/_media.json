@@ -1094,6 +1094,62 @@
    "sha": "ac92f940da7eb0ea96e35737306952414c4f645d1d5fe7db0057b58bf35dd5ee",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/mobile-diffs-artifacts-dec6.jpg": {
+   "file": "_media/0fe35625bc3387a0619a.jpg",
+   "bytes": 186065,
+   "type": "image/jpeg",
+   "sha": "e1a630f5258fbcee356fd274d80683c0c31ab2175957c6d240d9a961a75d81fd",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-live-run-dec6.jpg": {
+   "file": "_media/08d05f97c31eb1983728.jpg",
+   "bytes": 125254,
+   "type": "image/jpeg",
+   "sha": "774616725ea42f1adcaa3e4f1fa2cdee5fec017ff16e671697c1637569050b90",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-live-run-dec6.jpg?v=77461672": {
+   "file": "_media/08d05f97c31eb1983728.jpg",
+   "bytes": 125254,
+   "type": "image/jpeg",
+   "sha": "774616725ea42f1adcaa3e4f1fa2cdee5fec017ff16e671697c1637569050b90",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-mentions-ios-android.jpg": {
+   "file": "_media/ccb9b9da5cbadc2e4109.jpg",
+   "bytes": 115209,
+   "type": "image/jpeg",
+   "sha": "073828231866a5d10ef85b81afcb755662c3502351b5697bd5c8e02a3473e08e",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-plugins-dec6.jpg": {
+   "file": "_media/171331a06ea451dd1e01.jpg",
+   "bytes": 134674,
+   "type": "image/jpeg",
+   "sha": "9b31e763c7520669ef048e8acc7d9fad9303cf726be63070d25c99cedc98d357",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-plugins-dec6.jpg?v=9b31e763": {
+   "file": "_media/171331a06ea451dd1e01.jpg",
+   "bytes": 134674,
+   "type": "image/jpeg",
+   "sha": "9b31e763c7520669ef048e8acc7d9fad9303cf726be63070d25c99cedc98d357",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-remote-control-devices.jpg": {
+   "file": "_media/c86212adbcfcf02bc5c5.jpg",
+   "bytes": 125747,
+   "type": "image/jpeg",
+   "sha": "09bed560bfc19317b3d9926f7915f589f763424493e923134b648c83009910d8",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/mobile-welcome-ios-android-dec6.jpg": {
+   "file": "_media/af0e6a4e88168017aec0.jpg",
+   "bytes": 99367,
+   "type": "image/jpeg",
+   "sha": "368d5810f9dc73c4a801cc434029c6b8fdca52fa2037af16599a548b7de16826",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/models/byok-api-keys-settings.png": {
    "file": "_media/c15d101c24fcf93550dd.png",
    "bytes": 139068,
@@ -1601,6 +1657,48 @@
    "bytes": 3640,
    "type": "image/png",
    "sha": "c06ce65d066317430b029874274bb7de73bc350a44ef29b679dc0ae50e813414",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/dashboard-needs-you.jpg": {
+   "file": "_media/3dfffd74bf14c0cfe4bb.jpg",
+   "bytes": 89336,
+   "type": "image/jpeg",
+   "sha": "93edd7fd26df0dd2dd4c6e63be2db9f4edcf5848bd9ae24f3d18fca88ad8a1bb",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/dashboard-needs-you.jpg?v=93edd7fd": {
+   "file": "_media/3dfffd74bf14c0cfe4bb.jpg",
+   "bytes": 89336,
+   "type": "image/jpeg",
+   "sha": "93edd7fd26df0dd2dd4c6e63be2db9f4edcf5848bd9ae24f3d18fca88ad8a1bb",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/form-factors-android.jpg": {
+   "file": "_media/50c52750266c9f31e3cf.jpg",
+   "bytes": 137670,
+   "type": "image/jpeg",
+   "sha": "0ed620909b91ef1d93ed808dfbe342bfdf4a027e2b260f5a8902d28cd16b28b5",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/form-factors-android.jpg?v=0ed62090": {
+   "file": "_media/50c52750266c9f31e3cf.jpg",
+   "bytes": 137670,
+   "type": "image/jpeg",
+   "sha": "0ed620909b91ef1d93ed808dfbe342bfdf4a027e2b260f5a8902d28cd16b28b5",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/form-factors-ios.jpg": {
+   "file": "_media/d695d702130a3b383622.jpg",
+   "bytes": 217868,
+   "type": "image/jpeg",
+   "sha": "f96708132287613842ac5aa334a1eefe68675e8e21f1cfdabf62b0132b44fad1",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/product/antigravity-mobile/form-factors-ios.jpg?v=f9670813": {
+   "file": "_media/d695d702130a3b383622.jpg",
+   "bytes": 217868,
+   "type": "image/jpeg",
+   "sha": "f96708132287613842ac5aa334a1eefe68675e8e21f1cfdabf62b0132b44fad1",
    "opt": 1
   },
   "https://www.gstatic.com/antigravity/logos/antigravity-icon__full-color.png": {

@@ -1941,7 +1941,7 @@
 ]
 ]
 ],
-"sha256": "9ad157818b52c1c7747e499272eb1b37863353859213e24e111ad634991380f8"
+"sha256": "c18f02d7a044d2f6b8c7360e4bdd534deab6ac55d89658400d292e184f40c500"
 },
 "developer-guide/creating-skills.md": {
 "anchors": [
@@ -6786,7 +6786,7 @@
 ]
 ]
 ],
-"sha256": "9e8554dfc2cb8a9cfb68d63834497c649d78237ee54f4f0c95608aa8436205e5"
+"sha256": "5772a4b15591f4f4317bb83cdb24917ece363249c94cc3be6c9216e5eca606b9"
 },
 "developer-guide/state-db-recovery.md": {
 "anchors": [
@@ -7175,9 +7175,9 @@
 ]
 ],
 [
-"The unified surface (one tool, two modalities) Copy Anchor Link",
+"The unified surface Copy Anchor Link",
 [
-"the-unified-surface-one-tool-two-modalities"
+"the-unified-surface"
 ]
 ],
 [
@@ -7217,9 +7217,21 @@
 ]
 ],
 [
-"Managed rollout switches Copy Anchor Link",
+"Swap an object in a clip (Seedance 2.5) Copy Anchor Link",
 [
-"managed-rollout-switches"
+"swap-an-object-in-a-clip-seedance-25"
+]
+],
+[
+"Reuse a character and direct the shots (Kling O3) Copy Anchor Link",
+[
+"reuse-a-character-and-direct-the-shots-kling-o3"
+]
+],
+[
+"Time keyframes (FLUX 3) Copy Anchor Link",
+[
+"time-keyframes-flux-3"
 ]
 ],
 [
@@ -7259,7 +7271,7 @@
 ]
 ]
 ],
-"sha256": "a6e58881738bf7d50e3fceeda4d8aa778630292e746bc30ed71de423cea8923a"
+"sha256": "3749489aa30607052d928ab5fbede43c52eaeda583ab1d8ce83db48a5f07bb8c"
 },
 "developer-guide/web-search-provider-plugin.md": {
 "anchors": [
@@ -14901,7 +14913,7 @@
 ]
 ]
 ],
-"sha256": "16fdfe7ddaf0ee7258729e6f0a2a22bc613ded648d488f9b9cbe9cde954666c7"
+"sha256": "d6e9f66fc5c9e4e53bd9bef87db6e2a163d934a7556f7d86757c9317b4bda92e"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -16118,7 +16130,7 @@
 ]
 ]
 ],
-"sha256": "d5c9d49cc5a9a29ec838954e354270fbc79b22d9fe6af1098f1fa76e31eb6fb6"
+"sha256": "b3a59812d9c88cf81e6414ca59eda6b8aae13a5394d3e497b0c7dda52440a253"
 },
 "reference/profile-commands.md": {
 "anchors": [
@@ -16654,7 +16666,7 @@
 ]
 ]
 ],
-"sha256": "33baba68c251827ed8f09d6dce2f397263a28eb00ab86d5361b9ef984e3727db"
+"sha256": "52d387ff410ecf30c8f46f1da96741eaa48ee331036bc45a371783df1ce7e591"
 },
 "reference/toolsets-reference.md": {
 "anchors": [
@@ -18094,7 +18106,7 @@
 ]
 ]
 ],
-"sha256": "28d9a9052d3d9b6dcf12dcf49c56a425a16d41cfe5f896fb2ef5b0e6f247a6d1"
+"sha256": "9490c699bbc02adf9a79e3e8bd91b325f948088e796f9e7a1d5815d1c77895d8"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -18632,7 +18644,7 @@
 ]
 ]
 ],
-"sha256": "c786aafe68fda9fd09879cca4c9273baf2c4dde70fbcff0542b25f5b49d477b4"
+"sha256": "cea6c8380a2bc1ffc0e04cd529f11c4dadb80c69b0d49e097300022ab949f9a5"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -22548,7 +22560,7 @@
 ]
 ]
 ],
-"sha256": "1fbaee3aeed31c11b184a97e4ca0ab81c5e5b9b8ee3a52128050d3bc8078c02a"
+"sha256": "96742d17fcb67b5f7dd91e393a02c70f0f5b1d02e3a8111911c8b0db64dcfa1f"
 },
 "user-guide/features/heartbeat.md": {
 "anchors": [
@@ -24600,7 +24612,7 @@
 ]
 ]
 ],
-"sha256": "2df8c57e2ff02c073d6d74e47deed73c6f8abb08f60ef5a1a4506545b27d8fa6"
+"sha256": "588b73982ddceb4c7be4342094687864632c62e61fe72238140e1e41e47ee6b8"
 },
 "user-guide/features/memory-providers.md": {
 "anchors": [
@@ -25630,7 +25642,7 @@
 ]
 ]
 ],
-"sha256": "12be55a7f7f4ea1f909303a816f947efe5ee03ccca302a47996a7da67f25c1c7"
+"sha256": "4cbeed11c4324db205fed6ff0f1107bc8ec618bca97b68b0bcdf7175dc3a0d57"
 },
 "user-guide/features/provider-routing.md": {
 "anchors": [
@@ -27216,7 +27228,7 @@
 ]
 ]
 ],
-"sha256": "e34b8903c021c4eb8bf87e96d5f1932b607825c0650fb37a3c9fc32f39a70b5a"
+"sha256": "00ed69308d329e126646215c8a37da6a1a4fc84963309d21c070088db8ab6f31"
 },
 "user-guide/features/voice-mode.md": {
 "anchors": [
@@ -28041,6 +28053,12 @@
 ]
 ],
 [
+"Cookie writes behind a reverse proxy Copy Anchor Link",
+[
+"cookie-writes-behind-a-reverse-proxy"
+]
+],
+[
 "CORS Copy Anchor Link",
 [
 "cors"
@@ -28065,7 +28083,7 @@
 ]
 ]
 ],
-"sha256": "cff42af87daffb9353afd24bbd4da5b40bf0eaa54edafb170b62fb22cab6b98f"
+"sha256": "aa8fe76f1e68e105bd0d9b7f99fcaac4789fb3309f6e7ce35ed5065754d39302"
 },
 "user-guide/features/web-search.md": {
 "anchors": [
@@ -28447,7 +28465,7 @@
 ]
 ]
 ],
-"sha256": "f76c2b1c6a5d80d979660d377c21b581b5e07094893f50a44065560580f44ea6"
+"sha256": "2b12c28b14e906cc622d4354106ffa7fd0c1544b3ce225c5a24ceb290c9b7d3b"
 },
 "user-guide/features/x-search.md": {
 "anchors": [
@@ -35338,7 +35356,7 @@
 ]
 ]
 ],
-"sha256": "9bc5d88e6ba3c39b5232bc19c8462816caf7e1f102257507435273ef8c258307"
+"sha256": "4d16a6e3a94a5e42feda358569147055f003cfb10523ab26dd61a38ad73a7976"
 },
 "user-guide/session-storage-recovery.md": {
 "anchors": [
@@ -35385,7 +35403,7 @@
 ]
 ]
 ],
-"sha256": "88aef4025aab5824efb7f32f1050cbeee675f41c7520b17c99618a766a26b733"
+"sha256": "7af9333204ac4c00de7189adc89634430a8724a8032a0afe91bd7f53d0370a99"
 },
 "user-guide/sessions.md": {
 "anchors": [

@@ -1,6 +1,6 @@
 # Google Antigravity
 
-> Google Antigravity is Google's Gemini-powered AI agent platform for coding and knowledge work, available as a Desktop App, Agentic IDE, IDE extensions, terminal CLI, and Python SDK on macOS, Windows, Linux, and Googlebook.
+> Google Antigravity is Google's Gemini-powered AI agent platform for coding and knowledge work, available as a Desktop App, native Mobile apps (Android, iOS, and iPadOS), Web app, Agentic IDE, IDE extensions, terminal CLI, and Python SDK across macOS, Windows, Linux, Googlebook, Android, iOS, and iPadOS.
 
 ## Core pages
 
@@ -9,6 +9,8 @@
 - [Download for Windows](https://antigravity.google/download/?os=windows): Download Antigravity App, CLI, and IDE for Windows (x64 and ARM64).
 - [Download for Linux](https://antigravity.google/download/?os=linux): Download Antigravity App, CLI, and IDE for Linux (x64 and ARM64).
 - [Download for Googlebook](https://antigravity.google/download/?os=googlebook): Get Antigravity on Googlebook via Google Play and Linux Terminal.
+- [Download for Android](https://antigravity.google/download/?os=android): Install Google Antigravity for Android phones and foldables on Google Play.
+- [Download for iOS and iPadOS](https://antigravity.google/download/?os=ios): Install Google Antigravity for iPhone, iPhone Duo, and iPad on the App Store.
 - [Pricing](https://antigravity.google/pricing/): Free tier, Google AI Pro and Ultra plans, and Gemini Enterprise for teams.
 - [Changelog](https://antigravity.google/docs/changelog/): Detailed historical release updates across App, CLI, IDE, IDE extensions, and SDK.
 - [Support](https://antigravity.google/support/): Support resources, documentation links, and community channels.
@@ -17,7 +19,7 @@
 - [Releases](https://antigravity.google/releases/): Summary and downloads for previous software releases.
 - [Newsletter](https://antigravity.google/newsletter/): Stay in sync with Google Antigravity. Get the latest product updates, releases, and feature drops.
 - [Press](https://antigravity.google/press/): Media kit and brand assets.
-- [Product directory](https://antigravity.google/product/): Directory of all Google Antigravity surfaces (Desktop App, Agentic IDE, IDE extensions, CLI, and Python SDK).
+- [Product directory](https://antigravity.google/product/): Directory of all Google Antigravity surfaces (Desktop App, Mobile, Web, Agentic IDE, IDE extensions, CLI, and Python SDK).
 - [Use cases directory](https://antigravity.google/use-cases/): Directory of software engineering, enterprise, research, science, product, marketing, and knowledge-work use cases.
 - [Organization interest form](https://antigravity.google/interest-form/): Form to request access for teams and enterprise plans.
 - [LLMs resource index](https://antigravity.google/llms.txt): This page, listing all available paths and resources for LLM processing.
@@ -25,6 +27,7 @@
 ## Products
 
 - [Antigravity App](https://antigravity.google/product/antigravity-2/): Desktop command center for running and verifying multiple parallel Gemini-powered coding and knowledge-work agents on macOS, Windows, Linux, and Googlebook.
+- [Antigravity Mobile](https://antigravity.google/product/antigravity-mobile/): Native Android, iOS, and iPadOS apps for launching and steering cloud Remote Agents and paired Remote Control sessions on phones, foldables, and iPad.
 - [Antigravity extensions](https://antigravity.google/docs/ide/extensions/): Official IDE extensions bringing Antigravity agents natively into VS Code, JetBrains, Visual Studio, Zed, Xcode, and Eclipse.
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli/): Lightweight, terminal-first interface for developers working in the shell.
 - [Antigravity IDE](https://antigravity.google/product/antigravity-ide/): Standalone agentic development editor integrating autonomous workflows and interactive artifact review.
@@ -58,21 +61,21 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 ### Get started
 - [Choose your Antigravity](https://antigravity.google/docs/overview/): Compare Google Antigravity across desktop app, web, CLI, IDE extensions, and Python SDK, with reasoning controls and multi-agent workflows.
 - [Get started](https://antigravity.google/docs/getting-started/): Install Google Antigravity on desktop, web, CLI, IDE extensions, or Python SDK, sign in, create a project, and run your first agent task.
-- [Authenticate](https://antigravity.google/docs/install/): Authenticate and manage credentials across Antigravity App, Antigravity CLI, IDE extensions, and the Antigravity SDK.
+- [Authenticate](https://antigravity.google/docs/install/): Authenticate and manage credentials across Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions, and the Antigravity SDK.
 - [Choose a model](https://antigravity.google/docs/models/): Choose frontier Gemini and partner reasoning models, adjust thinking levels, configure Orchestrator handoffs, or add a personal Gemini API key.
 - [Build with Google](https://antigravity.google/docs/build-with-google/): The Antigravity App and Antigravity CLI make it straightforward to build with popular Google technology stacks.
 - [Commands and keyboard shortcuts cheat sheet](https://antigravity.google/docs/cheatsheet/): Quick reference for commands, CLI launch flags, keyboard shortcuts, prompt prefixes, slash commands, skills, rules, plugins, hooks, and MCP in the Google Antigravity App and Antigravity CLI.
 
 ### Antigravity App
-- [Feature overview](https://antigravity.google/docs/features/): See which Google Antigravity features work in both the Antigravity App and the Antigravity CLI, and which features are specific to the App or the CLI.
-- [Mentions and quoting](https://antigravity.google/docs/at-mentions/): Add context to your prompts in the Google Antigravity App and the Antigravity CLI: type @ to mention files, folders, rules, and past conversations, quote text you select, or send a message straight to a subagent.
+- [Feature overview](https://antigravity.google/docs/features/): See which Google Antigravity features work across the Antigravity App, Antigravity Mobile (Android & iOS), and Antigravity CLI, and which features are tailored to each surface.
+- [Mentions and quoting](https://antigravity.google/docs/at-mentions/): Add context to your prompts in the Google Antigravity App, Antigravity Mobile, and the Antigravity CLI: type @ to mention files, folders, rules, and past conversations, quote text you select, or send a message straight to a subagent.
 - [Voice mode](https://antigravity.google/docs/voice-mode/): Talk with the agent out loud in the Google Antigravity App and the Antigravity CLI. With voice mode in Antigravity, enabled by Gemini Live, you can give tasks, steer work while it runs, and answer permission prompts by voice, and hear the agent answer in real time.
 - [Browser use](https://antigravity.google/docs/browser/): Let browser subagents open, test, and inspect web pages live in the Google Antigravity App's built-in browser or across parallel tabs, pause and sign in when needed, configure site and download rules, and run Chrome DevTools browser tasks in the Antigravity CLI.
 - [Projects](https://antigravity.google/docs/projects/): Organize multi-folder workspaces, isolated agent settings, Git worktrees, and cloud resources in Antigravity projects across surfaces.
 - [Fork conversations](https://antigravity.google/docs/fork/): Branch a conversation at the latest response or an earlier turn in the Google Antigravity App and the Antigravity CLI to explore alternative approaches without losing your original thread.
 - [Search and command palette](https://antigravity.google/docs/search/): Search the full text of past conversations, find files, run commands, and switch projects from the command palette in the Google Antigravity App, and find past conversations and code in the Antigravity CLI.
 - [Side panel and Overview panel](https://antigravity.google/docs/side-panel/): Open artifacts, files, diffs, terminals, and web pages as tabs in the side panel of the Google Antigravity App, find everything a conversation produced in the Overview panel, and work in two conversations side by side.
-- [Remote Agents](https://antigravity.google/docs/remote-agents/): Run Google Antigravity agent sessions in an isolated, Google-managed cloud environment from the Antigravity App, the Antigravity CLI, or any web browser.
+- [Remote Agents](https://antigravity.google/docs/remote-agents/): Run Google Antigravity agent sessions in an isolated, Google-managed cloud environment from the Antigravity App, Antigravity Mobile (Android and iOS), the Antigravity CLI, or any web browser.
 - [Remote Control](https://antigravity.google/docs/remote-control/): Connect to and drive local Antigravity desktop and CLI sessions from any desktop or mobile browser while preserving your local workspace.
 - [Connect over SSH](https://antigravity.google/docs/ssh/): Connect the Google Antigravity App to a remote Linux machine over SSH so projects, agents, Git worktrees, and terminals run directly on the host.
 - [Settings](https://antigravity.google/docs/settings/): Configure global and project-level preferences, interface layouts, command permissions, and model settings across Antigravity surfaces.
@@ -91,7 +94,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Permissions](https://antigravity.google/docs/permissions/): Control agent tool access with Deny, Ask, and Allow policy rules across local workspaces, CLI sessions, and Remote Agents in Antigravity.
 - [Terminal sandbox](https://antigravity.google/docs/sandbox/): Isolate agent shell commands inside OS-level terminal sandbox boundaries that protect sensitive local files and restrict network access.
 - [Workspace trust](https://antigravity.google/docs/workspace-trust/): Protect your computer when opening unfamiliar repositories in the Antigravity App by running untrusted folders in Restricted Mode.
-- [Review changes](https://antigravity.google/docs/review-changes/): Review the agent's code changes in the Google Antigravity App: compare diffs, stage or discard files, commit with a generated message, push, and send line comments back to the agent. In the Antigravity CLI, use /diff.
+- [Review changes](https://antigravity.google/docs/review-changes/): Review the agent's code changes across the Antigravity App, Antigravity Mobile, and Antigravity CLI: inspect diffs file by file, quote passages or add inline comments, and stage, commit, and push from desktop.
 - [Jupyter notebooks](https://antigravity.google/docs/jupyter-notebooks/): View rendered Jupyter notebooks (.ipynb) with Markdown, code cells, and outputs in the Google Antigravity App, toggle raw JSON, leave inline comments, and work with notebooks across Antigravity surfaces.
 - [Custom subagents](https://antigravity.google/docs/subagents/): Delegate parallel builds, research sweeps, and multi-file edits to concurrent background subagents with isolated context and workspaces.
 - [Customizations command (/agy-customizations)](https://antigravity.google/docs/commands/agy-customizations/): Use the /agy-customizations built-in skill in the Google Antigravity App, the Antigravity CLI, and the Antigravity IDE to load the customization reference into the agent's context before it creates, fixes, or explains rules, skills, plugins, hooks, and MCP server configuration.
@@ -118,6 +121,11 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Screenshots](https://antigravity.google/docs/screenshots/): The browser subagent can take a screenshot of the visible page or of a single element on it, for example to check how a page rendered.
 - [Build MCP servers](https://antigravity.google/docs/build-mcp-servers/): Build local stdio and remote Streamable HTTP Model Context Protocol (MCP) servers for Google Antigravity, including OAuth (DCR and CIMD), dynamic tool updates, and packaging.
 - [Build plugins](https://antigravity.google/docs/build-plugins/): Build, validate, and publish Antigravity plugins that bundle skills, MCP servers, custom agents, rules, and lifecycle hooks.
+
+### Antigravity Mobile
+- [Antigravity Mobile overview](https://antigravity.google/docs/mobile/overview/): Check in on active agents, steer Remote Agents and Remote Control sessions, review code diffs and artifacts, and approve actions from Android, iOS, and iPadOS.
+- [Get started with Antigravity Mobile](https://antigravity.google/docs/mobile/getting-started/): Install Antigravity Mobile on Android 14+, iOS 26, or iPadOS 26, sign in with your Google Account, pair Remote Control, and configure notifications.
+- [Mobile workflows and UI](https://antigravity.google/docs/mobile/workflows/): Walk through cloud agents, Remote Control, approvals, Review Changes diffs, live browser streaming, adaptive foldable, iPhone Duo, and iPad split views, and plugins across Android and iOS.
 
 ### Antigravity CLI
 - [CLI settings and tips](https://antigravity.google/docs/cli/using/): Antigravity CLI provides a flexible configuration system to customize workspace behavior, safety restrictions, editor preferences, visual style, and…
@@ -155,7 +163,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Context windows and tokens](https://antigravity.google/docs/learn/context-and-tokens/): Learn how tokens and context windows work, why focused context outperforms dumping entire repositories, and how to keep long agent sessions sharp.
 - [How AI agents work](https://antigravity.google/docs/learn/how-agents-work/): Understand the agent loop, tool calling, Model Context Protocol (MCP), hooks, and when to use a single agent, Orchestrator, subagents, or parallel swarms.
 - [Verification and guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/): Keep AI-generated code accurate and safe by combining fast unit tests, live browser checks, permission presets, terminal sandboxing, hooks, and diff review.
-- [Choosing a surface](https://antigravity.google/docs/learn/choosing-a-surface/): Compare the Antigravity App, Antigravity CLI, IDE extensions, and Python SDK so you can pick the right place to work and see what carries over when you switch.
+- [Choosing a surface](https://antigravity.google/docs/learn/choosing-a-surface/): Compare the Antigravity App, Antigravity Mobile, Antigravity Web, Antigravity CLI, IDE extensions, and Python SDK so you can pick the right place to work and see what carries over when you switch.
 - [Extending Antigravity](https://antigravity.google/docs/learn/extending-antigravity/): Choose the lightest way to extend Antigravity across built-in tools, skills, external connections (MCP), interactive panels, background helpers, and plugins.
 - [Choosing an agent pattern](https://antigravity.google/docs/learn/choosing-an-agent-pattern/): Match your task to a single chat, Orchestrator, /boost for one tough problem, /swarm for collaborating helpers, or /run-workflow for repeatable multi-step scripts.
 - [Working remotely](https://antigravity.google/docs/learn/working-remotely/): Compare Connect over SSH, Remote Control, and Remote Agents by where you type, where Antigravity works, and what happens if your computer sleeps.

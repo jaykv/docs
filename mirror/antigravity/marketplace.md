@@ -1,6 +1,6 @@
 # Marketplace
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 The Marketplace lets you discover, install, and manage curated Google and partner [plugins](/docs/plugins) that extend your agent with reusable [skills](/docs/skills), [MCP servers](/docs/mcp), [rules](/docs/rules), [lifecycle hooks](/docs/hooks), and [subagents](/docs/subagents). Jump straight to the [plugin catalog](#browse-marketplace-plugins) below to open any plugin directly in the Antigravity App or copy its CLI install command.
 
@@ -64,6 +64,22 @@ The Antigravity App handles `antigravity://` Marketplace links so you can open t
 *   **Partner plugin**: `antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/<plugin-name>` (or `antigravity://plugin/<plugin-name>?marketplace=antigravity-plugins-partners`)
 
 If a link names a plugin ID that isn’t found in the catalog, the Antigravity App opens the **Marketplace** browse tab instead. If you publish plugins and want to embed an **Open in Antigravity** link in your documentation or README, see [Share deep links to your plugin](/docs/build-plugins#share-deep-links-to-your-plugin).
+
+## Antigravity Mobile
+
+### Browse and connect plugins on Android and iOS
+
+Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS) inside **Antigravity Mobile** to discover Marketplace integrations—such as **Google Workspace**, **GitHub**, **Build with Google**, **Linear**, **Notion**, and **Sentry**—and manage connections for **Remote** (**Remote plugins** / **Remote Plugins**) or any paired Remote Control computer:
+
+![Antigravity Mobile Plugins screen on iOS and Android in dark mode showing Browse and Installed tabs with Google Workspace and Build with Google integrations](/assets/image/docs/mobile-plugins-dec6.jpg)
+
+1.  Open the **Plugins** view, select **Remote** or a paired Remote Control computer (when connected), and switch between **Browse** and **Installed**. _(On **Remote**, OAuth Marketplace plugins require a personal Google Account, and **Google Cloud: Antigravity Apps** requires Google AI Pro or Google AI Ultra; see [Remote Agents availability](/docs/remote-agents#availability).)_
+2.  Tap any plugin to view its status (**Connected**, **Installed**, or **Needs reconnect**), enable or disable it, or tap **Connect** to authorize via the system browser sheet (Chrome Custom Tabs on Android; `ASWebAuthenticationSession` on iOS) or API-key / HTTP Basic credentials when required.
+3.  Invoke installed plugin skills directly from the mobile composer using `/`.
+
+On **iOS and iPadOS**, `antigravity://plugin/<plugin-name>` (and `antigravity://plugins/<plugin-name>`) and `antigravity://customizations/marketplaces/...` links also open the matching plugin detail view directly (or fall back to **Browse** if the ID is not found).
+
+For details on local plugin directories and custom MCP servers, use the **Antigravity App** or **Antigravity CLI** tabs.
 
 ## Antigravity CLI
 
@@ -704,7 +720,7 @@ Google
 
 Build with Google
 
-AI design agent & live 2D canvas in Antigravity: turn prompts or running apps into UI screens, design systems (DESIGN.md), 16:9 decks, visual boards, and frontend code.
+Explore designs on a live canvas from a prompt or running app, iterate visually, and build into code.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/stitch "Open Stitch Design in the Antigravity App")
 
@@ -853,6 +869,18 @@ Investigate incidents, check who's on call, and query logs, metrics, traces, err
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/betterstack "Open Better Stack in the Antigravity App")
 
 [Docs](https://betterstack.com/docs/getting-started/integrations/mcp/ "Docs / repository")
+
+### Bigdata.com
+
+Partner
+
+Developer Tools
+
+Cited financial research on companies, sectors, countries and markets: earnings, valuation, comps, risk, themes and macro, from licensed data.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/bigdata-com "Open Bigdata.com in the Antigravity App")
+
+[Docs](https://docs.bigdata.com/mcp-reference/plugins/bigdata-com "Docs / repository")
 
 ### Bigin
 

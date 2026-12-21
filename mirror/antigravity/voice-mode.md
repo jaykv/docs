@@ -55,6 +55,10 @@ The Antigravity CLI has two ways to use your voice:
 
 To learn more about dictation, see [Voice dictation in the CLI](/docs/cli/commands/voice).
 
+Voice on Antigravity Mobile
+
+Two-way real-time **Voice mode** (Gemini Live) is not supported on Antigravity Mobile. Both **Android** and **iOS / iPadOS** include a built-in composer voice dictation button, and Android also adds a **Voice run** Quick Settings tile for starting dictated runs from anywhere. See [Mobile workflows and UI](/docs/mobile/workflows).
+
 ## Start voice mode
 
 ### Antigravity App

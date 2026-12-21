@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-21T07:42:30+00:00",
-  "content_hash": "86a31ee2a74097652e2a486629fe36633356a467ce7b2a62f6f94e9ae7d3516d",
-  "pages": 163,
+  "updated": "2026-12-21T18:56:04+00:00",
+  "content_hash": "c2f66e3efcabcc21ea30a9d2759d6ecdaaddef138932c2038de38b133a80639c",
+  "pages": 166,
   "failed": [],
   "files": [
     {
@@ -39,7 +39,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "7992d26b715b60b9a8658997e3f2cbd2a39c94d80987064275f59ff107d6c4a9"
+      "sha256": "148046d426b756db444576c513f4abc4640b2fb4867d901957a9399ccaec5c0c"
     },
     {
       "path": "overview.md",
@@ -51,7 +51,7 @@
       ],
       "source": "https://antigravity.google/docs/overview.md",
       "converted_from_html": false,
-      "sha256": "133bd0369ccd36980debdfb166c6958b61f36f85354c5cd0c1d614b78c10504c"
+      "sha256": "21fa4cbdd7e8e32a429180875301081b01d069abf580615132d05eb0c5931fa9"
     },
     {
       "path": "getting-started--050850.md",
@@ -63,7 +63,7 @@
       ],
       "source": "https://antigravity.google/docs/getting-started.md",
       "converted_from_html": false,
-      "sha256": "7992d26b715b60b9a8658997e3f2cbd2a39c94d80987064275f59ff107d6c4a9"
+      "sha256": "148046d426b756db444576c513f4abc4640b2fb4867d901957a9399ccaec5c0c"
     },
     {
       "path": "install.md",
@@ -75,7 +75,7 @@
       ],
       "source": "https://antigravity.google/docs/install.md",
       "converted_from_html": false,
-      "sha256": "178ba3e93129b0cb20295528a7b2820cb723e9b733d3ea64dfb33a4e3d12f5e7"
+      "sha256": "55357f04205f0a39eea1141647f595034b085c8d8533ec73888952210275ddba"
     },
     {
       "path": "models.md",
@@ -87,7 +87,7 @@
       ],
       "source": "https://antigravity.google/docs/models.md",
       "converted_from_html": false,
-      "sha256": "b462016cf12acb225b7c259b0fb5b58c0da6a1d45b7d0e592248b7a4eb9ee837"
+      "sha256": "0f9b6f5def3b9b5b8d018cf44073b5abe22882eb0ec5c5c28d8616a4bc1623b0"
     },
     {
       "path": "build-with-google.md",
@@ -123,7 +123,7 @@
       ],
       "source": "https://antigravity.google/docs/features.md",
       "converted_from_html": false,
-      "sha256": "b5b014c83bf62ccc65b9a9ba4d66cf61d3355513a4d17dea2b7d8ce4681b288b"
+      "sha256": "24fe08e18c2c9bbe4555483f59450f3c992914268c641643cc6dd6c2119fc65d"
     },
     {
       "path": "at-mentions.md",
@@ -135,7 +135,7 @@
       ],
       "source": "https://antigravity.google/docs/at-mentions.md",
       "converted_from_html": false,
-      "sha256": "6d6b1ef1cf6976edd27a2a60bfb1ebfa8726b72e190d96df85f87139d5354e4d"
+      "sha256": "7517981b28c80e917e34fdf723952799c1a4235fab432d06193a759574528394"
     },
     {
       "path": "voice-mode.md",
@@ -147,7 +147,7 @@
       ],
       "source": "https://antigravity.google/docs/voice-mode.md",
       "converted_from_html": false,
-      "sha256": "22eae0b1856b7adb319b2c03a60e553075a8d0df733278b49c93e96f9490c20b"
+      "sha256": "c94bcccab84e22cadb873ec000b1b207ac4fdf90a81a9fac6e2aa5a724f47dae"
     },
     {
       "path": "browser.md",
@@ -159,7 +159,7 @@
       ],
       "source": "https://antigravity.google/docs/browser.md",
       "converted_from_html": false,
-      "sha256": "a2d7774fc7364fa221ff20451df408b609bab5c8deae4ab8de25dc655d27526c"
+      "sha256": "b4c7a1808e20bb1407f0cac4f7ddce9c27393cf8d1cd456cf5268e1be5fea030"
     },
     {
       "path": "projects.md",
@@ -171,7 +171,7 @@
       ],
       "source": "https://antigravity.google/docs/projects.md",
       "converted_from_html": false,
-      "sha256": "ae2537ed1ba67d8cd5cc58bea19d0637f5de8ca2eff8426518f5f98f5a8dd115"
+      "sha256": "44b8077d8325a72077e4a0ae17f755d2e2facc0712b41eb4a6660b6ca50f34fe"
     },
     {
       "path": "fork.md",
@@ -219,7 +219,7 @@
       ],
       "source": "https://antigravity.google/docs/remote-agents.md",
       "converted_from_html": false,
-      "sha256": "ede6b748d5b796ee8c4bbb0abc157dbce2cfb567d71f312943b023375d408294"
+      "sha256": "76aaf9517e710cbc68999db50e5a708b1fcd9175426ae7317352245073b6e718"
     },
     {
       "path": "remote-control.md",
@@ -231,7 +231,7 @@
       ],
       "source": "https://antigravity.google/docs/remote-control.md",
       "converted_from_html": false,
-      "sha256": "8d046999450423f69e988efe2ffd92ae6e1738a5797cfe5b37f396f81730c8bc"
+      "sha256": "c0e977d74d538beedc0e436e0ea20d00632b3e48081d90eb6c6280598974e7f4"
     },
     {
       "path": "ssh.md",
@@ -327,7 +327,7 @@
       ],
       "source": "https://antigravity.google/docs/skills.md",
       "converted_from_html": false,
-      "sha256": "ba2676bccc33fc28fa635074efd39d9678ee33de7d666315cda4e8c63e322f2b"
+      "sha256": "de7ac47267680032308deafeef10b18e98f661ac5dab3118ac2e8a4359860788"
     },
     {
       "path": "rules.md",
@@ -351,7 +351,7 @@
       ],
       "source": "https://antigravity.google/docs/slash-commands.md",
       "converted_from_html": false,
-      "sha256": "802c4aa3a3f8c6592a6873129f80e1101fae023a65ce1e3a69520e09e0543c80"
+      "sha256": "55dbcdfe09dbb7f6f03bbc7867ab891443923d7c348991e555e99968de15f439"
     },
     {
       "path": "marketplace.md",
@@ -363,7 +363,7 @@
       ],
       "source": "https://antigravity.google/docs/marketplace.md",
       "converted_from_html": false,
-      "sha256": "a8b7655c8a7573bc8a7d2fd77c638d5245d7f8bb0ea60ac9ca829cadc338aa95"
+      "sha256": "1d22b7810a63582803f3973bfd3e59661a42ca47458a880ce8bc824047761cf4"
     },
     {
       "path": "plugins.md",
@@ -375,7 +375,7 @@
       ],
       "source": "https://antigravity.google/docs/plugins.md",
       "converted_from_html": false,
-      "sha256": "e271fbbe26495d7344250fd2b8e5421a27f767326b93f590b650cf8897d182b5"
+      "sha256": "6dcfe3c2983301a56baf16da9b0936cda2d4e11b2990826246c198b24195a8a6"
     },
     {
       "path": "hooks.md",
@@ -411,7 +411,7 @@
       ],
       "source": "https://antigravity.google/docs/permissions.md",
       "converted_from_html": false,
-      "sha256": "5b008015e108722805f7bfb625c498ea0ea2646bb0dd3f4e5febf1d1fd467e78"
+      "sha256": "594681e4b82c6467d4594346563f50393f4cd37e15d7382216b340647755862e"
     },
     {
       "path": "sandbox.md",
@@ -447,7 +447,7 @@
       ],
       "source": "https://antigravity.google/docs/review-changes.md",
       "converted_from_html": false,
-      "sha256": "3cda5d4f63fa3b0a0d1c198566eb3743148ff56bf1747f2883c92659e8158316"
+      "sha256": "cf4cc132fc962344c3935b671056dcb709ec5bd79b03e76bf90f887ba2886b4d"
     },
     {
       "path": "jupyter-notebooks.md",
@@ -471,7 +471,7 @@
       ],
       "source": "https://antigravity.google/docs/subagents.md",
       "converted_from_html": false,
-      "sha256": "b3648d5e58007d37b29a75e7dd449d85aee19552275bef3723d0044afdaade3c"
+      "sha256": "7bdf37d3f8ff14e393b68d72954cb15cf55776b2fc5f6e0224ea928d8daacf1f"
     },
     {
       "path": "commands/agy-customizations.md",
@@ -663,7 +663,7 @@
       ],
       "source": "https://antigravity.google/docs/swarm.md",
       "converted_from_html": false,
-      "sha256": "5509d3891a77a0bc759f1cba1c9211c9adcb1629d7602fb061abc1f0b0e2ad64"
+      "sha256": "40d7e05d6e37c4778e3c4d530f1031d8cff20c8efaba72249961eb060a2d2106"
     },
     {
       "path": "teamwork.md",
@@ -699,7 +699,7 @@
       ],
       "source": "https://antigravity.google/docs/artifacts.md",
       "converted_from_html": false,
-      "sha256": "7945f15fa05a3d9fae3c0aaf11fdfc79c43067c12f265d90552f12610a35a01d"
+      "sha256": "36dd77270b320a23c724fa720d4a5e0568b42e013ff5651424a484ebe6e9ce02"
     },
     {
       "path": "implementation-plan.md",
@@ -760,6 +760,42 @@
       "source": "https://antigravity.google/docs/build-plugins.md",
       "converted_from_html": false,
       "sha256": "68822a000c0309835d5dd9d9020d82c3efe5e73c34a91c326778c140b69c4eba"
+    },
+    {
+      "path": "mobile/overview.md",
+      "title": "Antigravity Mobile overview",
+      "url": "https://antigravity.google/docs/mobile/overview/",
+      "section": [
+        "Documentation",
+        "Antigravity Mobile"
+      ],
+      "source": "https://antigravity.google/docs/mobile/overview.md",
+      "converted_from_html": false,
+      "sha256": "796b81abccd208c49890ac7c6c417666e2708687749761c359563c77cd2bed3d"
+    },
+    {
+      "path": "mobile/getting-started.md",
+      "title": "Get started with Antigravity Mobile",
+      "url": "https://antigravity.google/docs/mobile/getting-started/",
+      "section": [
+        "Documentation",
+        "Antigravity Mobile"
+      ],
+      "source": "https://antigravity.google/docs/mobile/getting-started.md",
+      "converted_from_html": false,
+      "sha256": "11423c7062e51e5687e6351eab88496098c4407c3bbe1c853e2e1c9b5694ecbd"
+    },
+    {
+      "path": "mobile/workflows.md",
+      "title": "Mobile workflows and UI",
+      "url": "https://antigravity.google/docs/mobile/workflows/",
+      "section": [
+        "Documentation",
+        "Antigravity Mobile"
+      ],
+      "source": "https://antigravity.google/docs/mobile/workflows.md",
+      "converted_from_html": false,
+      "sha256": "cebeb5fcc8505455c1a0dcc3243f6bf1b7acf697963863498213e7731f059a04"
     },
     {
       "path": "cli/using.md",
@@ -1167,7 +1203,7 @@
       ],
       "source": "https://antigravity.google/docs/learn/choosing-a-surface.md",
       "converted_from_html": false,
-      "sha256": "62d50d8ba20e6baccf8fb6df9731e038f3d35e4db0bd3c647fff4bdb4f93fcfd"
+      "sha256": "ef7c0517110c02a437a60dc848a7485fb3958c728c869e208e1910041f3a3d33"
     },
     {
       "path": "learn/extending-antigravity.md",
@@ -1203,7 +1239,7 @@
       ],
       "source": "https://antigravity.google/docs/learn/working-remotely.md",
       "converted_from_html": false,
-      "sha256": "93954d2895c6a753c65d5b25f0225fc40d19f132b7501ed89ee60d06284e7642"
+      "sha256": "afdcfba18948c9ab3e195e063be70bc4a01e833d2e9cd2ad0a7f9eebe17ef1d4"
     },
     {
       "path": "learn/permissions-and-unattended-runs.md",
@@ -1743,7 +1779,7 @@
       ],
       "source": "https://antigravity.google/docs/migration/jules.md",
       "converted_from_html": false,
-      "sha256": "32672cf0d9db7e2978e93756eef9e2548939b8dcb5318d9837e53fd15d25c0b0"
+      "sha256": "d6101fa7cafee2db374844f03d332e33626e850980e8d1d95686b2526088ccd3"
     },
     {
       "path": "firebase-studio-migration.md",
@@ -1803,7 +1839,7 @@
       ],
       "source": "https://antigravity.google/docs/workspace.md",
       "converted_from_html": false,
-      "sha256": "e9e69b3cdbc23c84af88d54ab8b706b303c8f673d50ea9ad14c064d35dee7c2a"
+      "sha256": "6063b579afa9cb6dfa0b00141c65929ecafa347afce77bd9f5bbbae266c388ee"
     },
     {
       "path": "teams.md",
@@ -1815,7 +1851,7 @@
       ],
       "source": "https://antigravity.google/docs/teams.md",
       "converted_from_html": false,
-      "sha256": "a10142db9bd165a4dc5ee977abed7a31b1a2c91335d6654514e41b1a93ac2264"
+      "sha256": "995791dbee6d3bd046ff9683903d61265c45def39e59fa1ecb0e32c0279519c6"
     },
     {
       "path": "enterprise.md",
@@ -1839,7 +1875,7 @@
       ],
       "source": "https://antigravity.google/docs/business/gemini-admin-console.md",
       "converted_from_html": false,
-      "sha256": "bc6b29b00333b0b22487d51f1ff0b6df1857e99c1a662547e05885db0e3b2df1"
+      "sha256": "7a1fb199186141f4bca7c4791f836d5c2ef710ce7bd9a75dbe3b07d497200822"
     },
     {
       "path": "business/authentication.md",
@@ -1851,7 +1887,7 @@
       ],
       "source": "https://antigravity.google/docs/business/authentication.md",
       "converted_from_html": false,
-      "sha256": "37aa2bb073cd18a309cd8ec07d44e1a81ced432a03c010d7eeb70effbe201e40"
+      "sha256": "0c8ab876797fdde008dc54e9239e8c18ce7308957f33b26b0facc91906b054eb"
     },
     {
       "path": "business/security.md",
@@ -1911,7 +1947,7 @@
       ],
       "source": "https://antigravity.google/docs/plans.md",
       "converted_from_html": false,
-      "sha256": "adc5e1bfb4c063f779c4fd37f031a747019a27f5d579c75ca142a9f7a6e39052"
+      "sha256": "7523f1a2ec85189a0677f51aafe32569eff578c69bde3ae1c0d8731a2f38258c"
     },
     {
       "path": "faq.md",
@@ -1923,7 +1959,7 @@
       ],
       "source": "https://antigravity.google/docs/faq.md",
       "converted_from_html": false,
-      "sha256": "a2d4f1f4c561666952fe1511135b9f6c570119d4692d403cef4dbb57e8c2c03d"
+      "sha256": "b7dec1c30cde3598a64c4bca97e306ca35ad928b7818b8020223eff5e473fee2"
     },
     {
       "path": "troubleshooting.md",

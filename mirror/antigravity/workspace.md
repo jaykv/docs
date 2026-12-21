@@ -32,8 +32,8 @@ If your organization falls outside these requirements, deploy [Gemini Enterprise
 ## Accounts and supported clients
 
 *   **Verified work accounts**: Sign in with a domain-verified or email-verified `@yourcompany.com` account. `@gmail.com` accounts (including personal accounts and Google Workspace Individual) use [individual plans](/docs/plans).
-*   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode). **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote`) are also available once pay-as-you-go is turned on (or on an eligible [Gemini Team plan](/docs/teams)) and enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)).
-*   **Not supported**: The standalone Antigravity IDE is for personal Google Accounts only, and **Antigravity Web** is not supported for **Gemini Enterprise** accounts.
+*   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode). **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, and iPadOS) are also available once pay-as-you-go is turned on (or on an eligible [Gemini Team plan](/docs/teams)) and enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)).
+*   **Not supported**: The standalone Antigravity IDE is for personal Google Accounts only, and **Antigravity Web** and **Antigravity Mobile** are not supported for **Gemini Enterprise** accounts.
 
 How credits work alongside other plans
 
