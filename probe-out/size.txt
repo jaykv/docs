@@ -1,0 +1,2 @@
+31M	out/tern
+21M	mirror/tern

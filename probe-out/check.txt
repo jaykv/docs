@@ -1,0 +1,33 @@
+out: 1692 pages, 350 problems
+
+               broken-link   raw-markup remote-embed stale-anchor
+aider                                 3                          
+antigravity                                                    31
+claude-code                                                   114
+codex                                              2          112
+hermes                                                         80
+tern                     2                                      6
+
+broken-link (error), 2:
+  tern/elements/motion/index.html  -> tern/elements/figures/elements-motion-skeleton-still.light.png
+  tern/elements/motion/index.html  -> tern/elements/figures/elements-motion-skeleton-still.dark.png
+
+raw-markup (warn), 3:
+  aider/leaderboards/edit/index.html  {{ row.model }}
+  aider/leaderboards/index.html  {{ row.model }}
+  aider/leaderboards/refactor/index.html  {{ row.model }}
+
+remote-embed (warn), 2:
+  codex/enterprise/apps-and-connectors/index.html  https://player.vimeo.com/video/1238920850?badge=0&autopause=0&player_id=0&app_id=58479
+  codex/enterprise/roles-and-workspace-permissions/index.html  https://player.vimeo.com/video/1215495812
+
+stale-anchor (info), 343:
+  claude-code/agent-sdk/cost-tracking/index.html  -> claude-code/agent-sdk/cost-tracking/index.html#estimates-not-billing
+  claude-code/agent-sdk/custom-tools/index.html  -> claude-code/agent-sdk/permissions/index.html#calls-an-allow-rule-never-approves
+  claude-code/agent-sdk/custom-tools/index.html  -> claude-code/agent-sdk/custom-tools/index.html#structured-content-in-python
+  claude-code/agent-sdk/observability/index.html  -> claude-code/monitoring-usage/index.html#tool-output-span-event
+  claude-code/agent-sdk/observability/index.html  -> claude-code/monitoring-usage/index.html#new-context-gates
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/agent-sdk/permissions/index.html#rules-in-settings-files
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/agent-sdk/permissions/index.html#calls-an-allow-rule-never-approves
+  claude-code/agent-sdk/permissions/index.html  -> claude-code/sandbox-setup/index.html#auto-allow-mode
+  ... and 335 more

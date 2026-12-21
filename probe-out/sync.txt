@@ -1,0 +1,8 @@
+-> tern (git)
+   assets from https://cdn.stencil.so/tern/assets/: 370 new, 0 unchanged, 0 failed
+   ok tern: 103 pages
+done: 1/1 sources synced
+   tern: 0 saved (0.0 MB), 0 new, 0 unavailable
+-> tern
+   ok tern: favicon favicon.svg
+  tern: 96 versions, latest 1.0.1 (None)

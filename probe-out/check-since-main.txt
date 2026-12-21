@@ -1,0 +1,11 @@
+out: 1692 pages; 8 new problems, 0 fixed (was 342, now 350)
+
+NEW: stale-anchor 6, broken-link 2
+  stale-anchor  tern/concepts/packages/index.html  -> tern/reference/manifest/index.html#uiname
+  broken-link   tern/elements/motion/index.html  -> tern/elements/figures/elements-motion-skeleton-still.light.png
+  broken-link   tern/elements/motion/index.html  -> tern/elements/figures/elements-motion-skeleton-still.dark.png
+  stale-anchor  tern/examples/index.html  -> tern/reference/events/index.html#editor_hover
+  stale-anchor  tern/protocol/documents/index.html  -> tern/protocol/input/index.html#ending-typing-on-a-touch-screen
+  stale-anchor  tern/reference/api-window/index.html  -> tern/reference/events/index.html#editor_hover
+  stale-anchor  tern/reference/events/index.html  -> tern/reference/events/index.html#editor_hover
+  stale-anchor  tern/reference/manifest/index.html  -> tern/reference/manifest/index.html#uiname
