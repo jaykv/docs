@@ -10,11 +10,11 @@ latest_stable: v0.0.21
 
 By default, fx draws its interface and code in shades of gray with blue links, and it shows diffs without green or red. A theme changes these colors, and a theme file can also set the terminal's background and default text color while fx runs. Choose a theme fx ships, use your terminal's own colors, or load a theme file that you write or take from VS Code.
 
-fx's own colors come in a dark and a light version. fx also ships [four named themes](https://fx.sh/themes), `geist`, `breadbin`, `dotmatrix`, and `beige`, each with a dark and a light version. Every other theme comes from a file that you add, as described in [Add a theme](#add-a-theme), or from a mod you enabled.
+fx's own colors come in a dark and a light version. fx also ships [four named themes](https://fx.sh/themes), `geist`, `breadbin`, `dotmatrix`, and `beige`, each with a dark and a light version. Every other theme comes from a file that you add, as described in [Add a theme](#add-a-theme).
 
 ## Choose a theme
 
-In a session, type `/theme` and a space to see every theme you can pick: `off`, `fx`, the themes fx ships, your theme files, and your mods' themes, with the current one marked. Pick one, or type its name:
+In a session, type `/theme` and a space to see every theme you can pick: `off`, `fx`, the themes fx ships, and your theme files, with the current one marked. Pick one, or type its name:
 
 ```bash
 /theme geist
@@ -201,7 +201,7 @@ fx theme check midnight
 midnight does not load: 2 errors, 1 warning
 ```
 
-Give a name to check `~/.fx/themes/<name>.json`, or a mod's theme of that name, together with its `-dark` or `-light` sibling. Give a path, which contains a `/` or ends in `.json`, to check one file anywhere. An error stops the file from loading. A key fx doesn't read is a warning, and the file loads without it.
+Give a name to check `~/.fx/themes/<name>.json`, together with its `-dark` or `-light` sibling. Give a path, which contains a `/` or ends in `.json`, to check one file anywhere. An error stops the file from loading. A key fx doesn't read is a warning, and the file loads without it.
 
 `fx theme check` exits with status 0 when the theme loads, even with warnings, and for a theme fx ships or a value such as `light`, which has no file to check. It exits with status 1 when the theme doesn't load or no theme has that name, and with status 2 when the command is used wrongly. Add `--json` for the same report as JSON.
 
@@ -317,7 +317,7 @@ Start with `fx theme check <name>`, which names every problem by its key, as des
 - `/theme` lists a file that doesn't load at the end, with why, such as `your file is not valid JSON`. Picking it keeps the theme you have.
 - When an edit breaks the file of the theme fx is showing, fx keeps that theme's colors and says which file to fix.
 - `fx theme set` refuses a theme whose file doesn't load, with its first problem, and says when a theme it saves has keys fx ignores.
-- `fx doctor themes` lists every theme file that doesn't load, every file with keys fx ignores, and every theme name that two mods both define.
+- `fx doctor themes` lists every theme file that doesn't load and every file with keys fx ignores.
 - `fx ask` shows the same reason as a notice in its output.
 
 If fx shows its own colors with no message, the theme's `type` doesn't match your terminal's mode, no `-dark` and `-light` pair fits, and the file sets no `background`. An fx theme file without `type` counts as dark. `fx theme show` names the mode fx sees.

@@ -455,7 +455,7 @@ The following table lists some sessions whose classifier model can differ from S
 | - | - |
 | Has an Anthropic-configured classifier model | The configured model. [Check the debug log](#classifier-model-check) to see which |
 | Runs on Claude Sonnet 4.6 | Sonnet 4.6 |
-| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](https://code.claude.com/docs/en/model-config#environment-variables) set | Its value, or Sonnet 5 if its value is Claude Sonnet 5.5 or Claude Opus 5.5 |
+| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](https://code.claude.com/docs/en/model-config#environment-variables) set | The model in that variable. If that model is Claude Sonnet 5.5 or later, or Opus 5.5 or later, the classifier model is Sonnet 5 |
 
 If Sonnet 5 or the model in `ANTHROPIC_DEFAULT_SONNET_MODEL` is unavailable from your provider or excluded by a [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection), Claude Code uses a fallback model. That's your session's model, or an Opus model in a [Fable session](https://code.claude.com/docs/en/model-config.md#work-with-fable).
 
@@ -471,16 +471,17 @@ With Claude Code v2.1.302 or later, set [`CLAUDE_CODE_AUTO_MODE_MODEL`](https://
 }
 ```
 
-#### When your model doesn't review
+#### Troubleshoot your classifier model
 
-| Situation | What happens | What to do |
+If auto mode isn't using the model that you set in `CLAUDE_CODE_AUTO_MODE_MODEL`, check these causes in order:
+
+| Why your model isn't used | What checks your actions | What to do |
 | - | - | - |
-| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model reviews | None needed |
-| You set Claude Opus 5, Sonnet 5.5, Opus 5.5, or one that a [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection) excludes | The [default classifier model](#default-classifier-model) reviews | Set another model |
-| Your provider can't serve the model | Classifier checks fail, so Claude Code [denies each action it checks](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model it serves, or remove the variable |
-| In a session, `/status` shows [`Auto mode server`](#server-side-classifier-review) as `Enabled` | The server reviews without your model | None needed |
-
-If several situations apply, go by the first listed.
+| `/status` shows **Auto mode server** as **Enabled** | The server, through [server-side review](#server-side-classifier-review) | Nothing, this is expected. For actions that the server skips, check the next causes |
+| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model | Nothing |
+| A [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection) excludes your model | The [default classifier model](#default-classifier-model) | Set a model that the policy allows |
+| You set Claude Opus 5 or later, or Sonnet 5.5 or later, which Claude Code doesn't accept as the classifier | The default classifier model | Set another model |
+| Your provider can't serve your model | Nothing. Checks fail, so Claude Code [denies each action it checks](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model that it serves, or remove the variable |
 
 #### Check which model the classifier used
 
@@ -588,6 +589,10 @@ Pushing to any branch of the repository you're working in and creating a pull re
 ### Reads outside the working directories
 
 In auto mode, Claude reads files outside your [working directories](https://code.claude.com/docs/en/permissions.md#working-directories) without a prompt by default, apart from files on [network paths](https://code.claude.com/docs/en/permissions.md#network-paths). To make Claude's file tools refuse reads outside your working directories, set [`permissions.blockReadsOutsideWorkingDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) to `true`.
+
+### Have Claude ask before using a connector tool
+
+In auto mode, Claude can use a [connector](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai) tool without asking, even if you set it to **Needs approval**. To have Claude ask first in [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start, set the tool to **Always ask** in your [connector settings](https://claude.ai/customize/connectors), if available.
 
 ### Boundaries you state in conversation
 

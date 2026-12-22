@@ -53,7 +53,7 @@ The CLI (`agy`) runs the same assistant inside your terminal. Besides back-and-f
 
 ### IDE extensions (and other editors)
 
-[IDE extensions](/docs/ide/extensions) add chat and inline edit previews to Visual Studio Code, Visual Studio, JetBrains IDEs, Zed, Xcode, Eclipse, and Android Studio (Gemini Enterprise preview). Other code editors can also connect through the open [Agent Client Protocol](https://agentclientprotocol.com) (ACP), a standard bridge between editors and AI assistants; see [Other editors](/docs/ide/extensions/acp) for setup.
+[IDE extensions](/docs/ide/extensions) add chat and inline edit previews to Visual Studio Code, Visual Studio, JetBrains IDEs, Zed, Xcode, Eclipse, and Android Studio. Other code editors can also connect through the open [Agent Client Protocol](https://agentclientprotocol.com) (ACP), a standard bridge between editors and AI assistants; see [Other editors](/docs/ide/extensions/acp) for setup.
 
 ![Visual Studio Code showing green inline edit previews in src/format.js on the left beside the Google Antigravity extension side panel explaining the changes on the right](/assets/image/docs/learn/vscode-extension-side-panel.png)
 

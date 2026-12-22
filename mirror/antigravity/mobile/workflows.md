@@ -1,6 +1,6 @@
 # Mobile workflows and UI
 
-Antigravity Mobile adapts the desktop Antigravity agent dashboard into native **Android Material 3** and **iOS 26** interfaces—optimized for single-hand triage on phones and two-pane side-by-side review on unfolded Android foldables, iPhone Duo, and iPad.
+Antigravity Mobile adapts the desktop Antigravity agent dashboard into native **Android Material 3** and **iOS 26** interfaces—optimized for single-hand triage on phones and two-pane side-by-side review on unfolded Android foldables, Android tablets, iPhone Duo, and iPad.
 
 Use the tabs below to see how each core workflow behaves on mobile.
 
@@ -54,7 +54,7 @@ Instead of digging through chat history, Antigravity Mobile surfaces pending dec
 
 Antigravity Mobile includes native viewers built for reading deliverables cleanly on small and large screens alike:
 
-*   **Review Changes unified diff viewer**: Inspect added and removed lines per file across the current turn, or tap **View File** on an expanded file card to open the full workspace file. On unfolded Android foldables (`600dp+`), unfolded iPhone Duo, and iPad, the diff viewer opens in a side-by-side inspector pane alongside the live conversation, and you can collapse or hide the sidebar anytime for full-screen reading.
+*   **Review Changes unified diff viewer**: Inspect added and removed lines per file across the current turn, or tap **View File** on an expanded file card to open the full workspace file. On unfolded Android foldables and Android tablets (`600dp+`), unfolded iPhone Duo, and iPad, the diff viewer opens in a side-by-side inspector pane alongside the live conversation, and you can collapse or hide the sidebar anytime for full-screen reading.
 *   **Interactive HTML and `localhost` previews**: Tap generated `.html` or `.svg` files and page artifacts to run self-contained apps, dashboards, and diagrams directly inside a state-preserving sandboxed viewer with **Preview** and **Code** modes, interact with inline HTML embeds in the thread, or open `http://localhost:<port>` links in an isolated in-app preview.
 *   **Rich artifacts and native viewers**: Read formatted Markdown, syntax-highlighted code blocks, LaTeX math, carousels, inline PDFs (Jetpack PDF on Android; PDFKit on iOS), inline video playback, and zoomable images—then export via native **Save** or **Share**.
 *   **Inline artifact comments and Quote**: Select passages inside Markdown artifacts to add numbered inline **Comments** (queued into a review or toggled to **Send right away**), or select text in an agent response and tap **Quote** to stage the passage above the composer. (For inline diff line comments, open the synced conversation in the desktop [Antigravity App](/docs/review-changes/?tab=mobile).)
@@ -94,7 +94,7 @@ Both apps deliver the same core agent dashboard, cloud agents, biometric-secured
 | Platform capability | Android (14+) | iOS and iPadOS (26+) |
 | --- | --- | --- |
 | **Appearance** | Material 3 UI with system, light, and dark themes plus Full color, Zenith, and Graphite app-logo finishes | iOS 26 UI with system, light, and dark themes plus Full color, Zenith, and Graphite app-logo finishes |
-| **Large-screen split view** | Hinge-aware two-pane split on unfolded foldables (`600dp+`, such as Pixel Fold) | Two-pane sidebar and conversation or diff inspector on iPad and unfolded iPhone Duo |
+| **Large-screen split view** | Draggable two-pane split on unfolded foldables (hinge-aware, such as Pixel Fold) and Android tablets (`600dp+`) | Two-pane sidebar and conversation or diff inspector on iPad and unfolded iPhone Duo |
 | **Multitasking and shortcuts** | Floating Android Bubbles, **New run** and **Voice run** Quick Settings tiles, and launcher shortcuts | Separate **Needs you** and **Finished runs** push alerts, Universal Links (`/r/`, `/remote/`), and `antigravity://` links |
 | **Security and capture** | Biometric or screen-lock host unlock, App Links, inline notification replies, Share sheet, and **Ask Antigravity** | Face ID, Touch ID (iPhone Duo), or passcode host unlock, redacted lock-screen alerts, and in-app QR scanner |
 | **Media and composer** | Inline PDF and video playback, one-tap **Proceed** on plans, voice dictation, `@` mentions, `/` menu, and **Quote** | Inline PDF and video playback, voice dictation, `@` mentions, `/` menu, and **Quote** |

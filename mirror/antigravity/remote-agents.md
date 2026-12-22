@@ -73,7 +73,7 @@ To create a remote project with attached repositories or files:
 
 #### Start and monitor remote agents on mobile
 
-Use **Antigravity Mobile** on **Android 14+** phones and foldables and **iOS 26+ / iPadOS 26+** to launch Cloud Agent runs, follow live execution and browser frames, preview `localhost` servers in-app, inspect `Review Changes` diffs, and approve actions without opening a laptop.
+Use **Antigravity Mobile** on **Android 14+** phones, foldables, and tablets and **iOS 26+ / iPadOS 26+** to launch Cloud Agent runs, follow live execution and browser frames, preview `localhost` servers in-app, inspect `Review Changes` diffs, and approve actions without opening a laptop.
 
 ![Antigravity Mobile live artifact preview on iPhone alongside Review Changes unified diff on Pixel](/assets/image/docs/mobile-live-run-dec6.jpg)
 
@@ -113,6 +113,7 @@ The first time you run `--remote-agent` on a machine, the CLI creates a default 
 | **Switch projects mid-session** | Run `/projects`, select a project, press Enter, and choose **Switch to project** |
 | **Continue your most recent remote conversation** | `agy --remote-agent -c` |
 | **Search or resume a remote conversation** | Run `/resume` in session to search and switch (warming up the remote environment automatically), or pass `agy --remote-agent --conversation=<conversation_id>` |
+| **Monitor and triage remote conversations** | Run `agy agentview --remote-agent` to open [Agent View](/docs/cli/agent-view#remote-agents-sessions) on your cloud sessions (`v1.6.0+`) |
 | **Reference another remote conversation in a prompt** | Type `@conversation:` in the prompt box to search and attach past remote conversations |
 
 Note
@@ -178,7 +179,7 @@ Store credentials globally (applied across all remote projects) or per project (
 
 ### Antigravity App
 
-Configure global credentials under **Settings** > **Environment** or per-project credentials under **Project Settings** > **Environment** in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com). Click **\+ Add secret** to add a network secret or **\+ Add variable** to add environment variables (with `.env` paste support).
+Configure global credentials under **Settings** > **Environments** or per-project credentials under **Project Settings** > **Environment** in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com). Click **\+ Add secret** to add a network secret or **\+ Add variable** to add environment variables (with `.env` paste support).
 
 ![The Environment settings screen showing Network secrets with an Add secret button and Environment variables with an Add variable button](/assets/image/docs/remote-agents/environment-settings.png)
 
@@ -277,11 +278,11 @@ Available permission presets:
 
 Note
 
-In the Antigravity App’s **Remote** dropdown (**Settings** > **General** > **Permissions**), the sandboxed preset still appears as **Default** until remote dropdown labels finish syncing, and selecting **Request review** there resolves to the same sandboxed preset.
+In the Antigravity App’s **Remote** dropdown (**Settings** > **Permissions**), the sandboxed preset still appears as **Default** until remote dropdown labels finish syncing, and selecting **Request review** there resolves to the same sandboxed preset.
 
 ### Antigravity App
 
-*   **Global remote permissions**: Open **Settings** > **General** > **Permissions** to configure **Remote** permissions separately from **This computer** (on [antigravity.google.com](https://antigravity.google.com), open **Settings** > **Permissions**).
+*   **Global remote permissions**: In the Antigravity App, open **Settings** > **Permissions** to configure **Remote** permissions separately from **This computer**. On [antigravity.google.com](https://antigravity.google.com), open **Settings** > **Permissions** to set the global **Permission preset** for remote conversations.
 *   **Per-conversation presets**: Override the permission preset for an individual remote conversation from the conversation composer without changing your global default.
 
 ![The Permissions section in Antigravity App Settings showing separate This computer and Remote permission presets](/assets/image/docs/remote-agents/app-permissions-remote.png)

@@ -1,8 +1,8 @@
 {
  "slug": "hermes",
  "start": "https://hermesagent.com/docs/getting-started/installation",
- "scraped": "2026-12-16T19:31:02.460Z",
- "pages_key": "3b5b96684d7e775c",
+ "scraped": "2026-12-22T16:48:35.329Z",
+ "pages_key": "0993843e03fa0eb2",
  "tabs": [
   {
    "title": "Hermes Agent",
@@ -1841,8 +1841,82 @@
          "href": "https://hermesagent.com/docs/developer-guide/plugins",
          "children": [
           {
+           "title": "Python SDK guide",
+           "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk-guide"
+          },
+          {
+           "title": "Python plugin SDK reference",
+           "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk",
+           "children": [
+            {
+             "title": "Core plugin API",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/plugin"
+            },
+            {
+             "title": "Commands and RPC",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/commands"
+            },
+            {
+             "title": "Profile services and media",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/services"
+            },
+            {
+             "title": "Model providers and CLI logins",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/models"
+            },
+            {
+             "title": "Context engines",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/context"
+            },
+            {
+             "title": "Memory providers",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/memory"
+            },
+            {
+             "title": "Terminal environments",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/terminal"
+            },
+            {
+             "title": "Hook targets",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/hooks"
+            },
+            {
+             "title": "Hook events and results",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types"
+            },
+            {
+             "title": "Middleware",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/middleware"
+            },
+            {
+             "title": "Gateway platforms",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/platform"
+            },
+            {
+             "title": "Provider interfaces",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/providers"
+            },
+            {
+             "title": "Model provider profile",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/provider-profile"
+            },
+            {
+             "title": "Approvals, prompts and session settings",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/surface"
+            },
+            {
+             "title": "Testing a plugin offline",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/testing"
+            }
+           ]
+          },
+          {
            "title": "Plugin LLM Access",
            "href": "https://hermesagent.com/docs/developer-guide/plugin-llm-access"
+          },
+          {
+           "title": "Skill catalog providers",
+           "href": "https://hermesagent.com/docs/developer-guide/skill-catalog-provider"
           },
           {
            "title": "Observer Hooks",

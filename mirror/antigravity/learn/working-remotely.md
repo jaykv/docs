@@ -16,7 +16,7 @@ Picking an app for your own computer first? See [Choosing a surface](/docs/learn
 *   **[Remote Control](/docs/remote-control):** your files and tools live on your own computer, and you want to check in or approve steps from your phone or another browser.
 *   **[Remote Agents](/docs/remote-agents):** you want Antigravity to run in Google’s cloud using GitHub, Google Drive, or uploaded files so your laptop can stay off.
 
-Both **Remote Control** and **Remote Agents** work in the native **[Antigravity Mobile](/docs/mobile/overview/)** apps (see [mobile eligibility](/docs/mobile/overview/#eligibility)) and in any browser at [antigravity.google.com](https://antigravity.google.com). Use the device switcher to jump between cloud chats and your connected computers, with native push notifications, biometric host unlock, and adaptive foldable and iPad split views on mobile (or add the web dashboard to your home screen).
+Both **Remote Control** and **Remote Agents** work in the native **[Antigravity Mobile](/docs/mobile/overview/)** apps (see [mobile eligibility](/docs/mobile/overview/#eligibility)) and in any browser at [antigravity.google.com](https://antigravity.google.com). Use the device switcher to jump between cloud chats and your connected computers, with native push notifications, biometric host unlock, and adaptive foldable, tablet, and iPad split views on mobile (or add the web dashboard to your home screen).
 
 * * *
 
@@ -56,7 +56,7 @@ See [signing in over SSH](/docs/install?tab=cli#remote-ssh-oauth-flow) and [Voic
 
 ### Antigravity App
 
-Open **Settings** > **Application**, turn on **Enable Remote Control**, and pick your computer at [antigravity.google.com](https://antigravity.google.com). See [Remote Control](/docs/remote-control) for troubleshooting.
+Open **Settings** > **Environments**, turn on **Enable Remote Control**, and pick your computer at [antigravity.google.com](https://antigravity.google.com). See [Remote Control](/docs/remote-control) for troubleshooting.
 
 ### Antigravity CLI
 

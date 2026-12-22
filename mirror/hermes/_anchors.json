@@ -26,21 +26,21 @@
 ]
 ],
 [
-"HermesACPAgent Copy Anchor Link",
+"GatewayACPAgent Copy Anchor Link",
 [
-"hermesacpagent"
+"gatewayacpagent"
 ]
 ],
 [
-"SessionManager Copy Anchor Link",
+"Session listing and replay Copy Anchor Link",
 [
-"sessionmanager"
+"session-listing-and-replay"
 ]
 ],
 [
-"Event bridge Copy Anchor Link",
+"Event projection Copy Anchor Link",
 [
-"event-bridge"
+"event-projection"
 ]
 ],
 [
@@ -92,18 +92,6 @@
 ]
 ],
 [
-"Duplicate same-name tool calls Copy Anchor Link",
-[
-"duplicate-same-name-tool-calls"
-]
-],
-[
-"Approval callback restoration Copy Anchor Link",
-[
-"approval-callback-restoration"
-]
-],
-[
 "Current limitations Copy Anchor Link",
 [
 "current-limitations"
@@ -116,7 +104,7 @@
 ]
 ]
 ],
-"sha256": "c99f01f6b03c96fd785dd404855bcd6588a1d01bdc87a44f2e816d485ca34e8f"
+"sha256": "e264d01aef273c107d2cbddd2524e75c5e4f36d56fbc6373f99c244d05fb20b9"
 },
 "developer-guide/adding-platform-adapters.md": {
 "anchors": [
@@ -397,7 +385,7 @@
 ]
 ]
 ],
-"sha256": "72e891c7fdfb5697240276b9089130bd4966ead2a81d06684db214043388c054"
+"sha256": "c11bf34a205c1bcd9f3ba5ca22a1f776f91eb5c1841c06979c4e0ee0da3a1f07"
 },
 "developer-guide/adding-providers.md": {
 "anchors": [
@@ -802,6 +790,12 @@
 ]
 ],
 [
+"Retry Receipts Copy Anchor Link",
+[
+"retry-receipts"
+]
+],
+[
 "Compression and Persistence Copy Anchor Link",
 [
 "compression-and-persistence"
@@ -838,7 +832,7 @@
 ]
 ]
 ],
-"sha256": "be442bdf61868fda4d2b31546d97ebf08042e159926f1c83dfa53961e0de625b"
+"sha256": "12ae6b115f09c0360a5b448769f374f2e2a553f70b7c9038c5f81a3463b418e9"
 },
 "developer-guide/architecture.md": {
 "anchors": [
@@ -1081,7 +1075,7 @@
 ]
 ]
 ],
-"sha256": "78fdd8f271cff12945e516e516dd058f8c48ee72d53ccf3da5fa562cb9773920"
+"sha256": "b2d43021bc6594a7397e3789731eeaed3cb5d3e18a1b6ea81cc9803bb1141fa9"
 },
 "developer-guide/browser-supervisor.md": {
 "anchors": [
@@ -1223,7 +1217,7 @@
 ]
 ]
 ],
-"sha256": "0c1b60733a7c1445c9b3ae3f851f0f12b6387d606f96f59ed66921607bccbced"
+"sha256": "41c9222b64d92d79150b224cb38b657f0b48ef66e7d0714ae2b8ce88a1afe749"
 },
 "developer-guide/chronos-managed-cron-contract.md": {
 "anchors": [
@@ -1744,7 +1738,7 @@
 ]
 ]
 ],
-"sha256": "5e86cd6d7f1407904b95afd1e81b4274170deedd6936192eda604abe6faa68d4"
+"sha256": "b303e924176797a49c825286b689025d67e9229cd30c567af3844b3d995fc57c"
 },
 "developer-guide/contributing.md": {
 "anchors": [
@@ -2322,7 +2316,7 @@
 ]
 ]
 ],
-"sha256": "9aa5e6e709e1300abbf88d008f5313541736adc752cf5b2787aa75fcda7f8b89"
+"sha256": "11e7743f2c19387b7024830c193ccab79ffde53ad090061e8b5e6aa390ba6ade"
 },
 "developer-guide/desktop-plugin-sdk.md": {
 "anchors": [
@@ -2669,7 +2663,7 @@
 ]
 ]
 ],
-"sha256": "2e792144bcec249fe8dc33045b4721144f5ca52a002437ff26dbccd9c50ffc12"
+"sha256": "8c33cd6d6f5a0bc9cc854ba38a7100f31a0365f09a38fde54b216eda926f266c"
 },
 "developer-guide/desktop-rig.md": {
 "anchors": [
@@ -3791,7 +3785,7 @@
 ]
 ]
 ],
-"sha256": "df32d64a14577f893596dabf099780e5465934be5f29d025feb60f2e15ce046a"
+"sha256": "ec3b11d99dbf8cdafde495c6c7ad0f0e91fa7b76eae204f29829a8f51c1ad750"
 },
 "developer-guide/macos-bundle-updates.md": {
 "anchors": [
@@ -4017,7 +4011,7 @@
 ]
 ]
 ],
-"sha256": "81b7789e674a8c132555a1899454d7edb3380ced4221042eb6fc7ee2238f5616"
+"sha256": "a8b498349a670f4415de30dfd7b068454d4b6f0a28358227363b160d4131b928"
 },
 "developer-guide/micro-compaction.md": {
 "anchors": [
@@ -4207,7 +4201,7 @@
 ]
 ]
 ],
-"sha256": "b5f322a819a2b3d8a245e9ca4f7670f78f09f05e6a15fde720045ba12bfa81b4"
+"sha256": "a7e2c5be14e10fc9de072d744f546f0019902074a6c9ea74268bc45c4e623414"
 },
 "developer-guide/model-provider-plugin.md": {
 "anchors": [
@@ -4392,7 +4386,7 @@
 ]
 ]
 ],
-"sha256": "8da33db41dc1272d62a7a6e36c53d8225efd080e652427e366de15421a68cf4c"
+"sha256": "972b9d5507f8ab15c9a86a89ea9489240bad6f57fd401a18701c615c89848996"
 },
 "developer-guide/multiplexing-gateway.md": {
 "anchors": [
@@ -4606,7 +4600,7 @@
 ]
 ]
 ],
-"sha256": "2d1f9f11192a4726c9d45025b4081a74f59600861bf1a1e01738f5c481220951"
+"sha256": "d34e6084e569f6cd5091e9df04c6c4da49ea2e6e3058ed17973c959a8a3cacbf"
 },
 "developer-guide/plugin-llm-access.md": {
 "anchors": [
@@ -4821,7 +4815,7 @@
 ]
 ]
 ],
-"sha256": "8e808f3790c67e7390a2b790b538e845441a5bf6fee78ce6d98cddbb64a0cb6f"
+"sha256": "fb036183ee5fb133dfd97f1265f9e1cfa67aa22d817fc8e31d7183f9773c8c8c"
 },
 "developer-guide/plugins.md": {
 "anchors": [
@@ -5033,6 +5027,12 @@
 "Bundle skills Copy Anchor Link",
 [
 "bundle-skills"
+]
+],
+[
+"Serve a skill catalog (experimental) Copy Anchor Link",
+[
+"serve-a-skill-catalog-experimental"
 ]
 ],
 [
@@ -5426,7 +5426,7 @@
 ]
 ]
 ],
-"sha256": "33f9369472755d92bcaa136ad9ced13c8265b69f620118e38180ca589b52235c"
+"sha256": "a2744c75f7a9436bdca15d8e3f96d1709dedf364f0c855101f031832e2309087"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -5508,7 +5508,7 @@
 ]
 ]
 ],
-"sha256": "d00df8a5429cef3b8651a1522c28aa0d86822162e8e70b2485edb7af95766744"
+"sha256": "7754f8f0b00539ef5115794565e6d320da0a50c6fda74f682156a871378f87a9"
 },
 "developer-guide/plugins/public-api.md": {
 "anchors": [
@@ -5519,7 +5519,5636 @@
 ]
 ]
 ],
-"sha256": "84f0aeadb0fbfaa2b3aff979565e2ed6935c89317016609ae43070fa477f0a15"
+"sha256": "709c2c043d8a06d8aa205e23960c92213a0b26babe44b56b8a50a59aff84f01d"
+},
+"developer-guide/plugins/sdk-guide.md": {
+"anchors": [
+[
+"Write a Python plugin Copy Anchor Link",
+[
+"write-a-python-plugin"
+]
+],
+[
+"Put one tool in a package Copy Anchor Link",
+[
+"put-one-tool-in-a-package"
+]
+],
+[
+"Prepare and check the package Copy Anchor Link",
+[
+"prepare-and-check-the-package"
+]
+],
+[
+"Add optional capabilities Copy Anchor Link",
+[
+"add-optional-capabilities"
+]
+],
+[
+"Work in the serving profile Copy Anchor Link",
+[
+"work-in-the-serving-profile"
+]
+],
+[
+"Choose the right point to change a call Copy Anchor Link",
+[
+"choose-the-right-point-to-change-a-call"
+]
+],
+[
+"Providers and platforms Copy Anchor Link",
+[
+"providers-and-platforms"
+]
+],
+[
+"Outside the current SDK Copy Anchor Link",
+[
+"outside-the-current-sdk"
+]
+],
+[
+"Ship a model provider with another plugin Copy Anchor Link",
+[
+"ship-a-model-provider-with-another-plugin"
+]
+],
+[
+"Add a CLI subcommand Copy Anchor Link",
+[
+"add-a-cli-subcommand"
+]
+],
+[
+"Use a declared OAuth client Copy Anchor Link",
+[
+"use-a-declared-oauth-client"
+]
+],
+[
+"Bind speech providers to a profile Copy Anchor Link",
+[
+"bind-speech-providers-to-a-profile"
+]
+],
+[
+"Check host policy Copy Anchor Link",
+[
+"check-host-policy"
+]
+],
+[
+"Test a plugin offline Copy Anchor Link",
+[
+"test-a-plugin-offline"
+]
+],
+[
+"Migrate a native plugin Copy Anchor Link",
+[
+"migrate-a-native-plugin"
+]
+]
+],
+"sha256": "8a742243d0020ae98811ca9c24db583ecdeb1e95c74ef1cc4b0293b8c52e52e7"
+},
+"developer-guide/plugins/sdk.md": {
+"anchors": [
+[
+"Core plugin API Copy Anchor Link",
+[
+"core-plugin-api"
+]
+],
+[
+"Commands and RPC Copy Anchor Link",
+[
+"commands-and-rpc"
+]
+],
+[
+"Profile services and media Copy Anchor Link",
+[
+"profile-services-and-media"
+]
+],
+[
+"Model providers and CLI logins Copy Anchor Link",
+[
+"model-providers-and-cli-logins"
+]
+],
+[
+"Context engines Copy Anchor Link",
+[
+"context-engines"
+]
+],
+[
+"Memory providers Copy Anchor Link",
+[
+"memory-providers"
+]
+],
+[
+"Terminal environments Copy Anchor Link",
+[
+"terminal-environments"
+]
+],
+[
+"Hook targets Copy Anchor Link",
+[
+"hook-targets"
+]
+],
+[
+"Hook events and results Copy Anchor Link",
+[
+"hook-events-and-results"
+]
+],
+[
+"Middleware Copy Anchor Link",
+[
+"middleware"
+]
+],
+[
+"Gateway platforms Copy Anchor Link",
+[
+"gateway-platforms"
+]
+],
+[
+"Provider interfaces Copy Anchor Link",
+[
+"provider-interfaces"
+]
+],
+[
+"Model provider profile Copy Anchor Link",
+[
+"model-provider-profile"
+]
+],
+[
+"Approvals, prompts and session settings Copy Anchor Link",
+[
+"approvals-prompts-and-session-settings"
+]
+],
+[
+"Testing a plugin offline Copy Anchor Link",
+[
+"testing-a-plugin-offline"
+]
+]
+],
+"sha256": "acaf60207e080c39059deb60b35a2cecb0180db050023ec47a0e6b56fb3af840"
+},
+"developer-guide/plugins/sdk/commands.md": {
+"anchors": [
+[
+"CliArgument Copy Anchor Link",
+[
+"cli-argument"
+]
+],
+[
+"CliContext Copy Anchor Link",
+[
+"cli-context"
+]
+],
+[
+"CliContext.echo Copy Anchor Link",
+[
+"cli-context-echo"
+]
+],
+[
+"CliContext.wait Copy Anchor Link",
+[
+"cli-context-wait"
+]
+],
+[
+"CliResult Copy Anchor Link",
+[
+"cli-result"
+]
+],
+[
+"CliUI Copy Anchor Link",
+[
+"cli-ui"
+]
+],
+[
+"CliUI.choose Copy Anchor Link",
+[
+"cli-ui-choose"
+]
+],
+[
+"CliUI.checklist Copy Anchor Link",
+[
+"cli-ui-checklist"
+]
+],
+[
+"CliUI.ask Copy Anchor Link",
+[
+"cli-ui-ask"
+]
+],
+[
+"CliUI.confirm Copy Anchor Link",
+[
+"cli-ui-confirm"
+]
+],
+[
+"CliUI.prompt_model Copy Anchor Link",
+[
+"cli-ui-prompt-model"
+]
+],
+[
+"CommandContext Copy Anchor Link",
+[
+"command-context"
+]
+],
+[
+"CommandContext.services Copy Anchor Link",
+[
+"command-context-services"
+]
+],
+[
+"CommandContext.session Copy Anchor Link",
+[
+"command-context-session"
+]
+],
+[
+"CommandContext.ask_choice Copy Anchor Link",
+[
+"command-context-ask-choice"
+]
+],
+[
+"CliValue Copy Anchor Link",
+[
+"cli-value"
+]
+],
+[
+"RpcContext Copy Anchor Link",
+[
+"rpc-context"
+]
+]
+],
+"sha256": "6fc72a2150ce6f0c39cf07419e0d43eefa0694cb2381e82c3081d0b8e2429e0b"
+},
+"developer-guide/plugins/sdk/context.md": {
+"anchors": [
+[
+"MEMORY_CONTEXT_MAX_CHARS Copy Anchor Link",
+[
+"memory-context-max-chars"
+]
+],
+[
+"CompactionEnded Copy Anchor Link",
+[
+"compaction-ended"
+]
+],
+[
+"CompactionProgressText Copy Anchor Link",
+[
+"compaction-progress-text"
+]
+],
+[
+"CompactionStarted Copy Anchor Link",
+[
+"compaction-started"
+]
+],
+[
+"ContextOwner Copy Anchor Link",
+[
+"context-owner"
+]
+],
+[
+"EngineHost Copy Anchor Link",
+[
+"engine-host"
+]
+],
+[
+"EngineHost.owner Copy Anchor Link",
+[
+"engine-host-owner"
+]
+],
+[
+"EngineHost.stock_compressor Copy Anchor Link",
+[
+"engine-host-stock-compressor"
+]
+],
+[
+"MessageView Copy Anchor Link",
+[
+"message-view"
+]
+],
+[
+"OwnerRole Copy Anchor Link",
+[
+"owner-role"
+]
+],
+[
+"SnapshotValue Copy Anchor Link",
+[
+"snapshot-value"
+]
+],
+[
+"TurnSnapshot Copy Anchor Link",
+[
+"turn-snapshot"
+]
+],
+[
+"sanitize_memory_context Copy Anchor Link",
+[
+"sanitize_memory_context"
+]
+]
+],
+"sha256": "b4f156432ffecaf325ddf2649f2d97477011555b1158bdda4591162dc9a3ce63"
+},
+"developer-guide/plugins/sdk/hook-types.md": {
+"anchors": [
+[
+"ModelOutput Copy Anchor Link",
+[
+"model-output"
+]
+],
+[
+"AddContext Copy Anchor Link",
+[
+"add-context"
+]
+],
+[
+"Admitted Copy Anchor Link",
+[
+"admitted"
+]
+],
+[
+"Allow Copy Anchor Link",
+[
+"allow"
+]
+],
+[
+"ApiFailed Copy Anchor Link",
+[
+"api-failed"
+]
+],
+[
+"ApiReceived Copy Anchor Link",
+[
+"api-received"
+]
+],
+[
+"ApiRequestId Copy Anchor Link",
+[
+"api-request-id"
+]
+],
+[
+"ApiSending Copy Anchor Link",
+[
+"api-sending"
+]
+],
+[
+"Approval Copy Anchor Link",
+[
+"approval"
+]
+],
+[
+"ApprovalReported Copy Anchor Link",
+[
+"approval-reported"
+]
+],
+[
+"ApprovalRequested Copy Anchor Link",
+[
+"approval-requested"
+]
+],
+[
+"Arguments Copy Anchor Link",
+[
+"arguments"
+]
+],
+[
+"Attempt Copy Anchor Link",
+[
+"attempt"
+]
+],
+[
+"Aux Copy Anchor Link",
+[
+"aux"
+]
+],
+[
+"AuxFinished Copy Anchor Link",
+[
+"aux-finished"
+]
+],
+[
+"AuxSending Copy Anchor Link",
+[
+"aux-sending"
+]
+],
+[
+"BackgroundReview Copy Anchor Link",
+[
+"background-review"
+]
+],
+[
+"BlockTurn Copy Anchor Link",
+[
+"block-turn"
+]
+],
+[
+"Call Copy Anchor Link",
+[
+"call"
+]
+],
+[
+"Child Copy Anchor Link",
+[
+"child"
+]
+],
+[
+"ChildFinished Copy Anchor Link",
+[
+"child-finished"
+]
+],
+[
+"ChildRequested Copy Anchor Link",
+[
+"child-requested"
+]
+],
+[
+"ClarifyQuestion Copy Anchor Link",
+[
+"clarify-question"
+]
+],
+[
+"Classification Copy Anchor Link",
+[
+"classification"
+]
+],
+[
+"ClassifyFailure Copy Anchor Link",
+[
+"classify-failure"
+]
+],
+[
+"CloseReason Copy Anchor Link",
+[
+"close-reason"
+]
+],
+[
+"CommandSeen Copy Anchor Link",
+[
+"command-seen"
+]
+],
+[
+"Compacted Copy Anchor Link",
+[
+"compacted"
+]
+],
+[
+"ContinueTurn Copy Anchor Link",
+[
+"continue-turn"
+]
+],
+[
+"ConversationId Copy Anchor Link",
+[
+"conversation-id"
+]
+],
+[
+"CuratorFinished Copy Anchor Link",
+[
+"curator-finished"
+]
+],
+[
+"DispatchTick Copy Anchor Link",
+[
+"dispatch-tick"
+]
+],
+[
+"Event Copy Anchor Link",
+[
+"event"
+]
+],
+[
+"FailoverReason Copy Anchor Link",
+[
+"failover-reason"
+]
+],
+[
+"GatewayAction Copy Anchor Link",
+[
+"gateway-action"
+]
+],
+[
+"Handled Copy Anchor Link",
+[
+"handled"
+]
+],
+[
+"Hook Copy Anchor Link",
+[
+"hook"
+]
+],
+[
+"Hook.snapshot Copy Anchor Link",
+[
+"hook-snapshot"
+]
+],
+[
+"Hook.restore Copy Anchor Link",
+[
+"hook-restore"
+]
+],
+[
+"HumanWaitEnded Copy Anchor Link",
+[
+"human-wait-ended"
+]
+],
+[
+"HumanWaitStarted Copy Anchor Link",
+[
+"human-wait-started"
+]
+],
+[
+"Inbound Copy Anchor Link",
+[
+"inbound"
+]
+],
+[
+"InputJson Copy Anchor Link",
+[
+"input-json"
+]
+],
+[
+"InterimMessage Copy Anchor Link",
+[
+"interim-message"
+]
+],
+[
+"InterruptedCleanup Copy Anchor Link",
+[
+"interrupted-cleanup"
+]
+],
+[
+"InvalidResult Copy Anchor Link",
+[
+"invalid-result"
+]
+],
+[
+"Job Copy Anchor Link",
+[
+"job"
+]
+],
+[
+"Json Copy Anchor Link",
+[
+"json"
+]
+],
+[
+"LoopStopped Copy Anchor Link",
+[
+"loop-stopped"
+]
+],
+[
+"MemberId Copy Anchor Link",
+[
+"member-id"
+]
+],
+[
+"ModifyArgs Copy Anchor Link",
+[
+"modify-args"
+]
+],
+[
+"Notice Copy Anchor Link",
+[
+"notice"
+]
+],
+[
+"OutputHook Copy Anchor Link",
+[
+"output-hook"
+]
+],
+[
+"OutputHook.snapshot Copy Anchor Link",
+[
+"output-hook-snapshot"
+]
+],
+[
+"OutputHook.restore Copy Anchor Link",
+[
+"output-hook-restore"
+]
+],
+[
+"PlatformEvent Copy Anchor Link",
+[
+"platform-event"
+]
+],
+[
+"PluginId Copy Anchor Link",
+[
+"plugin-id"
+]
+],
+[
+"Prompt Copy Anchor Link",
+[
+"prompt"
+]
+],
+[
+"PromptOpened Copy Anchor Link",
+[
+"prompt-opened"
+]
+],
+[
+"PromptSettled Copy Anchor Link",
+[
+"prompt-settled"
+]
+],
+[
+"ReplaceOutput Copy Anchor Link",
+[
+"replace-output"
+]
+],
+[
+"ReplaceResult Copy Anchor Link",
+[
+"replace-result"
+]
+],
+[
+"RequestApproval Copy Anchor Link",
+[
+"request-approval"
+]
+],
+[
+"RequestId Copy Anchor Link",
+[
+"request-id"
+]
+],
+[
+"RewriteText Copy Anchor Link",
+[
+"rewrite-text"
+]
+],
+[
+"RoomActivity Copy Anchor Link",
+[
+"room-activity"
+]
+],
+[
+"RoomId Copy Anchor Link",
+[
+"room-id"
+]
+],
+[
+"SenderId Copy Anchor Link",
+[
+"sender-id"
+]
+],
+[
+"SessionClosing Copy Anchor Link",
+[
+"session-closing"
+]
+],
+[
+"SessionId Copy Anchor Link",
+[
+"session-id"
+]
+],
+[
+"SessionKey Copy Anchor Link",
+[
+"session-key"
+]
+],
+[
+"SessionOpened Copy Anchor Link",
+[
+"session-opened"
+]
+],
+[
+"SessionReset Copy Anchor Link",
+[
+"session-reset"
+]
+],
+[
+"SessionStarted Copy Anchor Link",
+[
+"session-started"
+]
+],
+[
+"SessionsDeleted Copy Anchor Link",
+[
+"sessions-deleted"
+]
+],
+[
+"SkillChanged Copy Anchor Link",
+[
+"skill-changed"
+]
+],
+[
+"Skip Copy Anchor Link",
+[
+"skip"
+]
+],
+[
+"SkipSkills Copy Anchor Link",
+[
+"skip-skills"
+]
+],
+[
+"StaleClaim Copy Anchor Link",
+[
+"stale-claim"
+]
+],
+[
+"SteerDrained Copy Anchor Link",
+[
+"steer-drained"
+]
+],
+[
+"Stream Copy Anchor Link",
+[
+"stream"
+]
+],
+[
+"StreamDelta Copy Anchor Link",
+[
+"stream-delta"
+]
+],
+[
+"StreamEnded Copy Anchor Link",
+[
+"stream-ended"
+]
+],
+[
+"StreamStarted Copy Anchor Link",
+[
+"stream-started"
+]
+],
+[
+"SubagentId Copy Anchor Link",
+[
+"subagent-id"
+]
+],
+[
+"TaskBlocked Copy Anchor Link",
+[
+"task-blocked"
+]
+],
+[
+"TaskClaimed Copy Anchor Link",
+[
+"task-claimed"
+]
+],
+[
+"TaskCompleted Copy Anchor Link",
+[
+"task-completed"
+]
+],
+[
+"TaskId Copy Anchor Link",
+[
+"task-id"
+]
+],
+[
+"TaskUpdated Copy Anchor Link",
+[
+"task-updated"
+]
+],
+[
+"TerminalOutput Copy Anchor Link",
+[
+"terminal-output"
+]
+],
+[
+"ThreadId Copy Anchor Link",
+[
+"thread-id"
+]
+],
+[
+"ToolBlock Copy Anchor Link",
+[
+"tool-block"
+]
+],
+[
+"ToolCallId Copy Anchor Link",
+[
+"tool-call-id"
+]
+],
+[
+"ToolDecision Copy Anchor Link",
+[
+"tool-decision"
+]
+],
+[
+"ToolFinished Copy Anchor Link",
+[
+"tool-finished"
+]
+],
+[
+"ToolProposed Copy Anchor Link",
+[
+"tool-proposed"
+]
+],
+[
+"ToolResultReady Copy Anchor Link",
+[
+"tool-result-ready"
+]
+],
+[
+"ToolStarted Copy Anchor Link",
+[
+"tool-started"
+]
+],
+[
+"TracedCall Copy Anchor Link",
+[
+"traced-call"
+]
+],
+[
+"Transcribing Copy Anchor Link",
+[
+"transcribing"
+]
+],
+[
+"TranscriptionOverrides Copy Anchor Link",
+[
+"transcription-overrides"
+]
+],
+[
+"Turn Copy Anchor Link",
+[
+"turn"
+]
+],
+[
+"TurnAction Copy Anchor Link",
+[
+"turn-action"
+]
+],
+[
+"TurnEnded Copy Anchor Link",
+[
+"turn-ended"
+]
+],
+[
+"TurnId Copy Anchor Link",
+[
+"turn-id"
+]
+],
+[
+"TurnInput Copy Anchor Link",
+[
+"turn-input"
+]
+],
+[
+"TurnReply Copy Anchor Link",
+[
+"turn-reply"
+]
+],
+[
+"VerifyStop Copy Anchor Link",
+[
+"verify-stop"
+]
+],
+[
+"Wait Copy Anchor Link",
+[
+"wait"
+]
+],
+[
+"WorkerExited Copy Anchor Link",
+[
+"worker-exited"
+]
+],
+[
+"WorkerSpawned Copy Anchor Link",
+[
+"worker-spawned"
+]
+]
+],
+"sha256": "1bc790bba01c96764811bc9d5b2201b3b5424bdef0b4270651041e03ce920466"
+},
+"developer-guide/plugins/sdk/hooks.md": {
+"anchors": [
+[
+"approval Copy Anchor Link",
+[
+"approval"
+]
+],
+[
+"approval.requested Copy Anchor Link",
+[
+"approval-requested"
+]
+],
+[
+"approval.resolved Copy Anchor Link",
+[
+"approval-resolved"
+]
+],
+[
+"command Copy Anchor Link",
+[
+"command"
+]
+],
+[
+"command.before_dispatch Copy Anchor Link",
+[
+"command-before_dispatch"
+]
+],
+[
+"curator Copy Anchor Link",
+[
+"curator"
+]
+],
+[
+"curator.finished Copy Anchor Link",
+[
+"curator-finished"
+]
+],
+[
+"gateway Copy Anchor Link",
+[
+"gateway"
+]
+],
+[
+"gateway.admitted Copy Anchor Link",
+[
+"gateway-admitted"
+]
+],
+[
+"gateway.before_dispatch Copy Anchor Link",
+[
+"gateway-before_dispatch"
+]
+],
+[
+"gateway.platform_event Copy Anchor Link",
+[
+"gateway-platform_event"
+]
+],
+[
+"gateway.room.member_activity Copy Anchor Link",
+[
+"gateway-room-member_activity"
+]
+],
+[
+"input Copy Anchor Link",
+[
+"input"
+]
+],
+[
+"input.requested Copy Anchor Link",
+[
+"input-requested"
+]
+],
+[
+"input.resolved Copy Anchor Link",
+[
+"input-resolved"
+]
+],
+[
+"kanban Copy Anchor Link",
+[
+"kanban"
+]
+],
+[
+"kanban.dispatch.tick Copy Anchor Link",
+[
+"kanban-dispatch-tick"
+]
+],
+[
+"kanban.task.blocked Copy Anchor Link",
+[
+"kanban-task-blocked"
+]
+],
+[
+"kanban.task.claimed Copy Anchor Link",
+[
+"kanban-task-claimed"
+]
+],
+[
+"kanban.task.completed Copy Anchor Link",
+[
+"kanban-task-completed"
+]
+],
+[
+"kanban.task.updated Copy Anchor Link",
+[
+"kanban-task-updated"
+]
+],
+[
+"kanban.worker.claim_reclaimed Copy Anchor Link",
+[
+"kanban-worker-claim_reclaimed"
+]
+],
+[
+"kanban.worker.exited Copy Anchor Link",
+[
+"kanban-worker-exited"
+]
+],
+[
+"kanban.worker.spawned Copy Anchor Link",
+[
+"kanban-worker-spawned"
+]
+],
+[
+"model Copy Anchor Link",
+[
+"model"
+]
+],
+[
+"model.classify_error Copy Anchor Link",
+[
+"model-classify_error"
+]
+],
+[
+"model.output Copy Anchor Link",
+[
+"model-output"
+]
+],
+[
+"model.auxiliary.finished Copy Anchor Link",
+[
+"model-auxiliary-finished"
+]
+],
+[
+"model.auxiliary.started Copy Anchor Link",
+[
+"model-auxiliary-started"
+]
+],
+[
+"model.request.failed Copy Anchor Link",
+[
+"model-request-failed"
+]
+],
+[
+"model.request.finished Copy Anchor Link",
+[
+"model-request-finished"
+]
+],
+[
+"model.request.started Copy Anchor Link",
+[
+"model-request-started"
+]
+],
+[
+"review Copy Anchor Link",
+[
+"review"
+]
+],
+[
+"review.before_start Copy Anchor Link",
+[
+"review-before_start"
+]
+],
+[
+"session Copy Anchor Link",
+[
+"session"
+]
+],
+[
+"session.close Copy Anchor Link",
+[
+"session-close"
+]
+],
+[
+"session.compacted Copy Anchor Link",
+[
+"session-compacted"
+]
+],
+[
+"session.deleted Copy Anchor Link",
+[
+"session-deleted"
+]
+],
+[
+"session.opened Copy Anchor Link",
+[
+"session-opened"
+]
+],
+[
+"session.reset Copy Anchor Link",
+[
+"session-reset"
+]
+],
+[
+"session.started Copy Anchor Link",
+[
+"session-started"
+]
+],
+[
+"session.prompt.opened Copy Anchor Link",
+[
+"session-prompt-opened"
+]
+],
+[
+"session.prompt.settled Copy Anchor Link",
+[
+"session-prompt-settled"
+]
+],
+[
+"skill Copy Anchor Link",
+[
+"skill"
+]
+],
+[
+"skill.lifecycle Copy Anchor Link",
+[
+"skill-lifecycle"
+]
+],
+[
+"stream Copy Anchor Link",
+[
+"stream"
+]
+],
+[
+"stream.delta Copy Anchor Link",
+[
+"stream-delta"
+]
+],
+[
+"stream.ended Copy Anchor Link",
+[
+"stream-ended"
+]
+],
+[
+"stream.started Copy Anchor Link",
+[
+"stream-started"
+]
+],
+[
+"subagent Copy Anchor Link",
+[
+"subagent"
+]
+],
+[
+"subagent.started Copy Anchor Link",
+[
+"subagent-started"
+]
+],
+[
+"subagent.stopped Copy Anchor Link",
+[
+"subagent-stopped"
+]
+],
+[
+"tool Copy Anchor Link",
+[
+"tool"
+]
+],
+[
+"tool.observe_call Copy Anchor Link",
+[
+"tool-observe_call"
+]
+],
+[
+"tool.before_call Copy Anchor Link",
+[
+"tool-before_call"
+]
+],
+[
+"tool.edit_args Copy Anchor Link",
+[
+"tool-edit_args"
+]
+],
+[
+"tool.finished Copy Anchor Link",
+[
+"tool-finished"
+]
+],
+[
+"tool.started Copy Anchor Link",
+[
+"tool-started"
+]
+],
+[
+"tool.transform_result Copy Anchor Link",
+[
+"tool-transform_result"
+]
+],
+[
+"transcription Copy Anchor Link",
+[
+"transcription"
+]
+],
+[
+"transcription.before_start Copy Anchor Link",
+[
+"transcription-before_start"
+]
+],
+[
+"turn Copy Anchor Link",
+[
+"turn"
+]
+],
+[
+"turn.before_start Copy Anchor Link",
+[
+"turn-before_start"
+]
+],
+[
+"turn.before_verify Copy Anchor Link",
+[
+"turn-before_verify"
+]
+],
+[
+"turn.end Copy Anchor Link",
+[
+"turn-end"
+]
+],
+[
+"turn.interim_message Copy Anchor Link",
+[
+"turn-interim_message"
+]
+],
+[
+"turn.interrupted Copy Anchor Link",
+[
+"turn-interrupted"
+]
+],
+[
+"turn.reply_ready Copy Anchor Link",
+[
+"turn-reply_ready"
+]
+],
+[
+"turn.steer_drained Copy Anchor Link",
+[
+"turn-steer_drained"
+]
+],
+[
+"terminal Copy Anchor Link",
+[
+"terminal"
+]
+],
+[
+"terminal.transform_output Copy Anchor Link",
+[
+"terminal-transform_output"
+]
+]
+],
+"sha256": "f5ea596165d919e08a8928f044faa586ee3de9c62186466f2d8cd9fae56ae80a"
+},
+"developer-guide/plugins/sdk/memory.md": {
+"anchors": [
+[
+"MemoryMessage Copy Anchor Link",
+[
+"memory-message"
+]
+],
+[
+"MemoryStore Copy Anchor Link",
+[
+"memory-store"
+]
+],
+[
+"MemoryStore.recent Copy Anchor Link",
+[
+"memory-store-recent"
+]
+],
+[
+"RecallStatus Copy Anchor Link",
+[
+"recall-status"
+]
+],
+[
+"is_trivial_prompt Copy Anchor Link",
+[
+"is_trivial_prompt"
+]
+],
+[
+"spawn_context_thread Copy Anchor Link",
+[
+"spawn_context_thread"
+]
+]
+],
+"sha256": "37d1872286c8835e94c0ec1a48e6ce653c9064e554c789bf185775c10f22bb1f"
+},
+"developer-guide/plugins/sdk/middleware.md": {
+"anchors": [
+[
+"BlockRequest Copy Anchor Link",
+[
+"block-request"
+]
+],
+[
+"DownstreamFailed Copy Anchor Link",
+[
+"downstream-failed"
+]
+],
+[
+"Effort Copy Anchor Link",
+[
+"effort"
+]
+],
+[
+"EffortCarrier Copy Anchor Link",
+[
+"effort-carrier"
+]
+],
+[
+"EffortEdit Copy Anchor Link",
+[
+"effort-edit"
+]
+],
+[
+"Forward Copy Anchor Link",
+[
+"forward"
+]
+],
+[
+"Middleware Copy Anchor Link",
+[
+"middleware"
+]
+],
+[
+"MiddlewareContext Copy Anchor Link",
+[
+"middleware-context"
+]
+],
+[
+"ModelExecution Copy Anchor Link",
+[
+"model-execution"
+]
+],
+[
+"ModelRequest Copy Anchor Link",
+[
+"model-request"
+]
+],
+[
+"Next Copy Anchor Link",
+[
+"next"
+]
+],
+[
+"Next. call Copy Anchor Link",
+[
+"next-call"
+]
+],
+[
+"ReplaceArgs Copy Anchor Link",
+[
+"replace-args"
+]
+],
+[
+"ReplaceRequest Copy Anchor Link",
+[
+"replace-request"
+]
+],
+[
+"Return Copy Anchor Link",
+[
+"return"
+]
+],
+[
+"ToolExecution Copy Anchor Link",
+[
+"tool-execution"
+]
+],
+[
+"ToolRequest Copy Anchor Link",
+[
+"tool-request"
+]
+],
+[
+"Unavailable Copy Anchor Link",
+[
+"unavailable"
+]
+],
+[
+"llm_execution Copy Anchor Link",
+[
+"llm_execution"
+]
+],
+[
+"llm_request Copy Anchor Link",
+[
+"llm_request"
+]
+],
+[
+"tool_execution Copy Anchor Link",
+[
+"tool_execution"
+]
+],
+[
+"tool_request Copy Anchor Link",
+[
+"tool_request"
+]
+]
+],
+"sha256": "3090337452a7cee0b47bbe7889aa7ffaa776c5e3e45e787114577482a4934c08"
+},
+"developer-guide/plugins/sdk/models.md": {
+"anchors": [
+[
+"AccountUsage Copy Anchor Link",
+[
+"account-usage"
+]
+],
+[
+"AcpOptions Copy Anchor Link",
+[
+"acp-options"
+]
+],
+[
+"ApiEndpoint Copy Anchor Link",
+[
+"api-endpoint"
+]
+],
+[
+"AsyncCompletions Copy Anchor Link",
+[
+"async-completions"
+]
+],
+[
+"AsyncCompletions.create Copy Anchor Link",
+[
+"async-completions-create"
+]
+],
+[
+"AsyncCompletions.acreate Copy Anchor Link",
+[
+"async-completions-acreate"
+]
+],
+[
+"CallUsage Copy Anchor Link",
+[
+"call-usage"
+]
+],
+[
+"ClientFactory Copy Anchor Link",
+[
+"client-factory"
+]
+],
+[
+"ClientFactory. call Copy Anchor Link",
+[
+"client-factory-call"
+]
+],
+[
+"ClientOptions Copy Anchor Link",
+[
+"client-options"
+]
+],
+[
+"Completions Copy Anchor Link",
+[
+"completions"
+]
+],
+[
+"Completions.create Copy Anchor Link",
+[
+"completions-create"
+]
+],
+[
+"ExternalLogin Copy Anchor Link",
+[
+"external-login"
+]
+],
+[
+"ExternalLogins Copy Anchor Link",
+[
+"external-logins"
+]
+],
+[
+"ExternalLogins.logins Copy Anchor Link",
+[
+"external-logins-logins"
+]
+],
+[
+"ExternalLogins.find Copy Anchor Link",
+[
+"external-logins-find"
+]
+],
+[
+"ExternalLogins.add Copy Anchor Link",
+[
+"external-logins-add"
+]
+],
+[
+"ExternalLogins.sign_out Copy Anchor Link",
+[
+"external-logins-sign-out"
+]
+],
+[
+"ExternalLogins.reinstate Copy Anchor Link",
+[
+"external-logins-reinstate"
+]
+],
+[
+"ExternalLogins.record_login_dir Copy Anchor Link",
+[
+"external-logins-record-login-dir"
+]
+],
+[
+"ExternalProcess Copy Anchor Link",
+[
+"external-process"
+]
+],
+[
+"LoginState Copy Anchor Link",
+[
+"login-state"
+]
+],
+[
+"ModelFacts Copy Anchor Link",
+[
+"model-facts"
+]
+],
+[
+"ModelFacts.providers Copy Anchor Link",
+[
+"model-facts-providers"
+]
+],
+[
+"ModelFacts.models Copy Anchor Link",
+[
+"model-facts-models"
+]
+],
+[
+"ModelFacts.efforts Copy Anchor Link",
+[
+"model-facts-efforts"
+]
+],
+[
+"ModelFacts.known Copy Anchor Link",
+[
+"model-facts-known"
+]
+],
+[
+"ModelFacts.route Copy Anchor Link",
+[
+"model-facts-route"
+]
+],
+[
+"ModelFacts.account_usage Copy Anchor Link",
+[
+"model-facts-account-usage"
+]
+],
+[
+"ModelRoute Copy Anchor Link",
+[
+"model-route"
+]
+],
+[
+"ProcessClient Copy Anchor Link",
+[
+"process-client"
+]
+],
+[
+"ProcessClient.chat Copy Anchor Link",
+[
+"process-client-chat"
+]
+],
+[
+"ProcessClient.close Copy Anchor Link",
+[
+"process-client-close"
+]
+],
+[
+"ProviderRow Copy Anchor Link",
+[
+"provider-row"
+]
+],
+[
+"RequestContext Copy Anchor Link",
+[
+"request-context"
+]
+],
+[
+"UsageCost Copy Anchor Link",
+[
+"usage-cost"
+]
+],
+[
+"UsageWindow Copy Anchor Link",
+[
+"usage-window"
+]
+]
+],
+"sha256": "1f86d32cd46846f7b278483869c8b108ab521d6020b250c63dbcdef6b58810d1"
+},
+"developer-guide/plugins/sdk/platform.md": {
+"anchors": [
+[
+"ApprovalCard Copy Anchor Link",
+[
+"approval-card"
+]
+],
+[
+"Attachment Copy Anchor Link",
+[
+"attachment"
+]
+],
+[
+"ButtonHandler Copy Anchor Link",
+[
+"button-handler"
+]
+],
+[
+"ButtonPress Copy Anchor Link",
+[
+"button-press"
+]
+],
+[
+"CardAdapter Copy Anchor Link",
+[
+"card-adapter"
+]
+],
+[
+"CardAdapter.connect Copy Anchor Link",
+[
+"card-adapter-connect"
+]
+],
+[
+"CardAdapter.disconnect Copy Anchor Link",
+[
+"card-adapter-disconnect"
+]
+],
+[
+"CardAdapter.send Copy Anchor Link",
+[
+"card-adapter-send"
+]
+],
+[
+"CardAdapter.send_image Copy Anchor Link",
+[
+"card-adapter-send-image"
+]
+],
+[
+"CardAdapter.send_animation Copy Anchor Link",
+[
+"card-adapter-send-animation"
+]
+],
+[
+"CardAdapter.send_voice Copy Anchor Link",
+[
+"card-adapter-send-voice"
+]
+],
+[
+"CardAdapter.send_video Copy Anchor Link",
+[
+"card-adapter-send-video"
+]
+],
+[
+"CardAdapter.send_document Copy Anchor Link",
+[
+"card-adapter-send-document"
+]
+],
+[
+"CardAdapter.send_image_file Copy Anchor Link",
+[
+"card-adapter-send-image-file"
+]
+],
+[
+"CardAdapter.get_chat_info Copy Anchor Link",
+[
+"card-adapter-get-chat-info"
+]
+],
+[
+"CardAdapter.receive Copy Anchor Link",
+[
+"card-adapter-receive"
+]
+],
+[
+"CardAdapter.send_clarify Copy Anchor Link",
+[
+"card-adapter-send-clarify"
+]
+],
+[
+"ChatInfo Copy Anchor Link",
+[
+"chat-info"
+]
+],
+[
+"ClarifyCard Copy Anchor Link",
+[
+"clarify-card"
+]
+],
+[
+"Dispatch Copy Anchor Link",
+[
+"dispatch"
+]
+],
+[
+"HttpMethod Copy Anchor Link",
+[
+"http-method"
+]
+],
+[
+"Inbound Copy Anchor Link",
+[
+"inbound"
+]
+],
+[
+"Media Copy Anchor Link",
+[
+"media"
+]
+],
+[
+"Outbound Copy Anchor Link",
+[
+"outbound"
+]
+],
+[
+"Platform Copy Anchor Link",
+[
+"platform"
+]
+],
+[
+"PlatformAdapter Copy Anchor Link",
+[
+"platform-adapter"
+]
+],
+[
+"PlatformAdapter.connect Copy Anchor Link",
+[
+"platform-adapter-connect"
+]
+],
+[
+"PlatformAdapter.disconnect Copy Anchor Link",
+[
+"platform-adapter-disconnect"
+]
+],
+[
+"PlatformAdapter.send Copy Anchor Link",
+[
+"platform-adapter-send"
+]
+],
+[
+"PlatformAdapter.get_chat_info Copy Anchor Link",
+[
+"platform-adapter-get-chat-info"
+]
+],
+[
+"PluginAdapter Copy Anchor Link",
+[
+"plugin-adapter"
+]
+],
+[
+"PluginAdapter.connect Copy Anchor Link",
+[
+"plugin-adapter-connect"
+]
+],
+[
+"PluginAdapter.disconnect Copy Anchor Link",
+[
+"plugin-adapter-disconnect"
+]
+],
+[
+"PluginAdapter.receive Copy Anchor Link",
+[
+"plugin-adapter-receive"
+]
+],
+[
+"PluginAdapter.get_chat_info Copy Anchor Link",
+[
+"plugin-adapter-get-chat-info"
+]
+],
+[
+"PluginAdapter.send Copy Anchor Link",
+[
+"plugin-adapter-send"
+]
+],
+[
+"PluginAdapter.send_image Copy Anchor Link",
+[
+"plugin-adapter-send-image"
+]
+],
+[
+"PluginAdapter.send_animation Copy Anchor Link",
+[
+"plugin-adapter-send-animation"
+]
+],
+[
+"PluginAdapter.send_document Copy Anchor Link",
+[
+"plugin-adapter-send-document"
+]
+],
+[
+"PluginAdapter.send_image_file Copy Anchor Link",
+[
+"plugin-adapter-send-image-file"
+]
+],
+[
+"PluginAdapter.send_video Copy Anchor Link",
+[
+"plugin-adapter-send-video"
+]
+],
+[
+"PluginAdapter.send_voice Copy Anchor Link",
+[
+"plugin-adapter-send-voice"
+]
+],
+[
+"Receipt Copy Anchor Link",
+[
+"receipt"
+]
+],
+[
+"ReportFailure Copy Anchor Link",
+[
+"report-failure"
+]
+],
+[
+"ReportFailure. call Copy Anchor Link",
+[
+"report-failure-call"
+]
+],
+[
+"RouteHandler Copy Anchor Link",
+[
+"route-handler"
+]
+],
+[
+"RouteRequest Copy Anchor Link",
+[
+"route-request"
+]
+],
+[
+"RouteResponse Copy Anchor Link",
+[
+"route-response"
+]
+],
+[
+"VoiceTransport Copy Anchor Link",
+[
+"voice-transport"
+]
+],
+[
+"VoiceTransport.connect Copy Anchor Link",
+[
+"voice-transport-connect"
+]
+],
+[
+"VoiceTransport.disconnect Copy Anchor Link",
+[
+"voice-transport-disconnect"
+]
+],
+[
+"VoiceTransport.send Copy Anchor Link",
+[
+"voice-transport-send"
+]
+],
+[
+"VoiceTransport.get_chat_info Copy Anchor Link",
+[
+"voice-transport-get-chat-info"
+]
+],
+[
+"VoiceTransport.begin_voice Copy Anchor Link",
+[
+"voice-transport-begin-voice"
+]
+],
+[
+"VoiceTransport.write_voice Copy Anchor Link",
+[
+"voice-transport-write-voice"
+]
+],
+[
+"VoiceTransport.end_voice Copy Anchor Link",
+[
+"voice-transport-end-voice"
+]
+],
+[
+"button_data Copy Anchor Link",
+[
+"button_data"
+]
+]
+],
+"sha256": "2e42f8efd714966a566b64b4dbf52cae9a828adcb1b554e2793dc36142f0bb94"
+},
+"developer-guide/plugins/sdk/plugin.md": {
+"anchors": [
+[
+"API_VERSION Copy Anchor Link",
+[
+"api-version"
+]
+],
+[
+"HookContext Copy Anchor Link",
+[
+"hook-context"
+]
+],
+[
+"HookContext.services Copy Anchor Link",
+[
+"hook-context-services"
+]
+],
+[
+"HookContext.session Copy Anchor Link",
+[
+"hook-context-session"
+]
+],
+[
+"Plugin Copy Anchor Link",
+[
+"plugin"
+]
+],
+[
+"Plugin.include Copy Anchor Link",
+[
+"plugin-include"
+]
+],
+[
+"Plugin.provider Copy Anchor Link",
+[
+"plugin-provider"
+]
+],
+[
+"Plugin.providers Copy Anchor Link",
+[
+"plugin-providers"
+]
+],
+[
+"Plugin.provider_factories Copy Anchor Link",
+[
+"plugin-provider-factories"
+]
+],
+[
+"Plugin.model_provider Copy Anchor Link",
+[
+"plugin-model-provider"
+]
+],
+[
+"Plugin.model_factories Copy Anchor Link",
+[
+"plugin-model-factories"
+]
+],
+[
+"Plugin.speech Copy Anchor Link",
+[
+"plugin-speech"
+]
+],
+[
+"Plugin.speech_factories Copy Anchor Link",
+[
+"plugin-speech-factories"
+]
+],
+[
+"Plugin.memory Copy Anchor Link",
+[
+"plugin-memory"
+]
+],
+[
+"Plugin.memory_factory Copy Anchor Link",
+[
+"plugin-memory-factory"
+]
+],
+[
+"Plugin.extensions Copy Anchor Link",
+[
+"plugin-extensions"
+]
+],
+[
+"Plugin.command Copy Anchor Link",
+[
+"plugin-command"
+]
+],
+[
+"Plugin.cli_command Copy Anchor Link",
+[
+"plugin-cli-command"
+]
+],
+[
+"Plugin.rpc Copy Anchor Link",
+[
+"plugin-rpc"
+]
+],
+[
+"Plugin.auxiliary_task Copy Anchor Link",
+[
+"plugin-auxiliary-task"
+]
+],
+[
+"Plugin.skill Copy Anchor Link",
+[
+"plugin-skill"
+]
+],
+[
+"Plugin.blueprint Copy Anchor Link",
+[
+"plugin-blueprint"
+]
+],
+[
+"Plugin.blueprints Copy Anchor Link",
+[
+"plugin-blueprints"
+]
+],
+[
+"Plugin.locale_dir Copy Anchor Link",
+[
+"plugin-locale-dir"
+]
+],
+[
+"Plugin.idle_task Copy Anchor Link",
+[
+"plugin-idle-task"
+]
+],
+[
+"Plugin.platform Copy Anchor Link",
+[
+"plugin-platform"
+]
+],
+[
+"Plugin.platforms Copy Anchor Link",
+[
+"plugin-platforms"
+]
+],
+[
+"Plugin.button Copy Anchor Link",
+[
+"plugin-button"
+]
+],
+[
+"Plugin.http_route Copy Anchor Link",
+[
+"plugin-http-route"
+]
+],
+[
+"Plugin.endpoints Copy Anchor Link",
+[
+"plugin-endpoints"
+]
+],
+[
+"Plugin.surfaces Copy Anchor Link",
+[
+"plugin-surfaces"
+]
+],
+[
+"Plugin.approval_transport Copy Anchor Link",
+[
+"plugin-approval-transport"
+]
+],
+[
+"Plugin.system_prompt_section Copy Anchor Link",
+[
+"plugin-system-prompt-section"
+]
+],
+[
+"Plugin.redaction_patterns Copy Anchor Link",
+[
+"plugin-redaction-patterns"
+]
+],
+[
+"Plugin.session_env Copy Anchor Link",
+[
+"plugin-session-env"
+]
+],
+[
+"Plugin.setup Copy Anchor Link",
+[
+"plugin-setup"
+]
+],
+[
+"Plugin.initializer Copy Anchor Link",
+[
+"plugin-initializer"
+]
+],
+[
+"Plugin.tools Copy Anchor Link",
+[
+"plugin-tools"
+]
+],
+[
+"Plugin.subscriptions Copy Anchor Link",
+[
+"plugin-subscriptions"
+]
+],
+[
+"Plugin.tool Copy Anchor Link",
+[
+"plugin-tool"
+]
+],
+[
+"Plugin.on Copy Anchor Link",
+[
+"plugin-on"
+]
+],
+[
+"Plugin.wrappers Copy Anchor Link",
+[
+"plugin-wrappers"
+]
+],
+[
+"Plugin.middleware Copy Anchor Link",
+[
+"plugin-middleware"
+]
+],
+[
+"Plugin.owns Copy Anchor Link",
+[
+"plugin-owns"
+]
+],
+[
+"Plugin.declarations Copy Anchor Link",
+[
+"plugin-declarations"
+]
+],
+[
+"ToolCall Copy Anchor Link",
+[
+"tool-call"
+]
+],
+[
+"ToolCall.services Copy Anchor Link",
+[
+"tool-call-services"
+]
+],
+[
+"ToolCall.session Copy Anchor Link",
+[
+"tool-call-session"
+]
+],
+[
+"ToolCall.interrupted Copy Anchor Link",
+[
+"tool-call-interrupted"
+]
+],
+[
+"ToolError Copy Anchor Link",
+[
+"tool-error"
+]
+],
+[
+"ToolParams Copy Anchor Link",
+[
+"tool-params"
+]
+],
+[
+"Types in plugin signatures Copy Anchor Link",
+[
+"types-in-plugin-signatures"
+]
+]
+],
+"sha256": "32317e5cb7510e1dcc766401549202c5db6e6d35800dc42c3e858f224d273622"
+},
+"developer-guide/plugins/sdk/provider-profile.md": {
+"anchors": [
+[
+"ProviderProfile Copy Anchor Link",
+[
+"provider-profile"
+]
+],
+[
+"ProviderProfile.supports_callable_usage_key Copy Anchor Link",
+[
+"provider-profile-supports-callable-usage-key"
+]
+],
+[
+"ProviderProfile.fetch_account_usage Copy Anchor Link",
+[
+"provider-profile-fetch-account-usage"
+]
+],
+[
+"ProviderProfile.account_usage_policy Copy Anchor Link",
+[
+"provider-profile-account-usage-policy"
+]
+],
+[
+"ProviderProfile.resolve_aux_model Copy Anchor Link",
+[
+"provider-profile-resolve-aux-model"
+]
+],
+[
+"ProviderProfile.get_hostname Copy Anchor Link",
+[
+"provider-profile-get-hostname"
+]
+],
+[
+"ProviderProfile.prepare_messages Copy Anchor Link",
+[
+"provider-profile-prepare-messages"
+]
+],
+[
+"ProviderProfile.build_extra_body Copy Anchor Link",
+[
+"provider-profile-build-extra-body"
+]
+],
+[
+"ProviderProfile.default_reasoning_config Copy Anchor Link",
+[
+"provider-profile-default-reasoning-config"
+]
+],
+[
+"ProviderProfile.build_api_kwargs_extras Copy Anchor Link",
+[
+"provider-profile-build-api-kwargs-extras"
+]
+],
+[
+"ProviderProfile.build_client_kwargs_extras Copy Anchor Link",
+[
+"provider-profile-build-client-kwargs-extras"
+]
+],
+[
+"ProviderProfile.default_vision_model Copy Anchor Link",
+[
+"provider-profile-default-vision-model"
+]
+],
+[
+"ProviderProfile.get_model_context_length Copy Anchor Link",
+[
+"provider-profile-get-model-context-length"
+]
+],
+[
+"ProviderProfile.get_usage_cost Copy Anchor Link",
+[
+"provider-profile-get-usage-cost"
+]
+],
+[
+"ProviderProfile.get_max_tokens Copy Anchor Link",
+[
+"provider-profile-get-max-tokens"
+]
+],
+[
+"ProviderProfile.supported_reasoning_efforts Copy Anchor Link",
+[
+"provider-profile-supported-reasoning-efforts"
+]
+],
+[
+"ProviderProfile.api_mode_for_model Copy Anchor Link",
+[
+"provider-profile-api-mode-for-model"
+]
+],
+[
+"ProviderProfile.client_headers Copy Anchor Link",
+[
+"provider-profile-client-headers"
+]
+],
+[
+"ProviderProfile.request_headers Copy Anchor Link",
+[
+"provider-profile-request-headers"
+]
+],
+[
+"ProviderProfile.max_tokens_param Copy Anchor Link",
+[
+"provider-profile-max-tokens-param"
+]
+],
+[
+"ProviderProfile.listed Copy Anchor Link",
+[
+"provider-profile-listed"
+]
+],
+[
+"ProviderProfile.create_client Copy Anchor Link",
+[
+"provider-profile-create-client"
+]
+],
+[
+"ProviderProfile.setup_status Copy Anchor Link",
+[
+"provider-profile-setup-status"
+]
+],
+[
+"ProviderProfile.discover_models Copy Anchor Link",
+[
+"provider-profile-discover-models"
+]
+],
+[
+"ProviderProfile.fetch_models Copy Anchor Link",
+[
+"provider-profile-fetch-models"
+]
+],
+[
+"ProviderProfile.live_context_length Copy Anchor Link",
+[
+"provider-profile-live-context-length"
+]
+],
+[
+"ProviderProfile.normalize_model_id Copy Anchor Link",
+[
+"provider-profile-normalize-model-id"
+]
+],
+[
+"ProviderProfile.resolve_api_key_secret Copy Anchor Link",
+[
+"provider-profile-resolve-api-key-secret"
+]
+],
+[
+"ProviderProfile.runtime_base_url Copy Anchor Link",
+[
+"provider-profile-runtime-base-url"
+]
+],
+[
+"ProviderProfile.prepare_pool_entry Copy Anchor Link",
+[
+"provider-profile-prepare-pool-entry"
+]
+],
+[
+"ProviderProfile.seed_pool_credentials Copy Anchor Link",
+[
+"provider-profile-seed-pool-credentials"
+]
+],
+[
+"ProviderProfile.remove_credential_source Copy Anchor Link",
+[
+"provider-profile-remove-credential-source"
+]
+],
+[
+"ProviderProfile.refresh_runtime_credentials Copy Anchor Link",
+[
+"provider-profile-refresh-runtime-credentials"
+]
+],
+[
+"ProviderProfile.is_stale_credential_error Copy Anchor Link",
+[
+"provider-profile-is-stale-credential-error"
+]
+],
+[
+"ProviderProfile.credential_refresh_notice Copy Anchor Link",
+[
+"provider-profile-credential-refresh-notice"
+]
+],
+[
+"ProviderProfile.request_rejection_hint Copy Anchor Link",
+[
+"provider-profile-request-rejection-hint"
+]
+],
+[
+"ProviderProfile.external_auth_evidence Copy Anchor Link",
+[
+"provider-profile-external-auth-evidence"
+]
+],
+[
+"ProviderProfile.missing_credentials_hint Copy Anchor Link",
+[
+"provider-profile-missing-credentials-hint"
+]
+],
+[
+"ProviderProfile.missing_command_hint Copy Anchor Link",
+[
+"provider-profile-missing-command-hint"
+]
+],
+[
+"ProviderProfile.login_env Copy Anchor Link",
+[
+"provider-profile-login-env"
+]
+],
+[
+"ProviderProfile.reasoning_payload Copy Anchor Link",
+[
+"provider-profile-reasoning-payload"
+]
+],
+[
+"ProviderProfile.replay_message_carriers Copy Anchor Link",
+[
+"provider-profile-replay-message-carriers"
+]
+],
+[
+"ProviderProfile.replays_function_thought_signature Copy Anchor Link",
+[
+"provider-profile-replays-function-thought-signature"
+]
+],
+[
+"ProviderProfile.probe_models Copy Anchor Link",
+[
+"provider-profile-probe-models"
+]
+],
+[
+"ProviderProfile.invalidate_catalog_cache Copy Anchor Link",
+[
+"provider-profile-invalidate-catalog-cache"
+]
+],
+[
+"ProviderProfile.implicit_max_output_tokens Copy Anchor Link",
+[
+"provider-profile-implicit-max-output-tokens"
+]
+],
+[
+"ProviderProfile.validate_setup_api_key Copy Anchor Link",
+[
+"provider-profile-validate-setup-api-key"
+]
+]
+],
+"sha256": "248b44e2c39e6c681a9b53f5cce0500999d626615007b80deba29b5e4993b432"
+},
+"developer-guide/plugins/sdk/providers.md": {
+"anchors": [
+[
+"ContextEngine Copy Anchor Link",
+[
+"context-engine"
+]
+],
+[
+"ContextEngine.name Copy Anchor Link",
+[
+"context-engine-name"
+]
+],
+[
+"ContextEngine.update_from_response Copy Anchor Link",
+[
+"context-engine-update-from-response"
+]
+],
+[
+"ContextEngine.should_compress Copy Anchor Link",
+[
+"context-engine-should-compress"
+]
+],
+[
+"ContextEngine.should_compress_info Copy Anchor Link",
+[
+"context-engine-should-compress-info"
+]
+],
+[
+"ContextEngine.compress Copy Anchor Link",
+[
+"context-engine-compress"
+]
+],
+[
+"ContextEngine.prune_tool_results_only Copy Anchor Link",
+[
+"context-engine-prune-tool-results-only"
+]
+],
+[
+"ContextEngine.select_context Copy Anchor Link",
+[
+"context-engine-select-context"
+]
+],
+[
+"ContextEngine.on_turn_complete Copy Anchor Link",
+[
+"context-engine-on-turn-complete"
+]
+],
+[
+"ContextEngine.should_compress_preflight Copy Anchor Link",
+[
+"context-engine-should-compress-preflight"
+]
+],
+[
+"ContextEngine.should_defer_preflight_to_real_usage Copy Anchor Link",
+[
+"context-engine-should-defer-preflight-to-real-usage"
+]
+],
+[
+"ContextEngine.get_automatic_compaction_status_message Copy Anchor Link",
+[
+"context-engine-get-automatic-compaction-status-message"
+]
+],
+[
+"ContextEngine.has_content_to_compress Copy Anchor Link",
+[
+"context-engine-has-content-to-compress"
+]
+],
+[
+"ContextEngine.bind_host Copy Anchor Link",
+[
+"context-engine-bind-host"
+]
+],
+[
+"ContextEngine.on_turn_snapshot Copy Anchor Link",
+[
+"context-engine-on-turn-snapshot"
+]
+],
+[
+"ContextEngine.on_compaction_started Copy Anchor Link",
+[
+"context-engine-on-compaction-started"
+]
+],
+[
+"ContextEngine.on_compaction_ended Copy Anchor Link",
+[
+"context-engine-on-compaction-ended"
+]
+],
+[
+"ContextEngine.on_session_start Copy Anchor Link",
+[
+"context-engine-on-session-start"
+]
+],
+[
+"ContextEngine.on_session_end Copy Anchor Link",
+[
+"context-engine-on-session-end"
+]
+],
+[
+"ContextEngine.on_session_reset Copy Anchor Link",
+[
+"context-engine-on-session-reset"
+]
+],
+[
+"ContextEngine.get_tool_schemas Copy Anchor Link",
+[
+"context-engine-get-tool-schemas"
+]
+],
+[
+"ContextEngine.handle_tool_call Copy Anchor Link",
+[
+"context-engine-handle-tool-call"
+]
+],
+[
+"ContextEngine.get_status Copy Anchor Link",
+[
+"context-engine-get-status"
+]
+],
+[
+"ContextEngine.clone_for_agent Copy Anchor Link",
+[
+"context-engine-clone-for-agent"
+]
+],
+[
+"ContextEngine.update_model Copy Anchor Link",
+[
+"context-engine-update-model"
+]
+],
+[
+"MemoryProvider Copy Anchor Link",
+[
+"memory-provider"
+]
+],
+[
+"MemoryProvider.name Copy Anchor Link",
+[
+"memory-provider-name"
+]
+],
+[
+"MemoryProvider.is_available Copy Anchor Link",
+[
+"memory-provider-is-available"
+]
+],
+[
+"MemoryProvider.initialize Copy Anchor Link",
+[
+"memory-provider-initialize"
+]
+],
+[
+"MemoryProvider.bind_store Copy Anchor Link",
+[
+"memory-provider-bind-store"
+]
+],
+[
+"MemoryProvider.unavailable_reason Copy Anchor Link",
+[
+"memory-provider-unavailable-reason"
+]
+],
+[
+"MemoryProvider.system_prompt_block Copy Anchor Link",
+[
+"memory-provider-system-prompt-block"
+]
+],
+[
+"MemoryProvider.prefetch Copy Anchor Link",
+[
+"memory-provider-prefetch"
+]
+],
+[
+"MemoryProvider.queue_prefetch Copy Anchor Link",
+[
+"memory-provider-queue-prefetch"
+]
+],
+[
+"MemoryProvider.recall_status Copy Anchor Link",
+[
+"memory-provider-recall-status"
+]
+],
+[
+"MemoryProvider.sync_turn Copy Anchor Link",
+[
+"memory-provider-sync-turn"
+]
+],
+[
+"MemoryProvider.get_tool_schemas Copy Anchor Link",
+[
+"memory-provider-get-tool-schemas"
+]
+],
+[
+"MemoryProvider.handle_tool_call Copy Anchor Link",
+[
+"memory-provider-handle-tool-call"
+]
+],
+[
+"MemoryProvider.shutdown Copy Anchor Link",
+[
+"memory-provider-shutdown"
+]
+],
+[
+"MemoryProvider.on_turn_start Copy Anchor Link",
+[
+"memory-provider-on-turn-start"
+]
+],
+[
+"MemoryProvider.identity_signature Copy Anchor Link",
+[
+"memory-provider-identity-signature"
+]
+],
+[
+"MemoryProvider.on_session_end Copy Anchor Link",
+[
+"memory-provider-on-session-end"
+]
+],
+[
+"MemoryProvider.on_session_switch Copy Anchor Link",
+[
+"memory-provider-on-session-switch"
+]
+],
+[
+"MemoryProvider.on_pre_compress Copy Anchor Link",
+[
+"memory-provider-on-pre-compress"
+]
+],
+[
+"MemoryProvider.on_delegation Copy Anchor Link",
+[
+"memory-provider-on-delegation"
+]
+],
+[
+"MemoryProvider.get_config_schema Copy Anchor Link",
+[
+"memory-provider-get-config-schema"
+]
+],
+[
+"MemoryProvider.save_config Copy Anchor Link",
+[
+"memory-provider-save-config"
+]
+],
+[
+"MemoryProvider.on_memory_write Copy Anchor Link",
+[
+"memory-provider-on-memory-write"
+]
+],
+[
+"MemoryProvider.backup_paths Copy Anchor Link",
+[
+"memory-provider-backup-paths"
+]
+],
+[
+"MemoryProvider.on_profile_created Copy Anchor Link",
+[
+"memory-provider-on-profile-created"
+]
+],
+[
+"MemoryProvider.on_profile_renamed Copy Anchor Link",
+[
+"memory-provider-on-profile-renamed"
+]
+],
+[
+"MemoryProvider.read_config_fields Copy Anchor Link",
+[
+"memory-provider-read-config-fields"
+]
+],
+[
+"MemoryProvider.write_config_fields Copy Anchor Link",
+[
+"memory-provider-write-config-fields"
+]
+],
+[
+"ModelProvider Copy Anchor Link",
+[
+"model-provider"
+]
+],
+[
+"ModelProvider.register Copy Anchor Link",
+[
+"model-provider-register"
+]
+],
+[
+"ModelProvider.profile Copy Anchor Link",
+[
+"model-provider-profile"
+]
+],
+[
+"ModelProvider.logins Copy Anchor Link",
+[
+"model-provider-logins"
+]
+],
+[
+"DEFAULT_ASPECT_RATIO Copy Anchor Link",
+[
+"default-aspect-ratio"
+]
+],
+[
+"ActionResult Copy Anchor Link",
+[
+"action-result"
+]
+],
+[
+"BrowserBackend Copy Anchor Link",
+[
+"browser-backend"
+]
+],
+[
+"BrowserBackend.name Copy Anchor Link",
+[
+"browser-backend-name"
+]
+],
+[
+"BrowserBackend.has_page Copy Anchor Link",
+[
+"browser-backend-has-page"
+]
+],
+[
+"BrowserBackend.evaluate Copy Anchor Link",
+[
+"browser-backend-evaluate"
+]
+],
+[
+"BrowserPageBackend Copy Anchor Link",
+[
+"browser-page-backend"
+]
+],
+[
+"BrowserPageBackend.name Copy Anchor Link",
+[
+"browser-page-backend-name"
+]
+],
+[
+"BrowserPageBackend.display_name Copy Anchor Link",
+[
+"browser-page-backend-display-name"
+]
+],
+[
+"BrowserPageBackend.get_setup_schema Copy Anchor Link",
+[
+"browser-page-backend-get-setup-schema"
+]
+],
+[
+"BrowserPageBackend.has_page Copy Anchor Link",
+[
+"browser-page-backend-has-page"
+]
+],
+[
+"BrowserPageBackend.evaluate Copy Anchor Link",
+[
+"browser-page-backend-evaluate"
+]
+],
+[
+"BrowserProvider Copy Anchor Link",
+[
+"browser-provider"
+]
+],
+[
+"BrowserProvider.name Copy Anchor Link",
+[
+"browser-provider-name"
+]
+],
+[
+"BrowserProvider.display_name Copy Anchor Link",
+[
+"browser-provider-display-name"
+]
+],
+[
+"BrowserProvider.get_setup_schema Copy Anchor Link",
+[
+"browser-provider-get-setup-schema"
+]
+],
+[
+"BrowserProvider.is_available Copy Anchor Link",
+[
+"browser-provider-is-available"
+]
+],
+[
+"BrowserProvider.create_session Copy Anchor Link",
+[
+"browser-provider-create-session"
+]
+],
+[
+"BrowserProvider.close_session Copy Anchor Link",
+[
+"browser-provider-close-session"
+]
+],
+[
+"BrowserProvider.emergency_cleanup Copy Anchor Link",
+[
+"browser-provider-emergency-cleanup"
+]
+],
+[
+"CaptureResult Copy Anchor Link",
+[
+"capture-result"
+]
+],
+[
+"ComputerUseBackend Copy Anchor Link",
+[
+"computer-use-backend"
+]
+],
+[
+"ComputerUseBackend.input_target Copy Anchor Link",
+[
+"computer-use-backend-input-target"
+]
+],
+[
+"ComputerUseBackend.start Copy Anchor Link",
+[
+"computer-use-backend-start"
+]
+],
+[
+"ComputerUseBackend.stop Copy Anchor Link",
+[
+"computer-use-backend-stop"
+]
+],
+[
+"ComputerUseBackend.is_available Copy Anchor Link",
+[
+"computer-use-backend-is-available"
+]
+],
+[
+"ComputerUseBackend.capture Copy Anchor Link",
+[
+"computer-use-backend-capture"
+]
+],
+[
+"ComputerUseBackend.click Copy Anchor Link",
+[
+"computer-use-backend-click"
+]
+],
+[
+"ComputerUseBackend.drag Copy Anchor Link",
+[
+"computer-use-backend-drag"
+]
+],
+[
+"ComputerUseBackend.scroll Copy Anchor Link",
+[
+"computer-use-backend-scroll"
+]
+],
+[
+"ComputerUseBackend.type_text Copy Anchor Link",
+[
+"computer-use-backend-type-text"
+]
+],
+[
+"ComputerUseBackend.key Copy Anchor Link",
+[
+"computer-use-backend-key"
+]
+],
+[
+"ComputerUseBackend.list_apps Copy Anchor Link",
+[
+"computer-use-backend-list-apps"
+]
+],
+[
+"ComputerUseBackend.list_windows Copy Anchor Link",
+[
+"computer-use-backend-list-windows"
+]
+],
+[
+"ComputerUseBackend.focus_app Copy Anchor Link",
+[
+"computer-use-backend-focus-app"
+]
+],
+[
+"ComputerUseBackend.set_value Copy Anchor Link",
+[
+"computer-use-backend-set-value"
+]
+],
+[
+"ComputerUseBackend.wait Copy Anchor Link",
+[
+"computer-use-backend-wait"
+]
+],
+[
+"ComputerUseProvider Copy Anchor Link",
+[
+"computer-use-provider"
+]
+],
+[
+"ComputerUseProvider.name Copy Anchor Link",
+[
+"computer-use-provider-name"
+]
+],
+[
+"ComputerUseProvider.display_name Copy Anchor Link",
+[
+"computer-use-provider-display-name"
+]
+],
+[
+"ComputerUseProvider.get_setup_schema Copy Anchor Link",
+[
+"computer-use-provider-get-setup-schema"
+]
+],
+[
+"ComputerUseProvider.create_backend Copy Anchor Link",
+[
+"computer-use-provider-create-backend"
+]
+],
+[
+"ComputerUseProvider.is_available Copy Anchor Link",
+[
+"computer-use-provider-is-available"
+]
+],
+[
+"ComputerUseProvider.doctor Copy Anchor Link",
+[
+"computer-use-provider-doctor"
+]
+],
+[
+"ContextCompletionItem Copy Anchor Link",
+[
+"context-completion-item"
+]
+],
+[
+"ContextReferenceProvider Copy Anchor Link",
+[
+"context-reference-provider"
+]
+],
+[
+"ContextReferenceProvider.autocomplete Copy Anchor Link",
+[
+"context-reference-provider-autocomplete"
+]
+],
+[
+"ContextReferenceProvider.expand Copy Anchor Link",
+[
+"context-reference-provider-expand"
+]
+],
+[
+"DelegationProvider Copy Anchor Link",
+[
+"delegation-provider"
+]
+],
+[
+"DelegationProvider.name Copy Anchor Link",
+[
+"delegation-provider-name"
+]
+],
+[
+"DelegationProvider.display_name Copy Anchor Link",
+[
+"delegation-provider-display-name"
+]
+],
+[
+"DelegationProvider.get_setup_schema Copy Anchor Link",
+[
+"delegation-provider-get-setup-schema"
+]
+],
+[
+"DelegationProvider.settings Copy Anchor Link",
+[
+"delegation-provider-settings"
+]
+],
+[
+"DelegationProvider.summary Copy Anchor Link",
+[
+"delegation-provider-summary"
+]
+],
+[
+"DelegationProvider.route_keys Copy Anchor Link",
+[
+"delegation-provider-route-keys"
+]
+],
+[
+"DelegationProvider.is_available Copy Anchor Link",
+[
+"delegation-provider-is-available"
+]
+],
+[
+"DelegationProvider.task_parameters Copy Anchor Link",
+[
+"delegation-provider-task-parameters"
+]
+],
+[
+"DelegationProvider.description Copy Anchor Link",
+[
+"delegation-provider-description"
+]
+],
+[
+"DelegationProvider.route_task Copy Anchor Link",
+[
+"delegation-provider-route-task"
+]
+],
+[
+"DelegationRouteError Copy Anchor Link",
+[
+"delegation-route-error"
+]
+],
+[
+"ErrorKind Copy Anchor Link",
+[
+"error-kind"
+]
+],
+[
+"FetchResult Copy Anchor Link",
+[
+"fetch-result"
+]
+],
+[
+"FetchResult.ok Copy Anchor Link",
+[
+"fetch-result-ok"
+]
+],
+[
+"FetchResult.fail Copy Anchor Link",
+[
+"fetch-result-fail"
+]
+],
+[
+"ImageGenProvider Copy Anchor Link",
+[
+"image-gen-provider"
+]
+],
+[
+"ImageGenProvider.name Copy Anchor Link",
+[
+"image-gen-provider-name"
+]
+],
+[
+"ImageGenProvider.display_name Copy Anchor Link",
+[
+"image-gen-provider-display-name"
+]
+],
+[
+"ImageGenProvider.get_setup_schema Copy Anchor Link",
+[
+"image-gen-provider-get-setup-schema"
+]
+],
+[
+"ImageGenProvider.is_available Copy Anchor Link",
+[
+"image-gen-provider-is-available"
+]
+],
+[
+"ImageGenProvider.list_models Copy Anchor Link",
+[
+"image-gen-provider-list-models"
+]
+],
+[
+"ImageGenProvider.default_model Copy Anchor Link",
+[
+"image-gen-provider-default-model"
+]
+],
+[
+"ImageGenProvider.capabilities Copy Anchor Link",
+[
+"image-gen-provider-capabilities"
+]
+],
+[
+"ImageGenProvider.generate Copy Anchor Link",
+[
+"image-gen-provider-generate"
+]
+],
+[
+"InputTarget Copy Anchor Link",
+[
+"input-target"
+]
+],
+[
+"PageValue Copy Anchor Link",
+[
+"page-value"
+]
+],
+[
+"RouteContext Copy Anchor Link",
+[
+"route-context"
+]
+],
+[
+"SecretSource Copy Anchor Link",
+[
+"secret-source"
+]
+],
+[
+"SecretSource.fetch Copy Anchor Link",
+[
+"secret-source-fetch"
+]
+],
+[
+"SecretSource.is_enabled Copy Anchor Link",
+[
+"secret-source-is-enabled"
+]
+],
+[
+"SecretSource.override_existing Copy Anchor Link",
+[
+"secret-source-override-existing"
+]
+],
+[
+"SecretSource.token_env Copy Anchor Link",
+[
+"secret-source-token-env"
+]
+],
+[
+"SecretSource.protected_env_vars Copy Anchor Link",
+[
+"secret-source-protected-env-vars"
+]
+],
+[
+"SecretSource.fetch_timeout_seconds Copy Anchor Link",
+[
+"secret-source-fetch-timeout-seconds"
+]
+],
+[
+"SecretSource.config_schema Copy Anchor Link",
+[
+"secret-source-config-schema"
+]
+],
+[
+"SecretSource.remediation Copy Anchor Link",
+[
+"secret-source-remediation"
+]
+],
+[
+"TTSProvider Copy Anchor Link",
+[
+"ttsprovider"
+]
+],
+[
+"TTSProvider.name Copy Anchor Link",
+[
+"ttsprovider-name"
+]
+],
+[
+"TTSProvider.display_name Copy Anchor Link",
+[
+"ttsprovider-display-name"
+]
+],
+[
+"TTSProvider.get_setup_schema Copy Anchor Link",
+[
+"ttsprovider-get-setup-schema"
+]
+],
+[
+"TTSProvider.is_available Copy Anchor Link",
+[
+"ttsprovider-is-available"
+]
+],
+[
+"TTSProvider.list_models Copy Anchor Link",
+[
+"ttsprovider-list-models"
+]
+],
+[
+"TTSProvider.default_model Copy Anchor Link",
+[
+"ttsprovider-default-model"
+]
+],
+[
+"TTSProvider.list_voices Copy Anchor Link",
+[
+"ttsprovider-list-voices"
+]
+],
+[
+"TTSProvider.default_voice Copy Anchor Link",
+[
+"ttsprovider-default-voice"
+]
+],
+[
+"TTSProvider.synthesize Copy Anchor Link",
+[
+"ttsprovider-synthesize"
+]
+],
+[
+"TTSProvider.stream Copy Anchor Link",
+[
+"ttsprovider-stream"
+]
+],
+[
+"TTSProvider.warm Copy Anchor Link",
+[
+"ttsprovider-warm"
+]
+],
+[
+"TTSProvider.release Copy Anchor Link",
+[
+"ttsprovider-release"
+]
+],
+[
+"TTSProvider.voice_compatible Copy Anchor Link",
+[
+"ttsprovider-voice-compatible"
+]
+],
+[
+"TranscriptionProvider Copy Anchor Link",
+[
+"transcription-provider"
+]
+],
+[
+"TranscriptionProvider.name Copy Anchor Link",
+[
+"transcription-provider-name"
+]
+],
+[
+"TranscriptionProvider.display_name Copy Anchor Link",
+[
+"transcription-provider-display-name"
+]
+],
+[
+"TranscriptionProvider.get_setup_schema Copy Anchor Link",
+[
+"transcription-provider-get-setup-schema"
+]
+],
+[
+"TranscriptionProvider.is_available Copy Anchor Link",
+[
+"transcription-provider-is-available"
+]
+],
+[
+"TranscriptionProvider.list_models Copy Anchor Link",
+[
+"transcription-provider-list-models"
+]
+],
+[
+"TranscriptionProvider.default_model Copy Anchor Link",
+[
+"transcription-provider-default-model"
+]
+],
+[
+"TranscriptionProvider.transcribe Copy Anchor Link",
+[
+"transcription-provider-transcribe"
+]
+],
+[
+"TranscriptionProvider.streaming_capable Copy Anchor Link",
+[
+"transcription-provider-streaming-capable"
+]
+],
+[
+"TranscriptionProvider.open_stream_session Copy Anchor Link",
+[
+"transcription-provider-open-stream-session"
+]
+],
+[
+"TranscriptionStreamSession Copy Anchor Link",
+[
+"transcription-stream-session"
+]
+],
+[
+"TranscriptionStreamSession.push_audio Copy Anchor Link",
+[
+"transcription-stream-session-push-audio"
+]
+],
+[
+"TranscriptionStreamSession.finalize Copy Anchor Link",
+[
+"transcription-stream-session-finalize"
+]
+],
+[
+"TranscriptionStreamSession.partial_transcript Copy Anchor Link",
+[
+"transcription-stream-session-partial-transcript"
+]
+],
+[
+"UIElement Copy Anchor Link",
+[
+"uielement"
+]
+],
+[
+"VideoGenProvider Copy Anchor Link",
+[
+"video-gen-provider"
+]
+],
+[
+"VideoGenProvider.name Copy Anchor Link",
+[
+"video-gen-provider-name"
+]
+],
+[
+"VideoGenProvider.display_name Copy Anchor Link",
+[
+"video-gen-provider-display-name"
+]
+],
+[
+"VideoGenProvider.get_setup_schema Copy Anchor Link",
+[
+"video-gen-provider-get-setup-schema"
+]
+],
+[
+"VideoGenProvider.is_available Copy Anchor Link",
+[
+"video-gen-provider-is-available"
+]
+],
+[
+"VideoGenProvider.list_models Copy Anchor Link",
+[
+"video-gen-provider-list-models"
+]
+],
+[
+"VideoGenProvider.default_model Copy Anchor Link",
+[
+"video-gen-provider-default-model"
+]
+],
+[
+"VideoGenProvider.capabilities Copy Anchor Link",
+[
+"video-gen-provider-capabilities"
+]
+],
+[
+"VideoGenProvider.generate Copy Anchor Link",
+[
+"video-gen-provider-generate"
+]
+],
+[
+"WebSearchProvider Copy Anchor Link",
+[
+"web-search-provider"
+]
+],
+[
+"WebSearchProvider.name Copy Anchor Link",
+[
+"web-search-provider-name"
+]
+],
+[
+"WebSearchProvider.display_name Copy Anchor Link",
+[
+"web-search-provider-display-name"
+]
+],
+[
+"WebSearchProvider.get_setup_schema Copy Anchor Link",
+[
+"web-search-provider-get-setup-schema"
+]
+],
+[
+"WebSearchProvider.is_available Copy Anchor Link",
+[
+"web-search-provider-is-available"
+]
+],
+[
+"WebSearchProvider.supports_search Copy Anchor Link",
+[
+"web-search-provider-supports-search"
+]
+],
+[
+"WebSearchProvider.is_keyless_available Copy Anchor Link",
+[
+"web-search-provider-is-keyless-available"
+]
+],
+[
+"WebSearchProvider.supports_extract Copy Anchor Link",
+[
+"web-search-provider-supports-extract"
+]
+],
+[
+"WebSearchProvider.search Copy Anchor Link",
+[
+"web-search-provider-search"
+]
+],
+[
+"WebSearchProvider.extract Copy Anchor Link",
+[
+"web-search-provider-extract"
+]
+],
+[
+"error_response Copy Anchor Link",
+[
+"error_response"
+]
+],
+[
+"image_result Copy Anchor Link",
+[
+"image_result"
+]
+],
+[
+"is_page_value Copy Anchor Link",
+[
+"is_page_value"
+]
+],
+[
+"normalize_reference_images Copy Anchor Link",
+[
+"normalize_reference_images"
+]
+],
+[
+"resolve_aspect_ratio Copy Anchor Link",
+[
+"resolve_aspect_ratio"
+]
+],
+[
+"resolve_output_format Copy Anchor Link",
+[
+"resolve_output_format"
+]
+],
+[
+"save_b64_image Copy Anchor Link",
+[
+"save_b64_image"
+]
+],
+[
+"save_url_image Copy Anchor Link",
+[
+"save_url_image"
+]
+],
+[
+"save_url_video Copy Anchor Link",
+[
+"save_url_video"
+]
+],
+[
+"video_error Copy Anchor Link",
+[
+"video_error"
+]
+],
+[
+"video_result Copy Anchor Link",
+[
+"video_result"
+]
+]
+],
+"sha256": "1bc17e5e61a382343c2ee998da6965c9fe855146227e877c6d5b5a8dfd2741d0"
+},
+"developer-guide/plugins/sdk/services.md": {
+"anchors": [
+[
+"BackendInfo Copy Anchor Link",
+[
+"backend-info"
+]
+],
+[
+"Backends Copy Anchor Link",
+[
+"backends"
+]
+],
+[
+"Backends.list Copy Anchor Link",
+[
+"backends-list"
+]
+],
+[
+"Backends.selected Copy Anchor Link",
+[
+"backends-selected"
+]
+],
+[
+"Backends.select Copy Anchor Link",
+[
+"backends-select"
+]
+],
+[
+"Backends.section Copy Anchor Link",
+[
+"backends-section"
+]
+],
+[
+"Backends.config Copy Anchor Link",
+[
+"backends-config"
+]
+],
+[
+"Backends.update_config Copy Anchor Link",
+[
+"backends-update-config"
+]
+],
+[
+"Choice Copy Anchor Link",
+[
+"choice"
+]
+],
+[
+"Completion Copy Anchor Link",
+[
+"completion"
+]
+],
+[
+"CronJob Copy Anchor Link",
+[
+"cron-job"
+]
+],
+[
+"CronService Copy Anchor Link",
+[
+"cron-service"
+]
+],
+[
+"CronService.list Copy Anchor Link",
+[
+"cron-service-list"
+]
+],
+[
+"CronService.create Copy Anchor Link",
+[
+"cron-service-create"
+]
+],
+[
+"CronService.update Copy Anchor Link",
+[
+"cron-service-update"
+]
+],
+[
+"CronService.pause Copy Anchor Link",
+[
+"cron-service-pause"
+]
+],
+[
+"CronService.resume Copy Anchor Link",
+[
+"cron-service-resume"
+]
+],
+[
+"CronService.remove Copy Anchor Link",
+[
+"cron-service-remove"
+]
+],
+[
+"HostSetting Copy Anchor Link",
+[
+"host-setting"
+]
+],
+[
+"HostSettings Copy Anchor Link",
+[
+"host-settings"
+]
+],
+[
+"HostSettings.get Copy Anchor Link",
+[
+"host-settings-get"
+]
+],
+[
+"HttpError Copy Anchor Link",
+[
+"http-error"
+]
+],
+[
+"HttpFailure Copy Anchor Link",
+[
+"http-failure"
+]
+],
+[
+"HttpResponse Copy Anchor Link",
+[
+"http-response"
+]
+],
+[
+"HttpResponse.text Copy Anchor Link",
+[
+"http-response-text"
+]
+],
+[
+"HttpResponse.json Copy Anchor Link",
+[
+"http-response-json"
+]
+],
+[
+"HttpService Copy Anchor Link",
+[
+"http-service"
+]
+],
+[
+"HttpService.request Copy Anchor Link",
+[
+"http-service-request"
+]
+],
+[
+"Image Copy Anchor Link",
+[
+"image"
+]
+],
+[
+"LlmService Copy Anchor Link",
+[
+"llm-service"
+]
+],
+[
+"LlmService.complete Copy Anchor Link",
+[
+"llm-service-complete"
+]
+],
+[
+"LlmService.acomplete Copy Anchor Link",
+[
+"llm-service-acomplete"
+]
+],
+[
+"LlmService.structured Copy Anchor Link",
+[
+"llm-service-structured"
+]
+],
+[
+"LlmService.astructured Copy Anchor Link",
+[
+"llm-service-astructured"
+]
+],
+[
+"McpResult Copy Anchor Link",
+[
+"mcp-result"
+]
+],
+[
+"McpService Copy Anchor Link",
+[
+"mcp-service"
+]
+],
+[
+"McpService.call Copy Anchor Link",
+[
+"mcp-service-call"
+]
+],
+[
+"MediaService Copy Anchor Link",
+[
+"media-service"
+]
+],
+[
+"MediaService.settings Copy Anchor Link",
+[
+"media-service-settings"
+]
+],
+[
+"MediaService.transcribe Copy Anchor Link",
+[
+"media-service-transcribe"
+]
+],
+[
+"MediaService.transcribe_local Copy Anchor Link",
+[
+"media-service-transcribe-local"
+]
+],
+[
+"MediaService.synthesize Copy Anchor Link",
+[
+"media-service-synthesize"
+]
+],
+[
+"MediaService.stream_pcm Copy Anchor Link",
+[
+"media-service-stream-pcm"
+]
+],
+[
+"MediaService.cache Copy Anchor Link",
+[
+"media-service-cache"
+]
+],
+[
+"MediaService.save_inbound Copy Anchor Link",
+[
+"media-service-save-inbound"
+]
+],
+[
+"MediaService.accepts_images Copy Anchor Link",
+[
+"media-service-accepts-images"
+]
+],
+[
+"MediaService.native_image Copy Anchor Link",
+[
+"media-service-native-image"
+]
+],
+[
+"ModelServices Copy Anchor Link",
+[
+"model-services"
+]
+],
+[
+"ModelServices.data_dir Copy Anchor Link",
+[
+"model-services-data-dir"
+]
+],
+[
+"ModelServices.login_dir Copy Anchor Link",
+[
+"model-services-login-dir"
+]
+],
+[
+"ModelServices.owner_setting Copy Anchor Link",
+[
+"model-services-owner-setting"
+]
+],
+[
+"ModelServices.process_env Copy Anchor Link",
+[
+"model-services-process-env"
+]
+],
+[
+"NavigationDecision Copy Anchor Link",
+[
+"navigation-decision"
+]
+],
+[
+"OAuthError Copy Anchor Link",
+[
+"oauth-error"
+]
+],
+[
+"OAuthResponse Copy Anchor Link",
+[
+"oauth-response"
+]
+],
+[
+"OAuthService Copy Anchor Link",
+[
+"oauth-service"
+]
+],
+[
+"OAuthService.status Copy Anchor Link",
+[
+"oauth-service-status"
+]
+],
+[
+"OAuthService.request Copy Anchor Link",
+[
+"oauth-service-request"
+]
+],
+[
+"OAuthService.sign_in Copy Anchor Link",
+[
+"oauth-service-sign-in"
+]
+],
+[
+"OAuthService.sign_out Copy Anchor Link",
+[
+"oauth-service-sign-out"
+]
+],
+[
+"OAuthStatus Copy Anchor Link",
+[
+"oauth-status"
+]
+],
+[
+"OAuthStatus.signed_in Copy Anchor Link",
+[
+"oauth-status-signed-in"
+]
+],
+[
+"PolicyService Copy Anchor Link",
+[
+"policy-service"
+]
+],
+[
+"PolicyService.version Copy Anchor Link",
+[
+"policy-service-version"
+]
+],
+[
+"PolicyService.is_managed Copy Anchor Link",
+[
+"policy-service-is-managed"
+]
+],
+[
+"PolicyService.check_read Copy Anchor Link",
+[
+"policy-service-check-read"
+]
+],
+[
+"PolicyService.check_write Copy Anchor Link",
+[
+"policy-service-check-write"
+]
+],
+[
+"PolicyService.check_fetch Copy Anchor Link",
+[
+"policy-service-check-fetch"
+]
+],
+[
+"PolicyService.check_navigation Copy Anchor Link",
+[
+"policy-service-check-navigation"
+]
+],
+[
+"PolicyService.cache_path Copy Anchor Link",
+[
+"policy-service-cache-path"
+]
+],
+[
+"PostedMessage Copy Anchor Link",
+[
+"posted-message"
+]
+],
+[
+"PostedMessage.edit Copy Anchor Link",
+[
+"posted-message-edit"
+]
+],
+[
+"ProcessRole Copy Anchor Link",
+[
+"process-role"
+]
+],
+[
+"Profiles Copy Anchor Link",
+[
+"profiles"
+]
+],
+[
+"RedactionService Copy Anchor Link",
+[
+"redaction-service"
+]
+],
+[
+"RedactionService.redact Copy Anchor Link",
+[
+"redaction-service-redact"
+]
+],
+[
+"RedactionService.redact_registered Copy Anchor Link",
+[
+"redaction-service-redact-registered"
+]
+],
+[
+"SecretsReader Copy Anchor Link",
+[
+"secrets-reader"
+]
+],
+[
+"SecretsReader.get Copy Anchor Link",
+[
+"secrets-reader-get"
+]
+],
+[
+"SecretsReader.location Copy Anchor Link",
+[
+"secrets-reader-location"
+]
+],
+[
+"SecretsService Copy Anchor Link",
+[
+"secrets-service"
+]
+],
+[
+"SecretsService.get Copy Anchor Link",
+[
+"secrets-service-get"
+]
+],
+[
+"SecretsService.location Copy Anchor Link",
+[
+"secrets-service-location"
+]
+],
+[
+"SecretsService.set Copy Anchor Link",
+[
+"secrets-service-set"
+]
+],
+[
+"Services Copy Anchor Link",
+[
+"services"
+]
+],
+[
+"Services.media Copy Anchor Link",
+[
+"services-media"
+]
+],
+[
+"Services.profile Copy Anchor Link",
+[
+"services-profile"
+]
+],
+[
+"Services.profiles Copy Anchor Link",
+[
+"services-profiles"
+]
+],
+[
+"Services.process_role Copy Anchor Link",
+[
+"services-process-role"
+]
+],
+[
+"Services.skills Copy Anchor Link",
+[
+"services-skills"
+]
+],
+[
+"Services.inventory Copy Anchor Link",
+[
+"services-inventory"
+]
+],
+[
+"Services.has_provider Copy Anchor Link",
+[
+"services-has-provider"
+]
+],
+[
+"Services.data_dir Copy Anchor Link",
+[
+"services-data-dir"
+]
+],
+[
+"Services.profile_home Copy Anchor Link",
+[
+"services-profile-home"
+]
+],
+[
+"Services.media_dir Copy Anchor Link",
+[
+"services-media-dir"
+]
+],
+[
+"SessionHit Copy Anchor Link",
+[
+"session-hit"
+]
+],
+[
+"SessionInfo Copy Anchor Link",
+[
+"session-info"
+]
+],
+[
+"SessionMessage Copy Anchor Link",
+[
+"session-message"
+]
+],
+[
+"SessionOrigin Copy Anchor Link",
+[
+"session-origin"
+]
+],
+[
+"SessionReader Copy Anchor Link",
+[
+"session-reader"
+]
+],
+[
+"SessionReader.list Copy Anchor Link",
+[
+"session-reader-list"
+]
+],
+[
+"SessionReader.transcript Copy Anchor Link",
+[
+"session-reader-transcript"
+]
+],
+[
+"SessionReader.usage Copy Anchor Link",
+[
+"session-reader-usage"
+]
+],
+[
+"SessionReader.search Copy Anchor Link",
+[
+"session-reader-search"
+]
+],
+[
+"SessionReader.delete Copy Anchor Link",
+[
+"session-reader-delete"
+]
+],
+[
+"SessionService Copy Anchor Link",
+[
+"session-service"
+]
+],
+[
+"SessionService.key Copy Anchor Link",
+[
+"session-service-key"
+]
+],
+[
+"SessionService.origin Copy Anchor Link",
+[
+"session-service-origin"
+]
+],
+[
+"SessionService.chat_type Copy Anchor Link",
+[
+"session-service-chat-type"
+]
+],
+[
+"SessionService.post Copy Anchor Link",
+[
+"session-service-post"
+]
+],
+[
+"SessionService.ask Copy Anchor Link",
+[
+"session-service-ask"
+]
+],
+[
+"SessionService.inject Copy Anchor Link",
+[
+"session-service-inject"
+]
+],
+[
+"SessionService.cwd Copy Anchor Link",
+[
+"session-service-cwd"
+]
+],
+[
+"SessionService.surface Copy Anchor Link",
+[
+"session-service-surface"
+]
+],
+[
+"SessionService.cron Copy Anchor Link",
+[
+"session-service-cron"
+]
+],
+[
+"SessionUsage Copy Anchor Link",
+[
+"session-usage"
+]
+],
+[
+"SettingsService Copy Anchor Link",
+[
+"settings-service"
+]
+],
+[
+"SettingsService.get Copy Anchor Link",
+[
+"settings-service-get"
+]
+],
+[
+"SettingsService.set Copy Anchor Link",
+[
+"settings-service-set"
+]
+],
+[
+"SettingsService.provider Copy Anchor Link",
+[
+"settings-service-provider"
+]
+],
+[
+"SetupContext Copy Anchor Link",
+[
+"setup-context"
+]
+],
+[
+"SetupContext.spawn Copy Anchor Link",
+[
+"setup-context-spawn"
+]
+],
+[
+"SetupContext.on_cleanup Copy Anchor Link",
+[
+"setup-context-on-cleanup"
+]
+],
+[
+"SkillInfo Copy Anchor Link",
+[
+"skill-info"
+]
+],
+[
+"StateService Copy Anchor Link",
+[
+"state-service"
+]
+],
+[
+"StateService.get Copy Anchor Link",
+[
+"state-service-get"
+]
+],
+[
+"StateService.set Copy Anchor Link",
+[
+"state-service-set"
+]
+],
+[
+"StateService.delete Copy Anchor Link",
+[
+"state-service-delete"
+]
+],
+[
+"ToolsService Copy Anchor Link",
+[
+"tools-service"
+]
+],
+[
+"ToolsService.call Copy Anchor Link",
+[
+"tools-service-call"
+]
+],
+[
+"BlueprintSlot Copy Anchor Link",
+[
+"blueprint-slot"
+]
+],
+[
+"CronExecution Copy Anchor Link",
+[
+"cron-execution"
+]
+],
+[
+"IdleTaskRun Copy Anchor Link",
+[
+"idle-task-run"
+]
+],
+[
+"MediaKind Copy Anchor Link",
+[
+"media-kind"
+]
+],
+[
+"NativeImage Copy Anchor Link",
+[
+"native-image"
+]
+],
+[
+"OAuthFailure Copy Anchor Link",
+[
+"oauth-failure"
+]
+],
+[
+"OAuthState Copy Anchor Link",
+[
+"oauth-state"
+]
+],
+[
+"PluginInventory Copy Anchor Link",
+[
+"plugin-inventory"
+]
+],
+[
+"RegisteredPlugin Copy Anchor Link",
+[
+"registered-plugin"
+]
+],
+[
+"RegisteredTool Copy Anchor Link",
+[
+"registered-tool"
+]
+],
+[
+"SpeechAudio Copy Anchor Link",
+[
+"speech-audio"
+]
+],
+[
+"SpeechSettings Copy Anchor Link",
+[
+"speech-settings"
+]
+],
+[
+"Transcript Copy Anchor Link",
+[
+"transcript"
+]
+]
+],
+"sha256": "0fe1b55a3db6c56e416ab7e78f37db03dab06d6dcd0878bfde5e2909b2091824"
+},
+"developer-guide/plugins/sdk/surface.md": {
+"anchors": [
+[
+"ApprovalChoice Copy Anchor Link",
+[
+"approval-choice"
+]
+],
+[
+"ApprovalDecision Copy Anchor Link",
+[
+"approval-decision"
+]
+],
+[
+"ApprovalRequest Copy Anchor Link",
+[
+"approval-request"
+]
+],
+[
+"ApprovalRequest.respond Copy Anchor Link",
+[
+"approval-request-respond"
+]
+],
+[
+"ApprovalTransport Copy Anchor Link",
+[
+"approval-transport"
+]
+],
+[
+"Presenter Copy Anchor Link",
+[
+"presenter"
+]
+],
+[
+"PromptContent Copy Anchor Link",
+[
+"prompt-content"
+]
+],
+[
+"PromptSession Copy Anchor Link",
+[
+"prompt-session"
+]
+],
+[
+"RedactionPatterns Copy Anchor Link",
+[
+"redaction-patterns"
+]
+],
+[
+"Resolver Copy Anchor Link",
+[
+"resolver"
+]
+],
+[
+"SessionEnv Copy Anchor Link",
+[
+"session-env"
+]
+],
+[
+"Surface Copy Anchor Link",
+[
+"surface"
+]
+],
+[
+"SystemPromptSection Copy Anchor Link",
+[
+"system-prompt-section"
+]
+]
+],
+"sha256": "4bec96346b661c1d14d8d9aa1b90036ded5a2fd450675b78bcb3bc1da4026c73"
+},
+"developer-guide/plugins/sdk/terminal.md": {
+"anchors": [
+[
+"TerminalEnvironmentProvider Copy Anchor Link",
+[
+"terminal-environment-provider"
+]
+],
+[
+"TerminalEnvironmentProvider.name Copy Anchor Link",
+[
+"terminal-environment-provider-name"
+]
+],
+[
+"TerminalEnvironmentProvider.display_name Copy Anchor Link",
+[
+"terminal-environment-provider-display-name"
+]
+],
+[
+"TerminalEnvironmentProvider.get_setup_schema Copy Anchor Link",
+[
+"terminal-environment-provider-get-setup-schema"
+]
+],
+[
+"TerminalEnvironmentProvider.description Copy Anchor Link",
+[
+"terminal-environment-provider-description"
+]
+],
+[
+"TerminalEnvironmentProvider.skip_container_guards Copy Anchor Link",
+[
+"terminal-environment-provider-skip-container-guards"
+]
+],
+[
+"TerminalEnvironmentProvider.cache_path_base Copy Anchor Link",
+[
+"terminal-environment-provider-cache-path-base"
+]
+],
+[
+"TerminalEnvironmentProvider.default_cwd Copy Anchor Link",
+[
+"terminal-environment-provider-default-cwd"
+]
+],
+[
+"TerminalEnvironmentProvider.strip_env_keys Copy Anchor Link",
+[
+"terminal-environment-provider-strip-env-keys"
+]
+],
+[
+"TerminalEnvironmentProvider.env_description Copy Anchor Link",
+[
+"terminal-environment-provider-env-description"
+]
+],
+[
+"TerminalEnvironmentProvider.is_available Copy Anchor Link",
+[
+"terminal-environment-provider-is-available"
+]
+],
+[
+"TerminalEnvironmentProvider.check_requirements Copy Anchor Link",
+[
+"terminal-environment-provider-check-requirements"
+]
+],
+[
+"TerminalEnvironmentProvider.probe Copy Anchor Link",
+[
+"terminal-environment-provider-probe"
+]
+],
+[
+"TerminalEnvironmentProvider.setup_instructions Copy Anchor Link",
+[
+"terminal-environment-provider-setup-instructions"
+]
+],
+[
+"TerminalEnvironmentProvider.post_setup Copy Anchor Link",
+[
+"terminal-environment-provider-post-setup"
+]
+],
+[
+"TerminalEnvironmentProvider.doctor_checks Copy Anchor Link",
+[
+"terminal-environment-provider-doctor-checks"
+]
+],
+[
+"TerminalEnvironmentProvider.create_environment Copy Anchor Link",
+[
+"terminal-environment-provider-create-environment"
+]
+],
+[
+"HostLaunch Copy Anchor Link",
+[
+"host-launch"
+]
+],
+[
+"HostSandbox Copy Anchor Link",
+[
+"host-sandbox"
+]
+],
+[
+"HostSandbox.prepare Copy Anchor Link",
+[
+"host-sandbox-prepare"
+]
+],
+[
+"HostSandbox.accept_cwd Copy Anchor Link",
+[
+"host-sandbox-accept-cwd"
+]
+],
+[
+"HostSandbox.close Copy Anchor Link",
+[
+"host-sandbox-close"
+]
+],
+[
+"HostSandbox.prefix Copy Anchor Link",
+[
+"host-sandbox-prefix"
+]
+],
+[
+"HostSandbox.open Copy Anchor Link",
+[
+"host-sandbox-open"
+]
+],
+[
+"ProcessHandle Copy Anchor Link",
+[
+"process-handle"
+]
+],
+[
+"ProcessHandle.poll Copy Anchor Link",
+[
+"process-handle-poll"
+]
+],
+[
+"ProcessHandle.kill Copy Anchor Link",
+[
+"process-handle-kill"
+]
+],
+[
+"ProcessHandle.wait Copy Anchor Link",
+[
+"process-handle-wait"
+]
+],
+[
+"ProcessHandle.stdout Copy Anchor Link",
+[
+"process-handle-stdout"
+]
+],
+[
+"ProcessHandle.returncode Copy Anchor Link",
+[
+"process-handle-returncode"
+]
+],
+[
+"ScriptBackend Copy Anchor Link",
+[
+"script-backend"
+]
+],
+[
+"ScriptBackend.prepare Copy Anchor Link",
+[
+"script-backend-prepare"
+]
+],
+[
+"ScriptBackend.accept_cwd Copy Anchor Link",
+[
+"script-backend-accept-cwd"
+]
+],
+[
+"ScriptBackend.close Copy Anchor Link",
+[
+"script-backend-close"
+]
+],
+[
+"ScriptBackend.start Copy Anchor Link",
+[
+"script-backend-start"
+]
+],
+[
+"ScriptBackend.open Copy Anchor Link",
+[
+"script-backend-open"
+]
+],
+[
+"ShellPolicy Copy Anchor Link",
+[
+"shell-policy"
+]
+],
+[
+"ShellPolicy.prepare Copy Anchor Link",
+[
+"shell-policy-prepare"
+]
+],
+[
+"ShellPolicy.accept_cwd Copy Anchor Link",
+[
+"shell-policy-accept-cwd"
+]
+],
+[
+"ShellPolicy.close Copy Anchor Link",
+[
+"shell-policy-close"
+]
+],
+[
+"ShellScript Copy Anchor Link",
+[
+"shell-script"
+]
+],
+[
+"TerminalEnvironment Copy Anchor Link",
+[
+"terminal-environment"
+]
+],
+[
+"TerminalEnvironment.cwd Copy Anchor Link",
+[
+"terminal-environment-cwd"
+]
+],
+[
+"TerminalEnvironment.execute Copy Anchor Link",
+[
+"terminal-environment-execute"
+]
+],
+[
+"TerminalEnvironment.get_temp_dir Copy Anchor Link",
+[
+"terminal-environment-get-temp-dir"
+]
+],
+[
+"TerminalEnvironment.cleanup Copy Anchor Link",
+[
+"terminal-environment-cleanup"
+]
+],
+[
+"transform_output Copy Anchor Link",
+[
+"transform_output"
+]
+]
+],
+"sha256": "051ece3d3a217401dea4c8b8b0186d28d740010ed3987ff0d2838eee69075f63"
+},
+"developer-guide/plugins/sdk/testing.md": {
+"anchors": [
+[
+"FakeLlm Copy Anchor Link",
+[
+"fake-llm"
+]
+],
+[
+"FakeLlm.calls Copy Anchor Link",
+[
+"fake-llm-calls"
+]
+],
+[
+"FakeLlm.complete Copy Anchor Link",
+[
+"fake-llm-complete"
+]
+],
+[
+"FakeLlm.acomplete Copy Anchor Link",
+[
+"fake-llm-acomplete"
+]
+],
+[
+"FakeLlm.structured Copy Anchor Link",
+[
+"fake-llm-structured"
+]
+],
+[
+"FakeLlm.astructured Copy Anchor Link",
+[
+"fake-llm-astructured"
+]
+],
+[
+"FakeOAuth Copy Anchor Link",
+[
+"fake-oauth"
+]
+],
+[
+"FakeOAuth.requests Copy Anchor Link",
+[
+"fake-oauth-requests"
+]
+],
+[
+"FakeOAuth.status Copy Anchor Link",
+[
+"fake-oauth-status"
+]
+],
+[
+"FakeOAuth.request Copy Anchor Link",
+[
+"fake-oauth-request"
+]
+],
+[
+"FakeOAuth.sign_in Copy Anchor Link",
+[
+"fake-oauth-sign-in"
+]
+],
+[
+"FakeOAuth.sign_out Copy Anchor Link",
+[
+"fake-oauth-sign-out"
+]
+],
+[
+"FakePolicy Copy Anchor Link",
+[
+"fake-policy"
+]
+],
+[
+"FakePolicy.version Copy Anchor Link",
+[
+"fake-policy-version"
+]
+],
+[
+"FakePolicy.is_managed Copy Anchor Link",
+[
+"fake-policy-is-managed"
+]
+],
+[
+"FakePolicy.check_read Copy Anchor Link",
+[
+"fake-policy-check-read"
+]
+],
+[
+"FakePolicy.check_write Copy Anchor Link",
+[
+"fake-policy-check-write"
+]
+],
+[
+"FakePolicy.check_navigation Copy Anchor Link",
+[
+"fake-policy-check-navigation"
+]
+],
+[
+"FakePolicy.check_fetch Copy Anchor Link",
+[
+"fake-policy-check-fetch"
+]
+],
+[
+"FakePolicy.cache_path Copy Anchor Link",
+[
+"fake-policy-cache-path"
+]
+],
+[
+"FakeRedaction Copy Anchor Link",
+[
+"fake-redaction"
+]
+],
+[
+"FakeRedaction.redact Copy Anchor Link",
+[
+"fake-redaction-redact"
+]
+],
+[
+"FakeRedaction.redact_registered Copy Anchor Link",
+[
+"fake-redaction-redact-registered"
+]
+],
+[
+"FakeSecrets Copy Anchor Link",
+[
+"fake-secrets"
+]
+],
+[
+"FakeSecrets.get Copy Anchor Link",
+[
+"fake-secrets-get"
+]
+],
+[
+"FakeSecrets.set Copy Anchor Link",
+[
+"fake-secrets-set"
+]
+],
+[
+"FakeSecrets.location Copy Anchor Link",
+[
+"fake-secrets-location"
+]
+],
+[
+"FakeServices Copy Anchor Link",
+[
+"fake-services"
+]
+],
+[
+"FakeServices.disposed Copy Anchor Link",
+[
+"fake-services-disposed"
+]
+],
+[
+"FakeServices.data_dir Copy Anchor Link",
+[
+"fake-services-data-dir"
+]
+],
+[
+"FakeServices.profile_home Copy Anchor Link",
+[
+"fake-services-profile-home"
+]
+],
+[
+"FakeServices.media_dir Copy Anchor Link",
+[
+"fake-services-media-dir"
+]
+],
+[
+"FakeServices.has_provider Copy Anchor Link",
+[
+"fake-services-has-provider"
+]
+],
+[
+"FakeServices.to_services Copy Anchor Link",
+[
+"fake-services-to-services"
+]
+],
+[
+"FakeServices.dispose Copy Anchor Link",
+[
+"fake-services-dispose"
+]
+],
+[
+"FakeSession Copy Anchor Link",
+[
+"fake-session"
+]
+],
+[
+"FakeSession.posts Copy Anchor Link",
+[
+"fake-session-posts"
+]
+],
+[
+"FakeSession.injected Copy Anchor Link",
+[
+"fake-session-injected"
+]
+],
+[
+"FakeSession.to_session_service Copy Anchor Link",
+[
+"fake-session-to-session-service"
+]
+],
+[
+"FakeSettings Copy Anchor Link",
+[
+"fake-settings"
+]
+],
+[
+"FakeSettings.get Copy Anchor Link",
+[
+"fake-settings-get"
+]
+],
+[
+"FakeSettings.set Copy Anchor Link",
+[
+"fake-settings-set"
+]
+],
+[
+"FakeSettings.provider Copy Anchor Link",
+[
+"fake-settings-provider"
+]
+],
+[
+"FakeState Copy Anchor Link",
+[
+"fake-state"
+]
+],
+[
+"FakeState.get Copy Anchor Link",
+[
+"fake-state-get"
+]
+],
+[
+"FakeState.set Copy Anchor Link",
+[
+"fake-state-set"
+]
+],
+[
+"FakeState.delete Copy Anchor Link",
+[
+"fake-state-delete"
+]
+],
+[
+"TestHost Copy Anchor Link",
+[
+"test-host"
+]
+],
+[
+"TestHost.echoed Copy Anchor Link",
+[
+"test-host-echoed"
+]
+],
+[
+"TestHost.disposed Copy Anchor Link",
+[
+"test-host-disposed"
+]
+],
+[
+"TestHost.is_tool_available Copy Anchor Link",
+[
+"test-host-is-tool-available"
+]
+],
+[
+"TestHost.call_tool Copy Anchor Link",
+[
+"test-host-call-tool"
+]
+],
+[
+"TestHost.fire_hook Copy Anchor Link",
+[
+"test-host-fire-hook"
+]
+],
+[
+"TestHost.run_command Copy Anchor Link",
+[
+"test-host-run-command"
+]
+],
+[
+"TestHost.dispose Copy Anchor Link",
+[
+"test-host-dispose"
+]
+],
+[
+"TestHost.aclose Copy Anchor Link",
+[
+"test-host-aclose"
+]
+]
+],
+"sha256": "0d4fdfd47386b13b96f847bc5a193161e535f6f8401c43fb0fb2bb0c1557bd8b"
 },
 "developer-guide/pm-audit-status.md": {
 "anchors": [
@@ -5685,7 +11314,7 @@
 ]
 ]
 ],
-"sha256": "16bcf4cb14477d405f941abfccc732403eae0963d75e9af000ae2d910005c0ba"
+"sha256": "3f7b8deac05015cbbdeaee2b470bcad3919662d095ceb2754ca9a0f80e97742e"
 },
 "developer-guide/prompt-assembly.md": {
 "anchors": [
@@ -6251,7 +11880,7 @@
 ]
 ]
 ],
-"sha256": "dd24826c8627fee790ebf5a771a5eafb0f40534ef63aac083cfeef145d11020f"
+"sha256": "2085374ccc81acef58f5127eeff29d72f00e44b41de59e74f799a45015f9996f"
 },
 "developer-guide/secret-source-plugin.md": {
 "anchors": [
@@ -6334,7 +11963,7 @@
 ]
 ]
 ],
-"sha256": "b46352e97d8a0b7d3c69482c5f34521e800327f87dc0209bb624fa7df01898f8"
+"sha256": "9f5a00d1d64914aa4ee8b48e1e7e2004374027ac0a1ca6a2248d48d562913e9f"
 },
 "developer-guide/session-storage.md": {
 "anchors": [
@@ -6616,6 +12245,41 @@
 ],
 "sha256": "75aa8d542f75c61d507f9aeed1e3dfe616c40414e7f5bfb4ff7b78bea3277ea2"
 },
+"developer-guide/skill-catalog-provider.md": {
+"anchors": [
+[
+"Plugin-served skill catalogs Copy Anchor Link",
+[
+"plugin-served-skill-catalogs"
+]
+],
+[
+"Synchronous methods Copy Anchor Link",
+[
+"synchronous-methods"
+]
+],
+[
+"Reviews and outcomes Copy Anchor Link",
+[
+"reviews-and-outcomes"
+]
+],
+[
+"HTTP composition Copy Anchor Link",
+[
+"http-composition"
+]
+],
+[
+"Skill-local provenance Copy Anchor Link",
+[
+"skill-local-provenance"
+]
+]
+],
+"sha256": "a4410dfbf05c1650f2aa44e47baa3ae40c0f80d9b8df876f4786809f3482c8d0"
+},
 "developer-guide/source-update-completion.md": {
 "anchors": [
 [
@@ -6879,7 +12543,7 @@
 ]
 ]
 ],
-"sha256": "25ba1d2740a100e289afff9f0e94765e3d7d05d0d1fffcb076117a3a99b8dd1d"
+"sha256": "213a13e3490c66adf48f0764ffacd32c6abf10577d79d7f937c4c90a5e5042ea"
 },
 "developer-guide/terminal-environment-plugin.md": {
 "anchors": [
@@ -6962,7 +12626,7 @@
 ]
 ]
 ],
-"sha256": "aff4bfe1b53fc7c29d98b57199f5f199b869217c2df1217cfc1b01ec3f6f00ee"
+"sha256": "7c1704f9727f946844ee3b6c97b20caa1440a6186bdf4e87cdc83a5db2fd86bf"
 },
 "developer-guide/tools-runtime.md": {
 "anchors": [
@@ -7069,7 +12733,7 @@
 ]
 ]
 ],
-"sha256": "ea440a3e0e24488f34dbe38deffe4c0e98f3fb9197667afae910f1b20fd7f55a"
+"sha256": "958eef61da3fee7665ce107baad6ea88c3ed73aefe7ca2002e5fcff0fb77cf11"
 },
 "developer-guide/trajectory-format.md": {
 "anchors": [
@@ -7217,9 +12881,15 @@
 ]
 ],
 [
-"Swap an object in a clip (Seedance 2.5) Copy Anchor Link",
+"Swap a person or object in a clip (Seedance 2.5 and 2.6) Copy Anchor Link",
 [
-"swap-an-object-in-a-clip-seedance-25"
+"swap-a-person-or-object-in-a-clip-seedance-25-and-26"
+]
+],
+[
+"Edit, restyle or swap in a clip (Muse Video 2) Copy Anchor Link",
+[
+"edit-restyle-or-swap-in-a-clip-muse-video-2"
 ]
 ],
 [
@@ -7271,7 +12941,7 @@
 ]
 ]
 ],
-"sha256": "3749489aa30607052d928ab5fbede43c52eaeda583ab1d8ce83db48a5f07bb8c"
+"sha256": "16c4e4446247d568e0017320ab9d4aefa37b3dba323b3e722221fd3392da6106"
 },
 "developer-guide/web-search-provider-plugin.md": {
 "anchors": [
@@ -7354,7 +13024,7 @@
 ]
 ]
 ],
-"sha256": "e68a40a1ea30ebcc07a84be1dffd846f859593dc36426525585c5f31b3a6cde6"
+"sha256": "b763205ac353e5888aaf41a17b6dbc6a5b9aa23fa369bd6f02f40aa1d28aa46a"
 },
 "developer-guide/worktree-ui-dev.md": {
 "anchors": [
@@ -9697,7 +15367,7 @@
 ]
 ]
 ],
-"sha256": "d795497887ef5e51430eda1d163bf72c301e15f90c9138421d4575d24dca9d08"
+"sha256": "a02d6bbec4403b29c281443c0f2849b17d238d2b2e8b3ccf7e5aaf2aed1f65cf"
 },
 "guides/github-pr-review-agent.md": {
 "anchors": [
@@ -15205,7 +20875,7 @@
 ]
 ]
 ],
-"sha256": "dfa50bea55b2786a9a936fbf00d7df188612436c262d91b395f8d4569d15e436"
+"sha256": "e672b48c29e2449badae0b3eff11b52ca7df8095caf47be6cfe0dee5f1774fcc"
 },
 "reference/faq.md": {
 "anchors": [
@@ -16666,7 +22336,7 @@
 ]
 ]
 ],
-"sha256": "52d387ff410ecf30c8f46f1da96741eaa48ee331036bc45a371783df1ce7e591"
+"sha256": "3087395e9e3b30113691be8b84bdef8c2c92254bb44a148698133ee03a0df2f2"
 },
 "reference/toolsets-reference.md": {
 "anchors": [
@@ -17356,6 +23026,12 @@
 ]
 ],
 [
+"Memory limits for commands and workers Copy Anchor Link",
+[
+"memory-limits-for-commands-and-workers"
+]
+],
+[
 "terminal.home_mode Copy Anchor Link",
 [
 "terminalhome_mode"
@@ -17866,12 +23542,6 @@
 ]
 ],
 [
-"File-mutation verifier Copy Anchor Link",
-[
-"file-mutation-verifier"
-]
-],
-[
 "UI language for static messages Copy Anchor Link",
 [
 "ui-language-for-static-messages"
@@ -18106,7 +23776,7 @@
 ]
 ]
 ],
-"sha256": "9490c699bbc02adf9a79e3e8bd91b325f948088e796f9e7a1d5815d1c77895d8"
+"sha256": "80442c993c78e2a3589349de78fa9566e07438e50f3c2d7a8004b8e1836ba174"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -18644,7 +24314,7 @@
 ]
 ]
 ],
-"sha256": "cea6c8380a2bc1ffc0e04cd529f11c4dadb80c69b0d49e097300022ab949f9a5"
+"sha256": "9eb3c60b2ada226bd0515f409a38673a1a629dee04da57ee4ed9e1a4c15c4555"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -19544,6 +25214,18 @@
 ]
 ],
 [
+"Busy sessions: if_busy Copy Anchor Link",
+[
+"busy-sessions-if_busy"
+]
+],
+[
+"POST /v1/runs/{run_id}/cancel Copy Anchor Link",
+[
+"post-v1runsrun_idcancel"
+]
+],
+[
 "GET /v1/runs/{run_id} Copy Anchor Link",
 [
 "get-v1runsrun_id"
@@ -19742,7 +25424,7 @@
 ]
 ]
 ],
-"sha256": "73b4d13e6936edeb74d61f5e85eb3c91c75c5830c8c291192b5c7cc492c2cf9f"
+"sha256": "f9822b926e628758c8ac8e56b8372493760247ce4bd732419b326304a9646d77"
 },
 "user-guide/features/batch-processing.md": {
 "anchors": [
@@ -21009,7 +26691,7 @@
 ]
 ]
 ],
-"sha256": "67f6cfc594f91f16d6443173b2ee1dbfc48090d13c4b4e875c7a8a3870bf99a6"
+"sha256": "0251a59f519016fd6a5b4e009b567a3a49a48347e582452481ffc43893ca61c8"
 },
 "user-guide/features/cron.md": {
 "anchors": [
@@ -21500,7 +27182,7 @@
 ]
 ]
 ],
-"sha256": "34c7a74d4acf6fedb6ee9653843ab7efe370cbd23c70952f0760194f7d3f1a93"
+"sha256": "b5baf02a2c3efbdd026645d672bc3145cfd60f7ccd88b5e09904defdeca86a44"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -21663,6 +27345,12 @@
 "How Subagent Context Works Copy Anchor Link",
 [
 "how-subagent-context-works"
+]
+],
+[
+"Check receipts: what the subagent actually ran Copy Anchor Link",
+[
+"check-receipts-what-the-subagent-actually-ran"
 ]
 ],
 [
@@ -21882,7 +27570,7 @@
 ]
 ]
 ],
-"sha256": "6dc400b1a404a107f4aedcaf5d7042345a4af1610cace50661b528b5d8d8227d"
+"sha256": "4b66eee33447516d32e5d22eaf0adb6090449f0d1d63ae81e877b3ccc97c2b6e"
 },
 "user-guide/features/deliverable-mode.md": {
 "anchors": [
@@ -23073,6 +28761,12 @@
 ]
 ],
 [
+"llm_http_response Copy Anchor Link",
+[
+"llm_http_response"
+]
+],
+[
 "Auxiliary-call observer hooks Copy Anchor Link",
 [
 "auxiliary-call-observer-hooks"
@@ -23247,7 +28941,7 @@
 ]
 ]
 ],
-"sha256": "96007c86fda61e24e33b4b03e475ce02bfd7520c2f5c560e8cc5b9de2576e42b"
+"sha256": "1edca0f162eb84ce2e617ef17806ca2ae8e3ab32f6b574c37a9c52055025231d"
 },
 "user-guide/features/image-generation.md": {
 "anchors": [
@@ -25642,7 +31336,7 @@
 ]
 ]
 ],
-"sha256": "4cbeed11c4324db205fed6ff0f1107bc8ec618bca97b68b0bcdf7175dc3a0d57"
+"sha256": "fc300a3b0b7d888971733a93c85df4726e84bbd39d37752306b5df278cffebb1"
 },
 "user-guide/features/provider-routing.md": {
 "anchors": [
@@ -26590,6 +32284,12 @@
 ]
 ],
 [
+"When a connector call fails Copy Anchor Link",
+[
+"when-a-connector-call-fails"
+]
+],
+[
 "Configuration reference Copy Anchor Link",
 [
 "configuration-reference"
@@ -26662,7 +32362,7 @@
 ]
 ]
 ],
-"sha256": "d803ec3576e7c4f52e8d9f4d6abd616d8842b27dd78e76517c77860f8cdb9c71"
+"sha256": "f1f3ed81aa3d67a66eb028008766119445b589529a52fa81b0433d589e7da875"
 },
 "user-guide/features/tool-search.md": {
 "anchors": [
@@ -35356,7 +41056,7 @@
 ]
 ]
 ],
-"sha256": "4d16a6e3a94a5e42feda358569147055f003cfb10523ab26dd61a38ad73a7976"
+"sha256": "65ae821b337c33196d49ed6cb3940b4e5b0a006908b6067f93e78fe925fdfd98"
 },
 "user-guide/session-storage-recovery.md": {
 "anchors": [

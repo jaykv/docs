@@ -6,7 +6,7 @@ Antigravity uses a unified fine-grained permission engine to evaluate sensitive 
 
 Remote Agents
 
-Remote Agents use separate global permission settings (**Settings** > **General** > **Permissions** > **Remote**, or `/config` > **Remote Agent** in the CLI), default to **Always proceed (Turbo)**, and don’t support the **Auto** permission preset yet. [Learn more](/docs/remote-agents#permissions-and-settings).
+Remote Agents use separate global permission settings (**Settings** > **Permissions** > **Remote**, or `/config` > **Remote Agent** in the CLI), default to **Always proceed (Turbo)**, and don’t support the **Auto** permission preset yet. [Learn more](/docs/remote-agents#permissions-and-settings).
 
 ## Antigravity App
 
@@ -51,7 +51,7 @@ You can set a preset for all projects, override it for a single project, or swit
 
 ##### For all projects
 
-To change the preset for all projects, open **Settings** > **General** > **Global Permissions** > **Permission Preset** (**Permissions** > **This Computer** if remote agents are available to you):
+To change the preset for all projects, open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you):
 
 ![The Permission Preset list open under Global Permissions in Settings > General, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-preset-settings.png)
 

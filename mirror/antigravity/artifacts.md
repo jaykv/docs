@@ -24,7 +24,7 @@ The desktop app features a visual sidebar and review pane specifically optimized
 Antigravity Mobile renders deliverables natively on Android, iOS, and iPadOS so you can verify progress on the go:
 
 *   **Rich viewers**: Inspect Markdown plans, syntax-highlighted code blocks, LaTeX math, carousels, interactive HTML embeds, inline PDFs (Jetpack PDF on Android; PDFKit on iOS), inline video playback, zoomable images, and **Review Changes** unified diffs—then export via native **Save** or **Share**.
-*   **Foldable, iPhone Duo, and iPad split view**: Open artifacts and code diffs in a persistent right-hand inspector alongside your conversation on unfolded Android foldables, unfolded iPhone Duo, and iPad.
+*   **Foldable, tablet, iPhone Duo, and iPad split view**: Open artifacts and code diffs in a persistent right-hand inspector alongside your conversation on unfolded Android foldables, Android tablets, unfolded iPhone Duo, and iPad.
 *   **Inline artifact comments and Quote**: Select passages in Markdown artifacts to add inline **Comments** (queued into a review or sent immediately), or select text in an agent response and tap **Quote** to stage the passage above the composer. (For inline diff line comments, open the synced conversation in the desktop Antigravity App.)
 
 ### Antigravity CLI

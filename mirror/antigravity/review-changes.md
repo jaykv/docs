@@ -130,10 +130,10 @@ When nothing is left to commit but the branch has commits to push, the button ch
 
 In **Antigravity Mobile** (Android, iOS, and iPadOS), tap **Review Changes** on a turn summary card to inspect the unified diff of files modified by the agent across both **Remote Agents** and **Remote Control** sessions.
 
-### Inspect diffs on phones, foldables, iPhone Duo, and iPad
+### Inspect diffs on phones, foldables, tablets, iPhone Duo, and iPad
 
 *   **Phone view**: Opens a dedicated unified diff sheet with per-file added and removed line highlighting so you can verify edits before approving the next step.
-*   **Android foldables, iPhone Duo & iPad**: Automatically expands into a two-pane split inspector so you can follow the live conversation on the left while scrolling through `Review Changes` diffs or interactive previews on the right (with a draggable hinge-aware divider on foldables such as Pixel Fold):
+*   **Android foldables and tablets, iPhone Duo & iPad**: Automatically expands into a two-pane split inspector so you can follow the live conversation on the left while scrolling through `Review Changes` diffs or interactive previews on the right (with a draggable divider on `600dp+` Android foldables and tablets, hinge-aware on foldables such as Pixel Fold):
 
 ![Antigravity Mobile interactive artifact preview on iOS alongside Review Changes unified diffs on iOS and Android](/assets/image/docs/mobile-diffs-artifacts-dec6.jpg)
 

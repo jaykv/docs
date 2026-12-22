@@ -1,15 +1,15 @@
 # Google Antigravity
 
-> Google Antigravity is Google's Gemini-powered AI agent platform for coding and knowledge work, available as a Desktop App, native Mobile apps (Android, iOS, and iPadOS), Web app, Agentic IDE, IDE extensions, terminal CLI, and Python SDK across macOS, Windows, Linux, Googlebook, Android, iOS, and iPadOS.
+> Google Antigravity is Google's Gemini-powered AI agent platform for coding and knowledge work, available as a Desktop App, native Mobile apps (Android, iOS, and iPadOS), Web app, Agentic IDE, IDE extensions, terminal CLI, and Python SDK across macOS, Windows, Linux, ChromeOS, Googlebook, Android, iOS, and iPadOS.
 
 ## Core pages
 
 - [Homepage](https://antigravity.google/): Main landing page for Google Antigravity.
 - [Download for macOS](https://antigravity.google/download/?os=mac): Download Antigravity App and IDE for macOS (Apple Silicon and Intel).
 - [Download for Windows](https://antigravity.google/download/?os=windows): Download Antigravity App, CLI, and IDE for Windows (x64 and ARM64).
-- [Download for Linux](https://antigravity.google/download/?os=linux): Download Antigravity App, CLI, and IDE for Linux (x64 and ARM64).
+- [Download for Linux](https://antigravity.google/download/?os=linux): Download Antigravity App, CLI, and IDE for Linux (x64 and ARM64) and ChromeOS (Linux development environment).
 - [Download for Googlebook](https://antigravity.google/download/?os=googlebook): Get Antigravity on Googlebook via Google Play and Linux Terminal.
-- [Download for Android](https://antigravity.google/download/?os=android): Install Google Antigravity for Android phones and foldables on Google Play.
+- [Download for Android](https://antigravity.google/download/?os=android): Install Google Antigravity for Android phones, foldables, and tablets on Google Play.
 - [Download for iOS and iPadOS](https://antigravity.google/download/?os=ios): Install Google Antigravity for iPhone, iPhone Duo, and iPad on the App Store.
 - [Pricing](https://antigravity.google/pricing/): Free tier, Google AI Pro and Ultra plans, and Gemini Enterprise for teams.
 - [Changelog](https://antigravity.google/docs/changelog/): Detailed historical release updates across App, CLI, IDE, IDE extensions, and SDK.
@@ -26,8 +26,8 @@
 
 ## Products
 
-- [Antigravity App](https://antigravity.google/product/antigravity-2/): Desktop command center for running and verifying multiple parallel Gemini-powered coding and knowledge-work agents on macOS, Windows, Linux, and Googlebook.
-- [Antigravity Mobile](https://antigravity.google/product/antigravity-mobile/): Native Android, iOS, and iPadOS apps for launching and steering cloud Remote Agents and paired Remote Control sessions on phones, foldables, and iPad.
+- [Antigravity App](https://antigravity.google/product/antigravity-2/): Desktop command center for running and verifying multiple parallel Gemini-powered coding and knowledge-work agents on macOS, Windows, Linux, ChromeOS, and Googlebook.
+- [Antigravity Mobile](https://antigravity.google/product/antigravity-mobile/): Native Android, iOS, and iPadOS apps for launching and steering cloud Remote Agents and paired Remote Control sessions on phones, foldables, tablets, and iPad.
 - [Antigravity extensions](https://antigravity.google/docs/ide/extensions/): Official IDE extensions bringing Antigravity agents natively into VS Code, JetBrains, Visual Studio, Zed, Xcode, and Eclipse.
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli/): Lightweight, terminal-first interface for developers working in the shell.
 - [Antigravity IDE](https://antigravity.google/product/antigravity-ide/): Standalone agentic development editor integrating autonomous workflows and interactive artifact review.
@@ -125,7 +125,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 ### Antigravity Mobile
 - [Antigravity Mobile overview](https://antigravity.google/docs/mobile/overview/): Check in on active agents, steer Remote Agents and Remote Control sessions, review code diffs and artifacts, and approve actions from Android, iOS, and iPadOS.
 - [Get started with Antigravity Mobile](https://antigravity.google/docs/mobile/getting-started/): Install Antigravity Mobile on Android 14+, iOS 26, or iPadOS 26, sign in with your Google Account, pair Remote Control, and configure notifications.
-- [Mobile workflows and UI](https://antigravity.google/docs/mobile/workflows/): Walk through cloud agents, Remote Control, approvals, Review Changes diffs, live browser streaming, adaptive foldable, iPhone Duo, and iPad split views, and plugins across Android and iOS.
+- [Mobile workflows and UI](https://antigravity.google/docs/mobile/workflows/): Walk through cloud agents, Remote Control, approvals, Review Changes diffs, live browser streaming, adaptive foldable, tablet, iPhone Duo, and iPad split views, and plugins across Android, iOS, and iPadOS.
 
 ### Antigravity CLI
 - [CLI settings and tips](https://antigravity.google/docs/cli/using/): Antigravity CLI provides a flexible configuration system to customize workspace behavior, safety restrictions, editor preferences, visual style, and…
@@ -135,6 +135,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [ACP server (agy acp)](https://antigravity.google/docs/cli/acp/): Use Antigravity CLI as the coding agent inside your editor.
 - [Reviewing artifacts](https://antigravity.google/docs/cli/artifacts/): Audit generated code, review implementation proposals, attach line-level feedback comments, and verify visual media assets before applying edits to your…
 - [Managing conversations](https://antigravity.google/docs/cli/conversations/): Resume prior development threads, scope active histories to local workspaces, fork or compact sessions, and list, clean, or compact saved conversations from…
+- [Agent View](https://antigravity.google/docs/cli/agent-view/): Monitor, search, and triage parallel CLI conversations in a split terminal workspace.
 - [Choose an execution mode](https://antigravity.google/docs/cli/modes/): Control whether Antigravity CLI pauses to ask before modifying files or executing commands during a session.
 - [Vim editor mode](https://antigravity.google/docs/cli/vim-editor-mode/): Edit prompts with modal Vim keybindings instead of the default flat text editor.
 - [CLI AI credits](https://antigravity.google/docs/cli/credits/): The Antigravity CLI integrates with your subscription to monitor and manage your AI Premium credits and usage quotas.

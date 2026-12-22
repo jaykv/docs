@@ -30,9 +30,9 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/linux-arm/Antigravity.tar.gz)
     
-    **Requirements:** Linux with glibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
+    **Requirements:** Linux (glibc >= 2.28, glibcxx >= 3.4.25) or ChromeOS ([setup guide](/docs/getting-started/#chromeos))
     
-    Extract the archive with `tar -xzf Antigravity.tar.gz` and launch `./Antigravity`.
+    Extract the downloaded `.tar.gz` archive in your terminal and run the Antigravity binary inside it.
     
     **Googlebook:**
     
@@ -49,6 +49,30 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     **Requirements:** Any modern desktop or mobile browser (personal Google Account on any plan, or an eligible Gemini Team plan or Google Workspace pay-as-you-go account when enabled by an administrator, for cloud Remote Agents)
     
     Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents/) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control/).
+    
+    **Installing on ChromeOS (Chromebooks):**
+    
+    1.  Turn on the [Linux development environment](https://support.google.com/chromebook/answer/9145439) in ChromeOS **Settings > About ChromeOS > Developers**, then open **Terminal**.
+        
+    2.  Check your architecture (`x86_64` for **x64**, `aarch64` for **ARM64**):
+        
+        ```bash
+        uname -m
+        ```
+        
+    3.  Download `Antigravity.tar.gz` from the [Linux download page](/download/?os=linux), then drag it from **Downloads** into **Linux files** in the ChromeOS **Files** app.
+        
+    4.  Extract and launch in **Terminal**:
+        
+        ```bash
+        tar -xzf Antigravity.tar.gz
+        ./Antigravity-*/antigravity-app
+        ```
+        
+    
+    **Alternative (no local setup):** Open [antigravity.google.com](https://antigravity.google.com) in Chrome—useful if Linux is disabled on a managed Chromebook. _(The Google Play app is for Android devices and Googlebook OS, not standard ChromeOS.)_
+    
+    Prefer the terminal? Follow the [CLI install steps](/docs/getting-started/?tab=cli). Hitting a display error? See [ChromeOS display troubleshooting](/docs/troubleshooting/#chromeos-display-errors).
     
 2.  Launch Google Antigravity from your applications launcher or menu.
     
@@ -74,9 +98,9 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     [Get it on Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity) · [Mobile setup guide](/docs/mobile/getting-started/)
     
-    **Requirements:** Android 14 or later (phones and foldables; personal Google Account or eligible Google Workspace account)
+    **Requirements:** Android 14 or later (phones, foldables, and tablets; personal Google Account or eligible Google Workspace account)
     
-    Supports Android phones and foldables (including two-pane split view on 600dp+ unfolded displays such as Pixel Fold). Google Play also serves Googlebook from the same listing; Android Wi-Fi tablets are not supported.
+    Supports Android phones, foldables, and tablets (including adaptive two-pane split view on 600dp+ unfolded foldable and tablet displays). Google Play also serves Googlebook desktop from the same listing.
     
     **iOS and iPadOS:**
     
@@ -120,13 +144,13 @@ For supported accounts (including Google Workspace eligibility), host versions, 
 
 1.  Install the Antigravity CLI (`agy`) binary using the automated installer for your operating system:
     
-    **macOS / Linux / Googlebook:**
+    **macOS / Linux / ChromeOS / Googlebook:**
     
     ```bash
     curl -fsSL https://antigravity.google/cli/install.sh | bash
     ```
     
-    Default binary location: `~/.local/bin/agy`
+    Default binary location: `~/.local/bin/agy`. On ChromeOS, run this command in the Linux Terminal after enabling the [Linux development environment](https://support.google.com/chromebook/answer/9145439).
     
     **Windows (PowerShell):**
     
@@ -216,7 +240,7 @@ For authentication options or work accounts, see the **[Authenticate guide](/doc
     
     [Download Antigravity IDE](/download#antigravity-ide)
     
-    **Requirements:** macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25).
+    **Requirements:** macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / ChromeOS (Linux development environment) / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25).
     
     Download the standalone **Antigravity IDE** installer for your platform from [antigravity.google/download](/download). When a new version is available on macOS or Windows, Antigravity IDE downloads it in the background and prompts you to click **Restart to Update** (a system-wide Windows installation shows **Install Update** instead). On Linux, an **Update Available** button appears in the title bar and a badge appears on your account icon. Click **Update Available** for instructions: if you installed Antigravity IDE with a package manager such as apt, update it through your system’s update process; if you installed it from the tarball, download the new tarball yourself:
     
@@ -226,7 +250,7 @@ For authentication options or work accounts, see the **[Authenticate guide](/doc
     
     ![The Antigravity IDE editor with the Agent side panel open on the right, showing a new conversation with Gemini 4 Argon Medium selected in the model picker](/assets/image/docs/editor-open-agent-manager.png)
     
-2.  Sign in with your personal Google Account, [Google Workspace account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions—GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio) when prompted in the Antigravity panel or settings.
+2.  Sign in with your personal Google Account, [Google Workspace account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions for VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
 
 ### Antigravity SDK
 
@@ -308,7 +332,7 @@ Start a new cloud run or steer a repository on a connected computer directly fro
     
 4.  Select your model and [permission preset](/docs/permissions/?tab=mobile) (**Turbo** by default or **Request review** on new cloud runs; Remote Control sessions inherit the host computer’s default and also support **Auto** where available) and tap **Send**.
     
-5.  Follow live tool calls, active subagents, and **Watch live** browser cards as the agent works, then open interactive HTML previews (**Preview** and **Code**), preview `localhost` servers, and inspect unified **Review Changes** diffs—automatically arranged side by side on unfolded foldables, iPhone Duo, and iPad:
+5.  Follow live tool calls, active subagents, and **Watch live** browser cards as the agent works, then open interactive HTML previews (**Preview** and **Code**), preview `localhost` servers, and inspect unified **Review Changes** diffs—automatically arranged side by side on unfolded foldables, Android tablets, iPhone Duo, and iPad:
     
     ![Antigravity Mobile on iPhone and Android Pixel showing a live interactive API status and latency monitor artifact preview alongside a Review Changes unified diff](/assets/image/docs/mobile-live-run-dec6.jpg)
 
@@ -454,7 +478,7 @@ For more about searching conversations, files, and commands, see [Search and com
 | **Watch live** and **Take Control** | Stream active browser subagent steps live on Cloud and Remote Control, and take interactive control (for sign-ins or manual steps) on paired Remote Control hosts before handing control back. |
 | Quick launch and handoff links | Open `antigravity.google.com` `/r/` and `/remote/` handoff links or scan pairing QR codes on Android and iOS (plus `antigravity://open` and `antigravity://plugin/<id>` on iOS and iPadOS); on Android, capture from the Share sheet, launcher shortcuts, **New run** and **Voice run** Quick Settings tiles, and the **Ask Antigravity** text action. |
 
-Explore all gestures, two-pane foldable and iPad layouts, and notification controls in [Mobile workflows](/docs/mobile/workflows/).
+Explore all gestures, two-pane foldable, tablet, and iPad layouts, and notification controls in [Mobile workflows](/docs/mobile/workflows/).
 
 ### Antigravity Web
 

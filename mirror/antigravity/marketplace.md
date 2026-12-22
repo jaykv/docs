@@ -492,6 +492,16 @@ AlphaGenome and major genetics databases to analyze DNA variants, gene regulatio
 
 [Guide](/docs/build-with-google/#science "View in Build with Google")
 
+### GitHub
+
+Google
+
+Build with Google
+
+Review pull requests, triage issues, debug GitHub Actions runs, and call the GitHub API from your AI tools. Sets up the official gh CLI for you.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/github "Open GitHub in the Antigravity App")
+
 ### Gmail
 
 Google
@@ -1110,6 +1120,18 @@ Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spa
 
 [Docs](https://github.com/databricks/databricks-agent-skills "Docs / repository")
 
+### Datasite
+
+Partner
+
+Business
+
+Connect Antigravity to Datasite to discover deal rooms, search permitted content, review Q&A, and manage supported M&A workflows under existing access controls.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/datasite "Open Datasite in the Antigravity App")
+
+[Docs](https://www.datasite.com/ "Docs / repository")
+
 ### Descrybe Legal Engine
 
 Partner
@@ -1360,6 +1382,18 @@ Connect your agent to invideo's AI-native video editor. It trims, grades and mix
 
 [Docs](https://docs.invideo.io/start/antigravity "Docs / repository")
 
+### Juro contracts
+
+Partner
+
+Productivity & Project Management
+
+Search, summarise and answer questions about the contracts in your Juro repository, create contracts from your Juro templates, update contract details, upload and download documents, and send contr…
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/juro-contracts "Open Juro contracts in the Antigravity App")
+
+[Docs](https://juro.com/ "Docs / repository")
+
 ### Keenable
 
 Partner
@@ -1468,6 +1502,18 @@ Search what LegalQuants members know about legal AI: community discussions, cura
 
 [Docs](https://www.legalquants.com/ "Docs / repository")
 
+### LegalZoom
+
+Partner
+
+Business
+
+Research legal topics, compare business structures, explore LLC formation packages, and connect with licensed LegalZoom attorneys via MCP.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/legalzoom "Open LegalZoom in the Antigravity App")
+
+[Docs](https://www.legalzoom.com/ "Docs / repository")
+
 ### Levels.fyi
 
 Partner
@@ -1479,6 +1525,18 @@ Salaries, jobs & career advice. Levels.fyi is your career companion to ensure yo
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/levels-fyi "Open Levels.fyi in the Antigravity App")
 
 [Docs](https://www.levels.fyi/?from=antigravity_plugin "Docs / repository")
+
+### Lloyd by The L Suite
+
+Partner
+
+Business
+
+Legal AI for in-house counsel: answers and Word redlines that start from your positions and add what L Suite peers do, with linked sources.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/lloyd "Open Lloyd by The L Suite in the Antigravity App")
+
+[Docs](https://www.lsuite.co/ "Docs / repository")
 
 ### Matrixify
 

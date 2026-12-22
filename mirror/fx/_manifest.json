@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://fx.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-19T15:00:57+00:00",
-  "content_hash": "114a0cc081550ac989447fc6c8a2cdfc88181ea7b8c918f357e89d884116f6ff",
+  "updated": "2026-12-22T16:46:42+00:00",
+  "content_hash": "15b49f243dcf907c5038ef674a366df9a9fe748b1bd6d8843921bdafedb2175a",
   "pages": 50,
   "failed": [],
   "files": [
@@ -204,7 +204,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/themes.md",
       "converted_from_html": false,
-      "sha256": "be072d879e526f1b69f48bbc5d135abc89bac7fc98f1c327aa8dbab5ae85d72d"
+      "sha256": "e4a4ab4752e13f5e8f80e50a0abf40cf48f6b0e74d145f9d31b7a8efe8061c3b"
     },
     {
       "path": "capabilities/skills.md",

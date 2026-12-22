@@ -2,6 +2,13 @@
 
 # Terminal Environment Provider Plugins
 
+> [!WARNING]
+>
+> **Legacy native API**
+>
+> `ctx.register_terminal_environment_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`TerminalEnvironmentProvider`](/docs/developer-guide/plugins/sdk/terminal); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide).
+> Existing plugins keep loading, and this page documents their API.
+
 Hermes runs shell commands through a pluggable set of **terminal backends**.
 The built-in backends (local, Docker, Modal, Daytona, Vercel Sandbox, SSH)
 live in the core repo under `terminal_backends/`. The official

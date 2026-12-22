@@ -60,7 +60,7 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Orchestrator
 
-Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (such as Gemini 4 Hydrogen) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. On Google AI Ultra and Google AI Pro, you can customize your default **Orchestrator Model** and **Executor Model** in the Antigravity App under **Settings** > **Models** > **Orchestrator Settings** or pick a planner for a single conversation from the **Orchestrator** submenu, and step the **Planner** bar on the **Orchestrator** row in `/model` in the CLI; in Gemini Enterprise, Orchestrator only runs Gemini 4 Carbon paired with Gemini 4 Hydrogen (custom role selection isn’t available). Orchestrator is available on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
+Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (Gemini Helium by default, falling back to Gemini Hydrogen where Gemini Helium isn’t available) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. In local sessions on supported builds, customize your default **Orchestrator Model** and **Executor Model** in the Antigravity App under **Settings** > **Models** > **Orchestrator Settings** (or pick a planner for a single conversation from the **Orchestrator** submenu). In the CLI, configure **Planner** and **Executor** roles on the **Orchestrator** row in `/model`. Orchestrator is available on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
 
 [Learn more about Orchestrator](/docs/models#orchestrator).
 
@@ -74,7 +74,7 @@ In the side panel’s **Overview**, open **Subagents** and select a subagent to 
 
 ### Antigravity Mobile
 
-Track active child agents from the status pill above the composer, open **Subagents** from the conversation overflow menu to browse **Active** and **Previous** subagents, tap any inline subagent card to inspect its read-only transcript, or tap **Stop** to interrupt a subagent from your phone, foldable, or iPad.
+Track active child agents from the status pill above the composer, open **Subagents** from the conversation overflow menu to browse **Active** and **Previous** subagents, tap any inline subagent card to inspect its read-only transcript, or tap **Stop** to interrupt a subagent from your phone, foldable, tablet, or iPad.
 
 ### Antigravity CLI
 
@@ -175,7 +175,7 @@ To turn on Remote Control:
 
 ### Antigravity App
 
-In **Settings**, open **Application** and turn on **Enable Remote Control**. You can then enter a **Device Name** to identify the machine.
+In **Settings**, open **Environments** (under **System**) and turn on **Enable Remote Control**. You can then enter a **Device name** to identify the computer and scan the QR code or click **copy link** (or click **Pair a new device** on supported work accounts).
 
 ### Antigravity Mobile
 
@@ -380,9 +380,9 @@ These features are tailored to native **Android 14+**, **iOS 26+**, and **iPadOS
 
 Open straight to a live dashboard grouped by **Status** (**Pinned**, **Unread**, **Running**, **Idle**) or **Project** with a badged **View options** menu (**Needs you** and **Archived** filters), device scoping (**All devices**, **Remote**, or a paired workstation), and separate **Needs you** and **Finished runs** push notification channels that redact sensitive code on locked screens.
 
-### Adaptive foldable, iPhone Duo, and iPad split view
+### Adaptive foldable, tablet, iPhone Duo, and iPad split view
 
-On unfolded Android foldables (`600dp+`, such as Pixel Fold), unfolded iPhone Duo, and iPad, Antigravity Mobile expands into a two-pane inspector so you can follow active turns on the left while reviewing unified **Review Changes** diffs, interactive artifact previews, inline PDFs, or HTML embeds on the right.
+On unfolded Android foldables (`600dp+`, such as Pixel Fold), Android tablets, unfolded iPhone Duo, and iPad, Antigravity Mobile expands into a two-pane inspector so you can follow active turns on the left while reviewing unified **Review Changes** diffs, interactive artifact previews, inline PDFs, or HTML embeds on the right.
 
 ### Android
 
@@ -415,6 +415,14 @@ Run `agy` to work with the agent in an interactive terminal UI. Besides the shar
 *   **Execution modes**: [Choose an execution mode](/docs/cli/modes) to control whether the CLI pauses to ask before it modifies files or runs commands.
 
 [Browse all CLI commands](/docs/cli/reference).
+
+### Agent View and shared local server
+
+Run `agy agentview` (or press Option + \[ on macOS or Alt + \[ on Windows and Linux) to monitor, search, and triage parallel conversations in a split terminal workspace (`v1.6.0+`). Conversations group automatically by urgency (**Pinned**, **Needs you**, **Working**, **Unread**, **Recent**, and **Older**), and you can preview the latest turn or approve pending requests inline without leaving your active chat.
+
+A persistent shared local CLI server (`agy server`) backs Agent View so multiple terminals share live state. Run `/detach` to leave active turns running in the background, then reattach later with `agy agentview` or `agy --server -c`.
+
+[Learn more about Agent View](/docs/cli/agent-view).
 
 ### Review changes with `/diff`
 

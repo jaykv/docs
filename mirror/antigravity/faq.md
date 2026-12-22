@@ -411,7 +411,7 @@ Google Antigravity supports any public text-based programming language or framew
 
 ## Which devices and accounts work with Antigravity Mobile?
 
-[Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones and foldables via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). For full device, plan, host version, and [regional availability](#mobile-regional-availability) details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
+[Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones, foldables, and tablets via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). For full device, plan, host version, and [regional availability](#mobile-regional-availability) details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
 
 ## Does Google Antigravity currently support worktrees?
 

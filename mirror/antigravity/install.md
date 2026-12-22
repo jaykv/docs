@@ -73,7 +73,7 @@ For automated or headless workflows, you can authenticate Antigravity App using 
 
 #### Google Account sign-in (Android and iOS)
 
-1.  Install **Antigravity Mobile** from Google Play (**Android 14+ / API 34+** phones and foldables) or the Apple App Store (**iOS 26+ / iPadOS 26+**). See [Get started with Antigravity Mobile](/docs/mobile/getting-started/).
+1.  Install **Antigravity Mobile** from Google Play (**Android 14+ / API 34+** phones, foldables, and tablets) or the Apple App Store (**iOS 26+ / iPadOS 26+**). See [Get started with Antigravity Mobile](/docs/mobile/getting-started/).
 2.  Tap **Continue with Google** (iOS and iPadOS) or choose your account (Android; for example, **Continue as <name>**) to sign in with your personal Google Account or eligible [Google Workspace](/docs/workspace) account.
 3.  Tap **Turn on notifications** during onboarding (or enable notifications later in **Settings**) so **Needs you** and **Finished runs** alerts reach your device right away.
 

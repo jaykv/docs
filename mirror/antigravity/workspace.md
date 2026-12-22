@@ -9,7 +9,7 @@ Use Google Antigravity with your Google Workspace `@yourcompany.com` account—n
 
 Prefer predictable per-seat usage instead of (or stacked with) Workspace pay-as-you-go? Subscribe directly and manage seats in the Gemini Admin Console—no Google Cloud setup required:
 
-*   **[Start Team Standard trial](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
+*   **[Buy Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
 *   **Shared per-user quota**: Each seat includes a per-user quota shared between Antigravity and Gemini agent.
 *   **Terms and privacy**: Governed by the [Antigravity Terms of Service](/terms) and [Google Privacy Policy](/privacy); by default, data processed by Antigravity in Gemini Team plans is not used to train AI models.
 
@@ -157,7 +157,7 @@ Workspace pay-as-you-go shares the **[Gemini Admin Console](/docs/business/gemin
 **Gemini Team plans** and **Google Workspace pay-as-you-go** include these models, subject to your administrator’s **Allowed models** setting in **Developer tools > Antigravity**:
 
 *   **[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity)**, **[Gemini Helium](/blog/gemini-helium-in-google-antigravity)**, **[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity)**, and **[Gemini Neon](/blog/gemini-4-neon-in-google-antigravity)**
-*   **[Orchestrator](/docs/models#orchestrator)**: Available automatically in the App and CLI when both **Gemini Carbon (`High`)** and **Gemini Hydrogen (`High`)** are allowed.
+*   **[Orchestrator](/docs/models#orchestrator)**: Available automatically in the App and CLI under **All Gemini models** or **All models, including third-party models**, with custom planner and executor selection in local sessions on **Antigravity App `v2.40.0+`** and **CLI `v1.5.28+`**.
 *   **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)**: Billed from your organization’s prepaid credit balance.
 
 **Gemini Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.

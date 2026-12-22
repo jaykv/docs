@@ -17,9 +17,12 @@ Remote Control is available on personal Google Accounts, and on eligible **[Gemi
 You can enable Remote Control directly from the Antigravity App settings:
 
 1.  Open the **Settings** panel by pressing Cmd + , (or Ctrl + , on Linux and Windows), or click **Settings** at the bottom of the left sidebar.
-2.  Navigate to the **Application** section.
-3.  Toggle **Enable Remote Control** to **On**.
-4.  _(Optional)_ Enter a **Device Name** (for example, `workstation-primary` or `server-machine`) to easily identify this machine in your instance list.
+2.  Under **System**, select **Environments**.
+3.  In the **Remote Control** section, toggle **Enable Remote Control** on.
+4.  _(Optional)_ Enter a **Device name** (for example, `workstation-primary` or `server-machine`) to identify this computer in your device list.
+5.  To connect from another device, scan the QR code displayed beside **Device name**, click **copy link** to copy the device link (or click **Pair a new device** on supported work accounts), or open **Remote Control** from a conversation’s title-bar menu (**⋮**).
+
+![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png)
 
 #### Connecting from a web browser
 
@@ -52,12 +55,12 @@ Once **Remote Control** is enabled on your desktop Antigravity App (`2.11.0+`; `
 ![Devices switcher on iPhone in dark and light mode alongside Android Pixel toggling across All devices, Remote, and paired Remote Control computers](/assets/image/docs/mobile-remote-control-devices.jpg)
 
 1.  Install **Antigravity Mobile** ([Get started with Antigravity Mobile](/docs/mobile/getting-started/)) on **Android 14+** or **iOS 26+ / iPadOS 26+** and sign in with the same [eligible Google Account](/docs/mobile/overview/#eligibility) used on your host machine.
-2.  Pair directly by scanning the host QR code with the built-in in-app QR scanner or opening an `antigravity.google.com` `/r/` or `/remote/` link (via Android App Links or iOS Universal Links; the in-app parser also accepts `antigravity.google` links), **or** open the **All devices** picker on Home (including **Connect a Computer…**) or the **Devices** sheet in the composer.
+2.  Pair directly by scanning the QR code shown under **Settings** > **Environments** > **Remote Control** in the desktop Antigravity App (or from a conversation’s title-bar menu (**⋮**) > **Remote Control**) using the built-in in-app QR scanner or opening an `antigravity.google.com` `/r/` or `/remote/` link (via Android App Links or iOS Universal Links; the in-app parser also accepts `antigravity.google` links), **or** open the **All devices** picker on Home (including **Connect a Computer…**) or the **Devices** sheet in the composer.
 3.  Unlock the host with biometrics or your device screen lock if prompted (**Require authentication** is on by default under **Settings > Connected machines** on Android and **Settings > Connected Machines** on iOS and iPadOS), then select your online computer (**Connected · Direct** on your local network, **Connected · Relayed** remotely, or **Available** on standby when more than two computers are online). Hosts that are locked, offline, or reconnecting (**Locked**, **Connecting…**, **Reconnecting…**, **Offline**) display live status badges in the list.
 4.  Pick a local repository and branch—or select **Clone from GitHub…**, **Open Folder…** (including **New Folder**), or create an isolated Git worktree—from the native bottom sheet, then send your prompt.
 5.  Tap **Watch live** on running `browser` subagent cards to view frames (and **Take control** / **Hand back** on Android or **Take Control** / **Hand Back** on iOS and iPadOS to interact directly), open `http://localhost:<port>` links inside an isolated in-app preview, manage that computer’s plugins from **Plugins**, and keep **Needs you** and **Finished runs** push notifications enabled (sensitive details are redacted on locked screens).
 
-On unfolded **Android foldables** (`600dp+`, such as Pixel Fold), unfolded **iPhone Duo**, and **iPad**, opening **Review Changes** or a generated artifact expands into a two-pane split view beside the live Remote Control conversation. For a full walkthrough of the mobile UI, see [Mobile workflows and UI](/docs/mobile/workflows/).
+On unfolded **Android foldables** and **Android tablets** (`600dp+`), unfolded **iPhone Duo**, and **iPad**, opening **Review Changes** or a generated artifact expands into a two-pane split view beside the live Remote Control conversation. For a full walkthrough of the mobile UI, see [Mobile workflows and UI](/docs/mobile/workflows/).
 
 ## Antigravity CLI
 
@@ -151,6 +154,8 @@ agy remote-control start     Register and start the daemon
 agy remote-control status    Show the daemon's status and instance name
 agy remote-control stop      Stop the daemon and unregister it
 ```
+
+In Antigravity CLI `v1.6.0` and later, a running Remote Control daemon also acts as the [shared local CLI server](/docs/cli/agent-view#remote-control-integration) for `agy agentview`, `agy --server`, and sessions configured with `sharedServer` set to `attach` or `auto-start`. Because Remote Control owns that process, stop or restart it with `agy remote-control stop` and `agy remote-control start` rather than `agy server stop` or `agy server restart`.
 
 #### Windows notes
 

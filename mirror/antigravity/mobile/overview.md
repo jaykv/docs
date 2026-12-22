@@ -12,7 +12,7 @@ Narrated walkthrough of Antigravity Mobile across Android (Pixel 11 Pro and Pixe
 
 | Category | Supported | Notes |
 | --- | --- | --- |
-| **Android** | Android phones and foldables (**Android 14 / API 34 or later**) | Distributed via Google Play (`com.google.android.apps.antigravity`), which automatically serves Android phones and foldables and Googlebook desktop by form factor. Android Wi-Fi tablets are not supported. |
+| **Android** | Android phones, foldables, and tablets (**Android 14 / API 34 or later**) | Distributed via Google Play (`com.google.android.apps.antigravity`), which automatically serves Android phones, foldables, and tablets as well as Googlebook desktop by form factor. |
 | **iOS and iPadOS** | iPhone, iPhone Duo, and iPad (**iOS 26 / iPadOS 26 or later**) | Native SwiftUI experience on the Apple App Store, including adaptive split-view layouts on iPad and unfolded iPhone Duo. |
 | **Google Account** | Personal Google Accounts and eligible Google Workspace accounts (Android, iOS, and iPadOS) | Supports personal Google Accounts plus eligible [Gemini Team](/docs/teams) and [Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility) accounts with remote features enabled in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (off by default) on Android, iOS, and iPadOS. **Gemini Enterprise** accounts are not supported on mobile (use the desktop [Antigravity App](/docs/install/), [Antigravity CLI](/docs/install/?tab=cli), or [IDE extensions](/docs/install/?tab=ide)). |
 | **Remote Control** | All personal plans; eligible Google Workspace accounts (Android, iOS, and iPadOS) | Pair with your desktop [Antigravity App](/docs/getting-started/) (`2.11.0+`; `2.40.0+` for work accounts), Googlebook (`2026.11.30+`), or [Antigravity CLI](/docs/cli/using/) (`1.1.18+`; `1.5.28+` for work accounts) host over encrypted WebRTC (requires **Remote Control** enabled by an administrator on work accounts). |
@@ -29,7 +29,7 @@ Antigravity Mobile shares the same account state, conversation history, and agen
 
 Run autonomous tasks in an isolated, Google-managed cloud sandbox without keeping your laptop awake.
 
-*   Start new runs against connected GitHub repositories and branches—or launch a standalone cloud run without a project—directly from your Android phone, foldable, iPhone, iPhone Duo, or iPad, and continue existing cloud projects.
+*   Start new runs against connected GitHub repositories and branches—or launch a standalone cloud run without a project—directly from your Android phone, foldable, or tablet, iPhone, iPhone Duo, or iPad, and continue existing cloud projects.
 *   Follow live tool calls, test runs, interactive HTML and `localhost` previews, browser subagent frames, and summaries in real time while away from your desk.
 *   Continue the exact same conversation when you return to the desktop Antigravity App, CLI, or web dashboard.
 
@@ -51,11 +51,11 @@ See [Remote Control](/docs/remote-control/?tab=mobile) for host pairing instruct
 
 ## Adaptive layouts across Android, iOS, and iPadOS
 
-Antigravity Mobile scales natively across each platform’s device family—from single-hand phone triage with quick bottom sheets for devices, branches, models, and approvals to two-pane side-by-side workspaces on unfolded foldables and iPad:
+Antigravity Mobile scales natively across each platform’s device family—from single-hand phone triage with quick bottom sheets for devices, branches, models, and approvals to two-pane side-by-side workspaces on unfolded foldables, Android tablets, and iPad:
 
 ### Android
 
-Move from compact single-hand workflows on Android phones (and folded cover displays) to a hinge-aware two-pane Material 3 workspace with a draggable divider on unfolded Android foldables (`600dp+`, such as Pixel 11 Pro Fold), keeping the live thread on the left and interactive artifact previews or **Review Changes** diffs on the right.
+Move from compact single-hand workflows on Android phones (and folded cover displays) to a two-pane Material 3 workspace with a draggable divider on unfolded Android foldables (`600dp+`, hinge-aware on devices such as Pixel 11 Pro Fold) and Android tablets, keeping the live thread on the left and interactive artifact previews or **Review Changes** diffs on the right.
 
 Android side by side: Pixel 11 Pro scrolling a Review Changes unified diff next to unfolded Pixel 11 Pro Fold running the live conversation and interactive artifact preview in a two-pane split view.
 

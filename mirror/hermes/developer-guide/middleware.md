@@ -2,6 +2,13 @@
 
 # Hermes Middleware
 
+> [!WARNING]
+>
+> **Legacy native API**
+>
+> `ctx.register_middleware` is deprecated for new Python plugins. Use `@plugin.middleware(...)` with the [middleware targets](/docs/developer-guide/plugins/sdk/middleware); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide).
+> Existing plugins keep loading, and this page documents their API.
+
 Hermes middleware is the behavior-changing companion to observer hooks.
 Observer hooks report what happened. Middleware can change what happens by
 rewriting a request before execution or by wrapping the execution callback

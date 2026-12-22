@@ -2,6 +2,13 @@
 
 # Building a Model Provider Plugin
 
+> [!WARNING]
+>
+> **Legacy native API**
+>
+> `register_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` or `plugin.model_provider(factory)` with [`ModelProvider`](/docs/developer-guide/plugins/sdk/providers#model-provider) or [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide).
+> Existing plugins keep loading, and this page documents their API.
+
 Model provider plugins declare an inference backend — an OpenAI-compatible endpoint, an Anthropic Messages server, a Codex-style Responses API, or a Bedrock-native surface — that Hermes can route `AIAgent` calls through. Every built-in provider (OpenRouter, Anthropic, GMI, DeepSeek, Nvidia, …) ships as one of these plugins. Third parties can add their own by dropping a directory under `$HERMES_HOME/plugins/model-providers/` with zero changes to the repo.
 
 > [!TIP]

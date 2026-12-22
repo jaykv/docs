@@ -310,6 +310,20 @@
    "sha": "9e755530bde2c09bd974caea6f9ee19796519f2de9f1d6f7cec9985bbc9257cd",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/cli/agent-view-list-only.png": {
+   "file": "_media/20b157523c9615565bc8.png",
+   "bytes": 120041,
+   "type": "image/png",
+   "sha": "dc7ace717a86766c6547bb748efd600c75496edbf54e2ea35e530537c0f8b07a",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/cli/agent-view-search.png": {
+   "file": "_media/c906bb9a7d45c55f5cf1.png",
+   "bytes": 145983,
+   "type": "image/png",
+   "sha": "64b6b1290eb5bff485af0850b0ddc354ae68e378cc6a42a7a1c678ce8567684f",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/cli/agents-panel.png": {
    "file": "_media/f59fa8b0b14137ad8a67.png",
    "bytes": 44202,
@@ -506,8 +520,8 @@
    "sha": "d62a40b28e47a659095750161fba1f432f933c5a9df0c5d780e291a2e1b2ac81",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/cli/settings-interactive-panel.png": {
-   "file": "_media/eb9d347696e069e34936.png",
+  "https://antigravity.google/assets/image/docs/cli/settings-interactive-panel.png?v=360a8bfb": {
+   "file": "_media/7ab610c5f019aaf1b484.png",
    "bytes": 52640,
    "type": "image/png",
    "sha": "360a8bfb3a39a47f15f08594c94525f2ba4d15dee997ef6c40474f40e6541a1a",
@@ -1314,6 +1328,27 @@
    "sha": "5ee8b52fb4723fc32b3b4a63a9ddcb87ffba9987f68602ff3605193739aae465",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/remote-agents/environment-settings.png?v=5ee8b52f": {
+   "file": "_media/51dd7400729eefb099d0.png",
+   "bytes": 78317,
+   "type": "image/png",
+   "sha": "5ee8b52fb4723fc32b3b4a63a9ddcb87ffba9987f68602ff3605193739aae465",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/remote-control-settings-environments.png": {
+   "file": "_media/f677997934ab1d15c73f.png",
+   "bytes": 42089,
+   "type": "image/png",
+   "sha": "4f20d62816870ecf3f7e23bb92d84445e5717243104e72cdc5c21542ec1a87f1",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/remote-control-settings-environments.png?v=4f20d628": {
+   "file": "_media/f677997934ab1d15c73f.png",
+   "bytes": 42089,
+   "type": "image/png",
+   "sha": "4f20d62816870ecf3f7e23bb92d84445e5717243104e72cdc5c21542ec1a87f1",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/review-changes/review-changes-app-comment.png": {
    "file": "_media/34b6e85cc36582c6cd72.png",
    "bytes": 103678,
@@ -1384,11 +1419,60 @@
    "sha": "fb68598085b132182f6c783e9d50f7da7bceda267b74eba2fbdad4e00a9bbba5",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/settings-interface-layout.png": {
-   "file": "_media/9046e615383be12b3de8.png",
-   "bytes": 135322,
+  "https://antigravity.google/assets/image/docs/settings/mobile-settings-android-connected.jpg?v=225b8670": {
+   "file": "_media/5f77c7efa724dba72be8.jpg",
+   "bytes": 67254,
+   "type": "image/jpeg",
+   "sha": "225b867079ccf7cc66a576e3de3dd39785dc151c18e0210505e61d2e806612cf",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/mobile-settings-android-overview.jpg?v=5cce4342": {
+   "file": "_media/14306141deab9574a160.jpg",
+   "bytes": 58621,
+   "type": "image/jpeg",
+   "sha": "5cce434293dfd634bd9a3c1da3e4839165602b915f1e68ebd9ad3a6bd439126b",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/mobile-settings-ios-connected.jpg?v=5b29cb99": {
+   "file": "_media/b5e20d193548bd41152a.jpg",
+   "bytes": 67394,
+   "type": "image/jpeg",
+   "sha": "5b29cb994cdf6880405bc5c319654d62ad0a0cbc42a0bbbf828fe495424d6f97",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/mobile-settings-ios-overview.jpg?v=523b1cc2": {
+   "file": "_media/c8683f44b71ea807f25b.jpg",
+   "bytes": 67816,
+   "type": "image/jpeg",
+   "sha": "523b1cc2285bc238a45087af2b365781ede8e1748295abbb4ceebb117cfbd7e6",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/settings-appearance.png?v=35720305": {
+   "file": "_media/c14a49a10e73ff03d73c.png",
+   "bytes": 49007,
    "type": "image/png",
-   "sha": "84e2aa62741376d685eb9f83dd29de2303edb2d3417e38512c1a9b1e3326b23e",
+   "sha": "3572030540e107f3672387f36c96ca2535963eb56f333606bb6acdc82e78bc23",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/settings-browser.png?v=dda6d0de": {
+   "file": "_media/cca25406789ddb01b606.png",
+   "bytes": 66075,
+   "type": "image/png",
+   "sha": "dda6d0dea817e124cc400c6ea85576137d8a88b07165510098041cd616f0be9c",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/settings-general.png?v=fa0c2a85": {
+   "file": "_media/b67d93f9094b164a9725.png",
+   "bytes": 63399,
+   "type": "image/png",
+   "sha": "fa0c2a85e7e407b68a719004ed1904f874c9bee0b059ab04dce16c44db7ab508",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/settings/settings-permissions.png?v=775363c2": {
+   "file": "_media/6d1829468f816cc5630b.png",
+   "bytes": 48895,
+   "type": "image/png",
+   "sha": "775363c2b2a6468636f8202fe02946c42848710cd95fd3ed61a91c7e90cf83bb",
    "opt": 1
   },
   "https://antigravity.google/assets/image/docs/side-panel/overview-customize-sections.png": {

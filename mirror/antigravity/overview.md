@@ -82,7 +82,7 @@ Browse and connect Google Workspace, Build with Google, GitHub, and developer pl
 Move from one-handed Review Changes triage on Android phones like Pixel 11 Pro to a hinge-aware two-pane Material 3 workspace on unfolded Pixel 11 Pro Fold.
 
 * **Android phone triage:** Start runs, reply to approvals from notifications or floating Bubbles, and scroll Review Changes diffs one-handed on Android 14+. ([Mobile workflows](/docs/mobile/workflows/))
-* **Android foldable split view:** Unfold Pixel 11 Pro Fold and 600dp+ Android foldables into a draggable two-pane layout with the live thread beside interactive HTML previews and diffs. ([Mobile overview](/docs/mobile/overview/))
+* **Android foldable & tablet split view:** Expand Pixel 11 Pro Fold, 600dp+ Android foldables, and Android tablets into a draggable two-pane layout with the live thread beside interactive HTML previews and diffs. ([Mobile overview](/docs/mobile/overview/))
 
 ### iOS and iPad
 
@@ -289,7 +289,7 @@ Experience the model selector directly below. Antigravity lets you adjust reason
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (including Google Cloud project pay-as-you-go and ADC), Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) paired with Gemini Hydrogen (High).
 
 Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
@@ -348,7 +348,7 @@ SDK
 | [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |  |
 | [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |  |
 
-Capabilities are tailored to each surface's execution target. Remote Agents and Remote Control are available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go accounts on Antigravity Web and Antigravity Mobile (Android, iOS, and iPadOS) when enabled by an administrator (off by default). Gemini Enterprise is not supported on Web or Mobile. Both support /swarm, curated Marketplace plugins, and cloud Automations (/automation on App and Web; requires Google AI Pro, Google AI Ultra, or an eligible work plan), plus Git worktree selection on Mobile over Remote Control. Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse; Preview in Android Studio).
+Capabilities are tailored to each surface's execution target. Remote Agents and Remote Control are available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go accounts on Antigravity Web and Antigravity Mobile (Android, iOS, and iPadOS) when enabled by an administrator (off by default). Gemini Enterprise is not supported on Web or Mobile. Both support /swarm, curated Marketplace plugins, and cloud Automations (/automation on App and Web; requires Google AI Pro, Google AI Ultra, or an eligible work plan), plus Git worktree selection on Mobile over Remote Control. Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse).
 
 [Features guide](/docs/features/)
 
