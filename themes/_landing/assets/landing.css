@@ -49,3 +49,11 @@ img.swatch { object-fit: cover; transition: transform .3s cubic-bezier(.3,1.6,.5
 .filter { max-width: 440px; }
 .filter .enter { flex: none; font: 11.5px/1 ui-monospace, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; white-space: nowrap; }
 .filter .enter[hidden] { display: none; }
+
+/* sections: one heading and grid per group of tools (sections: in sources.yaml) */
+.sec { margin-top: 40px; }
+.sec[hidden] { display: none; }
+.sec-title { font-size: 20px; line-height: 1.3; margin: 0; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; }
+.sec-count { color: var(--muted); font-size: 13px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.sec-blurb { color: var(--muted); margin: 4px 0 0; font-size: 14.5px; max-width: 640px; }
+.sec .grid { margin-top: 16px; }

@@ -61,3 +61,7 @@ a.ext-down::after { content: "↗⊘"; }
 .hb-mode .hb-i-moon, [data-theme="dark"] .hb-mode .hb-i-sun { display: none; }
 [data-theme="dark"] .hb-mode .hb-i-moon { display: block; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) .hb-mode .hb-i-sun { display: none; } html:not([data-theme]) .hb-mode .hb-i-moon { display: block; } }
+
+/* a short section label ("Coding agents") before each group of tabs */
+.hb-sec { flex: none; align-self: center; white-space: nowrap; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-muted); padding: 0 2px 0 10px; margin-left: 4px; border-left: 1px solid var(--hb-line); }
+@media (max-width: 640px) { .hb-sec { font-size: 0; padding: 0; margin: 0 2px; height: 20px; } }

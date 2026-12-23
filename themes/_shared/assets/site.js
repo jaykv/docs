@@ -29,7 +29,7 @@
         showImages: false,
         resetStyles: false,
         autofocus: true,
-        translations: { placeholder: all ? 'Search all agent docs' : 'Search ' + (HD.name || 'docs') },
+        translations: { placeholder: all ? 'Search all docs' : 'Search ' + (HD.name || 'docs') },
         // in "all harnesses" mode, say which harness each result is from
         processResult: (r) => {
           if (all && r.meta && r.meta.harness && r.meta.title) r.meta.title = r.meta.harness + ' · ' + r.meta.title;

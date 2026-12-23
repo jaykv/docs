@@ -1684,23 +1684,44 @@ def write_llms(site_out: Path, slug: str, src: dict, tabs: list, page_dirs: dict
     (site_out / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
 
 
+def sections_cfg() -> list[dict]:
+    """The site's sections (`sections:` in sources.yaml), in the order they're shown."""
+    secs = yaml.safe_load((ROOT / "sources.yaml").read_text()).get("sections") or []
+    return [{"id": s["id"], "title": s.get("title") or s["id"], "blurb": s.get("blurb", "")} for s in secs]
+
+
+def by_section(items: list, section_of) -> list[dict]:
+    """`items` split into the site's sections, in section order; an item whose
+    section isn't listed goes under "Other". Empty sections are left out."""
+    groups = [{**s, "items": []} for s in sections_cfg()]
+    known = {g["id"]: g for g in groups}
+    other = {"id": "other", "title": "Other", "blurb": "", "items": []}
+    for it in items:
+        known.get(section_of(it) or "", other)["items"].append(it)
+    return [g for g in groups + [other] if g["items"]]
+
+
 def write_root_llms(out: Path, built: list[dict], changelog: bool) -> None:
-    lines = ["# Agent Docs", "",
-             "> Offline mirror of the documentation and changelogs of AI coding agents."
+    lines = ["# Stack Docs", "",
+             "> Offline mirror of the documentation and changelogs of the tools in a developer's stack,"
+             " starting with AI coding agents and the workspaces that run them."
              " Everything is plain Markdown or text, and every link is relative to this file.", "",
              "How to use it:",
-             "- Each agent has its own `llms.txt` listing every page with a one-line summary.",
+             "- Each tool has its own `llms.txt` listing every page with a one-line summary.",
              "- A page is at `<agent>/<path>.md` (Markdown) or `<agent>/<path>/` (HTML).",
-             "- `<agent>/llms-full.txt` is the whole agent's docs in one file.",
+             "- `<agent>/llms-full.txt` is that tool's whole docs in one file.",
              ]
     if changelog:
         lines += ["- `changelog/llms.txt` explains the changelogs: one Markdown file per release,"
                   " e.g. `changelog/<agent>/latest.md`."]
-    lines += ["", "## Agents", ""]
-    for b in built:
-        s = b["src"]
-        lines.append(f"- [{s['name']}]({b['slug']}/llms.txt): {s.get('vendor', '')}, {b['pages']} pages"
-                     + (f" ([changelog](changelog/{b['slug']}/llms.txt))" if b.get("changelog") else ""))
+    for g in by_section(built, lambda b: b["src"].get("section")):
+        lines += ["", f"## {g['title']}", ""]
+        if g["blurb"]:
+            lines += [g["blurb"], ""]
+        for b in g["items"]:
+            s = b["src"]
+            lines.append(f"- [{s['name']}]({b['slug']}/llms.txt): {s.get('vendor', '')}, {b['pages']} pages"
+                         + (f" ([changelog](changelog/{b['slug']}/llms.txt))" if b.get("changelog") else ""))
     if changelog:
         lines += ["", "## Changelogs", "", "- [How the changelogs work](changelog/llms.txt)",
                   "- [Newest release of every agent](changelog/latest.md)"]
@@ -1708,8 +1729,11 @@ def write_root_llms(out: Path, built: list[dict], changelog: bool) -> None:
 
 
 def hb_items(cfg: dict) -> list[dict]:
-    """The harness bar's tabs: every harness that has a mirror."""
-    return [{"slug": slug, "name": src.get("short_name") or src["name"],
+    """The harness bar's tabs: every harness that has a mirror, with its section
+    (the bar puts a short label before each section's first tab)."""
+    titles = {sec["id"]: sec["title"] for sec in sections_cfg()}
+    return [{"slug": slug, "name": src.get("short_name") or src["name"], "section": src.get("section") or "other",
+             "section_title": titles.get(src.get("section") or "", "Other"),
              "changelog": bool(src.get("changelog")) and (ROOT / "changelogs" / f"{slug}.json").exists()}
             for slug, src in cfg.items()
             if src.get("enabled", True) and (MIRROR / slug / "_manifest.json").exists()]
@@ -1852,11 +1876,11 @@ def landing(out: Path, built: list[dict], cfg: dict, built_at: str) -> None:
         cards.append({"slug": b["slug"], "name": s["name"], "vendor": s["vendor"],
                       "pages": b["pages"], "homepage": s["homepage"],
                       "license": s.get("license", ""), "updated": m.get("updated", ""),
-                      "accent": s.get("accent", "#555"),
+                      "accent": s.get("accent", "#555"), "section": s.get("section"),
                       "changelog": (ROOT / "changelogs" / f"{b['slug']}.json").exists()})
     (out / "index.html").write_text(
         env.get_template("index.html").render(
-            cards=cards, built=built_at,
+            cards=cards, sections=by_section(cards, lambda c: c["section"]), built=built_at,
             hb={"base": "", "mode": "home", "current": None, "items": hb_items(cfg)},
             search_slug=cards[0]["slug"] if cards else None), encoding="utf-8")
     shutil.copytree(THEMES / "_landing" / "assets", out / "_landing", dirs_exist_ok=True)
