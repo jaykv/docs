@@ -1,8 +1,8 @@
 {
  "slug": "codex",
  "start": "https://learn.chatgpt.com/docs/agent-approvals-security",
- "scraped": "2026-12-18T15:47:44.520Z",
- "pages_key": "56d0d0746709177a",
+ "scraped": "2026-12-23T16:40:03.603Z",
+ "pages_key": "7383003e1067aa3c",
  "tabs": [
   {
    "title": "Overview",
@@ -280,6 +280,10 @@
       {
        "title": "Messaging",
        "href": "https://learn.chatgpt.com/docs/dots/channels"
+      },
+      {
+       "title": "Meetings",
+       "href": "https://learn.chatgpt.com/docs/dots/meetings"
       },
       {
        "title": "Tasks and memory",

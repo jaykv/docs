@@ -135,6 +135,27 @@
    "sha": "943c5d5ad5613a4b07863af4456dd0d0cb1c4d8e9e072cb551c5aba06458e466",
    "opt": 1
   },
+  "https://antigravity.google/assets/image/docs/apps/apps-connect-google-cloud.png": {
+   "file": "_media/319bf6b7ffd0ab79201d.png",
+   "bytes": 51082,
+   "type": "image/png",
+   "sha": "1367ad291c7ef301fe5668cccf7d5f8cc88a33cf9c947599f25767676ced34b5",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/apps/apps-domain-editor.png": {
+   "file": "_media/7cbad08a3126696c4290.png",
+   "bytes": 112021,
+   "type": "image/png",
+   "sha": "5f231b9c80d02a3691e676944bf3b7f1a72faac30af25d8cb0764aac94f8d5a5",
+   "opt": 1
+  },
+  "https://antigravity.google/assets/image/docs/apps/apps-sidecar-live.png": {
+   "file": "_media/2a346f43b77feedeaf4b.png",
+   "bytes": 78292,
+   "type": "image/png",
+   "sha": "311bfbb2c6ee69a66e71cc642e6931853f726c726ec4da1697cfd649fe9ed3f1",
+   "opt": 1
+  },
   "https://antigravity.google/assets/image/docs/artifacts/artifact-implementation-plan-comments.png": {
    "file": "_media/c8c22bdcbbb5d6c6aef9.webp",
    "bytes": 204130,

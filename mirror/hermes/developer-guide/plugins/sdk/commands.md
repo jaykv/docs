@@ -10,9 +10,10 @@ Part of the [Python plugin SDK reference](https://hermesagent.com/docs/developer
 
 ## CliArgument
 
-One declared positional or long option.
+One declared positional, long option or one-letter option.
 
-A flag is `False` unless supplied. A `negatable` flag also accepts
+`--long-name` and `-y` are options; any other name is a positional. The handler reads the
+value under the name without its dashes. Hermes reads `-h`, `-p`, `-c` and `-r` itself. A flag is `False` unless supplied. A `negatable` flag also accepts
 `--no-<name>` and is `None` unless supplied. `kind` converts each value.
 `choices` and `default` use converted values. `optional` applies only to a
 positional. `repeat` collects every option occurrence into a tuple.
@@ -36,6 +37,22 @@ CliArgument(
 ```
 
 See [`CliValue`](https://hermesagent.com/docs/developer-guide/plugins/sdk/commands#cli-value).
+
+### CliArgument.is_option
+
+Whether the name declares an option rather than a positional.
+
+```python
+CliArgument.is_option: bool
+```
+
+### CliArgument.dest
+
+The key the handler reads this value under.
+
+```python
+CliArgument.dest: str
+```
 
 ## CliContext
 
@@ -98,8 +115,10 @@ class CliUI: ...
 
 Pick one choice and return its value. `None` when canceled or when there are no choices.
 
+`description` stays on screen above the list. `searchable` lets `/` filter it.
+
 ```python
-CliUI.choose(title: str, choices: Sequence[Choice], *, selected: str = '') -> str | None
+CliUI.choose(title: str, choices: Sequence[Choice], *, selected: str = '', description: str = '', searchable: bool = False) -> str | None
 ```
 
 See [`Choice`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#choice).
@@ -134,8 +153,11 @@ CliUI.confirm(prompt: str, *, default: bool = False) -> bool
 
 Pick one model from the supplied identifiers.
 
+With `provider`, the provider ID that serves them, the list shows Hermes' prices and an
+expensive choice asks for confirmation.
+
 ```python
-CliUI.prompt_model(models: Sequence[str], *, current: str = '', title: str = 'Select model:') -> str | None
+CliUI.prompt_model(models: Sequence[str], *, current: str = '', title: str = 'Select model:', provider: str | None = None) -> str | None
 ```
 
 ## CommandContext

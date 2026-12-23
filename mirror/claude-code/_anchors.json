@@ -8557,7 +8557,7 @@
 },
 "changelog.md": {
 "anchors": [],
-"sha256": "2d66a5f47a08a6ee0f2d844848ec75537eb52dd4f45faedaf5ac0ded0eecd7eb"
+"sha256": "3b74fcc23f95e0eec4e4601345366dd34cd1f35570ec4163223060bb43ef0a33"
 },
 "channels-reference.md": {
 "anchors": [
@@ -11911,7 +11911,7 @@
 ]
 ]
 ],
-"sha256": "55f7657cb9943dfe3b9c51263a2fa00df6a99b022ade7df9fec21e5a2b136c72"
+"sha256": "764a7864e1f7d005224e603ce6eff840614e57a04610d23ba719aaac96450d67"
 },
 "code-review-customize.md": {
 "anchors": [
@@ -12154,7 +12154,7 @@
 ]
 ]
 ],
-"sha256": "a739f3fce3d52266d53c7b0822a69d8fd7fddf76dc3e91f89cf933c0188a2acc"
+"sha256": "e5f89c79d6fc3f642c026e42a1615f1582460d882d457a0e585b59216b99e52d"
 },
 "code-review-setup.md": {
 "anchors": [
@@ -12308,7 +12308,7 @@
 ]
 ]
 ],
-"sha256": "bd269c451fc393a5782922791175d43b375ace97ae4d3cbfe03872c876bfc093"
+"sha256": "e3191eddedf0293b5b3c0ec5e5404c4673ee5ac3a736232ad00b1fd5384ec50e"
 },
 "code-review.md": {
 "anchors": [
@@ -15083,7 +15083,7 @@
 ]
 ]
 ],
-"sha256": "5adb2a91722b594196fad9d8f4d6fe7b0feb9020b0cc697a7a4a43b94ad3f2b5"
+"sha256": "3778dc8526d646f5e3ba59b396eb6903956de056421bda73dc4878e738097753"
 },
 "errors.md": {
 "anchors": [
@@ -17086,7 +17086,7 @@
 ]
 ]
 ],
-"sha256": "776a644b3f6f00da5ef44c7a4a69737feb04b9437e1de03f6101b73597097d7a"
+"sha256": "d387719f4413e114f5cb1bd76ce8af821b86c3468e12169c00dabcd229cd4f98"
 },
 "eval-builder.md": {
 "anchors": [
@@ -20490,7 +20490,7 @@
 ]
 ]
 ],
-"sha256": "f6820567253f00461f5220ce718e20b1e4453e4df9e3682614441ad657dc6ab8"
+"sha256": "f5dee278129a78283263fdd8115914ac9d0b2a3a5f70093a2f34e1d347f69055"
 },
 "how-claude-code-works.md": {
 "anchors": [
@@ -22454,7 +22454,7 @@
 ]
 ]
 ],
-"sha256": "5b2409a1bb11621ea4df4a2b255294015229f405055355f2e0e789e4f8f64c37"
+"sha256": "e906676b88b5849d3a1b14d6fc9102987bce82384597042e9f0b5bbbbfe2d2e5"
 },
 "mcp-quickstart.md": {
 "anchors": [
@@ -23744,7 +23744,7 @@
 ]
 ]
 ],
-"sha256": "69cb0ea0d17ebd3f5ce9cad9c27470607fed6a72d4d31953a27c0f7bf3119f8e"
+"sha256": "38216eb8f2b5794d66f2fcff192032b7e149537e767bf2249f16712b63008761"
 },
 "model-config.md": {
 "anchors": [
@@ -25031,7 +25031,7 @@
 ]
 ]
 ],
-"sha256": "5afee52561057afaef050667808115a9b962622f2f9027a691d9ff90a2a83d13"
+"sha256": "dc2068ffd6050d8306c7d257538b57245014027f2141d88b7b282a077bbea808"
 },
 "permission-modes.md": {
 "anchors": [
@@ -25419,6 +25419,12 @@
 ]
 ],
 [
+"Match a parameter on an MCP tool",
+[
+"match-a-parameter-on-an-mcp-tool"
+]
+],
+[
 "Check the parameters Claude sends",
 [
 "check-the-parameters-claude-sends"
@@ -25672,7 +25678,7 @@
 ]
 ]
 ],
-"sha256": "e1f96c4b527687e3f5c9db8dd109728a4f8877c4444e9ac11ca0a440ae09fd67"
+"sha256": "7a09d826de9e800e314912667c608cf29618318142df09a105090c8c94d394f4"
 },
 "platforms.md": {
 "anchors": [
@@ -26447,7 +26453,7 @@
 ]
 ]
 ],
-"sha256": "4e493ea110e2028a4b70ba3a1eea7749e78c40c80c92f9bcbcdc3ca310ae0d06"
+"sha256": "142eafaff8514a39c938f81b214092c089cf3a034626287ea3f5a12fccca7d5e"
 },
 "plugins/code-intelligence.md": {
 "anchors": [
@@ -28827,6 +28833,12 @@
 ]
 ],
 [
+"Color the title bar of a session window",
+[
+"color-the-title-bar-of-a-session-window"
+]
+],
+[
 "Fix missing mod colors in the Desktop app",
 [
 "fix-missing-mod-colors-in-the-desktop-app"
@@ -29049,7 +29061,7 @@
 ]
 ]
 ],
-"sha256": "c195b1ac3ea965b7cb51d8392557abd2a683b5c20ea737a04c8d4641be1d7c80"
+"sha256": "33c91b4cd71914f969c2be3b40880ccded707deb2766edc7996eb85e6ebe1f79"
 },
 "plugins/mods/overview.md": {
 "anchors": [
@@ -30796,7 +30808,7 @@
 ]
 ]
 ],
-"sha256": "02a47cc8b4778c4351ad2c584a7fd8ba6a4d17304e1d4cf6afe4e40295c8edb0"
+"sha256": "2e4b7afe29e106c4ffa7ada78b5cea57fcf1d8c19ea59986e96c71d6b33254b9"
 },
 "pr-steward-pull-requests.md": {
 "anchors": [
@@ -30840,6 +30852,12 @@
 "Choose what PR Steward works on",
 [
 "choose-what-pr-steward-works-on"
+]
+],
+[
+"Mute PR Steward\u2019s comments",
+[
+"mute-pr-steward\u2019s-comments"
 ]
 ],
 [
@@ -30897,7 +30915,7 @@
 ]
 ]
 ],
-"sha256": "b10ad5917cd0486c855ddf3f208650e987bc0ae2b4d7ad744dc32896baabd895"
+"sha256": "0d9e58bc1b5a34c65287cc0f042e71ffdc154dd13be6b9588c3aa46a9ba5a229"
 },
 "pr-steward-security.md": {
 "anchors": [
@@ -31051,6 +31069,24 @@
 ]
 ],
 [
+"Skip Code Review on PR Steward\u2019s pushes",
+[
+"skip-code-review-on-pr-steward\u2019s-pushes"
+]
+],
+[
+"Reviews that can still run after PR Steward pushes",
+[
+"reviews-that-can-still-run-after-pr-steward-pushes"
+]
+],
+[
+"Claude Approvals after Code Review skips PR Steward\u2019s push",
+[
+"claude-approvals-after-code-review-skips-pr-steward\u2019s-push"
+]
+],
+[
 "Set up PR Steward\u2019s build environment",
 [
 "set-up-pr-steward\u2019s-build-environment"
@@ -31087,7 +31123,7 @@
 ]
 ]
 ],
-"sha256": "762d2fc5f2b59f75e8cbf3bff2d89ba7b935a1af45ac67362b84c897a7ce2a77"
+"sha256": "74e3073a128963e652d1a07786fcf950c8b6c08ee187a03e6a8bb1618320cce6"
 },
 "pr-steward-troubleshooting.md": {
 "anchors": [
@@ -31462,7 +31498,7 @@
 ]
 ]
 ],
-"sha256": "40c7d059ac906ac059751a7606e1447b1d33cd5950db2ac7a59f8e0fa4c539bd"
+"sha256": "dd0162ecb5e5dc95ee3086088e4cc3a99b1d4957aede56e6a41176ab4952ab53"
 },
 "prompt-library.md": {
 "anchors": [
@@ -31849,7 +31885,7 @@
 ]
 ]
 ],
-"sha256": "7540b44c635a6caf036b9a9853d97df8ffa1b9a8b1f9a792463ec6c32346ebfc"
+"sha256": "eff03c3976ee2b8a69d28cb5974d0200a8bc8e5c2dbf7d82a302bce6a97cbd13"
 },
 "routines.md": {
 "anchors": [
@@ -32425,7 +32461,7 @@
 ]
 ]
 ],
-"sha256": "3c6152879b4ca023a0904742533d9ac29643a23cfa2c74728bf03ce3b7547954"
+"sha256": "233d7f0ea881928ec01e592a566404b3e59ec8a1babd3fbc071063ba89b3a432"
 },
 "sandbox-troubleshooting.md": {
 "anchors": [
@@ -35290,6 +35326,12 @@
 ]
 ],
 [
+"Archive a session",
+[
+"archive-a-session"
+]
+],
+[
 "Branch a session",
 [
 "branch-a-session"
@@ -35338,7 +35380,7 @@
 ]
 ]
 ],
-"sha256": "a186c8e0b763bf472bf73c812e6146d20d5d1692494076eb38c913aa61dfb9de"
+"sha256": "1ec35747015850f94a7361f2efb6bb5f5ce6a098359fe9e5b40c1dab5ad82181"
 },
 "settings-example.md": {
 "anchors": [
@@ -37344,7 +37386,7 @@
 ]
 ]
 ],
-"sha256": "4f566b6ea6aadef65e8801afcfb2e6127142118e22a155267bac472fe6607f17"
+"sha256": "d514f0e6c59acbd585257dea7c2b809d0426f0922948b0db282b0356137bd0dd"
 },
 "settings.md": {
 "anchors": [
@@ -37570,7 +37612,7 @@
 ]
 ]
 ],
-"sha256": "2bcfa3922abd19838dec8831c74c210ea5de6efcb87bfa62c9a132efd97da9ce"
+"sha256": "0f94eb4bb232af7a56e53e1cdc85a41a3bb6ab0d2178c7e2c778029b9ade8720"
 },
 "setup.md": {
 "anchors": [
@@ -37784,7 +37826,7 @@
 ]
 ]
 ],
-"sha256": "b8793a96eb71b25b149e461301422e73b92b2fbc125d01ca299f07be486ba03a"
+"sha256": "27912328f396f40670d0c76b7f5a618986fd7777a4adef797c40c2166282e5c4"
 },
 "share-sessions.md": {
 "anchors": [
@@ -39794,7 +39836,7 @@
 ]
 ]
 ],
-"sha256": "8f810eccb0b9a0e0f762aeb75c9fe8b1fb2f748cf6f0ab9838082212927e58c9"
+"sha256": "de1a6433e061ed1cd7fb0e5ae48c2083b087713e3082aa753c5a3d8d498f8d08"
 },
 "troubleshoot-install.md": {
 "anchors": [
@@ -40117,7 +40159,7 @@
 ]
 ]
 ],
-"sha256": "11c272d4a9e40be1c1839ea07ab8f0c48692162d24fd3d9f4703412da8416b10"
+"sha256": "4d5eab70637d7cf7a58815c4ef0ef812d4b7399909b6b405f1346b1da84fee0f"
 },
 "troubleshooting.md": {
 "anchors": [
@@ -40200,7 +40242,7 @@
 ]
 ]
 ],
-"sha256": "e1db08514d3e5901674d455e059b2f688d32dfd81ad9b21ac851a21a49a4b163"
+"sha256": "32104d13e973ebfb4716571630f690d832e46d310b2d19d466904c6805344fc9"
 },
 "ultrareview.md": {
 "anchors": [

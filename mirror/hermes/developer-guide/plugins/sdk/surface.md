@@ -89,15 +89,15 @@ See [`ApprovalRequest`](https://hermesagent.com/docs/developer-guide/plugins/sdk
 
 ## PromptContent
 
-Static text or a synchronous renderer of session-specific text.
+Static text or a synchronous renderer of session-specific text, optionally taking `services` too.
 
 `from hermes_sdk.surface import PromptContent`
 
 ```python
-PromptContent: TypeAlias = str | Callable[[PromptSession], str]
+PromptContent: TypeAlias = str | Callable[[PromptSession], str] | Callable[[PromptSession, Services], str]
 ```
 
-See [`PromptSession`](https://hermesagent.com/docs/developer-guide/plugins/sdk/surface#prompt-session).
+See [`PromptSession`](https://hermesagent.com/docs/developer-guide/plugins/sdk/surface#prompt-session), [`Services`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#services).
 
 ## PromptSession
 

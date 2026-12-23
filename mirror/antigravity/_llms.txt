@@ -13,13 +13,11 @@
 - [Download for iOS and iPadOS](https://antigravity.google/download/?os=ios): Install Google Antigravity for iPhone, iPhone Duo, and iPad on the App Store.
 - [Pricing](https://antigravity.google/pricing/): Free tier, Google AI Pro and Ultra plans, and Gemini Enterprise for teams.
 - [Changelog](https://antigravity.google/docs/changelog/): Detailed historical release updates across App, CLI, IDE, IDE extensions, and SDK.
-- [Support](https://antigravity.google/support/): Support resources, documentation links, and community channels.
 - [Privacy](https://antigravity.google/privacy/): Privacy policies and notices.
 - [Terms](https://antigravity.google/terms/): Terms and conditions.
 - [Releases](https://antigravity.google/releases/): Summary and downloads for previous software releases.
 - [Newsletter](https://antigravity.google/newsletter/): Stay in sync with Google Antigravity. Get the latest product updates, releases, and feature drops.
 - [Press](https://antigravity.google/press/): Media kit and brand assets.
-- [Product directory](https://antigravity.google/product/): Directory of all Google Antigravity surfaces (Desktop App, Mobile, Web, Agentic IDE, IDE extensions, CLI, and Python SDK).
 - [Use cases directory](https://antigravity.google/use-cases/): Directory of software engineering, enterprise, research, science, product, marketing, and knowledge-work use cases.
 - [Organization interest form](https://antigravity.google/interest-form/): Form to request access for teams and enterprise plans.
 - [LLMs resource index](https://antigravity.google/llms.txt): This page, listing all available paths and resources for LLM processing.
@@ -76,6 +74,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Search and command palette](https://antigravity.google/docs/search/): Search the full text of past conversations, find files, run commands, and switch projects from the command palette in the Google Antigravity App, and find past conversations and code in the Antigravity CLI.
 - [Side panel and Overview panel](https://antigravity.google/docs/side-panel/): Open artifacts, files, diffs, terminals, and web pages as tabs in the side panel of the Google Antigravity App, find everything a conversation produced in the Overview panel, and work in two conversations side by side.
 - [Remote Agents](https://antigravity.google/docs/remote-agents/): Run Google Antigravity agent sessions in an isolated, Google-managed cloud environment from the Antigravity App, Antigravity Mobile (Android and iOS), the Antigravity CLI, or any web browser.
+- [Deploy and host apps](https://antigravity.google/docs/apps/): Build, deploy, and host live full-stack web apps on Google Cloud directly from Antigravity Remote Agents—with up to 10 no-cost live apps on Google Cloud Starter Tier, .cloud.run domains, Firestore, and Firebase Auth.
 - [Remote Control](https://antigravity.google/docs/remote-control/): Connect to and drive local Antigravity desktop and CLI sessions from any desktop or mobile browser while preserving your local workspace.
 - [Connect over SSH](https://antigravity.google/docs/ssh/): Connect the Google Antigravity App to a remote Linux machine over SSH so projects, agents, Git worktrees, and terminals run directly on the host.
 - [Settings](https://antigravity.google/docs/settings/): Configure global and project-level preferences, interface layouts, command permissions, and model settings across Antigravity surfaces.

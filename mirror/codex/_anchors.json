@@ -3354,7 +3354,7 @@
 ]
 ]
 ],
-"sha256": "dbee08bbbc7011be64dda4e6ca28da257f313f144f6ab2f488334ba9fa0f7173"
+"sha256": "f7d5b0ba629f56864d698fabb545423303d466219cc1476c4f28d7103bec077a"
 },
 "chrome-extension.md": {
 "anchors": [
@@ -6213,11 +6213,14 @@
 [
 "Reference",
 [
-"reference"
+"reference",
+"take-meeting-notes-with-your-dot",
+"try-it-in-your-next-meeting",
+"whats-next"
 ]
 ]
 ],
-"sha256": "e333df8dfa3374445299bf8add00d979304ea9f11a2a99bc120040537cf1f7e8"
+"sha256": "69eb1889ca18dc3d9d146ad83b0f2bd843084060fadf84b7fb8a324adccfe4b4"
 },
 "dots/channels.md": {
 "anchors": [
@@ -6306,7 +6309,7 @@
 ]
 ]
 ],
-"sha256": "35b39329f74e04f08391c6b42b38178a81c7515f514b9c23d79c6a5e88fa4eaa"
+"sha256": "29aec2b10946a9bd2c3a8cae447ef08ae03be853600fe412ba617b6ca6675bfe"
 },
 "dots/computers-and-apps.md": {
 "anchors": [
@@ -6464,6 +6467,36 @@
 ]
 ],
 "sha256": "d94424a9a023ee48a398ff859b99f2ba2a27aa3d3cbb70c843454ffbc4b388a2"
+},
+"dots/meetings.md": {
+"anchors": [
+[
+"Before you start",
+[
+"before-you-start"
+]
+],
+[
+"Set up meetings",
+[
+"set-up-meetings"
+]
+],
+[
+"Take notes during a meeting",
+[
+"take-notes-during-a-meeting",
+"try-it-in-your-next-meeting"
+]
+],
+[
+"What\u2019s next",
+[
+"whats-next"
+]
+]
+],
+"sha256": "645879c06f480678a4fbacae28dba0efbe9b0caa0820a139d1a3c323ef1f70c3"
 },
 "dots/tasks-and-memory.md": {
 "anchors": [
@@ -8031,8 +8064,9 @@
 ]
 ],
 [
-"Enterprise preview and billing",
+"Access and billing",
 [
+"access-and-billing",
 "enterprise-preview-and-billing"
 ]
 ],
@@ -8066,6 +8100,24 @@
 "3-configure-communication-channels",
 "4-choose-communication-channels-and-destinations",
 "h.mck8m14i73hc"
+]
+],
+[
+"Email",
+[
+"email"
+]
+],
+[
+"Slack",
+[
+"slack"
+]
+],
+[
+"Manage access to dots in meetings",
+[
+"manage-access-to-dots-in-meetings"
 ]
 ],
 [
@@ -8149,6 +8201,12 @@
 ]
 ],
 [
+"Review a personal dot\u2019s memory",
+[
+"review-a-personal-dots-memory"
+]
+],
+[
 "Manage access changes",
 [
 "manage-access-changes"
@@ -8173,7 +8231,7 @@
 ]
 ]
 ],
-"sha256": "a08084db82e189fa34b8acfc9db137e905b4a4e1eaa76c4d5cec27a5fc71baf3"
+"sha256": "6225c4bfe9f79638e3e73a3ac17b21e0eccf9483af4f8ae4fdbee2e78e44ee7f"
 },
 "enterprise/dots-security.md": {
 "anchors": [
@@ -8328,6 +8386,12 @@
 ]
 ],
 [
+"Review a personal dot\u2019s memory summary",
+[
+"review-a-personal-dots-memory-summary"
+]
+],
+[
 "Retain and protect exports",
 [
 "retain-and-protect-exports"
@@ -8346,7 +8410,7 @@
 ]
 ]
 ],
-"sha256": "9df0d2c6e613f652ae8e32a143f599495d51cb2991b1be08401e7b315de8c5b5"
+"sha256": "3c63858d95195afc1048fb65d17a615d6dceee2e0c933706468ab4fd6491e22b"
 },
 "enterprise/dynamic-groups.md": {
 "anchors": [
@@ -12151,7 +12215,7 @@
 },
 "features.md": {
 "anchors": [],
-"sha256": "6ffba4715438f9bc59bce3dcb37677ebd305bf784d9ec055c7c0f050711bfad8"
+"sha256": "a0d72b322dc0d238f81af36f69242fd344927c302bebbd6ad8836d27e89ac1ea"
 },
 "features/codex-micro.md": {
 "anchors": [
@@ -20598,7 +20662,7 @@
 ]
 ]
 ],
-"sha256": "f7d26cd226c318c369235baa98514ddeb3dc30dc1d5119b4c13367ba89d533f7"
+"sha256": "605233c414420b44739e41f2da5524f714aef76f8f11a0e9c8cd325132569d9c"
 },
 "security/faq.md": {
 "anchors": [
@@ -21981,7 +22045,7 @@
 ]
 ]
 ],
-"sha256": "b6bcacc3b002a77c8e1b4fc5d6b7e5b5090a9dd8c52a190747ddec474b6b04d7"
+"sha256": "5db19681c9abe0118eb573385846a51596500113bf24922a1fc644ad1a572591"
 },
 "sites/creating-a-site.md": {
 "anchors": [

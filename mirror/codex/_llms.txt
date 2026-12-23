@@ -118,6 +118,7 @@ Use this as a compact map of ChatGPT docs for Codex. Each page has a Markdown tw
 - [Control your dot](https://learn.chatgpt.com/docs/dots/controls.md): Review work, set custom rules, manage permissions, and stop or delete your dot.
 - [Get started with your dot](https://learn.chatgpt.com/docs/dots/getting-started.md): Set up your dot and learn how to work with it over time.
 - [Message your dot](https://learn.chatgpt.com/docs/dots/channels.md): Message or call your dot in ChatGPT, and connect other contact methods.
+- [Take meeting notes with your dot](https://learn.chatgpt.com/docs/dots/meetings.md): Learn how to take meeting notes on your Mac, ask your dot questions privately, and find your notes afterward.
 - [Tasks and memory](https://learn.chatgpt.com/docs/dots/tasks-and-memory.md): Understand assigned work, recurring tasks, and your dot's context
 
 ## Enterprise
@@ -316,7 +317,7 @@ Use this as a compact map of ChatGPT docs for Codex. Each page has a Markdown tw
 - [Daybreak notifications](https://learn.chatgpt.com/docs/security/notifications.md): Connect a webhook to Daybreak, choose scan events, and use JSON schemas and examples to build your receiver.
 - [Export and track security findings](https://learn.chatgpt.com/docs/security/plugin/export-findings.md): Export scan results or create issues and draft advisories.
 - [Fix and verify security findings](https://learn.chatgpt.com/docs/security/plugin/fix-findings.md): Generate a patch for a finding and verify that it fixes the issue.
-- [Get started with Daybreak Red Team](https://learn.chatgpt.com/docs/security/daybreak-red-team.md): Plan and run a security scan of one host with Codex.
+- [Get started with Daybreak Red Team](https://learn.chatgpt.com/docs/security/daybreak-red-team.md): Plan a hosted security assessment with Codex and verify a finding against a running application.
 - [Import scanner findings into Daybreak](https://learn.chatgpt.com/docs/security/scanner-imports.md): Connect Wiz, Snyk Open Source, or Endor Labs, upload a scanner report, and choose which assessed findings to share.
 - [Improve the repository threat model](https://learn.chatgpt.com/docs/security/threat-model.md): Add deployment context and security assumptions to a monitored repository's threat model.
 - [Propose security hardening](https://learn.chatgpt.com/docs/security/plugin/security-hardening.md): Compare architectural changes and their security and engineering tradeoffs.

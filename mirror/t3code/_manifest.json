@@ -2,321 +2,321 @@
   "slug": "t3code",
   "type": "git",
   "source": "https://github.com/pingdotgg/t3code",
-  "commit": "57f557ab4edf4851d908245b222ee09ea037048e",
+  "commit": "8f3c325d59d342dd31a31856bc08fa6b2ce44dc0",
   "path": "docs/user",
-  "updated": "2026-12-22T16:46:44+00:00",
-  "content_hash": "7b54a0c5514c517f9d2c3d8b1a3fb0bec1420f44436e3a6b7a9e0efd764777ee",
+  "updated": "2026-12-23T16:38:52+00:00",
+  "content_hash": "11b5c17e5acb0cc75541056f7b98072dea05c3eff63aae7a609e96d0ce20efae",
   "pages": 62,
   "failed": [],
   "files": [
     {
       "path": "README.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/README.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/README.md",
       "sha256": "15b06f4269deabcc04510c0b42c730bd98c26858e1d83d5ed6313bcb65a670ac"
     },
     {
       "path": "activity-log.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/activity-log.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/activity-log.md",
       "sha256": "1507d2b4cbc20e2ef16f11620064939df92db233fd0cc8f748833e42a701648f"
     },
     {
       "path": "appearance.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/appearance.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/appearance.md",
       "sha256": "11011b577bbe8cf4f064b1c25d678751372a06a7e554a2471335808eb7490479"
     },
     {
       "path": "background-service.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/background-service.md",
-      "sha256": "8868b366b4c65b1a44c2b482a2bdfb2ae201ebd26910ab28551ca6ea785164ea"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/background-service.md",
+      "sha256": "d974211c2e548e8a938bb138f853c3681a5214480adc93b9699ea4064e738b24"
     },
     {
       "path": "browser-import.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/browser-import.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/browser-import.md",
       "sha256": "e9502afd81010e21333aa4839d1903f2b4d611184b4c9128b9d550ed19062a6b"
     },
     {
       "path": "browser.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/browser.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/browser.md",
       "sha256": "e1e5b4e45ef47c2ee3745138ea79b53ac2f25fde6543570fa6efb1dfdbcaa1d7"
     },
     {
       "path": "cli.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/cli.md",
-      "sha256": "5130a1edbf343441b33d2b4dd6251909974fc5312141a23ffbfcef78ee9e7dce"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/cli.md",
+      "sha256": "566299f061f7406846afc6817e8b96ff2e236a1d4efbd6a61fd4bc35343981c7"
     },
     {
       "path": "composer.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/composer.md",
-      "sha256": "a140a9855f3e096953098c4a6f0ce73a55121a1458b01042ebeeb46a32b4e98b"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/composer.md",
+      "sha256": "fc2ca55a9c7df9eee8b60ab8c2fd842e2455470f5b034d34140c7c6861d778c9"
     },
     {
       "path": "cursor.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/cursor.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/cursor.md",
       "sha256": "69092a9ca3d6260fc31879d964294b44fa5f17f7c57dfe11caa1c73427d3c6a9"
     },
     {
       "path": "custom-frontends.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/custom-frontends.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/custom-frontends.md",
       "sha256": "ae8c85bd210d31c398774d2f268ce9eaaa8ac1953f2e176d8f7194e374e4c988"
     },
     {
       "path": "default-browser.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/default-browser.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/default-browser.md",
       "sha256": "0e7f3e3799a404ce3e4cf22fb8c5697b22d7a7ee0f715738e194d77be014bbbe"
     },
     {
       "path": "devices.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/devices.md",
-      "sha256": "760671b3bc43c2915988f5dbdc60928b0c4a40fe07e63c2d8af439da2460b8d0"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/devices.md",
+      "sha256": "0b922145e27289ee85576aa062286d0ad48f805c49b4969f40e5b232be7e1581"
     },
     {
       "path": "diagnostics.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/diagnostics.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/diagnostics.md",
       "sha256": "0824dcb1b0f67bd9c15dc735b850fb258a243abd0d1ba33dfacb9820af595792"
     },
     {
       "path": "diffs.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/diffs.md",
-      "sha256": "c70075d6d16eec9af8dc12ee2bd6efabec3c1a351c0cc395b7d98158a4a970d3"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/diffs.md",
+      "sha256": "e6ee7b30e0ebfe906bb4576d3d729bedd6b8d06ce40241dab6401d209bbfe320"
     },
     {
       "path": "faq.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/faq.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/faq.md",
       "sha256": "67ae75134d4eb5b538e570758301f545a5604beb451ba78befdf2922b1fb57c9"
     },
     {
       "path": "guest-links.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/guest-links.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/guest-links.md",
       "sha256": "0f79060d11b55a736d6e101800458ec9574825c2568f6cc6378090374f2ef25a"
     },
     {
       "path": "home-screen-widgets.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/home-screen-widgets.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/home-screen-widgets.md",
       "sha256": "28920407a59fd3d9b69b05f747778fbc12c57143036f2bf5874b9fae0709d565"
     },
     {
       "path": "html-renders.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/html-renders.md",
-      "sha256": "190440485f7b9c86eefbba84489f72168f254aadb31a62dd13b99eaaa527e7bb"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/html-renders.md",
+      "sha256": "bec31dee6d17dea443268dbe30bcc1040983d54ac610f24cc3e7427e6b28f15d"
     },
     {
       "path": "install.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/install.md",
-      "sha256": "f908e71ed8ab2364138be9ea4cdda08f217b021c98b9910ce73d61f9b7b84948"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/install.md",
+      "sha256": "f57e51eb450ff7d1e3304ba5de45d6fb12597fd13e86852a9e58f89618f423b0"
     },
     {
       "path": "keybindings.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/keybindings.md",
-      "sha256": "8f1be2798059b8179f23d9746adf97d0f84b3220e1d7e5838856022c99d5d246"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/keybindings.md",
+      "sha256": "fb1ca4a7958bd3f15c95a9ae3af4c36a961d71d998976ad638e7befbccf590c3"
     },
     {
       "path": "keyboard-focus.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/keyboard-focus.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/keyboard-focus.md",
       "sha256": "f434bd207edb141b91163f5f5368846f157f95bc1429094b85337109d07e6730"
     },
     {
       "path": "managed-policy.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/managed-policy.md",
-      "sha256": "9e0b9449e1ada15f8e102780891a8a5c99409ab21130fa401951038d327074e6"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/managed-policy.md",
+      "sha256": "467fc64788724b63060375432c6ac109d929def3e87dc36c8a2b77fccd84a372"
     },
     {
       "path": "mobile-notifications.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/mobile-notifications.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/mobile-notifications.md",
       "sha256": "c8310ceca0b10c4958d2fa9b18044fbe066890ce807ad39e8de2365a3bfdb311"
     },
     {
       "path": "multi-repo-projects.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/multi-repo-projects.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/multi-repo-projects.md",
       "sha256": "221dee0d8390f50a754f4803bcec8e460a2d1adf5e87bca292e2fc45df74408e"
     },
     {
       "path": "open-source-licenses.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/open-source-licenses.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/open-source-licenses.md",
       "sha256": "e63c728899d81bf32b22390925d92905e3dcb3a86dfb0dbbca6c9028f2754d14"
     },
     {
       "path": "outside-agents.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/outside-agents.md",
-      "sha256": "8b38177d99109cf6180f7646b64d7c160cdb304918eda022e97a9a42dbb6a6e0"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/outside-agents.md",
+      "sha256": "222575aa0da774bb8ffe0b952fcb632586a54df1a1e94a08b9cd409d9b3bbd09"
     },
     {
       "path": "permission-modes.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/permission-modes.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/permission-modes.md",
       "sha256": "6dc892b7903809b41f2e7dbdf9f3fdce7b8e8ef3d3fae5d99091a928ad107ee7"
     },
     {
       "path": "portable-handoffs.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/portable-handoffs.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/portable-handoffs.md",
       "sha256": "3008b84f2aa54d2ec41c7aadcf8a237b12bb620c5b2afe74c29466277b6dcbd5"
     },
     {
       "path": "project-settings.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/project-settings.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/project-settings.md",
       "sha256": "96218479e89d198e73685c377a0d66a416120c2c59aaa39da60db2f26f11a35b"
     },
     {
       "path": "prompt-links.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/prompt-links.md",
-      "sha256": "06d5ac1b04fd8eaf635144478b85a7cdedfe5f86d60ce6adc2fbcbc5a459e09c"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/prompt-links.md",
+      "sha256": "1a73e15fd8ad2486eaf0bbd32459d7dd21517d2f2bee6b7602e54ee8bec7f8ea"
     },
     {
       "path": "providers-acp.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-acp.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-acp.md",
       "sha256": "8fd911c92e40210a2909e3959f48863bc6e12c09460f4a6e9324a31a160f03cb"
     },
     {
       "path": "providers-antigravity.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-antigravity.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-antigravity.md",
       "sha256": "396ca891928ca263494523c632ecc498f24f6962db4419d023064bf84a62e8bc"
     },
     {
       "path": "providers-claude.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-claude.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-claude.md",
       "sha256": "f2f62ca3052284e020a409ac73c4a567a027e4c116990f6e4b49b358619907ef"
     },
     {
       "path": "providers-codex.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-codex.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-codex.md",
       "sha256": "08b15b672c220c08ed23cd0b90db36d9e17f74dc4b36ae0e0a9b0a9898789a54"
     },
     {
       "path": "providers-fx.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-fx.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-fx.md",
       "sha256": "58bacf42c3b46844febd1f7f389df9fb02cb22f8bf9f276831bac63d49c3e443"
     },
     {
       "path": "providers-grok.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-grok.md",
-      "sha256": "e269da61c4cb69db36c37c37783bd7b991255be62e5608124dd0060db8ca18a3"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-grok.md",
+      "sha256": "1142eb5b6878698af5135897ccc067fdf9a758f85be02b2a8533d3a3986eb2d3"
     },
     {
       "path": "providers-kiro.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-kiro.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-kiro.md",
       "sha256": "a2ed87b96c6ead6d0adf6222873b4b92a4511320b248cce79500001a72ef24ad"
     },
     {
       "path": "providers-muse.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-muse.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-muse.md",
       "sha256": "35ca3bfa6e23aed1e0956620d11034df362522b7d1560af5904654ce0402a157"
     },
     {
       "path": "providers-opencode.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-opencode.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-opencode.md",
       "sha256": "a7569a2a1690d1d50b1da2e58a7ceed5b7c2ac0d8022155d11ce89c3f874c80e"
     },
     {
       "path": "providers-pi.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/providers-pi.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/providers-pi.md",
       "sha256": "e6429cd86eac0e7be8164d0df2f4ce5e8bc6867f1330cfcd9456fc91c022a655"
     },
     {
       "path": "question-attachments.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/question-attachments.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/question-attachments.md",
       "sha256": "982d28e2e31a8de0cfb5954a39a939fe4cc438b033c4185c6c376deb29f2f7cf"
     },
     {
       "path": "remote-access.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/remote-access.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/remote-access.md",
       "sha256": "a334251621a5013cf99651ba4e1aec5892800b3f284bea60d214baa587e47153"
     },
     {
       "path": "secrets-1password-connect.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/secrets-1password-connect.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/secrets-1password-connect.md",
       "sha256": "eee123c249b56df125390088422fbf71c7814421db209e0075e557eb0707fb37"
     },
     {
       "path": "secrets-1password-service-account.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/secrets-1password-service-account.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/secrets-1password-service-account.md",
       "sha256": "dacaa814bee7fc1618d4c3e7a34b170532cc247f4d90dc045f8490b1bcd3328b"
     },
     {
       "path": "secrets.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/secrets.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/secrets.md",
       "sha256": "30feed07ab6f9bb1108b8ae6bf68dc075cdc0ac2014e5f687dda53649daf8c7c"
     },
     {
       "path": "snap-shot.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/snap-shot.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/snap-shot.md",
       "sha256": "924216a858243800435b89f98c0ff86a9142688c67917a47bbf2f04c8edf01bf"
     },
     {
       "path": "source-control.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/source-control.md",
-      "sha256": "4a3eede2764d19ab9341332dc1e2f940129d5c2f84bb073232a4080f154ebec2"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/source-control.md",
+      "sha256": "385736e21eb32f80759c3264d06bbfcaaa2addfe615d7d4bad6c9edd1a7112f4"
     },
     {
       "path": "subagents.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/subagents.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/subagents.md",
       "sha256": "a1ca52533e45fbb35d02747f8df4bc672445f80feb23375d88e1056dad72d89d"
     },
     {
       "path": "t3-connect-troubleshooting.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/t3-connect-troubleshooting.md",
-      "sha256": "d7b439d353a1f83327f15414246dad45c5ed20a125826ab47161e8e325457beb"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/t3-connect-troubleshooting.md",
+      "sha256": "2a49e0c4df3f9b82c6571b650e78dd06a1eae45e84e0615d4f0d43ccd8c481e0"
     },
     {
       "path": "t3-json.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/t3-json.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/t3-json.md",
       "sha256": "8c828f49f3ad5d9bdeb79d05e5625164152ddf415e499d30bde5443e8af65368"
     },
     {
       "path": "telemetry.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/telemetry.md",
-      "sha256": "46e1205cf5b66f78590c40ac64ab6ea6ea0a0a4aadd6e8c2ef790b39b35a0bd7"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/telemetry.md",
+      "sha256": "c3204cec4bfcc34d1b87d5df61193f98b9145f9d5e3f636c2ddc3545d885b62b"
     },
     {
       "path": "terminal.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/terminal.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/terminal.md",
       "sha256": "95a80c19c83fa89f8f0925eba9e4806d71fc0fbaaab282aa60b5cc699020abdc"
     },
     {
       "path": "text-generation.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/text-generation.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/text-generation.md",
       "sha256": "1c0924af541871051859d0baa57668e9a890fbca37b5bc85d79d59fa6b9936ed"
     },
     {
       "path": "thread-migration.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/thread-migration.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/thread-migration.md",
       "sha256": "ee8e1121a98d450e96fe887f168b2986a993d0d0c8a885841ca51ab441c77293"
     },
     {
       "path": "thread-sidebar.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/thread-sidebar.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/thread-sidebar.md",
       "sha256": "89dee67f91012352517953a5ac4ef31d0cd33a1b1f830a71445a2e4f4c5f9686"
     },
     {
       "path": "tools.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/tools.md",
-      "sha256": "8489902793de6682a3f5972d16466d62959bf6c17e70d902e47a99279a563358"
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/tools.md",
+      "sha256": "ed3f9bd87432a2782c0eb3017c7f5dfa64075bccfb957cae23fe346a971b2a22"
     },
     {
       "path": "triage.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/triage.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/triage.md",
       "sha256": "404458903d08c7984d79a3728ec01838ffe424c8d54f0db1df1f8a505817b3b1"
     },
     {
       "path": "updating.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/updating.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/updating.md",
       "sha256": "3bcb7a8493bd13392ba11c553174e0abce134c42d8ee3dcb6564c937de841081"
     },
     {
       "path": "usage.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/usage.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/usage.md",
       "sha256": "f33233af09d228660fbec3baa32d02ceca8d8147e93cb23019d2ba3d565f7257"
     },
     {
       "path": "voice-input.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/voice-input.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/voice-input.md",
       "sha256": "1eaba0152dde8bccf82b1f8815ef713b6cb47c19e02b93e03d4ad439627ad400"
     },
     {
       "path": "welcome-page.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/welcome-page.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/welcome-page.md",
       "sha256": "4337f30f37de3d749ce87995a2253c03e043f83f2db272ed5a57254433eeb45d"
     },
     {
       "path": "workflows.md",
-      "url": "https://github.com/pingdotgg/t3code/blob/57f557ab4edf4851d908245b222ee09ea037048e/docs/user/workflows.md",
+      "url": "https://github.com/pingdotgg/t3code/blob/8f3c325d59d342dd31a31856bc08fa6b2ce44dc0/docs/user/workflows.md",
       "sha256": "816c3ad51267ec1db2f7278db0588c39abb5cd43f762805bcab07d698984cd82"
     }
   ]

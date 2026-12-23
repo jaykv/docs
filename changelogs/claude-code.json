@@ -6,8 +6,24 @@
   "url": "https://code.claude.com/docs/en/changelog",
   "label": "the official changelog page"
  },
- "cache": "93dbb79fec5e5804",
+ "cache": "d71dd1b2adabb0db",
  "versions": [
+  {
+   "version": "2.1.357",
+   "date": "2026-12-23",
+   "title": null,
+   "group": null,
+   "url": "https://code.claude.com/docs/en/changelog",
+   "md": "* Bug fixes and reliability improvements"
+  },
+  {
+   "version": "2.1.356",
+   "date": "2026-12-22",
+   "title": null,
+   "group": null,
+   "url": "https://code.claude.com/docs/en/changelog",
+   "md": "* Bug fixes and reliability improvements"
+  },
   {
    "version": "2.1.355",
    "date": "2026-12-22",
@@ -3745,5 +3761,5 @@
    "md": "* Fuzzy matching for /commands"
   }
  ],
- "updated": "2026-12-22T16:49:00Z"
+ "updated": "2026-12-23T16:41:53Z"
 }

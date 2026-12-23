@@ -914,10 +914,11 @@ InterruptedCleanup(
     failure_retryable: bool | None = None,
     failure_resets_at: int | float | None = None,
     failure_attempts: int | None = None,
+    conversation_id: ConversationId | None = None,
 )
 ```
 
-See [`SessionId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#turn-id).
+See [`SessionId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
 ## InvalidResult
 
@@ -1858,10 +1859,11 @@ TurnEnded(
     failure_retryable: bool | None = None,
     failure_resets_at: int | float | None = None,
     failure_attempts: int | None = None,
+    conversation_id: ConversationId | None = None,
 )
 ```
 
-See [`SessionId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#turn-id).
+See [`SessionId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
 ## TurnId
 

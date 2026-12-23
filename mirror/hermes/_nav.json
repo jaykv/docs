@@ -1,8 +1,8 @@
 {
  "slug": "hermes",
  "start": "https://hermesagent.com/docs/getting-started/installation",
- "scraped": "2026-12-22T16:48:35.329Z",
- "pages_key": "0993843e03fa0eb2",
+ "scraped": "2026-12-23T16:41:26.503Z",
+ "pages_key": "717ec3be41b80a54",
  "tabs": [
   {
    "title": "Hermes Agent",
@@ -1863,6 +1863,10 @@
             {
              "title": "Model providers and CLI logins",
              "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/models"
+            },
+            {
+             "title": "Gemini helpers",
+             "href": "https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini"
             },
             {
              "title": "Context engines",

@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-22T16:47:27.180Z",
- "pages_key": "2afebc0a3cd47556",
+ "scraped": "2026-12-23T16:40:39.760Z",
+ "pages_key": "7b2af702877e1f6b",
  "tabs": [
   {
    "title": "Get started",
@@ -253,6 +253,10 @@
       {
        "title": "Remote Agents",
        "href": "https://antigravity.google/docs/remote-agents/"
+      },
+      {
+       "title": "Deploy and host apps",
+       "href": "https://antigravity.google/docs/apps/"
       }
      ]
     },

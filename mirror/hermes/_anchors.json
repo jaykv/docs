@@ -1282,7 +1282,7 @@
 ]
 ]
 ],
-"sha256": "9afa0d5766156aca59d4ff9f912dc0cf7eb1d9966162438b52ac9515a43c3731"
+"sha256": "45ed025f4f2e2e01899bd00ae63db21f130adef644f14f7d9029b8861e7931b1"
 },
 "developer-guide/cli-internals.md": {
 "anchors": [
@@ -5426,7 +5426,7 @@
 ]
 ]
 ],
-"sha256": "a2744c75f7a9436bdca15d8e3f96d1709dedf364f0c855101f031832e2309087"
+"sha256": "e66026bdee72924b9f9f152b4dd40285560b62ad92b5ccc1c3d7f91b6213acad"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -5519,7 +5519,7 @@
 ]
 ]
 ],
-"sha256": "709c2c043d8a06d8aa205e23960c92213a0b26babe44b56b8a50a59aff84f01d"
+"sha256": "5dadbe42da0374e667d7f4db41ad8cf2d28d46d3c4fa9b88a363b6b4affd1fd0"
 },
 "developer-guide/plugins/sdk-guide.md": {
 "anchors": [
@@ -5614,7 +5614,7 @@
 ]
 ]
 ],
-"sha256": "8a742243d0020ae98811ca9c24db583ecdeb1e95c74ef1cc4b0293b8c52e52e7"
+"sha256": "afa20b9d8e13dd9960d30dc585552ddd3a1f12200c25de317915bb69d17a1711"
 },
 "developer-guide/plugins/sdk.md": {
 "anchors": [
@@ -5640,6 +5640,12 @@
 "Model providers and CLI logins Copy Anchor Link",
 [
 "model-providers-and-cli-logins"
+]
+],
+[
+"Gemini helpers Copy Anchor Link",
+[
+"gemini-helpers"
 ]
 ],
 [
@@ -5709,7 +5715,7 @@
 ]
 ]
 ],
-"sha256": "acaf60207e080c39059deb60b35a2cecb0180db050023ec47a0e6b56fb3af840"
+"sha256": "78eac407da590131dbc7b3238494d90e2db40c9c5006be4efd3ad86173ecdcbd"
 },
 "developer-guide/plugins/sdk/commands.md": {
 "anchors": [
@@ -5717,6 +5723,18 @@
 "CliArgument Copy Anchor Link",
 [
 "cli-argument"
+]
+],
+[
+"CliArgument.is_option Copy Anchor Link",
+[
+"cli-argument-is-option"
+]
+],
+[
+"CliArgument.dest Copy Anchor Link",
+[
+"cli-argument-dest"
 ]
 ],
 [
@@ -5816,7 +5834,7 @@
 ]
 ]
 ],
-"sha256": "6fc72a2150ce6f0c39cf07419e0d43eefa0694cb2381e82c3081d0b8e2429e0b"
+"sha256": "9ce20211f4ee5e89a64d39044762dbc33ff72eeedb69de517eea666148324ba6"
 },
 "developer-guide/plugins/sdk/context.md": {
 "anchors": [
@@ -5900,6 +5918,155 @@
 ]
 ],
 "sha256": "b4f156432ffecaf325ddf2649f2d97477011555b1158bdda4591162dc9a3ce63"
+},
+"developer-guide/plugins/sdk/gemini.md": {
+"anchors": [
+[
+"DEFAULT_GEMINI_BASE_URL Copy Anchor Link",
+[
+"default-gemini-base-url"
+]
+],
+[
+"GEMINI_DEFAULT_MAX_OUTPUT_TOKENS Copy Anchor Link",
+[
+"gemini-default-max-output-tokens"
+]
+],
+[
+"OUTPUT_BUDGET_HOP_TOKENS Copy Anchor Link",
+[
+"output-budget-hop-tokens"
+]
+],
+[
+"VERTEX_EXPRESS_BASE_URL Copy Anchor Link",
+[
+"vertex-express-base-url"
+]
+],
+[
+"bare_gemini_model_id Copy Anchor Link",
+[
+"bare_gemini_model_id"
+]
+],
+[
+"build_gemini_thinking_config Copy Anchor Link",
+[
+"build_gemini_thinking_config"
+]
+],
+[
+"effective_gemini_max_output_tokens Copy Anchor Link",
+[
+"effective_gemini_max_output_tokens"
+]
+],
+[
+"gemini_accepts_parameters_json_schema Copy Anchor Link",
+[
+"gemini_accepts_parameters_json_schema"
+]
+],
+[
+"gemini_requires_tool_call_ids Copy Anchor Link",
+[
+"gemini_requires_tool_call_ids"
+]
+],
+[
+"gemini_sampling_deprecated Copy Anchor Link",
+[
+"gemini_sampling_deprecated"
+]
+],
+[
+"gemini_thinking_config Copy Anchor Link",
+[
+"gemini_thinking_config"
+]
+],
+[
+"gemini_top_thinking_level Copy Anchor Link",
+[
+"gemini_top_thinking_level"
+]
+],
+[
+"gemini_uses_thinking_level Copy Anchor Link",
+[
+"gemini_uses_thinking_level"
+]
+],
+[
+"gemini_version Copy Anchor Link",
+[
+"gemini_version"
+]
+],
+[
+"is_gemini_openai_compat_base_url Copy Anchor Link",
+[
+"is_gemini_openai_compat_base_url"
+]
+],
+[
+"is_gemini_studio_base_url Copy Anchor Link",
+[
+"is_gemini_studio_base_url"
+]
+],
+[
+"is_native_gemini_base_url Copy Anchor Link",
+[
+"is_native_gemini_base_url"
+]
+],
+[
+"is_vertex_express_base_url Copy Anchor Link",
+[
+"is_vertex_express_base_url"
+]
+],
+[
+"normalize_gemini_base_url Copy Anchor Link",
+[
+"normalize_gemini_base_url"
+]
+],
+[
+"normalize_gemini_thinking_config Copy Anchor Link",
+[
+"normalize_gemini_thinking_config"
+]
+],
+[
+"output_budget_hops Copy Anchor Link",
+[
+"output_budget_hops"
+]
+],
+[
+"output_budget_stale_multiplier Copy Anchor Link",
+[
+"output_budget_stale_multiplier"
+]
+],
+[
+"snake_case_gemini_thinking_config Copy Anchor Link",
+[
+"snake_case_gemini_thinking_config"
+]
+],
+[
+"thinking_requests_output_headroom Copy Anchor Link",
+[
+"thinking_requests_output_headroom"
+]
+]
+],
+"sha256": "53165a4b8f4981a7281633e9e8562bea74320105010b752191d099f906d8982d"
 },
 "developer-guide/plugins/sdk/hook-types.md": {
 "anchors": [
@@ -6576,7 +6743,7 @@
 ]
 ]
 ],
-"sha256": "1bc790bba01c96764811bc9d5b2201b3b5424bdef0b4270651041e03ce920466"
+"sha256": "1572e961401dab2ce8f519fda69d4e2b4a51071f4cf5dbbde4284f642a5108f1"
 },
 "developer-guide/plugins/sdk/hooks.md": {
 "anchors": [
@@ -7190,6 +7357,18 @@
 "developer-guide/plugins/sdk/models.md": {
 "anchors": [
 [
+"DEFAULT_OAUTH_TIMEOUT_SECONDS Copy Anchor Link",
+[
+"default-oauth-timeout-seconds"
+]
+],
+[
+"POOL_SOURCE Copy Anchor Link",
+[
+"pool-source"
+]
+],
+[
 "AccountUsage Copy Anchor Link",
 [
 "account-usage"
@@ -7226,6 +7405,12 @@
 ]
 ],
 [
+"AuthError Copy Anchor Link",
+[
+"auth-error"
+]
+],
+[
 "CallUsage Copy Anchor Link",
 [
 "call-usage"
@@ -7259,6 +7444,12 @@
 "Completions.create Copy Anchor Link",
 [
 "completions-create"
+]
+],
+[
+"CostBreakdown Copy Anchor Link",
+[
+"cost-breakdown"
 ]
 ],
 [
@@ -7352,6 +7543,18 @@
 ]
 ],
 [
+"ModelFacts.normalize_provider Copy Anchor Link",
+[
+"model-facts-normalize-provider"
+]
+],
+[
+"ModelFacts.service_tier Copy Anchor Link",
+[
+"model-facts-service-tier"
+]
+],
+[
 "ModelFacts.route Copy Anchor Link",
 [
 "model-facts-route"
@@ -7367,6 +7570,18 @@
 "ModelRoute Copy Anchor Link",
 [
 "model-route"
+]
+],
+[
+"OAuthLoginCancelled Copy Anchor Link",
+[
+"oauth-login-cancelled"
+]
+],
+[
+"OAuthPKCEConfig Copy Anchor Link",
+[
+"oauth-pkceconfig"
 ]
 ],
 [
@@ -7394,6 +7609,12 @@
 ]
 ],
 [
+"ReasoningEffort Copy Anchor Link",
+[
+"reasoning-effort"
+]
+],
+[
 "RequestContext Copy Anchor Link",
 [
 "request-context"
@@ -7410,9 +7631,57 @@
 [
 "usage-window"
 ]
+],
+[
+"clamp_effort Copy Anchor Link",
+[
+"clamp_effort"
 ]
 ],
-"sha256": "1f86d32cd46846f7b278483869c8b108ab521d6020b250c63dbcdef6b58810d1"
+[
+"default_httpx_verify Copy Anchor Link",
+[
+"default_httpx_verify"
+]
+],
+[
+"login Copy Anchor Link",
+[
+"login"
+]
+],
+[
+"make_user_dir Copy Anchor Link",
+[
+"make_user_dir"
+]
+],
+[
+"parse_retry_after_seconds Copy Anchor Link",
+[
+"parse_retry_after_seconds"
+]
+],
+[
+"provider_http_client Copy Anchor Link",
+[
+"provider_http_client"
+]
+],
+[
+"read_streaming_error_body Copy Anchor Link",
+[
+"read_streaming_error_body"
+]
+],
+[
+"start_pkce_session Copy Anchor Link",
+[
+"start_pkce_session"
+]
+]
+],
+"sha256": "422673b187a21c1766db4d5583d35648f0fecfde1a4589e3ef4de65730cff6d7"
 },
 "developer-guide/plugins/sdk/platform.md": {
 "anchors": [
@@ -7426,6 +7695,18 @@
 "Attachment Copy Anchor Link",
 [
 "attachment"
+]
+],
+[
+"Authorized Copy Anchor Link",
+[
+"authorized"
+]
+],
+[
+"Authorized. call Copy Anchor Link",
+[
+"authorized-call"
 ]
 ],
 [
@@ -7483,6 +7764,12 @@
 ]
 ],
 [
+"CardAdapter.play_tts Copy Anchor Link",
+[
+"card-adapter-play-tts"
+]
+],
+[
 "CardAdapter.send_video Copy Anchor Link",
 [
 "card-adapter-send-video"
@@ -7534,6 +7821,54 @@
 "Dispatch Copy Anchor Link",
 [
 "dispatch"
+]
+],
+[
+"EditTransport Copy Anchor Link",
+[
+"edit-transport"
+]
+],
+[
+"EditTransport.connect Copy Anchor Link",
+[
+"edit-transport-connect"
+]
+],
+[
+"EditTransport.disconnect Copy Anchor Link",
+[
+"edit-transport-disconnect"
+]
+],
+[
+"EditTransport.send Copy Anchor Link",
+[
+"edit-transport-send"
+]
+],
+[
+"EditTransport.get_chat_info Copy Anchor Link",
+[
+"edit-transport-get-chat-info"
+]
+],
+[
+"EditTransport.edit Copy Anchor Link",
+[
+"edit-transport-edit"
+]
+],
+[
+"EditTransport.delete Copy Anchor Link",
+[
+"edit-transport-delete"
+]
+],
+[
+"HomeChat Copy Anchor Link",
+[
+"home-chat"
 ]
 ],
 [
@@ -7594,6 +7929,18 @@
 "PlatformAdapter.get_chat_info Copy Anchor Link",
 [
 "platform-adapter-get-chat-info"
+]
+],
+[
+"PlatformSettings Copy Anchor Link",
+[
+"platform-settings"
+]
+],
+[
+"PlatformTraits Copy Anchor Link",
+[
+"platform-traits"
 ]
 ],
 [
@@ -7669,6 +8016,54 @@
 ]
 ],
 [
+"PluginAdapter.play_tts Copy Anchor Link",
+[
+"plugin-adapter-play-tts"
+]
+],
+[
+"ProcessingTransport Copy Anchor Link",
+[
+"processing-transport"
+]
+],
+[
+"ProcessingTransport.connect Copy Anchor Link",
+[
+"processing-transport-connect"
+]
+],
+[
+"ProcessingTransport.disconnect Copy Anchor Link",
+[
+"processing-transport-disconnect"
+]
+],
+[
+"ProcessingTransport.send Copy Anchor Link",
+[
+"processing-transport-send"
+]
+],
+[
+"ProcessingTransport.get_chat_info Copy Anchor Link",
+[
+"processing-transport-get-chat-info"
+]
+],
+[
+"ProcessingTransport.processing_started Copy Anchor Link",
+[
+"processing-transport-processing-started"
+]
+],
+[
+"ProcessingTransport.processing_finished Copy Anchor Link",
+[
+"processing-transport-processing-finished"
+]
+],
+[
 "Receipt Copy Anchor Link",
 [
 "receipt"
@@ -7687,6 +8082,18 @@
 ]
 ],
 [
+"ReportStatus Copy Anchor Link",
+[
+"report-status"
+]
+],
+[
+"ReportStatus. call Copy Anchor Link",
+[
+"report-status-call"
+]
+],
+[
 "RouteHandler Copy Anchor Link",
 [
 "route-handler"
@@ -7702,6 +8109,48 @@
 "RouteResponse Copy Anchor Link",
 [
 "route-response"
+]
+],
+[
+"SendPolicy Copy Anchor Link",
+[
+"send-policy"
+]
+],
+[
+"TypingTransport Copy Anchor Link",
+[
+"typing-transport"
+]
+],
+[
+"TypingTransport.connect Copy Anchor Link",
+[
+"typing-transport-connect"
+]
+],
+[
+"TypingTransport.disconnect Copy Anchor Link",
+[
+"typing-transport-disconnect"
+]
+],
+[
+"TypingTransport.send Copy Anchor Link",
+[
+"typing-transport-send"
+]
+],
+[
+"TypingTransport.get_chat_info Copy Anchor Link",
+[
+"typing-transport-get-chat-info"
+]
+],
+[
+"TypingTransport.typing Copy Anchor Link",
+[
+"typing-transport-typing"
 ]
 ],
 [
@@ -7757,9 +8206,21 @@
 [
 "button_data"
 ]
+],
+[
+"is_silent Copy Anchor Link",
+[
+"is_silent"
 ]
 ],
-"sha256": "2e42f8efd714966a566b64b4dbf52cae9a828adcb1b554e2793dc36142f0bb94"
+[
+"strip_silence_marker Copy Anchor Link",
+[
+"strip_silence_marker"
+]
+]
+],
+"sha256": "1533f3d66465958866da463494d86d3548208203eb8490290c64866bec0f3144"
 },
 "developer-guide/plugins/sdk/plugin.md": {
 "anchors": [
@@ -8076,7 +8537,7 @@
 ]
 ]
 ],
-"sha256": "32317e5cb7510e1dcc766401549202c5db6e6d35800dc42c3e858f224d273622"
+"sha256": "4c35b890c9e37483b859e2054413868943b05a748540df7e144fd1bcd9b40e00"
 },
 "developer-guide/plugins/sdk/provider-profile.md": {
 "anchors": [
@@ -9520,6 +9981,12 @@
 ]
 ],
 [
+"interrupted Copy Anchor Link",
+[
+"interrupted"
+]
+],
+[
 "is_page_value Copy Anchor Link",
 [
 "is_page_value"
@@ -9574,7 +10041,7 @@
 ]
 ]
 ],
-"sha256": "1bc17e5e61a382343c2ee998da6965c9fe855146227e877c6d5b5a8dfd2741d0"
+"sha256": "e347739348d54c86db27e5e1ce5a7428ffff3c875889d37538773c6a9714a3f1"
 },
 "developer-guide/plugins/sdk/services.md": {
 "anchors": [
@@ -9849,6 +10316,12 @@
 ]
 ],
 [
+"MediaService.max_inbound_bytes Copy Anchor Link",
+[
+"media-service-max-inbound-bytes"
+]
+],
+[
 "MediaService.accepts_images Copy Anchor Link",
 [
 "media-service-accepts-images"
@@ -9876,6 +10349,12 @@
 "ModelServices.login_dir Copy Anchor Link",
 [
 "model-services-login-dir"
+]
+],
+[
+"ModelServices.cli_prefix Copy Anchor Link",
+[
+"model-services-cli-prefix"
 ]
 ],
 [
@@ -9999,6 +10478,18 @@
 ]
 ],
 [
+"PolicyService.protected_paths Copy Anchor Link",
+[
+"policy-service-protected-paths"
+]
+],
+[
+"PolicyService.connected_platforms Copy Anchor Link",
+[
+"policy-service-connected-platforms"
+]
+],
+[
 "PostedMessage Copy Anchor Link",
 [
 "posted-message"
@@ -10041,6 +10532,18 @@
 ]
 ],
 [
+"RedactionService.redact_value Copy Anchor Link",
+[
+"redaction-service-redact-value"
+]
+],
+[
+"RedactionService.proxy_error Copy Anchor Link",
+[
+"redaction-service-proxy-error"
+]
+],
+[
 "SecretsReader Copy Anchor Link",
 [
 "secrets-reader"
@@ -10080,6 +10583,12 @@
 "SecretsService.set Copy Anchor Link",
 [
 "secrets-service-set"
+]
+],
+[
+"SecretsService.delete Copy Anchor Link",
+[
+"secrets-service-delete"
 ]
 ],
 [
@@ -10134,6 +10643,18 @@
 "Services.data_dir Copy Anchor Link",
 [
 "services-data-dir"
+]
+],
+[
+"Services.legacy_data_dir Copy Anchor Link",
+[
+"services-legacy-data-dir"
+]
+],
+[
+"Services.curated_memory Copy Anchor Link",
+[
+"services-curated-memory"
 ]
 ],
 [
@@ -10299,6 +10820,12 @@
 ]
 ],
 [
+"SettingsService.platform Copy Anchor Link",
+[
+"settings-service-platform"
+]
+],
+[
 "SetupContext Copy Anchor Link",
 [
 "setup-context"
@@ -10371,6 +10898,24 @@
 ]
 ],
 [
+"CuratedMemory Copy Anchor Link",
+[
+"curated-memory"
+]
+],
+[
+"EventService Copy Anchor Link",
+[
+"event-service"
+]
+],
+[
+"EventService.emit Copy Anchor Link",
+[
+"event-service-emit"
+]
+],
+[
 "IdleTaskRun Copy Anchor Link",
 [
 "idle-task-run"
@@ -10435,9 +10980,15 @@
 [
 "transcript"
 ]
+],
+[
+"is_default_soul Copy Anchor Link",
+[
+"is_default_soul"
+]
 ]
 ],
-"sha256": "0fe1b55a3db6c56e416ab7e78f37db03dab06d6dcd0878bfde5e2909b2091824"
+"sha256": "82cc018514ec954bcdd794a413f4ab1d9d4f3f445733df072d08a69dc769ffb8"
 },
 "developer-guide/plugins/sdk/surface.md": {
 "anchors": [
@@ -10520,7 +11071,7 @@
 ]
 ]
 ],
-"sha256": "4bec96346b661c1d14d8d9aa1b90036ded5a2fd450675b78bcb3bc1da4026c73"
+"sha256": "2a870070c8a83de779b1c0e4b08b363fb81bde1383b8b417e365d3b5fcdb107e"
 },
 "developer-guide/plugins/sdk/terminal.md": {
 "anchors": [
@@ -10612,6 +11163,12 @@
 "TerminalEnvironmentProvider.post_setup Copy Anchor Link",
 [
 "terminal-environment-provider-post-setup"
+]
+],
+[
+"TerminalEnvironmentProvider.post_setup_with_ui Copy Anchor Link",
+[
+"terminal-environment-provider-post-setup-with-ui"
 ]
 ],
 [
@@ -10807,10 +11364,28 @@
 ]
 ]
 ],
-"sha256": "051ece3d3a217401dea4c8b8b0186d28d740010ed3987ff0d2838eee69075f63"
+"sha256": "fbae545843d50b7f964c6805c25d406eb8bb7e433f92fe6a889796e9a90d1357"
 },
 "developer-guide/plugins/sdk/testing.md": {
 "anchors": [
+[
+"FakeEvents Copy Anchor Link",
+[
+"fake-events"
+]
+],
+[
+"FakeEvents.emitted Copy Anchor Link",
+[
+"fake-events-emitted"
+]
+],
+[
+"FakeEvents.emit Copy Anchor Link",
+[
+"fake-events-emit"
+]
+],
 [
 "FakeLlm Copy Anchor Link",
 [
@@ -10932,6 +11507,18 @@
 ]
 ],
 [
+"FakePolicy.protected_paths Copy Anchor Link",
+[
+"fake-policy-protected-paths"
+]
+],
+[
+"FakePolicy.connected_platforms Copy Anchor Link",
+[
+"fake-policy-connected-platforms"
+]
+],
+[
 "FakeRedaction Copy Anchor Link",
 [
 "fake-redaction"
@@ -10947,6 +11534,18 @@
 "FakeRedaction.redact_registered Copy Anchor Link",
 [
 "fake-redaction-redact-registered"
+]
+],
+[
+"FakeRedaction.redact_value Copy Anchor Link",
+[
+"fake-redaction-redact-value"
+]
+],
+[
+"FakeRedaction.proxy_error Copy Anchor Link",
+[
+"fake-redaction-proxy-error"
 ]
 ],
 [
@@ -10968,6 +11567,12 @@
 ]
 ],
 [
+"FakeSecrets.delete Copy Anchor Link",
+[
+"fake-secrets-delete"
+]
+],
+[
 "FakeSecrets.location Copy Anchor Link",
 [
 "fake-secrets-location"
@@ -10980,6 +11585,12 @@
 ]
 ],
 [
+"FakeServices.events Copy Anchor Link",
+[
+"fake-services-events"
+]
+],
+[
 "FakeServices.disposed Copy Anchor Link",
 [
 "fake-services-disposed"
@@ -10989,6 +11600,12 @@
 "FakeServices.data_dir Copy Anchor Link",
 [
 "fake-services-data-dir"
+]
+],
+[
+"FakeServices.legacy_data_dir Copy Anchor Link",
+[
+"fake-services-legacy-data-dir"
 ]
 ],
 [
@@ -11049,6 +11666,12 @@
 "FakeSettings Copy Anchor Link",
 [
 "fake-settings"
+]
+],
+[
+"FakeSettings.platform Copy Anchor Link",
+[
+"fake-settings-platform"
 ]
 ],
 [
@@ -11148,7 +11771,7 @@
 ]
 ]
 ],
-"sha256": "0d4fdfd47386b13b96f847bc5a193161e535f6f8401c43fb0fb2bb0c1557bd8b"
+"sha256": "36b03dd3251817e4dee8d32691bee6bd787a515f9054a0e90a3f2f33a635bfcf"
 },
 "developer-guide/pm-audit-status.md": {
 "anchors": [
@@ -18829,7 +19452,7 @@
 ]
 ]
 ],
-"sha256": "7b6de0f4578d79d8c535848c618c2fd73e55df627632406d6c15a48fa9f523b8"
+"sha256": "f56708e161b5a1ef02275d5c2f4d10cf4be4aca65bcba417c2e6b0ef7d51816e"
 },
 "guides/xai-grok-oauth.md": {
 "anchors": [
@@ -19884,7 +20507,7 @@
 ]
 ]
 ],
-"sha256": "9297b5586949d79e29d9ee72dbccf8a7b60b63cbff0661ea78bf113ba816e654"
+"sha256": "dfff02d4dae48bbd2bc9462dc5d7c84ee5e335746538a78af8b2a4c5d4ac1e67"
 },
 "reference/advanced-settings.md": {
 "anchors": [
@@ -20439,6 +21062,12 @@
 ]
 ],
 [
+"Read an app from a script Copy Anchor Link",
+[
+"read-an-app-from-a-script"
+]
+],
+[
 "hermes plugins Copy Anchor Link",
 [
 "hermes-plugins"
@@ -20583,7 +21212,7 @@
 ]
 ]
 ],
-"sha256": "d6e9f66fc5c9e4e53bd9bef87db6e2a163d934a7556f7d86757c9317b4bda92e"
+"sha256": "fa407ab80e2bea1c82659426b1e09a2b59414eeb2631edda7efe527c772e930f"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -22919,7 +23548,7 @@
 ]
 ]
 ],
-"sha256": "d10e5dbce39054600f78562fda335b45a437d1a59b495d29911bfb1a9ff111c4"
+"sha256": "4ac656b56597439538e1350b5475a849b1ef436b25a802198c2990495c1255c5"
 },
 "user-guide/configuration.md": {
 "anchors": [
@@ -23776,7 +24405,7 @@
 ]
 ]
 ],
-"sha256": "80442c993c78e2a3589349de78fa9566e07438e50f3c2d7a8004b8e1836ba174"
+"sha256": "c9a7d68a1d49cb27819de31fdfcf5330f4c7633443e266e1c217ed13b36cdd66"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -24314,7 +24943,7 @@
 ]
 ]
 ],
-"sha256": "9eb3c60b2ada226bd0515f409a38673a1a629dee04da57ee4ed9e1a4c15c4555"
+"sha256": "db9bfeb5a593fb5cdb019192655079d151db90b76374cf4c5eb221a64214dc93"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -25424,7 +26053,7 @@
 ]
 ]
 ],
-"sha256": "f9822b926e628758c8ac8e56b8372493760247ce4bd732419b326304a9646d77"
+"sha256": "32fc0dbaa37a3195a4e11788ea25c6dd2689062743f5fa3e0332e12abe3a7099"
 },
 "user-guide/features/batch-processing.md": {
 "anchors": [
@@ -26708,6 +27337,12 @@
 ]
 ],
 [
+"Jobs Hermes schedules for you Copy Anchor Link",
+[
+"jobs-hermes-schedules-for-you"
+]
+],
+[
 "Admission recovery Copy Anchor Link",
 [
 "admission-recovery"
@@ -27182,7 +27817,7 @@
 ]
 ]
 ],
-"sha256": "b5baf02a2c3efbdd026645d672bc3145cfd60f7ccd88b5e09904defdeca86a44"
+"sha256": "e4f4be67b4255240099efe44679656f1b6190dae53eb14f12b16123278c146cc"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -27295,7 +27930,7 @@
 ]
 ]
 ],
-"sha256": "f76ffdd2ef3f93774e7b8af8437a839050ea6a51c62537ccd96a4067a4b32067"
+"sha256": "009a055498f3183862bfbe1053347b3fc579437fc7c6e0ea335712a1065d9e22"
 },
 "user-guide/features/delegation.md": {
 "anchors": [
@@ -27956,7 +28591,7 @@
 ]
 ]
 ],
-"sha256": "b1ad8775402deb5441311f81ccb6056112a7b74762a7cd0d4506da4af787dbc7"
+"sha256": "11e7516f7d15390087cfed2f9b19195a5418507cef86d056f00cfb7d0c78612d"
 },
 "user-guide/features/fallback-providers.md": {
 "anchors": [
@@ -30562,6 +31197,12 @@
 ]
 ],
 [
+"Long references that can never fit Copy Anchor Link",
+[
+"long-references-that-can-never-fit"
+]
+],
+[
 "Practical Examples of Good Memory Entries Copy Anchor Link",
 [
 "practical-examples-of-good-memory-entries"
@@ -30670,7 +31311,7 @@
 ]
 ]
 ],
-"sha256": "876a7c44219b897dc4f6c62892ab9043f875a990435d61715a9e698b4fd2d105"
+"sha256": "be95a69e29876387cbcd3247b7a2dd921998faa708ad76e3d056a0bb18e49dce"
 },
 "user-guide/features/mixture-of-agents.md": {
 "anchors": [
@@ -34165,7 +34806,7 @@
 ]
 ]
 ],
-"sha256": "2b12c28b14e906cc622d4354106ffa7fd0c1544b3ce225c5a24ceb290c9b7d3b"
+"sha256": "0cb2f7cf53061f176c852fbaa8c6f2e3d389806dd34ed8ae0a12650b43b59d85"
 },
 "user-guide/features/x-search.md": {
 "anchors": [
@@ -39966,7 +40607,7 @@
 ]
 ]
 ],
-"sha256": "e6a9ee28fc24e207ee1387f283b6eb53db35a8429fd2dcf6fcc3045f330b4046"
+"sha256": "71927a67f6742ef5464c1c0d217caeb7acaed9e67d3b8028a37b8e4a4855993f"
 },
 "user-guide/profile-distributions.md": {
 "anchors": [

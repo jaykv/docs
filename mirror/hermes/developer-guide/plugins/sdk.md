@@ -46,26 +46,65 @@ Public imports from `hermes_sdk` and its submodules.
 [`SettingsService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#settings-service), [`SetupContext`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#setup-context),
 [`SkillInfo`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#skill-info), [`StateService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#state-service),
 [`ToolsService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#tools-service), [`BlueprintSlot`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#blueprint-slot),
-[`CronExecution`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#cron-execution), [`IdleTaskRun`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#idle-task-run),
+[`CronExecution`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#cron-execution), [`CuratedMemory`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#curated-memory),
+[`EventService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#event-service), [`IdleTaskRun`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#idle-task-run),
 [`MediaKind`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#media-kind), [`NativeImage`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#native-image),
 [`OAuthFailure`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#oauth-failure), [`OAuthState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#oauth-state),
 [`PluginInventory`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#plugin-inventory),
 [`RegisteredPlugin`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#registered-plugin),
 [`RegisteredTool`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#registered-tool), [`SpeechAudio`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#speech-audio),
-[`SpeechSettings`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#speech-settings), [`Transcript`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#transcript)
+[`SpeechSettings`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#speech-settings), [`Transcript`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#transcript),
+[`is_default_soul`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#is_default_soul)
 
 ## [Model providers and CLI logins](https://hermesagent.com/docs/developer-guide/plugins/sdk/models)
 
-[`AccountUsage`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#account-usage), [`AcpOptions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#acp-options),
-[`ApiEndpoint`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#api-endpoint), [`AsyncCompletions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#async-completions),
+[`DEFAULT_OAUTH_TIMEOUT_SECONDS`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#default-oauth-timeout-seconds),
+[`POOL_SOURCE`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#pool-source), [`AccountUsage`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#account-usage),
+[`AcpOptions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#acp-options), [`ApiEndpoint`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#api-endpoint),
+[`AsyncCompletions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#async-completions), [`AuthError`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#auth-error),
 [`CallUsage`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#call-usage), [`ClientFactory`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#client-factory),
 [`ClientOptions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#client-options), [`Completions`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#completions),
-[`ExternalLogin`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-login), [`ExternalLogins`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-logins),
-[`ExternalProcess`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-process), [`LoginState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#login-state),
-[`ModelFacts`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-facts), [`ModelRoute`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-route),
-[`ProcessClient`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#process-client), [`ProviderRow`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#provider-row),
+[`CostBreakdown`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#cost-breakdown), [`ExternalLogin`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-login),
+[`ExternalLogins`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-logins), [`ExternalProcess`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-process),
+[`LoginState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#login-state), [`ModelFacts`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-facts),
+[`ModelRoute`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-route), [`OAuthLoginCancelled`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#oauth-login-cancelled),
+[`OAuthPKCEConfig`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#oauth-pkceconfig), [`ProcessClient`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#process-client),
+[`ProviderRow`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#provider-row), [`ReasoningEffort`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#reasoning-effort),
 [`RequestContext`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#request-context), [`UsageCost`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#usage-cost),
-[`UsageWindow`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#usage-window)
+[`UsageWindow`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#usage-window), [`clamp_effort`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#clamp_effort),
+[`default_httpx_verify`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#default_httpx_verify), [`login`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#login),
+[`make_user_dir`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#make_user_dir),
+[`parse_retry_after_seconds`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#parse_retry_after_seconds),
+[`provider_http_client`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#provider_http_client),
+[`read_streaming_error_body`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#read_streaming_error_body),
+[`start_pkce_session`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#start_pkce_session)
+
+## [Gemini helpers](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini)
+
+[`DEFAULT_GEMINI_BASE_URL`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#default-gemini-base-url),
+[`GEMINI_DEFAULT_MAX_OUTPUT_TOKENS`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini-default-max-output-tokens),
+[`OUTPUT_BUDGET_HOP_TOKENS`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#output-budget-hop-tokens),
+[`VERTEX_EXPRESS_BASE_URL`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#vertex-express-base-url),
+[`bare_gemini_model_id`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#bare_gemini_model_id),
+[`build_gemini_thinking_config`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#build_gemini_thinking_config),
+[`effective_gemini_max_output_tokens`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#effective_gemini_max_output_tokens),
+[`gemini_accepts_parameters_json_schema`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_accepts_parameters_json_schema),
+[`gemini_requires_tool_call_ids`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_requires_tool_call_ids),
+[`gemini_sampling_deprecated`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_sampling_deprecated),
+[`gemini_thinking_config`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_thinking_config),
+[`gemini_top_thinking_level`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_top_thinking_level),
+[`gemini_uses_thinking_level`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_uses_thinking_level),
+[`gemini_version`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#gemini_version),
+[`is_gemini_openai_compat_base_url`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#is_gemini_openai_compat_base_url),
+[`is_gemini_studio_base_url`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#is_gemini_studio_base_url),
+[`is_native_gemini_base_url`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#is_native_gemini_base_url),
+[`is_vertex_express_base_url`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#is_vertex_express_base_url),
+[`normalize_gemini_base_url`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#normalize_gemini_base_url),
+[`normalize_gemini_thinking_config`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#normalize_gemini_thinking_config),
+[`output_budget_hops`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#output_budget_hops),
+[`output_budget_stale_multiplier`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#output_budget_stale_multiplier),
+[`snake_case_gemini_thinking_config`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#snake_case_gemini_thinking_config),
+[`thinking_requests_output_headroom`](https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini#thinking_requests_output_headroom)
 
 ## [Context engines](https://hermesagent.com/docs/developer-guide/plugins/sdk/context)
 
@@ -186,16 +225,23 @@ Public imports from `hermes_sdk` and its submodules.
 ## [Gateway platforms](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform)
 
 [`ApprovalCard`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#approval-card), [`Attachment`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#attachment),
-[`ButtonHandler`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button-handler), [`ButtonPress`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button-press),
-[`CardAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#card-adapter), [`ChatInfo`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#chat-info),
-[`ClarifyCard`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#clarify-card), [`Dispatch`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#dispatch),
-[`HttpMethod`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#http-method), [`Inbound`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#inbound),
-[`Media`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#media), [`Outbound`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#outbound),
-[`Platform`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform), [`PlatformAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform-adapter),
-[`PluginAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#plugin-adapter), [`Receipt`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#receipt),
-[`ReportFailure`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#report-failure), [`RouteHandler`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-handler),
-[`RouteRequest`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-request), [`RouteResponse`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-response),
-[`VoiceTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#voice-transport), [`button_data`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button_data)
+[`Authorized`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#authorized), [`ButtonHandler`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button-handler),
+[`ButtonPress`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button-press), [`CardAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#card-adapter),
+[`ChatInfo`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#chat-info), [`ClarifyCard`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#clarify-card),
+[`Dispatch`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#dispatch), [`EditTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#edit-transport),
+[`HomeChat`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#home-chat), [`HttpMethod`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#http-method),
+[`Inbound`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#inbound), [`Media`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#media),
+[`Outbound`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#outbound), [`Platform`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform),
+[`PlatformAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform-adapter),
+[`PlatformSettings`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform-settings),
+[`PlatformTraits`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#platform-traits), [`PluginAdapter`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#plugin-adapter),
+[`ProcessingTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#processing-transport), [`Receipt`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#receipt),
+[`ReportFailure`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#report-failure), [`ReportStatus`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#report-status),
+[`RouteHandler`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-handler), [`RouteRequest`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-request),
+[`RouteResponse`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-response), [`SendPolicy`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#send-policy),
+[`TypingTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#typing-transport),
+[`VoiceTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#voice-transport), [`button_data`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button_data),
+[`is_silent`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#is_silent), [`strip_silence_marker`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#strip_silence_marker)
 
 ## [Provider interfaces](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers)
 
@@ -223,7 +269,7 @@ Public imports from `hermes_sdk` and its submodules.
 [`UIElement`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#uielement), [`VideoGenProvider`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#video-gen-provider),
 [`WebSearchProvider`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#web-search-provider),
 [`error_response`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#error_response), [`image_result`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#image_result),
-[`is_page_value`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#is_page_value),
+[`interrupted`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#interrupted), [`is_page_value`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#is_page_value),
 [`normalize_reference_images`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#normalize_reference_images),
 [`resolve_aspect_ratio`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#resolve_aspect_ratio),
 [`resolve_output_format`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#resolve_output_format),
@@ -249,10 +295,11 @@ Public imports from `hermes_sdk` and its submodules.
 
 ## [Testing a plugin offline](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing)
 
-[`FakeLlm`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-llm), [`FakeOAuth`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-oauth),
-[`FakePolicy`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-policy), [`FakeRedaction`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-redaction),
-[`FakeSecrets`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-secrets), [`FakeServices`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-services),
-[`FakeSession`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-session), [`FakeSettings`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-settings),
-[`FakeState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-state), [`TestHost`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#test-host)
+[`FakeEvents`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-events), [`FakeLlm`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-llm),
+[`FakeOAuth`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-oauth), [`FakePolicy`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-policy),
+[`FakeRedaction`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-redaction), [`FakeSecrets`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-secrets),
+[`FakeServices`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-services), [`FakeSession`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-session),
+[`FakeSettings`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-settings), [`FakeState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#fake-state),
+[`TestHost`](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing#test-host)
 
 Source: https://hermesagent.com/docs/developer-guide/plugins/sdk
