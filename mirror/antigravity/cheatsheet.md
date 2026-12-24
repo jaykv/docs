@@ -143,7 +143,7 @@ These slash commands are available in the **Antigravity App** (not the CLI), gen
 
 ### Customize Antigravity App shortcuts
 
-In Antigravity App `v2.29.0` and later, you can edit shortcuts directly in **Settings** > **Shortcuts**. The list groups shortcuts into **Recommended**, **Navigation**, **Conversation**, and **Layout Controls**. Select any command to record a new key combination, add or remove bindings, or reset shortcuts back to their defaults. If a combination conflicts with another command, the recorder highlights the conflict before saving.
+You can edit shortcuts directly in **Settings** > **Shortcuts**. The list groups shortcuts into **Recommended**, **Navigation**, **Conversation**, and **Layout Controls**. Select any command to record a new key combination, add or remove bindings, or reset shortcuts back to their defaults. If a combination conflicts with another command, the recorder highlights the conflict before saving.
 
 ![The Shortcuts page in Antigravity App settings on Linux, showing the Recommended shortcuts Open Conversation Picker (Ctrl+K), Open File Search (Ctrl+P), Focus Input (Ctrl+L), and New Conversation (Ctrl+N), followed by the start of the Navigation section](/assets/image/docs/cheatsheet/app-settings-shortcuts.png)
 
@@ -210,7 +210,7 @@ Use these keys while writing a prompt:
 | Shift + Enter / Ctrl + J | Insert a new line (also Alt + Enter). |
 | ↑ / ↓ | Browse your prompt history. |
 | Ctrl + A / Ctrl + E | Move the cursor to the start or end of the line. |
-| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode, `v1.5.19+`). |
+| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode). |
 | Ctrl + G | Edit your prompt in your external editor (`$EDITOR`). |
 | Ctrl + V / Alt + V | Paste an image or video from the clipboard. |
 | Ctrl + \_ / Ctrl + Shift + \- | Undo your last edit. |
@@ -223,7 +223,7 @@ Use these keys to control modes, views, voice mode, swarms, and the CLI session:
 
 | Key | Action |
 | --- | --- |
-| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode, `v1.5.19+`; workspace files stay untouched). |
+| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode; workspace files stay untouched). |
 | Ctrl + C | Interrupt the agent. When it’s idle, press twice to exit. |
 | Ctrl + D | In an empty prompt box, exit the CLI. On non-empty text, forward delete. |
 | Shift + Tab | Cycle through [execution modes](/docs/cli/modes). |

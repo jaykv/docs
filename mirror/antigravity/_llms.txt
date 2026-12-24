@@ -19,7 +19,6 @@
 - [Newsletter](https://antigravity.google/newsletter/): Stay in sync with Google Antigravity. Get the latest product updates, releases, and feature drops.
 - [Press](https://antigravity.google/press/): Media kit and brand assets.
 - [Use cases directory](https://antigravity.google/use-cases/): Directory of software engineering, enterprise, research, science, product, marketing, and knowledge-work use cases.
-- [Organization interest form](https://antigravity.google/interest-form/): Form to request access for teams and enterprise plans.
 - [LLMs resource index](https://antigravity.google/llms.txt): This page, listing all available paths and resources for LLM processing.
 
 ## Products
@@ -48,7 +47,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Docs-only LLMs index](https://antigravity.google/docs/llms.txt): Documentation-focused index linking directly to raw Markdown (`.md`) pages for coding agents.
 - [Learning index](https://antigravity.google/api/learning-index.json): Every published doc with its title, description, sidebar section, Markdown URL, size, reading time, and a content hash for change detection, plus the use cases.
 - [Releases](https://antigravity.google/api/releases.json): Every release of the app, CLI, IDE, SDK, IDE extensions, and models, with the latest version of each product.
-- [Localized docs index](https://antigravity.google/api/i18n/de/docs-index.json): Translated doc titles and descriptions. Replace `de` with any of: en-US, id, de, en-CA, en-GB, es-ES, es-MX, fr-FR, it, pl, pt-BR, hi, th, ja, zh-CN, zh-TW, ko.
+- [Localized docs index](https://antigravity.google/api/i18n/de/docs-index.json): Translated doc titles and descriptions. Replace `de` with any of: en-US, id, cs, de, en-CA, en-GB, es-ES, es-MX, fr-FR, it, nl, pl, pt-BR, ro, sv, vi, tr, ru, uk, hi, th, ja, zh-CN, zh-TW, ko.
 - [Marketplace catalog](https://antigravity.google/api/marketplace): Live JSON catalog of published Antigravity plugins and extensions.
 - [Blog RSS feed](https://antigravity.google/blog/rss.xml): Blog posts with summaries, thumbnails, and videos.
 - [Doc Markdown](https://antigravity.google/docs/getting-started.md): Add `.md` to any docs URL to get the page as Markdown.
@@ -74,7 +73,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Search and command palette](https://antigravity.google/docs/search/): Search the full text of past conversations, find files, run commands, and switch projects from the command palette in the Google Antigravity App, and find past conversations and code in the Antigravity CLI.
 - [Side panel and Overview panel](https://antigravity.google/docs/side-panel/): Open artifacts, files, diffs, terminals, and web pages as tabs in the side panel of the Google Antigravity App, find everything a conversation produced in the Overview panel, and work in two conversations side by side.
 - [Remote Agents](https://antigravity.google/docs/remote-agents/): Run Google Antigravity agent sessions in an isolated, Google-managed cloud environment from the Antigravity App, Antigravity Mobile (Android and iOS), the Antigravity CLI, or any web browser.
-- [Deploy and host apps](https://antigravity.google/docs/apps/): Build, deploy, and host live full-stack web apps on Google Cloud directly from Antigravity Remote Agents—with up to 10 no-cost live apps on Google Cloud Starter Tier, .cloud.run domains, Firestore, and Firebase Auth.
+- [Deploy and host apps](https://antigravity.google/docs/apps/): Turn a prompt into a live, shareable web app with a custom .cloud.run URL, saved data, and Google Sign-In directly from Antigravity Remote Agents—with up to 10 no-cost live apps on Google Cloud Starter Tier.
 - [Remote Control](https://antigravity.google/docs/remote-control/): Connect to and drive local Antigravity desktop and CLI sessions from any desktop or mobile browser while preserving your local workspace.
 - [Connect over SSH](https://antigravity.google/docs/ssh/): Connect the Google Antigravity App to a remote Linux machine over SSH so projects, agents, Git worktrees, and terminals run directly on the host.
 - [Settings](https://antigravity.google/docs/settings/): Configure global and project-level preferences, interface layouts, command permissions, and model settings across Antigravity surfaces.
@@ -131,6 +130,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Migration](https://antigravity.google/docs/cli/gcli-migration/): Convert your legacy configurations, import Gemini CLI extensions as native plugins, adapt custom skills paths, and reformat Model Context Protocol…
 - [Prompting and interaction](https://antigravity.google/docs/cli/prompting/): Master primary interaction patterns, multiline composition workflows, session interruption controls, and terminal media pasting.
 - [Headless mode](https://antigravity.google/docs/cli/headless/): Run Antigravity CLI non-interactively to script agent tasks, integrate with CI pipelines, and capture machine-readable output.
+- [Web UI (--hub)](https://antigravity.google/docs/cli/hub/): Launch Antigravity's visual workspace in any browser directly from Antigravity CLI with agy --hub—locally, in WSL, or over ssh -L without a cloud relay.
 - [ACP server (agy acp)](https://antigravity.google/docs/cli/acp/): Use Antigravity CLI as the coding agent inside your editor.
 - [Reviewing artifacts](https://antigravity.google/docs/cli/artifacts/): Audit generated code, review implementation proposals, attach line-level feedback comments, and verify visual media assets before applying edits to your…
 - [Managing conversations](https://antigravity.google/docs/cli/conversations/): Resume prior development threads, scope active histories to local workspaces, fork or compact sessions, and list, clean, or compact saved conversations from…
@@ -208,10 +208,10 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Tab](https://antigravity.google/docs/ide/tab/): This guide covers the core navigation and completion tools: Supercomplete and Tab-to-Jump.
 - [Side panel](https://antigravity.google/docs/ide/agent-side-panel/): Use the Agent side panel in the editor to work directly with the agent.
 - [Review changes in the editor](https://antigravity.google/docs/ide/review-changes-editor/): When the agent edits files in a conversation, its changes appear inline in your editor: new and changed lines are highlighted, and each change has Accept…
-- [Browser recordings](https://antigravity.google/docs/ide/browser-recordings/): In Antigravity IDE (v2.6.0+), the browser subagent runs when you type /browser in the Antigravity panel.
-- [Overview](https://antigravity.google/docs/ide/browser/): In the Antigravity IDE (v2.6.0+) and the Google Antigravity VS Code extension (v1.9.0+), the agent can open, read, and actuate a local Google Chrome browser…
+- [Browser recordings](https://antigravity.google/docs/ide/browser-recordings/): In Antigravity IDE, the browser subagent runs when you type /browser in the Antigravity panel.
+- [Overview](https://antigravity.google/docs/ide/browser/): In the Antigravity IDE and the Google Antigravity VS Code extension, the agent can open, read, and actuate a local Google Chrome browser through /browser to…
 - [Allowlist and denylist](https://antigravity.google/docs/ide/allowlist-denylist/): Antigravity asks before the browser subagent opens a site or downloads a file from a domain that you haven't allowed.
-- [Chrome profile](https://antigravity.google/docs/ide/separate-chrome-profile/): Which browser profile the browser subagent uses depends on where it runs: Built-in browser in the Antigravity App (personal Google Accounts, v2.30.0+): The…
+- [Chrome profile](https://antigravity.google/docs/ide/separate-chrome-profile/): Which browser profile the browser subagent uses depends on where it runs: Built-in browser in the Antigravity App (eligible accounts): On personal Google…
 - [Workflows](https://antigravity.google/docs/ide/workflows/): Workflows are deprecated, and a new workflows system is on the way. Your current workflows keep working for now.
 
 ### Migration

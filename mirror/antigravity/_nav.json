@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-23T16:40:39.760Z",
- "pages_key": "7b2af702877e1f6b",
+ "scraped": "2026-12-24T16:32:00.584Z",
+ "pages_key": "330e38b371dcb9d3",
  "tabs": [
   {
    "title": "Get started",
@@ -410,6 +410,10 @@
         {
          "title": "Headless mode",
          "href": "https://antigravity.google/docs/cli/headless/"
+        },
+        {
+         "title": "Web UI (--hub)",
+         "href": "https://antigravity.google/docs/cli/hub/"
         },
         {
          "title": "ACP server (agy acp)",

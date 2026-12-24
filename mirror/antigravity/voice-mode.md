@@ -16,8 +16,6 @@ Voice mode in the Antigravity App: ask for a fix out loud, let the agent work, a
 
 Voice mode in the Antigravity CLI: start it with /voice live, ask for a fix out loud, and hear the result. The video has sound.
 
-Voice mode is available in the Antigravity CLI version 1.5.0 and later.
-
 ## Overview
 
 Voice mode turns a conversation into a spoken, two-way conversation with the agent. While you talk, the agent does the work in the conversation, so you can read along:
@@ -323,7 +321,7 @@ If voice mode doesn’t work as expected, try the following solutions:
 
 If voice mode doesn’t work as expected, try the following solutions:
 
-*   **“Live mode isn’t available in this session.”**: make sure that you’re using the Antigravity CLI version 1.5.0 or later. Voice mode might also not be available for your account yet.
+*   **“Live mode isn’t available in this session.”**: update to the latest Antigravity CLI (`agy update`). Voice mode might also not be available for your account yet.
 *   **“This is an SSH session, so live mode needs your workstation’s mic and speaker.”**: run `agy mic-serve` on your own computer, and start the CLI with `ANTIGRAVITY_MIC` set. For details, see [Voice dictation in the CLI](/docs/cli/commands/voice).
 
 ## Next steps

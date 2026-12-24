@@ -52,9 +52,9 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Antigravity CLI
 
-*   **Interactive approvals**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In [`auto` mode](/docs/cli/modes), the CLI approves workspace file edits, allows reading files outside your workspace (`v1.5.14+`), runs shell commands inside the [terminal sandbox](/docs/sandbox), and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval.
+*   **Interactive approvals**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In [`auto` mode](/docs/cli/modes), the CLI approves workspace file edits, allows reading files outside your workspace, runs shell commands inside the [terminal sandbox](/docs/sandbox), and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval.
 *   **Terminal sandbox**: The [terminal sandbox](/docs/sandbox) is off by default. Turn it on with `enableTerminalSandbox` in `settings.json` or the `--sandbox` flag. `auto` mode turns it on automatically.
-*   **Files outside your workspace**: In `auto` mode (`v1.5.14+`), the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
+*   **Files outside your workspace**: In `auto` mode, the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
 
 [Learn more about permissions](/docs/permissions), [the terminal sandbox](/docs/sandbox), and [workspace trust](/docs/workspace-trust).
 
@@ -100,9 +100,9 @@ Let the `browser` subagent open pages, click through flows, inspect console and 
 
 ### Antigravity App
 
-*   **Built-in browser automation** (`v2.30.0+`, personal Google Accounts): Ask in plain language or run [`/browser`](/docs/commands/browser) to launch browser subagents directly inside the built-in browser—no Chrome install or setup required.
+*   **Built-in browser automation**: Ask in plain language or run [`/browser`](/docs/commands/browser) to launch browser subagents directly inside the built-in browser—no Chrome install or setup required (available on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans when **Browser access** is enabled, and connected Google Cloud pay-as-you-go projects).
 *   **Parallel tabs and live handoff**: Run multiple `browser` subagents simultaneously in isolated tabs with an animated live cursor, zero focus theft, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff.
-*   **Chrome DevTools on business and enterprise accounts**: Run [`/browser`](/docs/commands/browser) to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
+*   **Chrome DevTools fallback**: On free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, or Gemini Enterprise) and older App builds, run [`/browser`](/docs/commands/browser) to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
 
 ### Antigravity Mobile
 
@@ -221,7 +221,7 @@ Start the CLI with `agy --remote-agent`. Add `--project` to open a specific proj
 
 ### Deploy and host apps
 
-Build, deploy, and host live full-stack web apps on Google Cloud Run directly from [Remote Agents](/docs/remote-agents) across the **Antigravity App** (**Remote** mode), the web ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview), and Antigravity CLI (personal Google Accounts on **Google AI Pro** and **Google AI Ultra** plans). Host up to **10 no-cost live apps** on an eligible Google Cloud Starter Tier project (or deploy to any standard billed Google Cloud project), map `.cloud.run` domains, wire up Cloud Firestore and Firebase Auth Google Sign-In, and manage live deployments from the **Apps** sidecar.
+Build, deploy, and host live full-stack web apps on Google Cloud Run directly from [Remote Agents](/docs/remote-agents) across the **Antigravity App** (**Remote** mode), the web ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview), and Antigravity CLI (personal Google Accounts on **Google AI Pro** and **Google AI Ultra** plans). Host up to **10 no-cost live apps** on an eligible Google Cloud Starter Tier project (or deploy to any standard billed Google Cloud project), map `.cloud.run` domains, wire up Cloud Firestore and Firebase Auth Google Sign-In, and manage live deployments from chat (or the **Apps** sidecar, where available).
 
 [Learn more about deploying and hosting apps](/docs/apps).
 
@@ -265,7 +265,7 @@ These features are specific to the Antigravity App.
 
 ### Knowledge Work and interface layouts
 
-With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout** (`v2.30.0+`). Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
+With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout**. Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
 
 Follow [Getting started with Knowledge Work](/docs/learn/knowledge-work) for a Day-1 walkthrough, or see [Interface layout settings](/docs/settings#interface-layout) for the full panel comparison.
 
@@ -275,7 +275,7 @@ Start quick, one-off conversations outside of any project. These sessions run in
 
 ### Connect over SSH
 
-Open a remote 64-bit Linux machine in a dedicated **`(SSH: <host>)`** window over OpenSSH (`v2.33.0+`):
+Open a remote 64-bit Linux machine in a dedicated **`(SSH: <host>)`** window over OpenSSH:
 
 *   **Automatic setup**: Click **Create New Project** (**+**) next to **Projects** and select **SSH Host…**, or run **Connect to SSH Host…** from the command palette. Antigravity installs its remote server automatically using your `~/.ssh/config`, keys, and `ProxyJump` hosts.
 *   **Remote execution**: Projects, Git worktrees, agents, terminals, the [terminal sandbox](/docs/sandbox), and `~/.gemini/` customizations run on the host.
@@ -338,10 +338,10 @@ Use the built-in browser to check your running app or read documentation in the 
 ![The Antigravity App with a conversation on the left, where the agent summarizes the Gemini 4 Argon announcement and links to it, and the built-in browser in the side panel on the right showing that blog post on antigravity.google with its hero image](/assets/image/docs/browser/built-in-browser.png)
 
 *   **Open pages and links**: Click any link in chat to open it in the built-in browser, or click **+** > **Browser** in the side panel (include `http://` for local HTTP servers such as `http://localhost:3000`).
-*   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies (`v2.30.0+`).
-*   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
+*   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies.
+*   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser**.
 
-| Action (`v2.30.0+`) | macOS | Windows and Linux |
+| Action | macOS | Windows and Linux |
 | --- | --- | --- |
 | Open link in background tab | Cmd + click (or middle-click) | Ctrl + click (or middle-click) |
 | Open link in foreground tab | Cmd + Shift + click | Ctrl + Shift + click |
@@ -350,7 +350,7 @@ Use the built-in browser to check your running app or read documentation in the 
 | Find in page | Cmd + F | Ctrl + F |
 | Comment / Quote selected text | C / Cmd + L | C / Ctrl + L |
 
-On personal Google Accounts (`v2.30.0+`), the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). On business and enterprise accounts, `/browser` connects to Google Chrome. [Learn more about browser use](/docs/browser).
+On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by an administrator), and connected Google Cloud pay-as-you-go projects, the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don’t include the built-in browser and connect [`/browser`](/docs/commands/browser) to local Google Chrome instead. [Learn more about browser use](/docs/browser).
 
 ### PDF viewer
 
@@ -451,6 +451,12 @@ Run `/diff` to open the interactive diff viewer, where you can inspect workspace
 Run the CLI non-interactively to script agent tasks, integrate with CI pipelines, and capture machine-readable output. Pass a prompt with `-p` (or its aliases `--print` and `--prompt`) to run it once and exit.
 
 [Learn more about headless mode](/docs/cli/headless).
+
+### Web UI (`agy --hub`)
+
+Serve Antigravity’s visual browser workspace directly from the CLI on a local HTTP port (`http://localhost:4400` by default; override with `--hub-port`, `v1.6.0+`). Use `agy --hub` on headless Linux machines, WSL, containers, or alongside any editor—or tunnel over `ssh -L` for direct browser access with no cloud relay.
+
+[Learn more about Web UI (`--hub`)](/docs/cli/hub/).
 
 ### Customize with `settings.json`
 

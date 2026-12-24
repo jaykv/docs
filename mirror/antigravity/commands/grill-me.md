@@ -30,10 +30,6 @@ Select an answer, or type your own in **Other (write your answer)**, and then cl
 
 The message box stays available while a question is open, so you can type a follow-up and press Enter to queue it.
 
-Note
-
-In versions earlier than 2.26.0, each question replaces the message box, and **Cancel** is a button at the bottom of the card.
-
 ### Antigravity CLI
 
 Type the command in the interactive prompt:

@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-23T16:38:47+00:00",
-  "content_hash": "af671ac96f49d798d5283f6846e1fefc8f311ad1fbb265b7b1add3334bafac4b",
+  "updated": "2026-12-24T16:31:14+00:00",
+  "content_hash": "14fda2ef899dd81342b828ccd6db395b1e4b0e86744e375f2fa8ef00dac0cdbc",
   "pages": 464,
   "failed": [],
   "files": [
@@ -160,7 +160,7 @@
       "source": "https://hermesagent.com/docs/user-guide/configuration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "c9a7d68a1d49cb27819de31fdfcf5330f4c7633443e266e1c217ed13b36cdd66"
+      "sha256": "37600b485349a08177245640f20abd20ceae0ecd91df6f6a8a1f7074e6749e5b"
     },
     {
       "path": "user-guide/configuring-models.md",
@@ -232,7 +232,7 @@
       "source": "https://hermesagent.com/docs/user-guide/security",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "65ae821b337c33196d49ed6cb3940b4e5b0a006908b6067f93e78fe925fdfd98"
+      "sha256": "5b2946c272eb10315931cbe932701ff342d730d310203014654e4dec68f6d0b8"
     },
     {
       "path": "user-guide/checkpoints-and-rollback.md",
@@ -268,7 +268,7 @@
       "source": "https://hermesagent.com/docs/user-guide/bot-mode",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "52c590f4041b7ddfe3171b52cf6d6103b9986e4bfc648b4f95e9d184dd15d8e2"
+      "sha256": "facfe3cd29337215e30fe37c83da5a1a4a5ead046a4634f4f4ca3d21c9c89ff3"
     },
     {
       "path": "user-guide/desktop.md",
@@ -280,7 +280,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "db9bfeb5a593fb5cdb019192655079d151db90b76374cf4c5eb221a64214dc93"
+      "sha256": "66a96444022abc2d7e598fdbb4acf24e5b8108ca04658b7edd390b6518fef623"
     },
     {
       "path": "user-guide/egress.md",
@@ -567,7 +567,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/skills",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "60210f6f0782024e14d2e62e9a8d93f661f2d638e82bed060970842d5c48126f"
+      "sha256": "29c113e8c33a6a07376ea91769b79e2f52d1e96eb13c0cd1330d1c3604aa2b6c"
     },
     {
       "path": "user-guide/features/curator.md",
@@ -591,7 +591,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/memory",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "be95a69e29876387cbcd3247b7a2dd921998faa708ad76e3d056a0bb18e49dce"
+      "sha256": "dc18c5afe777d1a46efad187ac7f88dceb10d602f62361f3480779034a2f7404"
     },
     {
       "path": "user-guide/features/memory-providers.md",
@@ -651,7 +651,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/plugins",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "fc300a3b0b7d888971733a93c85df4726e84bbd39d37752306b5df278cffebb1"
+      "sha256": "e1ade420372c33c12c1936e4c7f57d3eba1814ffcb8fdf92e01fb81a8832bb5f"
     },
     {
       "path": "user-guide/features/built-in-plugins.md",
@@ -699,7 +699,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/computer-use",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "66d73a606d0b49ffe0f0f38c1d5e83dd5d4cbeb8d05eaeb1e45568c4af98969d"
+      "sha256": "2dfc3e6c35801fe5ec1e33af1103614f9e74df3273bdadbeb5a4670e49ca79b7"
     },
     {
       "path": "user-guide/features/credential-vault.md",
@@ -735,7 +735,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/document-extraction",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "bf9db2aefd6abc6e11a13fbd996991c72baaaf4e6c7cce002b97b53e1fc156e2"
+      "sha256": "208972a31397c130efd1e9194d3f94e366c7441eea52e5317b50972699bc5274"
     },
     {
       "path": "user-guide/features/execution-on-this-computer.md",
@@ -747,7 +747,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/execution-on-this-computer",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "9dea6d8b4403698659d5a5a6f3a75d5f64e9d168e0fdf9f0216f57e9a81ebb65"
+      "sha256": "b179aa7eb14817f0593825fa968b20b210c701b017fbe37e3a1566bc631317df"
     },
     {
       "path": "user-guide/features/extending-the-dashboard.md",
@@ -999,7 +999,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/cron",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e4f4be67b4255240099efe44679656f1b6190dae53eb14f12b16123278c146cc"
+      "sha256": "4968bfaaaa6a7e0b576718b15495756e43e01214cf69e8a613619b6b6071408f"
     },
     {
       "path": "user-guide/features/delegation.md",
@@ -1011,7 +1011,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/delegation",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "4b66eee33447516d32e5d22eaf0adb6090449f0d1d63ae81e877b3ccc97c2b6e"
+      "sha256": "bc3e7f892ce54dccb9c3266630bd97ef5490c0b2c7d14d6a8a34203458d77f4d"
     },
     {
       "path": "user-guide/features/kanban.md",
@@ -1023,7 +1023,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/kanban",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "c862e33f9104c44c3293c9d78a7603645fac6855425106a04e104599980df134"
+      "sha256": "8d977e40c74b015983737b8be194a25ba1f4c9011513cfe36aa7b3d258223924"
     },
     {
       "path": "user-guide/features/kanban-tutorial.md",
@@ -1059,7 +1059,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/code-execution",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "f241f038032b7439d5359836cc3257bfb8e326bcb293fbf0c4ec8ff08108b741"
+      "sha256": "fcce6de3d8e1c244fad888ffb06490f143413441279cc4317aab7699bdab571a"
     },
     {
       "path": "user-guide/features/hooks.md",
@@ -1071,7 +1071,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/hooks",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "1edca0f162eb84ce2e617ef17806ca2ae8e3ab32f6b574c37a9c52055025231d"
+      "sha256": "df03e92788291d4fd5f39f8a68504117afb0d6b71e8bfd88432d5e91da3c5aa0"
     },
     {
       "path": "user-guide/features/batch-processing.md",
@@ -1107,7 +1107,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/browser",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e385daad93739ae23410ed46bdeec55a411e7c3d498ebf8c68d51c46bdae6ee7"
+      "sha256": "90eb046455cab15c859ae3e5fb6ab3930a18b54e89b3a193d6435ec65fcaaf20"
     },
     {
       "path": "user-guide/features/vision.md",
@@ -1119,7 +1119,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/vision",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "00ed69308d329e126646215c8a37da6a1a4fc84963309d21c070088db8ab6f31"
+      "sha256": "dc922974fd30baffa189f62cdbd9ef5399839ad8bb3d27fedc95c9aa469b79ac"
     },
     {
       "path": "user-guide/features/image-generation.md",
@@ -1287,7 +1287,7 @@
       "source": "https://hermesagent.com/docs/user-guide/messaging/webhooks",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "d364f5e082a228f11fed02e32366b0d52de5d109f113266a90724a82f77d7a27"
+      "sha256": "13121f9d818f9c218cc15892b4ea09d538e91412c51bb68f9f57644e3f3a3c41"
     },
     {
       "path": "user-guide/messaging/a2a.md",
@@ -1395,7 +1395,7 @@
       "source": "https://hermesagent.com/docs/user-guide/messaging/msgraph-webhook",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "0cbd9e9256fa16749c4e7455858e0b95476ec67fb8c439465137681775c4b46c"
+      "sha256": "33ec45219d79a8a0c5c887762a6b4f781efa14e36b99d131bf61e23f556c8fbd"
     },
     {
       "path": "user-guide/messaging/ntfy.md",
@@ -1599,7 +1599,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/mcp",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "588b73982ddceb4c7be4342094687864632c62e61fe72238140e1e41e47ee6b8"
+      "sha256": "87145d0b52edf3d3710833f5d360accea797b4b833fe1c40e7ca0477e6911d26"
     },
     {
       "path": "user-guide/features/acp.md",
@@ -1623,7 +1623,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/api-server",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "32fc0dbaa37a3195a4e11788ea25c6dd2689062743f5fa3e0332e12abe3a7099"
+      "sha256": "5b071cb2139f512434fde8949da4e4ebffaf3c1bbbf846c978e84e4742f56d95"
     },
     {
       "path": "user-guide/features/honcho.md",
@@ -1875,7 +1875,7 @@
       "source": "https://hermesagent.com/docs/guides/automation-blueprints",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "833936c9dd986f45c2224d121ed8441ff627699bc0178195f4eb315b15b70bd1"
+      "sha256": "207f886fe03f3ead3392e280dd0a4d31faef02ddd735bb8385b3afd615dbde78"
     },
     {
       "path": "guides/aws-bedrock.md",
@@ -2282,7 +2282,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/creating-skills",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "c5615bd78cc71c1e3e0eac33615e8e145e8dafe54b97e8cd5da09077bf824825"
+      "sha256": "b70e303df262461e537f4b13216b93e269417b17a26a5b211610b13e0104c38b"
     },
     {
       "path": "developer-guide/extending-the-cli.md",
@@ -2426,7 +2426,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/context-engine-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "b303e924176797a49c825286b689025d67e9229cd30c567af3844b3d995fc57c"
+      "sha256": "f750cb38c35c355314a0c49df1689661121e78a20347647f5553e742c8feeddf"
     },
     {
       "path": "developer-guide/cron-internals.md",
@@ -2606,7 +2606,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/memory-provider-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "a8b498349a670f4415de30dfd7b068454d4b6f0a28358227363b160d4131b928"
+      "sha256": "64ca42af601437eaa563fe8268a1d512fc17903144428d53ad35102971863c9b"
     },
     {
       "path": "developer-guide/micro-compaction.md",
@@ -2642,7 +2642,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/model-provider-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "972b9d5507f8ab15c9a86a89ea9489240bad6f57fd401a18701c615c89848996"
+      "sha256": "ecff8321d9d2888008eb31072dca2dd0cbe53ee61da37000c06e3b543a304ef7"
     },
     {
       "path": "developer-guide/multiplexing-gateway.md",
@@ -2690,7 +2690,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e66026bdee72924b9f9f152b4dd40285560b62ad92b5ccc1c3d7f91b6213acad"
+      "sha256": "3d2db7f042b0204060d25fba6337e96716499e5f17251e7ced7df840ee56d6a6"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",
@@ -2737,7 +2737,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk.md",
       "converted_from_html": false,
-      "sha256": "78eac407da590131dbc7b3238494d90e2db40c9c5006be4efd3ad86173ecdcbd"
+      "sha256": "3ae29278eb994b868dc8fb0b4f7832f9a94d44699d8fa385b977e93f3e475571"
     },
     {
       "path": "developer-guide/plugins/sdk/commands.md",
@@ -2748,7 +2748,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/commands.md",
       "converted_from_html": false,
-      "sha256": "9ce20211f4ee5e89a64d39044762dbc33ff72eeedb69de517eea666148324ba6"
+      "sha256": "1dd36f997165bae10a3a96d83d96303b501c9985f71d12b5e12e7baa09d39654"
     },
     {
       "path": "developer-guide/plugins/sdk/context.md",
@@ -2759,7 +2759,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/context.md",
       "converted_from_html": false,
-      "sha256": "b4f156432ffecaf325ddf2649f2d97477011555b1158bdda4591162dc9a3ce63"
+      "sha256": "e2fa8fc8f3ea88bdfb7ca204a0c10f0ce81b3dec452b1085edfb0b2663e0c527"
     },
     {
       "path": "developer-guide/plugins/sdk/gemini.md",
@@ -2770,7 +2770,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/gemini.md",
       "converted_from_html": false,
-      "sha256": "53165a4b8f4981a7281633e9e8562bea74320105010b752191d099f906d8982d"
+      "sha256": "012f7b3c141ce5c0f71f49a8ac342dc9b3d6d30a9d606e41183f67d3cada5c0f"
     },
     {
       "path": "developer-guide/plugins/sdk/hook-types.md",
@@ -2781,7 +2781,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/hook-types.md",
       "converted_from_html": false,
-      "sha256": "1572e961401dab2ce8f519fda69d4e2b4a51071f4cf5dbbde4284f642a5108f1"
+      "sha256": "89cfc8b71b8a0aee4ba49770b38f26e17ffff91e6344987f3887483d6afd4cb5"
     },
     {
       "path": "developer-guide/plugins/sdk/hooks.md",
@@ -2792,7 +2792,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/hooks.md",
       "converted_from_html": false,
-      "sha256": "f5ea596165d919e08a8928f044faa586ee3de9c62186466f2d8cd9fae56ae80a"
+      "sha256": "28168d84bb56fb06618cc6fb48284b034db62658b82597fffaef26a9e63854a0"
     },
     {
       "path": "developer-guide/plugins/sdk/memory.md",
@@ -2803,7 +2803,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/memory.md",
       "converted_from_html": false,
-      "sha256": "37d1872286c8835e94c0ec1a48e6ce653c9064e554c789bf185775c10f22bb1f"
+      "sha256": "8fe98d9d7dd699b0d9434aa409a61e0f1d6da12838e8d9c8141c566e24b77f1d"
     },
     {
       "path": "developer-guide/plugins/sdk/middleware.md",
@@ -2814,7 +2814,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/middleware.md",
       "converted_from_html": false,
-      "sha256": "3090337452a7cee0b47bbe7889aa7ffaa776c5e3e45e787114577482a4934c08"
+      "sha256": "217c4b4f02722408a42de3491d11cc344711847f7915a31ebd8c94363718657e"
     },
     {
       "path": "developer-guide/plugins/sdk/models.md",
@@ -2825,7 +2825,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/models.md",
       "converted_from_html": false,
-      "sha256": "422673b187a21c1766db4d5583d35648f0fecfde1a4589e3ef4de65730cff6d7"
+      "sha256": "7882a3c6fa06155bf0bffb4a904a583f7ec932e99c5e7fa3264c5471df978525"
     },
     {
       "path": "developer-guide/plugins/sdk/platform.md",
@@ -2836,7 +2836,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/platform.md",
       "converted_from_html": false,
-      "sha256": "1533f3d66465958866da463494d86d3548208203eb8490290c64866bec0f3144"
+      "sha256": "d35fa67b9273fe5a2a02ec1da86cc7ac3989fcc6bb042b7dbe7ade624e488821"
     },
     {
       "path": "developer-guide/plugins/sdk/plugin.md",
@@ -2847,7 +2847,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/plugin.md",
       "converted_from_html": false,
-      "sha256": "4c35b890c9e37483b859e2054413868943b05a748540df7e144fd1bcd9b40e00"
+      "sha256": "60948f86463614276379abf057d7506cbca027fdbe38c2198375673dfeaa86bb"
     },
     {
       "path": "developer-guide/plugins/sdk/provider-profile.md",
@@ -2858,7 +2858,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/provider-profile.md",
       "converted_from_html": false,
-      "sha256": "248b44e2c39e6c681a9b53f5cce0500999d626615007b80deba29b5e4993b432"
+      "sha256": "8954e07d4f95fba4b2bfe7fe125f5f3895ea0ec071fcc49a365d7e6e27366b59"
     },
     {
       "path": "developer-guide/plugins/sdk/providers.md",
@@ -2869,7 +2869,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/providers.md",
       "converted_from_html": false,
-      "sha256": "e347739348d54c86db27e5e1ce5a7428ffff3c875889d37538773c6a9714a3f1"
+      "sha256": "fc7d6680c3305a056832b7bb3e87c2f146835dd46adc2ff5b45f18c11e7d9189"
     },
     {
       "path": "developer-guide/plugins/sdk/services.md",
@@ -2880,7 +2880,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/services.md",
       "converted_from_html": false,
-      "sha256": "82cc018514ec954bcdd794a413f4ab1d9d4f3f445733df072d08a69dc769ffb8"
+      "sha256": "620e235bca8c1a06da1c82f4ba5e6ba49b3ab278e8e4d5e9066301675e6b8c73"
     },
     {
       "path": "developer-guide/plugins/sdk/surface.md",
@@ -2891,7 +2891,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/surface.md",
       "converted_from_html": false,
-      "sha256": "2a870070c8a83de779b1c0e4b08b363fb81bde1383b8b417e365d3b5fcdb107e"
+      "sha256": "85f66a005b6cc8d995fda7ddb229435dac1f0d634c6953da356c783b339fb77b"
     },
     {
       "path": "developer-guide/plugins/sdk/terminal.md",
@@ -2902,7 +2902,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/terminal.md",
       "converted_from_html": false,
-      "sha256": "fbae545843d50b7f964c6805c25d406eb8bb7e433f92fe6a889796e9a90d1357"
+      "sha256": "a18381ba926bb6e9a702e308a750c115fa68bbf0400666422d454cb2427ff02f"
     },
     {
       "path": "developer-guide/plugins/sdk/testing.md",
@@ -2913,7 +2913,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/testing.md",
       "converted_from_html": false,
-      "sha256": "36b03dd3251817e4dee8d32691bee6bd787a515f9054a0e90a3f2f33a635bfcf"
+      "sha256": "f983769f7606e37c3233ab2544f032e5e7ae5d86765242ca6a0c30c113701941"
     },
     {
       "path": "developer-guide/pm-audit-status.md",
@@ -3140,7 +3140,7 @@
       "source": "https://hermesagent.com/docs/reference/cli-commands",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "fa407ab80e2bea1c82659426b1e09a2b59414eeb2631edda7efe527c772e930f"
+      "sha256": "2f9475f8b636ce855d8d926aaa7e5bf18cd64ac3abe055ffe42c7f884f441aba"
     },
     {
       "path": "reference/slash-commands.md",

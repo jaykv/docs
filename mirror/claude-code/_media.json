@@ -21,55 +21,6 @@
    "sha": "ea00822137a3a6298e5943526fd9876a45f873b44f16f05d0ebe2cb363dacb46",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/-uq-4JE0W_JO5Er5/images/claude-gateway-gcp-architecture.svg?fit=max&auto=format&n=-uq-4JE0W_JO5Er5&q=85&s=cb705151c69128ac0da235852d5600ab": {
-   "file": "_media/b437d58fc940df10ca91.svg",
-   "bytes": 5368,
-   "type": "image/svg+xml",
-   "sha": "bee61adc8605b58be082dbe90eddc2030fc143872bebe216f9f35c95d9d0879d",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/-uq-4JE0W_JO5Er5/images/llm-gateway-flow.svg?fit=max&auto=format&n=-uq-4JE0W_JO5Er5&q=85&s=1c1a8dcc0cfcc3a58652cc8e28cd3e20": {
-   "file": "_media/faa539f3867f67ebd0e9.svg",
-   "bytes": 4594,
-   "type": "image/svg+xml",
-   "sha": "fd85ca9365b00fd0324ca7407713edb7954d3e8e7f4b68f26f5f5efa6de9fde1",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/2Q_GtOEovg5qaBem/images/plugin-directory.svg?fit=max&auto=format&n=2Q_GtOEovg5qaBem&q=85&s=f623b64e82713b830e48174f0a922888": {
-   "file": "_media/25ac8fd24eb48630ba5c.svg",
-   "bytes": 4469,
-   "type": "image/svg+xml",
-   "sha": "aff8dfb171b68eb0663940bb9dfd035c79a877be9aeefefcc31a22812c743031",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/2Q_GtOEovg5qaBem/images/plugins-model.svg?fit=max&auto=format&n=2Q_GtOEovg5qaBem&q=85&s=4196344954b7c2e27fc0bd6a9a1113a1": {
-   "file": "_media/2ef39dbcd2d735761356.svg",
-   "bytes": 3375,
-   "type": "image/svg+xml",
-   "sha": "cddb75955efd01212a05c9c2c8e9966e6593a61c7bca01963e76c6a16463b71c",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-data-flow.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=72f1aac3ded755b4ca8ff9e131d58b40": {
-   "file": "_media/d468a61be89706a16fbc.svg",
-   "bytes": 12671,
-   "type": "image/svg+xml",
-   "sha": "7772afa1a1062f6d2bc622f570f5b291734cdbb7044e2b1d663891d52c9f9ffb",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-network-rules.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=b5143e8bf9e54a745fa683507e54aafa": {
-   "file": "_media/ee1377d9c5d92cc3770e.svg",
-   "bytes": 11649,
-   "type": "image/svg+xml",
-   "sha": "69ee87b7b6a5e5a9971b95862fac80afa9a275f8cf2b7307a03722547a169d82",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-pieces.svg?fit=max&auto=format&n=3UF4C8bFzuw5Vn6B&q=85&s=53e747968fbd715910f74a365fdcda5c": {
-   "file": "_media/ef110b6b646591a46280.svg",
-   "bytes": 4973,
-   "type": "image/svg+xml",
-   "sha": "96808cc69fb225841bbf0eb48d479508f25d337745c617aa1abc5358e05cbd5d",
-   "opt": 1
-  },
   "https://mintcdn.com/claude-code/4KnY2PXVwLx7T7zv/images/voice-call-icon.svg?fit=max&auto=format&n=4KnY2PXVwLx7T7zv&q=85&s=43f4ee93a8165ece34f8b98e1d32860c": {
    "file": "_media/974e1a0ea5d6a04df1ec.svg",
    "bytes": 315,
@@ -245,53 +196,81 @@
    "sha": "7fbe867b9aa5569d9ca360fd1d54882a901e9acb186ceb558b7a7f4f037f9302",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/PHweeRmDUYEKff49/images/claude-gateway-aws-architecture.svg?fit=max&auto=format&n=PHweeRmDUYEKff49&q=85&s=8599cc34aa28522cde208ee831439bb4": {
-   "file": "_media/eddf606c0245c118fdbc.svg",
-   "bytes": 5806,
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/plugin-directory.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=bc814b36681b2e30bd04f688add9b56a": {
+   "file": "_media/6cacfa9a253f28c62998.svg",
+   "bytes": 4469,
    "type": "image/svg+xml",
-   "sha": "a46a5e72bcb845b9e6e2507c40280baa16d165df606b4dd78e89610e01aa00b0",
+   "sha": "743cb5dfafdc9355dde2b6e0e418bba2366f0ef86550d008271600ce0104e793",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/VbDJw--l6T9a9Wvm/images/prompt-caching-prefix.svg?fit=max&auto=format&n=VbDJw--l6T9a9Wvm&q=85&s=f2e8f0b8298a50305fe428ca3f1d1594": {
-   "file": "_media/9347da8e9fd0a50ebe23.svg",
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/plugins-model.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=252cfa8905b2de3328e46c8b99163e7d": {
+   "file": "_media/31f73fe881b1c9ea9355.svg",
+   "bytes": 3375,
+   "type": "image/svg+xml",
+   "sha": "9ab9fe4ec49eda9459d9fe662d9247fbfdf599d0173fe1d26e29608aa77c923b",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/pr-steward-flow.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=a5b5e575774aafae25ddc3ca868108a1": {
+   "file": "_media/d3b15b50ffda0ade2f79.svg",
+   "bytes": 3769,
+   "type": "image/svg+xml",
+   "sha": "e7508f853327b16538cf963698db3cef27a2949e289f67c2f421ec50f73a66bc",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/pr-steward-pull-request.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=2c8616824d830b668e74be663f7b05bc": {
+   "file": "_media/3fdd8eb1a0190064fc01.svg",
+   "bytes": 2711,
+   "type": "image/svg+xml",
+   "sha": "0be4a0e2bf6c4336b2de8417aec09dc2f4f69a23828b339c12a93ca06ec8ed39",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/prompt-caching-prefix.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=b7de545451b03b61b1164dc1f8749e81": {
+   "file": "_media/311c620051f6ab109e01.svg",
    "bytes": 8256,
    "type": "image/svg+xml",
-   "sha": "a7db0f1c8c69ce163423faca76e1f8983e98fc02f9b72439b0c116f2f197d68f",
+   "sha": "ac0eb3bad9e7584f1e92d713326572b5010b8c338337db8959e049c32b3063ea",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/VbyXug8hBU9UK6oT/images/claude-gateway-architecture.svg?fit=max&auto=format&n=VbyXug8hBU9UK6oT&q=85&s=9e4f1190fc56718144190a3db61c63af": {
-   "file": "_media/589e7295531b45c23dd6.svg",
-   "bytes": 4953,
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-data-flow.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=8f44c60a6566151482455c55e4f2ce11": {
+   "file": "_media/c49ecb820c3ca42e060e.svg",
+   "bytes": 12671,
    "type": "image/svg+xml",
-   "sha": "e3ad58f0aa18bb1676540f72fd99b50469e6038b345035691562bde72edd1920",
+   "sha": "528c83d32ae6b91ba15d8ed0001b12a2bdb4b8287bde86b746b7228bd51c974c",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/Y0sJ2uDoOVbOVZrQ/images/self-hosted-network-paths.svg?fit=max&auto=format&n=Y0sJ2uDoOVbOVZrQ&q=85&s=8056103fc1c5564c7f0ef219d260b99d": {
-   "file": "_media/709809cd9e7b6c7e1749.svg",
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-network-rules.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=e4327ae066bce9cc303f280560bb26f2": {
+   "file": "_media/500a0907ed2bce8b8568.svg",
+   "bytes": 11649,
+   "type": "image/svg+xml",
+   "sha": "61562e078030a44d051f3f8828bc6e638ce73b9e0bcb9ef8c3ec97be21984eb5",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-pieces.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=9fdd7f88abf431cc9e306eb6ea9058b5": {
+   "file": "_media/e9dcc19f9bfb9d798603.svg",
+   "bytes": 4973,
+   "type": "image/svg+xml",
+   "sha": "5690fde369488695e5373d9c03d7a32b2e583422a2ea8c85fc349fc3cb550ed3",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-network-paths.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=bb83788f86eaf972040adde36f8b4474": {
+   "file": "_media/619f22f0375f48eb7571.svg",
    "bytes": 3104,
    "type": "image/svg+xml",
-   "sha": "47d65655ff993cf04c016beae5104c0516764bca58b9cf4d886dbba256abfc33",
+   "sha": "a28db6d25015bfa5792a88ba3e3ee8163f3e9f348cc2b8c3c2be383d32bdddee",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/YR4DRZyI3CdsXkiT/images/claude-code-data-flow.svg?fit=max&auto=format&n=YR4DRZyI3CdsXkiT&q=85&s=2846ea92cfc2297b8620c31c82b482ad": {
-   "file": "_media/c7873598645841554cc3.svg",
-   "bytes": 4566,
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/session-continuity.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=958e2fd66c1ea78c8f6f0c3125ffe986": {
+   "file": "_media/0b0ccc9989968aa84f3e.svg",
+   "bytes": 3183,
    "type": "image/svg+xml",
-   "sha": "10d463592fa080957271e045784f7ce43e3427fe48190887a539d44ca6a5d64a",
+   "sha": "d813e91ae990b03a632e027d1dc70d389b5a97f2a39deb1f632bc26fccee14b9",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/YvJyjZfd9yMihr0i/images/devcontainer-architecture.svg?fit=max&auto=format&n=YvJyjZfd9yMihr0i&q=85&s=9017b1d16a446c6cc37ba562f35b9aae": {
-   "file": "_media/11e033c0f1e201a911cd.svg",
-   "bytes": 3493,
+  "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/ship-flow.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=821ce37cf6a0fe5206f2e6714c6a866c": {
+   "file": "_media/a0e487fa1b904d3a447d.svg",
+   "bytes": 4207,
    "type": "image/svg+xml",
-   "sha": "47953a3755ffa836bd64c36abd9a057e02dac8203cf69ce3653a200d3997da87",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ZNZmIlCWqdNcjk7m/images/claude-md-load-order.svg?fit=max&auto=format&n=ZNZmIlCWqdNcjk7m&q=85&s=1536891041de9e323ea3387fe592a716": {
-   "file": "_media/e057d11b620e51b250b6.svg",
-   "bytes": 4077,
-   "type": "image/svg+xml",
-   "sha": "57f6118af2037dcf0ad991f4438108c5b42ba50269a304af05a713ef96f6f6ce",
+   "sha": "eb72bdccde9c2073b06d1598464474d1cdf611914d1e698d339a6f2c84f3f79b",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/artifacts-viewer-light.png?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=b73618902d26390f576fd7a40cff691e": {
@@ -306,13 +285,6 @@
    "bytes": 38221,
    "type": "image/jpeg",
    "sha": "60767257ab09a711e544739efd427353191bdef1737eba3523f6044a02e69dd6",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/hooks-lifecycle.svg?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=35596bd7aeb6de06d551ede2a595919c": {
-   "file": "_media/540e2848646efaf990d1.svg",
-   "bytes": 15868,
-   "type": "image/svg+xml",
-   "sha": "6934d9035568705f9cea59709a662d63a61166886fe988a46facc4254dc30fc3",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/mods-glow-orange.png?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=94a1bfd2d6c7c11826996b6762c26557": {
@@ -364,13 +336,6 @@
    "sha": "99d006612b89c540afd46f81f35db40be31b641d75566b034d299aab0c96b62c",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/dgiVO_Od1X1faduV/images/mods-screen-map.svg?fit=max&auto=format&n=dgiVO_Od1X1faduV&q=85&s=5fda26b6609c62b68c6f9e528c1590ea": {
-   "file": "_media/7284f13563f989ea7566.svg",
-   "bytes": 4007,
-   "type": "image/svg+xml",
-   "sha": "89356c804a4a99365fe0196b96c5b5155f445dcd595a7f68bc2a581a9cc27f72",
-   "opt": 1
-  },
   "https://mintcdn.com/claude-code/e8CLbxM17eD7cAiv/images/claude-projects-overview.svg?fit=max&auto=format&n=e8CLbxM17eD7cAiv&q=85&s=dbf446f69f0bbdb9961d21af207cb93b": {
    "file": "_media/99609b18e259468c4118.svg",
    "bytes": 3199,
@@ -378,11 +343,144 @@
    "sha": "a9ece4f740b0970b257e9963a465756ed4d5902c05ddfb06b56a8b7e5f507096",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/gLJVaPQEgKC8ZyUD/images/code-review-pipeline.svg?fit=max&auto=format&n=gLJVaPQEgKC8ZyUD&q=85&s=0351c96df9efa3105172eb00a672f130": {
-   "file": "_media/5cdce8237c0d3455af87.svg",
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-loop-diagram.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=53e12bb15123b266228eaf3f034231b0": {
+   "file": "_media/28614a7aaa933327ae87.svg",
+   "bytes": 2334,
+   "type": "image/svg+xml",
+   "sha": "60f30177157bb3115db69cfbfad2995ea6be0ece4b9b8e632f160ca71dd4011b",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-sdk/hosting-subprocess.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=ac9b000f48e372c99ff216f6070c0d9f": {
+   "file": "_media/060700322e26b3c2da2d.svg",
+   "bytes": 3039,
+   "type": "image/svg+xml",
+   "sha": "174957bccf35a5c58507c917b5f8e8eb52484ee1fb0c1287cc5b02d9a5e58e7b",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-sdk/message-usage-flow.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=e2f05de043872c7b2392ccb4992cf090": {
+   "file": "_media/0c50f91d0053b03e0fbf.svg",
+   "bytes": 6177,
+   "type": "image/svg+xml",
+   "sha": "164f3e87afdf67ff3ba5e9a3a9d562797f09a4ac3714c11d607fd43b9469ad57",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-sdk/permissions-flow.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=7e32b1985e8021ea3e20c937421ff212": {
+   "file": "_media/ecdfe84e049884eeda7a.svg",
+   "bytes": 7703,
+   "type": "image/svg+xml",
+   "sha": "cddc39056085053bfce82b73efec9dc5c2ec3f55166f0d606803cc31bfb02406",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agentic-loop.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=dfb74e217ab2560761b3813e66d2998f": {
+   "file": "_media/701606b236c136d122fd.svg",
+   "bytes": 3079,
+   "type": "image/svg+xml",
+   "sha": "787986b3711916def819056c78edd02240ccbf8843af97cdf34920e59a1f4468",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/approvals-flow.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=9055354de5c1cb55a80d9b17dd717d8c": {
+   "file": "_media/a3a5c6f33401cc4a3f18.svg",
+   "bytes": 4408,
+   "type": "image/svg+xml",
+   "sha": "4eea6e3d58438ffa761768e4a24ec4213492cb4d3d027a3a8a18ac2c3ffb36ac",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-code-data-flow.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=edc3b9dc49e97cadd7dcd868da5b8a4e": {
+   "file": "_media/f7a5c895890c624e3dbc.svg",
+   "bytes": 4566,
+   "type": "image/svg+xml",
+   "sha": "6d1916e26dee8d382e6415bd99fe82f4cb1567f6f552ebbfefe55ee746e7278e",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-gateway-architecture.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=ee639bd50f643e8f461a1fa9be3a6274": {
+   "file": "_media/3b46d5a6b6aceace0d2e.svg",
+   "bytes": 4953,
+   "type": "image/svg+xml",
+   "sha": "747600d0b6939cdbfd13149133809f9c94faa484a172895e8a7941036fa0c6b9",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-gateway-aws-architecture.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=2b2c53a5972f2c9c4fde9e0911bb0b3c": {
+   "file": "_media/ed6189fb5e5d25f0ffb2.svg",
+   "bytes": 5806,
+   "type": "image/svg+xml",
+   "sha": "2651c33b2d5a77af9186c96a48d29ac694431c35b7d8f0a2fbdcf01e22ca5041",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-gateway-gcp-architecture.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=19b535b03213823ecdc5c446dba8e573": {
+   "file": "_media/0b79eea6f41d40c40e0a.svg",
+   "bytes": 5368,
+   "type": "image/svg+xml",
+   "sha": "bcf2d6db329202a89c321d43443487b08faee30a073080b6d076c79321196b04",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-md-load-order.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=698853fa3c591719fc431f6c2481a59f": {
+   "file": "_media/5e1312b013f7fd4fd991.svg",
+   "bytes": 4077,
+   "type": "image/svg+xml",
+   "sha": "0310c37b957a2a8905a89352cf026977c8a77f542d5ab8b9082b53b74bde6173",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-ship-overview.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=a124a17e9398c54813ed77f2147a1d41": {
+   "file": "_media/fd136a82158453abc698.svg",
+   "bytes": 4194,
+   "type": "image/svg+xml",
+   "sha": "0d02ca3e6c09b5dc4a1e02e085900a1b141eb99d921ee15276744e83bf2f848d",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/code-review-pipeline.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=536ed72154271e9f16d87ecc91d7d854": {
+   "file": "_media/a88c07f9e87d23ff71cd.svg",
    "bytes": 5127,
    "type": "image/svg+xml",
-   "sha": "808d11aa29ff4596b3e3b4a093dc5accf0c3a8b2c39a9087be5af5b080d117b2",
+   "sha": "4b7be8ea8e2765dab8a8c4058b8663c51cf1e2f567eb77516b1238c40ed85118",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/context-loading.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=58de81c4e5e3037d22826e38819f4244": {
+   "file": "_media/6f9826b1a14a8180c818.svg",
+   "bytes": 4605,
+   "type": "image/svg+xml",
+   "sha": "58d54f34d94ec7efde36378e073cee726c0f4edc3242404a91da03d315f68145",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/devcontainer-architecture.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=5d77e61d125620732a3ea86d5c298171": {
+   "file": "_media/3dd90820dfbb2fd3d65f.svg",
+   "bytes": 3493,
+   "type": "image/svg+xml",
+   "sha": "af9a7189f043a53b0470613fb6be1442a2c7352b02b9108a8c900df4628e9002",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/hook-resolution.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=85c808178046e5d884af86cb48184932": {
+   "file": "_media/52682a13f95a237335ad.svg",
+   "bytes": 5307,
+   "type": "image/svg+xml",
+   "sha": "3ed2052b034441b112a4420997ecfe3737147deb844b9902a41d6f4ae6b82def",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/hooks-lifecycle.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=49fa0aeae84cbf0bd046dae3bc4d137b": {
+   "file": "_media/ef4b956ee5c6cfcec08f.svg",
+   "bytes": 15868,
+   "type": "image/svg+xml",
+   "sha": "7e017b6024d045ddf674b6a52e0b469dd4d4a845d195e14459af51321ce53e73",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/llm-gateway-flow.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=bb21b971604043e7da29cd572941b204": {
+   "file": "_media/a33f132120227ba9894f.svg",
+   "bytes": 4594,
+   "type": "image/svg+xml",
+   "sha": "f712a8ba128c5c9ce253c5501614f1c584367b13443cbdf360791a69c1cd2506",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/managed-source-precedence.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=e5f64cac69f2fbe65599ae3572133e40": {
+   "file": "_media/b705eaeb6fb16e576109.svg",
+   "bytes": 3550,
+   "type": "image/svg+xml",
+   "sha": "13c60710c941e61f9fe6d89f788d03d4b912a7fb418a1dac4692a8b073fe9d62",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/mods-screen-map.svg?fit=max&auto=format&n=gL7ZNMqlDOLl_1GR&q=85&s=438ce26d480d03ad19dc153987a97a83": {
+   "file": "_media/7c63c41e75ac28de2e6d.svg",
+   "bytes": 4007,
+   "type": "image/svg+xml",
+   "sha": "4ed5a2a6b8c74de72f75aee18d8603b3e73bd4694d65fa4c1c1f6a9e81ce47f9",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/h0dn5eMdlA7RD-he/images/permission-prompt-bash-light.png?fit=max&auto=format&n=h0dn5eMdlA7RD-he&q=85&s=46e1c20ab454411e4e0577bf3102fa90": {
@@ -390,55 +488,6 @@
    "bytes": 17405,
    "type": "image/png",
    "sha": "9cf00b5d3b830c3465a0c8237814fd02835f74a53b3e2f31f19cef8f0acccec6",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-loop-diagram.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=1c6e8f28d80dba14a7287419656f1237": {
-   "file": "_media/00f6cede4c86922d5cfe.svg",
-   "bytes": 2334,
-   "type": "image/svg+xml",
-   "sha": "d4ae40ddda125f93286048e3e83ac8a426f74f26c10d088499371753431d3016",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-sdk/hosting-subprocess.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=9dac857ca9d3b1410c3734900c386004": {
-   "file": "_media/ce00dbd9d51769fefcf7.svg",
-   "bytes": 3039,
-   "type": "image/svg+xml",
-   "sha": "1b1f0408e829486edf4c849ba89c6635076103570867c186952664dacfd658a8",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-sdk/message-usage-flow.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=68497aee338e01cc745323af7aea378e": {
-   "file": "_media/a31ec1cd5ade661dd609.svg",
-   "bytes": 6177,
-   "type": "image/svg+xml",
-   "sha": "4880ccd0c684bfca691dadb74597745e510ed25b4a3563ab85bfcb6a4cd4d609",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agentic-loop.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=4a30fb7ce2815012a9f27c955e2c6bb0": {
-   "file": "_media/bc0dc84ae412f05c8dc8.svg",
-   "bytes": 3079,
-   "type": "image/svg+xml",
-   "sha": "2af5f35955f56d708eb3d2ef0dbd671624f099af065f5f612410e0efe5cde076",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/context-loading.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=aab139e750494a237ae2e0c8f9139b0a": {
-   "file": "_media/6b337c94dffdddf5c063.svg",
-   "bytes": 4605,
-   "type": "image/svg+xml",
-   "sha": "297d8f42b6b8552fee2c65fd7b23dd312779e8bf8bf9742cdc7ae2fa8e997213",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/hook-resolution.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=be0bf3053550c26de5f54cd64674c197": {
-   "file": "_media/97b3155c46c745225189.svg",
-   "bytes": 5307,
-   "type": "image/svg+xml",
-   "sha": "94251eef574038c5814fd24aefdfc09786bc6498d329578bf2c35ed0ec3d991d",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/session-continuity.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=04ed0984a58e4127e05b3640265241a3": {
-   "file": "_media/e80bfdd762fbd6482fb4.svg",
-   "bytes": 3183,
-   "type": "image/svg+xml",
-   "sha": "c145081bbf69b5448013989f3c582014ebe5ea90423d2a7b4a2fabc2f976538a",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-editor-icon.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=d06871283abe8fab813f7a5774b25be6": {
@@ -490,13 +539,6 @@
    "sha": "82523ce2c6e72df5a69128f71778beb4fcf88c860a15be7912af5ab3769c6dd2",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/jYgs7qigNjO1Badj/images/agent-sdk/permissions-flow.svg?fit=max&auto=format&n=jYgs7qigNjO1Badj&q=85&s=c771ad9085b1277d3708027a49c744bc": {
-   "file": "_media/1b8ae62159ab262e57c4.svg",
-   "bytes": 7703,
-   "type": "image/svg+xml",
-   "sha": "e13dc336b164cf4ffb06d65e4ca49ab85ecd823afc3687fcb8ae7092193d0750",
-   "opt": 1
-  },
   "https://mintcdn.com/claude-code/m8g1GCAfXOC2S2lu/images/pr-steward-customize.png?fit=max&auto=format&n=m8g1GCAfXOC2S2lu&q=85&s=fdcc3c276c5cfafe0bdc2a7bb3bc3bf6": {
    "file": "_media/ac13e8887fb6e6837a05.jpg",
    "bytes": 108849,
@@ -539,41 +581,6 @@
    "sha": "a883016ad47b5e35ff23dac261a8429835d1648215927eb584e7aa3457579456",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/approvals-flow.svg?fit=max&auto=format&n=sMH7RDpTvyWlAkrg&q=85&s=29bc7cd0a0a49c1986cab5afdf57ca3b": {
-   "file": "_media/1f3f6be59bed00258a8e.svg",
-   "bytes": 4408,
-   "type": "image/svg+xml",
-   "sha": "ef30e8b19ce072e61c06f6a5aec44f3092c78ae88d9112fb8dfbab11d004dffc",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/claude-ship-overview.svg?fit=max&auto=format&n=sMH7RDpTvyWlAkrg&q=85&s=6c972cdcb9dfc1c7a9a54e421bcf35a5": {
-   "file": "_media/17752bda7d181a8c6178.svg",
-   "bytes": 4194,
-   "type": "image/svg+xml",
-   "sha": "1ad3fff54087cee4798db5ade743bad6722f703336f274cf8d4c43d6795754b6",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/pr-steward-flow.svg?fit=max&auto=format&n=sMH7RDpTvyWlAkrg&q=85&s=4a1de46fbee43c2a00ef78c3dca36e59": {
-   "file": "_media/f2d1ff229aee4c9c9a77.svg",
-   "bytes": 3769,
-   "type": "image/svg+xml",
-   "sha": "e41d24f82081a1106a7b1798e503b8378b1d1940bb115fa083d12e56ba9cdda9",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/pr-steward-pull-request.svg?fit=max&auto=format&n=sMH7RDpTvyWlAkrg&q=85&s=2c76cf9593743c0a05718e7a90c45796": {
-   "file": "_media/3cec32f82abe78ee2441.svg",
-   "bytes": 2711,
-   "type": "image/svg+xml",
-   "sha": "9d489409d26ab468591fa9a7d0becbc8947d6edc854ac7173564fcf3146a09df",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/ship-flow.svg?fit=max&auto=format&n=sMH7RDpTvyWlAkrg&q=85&s=ccfa7e5848711d691b8cdf65ac22b26e": {
-   "file": "_media/2b24a96f4b567526bcba.svg",
-   "bytes": 4207,
-   "type": "image/svg+xml",
-   "sha": "d144d1cbbb74444540e8f70cf9abed5d26d938ac0ed38c212c7b67b10dc50737",
-   "opt": 1
-  },
   "https://mintcdn.com/claude-code/sOlfBQ4GetwJV4mg/images/sandbox-dependencies-tab-light.png?fit=max&auto=format&n=sOlfBQ4GetwJV4mg&q=85&s=ecbfc9c4dba32df93e5897d88574ee45": {
    "file": "_media/74e86e1fdac24074d138.png",
    "bytes": 15370,
@@ -600,13 +607,6 @@
    "bytes": 38312,
    "type": "video/mp4",
    "sha": "53a14a49412df13b591257d53308a22b99935e79cfc2d65dd874e03102351224",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/zuWID2B-Rxm8DEC8/images/managed-source-precedence.svg?fit=max&auto=format&n=zuWID2B-Rxm8DEC8&q=85&s=53f6be49f06eff48e01422c8ae1bc2e6": {
-   "file": "_media/6cf7d5fa18f76b5f4c1a.svg",
-   "bytes": 3550,
-   "type": "image/svg+xml",
-   "sha": "9e77d4364be6eaed4b52f3df0861d8e4d1d19c9f13d3344c7d8d86ec55a2351d",
    "opt": 1
   }
  },

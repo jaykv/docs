@@ -44,7 +44,7 @@ Side questions differ by surface:
 
 ### Antigravity App
 
-In the Antigravity App (`v2.32.0+`), each side question opens as a **Side Question** tab in the [side panel](/docs/side-panel).
+In the Antigravity App, each side question opens as a **Side Question** tab in the [side panel](/docs/side-panel).
 
 1.  In a conversation where you’ve already sent at least one message, type `/btw` followed by your question, and then press Enter:
     
@@ -66,11 +66,11 @@ To stop a running side question, click **Stop Side Question** in the tab header.
 
 Note
 
-In remote conversations and in Antigravity App versions earlier than `v2.32.0`, side questions can’t call tools. The answer opens in a floating **Side Question** panel above the composer instead of a tab.
+In remote conversations, side questions can’t call tools. The answer opens in a floating **Side Question** panel above the composer instead of a tab.
 
 ### Antigravity CLI
 
-In the Antigravity CLI (`v1.5.0+`), type `/btw` followed by your question in the prompt box. If you haven’t started a conversation yet, the CLI creates one:
+In the Antigravity CLI, type `/btw` followed by your question in the prompt box. If you haven’t started a conversation yet, the CLI creates one:
 
 ```text
 /btw Which port and timeouts does server.go configure? Read the file to check.

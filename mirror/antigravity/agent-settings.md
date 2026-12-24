@@ -20,7 +20,7 @@ Your configured allow, deny, and ask permission rules are layered on top of the 
 
 Note
 
-Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available when the [Terminal sandbox](/docs/sandbox) is available (`v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows for individual accounts; `v2.30.0+` for [Google Cloud project pay-as-you-go](/docs/gemini-api); and `v2.37.0+` for organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**). [Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show the individual file, terminal, and sandbox settings below instead of a bundled preset (and don’t include **Auto**).
+**Auto** is available when the [Terminal sandbox](/docs/sandbox) is available for individual accounts, [Google Cloud project pay-as-you-go](/docs/gemini-api), and organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**. [Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show the individual file, terminal, and sandbox settings below instead of a bundled preset (and don’t include **Auto**).
 
 #### Change your permission preset
 
@@ -28,7 +28,7 @@ You can change the preset in three places:
 
 *   **For all projects**: Open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you).
 *   **For a single project**: Override the global preset under **Settings** > **Projects**. Projects default to **Inherit Global**, which follows your global preset.
-*   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
+*   **From the message box**: Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
 
 For screenshots of the Settings selector and the message box picker, refer to **[Change your permission preset](/docs/permissions#change-your-permission-preset)**.
 
@@ -36,7 +36,7 @@ For screenshots of the Settings selector and the message box picker, refer to **
 
 Note
 
-[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console (as well as earlier client versions) show these three individual controls instead of a bundled **Permission Preset**.
+[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show these three individual controls instead of a bundled **Permission Preset**.
 
 #### Terminal command auto execution
 
@@ -69,7 +69,7 @@ Antigravity CLI lets you configure how the agent edits files, runs shell command
 
 *   **Agent Mode (`agentMode` / `--mode`)**: Controls the session execution mode (cycle during a session with Shift + Tab):
     *   `default` (select `default` in `/config`, or set `agentMode` to `""` in `settings.json`): Prompts for interactive diff review before modifying or creating files, and follows `toolPermission` for commands.
-    *   `auto` (the default since `v1.5.7` where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside the workspace without prompting (`v1.5.14+`), automatically approves safe outside-workspace edits inside other version-controlled repositories and non-replacing additions on safe, non-hidden, non-system paths (while other outside-workspace writes still prompt), runs terminal commands inside the [Terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval. When active, the bottom-right status bar shows `auto` and the prompt input displays `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`.
+    *   `auto` (the default where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside the workspace without prompting, automatically approves safe outside-workspace edits inside other version-controlled repositories and non-replacing additions on safe, non-hidden, non-system paths (while other outside-workspace writes still prompt), runs terminal commands inside the [Terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval. When active, the bottom-right status bar shows `auto` and the prompt input displays `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`.
     *   `accept-edits`: Automatically approves workspace file edits and creations while continuing to follow `toolPermission` for commands.
     *   `plan`: Analyzes the codebase and outlines a plan before making edits.
 *   **Tool Permission (`toolPermission`)**: Controls the baseline authorization policy for tools outside `auto` mode (and for `strict` and `always-proceed` overrides):
@@ -78,11 +78,11 @@ Antigravity CLI lets you configure how the agent edits files, runs shell command
     *   `strict`: Prompts before all non-read tool calls (overrides `auto` mode).
     *   `always-proceed`: Runs all tools without prompting (overrides `auto` mode; also activated by `--dangerously-skip-permissions`).
 *   **Sandbox Mode (`enableTerminalSandbox` / `--sandbox`)**: Restricts agent shell commands to an OS-level container boundary (enabled automatically in `auto` mode; `false` by default in other modes).
-*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: Controls whether the agent can read and write files outside your active workspace directories (`false` by default; in `auto` mode in `v1.5.14+`, reading outside-workspace files, safe edits in other version-controlled repositories, and non-replacing additions on safe, non-hidden, non-system paths are already allowed, while other outside-workspace writes still require this setting or a `write_file` allow rule).
+*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: Controls whether the agent can read and write files outside your active workspace directories (`false` by default; in `auto` mode, reading outside-workspace files, safe edits in other version-controlled repositories, and non-replacing additions on safe, non-hidden, non-system paths are already allowed, while other outside-workspace writes still require this setting or a `write_file` allow rule).
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and in `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). Starting in `v1.4.4`, if the terminal sandbox isn’t available on your machine, `auto` and `proceed-in-sandbox` aren’t offered, and Sandbox Mode has no effect. To learn more, refer to **[Terminal sandbox](/docs/sandbox)**.
+`auto` mode is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If the terminal sandbox isn’t available on your machine, `auto` and `proceed-in-sandbox` aren’t offered, and Sandbox Mode has no effect. To learn more, refer to **[Terminal sandbox](/docs/sandbox)**.
 
 ### Example configuration
 

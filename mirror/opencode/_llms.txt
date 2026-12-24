@@ -112,6 +112,7 @@
 - [Videos](https://opencode.ai/docs/console/api/videos/)
 - [Batches](https://opencode.ai/docs/console/api/batches/)
 - [AI SDK](https://opencode.ai/docs/console/api/ai-sdk/)
+- [Gateways](https://opencode.ai/docs/console/gateways/)
 - [Providers](https://opencode.ai/docs/console/api/providers/)
 - [Usage export](https://opencode.ai/docs/console/api/usage-export/)
 - [Budget policies](https://opencode.ai/docs/console/api/budget-policies/)

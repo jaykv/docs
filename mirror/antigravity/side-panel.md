@@ -16,7 +16,7 @@ When there isn’t enough room next to the conversation, for example when the si
 
 Note
 
-In the **Knowledge Work** [interface layout](/docs/settings#interface-layout) (`v2.30.0+`), the **Overview** panel stays hidden until a conversation produces output, omits the **Review** and **Terminal** rows and **Customize Sections** menu, labels the **Files** sidebar tree **Folders**, and focuses on **Documents**, **Artifacts**, **Links**, **Uploads**, and **Background Tasks**.
+In the **Knowledge Work** [interface layout](/docs/settings#interface-layout), the **Overview** panel stays hidden until a conversation produces output, omits the **Review** and **Terminal** rows and **Customize Sections** menu, labels the **Files** sidebar tree **Folders**, and focuses on **Documents**, **Artifacts**, **Links**, **Uploads**, and **Background Tasks**.
 
 ### Rows at the top
 

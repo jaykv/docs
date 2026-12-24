@@ -8,7 +8,7 @@ For the full protocol specification, iframe bridge lifecycle, theming tokens, an
 
 Availability
 
-Interactive `ui://` MCP App views render in the **Antigravity App** (`v2.34.0+`) when the client advertises `capabilities.extensions["io.modelcontextprotocol/ui"]` during MCP `initialize`. On **Antigravity CLI**, **Antigravity IDE**, and other non-UI MCP clients, the same plugin connects to the MCP server and runs its tools as standard plain-text MCP tools without mounting `ui://` iframes. Always return clear plain-text `content` alongside `structuredContent` so non-UI clients work cleanly.
+Interactive `ui://` MCP App views render in the **Antigravity App** when the client advertises `capabilities.extensions["io.modelcontextprotocol/ui"]` during MCP `initialize`. On **Antigravity CLI**, **Antigravity IDE**, and other non-UI MCP clients, the same plugin connects to the MCP server and runs its tools as standard plain-text MCP tools without mounting `ui://` iframes. Always return clear plain-text `content` alongside `structuredContent` so non-UI clients work cleanly.
 
 MCP Apps in the Antigravity App: inspect an inline deployment card in chat, open the side panel release board to promote a canary rollout, switch to the full-page view from Plugins in the sidebar, and edit a custom file type in a file viewer tab.
 

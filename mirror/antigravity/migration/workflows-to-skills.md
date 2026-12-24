@@ -4,7 +4,7 @@ Learn how to migrate your legacy Antigravity workflows to modern, standard [Agen
 
 Changes to workflows
 
-Legacy Markdown workflows are deprecated. For step-by-step prompt instructions, move them to **[Agent skills](/docs/skills)** by running [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App 2.12.0 or later, or by following the [manual migration guide](#manual-migration-guide). For multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
+Legacy Markdown workflows are deprecated. For step-by-step prompt instructions, move them to **[Agent skills](/docs/skills)** by running [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App, or by following the [manual migration guide](#manual-migration-guide). For multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
 
 Tip
 
@@ -16,21 +16,10 @@ Workflows were originally introduced in the Antigravity IDE as single Markdown f
 
 In May 2026, Antigravity adopted the open industry standard for [Agent Skills](https://agentskills.io/home). Migrating to skills provides significant architectural and operational improvements:
 
-Progressive context loading
-
-Skills load only essential metadata (name and description) into the agent’s context upfront. Full instructions and reference materials are loaded on demand, preventing prompt bloat.
-
-Multi-file directory bundling
-
-Unlike single-file workflows, a skill is a directory bundle. You can co-locate executable helper scripts, documentation, sample schemas, and reference assets directly alongside `SKILL.md`.
-
-Open ecosystem standard
-
-Skills adhere to the cross-platform agent specification, enabling you to share and reuse skills across Antigravity IDE, Antigravity CLI, and other compliant agent tools.
-
-Subagent integration
-
-Skills can define specialized system prompts, specify tool requirements, and delegate subtasks to custom subagents directly from the skill bundle.
+*   **Progressive context loading**: Skills load only essential metadata (name and description) into the agent’s context upfront. Full instructions and reference materials are loaded on demand, preventing prompt bloat.
+*   **Multi-file directory bundling**: Unlike single-file workflows, a skill is a directory bundle. You can co-locate executable helper scripts, documentation, sample schemas, and reference assets directly alongside `SKILL.md`.
+*   **Open ecosystem standard**: Skills adhere to the cross-platform agent specification, enabling you to share and reuse skills across Antigravity IDE, Antigravity CLI, and other compliant agent tools.
+*   **Subagent integration**: Skills can define specialized system prompts, specify tool requirements, and delegate subtasks to custom subagents directly from the skill bundle.
 
 * * *
 
@@ -56,11 +45,11 @@ The Antigravity App provides an automated migration command that discovers your 
 
 ### Using `/migrate-workflows`
 
-The `/migrate-workflows` command is available only in the Antigravity App 2.12.0 and later, not in the Antigravity CLI or the Antigravity IDE. To migrate without the Antigravity App, follow the [manual migration guide](#manual-migration-guide).
+The `/migrate-workflows` command is available only in the Antigravity App, not in the Antigravity CLI or the Antigravity IDE. To migrate without the Antigravity App, follow the [manual migration guide](#manual-migration-guide).
 
 Complete the following steps to automatically migrate your workflows:
 
-1.  Open the Antigravity App 2.12.0 or later.
+1.  Open the Antigravity App.
 2.  Run the migration command:
     
     ```prompt

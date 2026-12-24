@@ -15,14 +15,14 @@ When the subagent tries to open a page on a site that has no rule, Antigravity p
 | **Yes, always allow** _domain_ | Adds an allow rule for the site to your Browser Actuation Rules. |
 | **No** | Denies the request. You can tell the agent what to do instead. |
 
-When the built-in browser agent triggers a file download (`v2.31.0+`), a matching **Allow the browser agent to download a file?** prompt offers per-run, conversation, or always-allow choices for that domain (`data:` and `blob:` downloads always ask for one-time approval, and executable or active-markup file types are automatically blocked). Refer to [Permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
+When the built-in browser agent triggers a file download, a matching **Allow the browser agent to download a file?** prompt offers per-run, conversation, or always-allow choices for that domain (`data:` and `blob:` downloads always ask for one-time approval, and executable or active-markup file types are automatically blocked). Refer to [Permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
 
 ## Edit the rules
 
 To open **Browser Actuation Permissions**:
 
-*   **Antigravity App** (`v2.30.0+`): Go to **Settings** > **Browser**, and in the **Browser Subagent** section, click **Edit** next to **Browser Actuation Rules**.
-*   **Antigravity IDE** (`v2.6.0+`): Click **Antigravity** in the status bar and select **Open Settings** > **Browser** (or run **Antigravity: Open Settings** from the Command Palette), and then click **Edit** next to **Browser Actuation Rules**.
+*   **Antigravity App**: Go to **Settings** > **Browser**, and in the **Browser Subagent** section, click **Edit** next to **Browser Actuation Rules**.
+*   **Antigravity IDE**: Click **Antigravity** in the status bar and select **Open Settings** > **Browser** (or run **Antigravity: Open Settings** from the Command Palette), and then click **Edit** next to **Browser Actuation Rules**.
 
 ![The Browser Actuation Permissions screen in Antigravity App Settings showing Execute URLs and Download files cards with Add buttons](/assets/image/docs/browser/browser-actuation-permissions.png)
 

@@ -25,28 +25,29 @@ Global settings in the Antigravity App are grouped into three sidebar sections�
 
 ### General
 
-![Settings > General in the Antigravity App showing the Preferences, Agent, and System sidebar alongside Input Box and Application controls](/assets/image/docs/settings/settings-general.png?v=fa0c2a85)
+![Settings > General in the Antigravity App showing Search settings and the Preferences, Agent, and System sidebar alongside Interface Layout (Knowledge Work and Software Engineering), Input Box, and Application controls](/assets/image/docs/settings/settings-general.png?v=31f2dceb)
 
-General settings cover composer send shortcuts, queued message behavior, and desktop application controls.
+General settings cover Search settings in the sidebar, Knowledge Work vs. Software Engineering interface layouts, composer send shortcuts, and desktop application controls.
 
-* **Settings sidebar:** Groups global preferences under Preferences, Agent, and System. ([Settings areas](#preferences))
+* **Search and sidebar:** Search across settings or jump to Preferences, Agent (Models, Usage, Permissions, Browser), and System. ([Settings areas](#preferences))
+* **Interface layout:** Switch between the simplified Knowledge Work layout and the full Software Engineering interface. ([Interface layout](#interface-layout))
 * **Input box:** Configure queued messages and choose Enter or Cmd/Ctrl + Enter to send. ([Common settings](#common-app-settings))
-* **Application behavior:** Keep your computer awake, run in the menu bar, and check for updates. ([Common settings](#common-app-settings))
 * **Account and feedback:** Switch plans, hide name and email, toggle telemetry, or send feedback. ([Data collection](#data-collection-settings))
 
 ### Appearance
 
-![Settings > Appearance in the Antigravity App showing Chat conversation steps, Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=35720305)
+![Settings > Appearance in the Antigravity App showing Chat conversation steps, Language (System default), Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=17234328)
 
-Appearance controls conversation step verbosity, theme, contrast, typography, and built-in or custom theme presets.
+Appearance controls conversation step verbosity, display language, theme, contrast, typography, and built-in or custom theme presets.
 
 * **Conversation steps:** Switch between Default summaries and Verbose tool step detail. ([Preferences](#preferences))
-* **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=2-0))
-* **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=2-0))
+* **Display language:** Follow your operating system language with System default or pick from 30 supported languages. ([Display language](#display-language))
+* **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=app))
+* **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=app))
 
 ### Permissions
 
-![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=775363c2)
+![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=6571a1c4)
 
 Global permissions set the default autonomy preset and open granular tool and network allow/deny lists.
 
@@ -56,16 +57,16 @@ Global permissions set the default autonomy preset and open granular tool and ne
 
 ### Browser
 
-![Settings > Browser in the Antigravity App showing Built-in Browser preferences and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=dda6d0de)
+![Settings > Browser in the Antigravity App showing Built-in Browser preferences (Open links in, Download location, Browsing data Manage and Clear) and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=489def5b)
 
-Browser settings separate built-in link and download behavior from Browser Subagent JavaScript and URL actuation rules.
+Browser settings separate built-in link, download, and browsing data controls from Browser Subagent JavaScript and URL actuation rules.
 
-* **Built-in browser:** Choose where clicked links open, set your download folder, and clear history. ([Browser docs](/docs/browser#configure-browser-settings))
+* **Built-in browser:** Choose where clicked links open, set your download folder, and manage or clear browsing data. ([Browser docs](/docs/browser#configure-browser-settings))
 * **Browser subagent:** Control JavaScript execution policy and allowed or denied actuation URLs. ([Browser subagent](/docs/browser#configure-browser-settings))
 
 ### Environments
 
-![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=4f20d628)
+![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=6b9376d5)
 
 System > Environments hosts Remote Control pairing, cloud network secrets, environment variables, and WSL setup on Windows.
 
@@ -78,7 +79,7 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 | Page | Controls |
 | --- | --- |
 | **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
-| **Appearance** | **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=2-0), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
+| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
 | **Voice** | **Voice mode** voice, microphone, volume, and dictation preferences ([Voice mode](/docs/voice-mode)). |
 | **Keyboard Shortcuts** | View and customize app keyboard shortcuts. |
 | **Notifications** | **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**. |
@@ -87,13 +88,14 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 | Page | Controls |
 | --- | --- |
-| **Usage** _(or **Models & Usage** / **Models**)_ | Plan details, model quota, AI credit overages ([Plans and quotas](/docs/plans)), personal Gemini API key under **API Keys** (`v2.38.0+`, personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)), and default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)). |
-| **Permissions** | Global **Permission preset** (**Request Review** default in `v2.39.0+`, **Auto** `v2.23.0+` macOS/Linux & `v2.26.0+` Windows, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
-| **Browser** (`v2.30.0+`) | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
+| **Models** _(split from **Models & Usage** in `v2.43.0+`)_ | Default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)) and personal Gemini API key under **API Keys** (personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)). |
+| **Usage** | Plan details, model quota, and AI credit overages ([Plans and quotas](/docs/plans)). |
+| **Permissions** | Global **Permission preset** (**Request Review** \[default\], **Auto**, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
+| **Browser** | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
 
 Enterprise and managed accounts
 
-Google Cloud console–managed [Gemini Enterprise](/docs/business/security) accounts (**Settings > AI developer tools**) show individual file, terminal, and sandbox settings instead of **Permission preset**. [Google Cloud pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) and [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at org ceiling) use **Permission preset**.
+Google Cloud console–managed [Gemini Enterprise](/docs/business/security) accounts (**Settings > AI developer tools**) show individual file, terminal, and sandbox settings instead of **Permission preset**. [Google Cloud pay-as-you-go](/docs/gemini-api) and [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (capped at org ceiling) use **Permission preset**.
 
 ### System
 
@@ -128,6 +130,7 @@ Use this quick reference to locate frequently adjusted preferences:
 | **Send message** | **Preferences** > **General** | Choose whether Enter or Cmd + Enter (macOS) / Ctrl + Enter (Windows and Linux) sends a message in the composer. |
 | **Queued messages** | **Preferences** > **General** | Choose **Queue** to hold mid-turn messages until the active turn finishes, or **Send Immediately** to deliver them after the current tool call. |
 | **Prevent sleep** and **Keep in menu bar** | **Preferences** > **General** | Keep your computer awake while the app runs and keep Antigravity accessible from the menu bar when all windows are closed. |
+| **Language** | **Preferences** > **Appearance** | Choose **System default** to match your operating system language or select a specific display language ([Display language](#display-language)). |
 | **Font**, **Font size**, and **Theme** | **Preferences** > **Appearance** | Choose your interface theme, contrast, font family, and UI font size (`12px`, `14px`, or `16px`). |
 | **Conversation width**, **Markdown artifact width**, and **Screen reader mode** | **Preferences** > **Appearance** > **Advanced Settings** | Configure maximum panel width (including **Fill**) and optimize the interface and terminal output for screen readers. |
 | **Enable notifications for agent**, **Enable sounds for agent**, and **Volume** | **Preferences** > **Notifications** | Show system notifications and play audio chimes when your action is needed or the agent finishes. |
@@ -137,7 +140,7 @@ Use this quick reference to locate frequently adjusted preferences:
 
 ### Interface layout
 
-When signed in with a personal Google Account, **Settings** > **General** > **Interface Layout** (`v2.30.0+`) lets you choose between two interface configurations for the Antigravity App:
+When signed in with a personal Google Account, **Settings** > **General** > **Interface Layout** lets you choose between two interface configurations for the Antigravity App:
 
 *   **Knowledge Work**: _Simplified interface for research, writing, and everyday tasks._ Keeps focus on conversation, documents, artifacts, and folder outputs while hiding Git, terminal, and code-diff controls.
 *   **Software Engineering**: _Full interface for coding, developer tools, and managing agents._ Exposes Git worktrees and branch controls, inline diffs and change review, integrated terminals, subagent cards, and full customization lists.
@@ -155,6 +158,39 @@ Switching layouts updates open and new conversations immediately without restart
 | **Settings** | Displays developer subsections (**Terminal**, **Workspaces**, and **Labs**) and detailed permission rules directly. | Tucks advanced permission rules and developer subsections behind **Advanced Settings** in **Settings** > **General** and project settings, and hides the **Appearance** > **Conversation Steps** toggle and code syntax preview. |
 
 For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting started with Knowledge Work](/docs/learn/knowledge-work).
+
+### Display language
+
+Surface availability
+
+**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.0+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
+
+The Antigravity App can automatically match your operating system’s display language or use a language you choose manually.
+
+1.  Open **Settings** > **Appearance**.
+2.  Open the **Language** dropdown (_Display language for the application interface_).
+3.  Select **System default** to follow your operating system language, or choose a specific language from the list.
+
+*   **Automatic language notice**: When the app detects a supported non-English operating system language and switches automatically, a one-time notice appears at the top of the window. Select **Revert** to open **Settings** > **Appearance** > **Language** and choose another language (such as English), or select **Dismiss** to hide the notice permanently.
+*   **Interface vs. conversation language**: Changing **Language** updates the application menus, buttons, and labels. Agent replies continue to follow the language you write in your prompts.
+
+#### Supported languages
+
+The Antigravity App and Antigravity Web interface support 30 languages:
+
+| A–G | H–P | R–V |
+| --- | --- | --- |
+| Bengali | Hindi | Romanian |
+| Chinese (Simplified) | Indonesian | Russian |
+| Chinese (Traditional) | Italian | Sinhala |
+| Czech | Japanese | Spanish (Latin America) |
+| Dutch | Kazakh | Spanish (Spain) |
+| English | Korean | Swedish |
+| Filipino | Malay | Thai |
+| Finnish | Polish | Turkish |
+| French | Portuguese (Brazil) | Ukrainian |
+| German |  | Uzbek |
+|  |  | Vietnamese |
 
 ### Context and quota indicator
 
@@ -266,7 +302,7 @@ Antigravity Web manages global cloud credentials and variables under Settings > 
 
 ### Differences from the desktop app
 
-Antigravity Web shares the same core **General**, **Appearance**, **Permissions**, **Usage**, and **Account** layout as the desktop Antigravity App, with cloud-first differences:
+Antigravity Web shares the same core **General**, **Appearance** (including [Display language](#display-language)), **Permissions**, **Usage**, and **Account** layout as the desktop Antigravity App, with cloud-first differences:
 
 | Area | Antigravity Web (`antigravity.google.com`) | Desktop Antigravity App |
 | --- | --- | --- |
@@ -410,7 +446,7 @@ The interactive settings panel (`/config`) and `settings.json` allow you to cust
 Manage how the agent interacts with your system and codebase:
 
 *   **Agent Mode (`agentMode`)**: Controls the session execution mode for file edits, command evaluation, and planning (can also be set per session with `--mode` or cycled with Shift + Tab; refer to [Choose an execution mode](/docs/cli/modes)):
-    *   `auto` (the default since `v1.5.7` where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting in `v1.5.14+`, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths (other outside-workspace writes still ask for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
+    *   `auto` (the default where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths (other outside-workspace writes still ask for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
     *   `default` (select `default` in `/config`, or set `agentMode` to `""`): Prompts for interactive diff review before modifying or creating files, and follows `toolPermission` for commands.
     *   `accept-edits`: Automatically approves workspace file edits and creations while continuing to follow `toolPermission` for commands.
     *   `plan`: Prepends `/plan` so the agent analyzes the codebase and outlines a plan before making edits.
@@ -424,11 +460,11 @@ Manage how the agent interacts with your system and codebase:
     *   `agent-decides` (**agent decides**): Currently works the same as `asks-for-review`.
     *   `always-proceed` (**always proceeds**): The agent continues without waiting for your review.
 *   **Sandbox Mode (`enableTerminalSandbox`)**: When enabled (`on`), restricts all agent-initiated terminal commands to a secure OS container. When `auto` mode is active, the terminal sandbox is enabled automatically and only commands that need to run outside the sandbox are evaluated for automatic approval.
-*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode in `v1.5.14+`, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
+*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and in `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. Starting in `v1.4.4`, if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
+`auto` mode is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. If the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
 
 #### Display and rendering
 
@@ -439,7 +475,7 @@ Customize the visual experience of the TUI:
     *   `default` (**native terminal (inline)**): Renders the conversation inline in your terminal’s scrollback and opens full-screen views, such as the diff viewer, in the alternate screen.
     *   `always` (**full screen (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
     *   `never` (`settings.json` only): Never uses the alternate screen for standard full-screen views. [Agent View](/docs/cli/agent-view#full-screen-mode) still uses the alternate screen whenever your terminal supports it.
-*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive` (`v1.5.23+`), or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To import or create custom themes, run `/theme` or refer to [Custom themes](/docs/themes?tab=cli).
+*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive`, or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To import or create custom themes, run `/theme` or refer to [Custom themes](/docs/themes?tab=cli).
     
 *   **Animation Speed (`runningLightSpeed`)**: Adjusts the speed of the progress indicator animation (`fast`, `medium` (default), `slow`, or `off`).
     
