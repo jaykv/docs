@@ -1,7 +1,7 @@
 {
  "slug": "pi",
  "start": "https://docs.pi.dev/latest",
- "scraped": "2026-12-18T15:48:24.307Z",
+ "scraped": "2026-12-25T16:39:29.244Z",
  "pages_key": "ba52aefbcd2caf77",
  "tabs": [
   {
@@ -12,16 +12,12 @@
      "title": "Get Started",
      "children": [
       {
-       "title": "Overview",
-       "href": "https://docs.pi.dev/latest"
-      },
-      {
        "title": "Quickstart",
-       "href": "https://docs.pi.dev/latest/quickstart"
+       "href": "https://docs.earendil.com/pi/latest/quickstart"
       },
       {
        "title": "How Pi Works",
-       "href": "https://docs.pi.dev/latest/how-pi-works"
+       "href": "https://docs.earendil.com/pi/latest/how-pi-works"
       }
      ]
     },
@@ -32,52 +28,52 @@
        "title": "Run Pi",
        "children": [
         {
-         "title": "Use Pi in the Terminal",
-         "href": "https://docs.pi.dev/latest/usage"
+         "title": "Use Pi in the terminal",
+         "href": "https://docs.earendil.com/pi/latest/usage"
         },
         {
          "title": "Choose a Model",
-         "href": "https://docs.pi.dev/latest/models"
+         "href": "https://docs.earendil.com/pi/latest/models"
         },
         {
-         "title": "Manage Sessions and Context",
-         "href": "https://docs.pi.dev/latest/sessions"
+         "title": "Sessions and Context",
+         "href": "https://docs.earendil.com/pi/latest/sessions"
         },
         {
-         "title": "Run Pi Safely",
-         "href": "https://docs.pi.dev/latest/security"
+         "title": "Run Pi safely",
+         "href": "https://docs.earendil.com/pi/latest/security"
         },
         {
-         "title": "Isolate Pi",
-         "href": "https://docs.pi.dev/latest/containerization"
+         "title": "Run Pi in an isolated environment",
+         "href": "https://docs.earendil.com/pi/latest/containerization"
         },
         {
-         "title": "Run Local Models",
-         "href": "https://docs.pi.dev/latest/llama-cpp"
+         "title": "Local Models with llama.cpp",
+         "href": "https://docs.earendil.com/pi/latest/llama-cpp"
         },
         {
-         "title": "Run Local Models on NVIDIA RTX",
-         "href": "https://docs.pi.dev/latest/nvidia-rtx-llama-cpp"
+         "title": "Run Pi with NVIDIA RTX and llama.cpp",
+         "href": "https://docs.earendil.com/pi/latest/nvidia-rtx-llama-cpp"
         },
         {
-         "title": "Configure Your Terminal",
-         "href": "https://docs.pi.dev/latest/terminal-setup"
+         "title": "Configure your terminal",
+         "href": "https://docs.earendil.com/pi/latest/terminal-setup"
         },
         {
-         "title": "Configure Shell Commands",
-         "href": "https://docs.pi.dev/latest/shell-aliases"
+         "title": "Configure shell commands",
+         "href": "https://docs.earendil.com/pi/latest/shell-aliases"
         },
         {
          "title": "Run Pi in tmux",
-         "href": "https://docs.pi.dev/latest/tmux"
+         "href": "https://docs.earendil.com/pi/latest/tmux"
         },
         {
          "title": "Run Pi on Windows",
-         "href": "https://docs.pi.dev/latest/windows"
+         "href": "https://docs.earendil.com/pi/latest/windows"
         },
         {
-         "title": "Run Pi on Android",
-         "href": "https://docs.pi.dev/latest/termux"
+         "title": "Run Pi on Android with Termux",
+         "href": "https://docs.earendil.com/pi/latest/termux"
         }
        ]
       },
@@ -85,28 +81,28 @@
        "title": "Customize Pi",
        "children": [
         {
-         "title": "Configure Pi",
-         "href": "https://docs.pi.dev/latest/configuration"
+         "title": "Configuration",
+         "href": "https://docs.earendil.com/pi/latest/configuration"
         },
         {
-         "title": "Create Prompt Templates",
-         "href": "https://docs.pi.dev/latest/prompt-templates"
+         "title": "Prompt Templates",
+         "href": "https://docs.earendil.com/pi/latest/prompt-templates"
         },
         {
-         "title": "Add Skills",
-         "href": "https://docs.pi.dev/latest/skills"
+         "title": "Skills",
+         "href": "https://docs.earendil.com/pi/latest/skills"
         },
         {
-         "title": "Create Themes",
-         "href": "https://docs.pi.dev/latest/themes"
+         "title": "Customize Pi with themes",
+         "href": "https://docs.earendil.com/pi/latest/themes"
         },
         {
-         "title": "Use Pi Packages",
-         "href": "https://docs.pi.dev/latest/packages"
+         "title": "Pi Packages",
+         "href": "https://docs.earendil.com/pi/latest/packages"
         },
         {
-         "title": "Connect MCP Servers",
-         "href": "https://docs.pi.dev/latest/mcp"
+         "title": "MCP Servers",
+         "href": "https://docs.earendil.com/pi/latest/mcp"
         }
        ]
       },
@@ -114,28 +110,28 @@
        "title": "Build on Pi",
        "children": [
         {
-         "title": "Build Extensions",
-         "href": "https://docs.pi.dev/latest/extensions"
+         "title": "Extensions",
+         "href": "https://docs.earendil.com/pi/latest/extensions"
         },
         {
-         "title": "Add Custom Providers",
-         "href": "https://docs.pi.dev/latest/custom-provider"
+         "title": "Custom Providers",
+         "href": "https://docs.earendil.com/pi/latest/custom-provider"
         },
         {
-         "title": "Route with Virtual Models",
-         "href": "https://docs.pi.dev/latest/virtual-models"
+         "title": "Virtual Models",
+         "href": "https://docs.earendil.com/pi/latest/virtual-models"
         },
         {
-         "title": "Build Terminal UI Components",
-         "href": "https://docs.pi.dev/latest/tui"
+         "title": "Terminal UI",
+         "href": "https://docs.earendil.com/pi/latest/tui"
         },
         {
-         "title": "Integrate with the CLI",
-         "href": "https://docs.pi.dev/latest/cli-integration"
+         "title": "CLI Integration",
+         "href": "https://docs.earendil.com/pi/latest/cli-integration"
         },
         {
-         "title": "Use the SDK",
-         "href": "https://docs.pi.dev/latest/sdk"
+         "title": "SDK",
+         "href": "https://docs.earendil.com/pi/latest/sdk"
         }
        ]
       }
@@ -145,74 +141,82 @@
      "title": "Reference",
      "children": [
       {
-       "title": "CLI",
-       "href": "https://docs.pi.dev/latest/cli"
+       "title": "Command Line",
+       "href": "https://docs.earendil.com/pi/latest/cli"
       },
       {
        "title": "Codemode",
-       "href": "https://docs.pi.dev/latest/codemode"
+       "href": "https://docs.earendil.com/pi/latest/codemode"
       },
       {
-       "title": "Slash Commands",
-       "href": "https://docs.pi.dev/latest/slash-commands"
+       "title": "Slash commands",
+       "href": "https://docs.earendil.com/pi/latest/slash-commands"
       },
       {
-       "title": "Settings",
-       "href": "https://docs.pi.dev/latest/settings"
+       "title": "Settings Reference",
+       "href": "https://docs.earendil.com/pi/latest/settings"
       },
       {
        "title": "Models Configuration",
-       "href": "https://docs.pi.dev/latest/models-configuration"
+       "href": "https://docs.earendil.com/pi/latest/models-configuration"
       },
       {
        "title": "Environment Variables",
-       "href": "https://docs.pi.dev/latest/environment-variables"
+       "href": "https://docs.earendil.com/pi/latest/environment-variables"
       },
       {
-       "title": "Keybindings",
-       "href": "https://docs.pi.dev/latest/keybindings"
+       "title": "Keybindings Reference",
+       "href": "https://docs.earendil.com/pi/latest/keybindings"
       },
       {
        "title": "Providers",
-       "href": "https://docs.pi.dev/latest/providers"
+       "href": "https://docs.earendil.com/pi/latest/providers"
       },
       {
        "title": "Subscriptions",
-       "href": "https://docs.pi.dev/latest/subscriptions"
+       "href": "https://docs.earendil.com/pi/latest/subscriptions"
       },
       {
        "title": "Session File Format",
-       "href": "https://docs.pi.dev/latest/session-format"
+       "href": "https://docs.earendil.com/pi/latest/session-format"
       },
       {
-       "title": "Compaction and Branch Summaries",
-       "href": "https://docs.pi.dev/latest/compaction"
+       "title": "Compaction Reference",
+       "href": "https://docs.earendil.com/pi/latest/compaction"
       },
       {
        "title": "JSON Event Stream",
-       "href": "https://docs.pi.dev/latest/json"
+       "href": "https://docs.earendil.com/pi/latest/json"
       },
       {
-       "title": "RPC Protocol",
-       "href": "https://docs.pi.dev/latest/rpc"
+       "title": "RPC Mode",
+       "href": "https://docs.earendil.com/pi/latest/rpc"
       },
       {
        "title": "RPC Commands",
-       "href": "https://docs.pi.dev/latest/rpc-commands"
+       "href": "https://docs.earendil.com/pi/latest/rpc-commands"
       },
       {
        "title": "RPC Extension UI",
-       "href": "https://docs.pi.dev/latest/rpc-extension-ui"
+       "href": "https://docs.earendil.com/pi/latest/rpc-extension-ui"
       },
       {
        "title": "Message Types",
-       "href": "https://docs.pi.dev/latest/message-types"
+       "href": "https://docs.earendil.com/pi/latest/message-types"
       }
      ]
     },
     {
-     "title": "Changelog",
-     "href": "https://pi.dev/changelog"
+     "title": "Pi AI",
+     "href": "https://docs.earendil.com/pi/latest/ai"
+    },
+    {
+     "title": "Pi Durable",
+     "href": "https://docs.earendil.com/pi/latest/durable"
+    },
+    {
+     "title": "Pi Roam",
+     "href": "https://docs.earendil.com/pi/latest/roam"
     }
    ]
   }

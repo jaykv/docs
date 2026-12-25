@@ -386,7 +386,7 @@ Projects in Antigravity Web mount external **Resources** directly into your isol
     
     ![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.webp)
     
-5.  Type your instruction in the message box, confirm your model (such as **Gemini 4 Neon**) and permissions preset, and press Enter.
+5.  Type your instruction in the message box, confirm your model (such as **Gemini Neon**) and permissions preset, and press Enter.
 
 ### Antigravity CLI
 
@@ -691,7 +691,7 @@ Models
 
 Choose a model
 
-Compare Gemini 4 models, reasoning levels, and plan availability.
+Compare Gemini models, reasoning levels, and plan availability.
 
 ](/docs/models/)
 
@@ -759,13 +759,13 @@ Set up the Antigravity agent in IntelliJ IDEA, PyCharm, WebStorm, GoLand, and Ri
 
 ](/docs/ide/extensions/jetbrains/)[
 
-Enterprise
+Business
 
-Enterprise governance
+Business and enterprise
 
-Configure Gemini Enterprise sign-in, IAM policies, and VPC Service Controls.
+Configure Gemini Team plans, Google Workspace, Gemini Enterprise sign-in, IAM policies, and VPC Service Controls.
 
-](/docs/enterprise/)
+](/docs/business/)
 
 ### Antigravity SDK
 
@@ -805,7 +805,7 @@ Look up exported classes, configuration types, tools, policies, hooks, triggers,
 
 ## Explore by use case
 
-Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, CLI, IDE, and SDK.
+Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, Mobile, Web, CLI, IDE, and SDK.
 
 [All 21 use cases→](/use-cases/)
 

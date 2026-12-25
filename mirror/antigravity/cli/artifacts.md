@@ -1,25 +1,39 @@
-# Reviewing artifacts
+# Artifacts
 
-Available on: Antigravity CLI
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
-Audit generated code, review implementation proposals, attach line-level feedback comments, and verify visual media assets before applying edits to your local filesystem.
+An **artifact** is a structured deliverable created by the agent to accomplish its task and communicate its progress and thinking to you. Artifacts include rich Markdown plans (implementation plans), code diffs, architecture diagrams, images, and browser recordings.
 
-## Collaboration and co-steering
+As agents become more autonomous and execute complex tasks over longer periods, artifacts enable asynchronous collaboration. You don’t need to carefully monitor every individual tool call or step synchronously; instead, you review high-level deliverables at key milestones.
 
-An **artifact** is a structured deliverable created by the agent to accomplish its task and communicate its progress and thinking to you. Artifacts include rich Markdown outlines (such as implementation plans), code diffs, architecture diagrams, and visual media files.
+## Reviewing artifacts across surfaces
 
-As agents work with higher autonomy over longer periods, artifacts enable asynchronous collaboration. You don’t need to carefully monitor every individual tool execution synchronously. Instead, you review high-level deliverables at key milestones.
+Artifacts are primarily generated during the agent’s **Planning mode** and are accessible across the Antigravity App, Antigravity Mobile, and Antigravity CLI.
 
-Because autonomous agents can occasionally go off-course or hallucinate solutions, the artifact workflow serves as a critical interactive co-steering mechanism. Depending on your configuration, the agent pauses at intermediate milestones, allowing you to inspect proposed plans or code edits, provide inline comments, and redirect the agent before any changes are physically written to your local filesystem.
+### Antigravity App
 
-The TUI partitions these assets into two interactive layers:
+The desktop app features a visual sidebar and review pane specifically optimized for displaying, organizing, and managing rich artifacts:
 
-*   **Artifact picker overlay**: A high-level checklist menu containing review status markers, quick preview toggles, and collapsible folders.
-*   **Artifact detail viewer**: A full-screen code audit interface supporting inline commenting, syntax highlighting, and diagram scaling.
+*   **Plans, diffs, and media**: Inspect interactive plans, review visual code diffs, read PDFs in the built-in viewer, and play back audio, video, and browser recordings (up to 200 MB per streamed file) directly in the side panel.
+*   **Export as PDF**: On rendered Markdown artifacts, open the overflow menu in the artifact header and choose **Export as PDF** to save or print a formatted copy.
+*   **Interactive HTML**: Open interactive widgets that the agent builds, for example with [`/generative_ui`](/docs/commands/generative-ui), and use them in the side panel. Press Cmd + F (macOS) or Ctrl + F (Windows and Linux) to search inside the view, or select text to choose **Comment** or **Add to Chat**.
+*   **Refresh from disk**: Click **Refresh** in the artifact header to reload the latest contents after external edits.
 
-## Overview of /artifact
+### Antigravity Mobile
 
-When the agent produces or modifies files, a notification updates in your TUI status bar (`/artifact to review`). Press Ctrl + R inside the prompt box to open the full-screen **Artifact Picker** panel.
+Antigravity Mobile renders deliverables natively on Android, iOS, and iPadOS so you can verify progress on the go:
+
+*   **Rich viewers**: Inspect Markdown plans, syntax-highlighted code blocks, LaTeX math, carousels, interactive HTML embeds, inline PDFs (Jetpack PDF on Android; PDFKit on iOS), inline video playback, zoomable images, and **Review Changes** unified diffs—then export via native **Save** or **Share**.
+*   **Foldable, tablet, iPhone Duo, and iPad split view**: Open artifacts and code diffs in a persistent right-hand inspector alongside your conversation on unfolded Android foldables, Android tablets, unfolded iPhone Duo, and iPad.
+*   **Inline artifact comments and Quote**: Select passages in Markdown artifacts to add inline **Comments** (queued into a review or sent immediately), or select text in an agent response and tap **Quote** to stage the passage above the composer. (For inline diff line comments, open the synced conversation in the desktop Antigravity App.)
+
+### Antigravity CLI
+
+In the terminal interface, the TUI partitions artifact review into two interactive layers: the **Artifact Picker** overlay (a checklist menu with approval statuses, inline previews, and a collapsible media drawer) and the **Artifact Detail Viewer** (a full-screen viewer with line commenting, heading outlines, and Mermaid diagram rendering).
+
+#### Open the artifact picker (`/artifact`)
+
+When the agent generates or modifies deliverables that require approval, a notification appears in your terminal status bar (`/artifact to review`). Run `/artifact` (or press Ctrl + R in the prompt box) to open the full-screen **Artifact Picker**:
 
 ```text
                                                                                                     10 artifacts · /artifact to review
@@ -41,135 +55,41 @@ Action required (10 left)
 Keyboard: ↑/↓ Navigate  y/n Approve/reject  shift+a Approve all  p Preview  esc Done
 ```
 
-### Interaction keybindings
+##### Picker keybindings
 
-Audit the file checklist using the following dedicated panel controls:
-
-| Key | TUI Command | Action Behavior |
+| Key | TUI command | Action |
 | --- | --- | --- |
-| ↑ / ↓ | `navigation.up` / `navigation.down` | Scrolls highlighted selections up and down through the list of entries. |
-| h / l | `navigation.left` / `navigation.right` | Focuses and toggles between inline row buttons: **open**, **approve**, and **reject** (← / → also work). |
-| p | `—` | Toggles a **quick inline file preview**. This opens a 12-line truncated and indented code block preview directly under the selected row. |
-| y | `confirm.yes` | Instantly approves the highlighted file. The status marker updates to a green checkmark (`✓ approved`). |
-| n | `confirm.no` | Instantly rejects the highlighted file. The status marker updates to a red cross (`✗ rejected`). |
-| Shift + A | `—` | Bulk-approves all pending actionable files in one action. |
-| Shift + R | `—` | Bulk-rejects all pending actionable files in one action. |
-| Enter | `cli.enter` | Executes the active focused button. If the `open` button is focused, it launches the full-screen detail viewer. |
-| Esc | `cli.escape` | Saves your active review state, submits approvals/rejections back to the agent thread, and returns focus to the prompt box. |
+| ↑ / ↓ | `navigation.up` / `navigation.down` | Move the selection up or down through the artifact list. |
+| h / l | `navigation.left` / `navigation.right` | Toggle focus between inline row actions (**open**, **approve**, and **reject**; ← / → also work). |
+| p | `—` | Toggle a 12-line inline file preview directly under the selected row. |
+| y / n | `confirm.yes` / `confirm.no` | Approve (`✓ approved`) or reject (`✗ rejected`) the highlighted file. |
+| Shift + A / Shift + R | `—` | Bulk-approve or bulk-reject all pending actionable files. |
+| Enter | `cli.enter` | Run the focused action (opens the detail viewer when `open` is focused). |
+| Esc | `cli.escape` | Save review decisions, submit approvals or rejections to the agent, and return to the prompt box. |
 
-### Code files and visual media
+Visual assets (PNG, JPG, WebP, SVG, MP4, and WebM) appear under a collapsible **Media** drawer. Highlight **Media** and press Enter to expand it, then highlight an item and press Enter to open it in your operating system’s native viewer.
 
-To organize workspace assets, the picker separates files by format types:
+#### Inspect, comment, and render diagrams in the detail viewer
 
-*   **Actionable code files**: Standard programming code, configuration files, and plan Markdown files that require explicit approvals.
-*   **Collapsible media drawer**: Visual asset files (such as PNG, JPG, WebP, SVG, MP4, or WebM media) are grouped into a dedicated **Media** drawer header. Use the following actions to interact with media items:
-    *   Highlight the **Media** header row and press Enter to expand or collapse the drawer list.
-    *   Highlight a specific media item and press Enter to open the file inside your operating system’s native media viewer.
+Select `open` (or press Enter on a highlighted file) to launch the **Artifact Detail Viewer**:
 
-* * *
+*   **Navigate**: Scroll with `j`/`k` (or arrow keys), press `g` to jump to the top, Shift + G to jump to the bottom, `l` to toggle line numbers, and t to open the Markdown heading outline overlay.
+*   **Add line comments**: Position your cursor on a line, press `c` to open the inline comment editor, type your feedback, and press Esc to attach it (marked with `💬`). Press `d` on a commented line to delete the comment.
+*   **Render rich Markdown and Mermaid diagrams**: The viewer renders alert callouts, flattens carousels into labeled slides, and lets you press `m` to cycle Mermaid diagrams between **Kitty graphics image** (in Kitty-compatible terminals such as Kitty and Ghostty; zoom with Ctrl + \= and Ctrl + \-), **ASCII box art** (default), and **Raw code**.
 
-## Viewing an artifact
+Press Esc to close the detail viewer and return to the picker.
 
-To launch a close audit of a file’s code structure or proposed logic, select `open` (or press Enter directly on a highlighted code row) to open the **Artifact Detail Viewer**.
+## Interactive steering and feedback
 
-```text
-implementation_plan.md
->   1      Implementation Plan: Alpha-Centauri Telemetry Scaling Engine
-    2
-    3     This document provides a highly detailed, step-by-step engineering implementation plan to upgrade the Alpha-Centauri
-    4     telemetry ingestion pipeline. It outlines current gaps, proposed architecture improvements, execution timelines, risks,
-    5     and verification procedures.
-    6     ──────
-    7     ## 1. Executive Summary
-    8
-    9     As sensor deployments scale from 100 to 10,000 active nodes, the existing synchronous Python-based ingestion system (
-   10     data_processor.py ) faces critical CPU and write latency bottlenecks.
-   11
-   12     This implementation plan details the migration to an asynchronous, remote-buffered pipeline utilizing distributed
-   13     message
-   14     queues, multi-threaded worker pools, and an optimized column-oriented storage layer.
-   15     ──────
-   16     ## 2. Current Architecture vs. Target Architecture
-   17
-   18     ### Gap Analysis
-   19
-   20      Feature    | Existing (v1.2)   | Target (v2.0)     | Gap to Resolve
-   21     ------------|-------------------|-------------------|---------------------------
-   22      Concurrency| Sync, 1-thread    | Async, concurrent | Cannot scale peak bursts
-   23      Buffer     | None (direct API) | Message Queue     | Outage data loss
-   24      Storage    | Flat JSON         | Columnar CNS      | Slow queries, high consumption
-   25      Config     | Load on launch    | Dynamic polling   | Requires restarts to update
-   26
-   27     ### Architectural Schema
-   28
-   29         Ingestion Layer │ Buffering Layer │ Processing Layer │ Storage Layer
-   30
-   31         ┌────────────┐    ┌────────────┐
-   32         │ "Sensor 1" │    │ "Sensor 2" │
-   33         └────────────┘    └────────────┘
-   34                │ HTTP POST           │ HTTP POST
-   35                ▼                 ▼
-   36         ┌─────────────────┐
-   37         │ "Load Balancer" │
-   38         └─────────────────┘
-   39                  │
-   40                  ▼
-   41         ┌───────────────────────┐    ┌───────────────────────┐
-   42         │ "Ingestion Gateway A" │    │ "Ingestion Gateway B" │
-   43         └───────────────────────┘    └───────────────────────┘
-   44                     │ Publish                    │ Publish
-   45                     ▼                            ▼
-   46         ┌─────────────────────────────┐
-   47         │ "Distributed Message Queue" │
-   48         └─────────────────────────────┘
-   49                        │ Stream Consume
-   50                        ▼
-   51         ┌────────────────────┐    ┌────────────────────┐
-   52         │ "Worker Process 1" │    │ "Worker Process 2" │
-   53         └────────────────────┘    └────────────────────┘
-   54                    │ Read Config               │ Read Config
-   55                    ▼                         ▼
-   56         ┌──────────────────────────┐    ┌──────────────────────────┐
-   57         │ "Dynamic Config Service" │    │ "Columnar Storage (CNS)" │
-  [0%  L1  1-57/135]
+Feedback is a core mechanism of the artifact workflow. Depending on your configuration, the agent pauses at intermediate milestones and requests review on its plans or code edits before executing them:
 
-  ↑/↓ scroll · pgup/pgdown page · shift+g bottom · g top · c comment · m raw mermaid · ctrl+=/ctrl+- zoom 100%
-  l hide lines · esc close
-```
-
-### Auditing and navigation
-
-Use the following keyboard shortcuts to navigate the detail viewer:
-
-*   **Scrolling**: Scroll page-by-page or line-by-line using `j`/`k` (or standard arrow keys).
-*   **Boundary jump**: Press `g` to jump to the top of the file, and Shift + G to jump directly to the bottom.
-*   **Toggle gutter**: Press `l` to toggle the line number gutter on and off for a cleaner presentation of the raw code.
-
-### Granular line commenting
-
-If a specific block of code requires correction, follow these steps:
-
-1.  Navigate and position your cursor on the target line.
-2.  Press `c` to open an inline, multi-line text editor buffer attached directly to that line.
-3.  Draft your descriptive feedback, and press Esc to save and submit the comment. The line is updated with a visual comment indicator (`💬`).
-4.  To delete your active feedback, position your cursor on the commented line and press `d`.
-
-### Custom Mermaid diagram rendering
-
-If the active document contains structured system flowcharts, database relationships, or architectural layouts, use the following controls:
-
-*   **Cycle render modes (`m`)**: Press `m` to cycle through the following visual rendering modes:
-    *   **Kitty graphics image**: Renders diagrams natively as inline graphics within Kitty-compatible terminal emulators.
-    *   **ASCII box art** (default): Renders diagrams as clean, high-performance text art compatible with all shells.
-    *   **Raw code**: Shows the raw Markdown code block fences.
-*   **Zooming graphics**: When Kitty graphics image mode is active, press Ctrl + \= to zoom in and scale up the image, and Ctrl + \- to zoom out.
-
-Press Esc to close the detail viewer and return to the primary picker checklist.
+*   **Steering the agent**: If an artifact (such as an implementation plan) doesn’t align with your goal, you can provide inline text feedback to steer the agent’s thinking in the proper direction before it modifies any local files.
+*   **Granular control**: This approval loop ensures that you remain in the driver’s seat, allowing the agent to operate with high autonomy while maintaining strict human-in-the-loop validation.
 
 ## Next steps
 
-Configure settings preferences and review agent autonomy parameters:
-
-*   **[Managing conversations](/docs/cli/conversations)**: Resume prior sessions and fork branches.
-*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Customize keyboard hotkeys and visual buffers.
-*   **[Permissions and sandbox](/docs/sandbox?tab=cli)**: Configure security parameters and containment lists.
+*   **[Implementation plan](/docs/implementation-plan)**: Review, comment on, and approve plan artifacts, and configure your plan review policy.
+*   **[Walkthrough](/docs/walkthrough)**: Inspect end-of-task verification summaries, test results, and embedded visuals.
+*   **[Visual screenshots](/docs/screenshots)**: Capture and annotate browser screenshots as image artifacts.
+*   **[Review changes](/docs/review-changes)**: Inspect file diffs, leave line comments, and commit changes across App, Mobile, and CLI.
+*   **[Managing conversations](/docs/cli/conversations)**: Resume, fork, and rewind Antigravity CLI sessions.

@@ -4,6 +4,10 @@ Available on: Antigravity App, Antigravity CLI, IDE extensions, Antigravity IDE
 
 Hand a web task directly to the **`browser` subagent** to open pages, interact with your running app, inspect console and network activity, capture screenshots, and verify visual fixes.
 
+Full browser guide
+
+For built-in browser workflows, parallel tabs, sign-in handoff, browser profiles, IDE browser settings and recordings, and allowlist/denylist rules across the App, CLI, and IDEs, see [Browser use](/docs/browser/).
+
 ## Overview
 
 Many development tasks end in a browser: confirming that a layout fix rendered, reproducing a console error, filling in a form end to end, or verifying a signed-in flow. Typing `/browser` instructs the main agent to delegate your request to the specialized `browser` subagent in its own isolated context window:
@@ -13,7 +17,7 @@ Many development tasks end in a browser: confirming that a layout fix rendered, 
 
 Note
 
-In Google Cloud–managed **Gemini Enterprise**, browser access is off by default. Until your administrator turns on **Browser access** in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud console, the built-in browser and `/browser` are unavailable and Chrome DevTools MCP tools, including the Chrome DevTools plugin, fail with a permission error even if you haven’t set any deny rules. In the **[Gemini Admin Console](/docs/business/gemini-admin-console)** (Google Workspace pay-as-you-go, Gemini Team plans, and Gemini Enterprise plans managed in the Gemini Admin Console), **Browser** is enabled by default unless an administrator turns it off. `/browser` is also supported in the Antigravity IDE and the Google Antigravity VS Code extension for local workspaces; refer to the [IDE browser overview](/docs/ide/browser).
+In Google Cloud–managed **Gemini Enterprise**, browser access is off by default. Until your administrator turns on **Browser access** in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud console, the built-in browser and `/browser` are unavailable and Chrome DevTools MCP tools, including the Chrome DevTools plugin, fail with a permission error even if you haven’t set any deny rules. In the **[Gemini Admin Console](/docs/business/gemini-admin-console)** (Google Workspace pay-as-you-go, Gemini Team plans, and Gemini Enterprise plans managed in the Gemini Admin Console), **Browser** is enabled by default unless an administrator turns it off. `/browser` is also supported in the Antigravity IDE and the Google Antigravity VS Code extension for local workspaces; refer to the [IDEs tab in Browser use](/docs/browser/?tab=ide).
 
 ## Run a browser task
 
@@ -71,10 +75,10 @@ Both browser engines navigate pages, click, hover, drag, type, upload approved f
 
 In the Antigravity App, open **Settings** > **Browser** and go to the **Browser Subagent** section to configure browser permissions:
 
-*   **Browser Actuation Rules**: Click **Edit** to manage **Execute URLs** (sites the subagent can open without asking or must never open) and **Download files** (sites the subagent may download from). For matching rules, `localhost:port` isolation, and enterprise domain policies, refer to [Allowlist and denylist](/docs/ide/allowlist-denylist).
+*   **Browser Actuation Rules**: Click **Edit** to manage **Execute URLs** (sites the subagent can open without asking or must never open) and **Download files** (sites the subagent may download from). For matching rules, `localhost:port` isolation, and enterprise domain policies, refer to [Allowlist and denylist](/docs/browser/#allowlist-and-denylist).
 *   **Browser Javascript Execution Policy** _(Chrome DevTools MCP only)_: Choose whether the Chrome-based subagent can run custom JavaScript (`evaluate_script`) in the page. **Request Review** (the default) asks for your approval first, **Always Proceed** runs scripts without asking, and **Disabled** blocks them. When the built-in browser agent is active, arbitrary in-page JavaScript execution isn’t used, so this setting is hidden.
 
-If your organization’s administrator has disabled the browser subagent, the section displays a notice instead of these settings. In the Antigravity IDE, click **Antigravity** in the status bar and select **Open Settings** > **Browser** to manage the same controls; refer to the [IDE browser overview](/docs/ide/browser).
+If your organization’s administrator has disabled the browser subagent, the section displays a notice instead of these settings. In the Antigravity IDE, click **Antigravity** in the status bar and select **Open Settings** > **Browser** to manage the same controls; refer to the [IDEs tab in Browser use](/docs/browser/?tab=ide#configure-ide-browser-settings).
 
 ## Example tasks
 

@@ -308,9 +308,7 @@ In a `--remote-agent` session, `/config` splits settings into two tabs (press Ta
     *   **Permission Preset**: `proceed-in-sandbox` (runs commands in the remote sandbox and asks before sensitive operations) or `always-proceed (turbo)` (runs all commands without restrictions).
     *   **Plan Review Policy**: Controls whether the agent asks you to review documents such as implementation plans (`always ask` or `always proceed`).
 
-![The Antigravity CLI /config panel with the Remote Agent tab selected, showing Agent Mode, Permission Preset, and Plan Review Policy](/assets/image/docs/remote-agents/cli-config-remote-agent.png)
-
-_Screenshot shows the `/config` panel prior to CLI `1.5.24`, before **Permission Preset** was consolidated to `proceed-in-sandbox` and `always-proceed (turbo)`._
+![The Antigravity CLI /config panel with the Remote Agent tab selected and Permission Preset expanded to show proceed-in-sandbox and always-proceed (turbo)](/assets/image/docs/remote-agents/cli-config-remote-agent.png)
 
 Run `/permissions` in a `--remote-agent` session to manage your remote allow, deny, and ask rules.
 

@@ -78,8 +78,8 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 | Page | Controls |
 | --- | --- |
-| **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
-| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
+| **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Agent Behavior** (**Plan Review Policy**; see [Plan review policy](/docs/implementation-plan#plan-review-policy)), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
+| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes (`/theme`)](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
 | **Voice** | **Voice mode** voice, microphone, volume, and dictation preferences ([Voice mode](/docs/voice-mode)). |
 | **Keyboard Shortcuts** | View and customize app keyboard shortcuts. |
 | **Notifications** | **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**. |
@@ -118,7 +118,7 @@ At the bottom of the Settings sidebar:
 Project settings apply exclusively within a single project and can override global defaults:
 
 *   **Folders**: Manage the local folders associated with the project. Antigravity detects Git repositories so you can start conversations in **Local** mode (working directly in the folder) or **Worktree** mode (creating an isolated Git worktree).
-*   **Permissions and agent settings**: Override your global **Permission preset** (**Inherit Global**, **Request Review**, **Auto**, or **Turbo**) and manage project-scoped tool permissions and environment settings (refer to **[Agent permissions](/docs/permissions)** and **[Agent settings](/docs/agent-settings)**).
+*   **Permissions and agent settings**: Override your global **Permission preset** (**Inherit Global**, **Request Review**, **Auto**, or **Turbo**) and manage project-scoped tool permissions and environment settings (refer to **[Agent permissions](/docs/permissions)**).
 *   **Standalone conversations**: Conversations started outside a project run in a local scratch directory and can carry their own per-conversation permission overrides independently of any project.
 
 ### Common app settings
@@ -163,7 +163,7 @@ For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting sta
 
 Surface availability
 
-**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.0+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
+**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.1+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
 
 The Antigravity App can automatically match your operating system’s display language or use a language you choose manually.
 
@@ -381,7 +381,7 @@ To edit settings directly inside your active terminal session without opening ra
 
 Select any region below to inspect how the interactive `/config` panel is laid out:
 
-![Antigravity CLI interactive /config settings panel showing the Search filter, settings list with Agent Mode highlighted, live value description, and keyboard shortcut bar](/assets/image/docs/cli/settings-interactive-panel.png?v=360a8bfb)
+![Antigravity CLI interactive /config settings panel showing the Search filter, settings list with Agent Mode highlighted, live value description, and keyboard shortcut bar](/assets/image/docs/cli/settings-interactive-panel.png?v=d4897910)
 
 Run /config (or /settings) in any CLI session to filter, inspect, and save non-default settings without editing JSON manually.
 
@@ -395,7 +395,7 @@ Run /config (or /settings) in any CLI session to filter, inspect, and save non-d
 You can temporarily override persistent preferences for individual terminal sessions using CLI command flags:
 
 ```bash
-agy --sandbox --model="Gemini 4 Hydrogen"
+agy --sandbox --model=gemini-helium
 ```
 
 When a flag overrides a setting, `/config` names the flag after that setting’s value. For example, with `--sandbox`:
@@ -475,7 +475,7 @@ Customize the visual experience of the TUI:
     *   `default` (**native terminal (inline)**): Renders the conversation inline in your terminal’s scrollback and opens full-screen views, such as the diff viewer, in the alternate screen.
     *   `always` (**full screen (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
     *   `never` (`settings.json` only): Never uses the alternate screen for standard full-screen views. [Agent View](/docs/cli/agent-view#full-screen-mode) still uses the alternate screen whenever your terminal supports it.
-*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive`, or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To import or create custom themes, run `/theme` or refer to [Custom themes](/docs/themes?tab=cli).
+*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive`, or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To switch schemes, or to import and create your own, refer to [custom themes (`/theme`)](/docs/themes?tab=cli).
     
 *   **Animation Speed (`runningLightSpeed`)**: Adjusts the speed of the progress indicator animation (`fast`, `medium` (default), `slow`, or `off`).
     
@@ -494,7 +494,7 @@ Customize the visual experience of the TUI:
     *   `quota` (**Model quota**): Shows the active model’s remaining quota bar and percentage (for example, `▇ 82%`) after the model in the built-in status line.
     *   `reset` (**Quota reset time**): Shows time until the active model’s quota resets (for example, `(3h)` alongside quota, or `resets 3h` standalone) in the built-in status line. `quota` and `reset` are omitted when a custom `statusLine` command replaces the built-in status line unless `stack_with_default` is `true`.
     
-    ![Antigravity CLI showing opt-in usage indicators with ctx 25.4k/1M on the bottom prompt divider and a 78% quota bar with a 6h reset countdown in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
+    ![Antigravity CLI showing opt-in usage indicators with ctx 3% on the bottom prompt divider and a 96% quota bar with a 5h reset countdown next to Gemini Helium in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
     
 
 #### Editor and notifications
@@ -574,7 +574,7 @@ Run your own script to draw the status line below the prompt box, or to set the 
 *   **`padding`** (integer, default `0`): `statusLine` only. Blank lines above the status line.
 *   **`stack_with_default`** (boolean, default `false`): `statusLine` only. When `true`, shows your status line below the built-in one instead of replacing it.
 
-Don’t set these keys to `true` or `false`. The CLI reads a boolean as `{"enabled": true}` or `{"enabled": false}` without a `command`, so no script runs. To turn a script off and keep it, set `"enabled": false` inside the object. For script examples and the JSON that scripts receive, refer to [Status line customization](/docs/cli/statusline) and [Terminal title customization](/docs/cli/title).
+Don’t set these keys to `true` or `false`. The CLI reads a boolean as `{"enabled": true}` or `{"enabled": false}` without a `command`, so no script runs. To turn a script off and keep it, set `"enabled": false` inside the object. For script examples and the JSON that scripts receive, refer to [Status line customization](/docs/cli/statusline) and [Window title command (`/title`)](/docs/cli/commands/title#custom-title-scripting).
 
 #### `sandboxProxy`
 
@@ -641,7 +641,7 @@ Stores preferences for [`/voice`](/docs/cli/commands/voice) across sessions. If 
 For advanced TUI environment integrations, you can toggle active metrics or deploy custom scripts to generate dynamic status bars and modify your terminal window titles:
 
 *   **[Status line customization](/docs/cli/statusline)**: Learn how to manage the status indicator panel and construct custom formatted status line shell scripts.
-*   **[Terminal title customization](/docs/cli/title)**: Learn how to toggle window title outputs and pipe live agent states into your window headers.
+*   **[Window title command (`/title`)](/docs/cli/commands/title)**: Learn how to toggle window title outputs and pipe live agent states into your window headers.
 
 ### Keybindings configuration
 

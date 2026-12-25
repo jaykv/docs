@@ -1,24 +1,42 @@
-# Terminal title customization
+# Window title command (/title)
 
 Available on: Antigravity CLI
 
-Configure dynamic window titles, map custom scripting configurations, and format JSON state outputs to customize terminal headers.
-
-Note
-
-To turn your custom title on or off from the TUI, refer to the **[Window title command](/docs/cli/commands/title)**.
+Toggle dynamic terminal window titles interactively with `/title`, or pipe live agent state into a custom shell script to format your terminal header.
 
 ## Overview
 
-When you configure a `title` command, the CLI sets your terminal window title from the command’s output, so you can follow the agent’s progress even when the terminal window is minimized or unfocused. Without a `title` command, the CLI doesn’t change the window title.
+When you configure a `title` command, Antigravity CLI sets your terminal window title from the script’s output so you can track the active model, workspace, and agent state even when the terminal window is minimized or unfocused. Without a `title` command in `settings.json`, the CLI doesn’t change the window title.
+
+## Interactive toggling
+
+Control terminal window title updates from the TUI with `/title`:
+
+To toggle the feature on and off, run:
+
+```text
+/title
+```
+
+To enable it explicitly, run:
+
+```text
+/title on
+```
+
+To disable it explicitly, run:
+
+```text
+/title off
+```
 
 ## Custom title scripting
 
-For customized window title formatting, you can route active TUI state details into a custom shell script.
+For customized window title formatting, route active TUI state details into a custom shell script.
 
 ### Configuration
 
-Add a `title` configuration block to your `~/.gemini/antigravity-cli/settings.json` file:
+Add a `title` configuration block to `~/.gemini/antigravity-cli/settings.json`:
 
 ```json
 {
@@ -29,23 +47,23 @@ Add a `title` configuration block to your `~/.gemini/antigravity-cli/settings.js
 }
 ```
 
-Whenever the agent state changes, the CLI runs your command with `sh -c` (`cmd /c` on Windows), pipes the session state as JSON to its `stdin`, and sets your terminal window title from what the command prints to `stdout`. If the command prints several lines, the CLI joins them with spaces. The CLI removes control characters, including tabs and the escape character, but doesn’t interpret ANSI color codes, so print a single line of plain text.
+Whenever the agent state changes, the CLI runs your command with `sh -c` (`cmd /c` on Windows), pipes the session state as JSON to its `stdin`, and sets your terminal window title from what the command prints to `stdout`. If the command prints several lines, the CLI joins them with spaces. The CLI removes control characters, including tabs and the escape character, and doesn’t interpret ANSI color codes, so print a single line of plain text.
 
 The `title` block accepts these properties:
 
 *   **`command`** (string): Shell command that prints the window title.
 *   **`type`** (string, default `"command"`): Optional. `"command"` is the only supported type.
-*   **`enabled`** (boolean, default `true`): Set to `false` to stop updating the title. The command stays in `settings.json`.
+*   **`enabled`** (boolean, default `true`): Set to `false` to stop updating the title while keeping the command in `settings.json`.
 
 Set `title` to an object, not to `true` or `false`. The CLI reads a boolean as an object without a `command`, so no script runs.
 
 ### JSON state payload schema
 
-The JSON state payload is the same as the one sent to the custom status line script. It includes detailed properties representing `cwd`, `conversation_id`, `agent_state`, `vcs` details, and more. Refer to the **[Status line schema](/docs/cli/statusline#available-json-fields)** for the complete property list.
+The JSON state payload matches the payload sent to custom status line scripts, including `cwd`, `conversation_id`, `agent_state`, and `vcs` details. Refer to the **[Status line schema](/docs/cli/statusline#available-json-fields)** for the full property list.
 
 ### Example script
 
-You can download a complete, layout-adaptive script from the official [title.sh example on GitHub](https://github.com/google-antigravity/antigravity-cli/blob/main/examples/title/title.sh). This script sets the title to the agent state, with a matching emoji, followed by the name of your workspace folder.
+Download a layout-adaptive script from the official [title.sh example on GitHub](https://github.com/google-antigravity/antigravity-cli/blob/main/examples/title/title.sh). This script sets the title to the agent state, with a matching emoji, followed by your workspace folder name.
 
 Save the script to `~/.gemini/antigravity-cli/title.sh` and make it executable:
 
@@ -53,12 +71,11 @@ Save the script to `~/.gemini/antigravity-cli/title.sh` and make it executable:
 chmod +x ~/.gemini/antigravity-cli/title.sh
 ```
 
-## See also
+## Next steps
 
-Explore the following guides to customize other CLI elements:
+Explore related guides to customize your terminal display:
 
-*   **[Window title command](/docs/cli/commands/title)**: Turn your custom title on or off.
-*   **[Status line customization](/docs/cli/statusline)**: Customize dynamic TUI status bars.
-*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Customize keyboard hotkeys and buffers, and see every `title` property.
-*   **[CLI reference](/docs/cli/reference)**: Quick reference for slash commands, keybindings, and configuration keys.
-*   **[Permissions and sandbox](/docs/sandbox?tab=cli)**: Manage secure directory permissions.
+*   **[Status line customization](/docs/cli/statusline)**: Customize dynamic TUI status bars and read the full JSON payload schema.
+*   **[Status line command](/docs/cli/commands/statusline)**: Toggle status line updates interactively.
+*   **[Settings](/docs/settings?tab=cli)**: Configure CLI `settings.json` options and keybindings.
+*   **[CLI reference](/docs/cli/reference)**: View all available slash commands, flags, and configuration keys.

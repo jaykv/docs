@@ -28,7 +28,7 @@ For the core reasoning model, Antigravity offers leading frontier models. Availa
 | ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
-| [Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
+| ![](/assets/image/icons/models/orchestrator.svg)[Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
@@ -63,7 +63,7 @@ To learn more about reasoning model rate limits—including differences between 
 *   **Thinking levels**: `Low`, `Medium`, `High` (default), and `Extra`. In the [Antigravity CLI](/docs/cli/commands/effort), these are `low`, `medium`, `high`, and `xhigh` (for example, `--model gemini-helium-xhigh`).
 *   **Context window**: Up to 512K tokens.
 *   **Availability**: All plans, including Free, Google AI Plus, Google AI Pro (trials and paid plans), Google AI Ultra, [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
-*   **Orchestrator**: **Gemini Helium** is the default executor model for [Orchestrator](#orchestrator) whenever it’s available on your plan, region, and client version—pairing a larger planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon, or Claude Opus 5.5) with Gemini Helium for fast implementation (falling back to Gemini Hydrogen when Gemini Helium isn’t available).
+*   **Orchestrator**: **Gemini Helium** is the default executor model for [Orchestrator](#orchestrator) whenever it’s available on your plan, region, and client version—pairing a larger planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon on Enterprise, or Claude Opus 5.5) with Gemini Helium for fast implementation (falling back to Gemini Hydrogen when Gemini Helium isn’t available).
 
 ## Orchestrator
 
@@ -120,7 +120,7 @@ On **Android**, **iOS**, and **iPadOS**, you can switch models and thinking leve
 
 ### Antigravity CLI
 
-Selecting Orchestrator in the Antigravity CLI: complete /model with Tab, highlight the Orchestrator row, use the Left and Right arrow keys on the Planner bar to choose Carbon, confirm with Enter, and check that /effort doesn't apply to it.
+Selecting Orchestrator in the Antigravity CLI: complete /model with Tab, highlight Orchestrator, choose Gemini Carbon as the Planner with Left and Right arrows, press Tab to review Gemini Helium and Gemini Hydrogen on the Executor row, confirm with Enter, and check that /effort doesn't apply to it.
 
 You can select Orchestrator in any of the following ways:
 
@@ -134,7 +134,7 @@ You can select Orchestrator in any of the following ways:
     ```
     
 
-Run `agy models` to list every model identifier available to your account. Because Orchestrator planner and executor effort levels are configured inside `/model`, standalone `--effort` and `/effort` don’t apply to it; running `/effort` while Orchestrator is selected reports that effort isn’t adjustable for it, for example `Effort isn't adjustable for Orchestrator (Carbon).`
+Run `agy models` to list every model identifier available to your account. Because Orchestrator planner and executor effort levels are configured inside `/model`, standalone `--effort` and `/effort` don’t apply to it; running `/effort` while Orchestrator is selected reports that effort isn’t adjustable for it, for example `Effort isn't adjustable for Orchestrator (Neon).`
 
 ### When to use Orchestrator
 

@@ -1,5 +1,7 @@
 # Mobile workflows and UI
 
+Available on: Antigravity Mobile
+
 Antigravity Mobile adapts the desktop Antigravity agent dashboard into native **Android Material 3** and **iOS 26** interfaces—optimized for single-hand triage on phones and two-pane side-by-side review on unfolded Android foldables, Android tablets, iPhone Duo, and iPad.
 
 Use the tabs below to see how each core workflow behaves on mobile.

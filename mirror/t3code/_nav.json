@@ -1,8 +1,8 @@
 {
  "slug": "t3code",
  "start": "https://t3.codes/docs",
- "scraped": "2026-12-23T16:41:30.776Z",
- "pages_key": "8b4844536e70a9e4",
+ "scraped": "2026-12-25T16:40:09.188Z",
+ "pages_key": "deceb70395922e37",
  "tabs": [
   {
    "title": "T3 Code",
@@ -198,6 +198,10 @@
       {
        "title": "fx",
        "href": "https://t3.codes/docs/providers-fx"
+      },
+      {
+       "title": "GitHub Copilot",
+       "href": "https://t3.codes/docs/providers-copilot"
       },
       {
        "title": "ACP providers",

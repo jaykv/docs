@@ -138,5 +138,5 @@ Antigravity namespaces plugin servers as `<plugin-name>_<server-key>` and falls 
 *   **[`@modelcontextprotocol/ext-apps` API reference](https://apps.extensions.modelcontextprotocol.io/api/)**: Client and server SDK documentation.
 *   **[Model Context Protocol (MCP)](/docs/mcp)**: Connect and configure local `stdio` and remote Streamable HTTP MCP servers in Antigravity.
 *   **[Build plugins](/docs/build-plugins)**: Package `plugin.json`, `mcp_config.json`, and skills, and publish to the Marketplace.
-*   **[Side panel and Overview panel](/docs/side-panel)**: Work with side panel tabs and **Plugins** menus.
+*   **[App panels and split view](/docs/side-panel)**: Work with side panel tabs and **Plugins** menus.
 *   **[Generative UI (`/generative_ui`)](/docs/commands/generative-ui)**: Build one-off interactive HTML artifacts without an MCP server.

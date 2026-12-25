@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://code.claude.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-24T16:29:44+00:00",
-  "content_hash": "df2b7d779c15eda30643dca742c5ac97016f9ce26191c55878a6845f274433d8",
+  "updated": "2026-12-25T16:35:02+00:00",
+  "content_hash": "e5df05cf12774f5b1562398d249b6ea062da7a55cf6f71dda310933a8e096546",
   "pages": 238,
   "failed": [],
   "files": [
@@ -201,7 +201,7 @@
       ],
       "source": "https://code.claude.com/docs/en/remote-control.md",
       "converted_from_html": false,
-      "sha256": "644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3"
+      "sha256": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e"
     },
     {
       "path": "claude-projects.md",

@@ -6,11 +6,11 @@
   "url": "https://github.com/stencil-hq/tern/blob/HEAD/app/tern/CHANGELOG.md",
   "label": "app/tern/CHANGELOG.md in stencil-hq/tern"
  },
- "cache": "9f6b5a5ca593f1e214bc37f44764447228b7e2fd:3df33069",
+ "cache": "fa1ef9ea789a282eba5afb59ca7a13f5ee985f2e:3df33069",
  "versions": [
   {
    "version": "1.0.4",
-   "date": null,
+   "date": "2026-12-24",
    "title": null,
    "group": null,
    "url": "https://github.com/stencil-hq/tern/blob/HEAD/app/tern/CHANGELOG.md",
@@ -801,5 +801,5 @@
    "md": "### Added\n\n- Added the first beta of Tern, a GPU-rendered terminal with tabs, windows and split panes (Split right, Split down, Move pane, Even out splits, Zoom block)\n- Added persistent sessions served by a background daemon, so shells survive closing the window, with Restart shell and Close session commands\n- Added the `tern` CLI to script sessions: `tern ls`, `tern new`, `tern new-tab`, `tern open`, `tern run`, `tern send`, `tern kill`\n- Added remote hosts: connect to other machines (including over Tailscale) and run sessions there from the same window\n- Added shell integration with prompt marks: Jump to previous/next prompt, per-command blocks, and a native prompt with native shell completion\n- Added command output lenses that render known command output as rich, interactive views\n- Added horizontal or vertical tabs, Peek at tabs, Mission Control, Tidy tab title and a sidebar with a Files tree\n- Added built-in file viewing and editing with Markdown rendering (Toggle Markdown source), diffs with Next/Previous change, and Revert to saved\n- Added picture-in-picture panes for browser pages, files and notes (Open URL in picture in picture, Open URL in split, New note)\n- Added agent blocks alongside shell blocks (New agent block) with Fold tool calls\n- Added Find in scrollback, Open scrollback in editor, Copy on select, clickable file paths and links, and Quick Look previews\n- Added a command palette and fully remappable keybindings\n- Added Settings pages for appearance, keyboard, prompt and hosts, with live Reload settings from settings.json\n- Added bundled themes with a theme picker, light/dark/system appearance, Automatic contrast correction and Use program colors\n- Added glass window translucency and configurable window chrome\n- Added font size zoom (Increase, Decrease, Reset font size) and a Screenshot command\n- Added automatic updates with Check for updates and Restart to update\n- Added Stencil sign-in to unlock the beta, with Sign out of Stencil\n- Added moving Tern into the Applications folder on first launch on macOS"
   }
  ],
- "updated": "2026-12-24T16:32:51Z"
+ "updated": "2026-12-25T16:40:51Z"
 }

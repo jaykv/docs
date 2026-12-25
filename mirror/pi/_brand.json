@@ -5,11 +5,11 @@
  },
  "favicon": {
   "file": "favicon.svg",
-  "from": "https://docs.pi.dev/favicon.svg?v=5a292e0e-fe85-469a-bccc-c0043f3971ba"
+  "from": "https://docs.earendil.com/assets/site/favicons/pi/favicon-07edddba.svg"
  },
  "logo": {
   "file": "logo.svg",
   "inline": true
  },
- "fetched": "2026-12-18T15:49:12+00:00"
+ "fetched": "2026-12-25T16:40:24+00:00"
 }

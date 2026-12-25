@@ -11,7 +11,7 @@ Availability and prerequisites
 *   **Interactive widgets (`/generative_ui`)**: Available in the **Antigravity App** only. The Antigravity CLI does not render interactive widgets, though you can ask it to save the same self-contained HTML file and open it in a browser.
 *   **Interface layout**: Built for the [Knowledge Work layout](/docs/settings#interface-layout) on personal Google Accounts, and works in the **Software Engineering** layout too.
 *   **Google Workspace plugins**: Install **Google Drive**, **Google Sheets**, and **Gmail** from **Plugins > Marketplace**. If you want to try the guide before connecting live work files, the starter prompt generates a realistic fictional Q4 2026 sample packet locally.
-*   **Model & quota profile**: Runs cleanly on **Gemini 4 Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise), or **Gemini 4 Neon (`Medium`)** and [**Orchestrator**](/docs/models#orchestrator) on eligible plans.
+*   **Model & quota profile**: Runs cleanly on **Gemini Helium** or **Gemini Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise), or **Gemini Neon** and [**Orchestrator**](/docs/models#orchestrator) on eligible plans.
 
 * * *
 

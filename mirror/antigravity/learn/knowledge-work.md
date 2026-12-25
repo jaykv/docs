@@ -217,6 +217,14 @@ Turn a sample folder of notes and numbers into a polished executive brief using 
 
 ](/docs/learn/draft-a-launch-brief/)[
 
+Knowledge Work guide
+
+Build an interactive quarterly review hub
+
+Connect Google Drive, Sheets, and Gmail plugins to build a clickable 4-tab review hub with /generative\_ui and save team rules with /learn.
+
+](/docs/learn/build-interactive-quarterly-review/)[
+
 Workflows
 
 Extending Antigravity

@@ -133,7 +133,7 @@ Ask the agent directly in the prompt box to search for symbols, strings, or patt
 
 Note
 
-The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`. For older CLI versions, refer to [Code search command (`/codesearch`)](/docs/cli/commands/codesearch).
+The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`. Ask the agent directly to search your workspace instead.
 
 ## Next steps
 
@@ -141,5 +141,4 @@ Explore related documentation:
 
 *   [Projects](/docs/projects): Organize folders, settings, and conversations into projects.
 *   [Resume command (`/resume`)](/docs/cli/commands/resume): Browse, rename, delete, and import conversations in the Antigravity CLI.
-*   [Code search command (`/codesearch`)](/docs/cli/commands/codesearch): Reference for the removed `/codesearch` command in older Antigravity CLI versions.
 *   [Settings](/docs/settings): Configure the Antigravity App and the Antigravity CLI.

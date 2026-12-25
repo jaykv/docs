@@ -39,7 +39,7 @@ How the two sandboxed presets behave when an action reaches outside the sandbox:
 *   **Request Review** _(default)_: Runs commands inside the isolated [Terminal sandbox](/docs/sandbox) (workspace and temp directories, **no network access**), and asks before commands that need network or host access unless covered by a `command(...)` allow rule. Without a sandbox (_“Every command requires approval.”_), every terminal command asks.
 *   **Auto** (_“Automatically decide if commands run.”_): Runs commands in the sandbox by default and auto-evaluates commands outside it so safe, reversible ones proceed while risky or irreversible ones ask. Outside your project, it also approves safe edits in other VCS repos and non-replacing additions (new files, appends, pure insertions) on safe, non-hidden, non-system paths; overwriting non-VCS files or editing hidden/system/config paths (`.git`, `.vscode`, `hooks.json`, `mcp_config.json`) still asks.
 
-See **[Agent settings](/docs/agent-settings)** for preset details and **[Workspace trust](/docs/workspace-trust)** for repository-level MCP servers, hooks, custom agents, and plugins.
+See **[Workspace trust](/docs/workspace-trust)** for repository-level MCP servers, hooks, custom agents, and plugins.
 
 Preset availability
 
@@ -54,9 +54,9 @@ You can set a preset for all projects, override it for a single project, or swit
 
 To change the preset for all projects, open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you):
 
-![The Permission Preset list open under Global Permissions in Settings > General, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-preset-settings.png)
+![The Permission preset list open under Global Permissions in Settings > Permissions, with Request Review checked alongside Auto and Turbo](/assets/image/docs/permissions-preset-settings.png)
 
-_The checkmark marks your current global preset. Screenshot shows the menu prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
+_The checkmark marks your current global preset._
 
 ##### For a single project
 
@@ -66,9 +66,7 @@ To override the global preset for a single project, change the project’s prese
 
 You can also choose a preset from the permissions picker in the message box:
 
-![The permissions picker open above the message box, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-composer-picker.png)
-
-_Screenshot shows the picker prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
+![The permissions picker open above the message box, with Request Review checked alongside Auto and Turbo](/assets/image/docs/permissions-composer-picker.png)
 
 Picking a preset from the message box applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. The picker marks your configured default with **From settings** and switches its header to **This Conversation** while overridden. To return the conversation to your configured default, select the preset marked **From settings**.
 
@@ -118,7 +116,7 @@ Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`
 | Surface / capability | Permission checked |
 | --- | --- |
 | **Web page reading** | Checks `read_url` grants when fetching web page Markdown for research. |
-| **Browser subagent** | Checks `execute_url` and `download_url` grants, not `read_url` (every file upload asks once, even in **Turbo**). See [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/ide/allowlist-denylist). |
+| **Browser subagent** | Checks `execute_url` and `download_url` grants, not `read_url` (every file upload asks once, even in **Turbo**). See [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/browser#allowlist-and-denylist). |
 | **Terminal sandboxing** | Compiles `read_url` domains into the sandbox outbound network allowlist so commands such as `curl` or `npm` can reach authorized hosts. |
 
 ##### Cross-platform command and path matching
@@ -207,7 +205,31 @@ mcp(sql/execute_mutation)          # Prompt modifying SQL queries
 
 Note
 
-Business and enterprise accounts use the permission system described in this section.
+Business and enterprise accounts managed through **Settings > AI developer tools** in the Google Cloud console show these individual file, terminal, and sandbox controls instead of a bundled **Permission preset**.
+
+#### Terminal command auto execution
+
+This setting controls how the agent executes generated shell commands:
+
+*   **Require Review**: The agent never executes terminal commands without prompting (except those explicitly added to your Allow list).
+*   **Proceed in Sandbox**: Commands run without prompting inside the [Terminal sandbox](/docs/sandbox); commands that need to run outside it still require review.
+*   **Always Proceed**: The agent executes commands without prompting (except those explicitly added to your Deny list).
+
+#### Agent non-workspace file access
+
+This setting controls whether the agent can view and edit files outside your active project folders:
+
+*   By default, the agent can only access the folders inside your project and the application’s local app data directory `~/.gemini/antigravity/` (which contains artifacts, knowledge items, and more).
+*   Enforcing this boundary protects your sensitive local data. Enable non-workspace access with caution.
+
+#### Terminal sandbox mode
+
+This setting restricts agent terminal commands to an isolated OS-level sandbox:
+
+*   When enabled, shell commands execute inside the sandbox without access to sensitive system paths or unauthorized networks.
+*   Configure this setting globally in application preferences or override it per project. Refer to **[Terminal sandbox](/docs/sandbox)** for details.
+
+#### Permission resources and access lists
 
 Antigravity uses a robust, unified permission engine to secure your environment while enabling autonomous workflows. Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
 
@@ -262,7 +284,7 @@ Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`
 Antigravity checks `read_url` and `execute_url` in three areas:
 
 1.  **Web page reading**: When the agent fetches web page Markdown for research, it checks your `read_url` grants.
-2.  **Browser subagent**: When the browser subagent opens a page or triggers a file download, it checks your `execute_url` and `download_url` grants for that domain, not `read_url` (and every file upload requires one-time approval, even in **Turbo**). For details, refer to [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/ide/allowlist-denylist).
+2.  **Browser subagent**: When the browser subagent opens a page or triggers a file download, it checks your `execute_url` and `download_url` grants for that domain, not `read_url` (and every file upload requires one-time approval, even in **Turbo**). For details, refer to [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/browser#allowlist-and-denylist).
 3.  **Terminal sandboxing**: In sandbox mode, any domain granted under `read_url` is compiled directly into the container’s outbound network allowlist (`AllowedDomains`), permitting commands like `curl` or `npm` to connect to authorized hosts.
 
 ##### Cross-platform command and path matching

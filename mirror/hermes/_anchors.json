@@ -1553,6 +1553,12 @@
 ]
 ],
 [
+"In-turn convergence pause Copy Anchor Link",
+[
+"in-turn-convergence-pause"
+]
+],
+[
 "Prepared compaction Copy Anchor Link",
 [
 "prepared-compaction"
@@ -1613,7 +1619,7 @@
 ]
 ]
 ],
-"sha256": "2b5d57d858a81dc55b6022902480eb4a8b31ff5ed6d11e3b42746fc2f1030fb9"
+"sha256": "b599e7c378ee2aef48fbee5b9b6428fc122ec997e5fd61cb52eba5a618579eed"
 },
 "developer-guide/context-engine-plugin.md": {
 "anchors": [
@@ -3650,7 +3656,7 @@
 ]
 ]
 ],
-"sha256": "9faf50af914e311ba56e47ee2cc94afb22e617c2e7964f9d9ff1b63471a6e303"
+"sha256": "73df7f88767e61c2207729a4df06b029b8b04111466c8c0ccb21bb153756f9e8"
 },
 "developer-guide/gateway-ssh-clients.md": {
 "anchors": [
@@ -9105,6 +9111,12 @@
 ]
 ],
 [
+"ContextEngine.discard_pending_compaction_verdict Copy Anchor Link",
+[
+"context-engine-discard-pending-compaction-verdict"
+]
+],
+[
 "ContextEngine.on_session_reset Copy Anchor Link",
 [
 "context-engine-on-session-reset"
@@ -10203,7 +10215,7 @@
 ]
 ]
 ],
-"sha256": "fc7d6680c3305a056832b7bb3e87c2f146835dd46adc2ff5b45f18c11e7d9189"
+"sha256": "c8ca85b8934bbb03f65f99c21cf2b64469639e2da2398df5cd86d11b86de238e"
 },
 "developer-guide/plugins/sdk/services.md": {
 "anchors": [
@@ -12755,6 +12767,12 @@
 ]
 ],
 [
+"Feature tests Copy Anchor Link",
+[
+"feature-tests"
+]
+],
+[
 "Decision-data metrics Copy Anchor Link",
 [
 "decision-data-metrics"
@@ -12921,9 +12939,15 @@
 [
 "a11-desktop-layout-preferences"
 ]
+],
+[
+"A.12 Feature test groups Copy Anchor Link",
+[
+"a12-feature-test-groups"
+]
 ]
 ],
-"sha256": "2085374ccc81acef58f5127eeff29d72f00e44b41de59e74f799a45015f9996f"
+"sha256": "629fb97bd78d845c92bbdd01aca8027655cca536bdc5699ba4125b878f71a4f1"
 },
 "developer-guide/secret-source-plugin.md": {
 "anchors": [
@@ -15346,7 +15370,7 @@
 ]
 ]
 ],
-"sha256": "4aff1299265787a31ad450fe066d4475068cb66eb29395a2a85098d9f254485f"
+"sha256": "6d846dfb083b51ea3fc8c601888e0d7e985bd4531de7a6ba818a9b7f2e6e34e7"
 },
 "guides/agent-email-address.md": {
 "anchors": [
@@ -23385,7 +23409,7 @@
 ]
 ]
 ],
-"sha256": "3087395e9e3b30113691be8b84bdef8c2c92254bb44a148698133ee03a0df2f2"
+"sha256": "4ab94a80850c19062f78d3293fbc1712aa873ac8b6d88913946bea0b7f3a8581"
 },
 "reference/toolsets-reference.md": {
 "anchors": [
@@ -24831,7 +24855,7 @@
 ]
 ]
 ],
-"sha256": "37600b485349a08177245640f20abd20ceae0ecd91df6f6a8a1f7074e6749e5b"
+"sha256": "94a6235d60e8ff2ffb346b7f1340926a72dca9f20998e00c5702f4b048148f98"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -25369,7 +25393,7 @@
 ]
 ]
 ],
-"sha256": "66a96444022abc2d7e598fdbb4acf24e5b8108ca04658b7edd390b6518fef623"
+"sha256": "1c04a351ca8a8b134d1fefe4d2863a815121f52719bde25b672469ff08192ffc"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -26836,7 +26860,7 @@
 ]
 ]
 ],
-"sha256": "90eb046455cab15c859ae3e5fb6ab3930a18b54e89b3a193d6435ec65fcaaf20"
+"sha256": "3b1ffb5df74646fdcd5a82d46e9a13f466e852eb6a58b82384322541a29b0913"
 },
 "user-guide/features/built-in-plugins.md": {
 "anchors": [
@@ -27032,7 +27056,7 @@
 ]
 ]
 ],
-"sha256": "fcce6de3d8e1c244fad888ffb06490f143413441279cc4317aab7699bdab571a"
+"sha256": "e46a3c9a9aa0141e199f401ecf21afb21ea68bdac310ea443e827a9e4cab3b5c"
 },
 "user-guide/features/codex-app-server-runtime.md": {
 "anchors": [
@@ -27775,6 +27799,18 @@
 ]
 ],
 [
+"Repeating a task you just had done Copy Anchor Link",
+[
+"repeating-a-task-you-just-had-done"
+]
+],
+[
+"Approvals and turning it off Copy Anchor Link",
+[
+"approvals-and-turning-it-off"
+]
+],
+[
 "Admission recovery Copy Anchor Link",
 [
 "admission-recovery"
@@ -28249,7 +28285,7 @@
 ]
 ]
 ],
-"sha256": "4968bfaaaa6a7e0b576718b15495756e43e01214cf69e8a613619b6b6071408f"
+"sha256": "c96341378a8050a056ff1ddc919dca6ee95548d383b0e4fc914fe02bf3648236"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -28463,18 +28499,6 @@
 ]
 ],
 [
-"Large fan-outs Copy Anchor Link",
-[
-"large-fan-outs"
-]
-],
-[
-"Launch order and result order Copy Anchor Link",
-[
-"launch-order-and-result-order"
-]
-],
-[
 "Durable background completions Copy Anchor Link",
 [
 "durable-background-completions"
@@ -28649,7 +28673,7 @@
 ]
 ]
 ],
-"sha256": "bc3e7f892ce54dccb9c3266630bd97ef5490c0b2c7d14d6a8a34203458d77f4d"
+"sha256": "2bd228476260d4852ec932750f40483c2de093f7bd63cdecf7e8e3689c8dbb24"
 },
 "user-guide/features/deliverable-mode.md": {
 "anchors": [
@@ -31385,7 +31409,7 @@
 ]
 ]
 ],
-"sha256": "87145d0b52edf3d3710833f5d360accea797b4b833fe1c40e7ca0477e6911d26"
+"sha256": "37b14e7d24d8ea16a71a342eac7d6a8ccf133944fa399e195dfe748ab4bb73ce"
 },
 "user-guide/features/memory-providers.md": {
 "anchors": [
@@ -34025,7 +34049,7 @@
 ]
 ]
 ],
-"sha256": "dc922974fd30baffa189f62cdbd9ef5399839ad8bb3d27fedc95c9aa469b79ac"
+"sha256": "ac0528a3f6441ca7ebc28badd3d32f0e3db92818010b8024bfbe2fd07049f4db"
 },
 "user-guide/features/voice-mode.md": {
 "anchors": [
@@ -35994,7 +36018,7 @@
 ]
 ]
 ],
-"sha256": "def43c0c4fef00c8e7a1e4ef9a6e519024a3eaba2c2a5efd523a680ae6fc133e"
+"sha256": "a8aa6ee6875cff34d5623eea85eb3e5530300224e0b7df670c76231ed0d0f3f7"
 },
 "user-guide/messaging/a2a.md": {
 "anchors": [
@@ -53691,7 +53715,7 @@
 ]
 ]
 ],
-"sha256": "47fa45841dd755284f811ccb5be10c3a052fdccc0fb02e2d01fb9eb9c0dc5b83"
+"sha256": "79af733257b05dfbe768abc75be0e2f4a73600cdd4db98f50eb36582d91c5036"
 },
 "user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md": {
 "anchors": [
@@ -64189,7 +64213,7 @@
 ]
 ]
 ],
-"sha256": "c2bbf0b9f8d00d43915467949a22dabb67166670a9ce381fdbc84b59146281fe"
+"sha256": "a241a4abe964bee0e55471b092ef10cb61f20e63702e828c2309aa54f7e04087"
 },
 "user-guide/skills/optional/research/research-scrapling.md": {
 "anchors": [

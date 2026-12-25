@@ -151,7 +151,7 @@ The CLI copies the full Markdown of the answer on screen, or of the most recent 
 
 *   **[Fork conversations](/docs/fork)**: branch a conversation into a full parallel session in the current folder, a new Git worktree, or the CLI.
 *   **[Context command (`/context`)](/docs/cli/commands/context)**: visualize how your main conversation consumes the model’s context window.
-*   **[Side panel and Overview panel](/docs/side-panel)**: open side questions and other tabs next to your conversation in the Antigravity App.
+*   **[App panels and split view](/docs/side-panel)**: open side questions and other tabs next to your conversation in the Antigravity App.
 *   **[Permissions](/docs/permissions)**: control which tool calls the agent, and any side question, can make without asking.
 *   **[Slash commands overview](/docs/slash-commands)**: browse all cross-surface slash commands in Google Antigravity.
 *   **[CLI reference](/docs/cli/reference)**: view all available CLI slash commands and keyboard shortcuts.
