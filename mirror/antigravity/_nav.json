@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-25T16:38:13.020Z",
- "pages_key": "90d6d3373b1e0a5c",
+ "scraped": "2026-12-26T15:43:56.729Z",
+ "pages_key": "5154fe0bac6505ed",
  "tabs": [
   {
    "title": "Get started",
@@ -41,16 +41,12 @@
      "title": "Plans and billing",
      "children": [
       {
-       "title": "Plans",
+       "title": "Plans and AI credits",
        "href": "https://antigravity.google/docs/plans/"
       },
       {
        "title": "Pay as you go (Gemini API)",
        "href": "https://antigravity.google/docs/gemini-api/"
-      },
-      {
-       "title": "CLI AI credits",
-       "href": "https://antigravity.google/docs/cli/credits/"
       }
      ]
     },

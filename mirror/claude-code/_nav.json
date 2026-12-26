@@ -1,7 +1,7 @@
 {
  "slug": "claude-code",
  "start": "https://code.claude.com/docs/en/overview",
- "scraped": "2026-12-19T15:01:35.249Z",
+ "scraped": "2026-12-26T15:43:14.975Z",
  "pages_key": "bdfd7bb1e5cec2f7",
  "tabs": [
   {
@@ -220,6 +220,19 @@
       {
        "title": "Add custom skills",
        "href": "https://claude.com/docs/claude-tag/admins/skills-repo"
+      }
+     ]
+    },
+    {
+     "title": "Channel and bundle API",
+     "children": [
+      {
+       "title": "Manage channels with the API",
+       "href": "https://claude.com/docs/claude-tag/admins/manage-channels-api"
+      },
+      {
+       "title": "Manage bundles with the API",
+       "href": "https://claude.com/docs/claude-tag/admins/manage-bundles-api"
       }
      ]
     },

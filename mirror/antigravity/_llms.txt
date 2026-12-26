@@ -56,7 +56,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 ## Documentation
 
 ### Get started
-- [Choose your Antigravity](https://antigravity.google/docs/overview/): Compare Google Antigravity across desktop app, web, CLI, IDE extensions, and Python SDK, with reasoning controls and multi-agent workflows.
+- [Choose your Antigravity](https://antigravity.google/docs/overview/): Explore Google Antigravity across the Antigravity App, Antigravity Mobile, Antigravity Web, Antigravity CLI, IDE extensions, and Python SDK—compare surfaces, capabilities, and quickstarts.
 - [Get started](https://antigravity.google/docs/getting-started/): Install Google Antigravity on desktop, web, CLI, IDE extensions, or Python SDK, sign in, create a project, and run your first agent task.
 - [Authenticate](https://antigravity.google/docs/install/): Authenticate and manage credentials across Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions, and the Antigravity SDK.
 - [Choose a model](https://antigravity.google/docs/models/): Choose frontier Gemini and partner reasoning models, adjust thinking levels, configure Orchestrator handoffs, or add a personal Gemini API key.
@@ -72,9 +72,9 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Fork conversations](https://antigravity.google/docs/fork/): Branch a conversation at the latest response or an earlier turn in the Google Antigravity App and the Antigravity CLI to explore alternative approaches without losing your original thread.
 - [Search and command palette](https://antigravity.google/docs/search/): Search the full text of past conversations, find files, run commands, and switch projects from the command palette in the Google Antigravity App, and find past conversations and code in the Antigravity CLI.
 - [App panels and split view](https://antigravity.google/docs/side-panel/): Open artifacts, files, diffs, terminals, and web pages as tabs in the side panel of the Google Antigravity App, find everything a conversation produced in the Overview panel, and work in two conversations side by side.
-- [Remote Agents](https://antigravity.google/docs/remote-agents/): Run Google Antigravity agent sessions in an isolated, Google-managed cloud environment from the Antigravity App, Antigravity Mobile (Android and iOS), the Antigravity CLI, or any web browser.
+- [Remote Agents](https://antigravity.google/docs/remote-agents/): Cloud-hosted agents that run autonomously in an isolated, Google-managed cloud environment with no local machine required—tasks keep running with your laptop closed. Launch from web, App, Mobile, or CLI (unlike Remote Control, which steers your own computer).
 - [Deploy and host apps](https://antigravity.google/docs/apps/): Turn a prompt into a live, shareable web app with a custom .cloud.run URL, saved data, and Google Sign-In directly from Antigravity Remote Agents—with up to 10 no-cost live apps on Google Cloud Starter Tier.
-- [Remote Control](https://antigravity.google/docs/remote-control/): Connect to and drive local Antigravity desktop and CLI sessions from any desktop or mobile browser while preserving your local workspace.
+- [Remote Control](https://antigravity.google/docs/remote-control/): Steer local Antigravity App and CLI sessions running on your own powered-on computer from Antigravity Mobile or any web browser using QR code pairing, preserving your local workspace and toolchains (unlike cloud-hosted Remote Agents).
 - [Connect over SSH](https://antigravity.google/docs/ssh/): Connect the Google Antigravity App to a remote Linux machine over SSH so projects, agents, Git worktrees, and terminals run directly on the host.
 - [Settings](https://antigravity.google/docs/settings/): Configure global and project-level preferences, interface layouts, command permissions, and model settings across Antigravity surfaces.
 - [Customization discovery](https://antigravity.google/docs/customization-discovery/): Learn where Antigravity looks for rules, skills, custom agents, plugins, hooks, and MCP servers, and how to load customizations from other folders.
@@ -132,12 +132,11 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Agent View](https://antigravity.google/docs/cli/agent-view/): Monitor, search, and triage parallel CLI conversations in a split terminal workspace.
 - [Choose an execution mode](https://antigravity.google/docs/cli/modes/): Control whether Antigravity CLI pauses to ask before modifying files or executing commands during a session.
 - [Vim editor mode](https://antigravity.google/docs/cli/vim-editor-mode/): Edit prompts with modal Vim keybindings instead of the default flat text editor.
-- [CLI AI credits](https://antigravity.google/docs/cli/credits/): The Antigravity CLI integrates with your subscription to monitor and manage your AI Premium credits and usage quotas.
 - [Status line customization](https://antigravity.google/docs/cli/statusline/): Define custom scripting configurations and format dynamic JSON state payloads to customize your TUI status line.
 - [Agents command (/agents)](https://antigravity.google/docs/cli/commands/agents/): Browse, select, and switch between custom agents, or monitor active and completed background subagents directly inside an interactive TUI panel.
 - [Changelog command (/changelog)](https://antigravity.google/docs/cli/commands/changelog/): View versioned Antigravity CLI release notes and changes in an interactive terminal viewer or print them in headless mode.
 - [Context command (/context)](https://antigravity.google/docs/cli/commands/context/): Visualize your active model context window capacity, token breakdown by category, checkpoints, and loaded files in the Antigravity CLI.
-- [AI credits command (/credits)](https://antigravity.google/docs/cli/commands/credits/): View and manage your AI Premium credits interactively. The /credits command opens a dedicated panel in the TUI that displays your current AI Premium credit…
+- [AI credits command (/credits)](https://antigravity.google/docs/cli/commands/credits/): Check your remaining Google One AI credits balance and open purchase or activity links interactively inside Antigravity CLI.
 - [Diff command (/diff)](https://antigravity.google/docs/cli/commands/diff/): View and review workspace changes, commit history, and agent turn diffs interactively within the TUI.
 - [Effort command (/effort)](https://antigravity.google/docs/cli/commands/effort/): Configure the active model's reasoning effort level in the Antigravity CLI using the interactive timeline picker or direct inline arguments.
 - [Permissions command (/permissions)](https://antigravity.google/docs/cli/commands/permissions/): Manage your fine-grained agent permission rules interactively within the TUI.
@@ -214,7 +213,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Workflows to skills migration](https://antigravity.google/docs/migration/workflows-to-skills/): Learn how to migrate your legacy Antigravity workflows to modern, standard Agent skills.
 
 ### Business
-- [Business overview](https://antigravity.google/docs/business/): Deploy Google Antigravity across your team or organization using Gemini Team plans, Pay as you go with prepaid credits, Gemini Enterprise, or Google Cloud API keys.
+- [Business overview](https://antigravity.google/docs/business/): Compare Google Antigravity options for teams and enterprises—Gemini Team plans, Google Workspace pay-as-you-go, Gemini Enterprise plans, and Pay as you go (Gemini API).
 - [Google Workspace accounts](https://antigravity.google/docs/workspace/): Use Antigravity with Google Workspace @yourcompany.com accounts via pay-as-you-go prepaid credits in the Gemini Admin Console or Gemini Team plans.
 - [Gemini Team plans](https://antigravity.google/docs/teams/): Set up Gemini Team plans (Team Standard and Team Premium) for up to 200 seats in the Gemini Admin Console with no Google Cloud project required.
 - [Gemini Enterprise plans](https://antigravity.google/docs/enterprise/): Deploy Google Antigravity with Gemini Enterprise Standard, Plus, or Pay-as-you-go licenses—either in the Gemini Admin Console (no GCP setup) or in the Google Cloud console for full Cloud governance.
@@ -226,8 +225,8 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Business troubleshooting](https://antigravity.google/docs/business/troubleshooting/): Resolve sign-in issues, missing plans or licenses, prepaid credit and billing alerts, IAM errors, regional PSC TLS mismatches, and collect support diagnostic logs.
 
 ### Plans
-- [Plans](https://antigravity.google/docs/plans/): Google Antigravity is available to individual accounts under terms derived from Google's Terms of Service.
-- [Gemini API](https://antigravity.google/docs/gemini-api/): Use Google Antigravity on a $0-seat-fee token billing basis through the Gemini Platform API (Google Cloud project or Cloud API key) or a personal Gemini API key (Google AI Studio).
+- [Plans and AI credits](https://antigravity.google/docs/plans/): Compare personal Google Antigravity plans (Free, Google AI Plus, Pro, and Ultra), baseline quotas, AI credit overages across App and CLI, and usage tracking.
+- [Pay as you go (Gemini API)](https://antigravity.google/docs/gemini-api/): Pay per token with $0 seat fees using a Google AI Studio Gemini API key or a Google Cloud project.
 
 ### FAQ
 - [FAQ](https://antigravity.google/docs/faq/): Personal Google Accounts (such as @gmail.com addresses) can use Google Antigravity on any individual plan, including the free tier (business plans such as…

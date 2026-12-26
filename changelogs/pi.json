@@ -6,8 +6,16 @@
   "url": "https://github.com/earendil-works/pi/blob/HEAD/packages/coding-agent/CHANGELOG.md",
   "label": "packages/coding-agent/CHANGELOG.md in earendil-works/pi"
  },
- "cache": "b4e3aa901eaa274b69bb87f3300a1bf64e6a71b7:ae8671e9",
+ "cache": "8af3093bee633776a233e26de5fb3bfd3311e3e6:ae8671e9",
  "versions": [
+  {
+   "version": "1.12.0",
+   "date": "2026-12-25",
+   "title": null,
+   "group": null,
+   "url": "https://github.com/earendil-works/pi/blob/HEAD/packages/coding-agent/CHANGELOG.md",
+   "md": "### Changed\n\n- Changed the Radius MCP install description\n- Changed the Google AI Ultra plan's expired sign-in and sign-in errors to say \"Please sign in again\" instead of \"Run /login to sign in again\"\n\n### Fixed\n\n- Fixed a moderate ReDoS in version range parsing by updating `semver` to 7.8.6 ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6))\n- Fixed the `bash` tool's timeout message for a shell that had already exited counting the shell's run time from after the setup that follows `spawn()` instead of from when `spawn()` returned, so slow setup made a shell that ran `sleep 0.2` report \"exited with code 3 after 0 seconds\" ([#11613](https://github.com/earendil-works/pi/issues/11613))"
+  },
   {
    "version": "1.11.0",
    "date": "2026-12-21",
@@ -2417,5 +2425,5 @@
    "md": "Initial public release.\n\n### Added\n\n- Interactive TUI with streaming responses\n- Conversation session management with `--continue`, `--resume`, and `--session` flags\n- Multi-line input support (Shift+Enter or Option+Enter for new lines)\n- Tool execution: `read`, `write`, `edit`, `bash`, `glob`, `grep`, `think`\n- Thinking mode support for Claude with visual indicator and `/thinking` selector\n- File path autocompletion with `@` prefix\n- Slash command autocompletion\n- `/export` command for HTML session export\n- `/model` command for runtime model switching\n- `/session` command for session statistics\n- Model provider support: Anthropic (Claude), OpenAI, Google (Gemini)\n- Git branch display in footer\n- Message queueing during streaming responses\n- OAuth integration for Gmail and Google Calendar access\n- HTML export with syntax highlighting and collapsible sections"
   }
  ],
- "updated": "2026-12-22T16:49:09Z"
+ "updated": "2026-12-26T15:44:17Z"
 }

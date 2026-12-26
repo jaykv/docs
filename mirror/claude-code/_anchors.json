@@ -10873,6 +10873,18 @@
 ]
 ],
 [
+"Let Claude read another project",
+[
+"read-another-project"
+]
+],
+[
+"Turn Claude\u2019s access to a project on or off",
+[
+"turn-claude\u2019s-access-to-a-project-on-or-off"
+]
+],
+[
 "Give a project standing context",
 [
 "give-a-project-standing-context"
@@ -11065,7 +11077,7 @@
 ]
 ]
 ],
-"sha256": "46b0384eeda04b8246cdb80bc5d3dcca7780d321ef1ac785d138080f8c4ded96"
+"sha256": "b86789a3d1810f414e07f013cdad792ef353dba446226e09117c6ddd3ef239b3"
 },
 "claude-security.md": {
 "anchors": [
@@ -14482,6 +14494,12 @@
 ]
 ],
 [
+"Where MCP servers start in a worktree session",
+[
+"where-mcp-servers-start-in-a-worktree-session"
+]
+],
+[
 "Add or remove folders in a session",
 [
 "add-folders-to-a-session"
@@ -14975,7 +14993,7 @@
 ]
 ]
 ],
-"sha256": "b851be465661cedd79547df13af60e03a32a8746cf13ca15f26d13183486d0cf"
+"sha256": "f0df1f0949e307eaf51aea640ceada23b95a2b5ccb860e6fdb620d0db458644a"
 },
 "devcontainer.md": {
 "anchors": [
@@ -22305,7 +22323,7 @@
 ]
 ]
 ],
-"sha256": "3eee72342c72a53186a73622ba43e1949c7ba0e9fbdd7ced614445e1455100ba"
+"sha256": "12bab2256bbc713e223d36f5c12f16b114c9dbfee8ad567fc2ea84411ffd1cf5"
 },
 "managed-settings.md": {
 "anchors": [
@@ -22454,7 +22472,7 @@
 ]
 ]
 ],
-"sha256": "0f5071a2583c52044306e9afd567340e4d9642396fe08106455844e01fd386db"
+"sha256": "4e1e48c6dc4d241f7b54c10c29d2862f569c3eb7638ab3b5fe0cdf1c6e5733ec"
 },
 "mcp-quickstart.md": {
 "anchors": [
@@ -23351,7 +23369,7 @@
 ]
 ]
 ],
-"sha256": "b751131fc9e1525de33a9a43650be09287921fac8bdfd8e2822cc798e30fc758"
+"sha256": "e869d13dce63974445ddff3eefee2d209be0fddb4ee67c5751669cd93d633af9"
 },
 "memory.md": {
 "anchors": [
@@ -25509,6 +25527,12 @@
 ]
 ],
 [
+"Limit file access through MCP servers",
+[
+"limit-file-access-through-mcp-servers"
+]
+],
+[
 "Write(path) , Glob(path) , and Grep(path) rules don\u2019t match",
 [
 "path-rules-that-never-match"
@@ -25678,7 +25702,7 @@
 ]
 ]
 ],
-"sha256": "7a09d826de9e800e314912667c608cf29618318142df09a105090c8c94d394f4"
+"sha256": "afe72b0b3de31b4a1c280de81ca751928a5b71040539f891e12b99fd29ce5c3c"
 },
 "platforms.md": {
 "anchors": [
@@ -27600,7 +27624,7 @@
 ]
 ]
 ],
-"sha256": "fd26613050d2061aea0e946169e2c718e39173e48589a41803dd104fc6f54095"
+"sha256": "cb768bc08710a36d717b9a207f484661e00c21b07a74523f8e82b39ceddda8d1"
 },
 "plugins/manifest-reference.md": {
 "anchors": [
@@ -35243,7 +35267,7 @@
 ]
 ]
 ],
-"sha256": "179cc586df8e085af4ae87e80bf71f5c1b942d70edace78b3ef2a9fc6213e254"
+"sha256": "f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d"
 },
 "sessions.md": {
 "anchors": [
@@ -41537,6 +41561,12 @@
 ]
 ],
 [
+"Worktree sessions from the desktop app",
+[
+"worktree-sessions-from-the-desktop-app"
+]
+],
+[
 "Manage worktrees manually",
 [
 "manage-worktrees-manually"
@@ -41615,7 +41645,7 @@
 ]
 ]
 ],
-"sha256": "3bef217d7ea8afea89b620e9a1596145e6e65c1dc355fe113db0b6e5b653e1d3"
+"sha256": "0282e01c119ea80e78dcf582d0bff8f3be387e587dc0e72d1b577588986d43bc"
 },
 "zero-data-retention.md": {
 "anchors": [
