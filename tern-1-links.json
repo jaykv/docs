@@ -1,0 +1,418 @@
+[
+  {
+    "href": "https://docs.stencil.so/tern/index.html",
+    "text": "Overview"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/",
+    "text": "Tern Plugin SDK"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/index.html",
+    "text": "Using Tern"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/getting-started.html",
+    "text": "Getting Started"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/tabs-panes-sessions.html",
+    "text": "Tabs, Panes and Sessions"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/terminal.html",
+    "text": "The Terminal"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/files.html",
+    "text": "Files and the Editor"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/git.html",
+    "text": "Git"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/agents.html",
+    "text": "Agents and Carly"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/blocks.html",
+    "text": "Browser and Other Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/remote.html",
+    "text": "Remote Hosts and Phones"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/settings.html",
+    "text": "Settings and Shortcuts"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guide/troubleshooting.html",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/architecture.html",
+    "text": "Architecture"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/packages.html",
+    "text": "Packages and Manifests"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/lifecycle.html",
+    "text": "Lifecycle and Reload"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/runtime.html",
+    "text": "Runtime, Budgets, and JIT"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/security.html",
+    "text": "Trust and Security"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/concepts/support-matrix.html",
+    "text": "Support Matrix"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/getting-started.html",
+    "text": "Getting Started"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/design.html",
+    "text": "Designing Views"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/lenses.html",
+    "text": "Command Lenses"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/blocks.html",
+    "text": "Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/views.html",
+    "text": "Building Views"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/hooks.html",
+    "text": "Host Hooks and the Spawn Filter"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/commands.html",
+    "text": "Commands, Keys, and Overrides"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/carly.html",
+    "text": "Extending Carly"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/routing.html",
+    "text": "Routing Opens and Links"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/chrome.html",
+    "text": "Chrome and Styling"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/themes.html",
+    "text": "Custom Themes"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/syntaxes.html",
+    "text": "Custom Syntax Highlighting"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/layout.html",
+    "text": "Layout and Workspaces"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/io.html",
+    "text": "Files, Processes, and Storage"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/debugging.html",
+    "text": "Debugging"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/shell.html",
+    "text": "Shell Integration"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/tmux.html",
+    "text": "tmux in Tern"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/mobile.html",
+    "text": "Tern on iPhone, iPad and Android"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/guides/distribution.html",
+    "text": "Distribution"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/index.html",
+    "text": "Elements"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/layout.html",
+    "text": "Layout"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/text.html",
+    "text": "Text and Code"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/data.html",
+    "text": "Data"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/lists.html",
+    "text": "Lists, Menus and Navigation"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/motion.html",
+    "text": "Progress and Motion"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/input.html",
+    "text": "Inputs and Buttons"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/chrome.html",
+    "text": "Bars, Toasts and Overlays"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/work.html",
+    "text": "Agent, Chat and Task Kinds"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/elements/el.html",
+    "text": "HTML Elements"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/styles/index.html",
+    "text": "Styling Views"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/styles/variables.html",
+    "text": "CSS Variables"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/styles/css.html",
+    "text": "Supported CSS"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/index.html",
+    "text": "Surface Protocol"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/transport.html",
+    "text": "Transport"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/handshake.html",
+    "text": "Handshake"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/surfaces.html",
+    "text": "Surfaces"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/documents.html",
+    "text": "Documents and Frames"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/input.html",
+    "text": "Input and Events"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/theme.html",
+    "text": "Stylesheets and Icons"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/operations.html",
+    "text": "Flow Control, Persistence and Security"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/protocol/sdks.html",
+    "text": "SDKs"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/index.html",
+    "text": "Example Plugins"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/terraform.html",
+    "text": "Terraform Plans"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/review-queue.html",
+    "text": "Review Queue"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/jsonx.html",
+    "text": "JSON Explorer"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/longrun.html",
+    "text": "Long-Running Commands"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/dirvars.html",
+    "text": "Directory Variables"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/examples/workspaces.html",
+    "text": "Project Workspaces"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/index.html",
+    "text": "Scripts"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/harness.html",
+    "text": "Harness Commands"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/control.html",
+    "text": "Control Commands"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/terminal.html",
+    "text": "Terminal and Panes"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/navigation.html",
+    "text": "Tabs and Navigation"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/sessions.html",
+    "text": "Sessions and Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/remote.html",
+    "text": "Remote Hosts"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/prefs.html",
+    "text": "Preferences"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/browser.html",
+    "text": "Browser Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/pip.html",
+    "text": "Pictures in Picture"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/files.html",
+    "text": "Files Pane"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/file.html",
+    "text": "File Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/procs.html",
+    "text": "Task Manager"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/screen.html",
+    "text": "Screen Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/git.html",
+    "text": "Git Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/sqlite.html",
+    "text": "SQLite Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/notebook.html",
+    "text": "Notebook Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/board.html",
+    "text": "Board Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/canvas.html",
+    "text": "Canvas Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/workplane.html",
+    "text": "Workplanes"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/profile.html",
+    "text": "Profile Blocks"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/status.html",
+    "text": "Account, Updates and Kickoff"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/scripts/carly.html",
+    "text": "Carly"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/api.html",
+    "text": "API Reference"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/api-shared.html",
+    "text": "Shared API"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/api-host.html",
+    "text": "Host API"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/api-window.html",
+    "text": "Window API"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/ui.html",
+    "text": "UI Builders"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/manifest.html",
+    "text": "Manifest Reference"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/events.html",
+    "text": "Events"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/actions.html",
+    "text": "Built-in Actions"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/cli.html",
+    "text": "Command Line"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/limits.html",
+    "text": "Limits"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/errors.html",
+    "text": "Errors"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/reference/glossary.html",
+    "text": "Glossary"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/index.md",
+    "text": ".md"
+  },
+  {
+    "href": "https://docs.stencil.so/tern/print.html",
+    "text": ""
+  }
+]

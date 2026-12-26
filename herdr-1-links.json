@@ -1,0 +1,58 @@
+[
+  {
+    "href": "https://herdr.dev/tui/docs/",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://herdr.dev/",
+    "text": "herdr tui"
+  },
+  {
+    "href": "https://herdr.dev/tui/plugins/",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://herdr.dev/blog/",
+    "text": "Blog"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/install/",
+    "text": "Install Herdr"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/quick-start/",
+    "text": "Quick start"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/concepts/",
+    "text": "Concepts →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/configuration/",
+    "text": "Keybindings →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/agents/",
+    "text": "Understand agents →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/connecting-machines/",
+    "text": "Connect your machines →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/session-state/",
+    "text": "Compare state paths →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/socket-api/",
+    "text": "Read the API guide →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/plugins/",
+    "text": "Write a plugin →"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/marketplace/",
+    "text": "Publish a plugin →"
+  }
+]

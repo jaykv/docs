@@ -1,0 +1,190 @@
+[
+  {
+    "href": "https://docs.earendil.com/pi/latest/cli",
+    "text": "Skip to documentation content"
+  },
+  {
+    "href": "https://docs.earendil.com/",
+    "text": "Docs"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest",
+    "text": "Pi"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/how-pi-works",
+    "text": "How Pi Works"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/usage",
+    "text": "Use Pi in the terminal"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/models",
+    "text": "Choose a Model"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/sessions",
+    "text": "Sessions and Context"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/security",
+    "text": "Run Pi safely"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/containerization",
+    "text": "Run Pi in an isolated environment"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/llama-cpp",
+    "text": "Local Models with llama.cpp"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/nvidia-rtx-llama-cpp",
+    "text": "Run Pi with NVIDIA RTX and llama.cpp"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/terminal-setup",
+    "text": "Configure your terminal"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/shell-aliases",
+    "text": "Configure shell commands"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/tmux",
+    "text": "Run Pi in tmux"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/windows",
+    "text": "Run Pi on Windows"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/termux",
+    "text": "Run Pi on Android with Termux"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/configuration",
+    "text": "Configuration"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/prompt-templates",
+    "text": "Prompt Templates"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/themes",
+    "text": "Customize Pi with themes"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/packages",
+    "text": "Pi Packages"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/mcp",
+    "text": "MCP Servers"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/extensions",
+    "text": "Extensions"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/custom-provider",
+    "text": "Custom Providers"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/virtual-models",
+    "text": "Virtual Models"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/tui",
+    "text": "Terminal UI"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/cli-integration",
+    "text": "CLI Integration"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/sdk",
+    "text": "SDK"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/codemode",
+    "text": "Codemode"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/slash-commands",
+    "text": "Slash commands"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/settings",
+    "text": "Settings Reference"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/models-configuration",
+    "text": "Models Configuration"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/environment-variables",
+    "text": "Environment Variables"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/keybindings",
+    "text": "Keybindings Reference"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/providers",
+    "text": "Providers"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/subscriptions",
+    "text": "Subscriptions"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/session-format",
+    "text": "Session File Format"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/compaction",
+    "text": "Compaction Reference"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/json",
+    "text": "JSON Event Stream"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/rpc",
+    "text": "RPC Mode"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/rpc-commands",
+    "text": "RPC Commands"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/rpc-extension-ui",
+    "text": "RPC Extension UI"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/message-types",
+    "text": "Message Types"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/ai",
+    "text": "Pi AI"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/durable",
+    "text": "Pi Durable"
+  },
+  {
+    "href": "https://docs.earendil.com/pi/latest/roam",
+    "text": "Pi Roam"
+  }
+]

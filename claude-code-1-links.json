@@ -1,0 +1,218 @@
+[
+  {
+    "href": "https://code.claude.com/docs/llms.txt",
+    "text": "/docs/llms.txt"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/overview",
+    "text": "Skip to main content"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/legal-and-compliance",
+    "text": "Resources"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/changelog",
+    "text": "Changelog"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/how-claude-code-works",
+    "text": "How Claude Code works"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/features-overview",
+    "text": "Extend Claude Code"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/claude-directory",
+    "text": "Explore the .claude directory"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/context-window",
+    "text": "Explore the context window"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/prompt-caching",
+    "text": "Prompt caching"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/memory",
+    "text": "Store instructions and memories"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/sessions",
+    "text": "Manage sessions"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/common-workflows",
+    "text": "Common workflows"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/prompt-library",
+    "text": "Prompt library"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/best-practices",
+    "text": "Best practices"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/platforms",
+    "text": "Overview"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/remote-control",
+    "text": "Remote Control"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/claude-projects",
+    "text": "Projects"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/mobile",
+    "text": "Mobile"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/chrome",
+    "text": "Chrome extension"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/computer-use",
+    "text": "Computer use"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/jetbrains",
+    "text": "JetBrains IDEs"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/claude-ship",
+    "text": "Claude Ship"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/github-enterprise-server",
+    "text": "GitHub Enterprise Server"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/third-party-integrations",
+    "text": "third-party providers"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/terminal-guide",
+    "text": "terminal guide"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/troubleshoot-install",
+    "text": "Fix your PATH"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/setup",
+    "text": "apt, dnf, or apk"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/vs-code",
+    "text": "Get started with VS Code →"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/desktop-linux",
+    "text": "Linux install instructions"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/desktop-quickstart",
+    "text": "Learn more about the desktop app →"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/web-quickstart",
+    "text": "Get started →"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/github-actions",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/gitlab-ci-cd",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/mcp",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/mcp-quickstart",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/skills",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/hooks",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/sub-agents",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-view",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/agent-sdk/overview",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/cli-reference",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/routines",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/scheduled-tasks",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/desktop",
+    "text": ""
+  },
+  {
+    "href": "https://code.claude.com/docs/en/glossary",
+    "text": "surface"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/channels",
+    "text": "Channels"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/code-review",
+    "text": "GitHub Code Review"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/workflows",
+    "text": "dynamic workflows"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/settings",
+    "text": "Settings"
+  },
+  {
+    "href": "https://code.claude.com/docs/en/troubleshooting",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://code.claude.com/",
+    "text": "code.claude.com"
+  }
+]
