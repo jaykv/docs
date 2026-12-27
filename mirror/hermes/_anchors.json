@@ -1619,7 +1619,7 @@
 ]
 ]
 ],
-"sha256": "43eb284bda8d90c1340637537f475412cda29a84a195556bfff705696ef43ace"
+"sha256": "30b19302c3ea9530a766f19f19fb1240c757cb6b863e89c5fb9ee9c2986d800f"
 },
 "developer-guide/context-engine-plugin.md": {
 "anchors": [
@@ -1744,7 +1744,7 @@
 ]
 ]
 ],
-"sha256": "f750cb38c35c355314a0c49df1689661121e78a20347647f5553e742c8feeddf"
+"sha256": "c1827be47fc1db12162038507ce4704c543fc730f1a9498796a1f2c59a33c7ad"
 },
 "developer-guide/contributing.md": {
 "anchors": [
@@ -2958,7 +2958,7 @@
 ]
 ]
 ],
-"sha256": "9190b5b2fd15719416af802af249a50934b2ed12d58daaf255f592a28a2e63aa"
+"sha256": "7506a2d0fc8f5adc81b9d072551392ee64fd8064b69c948391dab51a7611cab2"
 },
 "developer-guide/gateway-internals.md": {
 "anchors": [
@@ -3221,7 +3221,7 @@
 ]
 ]
 ],
-"sha256": "a4aeaa64fa928e89fdfeadc2f424dde75727f5018f3fe82de112483b1aeaf94a"
+"sha256": "7168c1105b6ddac73345ac96b05918e7dfc85d37f8162078d3b97d6417be2c9b"
 },
 "developer-guide/gateway-local-sessions.md": {
 "anchors": [
@@ -4023,74 +4023,62 @@
 ]
 ]
 ],
-"sha256": "64ca42af601437eaa563fe8268a1d512fc17903144428d53ad35102971863c9b"
+"sha256": "88c37d430784ee75cc645536c24cbe491869d86cc0a286ba214d308cbc7cc086"
 },
 "developer-guide/micro-compaction.md": {
 "anchors": [
 [
-"Micro-compaction Copy Anchor Link",
+"Context Compression and Caching Copy Anchor Link",
 [
-"micro-compaction"
+"context-compression-and-caching"
 ]
 ],
 [
-"What it does Copy Anchor Link",
+"Bedrock context window cache Copy Anchor Link",
 [
-"what-it-does"
+"bedrock-context-window-cache"
 ]
 ],
 [
-"Your messages are never compacted Copy Anchor Link",
+"Pluggable Context Engine Copy Anchor Link",
 [
-"your-messages-are-never-compacted"
+"pluggable-context-engine"
 ]
 ],
 [
-"What it never touches Copy Anchor Link",
+"Dual Compression System Copy Anchor Link",
 [
-"what-it-never-touches"
+"dual-compression-system"
 ]
 ],
 [
-"How it works Copy Anchor Link",
+"1. Gateway Session Hygiene (85% threshold) Copy Anchor Link",
 [
-"how-it-works"
+"1-gateway-session-hygiene-85-threshold"
 ]
 ],
 [
-"The cursor Copy Anchor Link",
+"2. Agent ContextCompressor (50% threshold, configurable) Copy Anchor Link",
 [
-"the-cursor"
+"2-agent-contextcompressor-50-threshold-configurable"
 ]
 ],
 [
-"The rolling summary Copy Anchor Link",
+"Token accounting: provider anchors and explicit heuristic fallbacks Copy Anchor Link",
 [
-"the-rolling-summary"
+"token-accounting-provider-anchors-and-explicit-heuristic-fallbacks"
 ]
 ],
 [
-"Defrag Copy Anchor Link",
+"Failure cooldown and provider-proven overflow Copy Anchor Link",
 [
-"defrag"
+"failure-cooldown-and-provider-proven-overflow"
 ]
 ],
 [
-"Staying in step with the session database Copy Anchor Link",
+"Attempt telemetry Copy Anchor Link",
 [
-"staying-in-step-with-the-session-database"
-]
-],
-[
-"When the summarizer fails Copy Anchor Link",
-[
-"when-the-summarizer-fails"
-]
-],
-[
-"Interaction with batch compaction Copy Anchor Link",
-[
-"interaction-with-batch-compaction"
+"attempt-telemetry"
 ]
 ],
 [
@@ -4100,43 +4088,175 @@
 ]
 ],
 [
-"Prompt caching \u2014 the cost you are opting into Copy Anchor Link",
+"Parameter Details Copy Anchor Link",
 [
-"prompt-caching--the-cost-you-are-opting-into"
+"parameter-details"
 ]
 ],
 [
-"Choosing a compression model Copy Anchor Link",
+"In-place compaction (single stable session id) Copy Anchor Link",
 [
-"choosing-a-compression-model"
+"in-place-compaction-single-stable-session-id"
 ]
 ],
 [
-"Measuring it Copy Anchor Link",
+"Auxiliary feasibility and tail retention Copy Anchor Link",
 [
-"measuring-it"
+"auxiliary-feasibility-and-tail-retention"
 ]
 ],
 [
-"What it looks like when it is working Copy Anchor Link",
+"Per-model threshold overrides Copy Anchor Link",
 [
-"what-it-looks-like-when-it-is-working"
+"per-model-threshold-overrides"
 ]
 ],
 [
-"Reading the numbers honestly Copy Anchor Link",
+"Codex gpt-5.x / Astra threshold autoraise Copy Anchor Link",
 [
-"reading-the-numbers-honestly"
+"codex-gpt-5x--astra-threshold-autoraise"
 ]
 ],
 [
-"Failure behaviour Copy Anchor Link",
+"Codex large-context -900k picker variants (opt-in) Copy Anchor Link",
 [
-"failure-behaviour"
+"codex-large-context--900k-picker-variants-opt-in"
+]
+],
+[
+"Codex app-server thread compaction Copy Anchor Link",
+[
+"codex-app-server-thread-compaction"
+]
+],
+[
+"Native Responses compaction Copy Anchor Link",
+[
+"native-responses-compaction"
+]
+],
+[
+"Computed Values (for a 200K context model at defaults) Copy Anchor Link",
+[
+"computed-values-for-a-200k-context-model-at-defaults"
+]
+],
+[
+"Compression Algorithm Copy Anchor Link",
+[
+"compression-algorithm"
+]
+],
+[
+"Phase 1: Prune Old Tool Results (cheap, no LLM call) Copy Anchor Link",
+[
+"phase-1-prune-old-tool-results-cheap-no-llm-call"
+]
+],
+[
+"Loaded skills across a compaction Copy Anchor Link",
+[
+"loaded-skills-across-a-compaction"
+]
+],
+[
+"Phase 2: Determine Boundaries Copy Anchor Link",
+[
+"phase-2-determine-boundaries"
+]
+],
+[
+"Phase 3: Generate Structured Summary Copy Anchor Link",
+[
+"phase-3-generate-structured-summary"
+]
+],
+[
+"Phase 4: Assemble Compressed Messages Copy Anchor Link",
+[
+"phase-4-assemble-compressed-messages"
+]
+],
+[
+"Iterative Re-compression Copy Anchor Link",
+[
+"iterative-re-compression"
+]
+],
+[
+"Rapid-refill pause Copy Anchor Link",
+[
+"rapid-refill-pause"
+]
+],
+[
+"In-turn convergence pause Copy Anchor Link",
+[
+"in-turn-convergence-pause"
+]
+],
+[
+"Prepared compaction Copy Anchor Link",
+[
+"prepared-compaction"
+]
+],
+[
+"Before/After Example Copy Anchor Link",
+[
+"beforeafter-example"
+]
+],
+[
+"Before Compression (45 messages, ~95K tokens) Copy Anchor Link",
+[
+"before-compression-45-messages-95k-tokens"
+]
+],
+[
+"After Compression (25 messages, ~45K tokens) Copy Anchor Link",
+[
+"after-compression-25-messages-45k-tokens"
+]
+],
+[
+"Prompt Caching (Anthropic) Copy Anchor Link",
+[
+"prompt-caching-anthropic"
+]
+],
+[
+"Strategy: system_and_3 Copy Anchor Link",
+[
+"strategy-system_and_3"
+]
+],
+[
+"How It Works Copy Anchor Link",
+[
+"how-it-works"
+]
+],
+[
+"Cache-Aware Design Patterns Copy Anchor Link",
+[
+"cache-aware-design-patterns"
+]
+],
+[
+"Enabling Prompt Caching Copy Anchor Link",
+[
+"enabling-prompt-caching"
+]
+],
+[
+"Context Pressure Warnings Copy Anchor Link",
+[
+"context-pressure-warnings"
 ]
 ]
 ],
-"sha256": "0e7299e2780c1bb4474a46e45960e9377282850a0b77116da87d0bce6578bcba"
+"sha256": "0fafe4fd6e12cd5f86bc28b189e7f2655e0f9d7a6e95db09bb87c1949663f737"
 },
 "developer-guide/middleware.md": {
 "anchors": [
@@ -5438,7 +5558,7 @@
 ]
 ]
 ],
-"sha256": "00639fdc33512919ba98f8f967b2c651baa7e80bb10aee11d0afa0f452e03812"
+"sha256": "e02b4699de0a424eb9f95051c4c376d2d8c342827269e16b0dd62e659a1929c1"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -9117,6 +9237,18 @@
 ]
 ],
 [
+"ContextEngine.compaction_session Copy Anchor Link",
+[
+"context-engine-compaction-session"
+]
+],
+[
+"ContextEngine.reset_compaction_session Copy Anchor Link",
+[
+"context-engine-reset-compaction-session"
+]
+],
+[
 "ContextEngine.discard_pending_compaction_verdict Copy Anchor Link",
 [
 "context-engine-discard-pending-compaction-verdict"
@@ -10221,7 +10353,7 @@
 ]
 ]
 ],
-"sha256": "c8ca85b8934bbb03f65f99c21cf2b64469639e2da2398df5cd86d11b86de238e"
+"sha256": "9963408b32eb84a69c83d4fa2f74420c5e98fafffecb5eb22a650758a23f871d"
 },
 "developer-guide/plugins/sdk/services.md": {
 "anchors": [
@@ -12333,6 +12465,12 @@
 ]
 ],
 [
+"Replaying streamed text after a reconnect Copy Anchor Link",
+[
+"replaying-streamed-text-after-a-reconnect"
+]
+],
+[
 "Pi-style RPC mapping Copy Anchor Link",
 [
 "pi-style-rpc-mapping"
@@ -12375,7 +12513,7 @@
 ]
 ]
 ],
-"sha256": "96ec0f0f25bc24bcacd6c2289d857e9a45a938cf7945179c81f7d19f72232ad8"
+"sha256": "b9a48ffd592911532e3db13ca1075fd50540d12ba0d0dd24ff8e02f20c8899f4"
 },
 "developer-guide/prompt-assembly.md": {
 "anchors": [
@@ -12953,7 +13091,7 @@
 ]
 ]
 ],
-"sha256": "629fb97bd78d845c92bbdd01aca8027655cca536bdc5699ba4125b878f71a4f1"
+"sha256": "f0d2a85430151bd0eb9e040cc3e385df856ebb515bb28461127f81f6d2b1dbc3"
 },
 "developer-guide/secret-source-plugin.md": {
 "anchors": [
@@ -13239,7 +13377,7 @@
 ]
 ]
 ],
-"sha256": "163271e8d4f7160ba1239a3c0aaf1a663d6c1adccfcf3ebf17d1dbc5d2e89cdc"
+"sha256": "f9df162f351f138beecb0b8979eef9027c3473fbe8c26a3f9c8b6ddbf640f9ab"
 },
 "developer-guide/shared-bundle-builds.md": {
 "anchors": [
@@ -13523,7 +13661,7 @@
 ]
 ]
 ],
-"sha256": "653d74ddf7b87e2f84fccb4fc93674a354b7eeabf0e9b62051e2699c233cffe0"
+"sha256": "6eb679b4144be16d3a6c5929742ed8f07c4c846b2c543e245d74e0b14473f5f8"
 },
 "developer-guide/state-db-recovery.md": {
 "anchors": [
@@ -15376,7 +15514,7 @@
 ]
 ]
 ],
-"sha256": "6d846dfb083b51ea3fc8c601888e0d7e985bd4531de7a6ba818a9b7f2e6e34e7"
+"sha256": "f6ac4d9eb2ecf1a44c21f41a19630887c0a08df580d7ab8392647f98d78f4237"
 },
 "guides/agent-email-address.md": {
 "anchors": [
@@ -18941,7 +19079,7 @@
 ]
 ]
 ],
-"sha256": "ca1d73e4786b2eaa36c35b71c24b12977a10792827bd237d1cfa3b20eb2eac57"
+"sha256": "8889b4ba35e3ac9e675cec284fe7cfb6347fbf01d87f4ba522d232ebc3fd9740"
 },
 "guides/use-mcp-with-hermes.md": {
 "anchors": [
@@ -24855,7 +24993,7 @@
 ]
 ]
 ],
-"sha256": "e99dde97ff475c57f9517b00bcbf3507b1de0215551be2975d08188f0a9f5a47"
+"sha256": "e542ead3db0f36f815bec1961ce10c218176b64fab95c7cc8687a56cda1ca9b2"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -25393,7 +25531,7 @@
 ]
 ]
 ],
-"sha256": "26817a5895cda105529d95066e5e677efad10e78758d4b77b0430aa3a82b78bb"
+"sha256": "fe16ba4850293886ca47ba6f5b0887895fe48b206f509590e00b7311a6eca31d"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -28772,6 +28910,12 @@
 ]
 ],
 [
+"Other machines over SSH Copy Anchor Link",
+[
+"other-machines-over-ssh"
+]
+],
+[
 "The shell on your computer Copy Anchor Link",
 [
 "the-shell-on-your-computer"
@@ -28802,7 +28946,7 @@
 ]
 ]
 ],
-"sha256": "b179aa7eb14817f0593825fa968b20b210c701b017fbe37e3a1566bc631317df"
+"sha256": "1c9c160c0502a4db919a83c5222e1427bda1a3d04fefadc7f8f0dd4f22e2ae23"
 },
 "user-guide/features/extending-the-dashboard.md": {
 "anchors": [
@@ -30044,7 +30188,7 @@
 ]
 ]
 ],
-"sha256": "df03e92788291d4fd5f39f8a68504117afb0d6b71e8bfd88432d5e91da3c5aa0"
+"sha256": "a448c72277cd3714f4c1f82a39e06fe1e4f68f2381b952f58d81fe6f5459bfc3"
 },
 "user-guide/features/image-generation.md": {
 "anchors": [

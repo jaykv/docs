@@ -63,7 +63,7 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/login` | control | HermesCLI.\_handle\_login\_command | slash.exec | unavailable: settings | slash.exec |  |
 | `/loop` | control | HermesCLI.\_handle\_loop\_command | slash.exec | slash.exec | slash.exec |  |
 | `/mcp` | refused | HermesCLI.\_cmd\_mcp | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
-| `/memory` | read (bare / `pending`) | HermesCLI.\_handle\_memory\_command | slash.exec | slash.exec | slash.exec |  |
+| `/memory` | read (bare / `pending`) | HermesCLI.\_handle\_memory\_command | slash.exec | action: memory | slash.exec |  |
 | `/moa` | control | HermesCLI.\_cmd\_moa | slash.exec | slash.exec | slash.exec |  |
 | `/model` | refused | HermesCLI.\_handle\_model\_switch | canonical route | picker: model | session.mutate model |  |
 | `/mute` | refused | messaging-only: unknown command | slash.exec: refused | unavailable: messaging | slash.exec: refused | messaging-only |

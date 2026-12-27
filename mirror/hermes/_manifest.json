@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://hermes-agent.nousresearch.com/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-26T15:42:37+00:00",
-  "content_hash": "c25ffe9c95c975df0a399934e150970238555f80009a50ce563ada44a29a3eaf",
+  "updated": "2026-12-27T16:11:30+00:00",
+  "content_hash": "bff18bb1b57c2c1504ebea152db9993a298f24eb1849c51c4c05986e49bc3ad3",
   "pages": 464,
   "failed": [],
   "files": [
@@ -54,7 +54,7 @@
       "source": "https://hermesagent.com/docs/getting-started/updating",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "6d846dfb083b51ea3fc8c601888e0d7e985bd4531de7a6ba818a9b7f2e6e34e7"
+      "sha256": "f6ac4d9eb2ecf1a44c21f41a19630887c0a08df580d7ab8392647f98d78f4237"
     },
     {
       "path": "getting-started/nix-setup.md",
@@ -160,7 +160,7 @@
       "source": "https://hermesagent.com/docs/user-guide/configuration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "e99dde97ff475c57f9517b00bcbf3507b1de0215551be2975d08188f0a9f5a47"
+      "sha256": "e542ead3db0f36f815bec1961ce10c218176b64fab95c7cc8687a56cda1ca9b2"
     },
     {
       "path": "user-guide/configuring-models.md",
@@ -280,7 +280,7 @@
       "source": "https://hermesagent.com/docs/user-guide/desktop",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "26817a5895cda105529d95066e5e677efad10e78758d4b77b0430aa3a82b78bb"
+      "sha256": "fe16ba4850293886ca47ba6f5b0887895fe48b206f509590e00b7311a6eca31d"
     },
     {
       "path": "user-guide/egress.md",
@@ -747,7 +747,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/execution-on-this-computer",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "b179aa7eb14817f0593825fa968b20b210c701b017fbe37e3a1566bc631317df"
+      "sha256": "1c9c160c0502a4db919a83c5222e1427bda1a3d04fefadc7f8f0dd4f22e2ae23"
     },
     {
       "path": "user-guide/features/extending-the-dashboard.md",
@@ -1071,7 +1071,7 @@
       "source": "https://hermesagent.com/docs/user-guide/features/hooks",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "df03e92788291d4fd5f39f8a68504117afb0d6b71e8bfd88432d5e91da3c5aa0"
+      "sha256": "a448c72277cd3714f4c1f82a39e06fe1e4f68f2381b952f58d81fe6f5459bfc3"
     },
     {
       "path": "user-guide/features/batch-processing.md",
@@ -2103,7 +2103,7 @@
       "source": "https://hermesagent.com/docs/guides/troubleshooting-agent-quality",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "ca1d73e4786b2eaa36c35b71c24b12977a10792827bd237d1cfa3b20eb2eac57"
+      "sha256": "8889b4ba35e3ac9e675cec284fe7cfb6347fbf01d87f4ba522d232ebc3fd9740"
     },
     {
       "path": "guides/webhook-github-pr-review.md",
@@ -2187,7 +2187,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/context-compression-and-caching",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "43eb284bda8d90c1340637537f475412cda29a84a195556bfff705696ef43ace"
+      "sha256": "30b19302c3ea9530a766f19f19fb1240c757cb6b863e89c5fb9ee9c2986d800f"
     },
     {
       "path": "developer-guide/gateway-internals.md",
@@ -2199,7 +2199,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/gateway-internals",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "a4aeaa64fa928e89fdfeadc2f424dde75727f5018f3fe82de112483b1aeaf94a"
+      "sha256": "7168c1105b6ddac73345ac96b05918e7dfc85d37f8162078d3b97d6417be2c9b"
     },
     {
       "path": "developer-guide/session-storage.md",
@@ -2211,7 +2211,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/session-storage",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "163271e8d4f7160ba1239a3c0aaf1a663d6c1adccfcf3ebf17d1dbc5d2e89cdc"
+      "sha256": "f9df162f351f138beecb0b8979eef9027c3473fbe8c26a3f9c8b6ddbf640f9ab"
     },
     {
       "path": "developer-guide/provider-runtime.md",
@@ -2426,7 +2426,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/context-engine-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "f750cb38c35c355314a0c49df1689661121e78a20347647f5553e742c8feeddf"
+      "sha256": "c1827be47fc1db12162038507ce4704c543fc730f1a9498796a1f2c59a33c7ad"
     },
     {
       "path": "developer-guide/cron-internals.md",
@@ -2510,7 +2510,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/gateway-command-parity",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "9190b5b2fd15719416af802af249a50934b2ed12d58daaf255f592a28a2e63aa"
+      "sha256": "7506a2d0fc8f5adc81b9d072551392ee64fd8064b69c948391dab51a7611cab2"
     },
     {
       "path": "developer-guide/gateway-local-sessions.md",
@@ -2606,19 +2606,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/memory-provider-plugin",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "64ca42af601437eaa563fe8268a1d512fc17903144428d53ad35102971863c9b"
-    },
-    {
-      "path": "developer-guide/micro-compaction.md",
-      "title": "Micro-compaction",
-      "url": "https://hermesagent.com/docs/developer-guide/micro-compaction",
-      "section": [
-        "Developer Guide"
-      ],
-      "source": "https://hermesagent.com/docs/developer-guide/micro-compaction",
-      "converted_from_html": true,
-      "converter": 7,
-      "sha256": "0e7299e2780c1bb4474a46e45960e9377282850a0b77116da87d0bce6578bcba"
+      "sha256": "88c37d430784ee75cc645536c24cbe491869d86cc0a286ba214d308cbc7cc086"
     },
     {
       "path": "developer-guide/middleware.md",
@@ -2690,7 +2678,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/plugins",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "00639fdc33512919ba98f8f967b2c651baa7e80bb10aee11d0afa0f452e03812"
+      "sha256": "e02b4699de0a424eb9f95051c4c376d2d8c342827269e16b0dd62e659a1929c1"
     },
     {
       "path": "developer-guide/plugins/application-declarations.md",
@@ -2869,7 +2857,7 @@
       ],
       "source": "https://hermesagent.com/docs/developer-guide/plugins/sdk/providers.md",
       "converted_from_html": false,
-      "sha256": "c8ca85b8934bbb03f65f99c21cf2b64469639e2da2398df5cd86d11b86de238e"
+      "sha256": "9963408b32eb84a69c83d4fa2f74420c5e98fafffecb5eb22a650758a23f871d"
     },
     {
       "path": "developer-guide/plugins/sdk/services.md",
@@ -2937,7 +2925,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/programmatic-integration",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "96ec0f0f25bc24bcacd6c2289d857e9a45a938cf7945179c81f7d19f72232ad8"
+      "sha256": "b9a48ffd592911532e3db13ca1075fd50540d12ba0d0dd24ff8e02f20c8899f4"
     },
     {
       "path": "developer-guide/relay-connector-contract.md",
@@ -2961,7 +2949,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/relay-shared-metrics",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "629fb97bd78d845c92bbdd01aca8027655cca536bdc5699ba4125b878f71a4f1"
+      "sha256": "f0d2a85430151bd0eb9e040cc3e385df856ebb515bb28461127f81f6d2b1dbc3"
     },
     {
       "path": "developer-guide/secret-source-plugin.md",
@@ -3020,7 +3008,7 @@
       "source": "https://hermesagent.com/docs/developer-guide/stable-releases",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "653d74ddf7b87e2f84fccb4fc93674a354b7eeabf0e9b62051e2699c233cffe0"
+      "sha256": "6eb679b4144be16d3a6c5929742ed8f07c4c846b2c543e245d74e0b14473f5f8"
     },
     {
       "path": "developer-guide/state-db-recovery.md",
@@ -6292,6 +6280,20 @@
       "converted_from_html": true,
       "converter": 7,
       "sha256": "43ef0ac8abb54b3ae915e27f8bcd5e531e426995a5e5d4f67b2dc0bbfe1389a8"
+    },
+    {
+      "path": "developer-guide/micro-compaction.md",
+      "title": "Micro-compaction",
+      "url": "https://hermesagent.com/docs/developer-guide/micro-compaction",
+      "section": [
+        "Hermes Agent",
+        "Developer Guide",
+        "Architecture"
+      ],
+      "source": "https://hermesagent.com/docs/developer-guide/micro-compaction",
+      "converted_from_html": true,
+      "converter": 7,
+      "sha256": "0fafe4fd6e12cd5f86bc28b189e7f2655e0f9d7a6e95db09bb87c1949663f737"
     }
   ]
 }

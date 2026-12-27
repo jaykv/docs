@@ -1,8 +1,8 @@
 {
  "slug": "antigravity",
  "start": "https://antigravity.google/docs/getting-started",
- "scraped": "2026-12-26T15:43:56.729Z",
- "pages_key": "5154fe0bac6505ed",
+ "scraped": "2026-12-27T16:12:27.901Z",
+ "pages_key": "90b5c0175381a85f",
  "tabs": [
   {
    "title": "Get started",
@@ -830,7 +830,7 @@
      "title": "Administration and security",
      "children": [
       {
-       "title": "Gemini admin console",
+       "title": "Gemini Admin Console",
        "href": "https://antigravity.google/docs/business/gemini-admin-console/"
       },
       {

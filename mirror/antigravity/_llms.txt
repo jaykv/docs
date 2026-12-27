@@ -217,7 +217,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Google Workspace accounts](https://antigravity.google/docs/workspace/): Use Antigravity with Google Workspace @yourcompany.com accounts via pay-as-you-go prepaid credits in the Gemini Admin Console or Gemini Team plans.
 - [Gemini Team plans](https://antigravity.google/docs/teams/): Set up Gemini Team plans (Team Standard and Team Premium) for up to 200 seats in the Gemini Admin Console with no Google Cloud project required.
 - [Gemini Enterprise plans](https://antigravity.google/docs/enterprise/): Deploy Google Antigravity with Gemini Enterprise Standard, Plus, or Pay-as-you-go licenses—either in the Gemini Admin Console (no GCP setup) or in the Google Cloud console for full Cloud governance.
-- [Gemini admin console](https://antigravity.google/docs/business/gemini-admin-console/): Configure Antigravity permission presets, browser and MCP policies, Remote Control, Hosted remote agents, allowed models, and prepaid credits in the Gemini Admin Console.
+- [Gemini Admin Console](https://antigravity.google/docs/business/gemini-admin-console/): Configure Antigravity permission presets, browser and MCP policies, Remote Control, Hosted remote agents, allowed models, and prepaid credits in the Gemini Admin Console.
 - [Enterprise authentication](https://antigravity.google/docs/business/authentication/): Authenticate Google Antigravity with Google Cloud SSO, Bring Your Own Identity (BYOID) via Workforce Identity Federation, Application Default Credentials (ADC), or API keys.
 - [Google Cloud console](https://antigravity.google/docs/business/security/): Configure Gemini Enterprise AI developer tools policies, human-in-the-loop permissions, MCP allowlists, audit logging, and VPC Service Controls for Google Antigravity.
 - [Models and hybrid execution](https://antigravity.google/docs/business/models/): Compare supported first-party Gemini models (including Gemini Enterprise–only models), administrator-enabled Anthropic Claude models, thinking levels, and hybrid execution across business and enterprise plans.
@@ -229,7 +229,7 @@ Static JSON regenerated on every deploy. Prefer these over scraping HTML.
 - [Pay as you go (Gemini API)](https://antigravity.google/docs/gemini-api/): Pay per token with $0 seat fees using a Google AI Studio Gemini API key or a Google Cloud project.
 
 ### FAQ
-- [FAQ](https://antigravity.google/docs/faq/): Personal Google Accounts (such as @gmail.com addresses) can use Google Antigravity on any individual plan, including the free tier (business plans such as…
+- [FAQ](https://antigravity.google/docs/faq/): Answers to common questions about sign-in and accounts, plans and quotas, business and Google Workspace, geographical availability, privacy and usage…
 
 ### Troubleshooting
 - [App troubleshooting](https://antigravity.google/docs/troubleshooting/): Fix common Antigravity App startup, update, sign-in, proxy, and chat errors.
