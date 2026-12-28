@@ -201,10 +201,10 @@ jobs:
           mkdir -p pkg/agent-docs
           cp -r out/. pkg/agent-docs/
           cat > pkg/agent-docs/README.txt <<EOF
-          Agent Docs: static copy of https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/
+          Stack Docs: static copy of https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/
           Release ${TAG}, built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC').
 
-          Every agent has its own folder with its own search.
+          Every tool has its own folder with its own search.
           Serve the folder (pages use folder URLs, so opening files directly won't work):
 
               python3 -m http.server -d agent-docs 8000
@@ -226,7 +226,7 @@ jobs:
           SHA: ${{ needs.sync.outputs.sha }}
         run: |
           day=$(date -u +%Y-%m-%d)
-          notes="Static build of the whole site (all agents + front page), built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d agent-docs 8000"
+          notes="Static build of the whole site (every tool + front page), built from ${SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). Unzip, then: python3 -m http.server -d agent-docs 8000"
           if [ "$PUBLISH" = new ]; then
             gh release create "$TAG" agent-docs-site.zip \
               --target "$SHA" \

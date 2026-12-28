@@ -1,33 +1,38 @@
-# Agent Docs
+# Stack Docs
 
-Unofficial mirrors of the official docs for popular AI coding agents, published at **https://jaykv.github.io/docs/**.
+Unofficial mirrors of the official docs for the tools in a developer's stack, published at **https://jaykv.github.io/docs/**. (This site was called Agent Docs until December 2026.)
 
-Each agent gets **its own site in its own folder**, styled after its original docs, with its own search (or search across all of them). A bar across the top of every page jumps to any agent and to its changelog; it slides away while you scroll down and comes back when you scroll up.
+The tools are grouped into **sections**, set at the top of `sources.yaml`:
+
+- **Coding agents**: AI agents that read and write code for you (Claude Code, Codex, Antigravity, OpenCode, Pi, Oh My Pi, Hermes Agent, Aider, fx).
+- **Agent workspaces**: terminals and apps for running and watching coding agents (T3 Code, Herdr, Tern).
+
+Each tool gets **its own site in its own folder**, styled after its original docs, with its own search (or search across all of them). The front page lists the tools section by section, and a bar across the top of every page jumps to any tool (grouped the same way) and to its changelog; it slides away while you scroll down and comes back when you scroll up.
 
 The site **works with no internet** (it's made to be dropped into an air-gapped network): fonts, images and videos are stored with it, and nothing loads from another site. Links in the docs that point elsewhere are kept as they are, marked ↗, and drawn dotted when that site doesn't answer from your network.
 
 **For AI agents**, everything is also plain Markdown: start at [`/llms.txt`](https://jaykv.github.io/docs/llms.txt).
 
-| Agent | Folder | Original built with | Docs pulled from |
-|---|---|---|---|
-| Claude Code | `/claude-code/` | Mintlify | `llms.txt` (Markdown pages) |
-| Codex | `/codex/` | Astro (OpenAI) | `llms.txt` |
-| Antigravity | `/antigravity/` | Astro Starlight | `llms.txt` |
-| OpenCode | `/opencode/` | custom | `llms.txt` |
-| Pi | `/pi/` | custom (CSS modules) | repo `packages/coding-agent/docs` |
-| Oh My Pi | `/oh-my-pi/` | custom (Tailwind) | `llms.txt` |
-| Hermes Agent | `/hermes/` | Fumadocs | `llms.txt` |
-| Aider | `/aider/` | Jekyll just-the-docs | repo `aider/website/docs` |
-| fx | `/fx/` | Next.js (Vercel) | `llms.txt` |
-| T3 Code | `/t3code/` | Astro (Blume) | repo `docs/user` |
-| Herdr | `/herdr/` | Astro Starlight | repo `docs/next/website/src/content/docs` |
-| Tern | `/tern/` | mdBook | repo `docs/src` (sidebar from its `SUMMARY.md`, figures from Stencil's CDN by the repo's asset list) |
+| Tool | Section | Folder | Original built with | Docs pulled from |
+|---|---|---|---|---|
+| Claude Code | Coding agents | `/claude-code/` | Mintlify | `llms.txt` (Markdown pages) |
+| Codex | Coding agents | `/codex/` | Astro (OpenAI) | `llms.txt` |
+| Antigravity | Coding agents | `/antigravity/` | Astro Starlight | `llms.txt` |
+| OpenCode | Coding agents | `/opencode/` | custom | `llms.txt` |
+| Pi | Coding agents | `/pi/` | custom (CSS modules) | repo `packages/coding-agent/docs` |
+| Oh My Pi | Coding agents | `/oh-my-pi/` | custom (Tailwind) | `llms.txt` |
+| Hermes Agent | Coding agents | `/hermes/` | Fumadocs | `llms.txt` |
+| Aider | Coding agents | `/aider/` | Jekyll just-the-docs | repo `aider/website/docs` |
+| fx | Coding agents | `/fx/` | Next.js (Vercel) | `llms.txt` |
+| T3 Code | Agent workspaces | `/t3code/` | Astro (Blume) | repo `docs/user` |
+| Herdr | Agent workspaces | `/herdr/` | Astro Starlight | repo `docs/next/website/src/content/docs` |
+| Tern | Agent workspaces | `/tern/` | mdBook | repo `docs/src` (sidebar from its `SUMMARY.md`, figures from Stencil's CDN by the repo's asset list) |
 
 Everything re-syncs once a day (09:17 UTC), and on every push to `main`.
 
 ## Download the whole site
 
-Every deploy also packages the complete static site (all agents + front page) as **`agent-docs-site.zip`**:
+Every deploy also packages the complete static site (every tool + front page) as **`agent-docs-site.zip`** (the file keeps its old name, so scripts that download it by name keep working):
 
 - latest release: [releases/latest](https://github.com/jaykv/docs/releases/latest), direct file: https://github.com/jaykv/docs/releases/latest/download/agent-docs-site.zip
 - one release per day, tagged `site-YYMMDD` by UTC date (e.g. `site-261213`), so a script can pull a known name: https://github.com/jaykv/docs/releases/download/site-261213/agent-docs-site.zip. A later build the same day updates that day's release in place (the tag moves to the new commit and the zip is replaced). Only the newest 10 days are kept: [all releases](https://github.com/jaykv/docs/releases)
@@ -80,9 +85,9 @@ python scripts/check.py https://jaykv.github.io/docs/      # the live site
 
 `.github/workflows/shots.yml` runs after every deploy: it screenshots each page pair in `screens.yaml` (the official page and ours), records the original's fonts, colours and sizes, and force-pushes side-by-side images to the **`shots`** branch (`<slug>-<n>-compare.png`). Tune `themes/<slug>/assets/theme.css` until the pairs match.
 
-## Add an agent
+## Add a tool
 
-1. Add it to `sources.yaml` (`type: llms` with an `index`, or `type: git` with `repo`/`path`), plus `theme`, `site_base` and `nav_start`.
+1. Add it to `sources.yaml` (`type: llms` with an `index`, or `type: git` with `repo`/`path`), plus `section`, `theme`, `site_base` and `nav_start`. Put it next to the other entries of its section (or add a new section under `sections:`).
 2. Copy a theme folder from `themes/` that's closest, and add a pair to `screens.yaml`.
 3. Push. The workflow syncs, copies the sidebar, builds, deploys and screenshots.
 

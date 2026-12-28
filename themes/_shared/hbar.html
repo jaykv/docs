@@ -1,5 +1,5 @@
-{# The bar across the top of every page: every harness one click away, plus
-   the matching changelog (or docs). `hb` comes from scripts/site.py:
+{# The bar across the top of every page: every harness one click away, grouped
+   by section (a short label before each group), plus the matching changelog (or docs). `hb` comes from scripts/site.py:
    {base, mode: docs|changelog|home, current, items: [{slug, name, changelog}]} #}
 {% if hb %}
 <nav class="hb" aria-label="All agents" data-hb>
@@ -7,6 +7,7 @@
     <div class="hb-tabs">
       <a class="hb-tab hb-all" href="{{ hb.base }}{% if hb.mode == 'changelog' %}changelog/{% endif %}"{% if not hb.current %} aria-current="page"{% endif %}><img class="hb-sw" src="{{ hb.base }}_hb/fav/home.svg" alt="" width="16" height="16">All</a>
       {% for x in hb['items'] %}
+      {% if loop.first or x.section != loop.previtem.section %}<span class="hb-sec" aria-hidden="true">{{ x.section_title }}</span>{% endif %}
       <a class="hb-tab hb-h-{{ x.slug }}" href="{{ hb.base }}{% if hb.mode == 'changelog' %}changelog/{% endif %}{{ x.slug }}/"{% if hb.current == x.slug %} aria-current="page"{% endif %}><img class="hb-sw" src="{{ hb.base }}_hb/fav/{{ x.slug }}.svg" alt="" width="16" height="16">{{ x.name }}</a>
       {% endfor %}
     </div>
