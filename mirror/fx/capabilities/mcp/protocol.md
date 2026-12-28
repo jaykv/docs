@@ -12,7 +12,7 @@ fx connects to MCP servers over stdio or Streamable HTTP. For setup commands and
 
 > **Core MCP client scope**
 >
-> fx is an MCP client for tools. It does not currently implement MCP resources, prompts, completion, sampling, or roots, or the MCP Tasks, MCP Apps, Skills over MCP, Client Credentials, or Enterprise-Managed Authorization extensions. fx does not connect to legacy HTTP+SSE servers, install servers from a registry, or expose itself as an MCP server.
+> fx is an MCP client for tools. It doesn't implement MCP resources, prompts, completion, sampling, or roots, nor the MCP Tasks, MCP Apps, Skills over MCP, Client Credentials, or Enterprise-Managed Authorization extensions. fx doesn't connect to legacy HTTP+SSE servers, install servers from a registry, or expose itself as an MCP server.
 
 ## Protocol compatibility
 
@@ -21,91 +21,119 @@ fx connects to MCP servers over stdio or Streamable HTTP. For setup commands and
 | stdio | `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26` |
 | Streamable HTTP | `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26` |
 
-fx detects each server's version, so there is nothing to configure. It asks for [MCP `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28) first with `server/discover`. A server that doesn't answer it gets `initialize` with `2025-11-25` and may choose `2025-06-18` or `2025-03-26` instead.
+fx negotiates each server's version automatically. It tries [MCP `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28) first with `server/discover`. Servers that don't support it receive `initialize` with `2025-11-25` and can negotiate `2025-06-18` or `2025-03-26`.
 
-With `2026-07-28` servers, fx uses stateless requests and `subscriptions/listen`. It accepts JSON and SSE responses and supports Multiple Round-Trip Requests (MRTR) for user input.
-
-Legacy HTTP+SSE servers (`"type": "sse"`) are not supported, and `/mcp list` shows them as not supported. A server that speaks only `2024-11-05` fails to connect.
+With `2026-07-28` servers, fx uses stateless requests, `subscriptions/listen`, JSON or SSE responses, and Multiple Round-Trip Requests (MRTR) for user input. Entries with `"type": "sse"` appear as unsupported in `/mcp list`, and servers speaking only `2024-11-05` fail to connect.
 
 ## Core protocol coverage
 
 | Feature | Support |
 | --- | --- |
 | Tools | Discovery with pagination, calls, progress, and cancellation. |
-| Updates | Tool list-change notifications, and `subscriptions/listen` with `2026-07-28` servers. |
+| Updates | Tool list-change notifications, and `subscriptions/listen` on `2026-07-28` servers. |
 | Elicitation | Forms and URLs that request user input. |
 | Resources, prompts, and completion | Not supported. |
-| Sampling and roots | Not supported. fx doesn't offer them, and answers a server's request for either with an error. |
-
-<span id="elicitation-by-surface" />
+| Sampling and roots | Not supported. fx doesn't advertise them and rejects server requests with an error. |
 
 ## Requests for user input
 
-An MCP server can ask you to fill in a form or open a URL; the protocol calls this elicitation. Interactive fx shows the form, or asks before opening the URL in your browser. fx does not fetch these URLs or see what the browser shows.
+MCP servers can ask you to complete a form or open a URL (called elicitation). Interactive fx displays the form or asks before opening the URL in your browser. fx doesn't fetch those URLs or read browser output.
 
-`fx ask` asks the same way when stdin, stdout, and stderr are terminals. `--json` and `--quiet` turn this off, and then a server's request for input ends that call. ACP forwards form and URL requests to the client when the client supports them.
+`fx ask` prompts the same way when stdin, stdout, and stderr are terminals. Passing `--json` or `--quiet` disables prompts, causing elicitation requests to end the call. ACP forwards form and URL requests when the client supports them.
 
-A request for input can nest at most 32 levels deep, including the levels around the form, and fx refuses a deeper one. With `2026-07-28` servers, a form comes inside a call's result, so a form that nests too deep ends the call with a tool error, as a result deeper than 128 levels does.
+Elicitation payloads can nest up to 32 levels deep (including wrapper fields); fx rejects deeper payloads. On `2026-07-28` servers, forms arrive inside call results, so exceeding the depth limit ends the call with a tool error.
 
 ## Tool schemas
 
-A tool's input schema must be a JSON object with `"type": "object"`. fx accepts JSON Schema 2020-12 and Draft 7, up to 64 levels deep, 4,096 nodes, and 256 KiB. A tool outside these limits is left out of its server's tools.
+Input schemas must be JSON objects with `"type": "object"` using JSON Schema 2020-12 or Draft 7. Servers validate call arguments against their own schemas, and fx forwards returned errors to the model.
 
-The rest of a tool's listing, such as its `_meta`, `annotations`, and `icons`, and a tool's result can each nest at most 128 levels deep. fx leaves a deeper tool out of its server's tools and ends the call with a tool error for a deeper result.
+| Limit | Maximum | When exceeded |
+| --- | --- | --- |
+| Input schema | 64 levels, 4,096 nodes, 256 KiB | Tool is omitted from the server's list. |
+| Tool listing metadata (`_meta`, `annotations`, `icons`) | 128 levels deep | Tool is omitted from the server's list. |
+| Call arguments | 1 MiB JSON object | Rejected before sending. |
+| Error detail payload | 8 KiB | Truncated after the server's error message. |
+| Tool result depth | 128 levels deep | Call ends with a tool error. |
+| Tool result size (direct call) | 8 MiB | Call ends with an error. |
+| Inline result sent to model | `min(max_tool_result_bytes, 16 KiB)` | Model receives a head-and-tail preview with an omission marker; saved conversations store the full result for `read_tool_result`. |
+| [`fx mcp call`](#large-results-in-shell-commands) result (any format) | 16 MiB | Command exits `7` and writes nothing. |
 
-Arguments must be a JSON object of at most 1 MiB. The server validates them against its schema, and fx reports the tool errors it returns. When a server explains a failed call in the details of its error, such as which arguments broke its schema, the model also gets up to 8 KiB of them after the server's message.
-
-A tool's result can be up to 8 MiB. As with other [tools](https://fx.sh/docs/capabilities/tools.md), a large result in a saved conversation is stored whole for `read_tool_result`. Otherwise the model gets its first 64 KiB. Through [`fx mcp call`](https://fx.sh/docs/capabilities/mcp.md#large-results-in-shell-commands), a structured result can be up to 16 MiB, and it goes to the command instead of the model.
+As with other [tools](https://fx.sh/docs/capabilities/tools.md), saved conversations keep full results up to 8 MiB for `read_tool_result`. Through `fx mcp call`, all result types (text, structured JSON, or fallback JSON) share the 16 MiB limit and stream straight to the calling command.
 
 ## Discovery and isolation
 
-The agent [finds MCP tools when it needs them](https://fx.sh/docs/capabilities/tools.md#how-the-agent-finds-skills-and-mcp-tools): a menu lists each server, a search finds tools, an open returns a server's tools or one tool's schema, and a run calls a tool. MCP tool names include the server name to avoid collisions. [Context limits](https://fx.sh/docs/configure-fx/context-limits.md) bound server instructions, descriptions, search results, and schemas.
+The agent [discovers MCP tools on demand](https://fx.sh/docs/capabilities/tools/reference.md#how-the-agent-finds-skills-and-mcp-tools): a menu lists configured servers, search finds matching tools, open retrieves a server's tools or a single schema, and run invokes a tool. [Context limits](https://fx.sh/docs/configure-fx/context-limits.md) bound server instructions, descriptions, search results, and schemas.
 
-| Session | Available servers | Same-name entries |
+| Session | Available servers | Same-name precedence |
 | --- | --- | --- |
 | Interactive fx and `fx ask` | Profile and approved project servers. | Profile wins. |
-| ACP | Client-supplied and approved project servers; profile servers only with explicit client opt-in. | Client, then profile, then project. |
-| [Subagent](https://fx.sh/docs/capabilities/subagents.md) | The servers its parent can use, checked again at each call, or the servers its [agent profile](https://fx.sh/docs/configure-fx/agent-profiles.md#profilejson) lists in `mcp_servers`. | Inherited from the parent. |
+| ACP | Client-supplied and approved project servers; profile servers require explicit client opt-in. | Client, profile, project. |
+| [Subagent](https://fx.sh/docs/capabilities/subagents.md) | Parent's available servers (rechecked on each call), or the servers listed under `mcp_servers` in its [agent profile](https://fx.sh/docs/configure-fx/agent-profiles/reference.md#profilejson). | Inherited from parent. |
 
 Pending and rejected project servers stay disconnected.
 
-In ACP, the tools of a client-supplied server are offered to the model on every turn, without a search, unless the client sets `_meta.fx.alwaysLoaded` to `false` for that server. Their schemas share the `mcp_selected_schema_bytes` [context limit](https://fx.sh/docs/configure-fx/context-limits.md); tools past it stay available through a search of skills and tools.
+In ACP, tools from client-supplied servers are exposed on every turn without searching unless the client sets `_meta.fx.alwaysLoaded` to `false`. Their schemas share the `mcp_selected_schema_bytes` [context limit](https://fx.sh/docs/configure-fx/context-limits.md); tools past that limit remain searchable.
+
+### Tool alias naming and permission matching
+
+Tools keep the plain name `mcp_<server>_<tool>` (such as `mcp_linear_list_issues`) only when all of these hold: both names use only letters, digits, `_`, and `-`; the full name is at most 64 bytes (measured by byte length, independent of character count); it doesn't end like a hashed alias; it doesn't match a built-in tool; and no other configured server name overlaps with it.
+
+Otherwise, fx replaces disallowed characters with `_` and assigns a deterministic alias in the form `<up to 47 bytes>_<16 lowercase hex SHA-256 digits>` derived from the server and tool identity. Pass the advertised name to `fx mcp call`.
+
+Permission rules handle aliases strictly: `deny` and `ask` rules match the tool's alias, its uncut `mcp_<server>_<tool>` permission name, or an older cut or numbered (`_2`) alias as an exact name. Exact `allow` rules must match the alias, wildcard `allow` rules must match both the alias and the uncut permission name, and older cut or numbered aliases never match `allow`. See [Troubleshooting](https://fx.sh/docs/using-fx/troubleshooting/reference.md#an-mcp-server-is-missing) if a server doesn't appear.
 
 ## Trust and security
 
-MCP content is external input, and it cannot grant permissions. MCP calls follow fx's [permission rules](https://fx.sh/docs/configure-fx/permissions.md).
+MCP content is untrusted external input and can't grant permissions. Every call follows your [permission rules](https://fx.sh/docs/configure-fx/permissions.md).
 
-`fx status` reads configuration without connecting. `fx mcp list` starts no server: it reads configuration and asks the background process that runs your shared servers how they are, for at most 500 ms, and it starts none if none is running. Use `fx mcp show <name>` to connect to a server and see its status, version, and tools. `fx doctor mcp` connects to each approved server the same way, each in its own `fx mcp show` process, and never starts an unapproved project server. `fx doctor` starts no server unless you name `mcp` or add `--all`. The server checks run in the order of your configuration, at most one per CPU at once, at least 4 and at most 16, so servers that hang hold their places until the 5 second limit of `fx doctor`, and servers queued behind them are reported as not checked.
+| Command | Connects to servers | Behavior |
+| --- | --- | --- |
+| `fx status` | No | Reads configuration only. |
+| `fx mcp list` | No | Reads configuration and queries the running shared-server process for up to 500 ms without starting one. |
+| `fx mcp show server-name` | Yes | Connects to the named server and prints its status, version, and tools. |
+| `fx doctor` | No | Skips MCP checks unless you specify `mcp` or pass `--all`. |
+| `fx doctor mcp` | Approved only | Runs `fx mcp show` per approved server in a separate process; never starts unapproved project servers. |
 
-<span id="conformance" />
+`fx doctor mcp` checks servers in configuration order, running at most one check per CPU (clamped to between 4 and 16 at once). Hanging servers hold their slots until the 5-second `fx doctor` timeout, leaving queued servers unchecked.
 
 ## Stdio configuration details
 
-Use a `command` array for the executable and arguments. A command string with a separate `args` array is also accepted.
+Specify the executable and arguments as a `command` array, or as a `command` string paired with an `args` array. With `/mcp add` or `fx mcp add`, fx passes everything after `--` verbatim; add `--env KEY=VALUE` before the server name to pass environment variables. Stdio servers communicate using newline-delimited JSON-RPC over stdin and stdout.
 
-Local servers get only `HOME`, `LOGNAME`, `PATH`, `SHELL`, `TERM`, and `USER` from the fx process environment, as in the MCP SDKs, so your AI Gateway key and other variables stay with fx. Pass anything else a server needs in `env`, such as `"GITHUB_TOKEN": "${GITHUB_TOKEN}"`. Values in `env` override inherited variables and must be strings; `environment` is also accepted and is used when both are present. Servers communicate through newline-delimited JSON-RPC on stdin and stdout.
+Local servers inherit only `HOME`, `LOGNAME`, `PATH`, `SHELL`, `TERM`, and `USER` from fx, keeping credentials such as your AI Gateway key isolated. Pass additional string values in `env` (such as `"GITHUB_TOKEN": "${GITHUB_TOKEN}"`), which overrides inherited variables. fx also accepts `environment` and prefers it when both keys are set.
 
-A stdio server with no `cwd` starts in fx's working directory. A shared server starts in a fixed directory instead: its own `cwd` if it sets one, else your home folder for a profile server, the repository root for a `.mcp.json` server, and the editor's workspace for a server an ACP client provides. This keeps a global server out of any one repository's folder.
+| Server mode | Default working directory when `cwd` is omitted |
+| --- | --- |
+| Non-shared (`"shared": false`) | Current fx working directory. |
+| Shared profile server (`~/.fx/mcp.json`) | Your home directory. |
+| Shared project server (`.mcp.json`) | Repository root. |
+| Shared ACP server | Editor workspace directory. |
 
-Each server runs in its own process group. For a server that is not shared, when fx exits, it sends the group `SIGTERM` without waiting; a server still running 2 seconds later gets `SIGKILL`, even if fx crashed. A shared server runs under the background process that runs your profile's shared servers, so it keeps running for your other sessions when fx exits. It gets `SIGTERM` when no session uses it any more, and `SIGKILL` if it is still running a moment later.
+When `cwd` is set, the server starts in that directory. Using fixed defaults keeps shared profile servers out of individual repository folders.
+
+Each server runs in its own process group. For non-shared servers, fx sends `SIGTERM` on exit without waiting and escalates to `SIGKILL` after 2 seconds (even if fx crashed). Shared servers run under the profile's shared-server process, stay alive for other sessions, and receive `SIGTERM` followed shortly by `SIGKILL` once no session uses them.
 
 ## Sharing and idle stop
 
-A local server that has had no call for 10 minutes stops. fx keeps its tool list, so a search of skills and tools answers from it without starting the server. The next call starts the server again and waits for it to start. `/mcp` shows a stopped server as `idle`. An HTTP server never stops this way.
+On launch, fx starts no MCP servers. It loads cached tool names from `~/.fx/mcp-tools/<sha256>.json` (up to 1 MiB and 4,096 names per launch config) so the menu lists them before connecting.
 
-Sessions in one profile share a local server when its configuration resolves the same way. fx compares the server's name, its command, its arguments, the environment the server gets, the directory it starts in, and its timeouts; a difference in any of them runs another copy. That includes `TERM`, which a server gets from your terminal unless its `env` sets it: sessions in terminals with a different `TERM` run separate copies, and `fx mcp list` shows the copies for the terminal it runs in. One background fx process per profile runs the shared servers. It starts when a session first needs a shared server and exits when no fx session is connected, so a global server runs once for every session and a project server runs once for each repository. Each fx build runs its own, so a session of an upgraded fx never joins one an older fx started. While a session waits for it, the server shows as `connecting`.
+On your first prompt or `/mcp` command, fx starts only servers without in-memory or cached names. Because only names are cached on disk, a search or call after restart still starts an idle server. fx also checks each local stdio executable on disk without spawning it, showing `idle · command not found` when missing.
 
-To keep one copy of a server for each fx session, set `"shared": false` in its entry. That copy starts as it did before: with no `cwd`, it runs in fx's working directory. An ACP client opts a server out with `_meta.fx.shared` set to false. Remote servers are never shared.
+Local servers stop after 10 minutes with no call and appear as `idle` in `/mcp`. Within the same session, fx keeps the tool list in memory so tool searches don't restart the server; the next call restarts it and waits. HTTP servers never stop for inactivity.
 
-A question from a shared server appears only in the session whose call asked it. For a server that uses the 2025 protocol, a question names no call, so fx declines the question when calls from more than one session are running on that server.
+Sessions in one profile share a local server when its resolved name, command, arguments, environment, working directory, and timeouts all match. Because `TERM` is inherited unless overridden in `env`, terminals with different `TERM` values run separate copies, and `fx mcp list` reflects the terminal it runs in.
 
-A shared server stops when the last session that uses it exits, or removes or changes it. When fx exits, its shared servers keep running for your other sessions. If the background process stops unexpectedly, each call in progress ends with "the server went away. The tool may have run.", and the session's servers leave `ready` at once. The session starts the process again by itself, at once and then after 1, 2, 4, 8, and 8 seconds, so servers that were ready come back with no call. If every try fails, the next call starts the server again.
+One background fx process per profile manages shared servers, starting when a session first needs one and exiting once no session remains connected. Each fx build runs its own owner process so upgraded builds never join older ones. While waiting to join, servers show as `connecting`. If a session can't reach the owner process (for example, when the profile path exceeds the local socket length limit), it runs its own copy.
 
-When a session cannot reach the background process, such as when the profile folder's path is too long for a local socket, that session runs its own copy of the server.
+Set `"shared": false` (or `_meta.fx.shared` to `false` in ACP) to keep one copy per session. Remote servers are never shared. Elicitation requests from shared servers route only to the session whose call triggered them; on `2025-*` servers (where requests name no call), fx declines the request whenever multiple sessions have concurrent calls on that server.
+
+Shared servers stop when the last session using them exits, removes them, or changes their config. If the background owner process stops unexpectedly, in-flight calls fail with `"the server went away. The tool may have run."` and servers leave `ready` immediately. Each session restarts the owner immediately, then retries after 1, 2, 4, 8, and 8 seconds to restore previously ready servers; if all attempts fail, the next call starts the server again.
 
 ## Profile fields
 
-Put server entries under `mcpServers` in `~/.fx/mcp.json`. Older files that use the `mcp` key keep loading; don't use both keys in one file. Server names use letters, numbers, `_`, and `-`.
+Define servers under `mcpServers` in `~/.fx/mcp.json`; entries apply across all projects. Legacy files using `mcp` still load; don't include both keys in one file. Server names accept letters, digits, `_`, and `-`.
+
+Servers added with `/mcp add` save to `~/.fx/mcp.json`, and passing `--no-login` before the name skips browser sign-in. Adding a duplicate name fails until you remove the existing entry. `/mcp add` rejects entries fx can't load, such as plain `http` URLs outside `localhost`, `127.0.0.1`, or `[::1]`, or a literal `Authorization` header in a profile (`--project` allows it). Both `/mcp add` and `/mcp remove` refuse to modify a file with a misspelled servers key such as `mcp_servers`. File tools require your approval before editing `~/.fx/mcp.json`, even in `full-access` mode.
 
 ```json
 {
@@ -125,76 +153,174 @@ Put server entries under `mcpServers` in `~/.fx/mcp.json`. Older files that use 
 }
 ```
 
-| Field | Description | Default |
-| --- | --- | --- |
-| `enabled` | Set to `false` to keep an entry without starting it. | `true` |
-| `shared` | Set to `false` to keep one copy of a local server for each fx session. See [Sharing and idle stop](#sharing-and-idle-stop). | `true` |
-| `startup_timeout_ms` | How long the server may take to start. | `30000` |
-| `operation_timeout_ms` | How long a request may wait without an answer or a progress update before fx stops waiting and tells the model the server did not answer in time. Raise it for tools that run longer without reporting progress. | `300000` |
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `true` | Set to `false` to keep an entry without starting it. |
+| `shared` | boolean | `true` | Set to `false` to keep one copy of a local server per fx session. See [Sharing and idle stop](#sharing-and-idle-stop). |
+| `startup_timeout_ms` | integer (ms) | `30000` | Maximum time allowed for the server to start. |
+| `operation_timeout_ms` | integer (ms) | `300000` | Maximum wait without a response or progress update before timing out. |
 
-A request also ends after 10 minutes, or after `operation_timeout_ms` when that is longer, even while the server reports progress.
+Requests also time out after 10 minutes (or `operation_timeout_ms`, whichever is longer) even while progress updates continue. fx ignores `required` and `restart_limit`, and `/mcp list` flags entries that set them.
 
-A line from a server that fx can't read, such as bytes that aren't UTF-8, doesn't count as an answer. If fx can still tell which request the line answers, for example when only its `jsonrpc` value is wrong, that request ends at once. Otherwise the line names no request. Over stdio, each tool call and tool list still waiting then gets 30 seconds to be answered or to report progress. Over Streamable HTTP, only the tool call or tool list on the stream that carried the event gets those 30 seconds, and other calls keep their own timers.
+### Malformed responses and retries
 
-A call that gets neither an answer nor progress in those 30 seconds ends with a tool error, "the server's answer was malformed", and fx sends the server a cancellation.
+Unreadable lines (such as invalid UTF-8) never count as responses. If fx can identify the target request (for example, an invalid `jsonrpc` version), that request fails immediately. Otherwise, waiting tool calls and tool lists receive 30 seconds to answer or report progress: all waiting requests on stdio, or only the request sharing that stream on Streamable HTTP.
 
-Over Streamable HTTP, a JSON body that fx can't read ends its call at once as malformed when the response has a 2xx status. With an error status, the call ends with that HTTP failure instead.
+If neither arrives within 30 seconds, fx ends the call with `"the server's answer was malformed"` and sends a cancellation. On Streamable HTTP, an unreadable JSON body on a 2xx response fails immediately as malformed; error statuses return the HTTP failure.
 
-A server that stops or fails to start is started again, up to 8 tries in a row, waiting from 1 to 30 seconds between tries. The count starts over once the server has stayed up for a minute. fx ignores `required` and `restart_limit`, and `/mcp list` notes an entry that sets them so you can remove them.
+When a server stops or fails to start, fx retries up to 8 consecutive times, waiting 1 to 30 seconds between attempts. Staying up for 1 minute resets the count. After 8 consecutive failures, fx stops automatic retries and shows `linear failed · /mcp` (using the server name); each new call still gives the server one more try.
 
 ## Reload behavior
 
-`/mcp add`, `/mcp remove`, `/mcp approve`, and `/mcp reject` take effect right away and touch only the servers they change. A server whose configuration stays the same keeps running, along with its connection, sign-in, and calls in progress. A removed server stops, and a call still running on it ends with an error saying the MCP config changed. An added or changed server that is not shared starts once its earlier process has exited, so only one copy runs at a time. A shared server stops when the last session that uses it removes or changes it, so a session that has not loaded the change yet keeps its copy running. A browser sign-in in progress continues unless the change removes or changes that server.
+`/mcp add`, `/mcp remove`, `/mcp approve`, and `/mcp reject` apply immediately and affect only changed servers. Unchanged servers keep their connection, sign-in, and in-flight calls. Removed servers stop, and their in-flight calls fail with a config-change error.
 
-fx loads a change made outside these commands the same way, touching only the servers it changes. That includes your own edit to `~/.fx/mcp.json` or `.mcp.json`, `fx mcp add` or `fx mcp remove` in another terminal, and an approval made in another fx window. fx checks for it when you send a prompt and when you run a `/mcp` command. A prompt sent while a turn is still running keeps the current servers, and the next prompt after it loads the change.
+Changed or added non-shared servers start only after their previous process exits. Shared servers stay running for other sessions until the last session using the old config reloads or exits. Browser sign-ins continue unless the reload removes or modifies that server.
+
+External edits to `~/.fx/mcp.json` or `.mcp.json`, CLI changes from another terminal, and approvals in another window reload the same way when you send your next prompt or run `/mcp`. Prompts sent during an active turn keep the current servers until the next turn.
+
+## Server management
+
+In `/mcp`, select a server to view its status and filter its tools. Available actions (**Log in**, **Approve**, **Remove**) list the matching command with the next step first. Servers needing attention appear at the top and start selected, so pressing **Enter** twice after `/mcp` starts sign-in. Press **Esc** to go back, or **Ctrl+C** to close.
+
+Healthy servers stay hidden from the status line. Servers that need action appear there with a reason when available, such as `linear needs login · renewal refused · /mcp`, until resolved. If a login drops mid-session (including when extra scopes are requested or another fx window drops it, detected on `/mcp list`, opening the server in `/mcp`, or calling its tools), fx notifies you once in the transcript with `/mcp login linear` without opening your browser automatically.
+
+| Command | Description |
+| --- | --- |
+| `/mcp list` | Lists servers, their defining file, and current status. |
+| `/mcp show server-name` | Connects to a server and lists its tools. |
+| `/mcp remove [--global \| --project] server-name` | Removes a server and its saved login. In `/mcp`, **Remove** targets the selected entry when both profile and project define the same name. |
+
+From a terminal, `fx mcp list --json` prints machine-readable server state, with `status` values such as `ready`, `idle`, or `needs_login` and `login` set to `"saved"` when credentials exist. Invalid arguments print `{"kind": "mcp_list", "error": ..., "code": ...}` and exit `2`. See the [interactive MCP commands](https://fx.sh/docs/using-fx/slash-commands.md#interactive-mcp-commands) and [CLI MCP commands](https://fx.sh/docs/using-fx/cli.md#mcp-management) for the full command lists.
 
 ## HTTP authentication fields
 
-Use `"type": "http"` with a `url`. fx also reads `"streamable-http"` as `http`.
+Set `"type": "http"` with a `url`. fx also accepts `"streamable-http"` as an alias for `"http"`.
 
-| Field | Description |
-| --- | --- |
-| `headers` | Static header names and values. |
-| `header_env` | Maps header names to environment variables containing their values. |
-| `bearer_token_env` | Environment variable containing the bearer token. |
-| `oauth` | Browser sign-in configuration. |
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headers` | object | None | Static header names and string values. |
+| `header_env` | object | None | Maps header names to environment variables holding their values. |
+| `bearer_token_env` | string | None | Environment variable holding the bearer token. |
+| `oauth` | object | None | Browser sign-in configuration. |
 
-fx reads these variables when it starts. If one is missing, `/mcp list` shows the server as needing it. If one holds a line break or another control character, which a header can't carry, `/mcp list` shows `can't use $NAME` and fx sends nothing to that server.
+fx reads these variables at startup. Missing variables cause `/mcp list` to mark the server as needing them. Variables containing line breaks or other control characters display `can't use $NAME` in `/mcp list`, and fx sends no requests to that server.
 
-Profile entries reject a literal `Authorization` header, and `header_env` can't set one. Use `bearer_token_env` for that credential.
+Profile entries reject literal `Authorization` headers, and `header_env` can't set `Authorization`. Use `bearer_token_env` for bearer credentials, such as in `~/.fx/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "protected": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "bearer_token_env": "MCP_TOKEN"
+    }
+  }
+}
+```
+
+Export `MCP_TOKEN` in the same terminal before starting fx:
+
+```sh
+export MCP_TOKEN="your-token"
+fx
+```
 
 ## OAuth configuration
 
-fx discovers the server's sign-in endpoints, signs in with `fx mcp login <name>`, and refreshes saved tokens.
+fx discovers OAuth endpoints automatically, signs in with `fx mcp login server-name`, and refreshes saved tokens. All `oauth` fields are optional:
 
-All `oauth` fields are optional:
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `client_id` | string | None | Registered OAuth client ID. |
+| `client_secret_env` | string | None | Environment variable holding the client secret. Requires `client_id`. |
+| `client_metadata_url` | string | `https://fx.sh/oauth/client-metadata.json` | Client ID Metadata Document URL used when supported and `client_id` is unset. |
+| `callback_port` | integer | None | Port (`1` to `65535`) for `http://127.0.0.1:<port>/callback`. Uses an available port when omitted. |
+| `resource` | string | None | Protected resource identifier to request tokens for, such as adding a trailing slash. |
+| `scopes` | string[] | None | OAuth scopes to request in place of the server's defaults. Scopes requested when rejecting a token still take precedence. |
 
-| Field | Description |
-| --- | --- |
-| `client_id` | ID for a registered OAuth client. |
-| `client_secret_env` | Environment variable holding the client secret; requires `client_id`. |
-| `client_metadata_url` | Client ID Metadata Document URL, used when the server supports it and no `client_id` is set. Defaults to fx's own document, `https://fx.sh/oauth/client-metadata.json`. |
-| `callback_port` | Port for localhost callbacks, from `1` to `65535`. Omit to use an available port. |
-| `resource` | The protected resource to request tokens for, when it must be written differently from the server's own, such as with a trailing slash. |
-| `scopes` | An array of scopes to ask for instead of the ones the server lists. Scopes the server requests when it rejects a token still take precedence. |
+fx identifies itself to the authorization server in this order:
 
-fx picks how it identifies itself to the server's authorization server in this order: your `client_id`, then a Client ID Metadata Document when the authorization server supports them, then Dynamic Client Registration. The metadata document is the one `client_metadata_url` names, or fx's own, whose URL is its client ID. An authorization server that accepts only clients it approved needs that URL on its list before the sign-in works. Without `scopes`, fx asks for the scopes the server lists or requests. If the server rejects a token refresh, the server needs a new sign-in: its row says `needs login · renewal refused`, and `fx mcp show` and its JSON `error` give the server's error code and the local time it happened. fx keeps that reason across restarts, in a file beside your saved logins that holds no tokens. Temporary refresh failures keep the saved login. When several fx windows use one server, one window refreshes its sign-in at a time and the others use the login it saved. If fx can't save a new login, it says so: the login keeps working in that window, and the server needs a new sign-in after fx restarts.
+1. Your configured `client_id`.
+2. Client ID Metadata Document (using `client_metadata_url` or fx's default) when the authorization server supports it; servers restricting clients to an allowlist must include that URL.
+3. Dynamic Client Registration.
 
-Slack uses fx's own Slack app unless you set `client_id`. Its sign-in returns to `http://localhost:3118/callback`, and fx asks for the scopes the app has. Slack renews this login without the app's secret while fx uses it; after 30 days without a renewal, sign in again.
+fx starts browser sign-in automatically when you add a server that requires it; to sign in later, run `/mcp login server-name`. If your browser doesn't open, select **Open the sign-in page** in the transcript or on the server's screen in `/mcp`. Approve access to let fx finish signing in while you keep working. fx saves tokens once the server accepts them and renews them as needed; if the server rejects a login, fx reports the error and saves nothing.
 
-On macOS, credentials use Keychain, with the private file `~/.fx/mcp-credentials/credentials-v3.json` as fallback when no default Keychain exists. Other platforms use the file. `FX_DISABLE_KEYCHAIN=1` selects file storage explicitly.
+On a headless machine such as SSH, run `fx mcp login --no-browser server-name`. Open the printed URL on another device, then paste the final callback URL back into your terminal. Run `/mcp logout server-name` to sign out. fx revokes the login when the server supports revocation; otherwise fx warns you that existing tokens may keep working until they expire.
 
-ACP sessions do not open sign-in. The ACP client can supply an `Authorization` header for its servers.
+When a token refresh is rejected, the server switches to `needs login · renewal refused`. `fx mcp show` and its JSON `error` field display the server's error code and local timestamp, persisted without tokens alongside your saved logins. Temporary refresh errors keep the saved login.
+
+When multiple fx windows share a server, one window refreshes at a time and the others adopt the saved login. If fx can't persist a new login, it warns you; the login works for the current window and expires after restart.
+
+Slack (`fx mcp add slack` or `/mcp add slack`) uses fx's built-in Slack app unless you set `client_id`, returning to `http://localhost:3118/callback` (port 3118 must be free while you sign in) and requesting the app's scopes. Run `/mcp login slack` to sign in again later. Slack renews the login without a client secret while fx uses it; after 30 days without renewal, sign in again.
+
+On macOS, credentials use Keychain, falling back to `~/.fx/mcp-credentials/credentials-v3.json` when no default Keychain exists. Other platforms use the file directly. Set `FX_DISABLE_KEYCHAIN=1` to force file storage. ACP sessions never open browser sign-in; clients can supply an `Authorization` header for their servers.
 
 ## Project configuration limits
 
-Project `.mcp.json` files use a top-level `mcpServers` object. Servers require approval. Files must be regular files, not symlinks, and cannot exceed 1 MiB.
+Project `.mcp.json` files define servers under a top-level `mcpServers` object. Files must be regular files (no symlinks) and at most 1 MiB.
 
-After approval, `${VAR}` and `${VAR:-default}` expand in commands, arguments, environment values, and HTTP header values. A missing variable without a default skips that server, and `/mcp list` explains why. Expanded values have a separate 1 MiB total limit.
+After approval, `${VAR}` and `${VAR:-default}` expand in commands, arguments, environment values, and HTTP header values, with a separate 1 MiB limit on expanded values. Missing variables without a default skip that server, and `/mcp list` reports why. `~/.fx/mcp.json` expands variables the same way in interactive fx and `fx ask`; ACP reads profile strings verbatim.
 
-`~/.fx/mcp.json` expands variables the same way in interactive fx and `fx ask`. ACP sessions read profile strings as written.
+Approvals are saved per workspace and managed with [`/mcp approve` and `/mcp reject`](https://fx.sh/docs/capabilities/mcp.md#project-configuration-and-trust). Unapproved servers stay disconnected and appear in the status line. When a project has pending servers, fx prints `This repo contains .mcp.json – it's ignored until you trust this folder. Run /trust.` once at startup without blocking.
 
-Project approvals are saved per workspace. Manage them with [`/mcp approve` and `/mcp reject`](https://fx.sh/docs/capabilities/mcp.md#project-configuration-and-trust). Unapproved servers stay disconnected.
+`/mcp approve server-name` displays the exact command or URL before approving. Approvals and sign-ins are saved per workspace, so a project server never reuses a login from another project or your profile. Use `/mcp approve --all` to approve all servers in the project, `/mcp reject server-name` to block one, or `fx mcp approve server-name` before running `fx ask`.
+
+`/trust` starts pending servers right away and saves `enableAllProjectMcpServers` for that workspace in `~/.fx/settings.json`; previously rejected servers stay rejected. To undo it, reject a server with `/mcp reject server-name` or remove `enableAllProjectMcpServers` from that workspace entry. `/trust` never trusts `/`, folders above your home directory, or the fx profile directory, and trusts your home directory only for sessions started there. Servers added with `/mcp add --project` also wait for approval before sign-in; run `/mcp login server-name` after approving.
+
+## Large results in shell commands
+
+When a tool returns a large payload, a shell command can call it directly and redirect output to a file so only what the command prints reaches the model. fx instructs the model to use `fx mcp call` for large or filtered results:
+
+```sh
+fx mcp call mcp_linear_list_issues '{"team":"ENG"}' > issues.json
+jq '[.issues[] | select(.state == "open")] | length' issues.json
+```
+
+Pass the tool's advertised name and a JSON object of arguments (or `-` to read arguments from stdin). fx prints structured content as JSON when returned, or plain text otherwise; structured content containing only a `result` string prints as that text.
+
+When stdout is redirected to a file or pipe, `fx mcp call` writes one summary line to stderr with the payload's byte size, field names, list lengths, and repeated short string values (omitting unique values such as titles and IDs):
+
+```text
+fx mcp call: wrote 18342 bytes of JSON: {issues: [120 × {id, title, statusType: "started"|"completed"}], hasNextPage: boolean}
+```
+
+Commands can also inspect the tools available to the agent without triggering a permission prompt:
+
+```sh
+fx mcp call list linear
+fx mcp call search open issues
+fx mcp call help mcp_linear_list_issues
+```
+
+`list` and `search` print tab-separated names and descriptions, and `help` prints a tool's description and arguments (marking optional ones with `?`).
+
+### Runtime rules and exit codes
+
+`fx mcp call` works on macOS and Linux inside commands started by fx's `shell` tool (including `tty: true`) until the command ends. Commands that keep running after `run` returns (for example, after `yield_time_ms` or while you steer the agent) can keep calling tools without polling. In the terminal UI, calls made while `run` or `interact` is open render as their own tool rows beside the command.
+
+Up to 16 calls run concurrently per fx process; extra calls wait FIFO, and calls also queue when a target MCP server hits its own concurrency limit. Every result arrives whole up to 16 MiB.
+
+Each call uses the active permission rules, prompt, and automatic review of the agent or subagent that launched the command:
+
+| Environment | When approval is required |
+| --- | --- |
+| Terminal UI | Prompts immediately, even while idle between turns. |
+| Editor (ACP) | Prompts only during an active turn. Calls between turns wait up to 2 minutes for the next turn; ending a turn withdraws an open prompt and retries on the next turn. |
+| `fx ask` | Prompts on the terminal when interactive; otherwise refuses the call. |
+| Subagent (outside terminal UI) | Asks its parent while the subagent's run is active; refuses calls after the run ends. |
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Tool succeeded; stdout holds its output. |
+| `1` | Call failed, or connection to fx was lost. |
+| `2` | Invalid usage, such as arguments that aren't a JSON object. |
+| `3` | Called outside an fx shell command, the command/session/run ended, an editor approval timed out after 2 minutes with no prompt, or the session runs a different fx version. |
+| `4` | Waited 2 minutes for a slot (16 concurrent calls in fx, or the server's own limit). Nothing ran. |
+| `5` | Permission denied (or `fx ask` couldn't prompt). Nothing ran. The message states why, such as a payload too large for automatic review. |
+| `6` | Tool returned an error, printed to stderr. |
+| `7` | Tool returned more than 16 MiB. Nothing was written or saved. |
 
 ---
 

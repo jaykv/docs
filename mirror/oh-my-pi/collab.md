@@ -45,7 +45,7 @@ The link decides the access level.
 
 | Link from | Guests can |
 |---|---|
-| `/collab` | Read the whole session, send prompts, interrupt the agent with `Esc`, answer questions the agent asks, and steer, kill, or revive your subagents in the Agent Hub. |
+| `/collab` | Read the whole session, send prompts, interrupt the agent with <kbd>Esc</kbd>, answer questions the agent asks, and steer, kill, or revive your subagents in the Agent Hub. |
 | `/collab view` | Read everything live, including subagent transcripts. They cannot prompt, interrupt, or control agents. |
 
 A guest's prompt appears in everyone's transcript with their name. Set yours with `collab.displayName`; the default is your OS username.
@@ -93,21 +93,28 @@ omp collab link <instanceId> --view
 
 `omp stream` broadcasts your omp sessions to a public page at `live.omp.sh/<username>`, with a chat column. Viewers see what your terminal shows. They cannot type into the session.
 
-Streaming needs a Stencil account, which is invite-only. Sign in once: run `/login` in omp and choose **Stencil (invite only)**. Your Stencil username is your channel.
+Streaming needs a Stencil account, which is invite-only. Sign in once: run `/login` in omp and choose **Stencil**. Your Stencil username is your channel.
 
-1. In your project directory, start the stream:
+**1. Stream**
 
-   ```sh
-   omp stream --title "Refactoring the parser"
-   ```
+In your project directory, start the stream:
 
-2. In another terminal, start `omp` in the same directory. Each interactive session started while the stream runs joins it as its own pane. Its status line shows **● LIVE** and the viewer count.
+```sh
+omp stream --title "Refactoring the parser"
+```
 
-3. Press `Ctrl+C` in the stream terminal to go offline.
+**2. Sessions**
 
-Sessions that were already running when you started `omp stream` are not attached. Restart them.
+In another terminal, start `omp` in the same directory. Each interactive session started while the stream runs joins it as its own pane. Its status line shows **● LIVE** and the viewer count.
 
-The stream terminal is a chat console. Type a message and press `Enter` to chat as the channel owner. `/title <text>` changes the title, and `/quit` stops the stream.
+**3. Offline**
+
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the stream terminal to go offline.
+
+> [!NOTE]
+> Sessions that were already running when you started `omp stream` are not attached. Restart them.
+
+The stream terminal is a chat console. Type a message and press <kbd>Enter</kbd> to chat as the channel owner. `/title <text>` changes the title, and `/quit` stops the stream.
 
 | Flag | Default | What it does |
 |---|---|---|
@@ -132,7 +139,7 @@ omp play                      # newest recording
 omp play <file> -s 2 -i 1     # 2x speed, pauses capped at 1 second
 ```
 
-During playback, `Space` pauses and resumes. `q`, `Esc`, or `Ctrl+C` quits.
+During playback, <kbd>Space</kbd> pauses and resumes. <kbd>q</kbd>, <kbd>Esc</kbd>, or <kbd>Ctrl</kbd>+<kbd>C</kbd> quits.
 
 Publish a recording as a clip on `live.omp.sh`:
 
@@ -158,7 +165,8 @@ omp clip -t "Streaming the lexer" -d "Rewrote the tokenizer live"
 - common credential formats, such as provider API keys, JWTs, and private key blocks;
 - anything matching a pattern you add to `stream.redactPatterns`.
 
-> **Warning:** Redaction only catches secrets omp can recognize. A token in an unusual format that omp has never seen is shown. A stream is public, and a row that has been sent cannot be recalled. Chat messages you type in the stream console are not redacted.
+> [!WARNING]
+> Redaction only catches secrets omp can recognize. A token in an unusual format that omp has never seen is shown. A stream is public, and a row that has been sent cannot be recalled. Chat messages you type in the stream console are not redacted.
 
 Everything else on screen is visible to viewers: your prompts, file contents, command output, and paths. Recordings are redacted the same way when they are captured, so a clip uploads exactly what the recording file holds.
 
@@ -183,14 +191,14 @@ See [What leaves your machine](https://omp.sh/docs/privacy).
 | **Collab ended: …** | The relay closed the room or the connection fell too far behind. Run `/collab` again and send guests the new link. With `collab.autoStart` on, omp hosts a replacement room by itself. |
 | A guest's link stopped working. | The host switched sessions or stopped sharing. Links do not carry over to another session. |
 | `omp collab link` fails with `stale_generation`. | The session started a new room since you listed it. Run `omp collab list` again. |
-| **stream: a stencil.so account is required: run omp and use /login → Stencil, or set STENCIL_API_KEY** | Sign in with `/login` and choose **Stencil (invite only)**. |
+| **stream: a stencil.so account is required: run omp and use /login → Stencil, sign in to Stencil in Tern, or set STENCIL_API_KEY** | Sign in with `/login` and choose **Stencil**. |
 | A session does not appear on the stream. | It was started before `omp stream`, or in a different directory. Restart it in the stream's directory. |
 | **no recordings in …; start one with /record** | `omp play` and `omp clip` found nothing to use. Record a session first, or pass a file path. |
 | **omp play needs an interactive terminal** | Run `omp play` directly in a terminal, not through a pipe. |
 
 ## Related
 
-- [Sessions](https://omp.sh/docs/sessions): share a finished conversation as a link or export it
-- [What leaves your machine](https://omp.sh/docs/privacy): the full picture of what omp sends and where
-- [Subagents](https://omp.sh/docs/subagents): the Agent Hub that collab guests can use
-- [CLI reference](https://omp.sh/docs/cli): every flag for `omp join`, `omp collab`, `omp stream`, `omp play`, and `omp clip`
+- [Sessions](https://omp.sh/docs/sessions): Share a finished conversation as a link or export it
+- [What leaves your machine](https://omp.sh/docs/privacy): The full picture of what omp sends and where
+- [Subagents](https://omp.sh/docs/subagents): The Agent Hub that collab guests can use
+- [CLI reference](https://omp.sh/docs/cli): Every flag for `omp join`, `omp collab`, `omp stream`, `omp play`, and `omp clip`

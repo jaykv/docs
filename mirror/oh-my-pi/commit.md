@@ -21,10 +21,21 @@ omp never commits on its own. When you want a commit, pick the tool that fits:
 
 How it works:
 
-1. omp keeps a record of every line it writes, including files changed by commands and scripts it ran.
-2. `/commit` builds a draft from that record. Lines omp wrote are selected. Everything else is left out.
-3. Lines that need a decision are flagged for review, for example when omp edited lines you had not committed yet, or when a formatter rewrote omp's lines afterwards. omp resolves these before it commits.
-4. omp writes a message in the style of your recent commits and creates the commit. Your commit hooks run as they do for `git commit`.
+**1. Record**
+
+omp keeps a record of every line it writes, including files changed by commands and scripts it ran.
+
+**2. Draft**
+
+`/commit` builds a draft from that record. Lines omp wrote are selected. Everything else is left out.
+
+**3. Review**
+
+Lines that need a decision are flagged for review, for example when omp edited lines you had not committed yet, or when a formatter rewrote omp's lines afterwards. omp resolves these before it commits.
+
+**4. Commit**
+
+omp writes a message in the style of your recent commits and creates the commit. Your commit hooks run as they do for `git commit`.
 
 Add instructions after the command to steer it:
 
@@ -33,7 +44,8 @@ Add instructions after the command to steer it:
 /commit only the changes under packages/api
 ```
 
-`/commit` does not push. Ask omp to push when you want that.
+> [!NOTE]
+> `/commit` does not push. Ask omp to push when you want that.
 
 | Behavior | Detail |
 |---|---|
@@ -94,26 +106,26 @@ omp git HEAD~2     # pin the view to one commit
 omp git -C ~/projects/app
 ```
 
-`/git <revision>` pins the in-session view the same way. Press `?` for the full key list.
+`/git <revision>` pins the in-session view the same way. Press <kbd>?</kbd> for the full key list.
 
 | Keys | Action |
 |---|---|
-| `Up` / `Down`, `Enter` | Move the selection; open a file in the diff |
-| `Tab` | Switch between the diff and the change list |
-| `]` / `[` | Next or previous file |
-| `Alt+Down` / `Alt+Up` | Next or previous change |
-| `Space` | Stage or unstage the row |
-| `s` / `u` | Stage or unstage the hunk, or the selected lines |
-| `Shift+Up` / `Shift+Down` | Select lines in the diff |
-| `x` (twice) | Discard the hunk or selected lines |
-| `Delete` (twice) | Discard the file or folder |
-| `v`, or `1` to `4` | Change the diff view: file, split, inline, or hunk |
-| `b` | Ignore whitespace, then formatting |
-| `w` | Wrap long lines |
-| `t` | Switch between paths and a folder tree |
-| `c` | Write the commit message. Leave it empty to have one generated. |
-| `r` | Refresh |
-| `q` | Quit |
+| <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>Enter</kbd> | Move the selection; open a file in the diff |
+| <kbd>Tab</kbd> | Switch between the diff and the change list |
+| <kbd>]</kbd> / <kbd>[</kbd> | Next or previous file |
+| <kbd>Alt</kbd>+<kbd>Down</kbd> / <kbd>Alt</kbd>+<kbd>Up</kbd> | Next or previous change |
+| <kbd>Space</kbd> | Stage or unstage the row |
+| <kbd>s</kbd> / <kbd>u</kbd> | Stage or unstage the hunk, or the selected lines |
+| <kbd>Shift</kbd>+<kbd>Up</kbd> / <kbd>Shift</kbd>+<kbd>Down</kbd> | Select lines in the diff |
+| <kbd>x</kbd> (twice) | Discard the hunk or selected lines |
+| <kbd>Delete</kbd> (twice) | Discard the file or folder |
+| <kbd>v</kbd>, or <kbd>1</kbd> to <kbd>4</kbd> | Change the diff view: file, split, inline, or hunk |
+| <kbd>b</kbd> | Ignore whitespace, then formatting |
+| <kbd>w</kbd> | Wrap long lines |
+| <kbd>t</kbd> | Switch between paths and a folder tree |
+| <kbd>c</kbd> | Write the commit message. Leave it empty to have one generated. |
+| <kbd>r</kbd> | Refresh |
+| <kbd>q</kbd> | Quit |
 
 The header of the unstaged list also has a wand: describe what belongs in the commit, and omp stages the matching hunks and files for you.
 
@@ -172,7 +184,7 @@ Subagents can work in isolated copies as well. See [Subagents](https://omp.sh/do
 
 ## Related
 
-- [Code review](https://omp.sh/docs/review): review a diff before you commit it
-- [GitHub & GitLab](https://omp.sh/docs/github): open a pull request and watch CI
-- [Editing code](https://omp.sh/docs/editing): how changes reach the working tree
-- [Subagents](https://omp.sh/docs/subagents): isolated copies for parallel work
+- [Code review](https://omp.sh/docs/review): Review a diff before you commit it
+- [GitHub & GitLab](https://omp.sh/docs/github): Open a pull request and watch CI
+- [Editing code](https://omp.sh/docs/editing): How changes reach the working tree
+- [Subagents](https://omp.sh/docs/subagents): Isolated copies for parallel work

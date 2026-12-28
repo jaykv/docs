@@ -21,7 +21,7 @@ Your active context window holds:
 - Tool outputs—file contents, command logs, and search results.
 - Attached images (and bitmap archive frames if `snapcompact` ran).
 
-To opt into larger advertised context windows where a provider offers them (which may carry premium pricing), toggle `/extended-context [on|off|status]` or set `extendedContext: true` (default `false`).
+To opt into larger advertised context windows where a provider offers them (which may carry premium pricing), toggle `/extended-context [on|off|status]` for the current session or set `extendedContext: true` (default `false`) to make it the default.
 
 ## How automatic compaction works
 
@@ -30,8 +30,8 @@ Before calling a compaction method, omp automatically trims stale copies of file
 When usage still crosses the trigger, omp walks `compaction.methodOrder` in order and falls through if a method is unavailable or fails. The default order is:
 
 1. `remote`: provider-native server compaction when the active route supports it.
-2. `snapcompact`: archives older history locally onto dense bitmap images for vision-capable models, with no summarization request.
-3. `handoff`: generates a structured continuation brief covering goals, decisions, progress, and next steps.
+2. `handoff`: generates a structured continuation brief covering goals, decisions, progress, and next steps, in the background and over the warm prompt cache.
+3. `snapcompact`: archives older history locally onto dense bitmap images for vision-capable models, with no summarization request.
 4. `shake`: replaces eligible bulky tool outputs and large blocks with short, recoverable `local://N.log` spill references without calling a model.
 5. `soft`: summarizes older history locally with a model.
 
@@ -48,7 +48,7 @@ By default, `compaction.asyncEnabled: true` speculatively prepares eligible summ
 
 ### What you see on screen
 
-During compaction, omp displays a status indicator; press `Escape` to cancel it. Once complete, a slim divider appears in the transcript—such as `soft-compacted`, `remote-compacted`, or `handed-off`—alongside the token reduction. Pre-compaction turns collapse behind the divider by default (`display.collapseCompacted: true`); press `Ctrl+O` to expand and read the summary.
+During compaction, omp displays a status indicator; press <kbd>Escape</kbd> to cancel it. Once complete, a slim divider appears in the transcript—such as `soft-compacted`, `remote-compacted`, or `handed-off`—alongside the token reduction. Pre-compaction turns collapse behind the divider by default (`display.collapseCompacted: true`); press <kbd>Ctrl</kbd>+<kbd>O</kbd> to expand and read the summary.
 
 ## Manual recovery: `/compact`, `/handoff`, and `/shake`
 
@@ -62,7 +62,7 @@ Choose the lightest command that fits what is wrong:
 | Bulky command logs, images, or reasoning are crowding the window | `/shake [elide\|images\|thinking]` | Strips the selected heavy content in place without summarizing the conversation. |
 | You want a clean slate inside the same session | `/clear` | Drops live conversation context in place while keeping the session ID and file. |
 
-While a turn is streaming, you can queue `/compact` with the follow-up key (`Ctrl+Q` or `Ctrl+Enter`) so compaction runs as soon as the agent yields. Manual `/compact`, `/handoff`, and `/shake` work even when `compaction.enabled` is `false`.
+While a turn is streaming, you can queue `/compact` with the follow-up key (<kbd>Ctrl</kbd>+<kbd>Q</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) so compaction runs as soon as the agent yields. Manual `/compact`, `/handoff`, and `/shake` work even when `compaction.enabled` is `false`.
 
 ### Direct a compaction with focus text
 
@@ -80,17 +80,20 @@ Use `/handoff` at natural phase boundaries—such as moving from investigation t
 /handoff Preserve the failing test output, hypotheses ruled out, and the next two files to update.
 ```
 
-> **Note:** Despite the name, `/handoff` compacts the **current session in place**. Your session ID, title, and branch stay the same, and it does not open a new session or save a Markdown file by default (`compaction.handoffSaveToDisk: true` saves Markdown artifacts for *automatic* handoffs only). To start a separate session, use `/fork` or `/new` on [Sessions](https://omp.sh/docs/sessions).
+> [!NOTE]
+> Despite the name, `/handoff` compacts the **current session in place**. Your session ID, title, and branch stay the same, and it does not open a new session or save a Markdown file by default (`compaction.handoffSaveToDisk: true` saves Markdown artifacts for *automatic* handoffs only). To start a separate session, use `/fork` or `/new` on [Sessions](https://omp.sh/docs/sessions).
 
-Because `/handoff` prepares its summary in the background, it does not abruptly tear down a running turn. Press `Escape` while it generates to cancel without modifying context.
+Because `/handoff` prepares its summary in the background, it does not abruptly tear down a running turn. Press <kbd>Escape</kbd> while it generates to cancel without modifying context.
 
 ### Drop bulk without summarizing (`/shake`)
 
-| Command | Removes | Recovery |
+A shake changes what the model receives, not what you see in the conversation. The session appends the reductions to the current branch and displays a compaction divider. Resuming the branch reuses the reductions; branching from before the shake leaves them behind.
+
+| Command | Excludes from model context | Where the original remains |
 | --- | --- | --- |
 | `/shake` or `/shake elide` | Eligible tool outputs, large fenced/XML blocks, and reasoning blocks of older turns | Saved to recoverable `local://N.log` spill files in persisted sessions. |
-| `/shake images` | Image blocks from the active context | Not recoverable (no spill file created). |
-| `/shake thinking` | Stored reasoning blocks not required for native provider replay | Not recoverable (no spill file created). |
+| `/shake images` | Image blocks from the active context | Original session messages; no spill file. |
+| `/shake thinking` | Reasoning blocks not required for native provider replay | Original session messages; no spill file. |
 
 If a result removed by `/shake elide` becomes important later, ask omp to read the `local://N.log` reference from its placeholder.
 
@@ -111,7 +114,7 @@ compaction:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `compaction.enabled` | `true` | Enables automatic context maintenance. Manual commands still work when `false`. |
-| `compaction.methodOrder` | `[remote, snapcompact, handoff, shake, soft]` | Ordered fallback list for automatic maintenance. |
+| `compaction.methodOrder` | `[remote, handoff, snapcompact, shake, soft]` | Ordered fallback list for automatic maintenance. |
 | `compaction.thresholdPercent` | `-1` | Trigger as a percentage (1–99). `-1` uses window minus reserve, capped at 690K tokens. |
 | `compaction.thresholdTokens` | `-1` | Fixed token trigger when positive; overrides `thresholdPercent`. |
 | `compaction.modelThresholds` | `{}` | Per-model map of `provider/model-id` or `provider/*` to a token base (`500000`), fixed trigger (`"f500000"`), or percentage (`"80%"`). |
@@ -150,12 +153,12 @@ compaction:
 | `/compact` says session is too small or already compacted | Not enough older history exists past the latest boundary. Continue working and compact later. |
 | `snapcompact` fails | Snapcompact requires a vision-capable model and a font covering the text. Run `/compact soft` or `/compact remote` instead. |
 | Context is still nearly full after compaction | Run `/shake` to clear bulky outputs or images, lower `compaction.keepRecentTokens`, or run `/compact soft` with a tight focus. |
-| An important earlier detail went missing | Press `Ctrl+O` on the compaction divider to inspect the summary, or open `/tree` to revisit the full pre-compaction history. |
+| An important earlier detail went missing | Press <kbd>Ctrl</kbd>+<kbd>O</kbd> on the compaction divider to inspect the summary, or open `/tree` to revisit the full pre-compaction history. |
 | `/handoff` failed or timed out | Read the reported provider error; original context stays intact. Retry once credentials or network recover, or increase `compaction.handoffTimeoutSeconds`. |
 
 ## Related
 
-- [Sessions](https://omp.sh/docs/sessions): start fresh sessions, fork, export, and clean up saved history.
-- [Session tree](https://omp.sh/docs/session-tree): revisit turns before a compaction boundary or switch branches.
-- [Memory](https://omp.sh/docs/memory): store durable facts across separate sessions.
-- [Context files](https://omp.sh/docs/context-files): keep `AGENTS.md` and standing instructions lean.
+- [Sessions](https://omp.sh/docs/sessions): Start fresh sessions, fork, export, and clean up saved history.
+- [Session tree](https://omp.sh/docs/session-tree): Revisit turns before a compaction boundary or switch branches.
+- [Memory](https://omp.sh/docs/memory): Store durable facts across separate sessions.
+- [Context files](https://omp.sh/docs/context-files): Keep `AGENTS.md` and standing instructions lean.

@@ -4,7 +4,7 @@
 
 Slash commands control a running session: switch models, compact context, start a mode, share the transcript. They differ from the [CLI](https://omp.sh/docs/cli), which you run from your shell before or outside a session.
 
-Type `/` in the prompt to open the command menu. Keep typing to filter, press `Tab` to complete, and `Enter` to run.
+Type `/` in the prompt to open the command menu. Keep typing to filter, press <kbd>Tab</kbd> to complete, and <kbd>Enter</kbd> to run.
 
 ```text
 /rename investigate checkout timeout
@@ -42,7 +42,7 @@ See [Sessions](https://omp.sh/docs/sessions).
 | Command | What it does |
 |---|---|
 | `/tree` | Open the session tree and switch to another branch. |
-| `/branch` | Rewind to an earlier message in a new session and leave this one unchanged. Alias: `/rewind`. |
+| `/branch` | Rewind this session to an earlier message and keep the path you leave as a branch. Alias: `/rewind`. |
 | `/fork` | Copy this session into a new one. |
 | `/fork pane\|window\|tab` | Open the fork in a new terminal pane or window. |
 | `/retry` | Retry the last failed turn. |
@@ -60,7 +60,9 @@ See [Session tree](https://omp.sh/docs/session-tree).
 | `/shake [elide\|images\|thinking]` | Drop heavy content without summarizing: tool results and large blocks (default), images, or thinking blocks. |
 | `/clear` | Clear the conversation context and keep the session. |
 | `/fresh` | Reset the connection state with the provider. The transcript does not change. |
-| `/extended-context [on\|off\|status]` | Turn larger context windows on or off. |
+| `/reload` | Reload everything that reaches the model and apply it now: prompt files (`SYSTEM.md`, `SYSTEM_TEMPLATE.md`, `APPEND_SYSTEM.md`), context files, rules, skills, task agents, custom commands, plugins, and MCP server connections, plus held tool and setting changes. The next request rebuilds the cached prompt once. Reports when the model's context is already current. Extension hooks and tools still need a restart. Also works in a subagent's view, where it refreshes that subagent. |
+| `/reload tree` | Run `/reload`, then reload every live (not parked) subagent below the current session, including subagents of subagents. Parked subagents load the current files when they resume. |
+| `/extended-context [on\|off\|status]` | Turn larger context windows on or off for this session. |
 | `/memory view` | Show the memory text currently added to the session. `/memory` alone does the same. |
 | `/memory stats`, `/memory diagnose` | Show memory statistics or run diagnostics. |
 | `/memory queue`, `/memory sync` | Show memory updates waiting to be merged, or merge them now. |
@@ -77,7 +79,7 @@ See [Context & compaction](https://omp.sh/docs/context) and [Memory](https://omp
 |---|---|
 | `/model` | Open the model picker and assign models to roles. Alias: `/models`. |
 | `/switch [model]` | Switch model for this session only. Accepts a loose name, `provider/id`, `@role`, and a `:level` suffix. |
-| `/effort [level]` | Set the thinking level for this session: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, or `auto`. |
+| `/effort [level]` | Set the thinking level for this session: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `persistent`, or `auto`. |
 | `/modelpreset` | Pick a saved model preset to switch to. `/modelpreset list` prints them. |
 | `/modelpreset save\|switch\|delete <name>` | Save the current role models and thinking level as a preset, apply one, or delete one. |
 | `/fast [on\|off]` | Toggle fast service (priority tier). |
@@ -180,6 +182,7 @@ See [Commits & git](https://omp.sh/docs/commit), [Code review](https://omp.sh/do
 | `/skills installed`, `/skills update [spec]...` | List or update installed registry skills. |
 | `/skills learned`, `/skills forget <name>` | Review skills omp learned on its own, or delete one. |
 | `/skillful [on\|off\|status]` | Turn the skills listing in the system prompt on or off for this session. |
+| `/text-tools [on\|off\|reset\|status]` | Dangerous: let the current model call tools by writing them as text. Saved per model. |
 | `/forget-approvals` | Forget every file and folder approval that the **Ask and remember** approval mode recorded. |
 | `/ssh add <name> --host <host>` | Save an SSH host. Also accepts `--user`, `--port`, `--key`, and `--scope project\|user`. |
 | `/ssh list`, `/ssh remove <name>` | List or remove saved hosts. |
@@ -240,7 +243,7 @@ See [Sessions](https://omp.sh/docs/sessions) and [Collab & streaming](https://om
 | `/marketplace install [--force] [name@marketplace]` | Install a plugin. |
 | `/marketplace installed` | List installed marketplace plugins. |
 | `/marketplace uninstall\|upgrade [name@marketplace]` | Remove or upgrade a plugin. |
-| `/reload-plugins` | Reload plugin skills, commands, agents, and MCP servers. Extension hooks and tools need a restart. |
+| `/reload keep` | Reload plugin skills, commands, agents, MCP servers, and prompt files without breaking the prompt cache. The model sees the changes at its next prompt refresh; `/reload` applies them now. Extension hooks and tools need a restart. |
 | `/stats [--port <port>] [--host <host>]` | Open the local usage dashboard. |
 | `/trace` | Open this session's trace in the usage dashboard. |
 | `/changelog` | Show recent changes. `/changelog full` shows everything; `/changelog last [N]` shows the last N releases. |
@@ -259,7 +262,8 @@ The command menu also lists commands that do not ship with omp:
 | MCP prompts | `/<server>:<prompt>` | Prompts published by connected MCP servers. See [MCP servers](https://omp.sh/docs/mcp). |
 | Extension commands | `/<name>` | Extensions and plugins. See [Ways to extend omp](https://omp.sh/docs/extend). |
 
-Built-in names are reserved. `/review`, `/green`, `/annotate`, and `/init` ship with omp but are ordinary commands, so a command of your own with the same name replaces them.
+> [!NOTE]
+> Built-in names are reserved. `/review`, `/green`, `/annotate`, and `/init` ship with omp but are ordinary commands, so a command of your own with the same name replaces them.
 
 ## Shortcuts for typing commands
 
@@ -274,7 +278,7 @@ Guests in a shared session can run only `/dump`, `/export`, `/copy`, `/open`, `/
 
 ## Related
 
-- [CLI reference](https://omp.sh/docs/cli): commands and flags you run from the shell
-- [Keybindings](https://omp.sh/docs/keybindings): shortcuts for the same actions
-- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): write your own slash commands
-- [Using omp](https://omp.sh/docs/using): how the prompt and transcript work
+- [CLI reference](https://omp.sh/docs/cli): Commands and flags you run from the shell
+- [Keybindings](https://omp.sh/docs/keybindings): Shortcuts for the same actions
+- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): Write your own slash commands
+- [Using omp](https://omp.sh/docs/using): How the prompt and transcript work

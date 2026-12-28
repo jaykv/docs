@@ -8,7 +8,7 @@ MCP is for tools someone else already built. To package your own prompts or scri
 
 ## Add your first server
 
-Run the guided setup inside a session:
+**1. Run the guided setup inside a session**
 
 ```text
 /mcp add
@@ -23,13 +23,15 @@ If you already know the details, add the server in one line:
 /mcp add acme --url https://mcp.example.com/mcp
 ```
 
-Then check that it connects:
+**2. Check that it connects**
 
 ```text
 /mcp test filesystem
 ```
 
-Now ask for the work. You do not need to name the server's tools:
+**3. Ask for the work**
+
+You do not need to name the server's tools:
 
 > Summarize the Markdown files in my Documents folder.
 
@@ -83,7 +85,8 @@ After you edit the file, run `/mcp reload`.
 | `timeout` | All | Request timeout in milliseconds. `0` turns it off. The default is 10 minutes for tool calls and 30 seconds for everything else. |
 | `instructions` | All | Set `false` to keep the server's own instructions out of the system prompt. Its tools stay available. |
 
-A server takes either `command` or `url`, not both.
+> [!NOTE]
+> A server takes either `command` or `url`, not both.
 
 ## Where omp finds servers
 
@@ -160,14 +163,15 @@ If the provider needs a registered client or specific scopes, add an `oauth` blo
 | `redirectUri`, `callbackPort`, `callbackPath` | Where the provider sends you after sign-in. The local listener defaults to port `3000` and path `/callback`. |
 | `prompt` | The OAuth `prompt` parameter, such as `consent` or `select_account`. |
 
-An `Authorization` header you set yourself takes precedence over the stored OAuth credential. Remove a stale header before you run `/mcp reauth`.
+> [!NOTE]
+> An `Authorization` header you set yourself takes precedence over the stored OAuth credential. Remove a stale header before you run `/mcp reauth`.
 
 ## Manage servers
 
 | Command | What it does |
 |---|---|
 | `/mcp list` | Show every server, the file it came from, and its state. |
-| `/mcp test <name>` | Try a connection and report the result. Press `Esc` to cancel. |
+| `/mcp test <name>` | Try a connection and report the result. Press <kbd>Esc</kbd> to cancel. |
 | `/mcp reload` | Re-read all config files and reconnect. |
 | `/mcp reconnect <name>` | Restart one server. |
 | `/mcp enable <name>` | Turn a server on. |
@@ -184,6 +188,8 @@ An `Authorization` header you set yourself takes precedence over the stored OAut
 
 Server tools appear to the model as `mcp__<server>_<tool>`. You can see them in `/tools`.
 
+A server that publishes more than 12 tools appears as one namespace instead: an `mcp-<server>` command in `bash` and a `<server>` global in `eval`. When the tool names share prefixes such as `auth_` and `cloud_`, omp groups them, so the model runs `mcp-<server> auth get_user …` or `await <server>.auth.get_user({ … })` and reads a group's commands only when it needs them. Set `mcp.namespaceThreshold` to change the limit, or to `0` to keep one command per tool.
+
 ## Share servers across sessions
 
 omp does not start a separate copy of every server for every session. A background service, the omp daemon, hosts your MCP servers, and each session attaches to it. A server starts the first time a session calls it, not when omp starts.
@@ -191,7 +197,7 @@ omp does not start a separate copy of every server for every session. A backgrou
 How a server is shared depends on the server:
 
 - A stateless server runs once and serves every session with matching configuration. It stops after five minutes without use, and the next call starts it again.
-- A server that keeps per-connection state gets one process per session, which stops when the session ends.
+- A server that keeps per-connection state is shared by sessions attached at the same time when it runs over `stdio`; a remote one gets one session per omp session. It stops when the last session ends.
 
 omp detects which kind a server is. `/mcp list` shows each server's state, for example **running, pid 4821, shared by 3 sessions**.
 
@@ -234,6 +240,7 @@ You can ask omp to connect a server without editing any file: "Mount the MCP ser
 |---|---|---|
 | `mcp.enableProjectConfig` | `true` | Load servers from project-level files. |
 | `mcp.evalNamespaces` | `false` | Give the model each server as a namespace inside the `eval` tool instead of as separate tools. Useful when servers publish many tools. |
+| `mcp.namespaceThreshold` | `12` | Present a server with more than this many tools as one namespace: an `mcp-<server>` bash command and an `eval` global, with tools grouped by shared name prefixes. `0` turns it off. |
 | `mcp.renderMarkdownResults` | `true` | Render text results as Markdown in the transcript. |
 | `mcp.notifications` | `false` | Add resource updates from servers to the conversation. |
 | `mcp.notificationDebounceMs` | `500` | How long omp groups resource updates before it adds them. |
@@ -263,7 +270,7 @@ You can ask omp to connect a server without editing any file: "Mount the MCP ser
 
 ## Related
 
-- [Plugins & marketplaces](https://omp.sh/docs/plugins): install packages that bundle MCP servers with skills and commands.
-- [Authoring MCP servers](https://omp.sh/docs/mcp-authoring): build a server that works well with omp.
-- [Credentials & secrets](https://omp.sh/docs/secrets): where OAuth sign-ins are stored.
-- [Settings](https://omp.sh/docs/settings): change the `mcp.*` settings.
+- [Plugins & marketplaces](https://omp.sh/docs/plugins): Install packages that bundle MCP servers with skills and commands.
+- [Authoring MCP servers](https://omp.sh/docs/mcp-authoring): Build a server that works well with omp.
+- [Credentials & secrets](https://omp.sh/docs/secrets): Where OAuth sign-ins are stored.
+- [Settings](https://omp.sh/docs/settings): Change the `mcp.*` settings.

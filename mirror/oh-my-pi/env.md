@@ -22,7 +22,8 @@ omp reads the shell environment first. For any variable the shell does not set, 
 
 The first value found wins. A shell export always beats a file.
 
-When a variable, a setting, and a flag control the same thing, the flag wins, then the variable, then the settings file.
+> [!NOTE]
+> When a variable, a setting, and a flag control the same thing, the flag wins, then the variable, then the settings file.
 
 ## Provider keys
 
@@ -119,7 +120,7 @@ See [Custom & local models](https://omp.sh/docs/custom-models) to define endpoin
 
 | Variable | What it does |
 |---|---|
-| `VISUAL`, `EDITOR` | Editor that `Ctrl+G` and commands such as `/todo edit` open. `VISUAL` is preferred. |
+| `VISUAL`, `EDITOR` | Editor that <kbd>Ctrl</kbd>+<kbd>G</kbd> and commands such as `/todo edit` open. `VISUAL` is preferred. |
 | `PI_NO_TITLE` | Any value turns off automatic session titles. Same as `--no-title`. |
 | `PI_NO_PTY` | `1` runs shell commands without a pseudo-terminal. Same as `--no-pty`. |
 | `PI_MOTION` | Animation preset: `full`, `reduced`, or `none`. Same as `--motion`. |
@@ -176,7 +177,7 @@ Shell commands that omp runs can read these. Use them in hooks and scripts.
 
 ## Related
 
-- [Providers](https://omp.sh/docs/providers): every provider and how to connect it
-- [Settings](https://omp.sh/docs/settings): the settings file and its precedence
-- [CLI reference](https://omp.sh/docs/cli): flags that override these variables for one run
-- [Credentials & secrets](https://omp.sh/docs/secrets): how keys and sign-ins are stored
+- [Providers](https://omp.sh/docs/providers): Every provider and how to connect it
+- [Settings](https://omp.sh/docs/settings): The settings file and its precedence
+- [CLI reference](https://omp.sh/docs/cli): Flags that override these variables for one run
+- [Credentials & secrets](https://omp.sh/docs/secrets): How keys and sign-ins are stored

@@ -12,11 +12,13 @@ A session is stored as a **tree**, not a flat log. If an approach does not pan o
 
 While a turn is running, you stay in control:
 
-- Press `Esc` to interrupt immediately.
+- Press <kbd>Esc</kbd> to interrupt immediately.
 - Send a message while omp is working to **steer** the current turn after its active tool call finishes.
-- Press `Ctrl+Q` (or `Ctrl+Enter` where supported) to queue a **follow-up** message that runs only after the current turn completes.
+- Press <kbd>Ctrl</kbd>+<kbd>Q</kbd> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> where supported) to queue a **follow-up** message that runs only after the current turn completes.
 
-See [Using omp](https://omp.sh/docs/using), [Sessions](https://omp.sh/docs/sessions), and [Session tree](https://omp.sh/docs/session-tree).
+- [Using omp](https://omp.sh/docs/using): The prompt, the transcript, and steering a running turn.
+- [Sessions](https://omp.sh/docs/sessions): Resume, name, pin, move, share, and clean up sessions.
+- [Session tree](https://omp.sh/docs/session-tree): Rewind to an earlier turn or fork a new path.
 
 ## Tools and approvals
 
@@ -39,9 +41,13 @@ Before a tool runs, omp checks your **approval mode** (`tools.approvalMode`):
 | `always-ask` | Auto-approves read-only tools; prompts before file writes and execution |
 | `always-ask-cached` | Prompts before reads, writes, and execution, and lets you remember an approval for a file or folder for this session or permanently (`/forget-approvals` clears saved grants) |
 
-Two extra safeguards apply in every mode, including `yolo`: `tools.restrictedFolders` forces explicit approval for any access inside sensitive directories, and `toolInterceptor` rules can block or require confirmation for matching tool calls before they run.
+> [!NOTE]
+> Two extra safeguards apply in every mode, including `yolo`: `tools.restrictedFolders` forces explicit approval for any access inside sensitive directories, and `toolInterceptor` rules can block or require confirmation for matching tool calls before they run.
 
-See [Built-in tools](https://omp.sh/docs/tools), [Tool approvals](https://omp.sh/docs/approvals), [Files & shell](https://omp.sh/docs/files), and [Editing code](https://omp.sh/docs/editing).
+- [Built-in tools](https://omp.sh/docs/tools): What each tool does and how to turn it on or off.
+- [Tool approvals](https://omp.sh/docs/approvals): Choose what runs on its own and what asks first.
+- [Files & shell](https://omp.sh/docs/files): Read, search, and run commands in your project.
+- [Editing code](https://omp.sh/docs/editing): How omp changes files, and how to undo it.
 
 ## Context and compaction
 
@@ -54,7 +60,9 @@ As a session grows, two mechanisms keep context focused:
 
 You can also compact manually with `/compact`, move a distilled summary into a clean session with `/handoff`, or enable an optional cross-session [memory](https://omp.sh/docs/memory) backend (`memory.backend`, off by default) when you want omp to retain facts across sessions.
 
-See [Context & compaction](https://omp.sh/docs/context), [Context files](https://omp.sh/docs/context-files), and [Memory](https://omp.sh/docs/memory).
+- [Context & compaction](https://omp.sh/docs/context): Keep long sessions sharp as the context fills.
+- [Context files](https://omp.sh/docs/context-files): Give omp standing project instructions.
+- [Memory](https://omp.sh/docs/memory): Let omp remember across sessions.
 
 ## Models and roles
 
@@ -68,9 +76,12 @@ omp does not lock you to one provider or one model. You can sign in to multiple 
 - `commit` handles commit generation; `advisor` powers the inline reviewer model.
 - Specialized roles (`web`, `image`, `speech`, `dictation`, `judge`, `memory`) route non-chat capabilities.
 
-Switch models anytime with `/model` (persisted default) or `/switch` (current session only), adjust reasoning effort with `/effort` or `Shift+Tab`, save role combinations with `/modelpreset`, and configure fallback chains so rate limits or outages do not break a run.
+Switch models anytime with `/model` (persisted default) or `/switch` (current session only), adjust reasoning effort with `/effort` or <kbd>Shift</kbd>+<kbd>Tab</kbd>, save role combinations with `/modelpreset`, and configure fallback chains so rate limits or outages do not break a run.
 
-See [Providers](https://omp.sh/docs/providers), [Models & roles](https://omp.sh/docs/roles), [Speed, usage & cost](https://omp.sh/docs/usage), and [Prewalk](https://omp.sh/docs/prewalk).
+- [Providers](https://omp.sh/docs/providers): Connect an account or API key.
+- [Models & roles](https://omp.sh/docs/roles): Pick models, thinking levels, presets, and fallbacks.
+- [Speed, usage & cost](https://omp.sh/docs/usage): Fast and slow modes, usage limits, and cost.
+- [Prewalk](https://omp.sh/docs/prewalk): Plan with a strong model, build with a fast one.
 
 ## Subagents
 
@@ -78,9 +89,11 @@ When a task has independent parts — auditing several packages, investigating t
 
 Each subagent runs in-process with its own fresh context window so exploratory reads do not bloat your main session, and returns its final result to the parent. By default, recursion depth is `1`, meaning subagents do not spawn further subagents unless you raise `task.maxRecursionDepth`.
 
-Press `Alt+A` (or run `/hub`) to open **Agent Hub**, where you can inspect running subagents, read their live transcripts, send steering messages, or stop a worker without canceling your main session. For continuous second-opinion review on every turn, pair a reviewer model with [Advisor](https://omp.sh/docs/advisor).
+Press <kbd>Alt</kbd>+<kbd>A</kbd> (or run `/hub`) to open **Agent Hub**, where you can inspect running subagents, read their live transcripts, send steering messages, or stop a worker without canceling your main session. For continuous second-opinion review on every turn, pair a reviewer model with [Advisor](https://omp.sh/docs/advisor).
 
-See [Subagents](https://omp.sh/docs/subagents), [Advisor](https://omp.sh/docs/advisor), and [Vibe mode](https://omp.sh/docs/vibe).
+- [Subagents](https://omp.sh/docs/subagents): Delegate work to parallel agents and background jobs.
+- [Advisor](https://omp.sh/docs/advisor): Add a second model that reviews as you go.
+- [Vibe mode](https://omp.sh/docs/vibe): Direct a team of persistent workers.
 
 ## Extensions and customization
 
@@ -97,7 +110,7 @@ Customize omp from lightest to deepest depending on what you need:
 
 ## Related
 
-- [Using omp](https://omp.sh/docs/using): day-to-day prompt controls, steering, and keyboard flow.
-- [Plan mode](https://omp.sh/docs/plan): review a plan before omp touches code.
-- [Ways to extend omp](https://omp.sh/docs/extend): choose the right customization layer for a rule or workflow.
-- [Best practices](https://omp.sh/docs/best-practices): habits that produce cleaner edits and shorter runs.
+- [Using omp](https://omp.sh/docs/using): Day-to-day prompt controls, steering, and keyboard flow.
+- [Plan mode](https://omp.sh/docs/plan): Review a plan before omp touches code.
+- [Ways to extend omp](https://omp.sh/docs/extend): Choose the right customization layer for a rule or workflow.
+- [Best practices](https://omp.sh/docs/best-practices): Habits that produce cleaner edits and shorter runs.

@@ -8,9 +8,19 @@ omp itself does not change. Sessions, slash commands, settings, and keybindings 
 
 ## Get started
 
-1. Get Tern: it is in early access, so join the waitlist at [stencil.so/tern](https://stencil.so/tern).
-2. Open a pane. A pane is one terminal view inside a Tern window.
-3. Run `omp`.
+**1. Get Tern**
+
+It is in early access, so join the waitlist at [stencil.so/tern](https://stencil.so/tern).
+
+**2. Open a pane**
+
+A pane is one terminal view inside a Tern window.
+
+**3. Run omp**
+
+```sh
+omp
+```
 
 There is nothing to configure. omp detects Tern when it starts and switches to the native interface.
 
@@ -25,7 +35,7 @@ If Tern installed omp for you, Tern also keeps it updated. `omp update` and the 
 | Voice | A microphone button in the composer, and a call panel for `/live` |
 | Browser | Tabs omp opens float over its pane as picture-in-picture |
 | Forks | `/fork` opens the fork in a new pane next to the current one |
-| Replies | Images show as cards and files as chips. A web page embedded in a reply is interactive: click to visit, `Esc` to return. |
+| Replies | Images show as cards and files as chips. A web page embedded in a reply is interactive: click to visit, <kbd>Esc</kbd> to return. |
 | Pickers | The model switcher and `@` mentions open above the composer with search and filters |
 | Status line | Segments are clickable: the usage segment opens `/usage`, the tree segment opens `/tree` |
 | Restarts | Open sessions come back after Tern restarts or crashes |
@@ -49,7 +59,7 @@ A finished background agent leaves a receipt in the conversation with its time, 
 
 `/hub` opens the Tape, a timeline of every agent and job in the session.
 
-To send one message to a specific agent, start the draft with an `@agent` mention. The composer shows which agent you are addressing and its state. Press `Esc` to clear the address.
+To send one message to a specific agent, start the draft with an `@agent` mention. The composer shows which agent you are addressing and its state. Press <kbd>Esc</kbd> to clear the address.
 
 ## Review a plan with comments
 
@@ -66,13 +76,21 @@ The review also lets you pick the model before you approve.
 
 With `stt.enabled` on, the composer shows a microphone next to Send. Click it to dictate without holding a key.
 
-1. Click the microphone. It shows **Starting…** while the speech model loads.
-2. Speak when it shows **Recording · Stop**.
-3. Click it again to stop, and wait for **Transcribing…** to finish.
+**1. Click the microphone**
+
+It shows **Starting…** while the speech model loads.
+
+**2. Speak**
+
+Speak when it shows **Recording · Stop**.
+
+**3. Click it again to stop**
+
+Wait for **Transcribing…** to finish.
 
 Text dictated with the button stays in the draft for you to review. It is never sent automatically.
 
-`/live` opens a call panel in place of the composer, with a live wave of your voice, a caption of the transcript, and **Mute** and **End call** buttons. See [Voice](https://omp.sh/docs/voice) for setup.
+`/live` opens a call panel in place of the composer, with a live wave of your voice, a caption of the transcript, the voice model (click it to switch), and **Mute** and **End call** buttons. See [Voice](https://omp.sh/docs/voice) for setup.
 
 ## Keep browser tabs in view
 
@@ -108,15 +126,18 @@ omp also reports whether it is working, waiting on you, done, or failed, so Tern
 | `tui.screen` | Ignored. Tern draws the transcript and composer itself. |
 | `update.auto` | Ignored when Tern manages your omp install. |
 | `composer.providerIcon` | Shows the provider's icon on the model name in the composer. |
+| `composer.bar` | Chooses and orders what the composer bar shows beside the model and Send: the folder, branch, pull request, cost, plan or goal, and other status facts. The status line's segments don't apply there. |
 | `stt.submitTrigger` | Applies to keyboard dictation only, not to the microphone button. |
 
 ## Use the plain interface in Tern
 
-Set `PI_TUI_NATIVE=0` to make omp draw its text interface in a Tern pane:
+Set `TERN_TSP=0` to make omp draw its text interface in a Tern pane:
 
 ```sh
-PI_TUI_NATIVE=0 omp
+TERN_TSP=0 omp
 ```
+
+`TERN_TSP=0` is Tern's own switch, so the same prefix runs `claude`, `codex`, `copilot` or `agy` with their own interface instead of Tern's chat. `PI_TUI_NATIVE=0` turns the native interface off for omp alone.
 
 Inside a terminal multiplexer such as zellij or screen, omp uses the text interface on its own, because the multiplexer does not pass the native interface through.
 
@@ -124,7 +145,7 @@ Inside a terminal multiplexer such as zellij or screen, omp uses the text interf
 
 | Symptom | Fix |
 | --- | --- |
-| omp looks the same as in any terminal | You are inside a multiplexer, or `PI_TUI_NATIVE=0` is set. Run omp directly in a Tern pane. |
+| omp looks the same as in any terminal | You are inside a multiplexer, or `TERN_TSP=0` or `PI_TUI_NATIVE=0` is set. Run omp directly in a Tern pane. |
 | No microphone in the composer | Turn on `stt.enabled`. |
 | Browser tabs do not appear over the pane | Check `browser.tern`. If `browser.relay` is on, omp uses your Chrome instead. |
 | **Tern could not open the fork** | The message names the reason. Use `/fork` again, or resume the session in a new pane yourself. |
@@ -132,7 +153,7 @@ Inside a terminal multiplexer such as zellij or screen, omp uses the text interf
 
 ## Related
 
-- [Using omp](https://omp.sh/docs/using): the composer, the transcript, and steering, which work the same in every terminal
-- [Subagents](https://omp.sh/docs/subagents): what the cards in the tray represent
-- [Voice](https://omp.sh/docs/voice): set up dictation and live voice
-- [Web & browser](https://omp.sh/docs/web): how omp chooses a browser
+- [Using omp](https://omp.sh/docs/using): The composer, the transcript, and steering, which work the same in every terminal
+- [Subagents](https://omp.sh/docs/subagents): What the cards in the tray represent
+- [Voice](https://omp.sh/docs/voice): Set up dictation and live voice
+- [Web & browser](https://omp.sh/docs/web): How omp chooses a browser

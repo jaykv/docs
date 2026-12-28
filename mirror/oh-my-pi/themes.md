@@ -6,7 +6,7 @@ A theme sets the colors of everything omp draws: text, borders, Markdown, syntax
 
 ## Choose a theme
 
-Run `/settings`, open **Appearance**, and select **Dark Theme** or **Light Theme**. Moving through the list previews each theme. Press `Enter` to keep one or `Esc` to go back to the previous theme.
+Run `/settings`, open **Appearance**, and select **Dark Theme** or **Light Theme**. Moving through the list previews each theme. Press <kbd>Enter</kbd> to keep one or <kbd>Esc</kbd> to go back to the previous theme.
 
 omp keeps two theme slots and uses the one that matches your terminal background. When your terminal switches between dark and light, omp follows.
 
@@ -33,6 +33,8 @@ If omp cannot tell whether your terminal is dark or light, it uses the dark slot
 ## Write your own theme
 
 A custom theme is one JSON file in `~/.omp/agent/themes/`. The file name without `.json` is the theme's name. With a named profile, the folder is `~/.omp/profiles/<name>/agent/themes/`.
+
+**1. Save the theme file**
 
 Save this as `~/.omp/agent/themes/ink.json`:
 
@@ -130,6 +132,8 @@ Save this as `~/.omp/agent/themes/ink.json`:
 }
 ```
 
+**2. Select it**
+
 Then open `/settings` and select `ink` under **Dark Theme**.
 
 While a custom theme is active, omp watches its file. Save a valid change and the screen repaints. If you save a broken file, omp keeps the last version that loaded.
@@ -155,7 +159,8 @@ These keys are optional:
 | `btwMode` | Uses `accent`. |
 | `subagent1` to `subagent6` | omp picks subagent name colors that contrast with the theme. |
 
-A custom theme cannot reuse the name of a bundled theme. The bundled one wins.
+> [!NOTE]
+> A custom theme cannot reuse the name of a bundled theme. The bundled one wins.
 
 ## Override symbols
 
@@ -179,7 +184,7 @@ A theme can pick a symbol preset and replace individual symbols. Add a `symbols`
 | Key group | What it changes |
 |---|---|
 | `key.*` | Glyphs in key hints: `key.esc`, `key.enter`, `key.tab`, `key.space`, `key.backspace`, `key.delete`, `key.up`, `key.down`, `key.left`, `key.right`, `key.ctrl`, `key.alt`, `key.shift`, `key.super`, and `key.joiner` between keys. |
-| `mention.*` | Icons in the `@` mention menu and mention chips: `mention.file`, `mention.folder`, `mention.model`, `mention.agent`, `mention.session`, `mention.git`, `mention.diff`, `mention.branch`, `mention.commit`, `mention.tag`, `mention.issue`, `mention.pr`, `mention.mcp`, `mention.ssh`, `mention.peer`. |
+| `mention.*` | Icons in the `@` mention menu and mention chips: `mention.file`, `mention.folder`, `mention.model`, `mention.agent`, `mention.session`, `mention.git`, `mention.diff`, `mention.branch`, `mention.commit`, `mention.tag`, `mention.issue`, `mention.pr`, `mention.integration`, `mention.ssh`, `mention.peer`. |
 | `status.*`, `nav.*`, `tree.*`, `icon.*`, `tool.*` | Status marks, cursors, tree lines, and icons. |
 | `boxRound.*`, `boxSharp.*` | Border corners, edges, and junctions. |
 
@@ -258,6 +263,6 @@ Fix the file, or pick another theme in `/settings`.
 
 ## Related
 
-- [Settings](https://omp.sh/docs/settings): where `config.yml` lives and how to edit it.
-- [Using omp](https://omp.sh/docs/using): the prompt and transcript the theme colors.
-- [Keybindings](https://omp.sh/docs/keybindings): change the keys the `key.*` symbols label.
+- [Settings](https://omp.sh/docs/settings): Where `config.yml` lives and how to edit it.
+- [Using omp](https://omp.sh/docs/using): The prompt and transcript the theme colors.
+- [Keybindings](https://omp.sh/docs/keybindings): Change the keys the `key.*` symbols label.

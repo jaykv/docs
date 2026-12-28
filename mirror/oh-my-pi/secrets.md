@@ -12,7 +12,8 @@ The recommended way to sign in is `/login` inside a session (or `omp login` from
 /logout anthropic
 ```
 
-Paste API keys or callback URLs only into omp's login prompt—never into a chat message. omp excludes `/login <callback-or-code>` commands from composer history.
+> [!IMPORTANT]
+> Paste API keys or callback URLs only into omp's login prompt—never into a chat message. omp excludes `/login <callback-or-code>` commands from composer history.
 
 ## Where credentials live and encryption at rest
 
@@ -51,7 +52,8 @@ omp auth key                           # print the base64 master key (keep secre
 omp auth key | ssh host omp auth key - # install on another machine and re-encrypt its agent.db
 ```
 
-> **Note:** Google AI Ultra sign-ins bind to a device-specific key and stay in that machine's `agent.db`, even if you copy the database or configure an auth broker. Sign in on each machine separately.
+> [!NOTE]
+> Google AI Ultra sign-ins bind to a device-specific key and stay in that machine's `agent.db`, even if you copy the database or configure an auth broker. Sign in on each machine separately.
 
 ## Which credential wins
 
@@ -67,7 +69,8 @@ When more than one credential exists for the same provider, omp picks the first 
 | 6 | Provider environment variable | Includes values loaded from `.env` files (for example `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`). |
 | 7 | Other stored static API key | For example a key migrated to a broker. |
 
-Because stored `/login` credentials outrank environment variables, exporting `ANTHROPIC_API_KEY` will **not** override an existing `/login anthropic` session. Run `/logout anthropic` first, or pin the key in `models.yml`.
+> [!NOTE]
+> Because stored `/login` credentials outrank environment variables, exporting `ANTHROPIC_API_KEY` will **not** override an existing `/login anthropic` session. Run `/logout anthropic` first, or pin the key in `models.yml`.
 
 ## How `.env` files are loaded
 
@@ -79,7 +82,10 @@ Before looking up provider environment variables, omp loads `.env` files in this
 4. `~/.omp/.env` (active config root)
 5. `~/.env`
 
-An empty process variable can be filled by a `.env` file. Within the same file, an `OMP_*` key also mirrors to the matching `PI_*` name. Never commit a `.env` file containing secrets to source control.
+An empty process variable can be filled by a `.env` file. Within the same file, an `OMP_*` key also mirrors to the matching `PI_*` name.
+
+> [!WARNING]
+> Never commit a `.env` file containing secrets to source control.
 
 ## Manage multiple accounts and sign out
 
@@ -89,9 +95,17 @@ Run `/logout` (or `/logout <provider>`) to remove **one** selected stored accoun
 
 Removing a local row does not revoke the token at the provider. If a machine is lost or a key leaks:
 
-1. Revoke the OAuth grant or API key in the provider's security console (for Google AI Ultra, `/logout google-ai-ultra` also offers **Disconnect Google Account** on `F5`).
-2. Remove the local entry with `/logout`.
-3. Sign in again or replace the key, and verify in `/login`.
+**1. At the provider**
+
+Revoke the OAuth grant or API key in the provider's security console (for Google AI Ultra, `/logout google-ai-ultra` also offers **Disconnect Google Account** on <kbd>F5</kbd>).
+
+**2. On this machine**
+
+Remove the local entry with `/logout`.
+
+**3. Afterwards**
+
+Sign in again or replace the key, and verify in `/login`.
 
 ## Copy credentials between machines (`omp auth`)
 
@@ -108,7 +122,8 @@ omp auth export | ssh devbox omp auth import -
 
 `omp auth import` merges into the target store: an imported OAuth login replaces an existing login for the same account, an imported API key replaces that provider's stored API key, and all other credentials stay untouched. Both commands operate on local `agent.db` only and refuse to run when an auth broker is configured.
 
-> **Warning:** `omp auth export` outputs live secrets, including OAuth refresh tokens. Providers that rotate refresh tokens on use accept only the newest token—once the second machine refreshes, the original machine may be signed out. To share live OAuth accounts across machines without token collisions, use an auth broker instead.
+> [!WARNING]
+> `omp auth export` outputs live secrets, including OAuth refresh tokens. Providers that rotate refresh tokens on use accept only the newest token—once the second machine refreshes, the original machine may be signed out. To share live OAuth accounts across machines without token collisions, use an auth broker instead.
 
 ## Share credentials across machines (`omp auth-broker`)
 
@@ -128,7 +143,8 @@ For a remote broker host where the OAuth browser callback must reach your laptop
 omp auth-broker login anthropic --via=user@broker
 ```
 
-Expose the broker only over a private network (such as Tailscale or WireGuard) or behind a TLS-terminating reverse proxy—the broker speaks plain HTTP.
+> [!WARNING]
+> Expose the broker only over a private network (such as Tailscale or WireGuard) or behind a TLS-terminating reverse proxy—the broker speaks plain HTTP.
 
 On each client machine, point omp at the broker via environment variables or global `~/.omp/agent/config.yml` (project config can never redirect credentials):
 
@@ -205,7 +221,7 @@ omp auth-gateway stdio
 
 ## Related
 
-- [Providers](https://omp.sh/docs/providers): provider-specific sign-in steps, plan routes, and caveats.
-- [What leaves your machine](https://omp.sh/docs/privacy): secret redaction (`secrets.yml`) and outbound network flows.
-- [Environment variables](https://omp.sh/docs/env): exact environment variable names for every provider and auth setting.
-- [Speed, usage & cost](https://omp.sh/docs/usage): account rotation, usage limits, and `omp usage accounts`.
+- [Providers](https://omp.sh/docs/providers): Provider-specific sign-in steps, plan routes, and caveats.
+- [What leaves your machine](https://omp.sh/docs/privacy): Secret redaction (`secrets.yml`) and outbound network flows.
+- [Environment variables](https://omp.sh/docs/env): Exact environment variable names for every provider and auth setting.
+- [Speed, usage & cost](https://omp.sh/docs/usage): Account rotation, usage limits, and `omp usage accounts`.

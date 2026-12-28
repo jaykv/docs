@@ -11,9 +11,17 @@ Both are on by default and need no omp configuration in the common case. omp doe
 
 ## Get a language server working
 
-1. Install the language server for your language, in the project or globally. Examples: `typescript-language-server`, `rust-analyzer`, `gopls`, `pyright`, `clangd`.
-2. Start omp in the folder that holds the project marker, such as `package.json`, `Cargo.toml`, or `go.mod`.
-3. Ask for what you need:
+**1. Server**
+
+Install the language server for your language, in the project or globally. Examples: `typescript-language-server`, `rust-analyzer`, `gopls`, `pyright`, `clangd`.
+
+**2. Project folder**
+
+Start omp in the folder that holds the project marker, such as `package.json`, `Cargo.toml`, or `go.mod`.
+
+**3. Request**
+
+Ask for what you need:
 
 ```text
 Rename issueToken to mintToken across the project. Show me the affected files first.
@@ -45,7 +53,8 @@ Language servers also work in the background while omp edits:
 - After omp writes a file, it receives that file's diagnostics, so it notices a type error it just introduced.
 - With `lsp.formatOnWrite` on, files are formatted by their server after each write.
 
-Language servers do not see dynamic string lookups, comments, or code outside the workspace. After a wide change, have omp run your compiler and tests as well.
+> [!NOTE]
+> Language servers do not see dynamic string lookups, comments, or code outside the workspace. After a wide change, have omp run your compiler and tests as well.
 
 ### How servers are found
 
@@ -101,7 +110,8 @@ omp picks the adapter from the file type and project markers, launches the progr
 | Evaluate | Run an expression in the stopped frame |
 | Low level | Disassemble, read and write memory |
 
-One debug session can be active at a time. A stopped program is really paused: it holds its locks and stops serving requests until omp continues or ends it. Evaluating an expression can call code and change state, so say "inspect without evaluating" when that matters.
+> [!WARNING]
+> One debug session can be active at a time. A stopped program is really paused: it holds its locks and stops serving requests until omp continues or ends it. Evaluating an expression can call code and change state, so say "inspect without evaluating" when that matters.
 
 Give omp a path, not a shell command. Ask it to build first if the target needs building:
 
@@ -161,7 +171,8 @@ Put overrides in `.omp/dap.json` in the project, or in `~/.omp/agent/dap.json` f
 
 `launchDefaults` and `attachDefaults` hold adapter-specific options that a prompt cannot express, such as source-map settings or a main class. A new adapter needs at least a `command`, plus `fileTypes` and `rootMarkers` if omp should select it automatically.
 
-> **Note:** `/debug` and `omp debug` are something else: they collect diagnostics about omp itself. See [Troubleshooting](https://omp.sh/docs/troubleshooting).
+> [!NOTE]
+> `/debug` and `omp debug` are something else: they collect diagnostics about omp itself. See [Troubleshooting](https://omp.sh/docs/troubleshooting).
 
 ## Settings
 
@@ -200,7 +211,7 @@ omp --no-lsp
 
 ## Related
 
-- [Editing code](https://omp.sh/docs/editing): targeted edits and codemods that do not need a language server
-- [Files & shell](https://omp.sh/docs/files): text and semantic search
-- [Settings](https://omp.sh/docs/settings): where config files live and how they merge
-- [Built-in tools](https://omp.sh/docs/tools): turn the `lsp` and `debug` tools on or off
+- [Editing code](https://omp.sh/docs/editing): Targeted edits and codemods that do not need a language server
+- [Files & shell](https://omp.sh/docs/files): Text and semantic search
+- [Settings](https://omp.sh/docs/settings): Where config files live and how they merge
+- [Built-in tools](https://omp.sh/docs/tools): Turn the `lsp` and `debug` tools on or off

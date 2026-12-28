@@ -45,7 +45,7 @@ try {
 
 Close the agent first, so no turn is still calling the server. libfx also accepts clients connected over stdio instead of HTTP.
 
-The adapter marks MCP tools `idempotent: false`, so when a crash cuts off an MCP call, libfx never runs it again; the model hears that it may have run. See [Durability](https://fx.sh/docs/lib/durability.md#tools-with-effects).
+The adapter marks MCP tools `idempotent: false`, so when a crash cuts off an MCP call, libfx never runs it again; the model hears that it may have run. See [Durability](https://fx.sh/docs/lib/durability/reference.md#tools-with-effects).
 
 ## Authenticate the connection
 
@@ -75,13 +75,15 @@ createFxAgent({
 })
 ```
 
-The model sees each tool as `prefix` followed by its MCP name, with any character other than a letter, digit, `_`, or `-` replaced by `_`, cut to 64 characters. Calls to the server keep the original name. An adapter's resource and prompt text must fit in 64 KiB. See the [adapter options](https://fx.sh/docs/lib/api.md#createmcpadapter).
+The adapter validates `prefix` and throws a `TypeError` if it contains anything other than letters, digits, `_`, or `-`. The model sees each tool as `prefix` followed by its MCP name, with other characters in the tool name replaced by `_`, cut to 64 characters. Colliding names get `_2`, `_3`, and so on, trimmed to at most 64 characters, while calls to the server keep the original name.
+
+Tool discovery reads at most 64 pages from `listTools()`. Combined resource and prompt text, including `<mcp_resource>` and `<mcp_prompt>` XML wrappers and blank-line separators, must fit in 64 KiB. The [`createMcpAdapter` reference](https://fx.sh/docs/lib/api.md#createmcpadapter) lists the remaining options.
 
 ## Observe calls
 
 Pass [`observe`](https://fx.sh/docs/lib/api.md#instrumentation) to the agent to observe MCP calls alongside model and tool execution. Set the adapter's `serverName` to give those events a stable local identity; otherwise it uses the client's reported server name when available.
 
-By default, observation does not change remote MCP requests. Set `propagateCorrelation: true` on the adapter to send an opaque UUID in `_meta["libfx/correlationId"]` and record it in a `mcp.request` event. This does not send internal session or call ids or request progress notifications. Your app still owns connection authentication and event redaction.
+By default, observation doesn't change remote MCP requests. Set `propagateCorrelation: true` on the adapter to send an opaque UUID in `_meta["libfx/correlationId"]` and record it in an `mcp.request` event. This doesn't send internal session or call IDs or request progress notifications. Your app still owns connection authentication and event redaction.
 
 ---
 

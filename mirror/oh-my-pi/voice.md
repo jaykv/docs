@@ -10,11 +10,12 @@ omp has three voice features. They are independent: turn on the ones you want.
 | Speak a prompt instead of typing it | Dictation | `stt.enabled`, and a speech model that omp downloads once |
 | Hear omp's replies | Speech output | `speech.enabled`, and a small voice model that omp downloads once |
 
-Dictation and speech output run on your machine by default. Live voice sends your audio to the voice service.
+> [!NOTE]
+> Dictation and speech output run on your machine by default. Live voice sends your audio to the voice service.
 
 ## Talk to omp live
 
-Type `/live` or press `Ctrl+L`. The composer is replaced by a call panel and omp starts listening.
+Type `/live` or press <kbd>Ctrl</kbd>+<kbd>L</kbd>. The composer is replaced by a call panel and omp starts listening.
 
 ```text
 /live
@@ -24,15 +25,34 @@ Say what you want, the same way you would type it. A realtime voice model listen
 
 | Key | During a call |
 | --- | --- |
-| `Space` | Mute or unmute your microphone |
-| `Esc` or `Ctrl+C` | End the call |
-| `Ctrl+L` | End the call |
+| <kbd>Space</kbd> | Mute or unmute your microphone |
+| <kbd>M</kbd> | Switch the voice model |
+| <kbd>Esc</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd> | End the call |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | End the call |
 
 Live voice uses your ChatGPT account. Sign in with `/login openai-codex`. See [Providers](https://omp.sh/docs/providers).
 
+### Change the voice model
+
+Press <kbd>M</kbd> during a call, or click the model's name in Tern, and pick one:
+
+| Voice model | Account | How it talks |
+| --- | --- | --- |
+| GPT-Live 1.1 | ChatGPT or Stencil | Speaks and listens at once |
+| Grok Voice 3.0 | Stencil | Takes turns. Uses this machine's microphone and speaker only. |
+
+The call reconnects and keeps the conversation so far. Your choice lasts until you close omp. To keep it, set it in the config:
+
+```sh
+omp config set live.provider stencil
+omp config set live.model xai/grok-voice-3.0
+```
+
+This changes only who you talk to. The work still runs on your session's model.
+
 ### Change the voice
 
-Set `live.voice`. The default is `sol`. The other voices are `arbor`, `aube`, `breeze`, `bubbie`, `cove`, `ember`, `haetsal`, `hanul`, `himari`, `juniper`, `leher`, `maple`, `marin`, `miko`, `neer`, `porto`, `rindo`, `rio`, `rivage`, `selva`, `sonna`, `spruce`, `tinta`, `vale`, and `viola`.
+Leave `live.voice` unset to use the voice selected in your ChatGPT account. To choose a different voice, set its name or ID. Codex also accepts additional Live voices such as `haetsal` and `hanul` even when the account's voice picker omits them.
 
 ```sh
 omp config set live.voice maple
@@ -59,9 +79,9 @@ Dictation turns speech into text in the composer. Turn it on once:
 omp config set stt.enabled true
 ```
 
-Then hold `Space` in the composer. A microphone replaces the cursor while omp records. Release the key, and omp transcribes what you said into the draft. Edit it and press `Enter` as usual.
+Then hold <kbd>Space</kbd> in the composer. A microphone replaces the cursor while omp records. Release the key, and omp transcribes what you said into the draft. Edit it and press <kbd>Enter</kbd> as usual.
 
-A single tap of `Space` still types a space. omp recognizes a hold by the steady repeat of a held key, so your terminal must send key repeats.
+A single tap of <kbd>Space</kbd> still types a space. omp recognizes a hold by the steady repeat of a held key, so your terminal must send key repeats.
 
 The first recording downloads the speech model. To choose a model and download it ahead of time, run:
 
@@ -106,7 +126,7 @@ Run `omp models --kind stt` to list the dictation models you can use.
 
 ### Change the dictation key
 
-Push-to-talk and the toggle are separate [keybindings](https://omp.sh/docs/keybindings). To stop `Space` from recording and use a toggle key instead, put this in `~/.omp/agent/keybindings.yml`:
+Push-to-talk and the toggle are separate [keybindings](https://omp.sh/docs/keybindings). To stop <kbd>Space</kbd> from recording and use a toggle key instead, put this in `~/.omp/agent/keybindings.yml`:
 
 ```yaml
 app.stt.pushToTalk: []
@@ -161,7 +181,7 @@ The tool uses the `speech` role. By default that is the local voice, which write
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `live.voice` | `sol` | Voice of live calls. |
+| `live.voice` | unset | Voice of live calls. Defaults to your ChatGPT account's voice on Codex. |
 | `live.endpoint` | unset | Your own realtime voice server. Unset uses ChatGPT. |
 | `live.apiKey` | unset | Key sent to `live.endpoint`. |
 | `stt.enabled` | `false` | Turns dictation on. |
@@ -177,11 +197,12 @@ The `speech.*` settings are listed under [Hear replies](#hear-replies).
 
 | Action | Default key | What it does |
 | --- | --- | --- |
-| `app.live.toggle` | `Ctrl+L` | Start or stop live voice |
-| `app.stt.pushToTalk` | `Space` (hold) | Record while held, transcribe on release |
+| `app.live.toggle` | <kbd>Ctrl</kbd>+<kbd>L</kbd> | Start or stop live voice |
+| `app.stt.pushToTalk` | <kbd>Space</kbd> (hold) | Record while held, transcribe on release |
 | `app.stt.toggle` | unbound | Start or stop a recording |
 
-`Ctrl+L` does not clear the screen in omp.
+> [!NOTE]
+> <kbd>Ctrl</kbd>+<kbd>L</kbd> does not clear the screen in omp.
 
 ## Troubleshooting
 
@@ -191,13 +212,13 @@ The `speech.*` settings are listed under [Hear replies](#hear-replies).
 | **Live audio requires the openai-codex session provider or live.endpoint in offline mode.** | In offline mode, live voice needs a ChatGPT session model or your own endpoint. Set `live.endpoint`. |
 | **Speech-to-text is disabled. Enable it in settings: stt.enabled** | Turn on `stt.enabled`. |
 | **End live mode before using push-to-talk speech input.** | End the call first. Dictation and live voice do not run together. |
-| Holding `Space` types spaces | Your terminal does not send key repeats. Bind `app.stt.toggle` and use that key instead. |
+| Holding <kbd>Space</kbd> types spaces | Your terminal does not send key repeats. Bind `app.stt.toggle` and use that key instead. |
 | **No speech detected.** | Speak closer to the microphone, or check which input device the system uses. |
 | The first recording starts late | The speech model is loading. Later recordings start at once. |
 
 ## Related
 
-- [Tern](https://omp.sh/docs/tern): the microphone button and the call panel
-- [Models & roles](https://omp.sh/docs/roles): the `speech` and `dictation` roles
-- [Keybindings](https://omp.sh/docs/keybindings): how to change keys
-- [What leaves your machine](https://omp.sh/docs/privacy): what cloud voice features send
+- [Tern](https://omp.sh/docs/tern): The microphone button and the call panel
+- [Models & roles](https://omp.sh/docs/roles): The `speech` and `dictation` roles
+- [Keybindings](https://omp.sh/docs/keybindings): How to change keys
+- [What leaves your machine](https://omp.sh/docs/privacy): What cloud voice features send

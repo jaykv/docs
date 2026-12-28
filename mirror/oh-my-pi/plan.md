@@ -12,14 +12,25 @@ Start plan mode with your goal and constraints:
 /plan Replace the in-memory job queue with Postgres. Preserve the public API, include a rollback path, and call out every migration step.
 ```
 
-You can also run bare `/plan` or press `Alt+Shift+P` to enter plan mode before typing your request. The status line displays **Plan**, omp switches to your `plan` model role if configured, and the next turn investigates and drafts rather than edits.
+You can also run bare `/plan` or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> to enter plan mode before typing your request. The status line displays **Plan**, omp switches to your `plan` model role if configured, and the next turn investigates and drafts rather than edits.
 
 ## From request to reviewed plan
 
-1. **Describe the outcome and constraints.** State non-negotiable behavior, key files, and how you will verify success.
-2. **Let omp investigate.** It reads code, runs read-only checks, and drafts a structured Markdown plan.
-3. **Review the draft.** When the plan is ready, omp opens the fullscreen **Plan Review** screen. If `completion.notify` is `on` (the default), omp also notifies you that a plan is ready for approval. Automatic compaction pauses during plan review so it never interrupts you.
-4. **Annotate, edit, or approve.** Add comments on specific sections or lines to refine the plan, edit the Markdown directly, or approve it to start implementation.
+**1. Describe the outcome and constraints**
+
+State non-negotiable behavior, key files, and how you will verify success.
+
+**2. Let omp investigate**
+
+It reads code, runs read-only checks, and drafts a structured Markdown plan.
+
+**3. Review the draft**
+
+When the plan is ready, omp opens the fullscreen **Plan Review** screen. If `completion.notify` is `on` (the default), omp also notifies you that a plan is ready for approval. Automatic compaction pauses during plan review so it never interrupts you.
+
+**4. Annotate, edit, or approve**
+
+Add comments on specific sections or lines to refine the plan, edit the Markdown directly, or approve it to start implementation.
 
 You can reopen the latest draft at any time while in plan mode with `/plan-review`.
 
@@ -41,32 +52,32 @@ Approval begins implementation immediately. If the session does not yet have a n
 
 ### Choose the implementation model
 
-When at least two configured role models are available, Plan Review displays a **continue with** model selector (starting on `default`). Press `Left`/`Right` while actions are focused—or click the model menu in Tern—to pick which role executes the plan. If only one role resolves, the selector is hidden and omp restores the model that was active before plan mode.
+When at least two configured role models are available, Plan Review displays a **continue with** model selector (starting on `default`). Press <kbd>Left</kbd>/<kbd>Right</kbd> while actions are focused—or click the model menu in Tern—to pick which role executes the plan. If only one role resolves, the selector is hidden and omp restores the model that was active before plan mode.
 
 ## Annotate, comment, and edit in Plan Review
 
-You can give targeted feedback directly on the plan instead of summarizing line numbers in chat. As soon as you add at least one comment or annotation, the primary action switches to **Refine plan** so pressing `Enter` sends all of your notes back together.
+You can give targeted feedback directly on the plan instead of summarizing line numbers in chat. As soon as you add at least one comment or annotation, the primary action switches to **Refine plan** so pressing <kbd>Enter</kbd> sends all of your notes back together.
 
-- **In a plain terminal**: Focus a section in the Contents sidebar or a line in the plan body and press `a` to add a note, or `e` to edit an existing note.
+- **In a plain terminal**: Focus a section in the Contents sidebar or a line in the plan body and press <kbd>a</kbd> to add a note, or <kbd>e</kbd> to edit an existing note.
 - **In [Tern](https://omp.sh/docs/tern)**: Double-click the plan document to edit Markdown inline, or select any text to attach a margin comment.
 
 | Control | What it does |
 | --- | --- |
-| `Up`/`Down`, `Enter` | Move through items and confirm the highlighted choice. |
-| `Tab` / `Shift+Tab` | Move focus among the Contents sidebar, plan body, and actions. |
-| `Left` / `Right` | Change the **continue with** execution model (when actions are focused) or move between Contents and body. |
-| `PageUp` / `PageDown`, `Shift+Up` / `Shift+Down` | Scroll through a long plan. |
-| `a` | Add an annotation on the focused section or visible plan line. |
-| `e` | Edit or delete an existing annotation (saving an empty note deletes it). |
-| `d` or `Delete` | Remove the selected section in the Contents sidebar. |
-| `u` | Undo the most recent section deletion or annotation change. |
-| `c` | Copy the current plan to the clipboard. |
-| `Ctrl+G` | Open the plan in `$VISUAL` or `$EDITOR` (uses your `app.editor.external` binding). |
-| `Escape` | Dismiss Plan Review without approving or leaving plan mode. |
+| <kbd>Up</kbd>/<kbd>Down</kbd>, <kbd>Enter</kbd> | Move through items and confirm the highlighted choice. |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move focus among the Contents sidebar, plan body, and actions. |
+| <kbd>Left</kbd> / <kbd>Right</kbd> | Change the **continue with** execution model (when actions are focused) or move between Contents and body. |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd>, <kbd>Shift</kbd>+<kbd>Up</kbd> / <kbd>Shift</kbd>+<kbd>Down</kbd> | Scroll through a long plan. |
+| <kbd>a</kbd> | Add an annotation on the focused section or visible plan line. |
+| <kbd>e</kbd> | Edit or delete an existing annotation (saving an empty note deletes it). |
+| <kbd>d</kbd> or <kbd>Delete</kbd> | Remove the selected section in the Contents sidebar. |
+| <kbd>u</kbd> | Undo the most recent section deletion or annotation change. |
+| <kbd>c</kbd> | Copy the current plan to the clipboard. |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | Open the plan in `$VISUAL` or `$EDITOR` (uses your `app.editor.external` binding). |
+| <kbd>Escape</kbd> | Dismiss Plan Review without approving or leaving plan mode. |
 
-The Contents sidebar appears when the plan has at least two headings (and hides in Tern while inline comments are shown in the margin). Section edits, external-editor changes, and annotations are retained when you press `Escape` and reopen with `/plan-review`.
+The Contents sidebar appears when the plan has at least two headings (and hides in Tern while inline comments are shown in the margin). Section edits, external-editor changes, and annotations are retained when you press <kbd>Escape</kbd> and reopen with `/plan-review`.
 
-If you want to refine the plan with a normal chat message instead of annotations, press `Escape` to close Plan Review and type your follow-up in the composer:
+If you want to refine the plan with a normal chat message instead of annotations, press <kbd>Escape</kbd> to close Plan Review and type your follow-up in the composer:
 
 ```text
 Keep the database schema, but revise the rollout so old and new workers can run together for one deploy.
@@ -110,7 +121,8 @@ From the shell, `omp --plan <model-id>` or `PI_PLAN_MODEL=<model-id>` selects th
 
 ## Limits and troubleshooting
 
-> **Note:** Planning is read-only for omp, not for you. Local `!` shell commands you run yourself can still modify files.
+> [!NOTE]
+> Planning is read-only for omp, not for you. Local `!` shell commands you run yourself can still modify files.
 
 | Symptom | Fix |
 | --- | --- |
@@ -119,12 +131,12 @@ From the shell, `omp --plan <model-id>` or `PI_PLAN_MODEL=<model-id>` selects th
 | **No plan to review yet** | Wait for the planning turn to produce a draft, then run `/plan-review`. |
 | **Approve and keep context** is dimmed | Conversation usage is above 95% of the execution model's window. Choose compact or fresh execution. |
 | Compaction was cancelled after approval | The plan stays approved without starting execution. Send a message to continue from the approved plan. |
-| `Ctrl+G` does not open an editor | Set `$VISUAL` or `$EDITOR` in your environment, or use inline annotations and chat follow-ups. |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> does not open an editor | Set `$VISUAL` or `$EDITOR` in your environment, or use inline annotations and chat follow-ups. |
 | `plan.defaultOnStartup` did not trigger in `-p` or JSON mode | Startup plan mode is interactive-only because headless runs have no review UI. Use `--plan-yolo` for unattended plan-then-execute. |
 
 ## Related
 
-- [Using omp](https://omp.sh/docs/using): everyday interactive workflow, steering, and approvals.
-- [Prewalk](https://omp.sh/docs/prewalk): automatic plan-to-build model handoff without a review pause.
-- [Goals & loops](https://omp.sh/docs/goal): autonomous multi-turn work once you know what you want built.
-- [Code review](https://omp.sh/docs/review): review diffs, pull requests, and plans.
+- [Using omp](https://omp.sh/docs/using): Everyday interactive workflow, steering, and approvals.
+- [Prewalk](https://omp.sh/docs/prewalk): Automatic plan-to-build model handoff without a review pause.
+- [Goals & loops](https://omp.sh/docs/goal): Autonomous multi-turn work once you know what you want built.
+- [Code review](https://omp.sh/docs/review): Review diffs, pull requests, and plans.

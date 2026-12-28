@@ -34,7 +34,8 @@ Then work as usual. In a later session, run `/memory` to see what omp now brings
 | Memory on a server, shared across machines or with a team | `hindsight` | Your Hindsight server |
 | No memory | `off` (default) | Nothing |
 
-Only one backend is active at a time. Switching backends does not move memories between them, and turning a backend off does not delete what it stored.
+> [!NOTE]
+> Only one backend is active at a time. Switching backends does not move memories between them, and turning a backend off does not delete what it stored.
 
 ### Sharpshooter
 
@@ -131,7 +132,8 @@ We will not add an ORM. Keep all queries in plain SQL under db/queries.
 
 The `local` backend has no way to save one fact on request. It learns from finished sessions.
 
-Memory is background knowledge, not instruction. When memory disagrees with your current prompt or with the code in front of it, omp follows the prompt and the code.
+> [!IMPORTANT]
+> Memory is background knowledge, not instruction. When memory disagrees with your current prompt or with the code in front of it, omp follows the prompt and the code.
 
 ## See what omp remembers
 
@@ -171,7 +173,8 @@ To forget everything the active backend holds for the current project, run:
 /memory clear
 ```
 
-> **Warning:** `/memory clear` deletes at once and does not ask for confirmation. `/memory reset` is the same command.
+> [!CAUTION]
+> `/memory clear` deletes at once and does not ask for confirmation. `/memory reset` is the same command.
 
 | Backend | What `/memory clear` removes |
 | --- | --- |
@@ -203,7 +206,7 @@ Clearing memory never deletes your session history. Memory that a session alread
 
 ## Related
 
-- [Context files](https://omp.sh/docs/context-files): instructions you write yourself
-- [Context & compaction](https://omp.sh/docs/context): keeping one long session within its context window
-- [Skills](https://omp.sh/docs/skills): reusable playbooks, including ones omp learns
-- [What leaves your machine](https://omp.sh/docs/privacy): where session text goes
+- [Context files](https://omp.sh/docs/context-files): Instructions you write yourself
+- [Context & compaction](https://omp.sh/docs/context): Keeping one long session within its context window
+- [Skills](https://omp.sh/docs/skills): Reusable playbooks, including ones omp learns
+- [What leaves your machine](https://omp.sh/docs/privacy): Where session text goes

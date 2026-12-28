@@ -10,17 +10,17 @@ latest_stable: v0.0.21
 
 Four small applications built with libfx. Each includes source, a live demo, and a prompt you can copy with the code and setup instructions.
 
-The source lives in the [fx examples](https://github.com/vercel-labs/fx/tree/5245be440704093309e79422e2e2d23b54f4f2c1/examples). These applications pin published libfx 0.0.16 and use Node.js 24. Each uses `createFxEngine()` for one conversation. Follow the dependency version included with each example. For local runs, configure the [SDK model connection](https://fx.sh/docs/lib/quick-start.md#connect-a-model) described in the setup instructions.
+The source lives in the [fx examples](https://github.com/vercel-labs/fx/tree/1790ba8e60805e815050114481c3110f260ab7d0/examples) (`v0.0.21`). The `v0.0.21` examples pin published libfx 0.0.18 and use Node.js 24. Each uses `createFxEngine()` for one conversation. Follow the dependency version included with each example. For local runs, configure the [SDK model connection](https://fx.sh/docs/lib/quick-start.md#connect-a-model) described in the setup instructions.
 
 ## Node.js readline chat
 
-A command-line chat built with Node.js and [libfx](https://fx.sh/docs/lib/node.md). It keeps the conversation open for follow-up questions and prints replies as they arrive. The live demo is a single-prompt browser version.
+This command-line chat runs on Node.js with [libfx](https://fx.sh/docs/lib/node.md). It keeps the conversation open for follow-up questions and prints replies as they arrive. The live demo is a single-prompt web UI backed by a Node.js handler.
 
 > Build a Node.js readline chat with libfx. Keep one agent for the conversation, stream text to stdout, and close it on exit. Use the files below as a starting point.
 
 # Node.js readline chat
 
-[Source](https://github.com/vercel-labs/fx/tree/5245be440704093309e79422e2e2d23b54f4f2c1/examples/node-chat) · [Live demo](https://fx-demo-node-chat.vercel.app)
+[Source](https://github.com/vercel-labs/fx/tree/1790ba8e60805e815050114481c3110f260ab7d0/examples/node-chat) · [Live demo](https://fx-demo-node-chat.vercel.app)
 
 Use Node.js 24. Save the files at the paths shown below, including examples/shared.
 
@@ -44,7 +44,7 @@ npm run chat
     "dev": "node --env-file-if-exists=.env.local server.mjs"
   },
   "dependencies": {
-    "libfx": "0.0.16"
+    "libfx": "0.0.18"
   },
   "engines": {
     "node": "24.x"
@@ -170,40 +170,50 @@ createServer(async (incoming, outgoing) => {
   <form>
     <label for="prompt">Prompt</label><br>
     <textarea id="prompt" name="prompt" rows="3" cols="30" required maxlength="2000">Explain closures in two sentences.</textarea><br>
-    <button disabled>Send</button>
+    <button id="send" disabled>Send</button> <button id="stop" type="button" disabled>Stop</button>
   </form>
   <p role="status" id="status"></p>
   <label for="reply">Reply</label><br>
   <textarea id="reply" rows="12" cols="30" readonly></textarea>
-  <p><a href="https://github.com/vercel-labs/fx/blob/8e42cc14cccd0d3dbbb211082898e66266da8fc6/examples/README.md#run-an-example">Code and setup</a></p>
+  <p><a href="https://github.com/vercel-labs/fx/blob/87eea42e5e9c52e2ee40abeb6656d9f346fbbfb4/examples/README.md#run-an-example">Code and setup</a></p>
 </main>
 <script type="module">
   import { readReply } from '/read-reply.mjs'
 
   const form = document.querySelector('form')
-  const button = document.querySelector('button')
+  const send = document.querySelector('#send')
+  const stop = document.querySelector('#stop')
   const reply = document.querySelector('#reply')
   const status = document.querySelector('#status')
+  let request = null
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
-    button.disabled = true
+    // Aborting the fetch closes the connection, which cancels the agent's turn on the server.
+    const controller = new AbortController()
+    request = controller
+    send.disabled = true
+    stop.disabled = false
     reply.value = ''
     status.textContent = 'Replying…'
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ prompt: new FormData(form).get('prompt') }),
+        signal: controller.signal,
       })
       if (!response.ok) throw new Error(response.status === 429 ? 'Request limit reached. Try again later.' : await response.text())
       for await (const text of readReply(response)) reply.value += text
       status.textContent = 'Reply complete.'
     } catch (error) {
-      status.textContent = error.message
+      status.textContent = controller.signal.aborted ? 'Stopped.' : error.message
     } finally {
-      button.disabled = false
+      request = null
+      send.disabled = false
+      stop.disabled = true
     }
   })
-  button.disabled = false
+  stop.addEventListener('click', () => request?.abort())
+  send.disabled = false
 </script>
 </html>
 ```
@@ -332,13 +342,13 @@ For public deployment, keep the shared demo key on the server and configure an A
 
 ## Browser agent
 
-A browser chat built with libfx and [WebAssembly](https://fx.sh/docs/lib/webassembly.md), using plain HTML without CSS or a UI framework. Use the free demo tokens or enter your own AI Gateway key to connect directly.
+Run a chat in the browser with libfx and [WebAssembly](https://fx.sh/docs/lib/webassembly.md), using plain HTML with no CSS or UI framework. Use the free demo tokens or enter your own AI Gateway key to connect directly.
 
 > Build a browser agent with libfx and WebAssembly using plain HTML without CSS. Use the free-token proxy by default. Let visitors enter an AI Gateway API key to connect directly, without sending their key to the proxy or saving it. Start a new conversation when the key changes. Use the files below as a starting point.
 
 # Browser agent
 
-[Source](https://github.com/vercel-labs/fx/tree/5245be440704093309e79422e2e2d23b54f4f2c1/examples/browser-agent) · [Live demo](https://fx-demo-browser-agent.vercel.app)
+[Source](https://github.com/vercel-labs/fx/tree/1790ba8e60805e815050114481c3110f260ab7d0/examples/browser-agent) · [Live demo](https://fx-demo-browser-agent.vercel.app)
 
 Use Node.js 24. Save the files at the paths shown below, including examples/shared.
 
@@ -362,7 +372,7 @@ npm run dev
     "build": "vite build"
   },
   "dependencies": {
-    "libfx": "0.0.16"
+    "libfx": "0.0.18"
   },
   "devDependencies": {
     "vite": "8.2.4"
@@ -391,12 +401,12 @@ npm run dev
   <form>
     <label for="prompt">Prompt</label><br>
     <textarea id="prompt" name="prompt" rows="3" cols="30" required maxlength="2000">Explain WebAssembly in two sentences.</textarea><br>
-    <button disabled>Send</button>
+    <button id="send" disabled>Send</button> <button id="stop" type="button" disabled>Stop</button>
   </form>
   <p role="status" id="status"></p>
   <label for="reply">Reply</label><br>
   <textarea id="reply" rows="12" cols="30" readonly></textarea>
-  <p><a href="https://github.com/vercel-labs/fx/blob/8e42cc14cccd0d3dbbb211082898e66266da8fc6/examples/README.md#run-an-example">Code and setup</a></p>
+  <p><a href="https://github.com/vercel-labs/fx/blob/87eea42e5e9c52e2ee40abeb6656d9f346fbbfb4/examples/README.md#run-an-example">Code and setup</a></p>
 </main>
 <script type="module" src="/main.js"></script>
 </html>
@@ -409,22 +419,27 @@ import { createFxEngine, supportsJspi } from 'libfx/browser'
 import { model } from '../shared/model.mjs'
 
 const form = document.querySelector('form')
-const button = document.querySelector('button')
+const send = document.querySelector('#send')
+const stop = document.querySelector('#stop')
 const reply = document.querySelector('#reply')
 const status = document.querySelector('#status')
 const keyInput = document.querySelector('#api-key')
 let agent
 let activeKey
+let request
 
 if (!supportsJspi()) {
   status.textContent = 'This browser does not support WebAssembly JSPI. Try desktop Chrome or Edge.'
-  button.disabled = true
+  send.disabled = true
 }
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault()
   const apiKey = keyInput.value.trim()
-  button.disabled = true
+  const controller = new AbortController()
+  request = controller
+  send.disabled = true
+  stop.disabled = false
   keyInput.disabled = true
   reply.value = ''
   status.textContent = 'Replying…'
@@ -442,24 +457,30 @@ form.addEventListener('submit', async (event) => {
       },
     })
     activeKey = apiKey
-    const turn = agent.prompt(new FormData(form).get('prompt'))
+    // Aborting the signal cancels the turn; the agent keeps the conversation.
+    const turn = agent.prompt(new FormData(form).get('prompt'), { signal: controller.signal })
     for await (const event of turn) {
       if (event.type === 'text_delta') reply.value += event.delta
     }
     const { stopReason } = await turn.result
-    status.textContent = stopReason === 'refused' ? 'Request failed. See the reply for details.' : 'Reply complete.'
+    status.textContent = stopReason === 'cancelled' ? 'Stopped.'
+      : stopReason === 'refused' ? 'Request failed. See the reply for details.'
+        : 'Reply complete.'
   } catch (error) {
     status.textContent = error.message === 'HostStreamFailed'
       ? 'Unable to connect to AI Gateway. Check your key and connection.'
       : error.message
   } finally {
-    button.disabled = false
+    request = undefined
+    send.disabled = false
+    stop.disabled = true
     keyInput.disabled = false
   }
 })
 
+stop.addEventListener('click', () => request?.abort())
 window.addEventListener('pagehide', () => { void agent?.close() })
-button.disabled = !supportsJspi()
+send.disabled = !supportsJspi()
 ```
 
 ### examples/browser-agent/api/gateway.js
@@ -588,13 +609,13 @@ For public deployment, keep the shared demo key on the server and configure an A
 
 ## Next.js App Router
 
-A small Next.js App Router app that streams replies from a libfx agent running on the server. A React form lets you send a prompt and read the response.
+Stream replies from a server-side libfx agent inside a Next.js App Router app. Send a prompt through the React form and read the response.
 
 > Build a Next.js App Router app with a plain prompt form and a libfx agent in a server route. Stream the reply to the form and close the agent after each request. Use the files below as a starting point.
 
 # Next.js App Router
 
-[Source](https://github.com/vercel-labs/fx/tree/5245be440704093309e79422e2e2d23b54f4f2c1/examples/nextjs-agent) · [Live demo](https://fx-demo-nextjs-agent.vercel.app)
+[Source](https://github.com/vercel-labs/fx/tree/1790ba8e60805e815050114481c3110f260ab7d0/examples/nextjs-agent) · [Live demo](https://fx-demo-nextjs-agent.vercel.app)
 
 Use Node.js 24. Save the files at the paths shown below, including examples/shared.
 
@@ -619,8 +640,8 @@ npm run dev
     "start": "next start"
   },
   "dependencies": {
-    "libfx": "0.0.16",
-    "next": "16.4.3",
+    "libfx": "0.0.18",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -657,7 +678,7 @@ export default function Layout({ children }) {
 ```js
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { readReply } from '../../shared/read-reply.mjs'
 
 export default function Page() {
@@ -665,11 +686,15 @@ export default function Page() {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [ready, setReady] = useState(false)
+  const request = useRef(null)
   useEffect(() => setReady(true), [])
 
   async function send(event) {
     event.preventDefault()
     const prompt = new FormData(event.currentTarget).get('prompt')
+    // Aborting the fetch ends the route's request.signal, which cancels the agent's turn.
+    const controller = new AbortController()
+    request.current = controller
     setBusy(true)
     setReply('')
     setStatus('Replying…')
@@ -677,13 +702,15 @@ export default function Page() {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ prompt }),
+        signal: controller.signal,
       })
       if (!response.ok) throw new Error(response.status === 429 ? 'Request limit reached. Try again later.' : await response.text())
       for await (const text of readReply(response)) setReply((previous) => previous + text)
       setStatus('Reply complete.')
     } catch (error) {
-      setStatus(error.message)
+      setStatus(controller.signal.aborted ? 'Stopped.' : error.message)
     } finally {
+      request.current = null
       setBusy(false)
     }
   }
@@ -694,12 +721,13 @@ export default function Page() {
     <form onSubmit={send}>
       <label htmlFor="prompt">Prompt</label><br />
       <textarea id="prompt" name="prompt" rows={3} cols={30} required maxLength={2000} defaultValue="Explain server components in two sentences." /><br />
-      <button disabled={!ready || busy}>Send</button>
+      <button disabled={!ready || busy}>Send</button>{' '}
+      <button type="button" disabled={!busy} onClick={() => request.current?.abort()}>Stop</button>
     </form>
     <p role="status">{status}</p>
     <label htmlFor="reply">Reply</label><br />
     <textarea id="reply" rows={12} cols={30} readOnly value={reply} />
-    <p><a href="https://github.com/vercel-labs/fx/blob/8e42cc14cccd0d3dbbb211082898e66266da8fc6/examples/README.md#run-an-example">Code and setup</a></p>
+    <p><a href="https://github.com/vercel-labs/fx/blob/87eea42e5e9c52e2ee40abeb6656d9f346fbbfb4/examples/README.md#run-an-example">Code and setup</a></p>
   </main>
 }
 ```
@@ -859,13 +887,13 @@ For public deployment, keep the shared demo key on the server and configure an A
 
 ## Nuxt
 
-A Nuxt app with a libfx agent running on the server. A Vue form sends prompts and shows replies as they arrive.
+Pair a server-side libfx agent with a Nuxt app. Its Vue form sends prompts and shows replies as they stream in.
 
 > Build a Nuxt app with a plain prompt form and a libfx agent in a Nitro server route. Stream the reply to the form and close the agent after each request. Use the files below as a starting point.
 
 # Nuxt
 
-[Source](https://github.com/vercel-labs/fx/tree/5245be440704093309e79422e2e2d23b54f4f2c1/examples/nuxt-agent) · [Live demo](https://fx-demo-nuxt-agent.vercel.app)
+[Source](https://github.com/vercel-labs/fx/tree/1790ba8e60805e815050114481c3110f260ab7d0/examples/nuxt-agent) · [Live demo](https://fx-demo-nuxt-agent.vercel.app)
 
 Use Node.js 24. Save the files at the paths shown below, including examples/shared.
 
@@ -890,8 +918,8 @@ npm run dev
     "start": "node .output/server/index.mjs"
   },
   "dependencies": {
-    "libfx": "0.0.16",
-    "nuxt": "4.6.3"
+    "libfx": "0.0.18",
+    "nuxt": "4.6.4"
   },
   "engines": {
     "node": "24.x"
@@ -924,10 +952,14 @@ const reply = ref('')
 const status = ref('')
 const busy = ref(false)
 const ready = ref(false)
+let request = null
 onMounted(() => { ready.value = true })
 useHead({ title: 'Nuxt agent · fx examples', htmlAttrs: { lang: 'en' } })
 
 async function send() {
+  // Aborting the fetch closes the connection, which cancels the agent's turn on the server.
+  const controller = new AbortController()
+  request = controller
   busy.value = true
   reply.value = ''
   status.value = 'Replying…'
@@ -935,13 +967,15 @@ async function send() {
     const response = await fetch('/api/chat', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ prompt: prompt.value }),
+      signal: controller.signal,
     })
     if (!response.ok) throw new Error(response.status === 429 ? 'Request limit reached. Try again later.' : await response.text())
     for await (const text of readReply(response)) reply.value += text
     status.value = 'Reply complete.'
   } catch (error) {
-    status.value = error.message
+    status.value = controller.signal.aborted ? 'Stopped.' : error.message
   } finally {
+    request = null
     busy.value = false
   }
 }
@@ -954,12 +988,12 @@ async function send() {
     <form @submit.prevent="send">
       <label for="prompt">Prompt</label><br>
       <textarea id="prompt" v-model="prompt" name="prompt" rows="3" cols="30" required maxlength="2000" /><br>
-      <button :disabled="!ready || busy">Send</button>
+      <button :disabled="!ready || busy">Send</button> <button type="button" :disabled="!busy" @click="request?.abort()">Stop</button>
     </form>
     <p role="status">{{ status }}</p>
     <label for="reply">Reply</label><br>
     <textarea id="reply" :value="reply" rows="12" cols="30" readonly />
-    <p><a href="https://github.com/vercel-labs/fx/blob/8e42cc14cccd0d3dbbb211082898e66266da8fc6/examples/README.md#run-an-example">Code and setup</a></p>
+    <p><a href="https://github.com/vercel-labs/fx/blob/87eea42e5e9c52e2ee40abeb6656d9f346fbbfb4/examples/README.md#run-an-example">Code and setup</a></p>
   </main>
 </template>
 ```
@@ -975,11 +1009,14 @@ import { errorResponse, gatewayFetch, readPrompt } from '../../../shared/gateway
 export default defineEventHandler(async (event) => {
   try {
     const request = toWebRequest(event)
+    // On Node, h3 never aborts request.signal, so a closed connection cancels the turn instead.
+    const closed = new AbortController()
+    event.node.res.once('close', () => closed.abort())
     const prompt = await readPrompt(request)
     const agent = await createFxEngine({ apiKey: process.env.AI_GATEWAY_API_KEY, model, fetch: gatewayFetch })
     async function* reply() {
       try {
-        const turn = agent.prompt(prompt, { signal: request.signal })
+        const turn = agent.prompt(prompt, { signal: closed.signal })
         for await (const event of turn) {
           if (event.type === 'text_delta') yield event.delta
         }

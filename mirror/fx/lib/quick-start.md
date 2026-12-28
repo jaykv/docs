@@ -28,7 +28,7 @@ In your terminal, replace `your-api-key` with the copied value:
 export AI_GATEWAY_API_KEY="your-api-key"
 ```
 
-libfx reads this variable, so you don't pass the key in code. On Vercel, it uses the deployment's OIDC token instead. To run on Google's Gemini API, a user's ChatGPT or Grok plan, or another server, see [Providers](https://fx.sh/docs/lib/providers.md).
+libfx reads this variable, so you don't pass the key in code. On Vercel, it uses the deployment's OIDC token when `apiKey` and `AI_GATEWAY_API_KEY` aren't set. To run on Google's Gemini API, a user's Google AI Ultra plan (`googlePlan: true`), a ChatGPT or Grok plan, or another server, see [providers](https://fx.sh/docs/lib/providers.md).
 
 ## Run an agent
 
@@ -55,7 +55,7 @@ Run it in the same terminal where you set the key:
 node agent.mjs
 ```
 
-The reply streams to your terminal, followed by the session's id. libfx stored the session in your system's temporary directory, so another process can continue it with `agent.session(sessionId).prompt(...)`.
+The reply streams to your terminal, followed by the session's ID. By default, libfx stores the session in your system's temporary directory, or in `FX_SESSIONS_DIR` when set, so another process can continue it with `agent.session(sessionId).prompt(...)`.
 
 ## Next steps
 

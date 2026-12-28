@@ -10,9 +10,17 @@ Use this when you want omp next to your code in an editor. For omp's own interfa
 
 ## Before you start
 
-1. [Install omp](https://omp.sh/docs/install) on the machine where the editor runs your project.
-2. Sign in to a model provider. Run `omp` in a terminal, type `/login`, and finish the sign-in. See [Providers](https://omp.sh/docs/providers).
-3. Find the full path to omp. Editors launched from the dock or start menu often do not see your shell's `PATH`.
+**1. Install omp**
+
+[Install omp](https://omp.sh/docs/install) on the machine where the editor runs your project.
+
+**2. Sign in to a model provider**
+
+Run `omp` in a terminal, type `/login`, and finish the sign-in. See [Providers](https://omp.sh/docs/providers).
+
+**3. Find the full path to omp**
+
+Editors launched from the dock or start menu often do not see your shell's `PATH`.
 
 ```sh
 command -v omp
@@ -27,9 +35,17 @@ Every editor needs the same two values:
 
 ## Add omp to Zed
 
-1. Open the command palette and run **agent: open settings**.
-2. Go to **External Agents**, click **Add Agent**, and choose **Add Custom Agent**. Zed opens your settings file.
-3. Add an `omp` entry under `agent_servers`:
+**1. Open the agent settings**
+
+Open the command palette and run **agent: open settings**.
+
+**2. Add a custom agent**
+
+Go to **External Agents**, click **Add Agent**, and choose **Add Custom Agent**. Zed opens your settings file.
+
+**3. Add an omp entry**
+
+Add an `omp` entry under `agent_servers`:
 
 ```json
 {
@@ -44,17 +60,28 @@ Every editor needs the same two values:
 }
 ```
 
-4. Open the Agent Panel, start a new thread, and choose **omp**.
+**4. Start a thread**
 
-If Zed reports that the command was not found, replace `"omp"` with the full path. To pass a provider API key only to omp, put it in `env`.
+Open the Agent Panel, start a new thread, and choose **omp**.
+
+> [!TIP]
+> If Zed reports that the command was not found, replace `"omp"` with the full path. To pass a provider API key only to omp, put it in `env`.
 
 ## Add omp to a JetBrains IDE
 
 JetBrains IDEs with AI Assistant read custom agents from `~/.jetbrains/acp.json`.
 
-1. Open the **AI Chat** tool window.
-2. Click the menu button in its upper-right corner and choose **Add Custom Agent**. The IDE creates `acp.json` and opens it.
-3. Add omp, using the full path to the executable:
+**1. Open AI Chat**
+
+Open the **AI Chat** tool window.
+
+**2. Add a custom agent**
+
+Click the menu button in its upper-right corner and choose **Add Custom Agent**. The IDE creates `acp.json` and opens it.
+
+**3. Add omp**
+
+Add omp, using the full path to the executable:
 
 ```json
 {
@@ -68,7 +95,9 @@ JetBrains IDEs with AI Assistant read custom agents from `~/.jetbrains/acp.json`
 }
 ```
 
-4. Pick **omp** from the agent list in AI Chat.
+**4. Pick omp**
+
+Pick **omp** from the agent list in AI Chat.
 
 JetBrains documents the file's other options in [Agent Client Protocol (ACP)](https://www.jetbrains.com/help/ai-assistant/acp.html).
 
@@ -81,7 +110,8 @@ When the editor asks how to sign in, omp offers two choices:
 - **Use existing local credentials**: use the sign-ins and API keys omp already has. Choose this if you followed the steps above.
 - **Set up omp in terminal**: open omp's own sign-in flow in a terminal. Offered only by editors that can launch one.
 
-The model keys you configured for the editor's built-in assistant are not shared with omp. omp uses its own.
+> [!NOTE]
+> The model keys you configured for the editor's built-in assistant are not shared with omp. omp uses its own.
 
 ## Work in a thread
 
@@ -148,7 +178,8 @@ or add a flag to the editor's launch arguments:
 }
 ```
 
-A tool you have set to `prompt` or `deny` in `tools.approval` still prompts or is blocked.
+> [!NOTE]
+> A tool you have set to `prompt` or `deny` in `tools.approval` still prompts or is blocked.
 
 To be asked about more than the list above, choose a stricter mode such as `always-ask`. Those extra questions need an editor that can show omp's approval form; in an editor that cannot, the tool call is refused. See [Tool approvals](https://omp.sh/docs/approvals).
 
@@ -156,7 +187,8 @@ To be asked about more than the list above, choose a stricter mode such as `alwa
 
 omp reads the same settings in an editor as in the terminal: your global settings, plus the project settings of the folder the thread works in. Any launch flag you add after `acp` applies to every thread from that editor, for example `--model` or `--config extra.yml`.
 
-MCP servers are the exception. In an ACP thread the editor decides which MCP servers omp gets, and omp does not load the servers from its own MCP configuration. Add the server in the editor's settings and start a new thread. See [MCP servers](https://omp.sh/docs/mcp).
+> [!IMPORTANT]
+> MCP servers are the exception. In an ACP thread the editor decides which MCP servers omp gets, and omp does not load the servers from its own MCP configuration. Add the server in the editor's settings and start a new thread. See [MCP servers](https://omp.sh/docs/mcp).
 
 ## Troubleshooting
 
@@ -168,7 +200,7 @@ MCP servers are the exception. In an ACP thread the editor decides which MCP ser
 | omp does not see unsaved changes | The editor does not give agents file access. Save the file first. |
 | A permission prompt never appears and the action fails | The editor did not answer the request. Update the editor, or set an approval mode as shown above. |
 | MCP tools are missing | Configure the server in the editor, not only in omp, then start a new thread. |
-| Running `omp acp` in a terminal prints `omp acp: ACP server speaking JSON-RPC over stdio.` and waits | That is expected. The command is meant to be started by an editor, not by hand. Press `Ctrl+C`. |
+| Running `omp acp` in a terminal prints `omp acp: ACP server speaking JSON-RPC over stdio.` and waits | That is expected. The command is meant to be started by an editor, not by hand. Press <kbd>Ctrl</kbd>+<kbd>C</kbd>. |
 | You need to see what the editor and omp said to each other | In Zed, run **dev: open acp logs**. omp writes its own logs under `~/.omp/logs/`. |
 
 ## For people building an ACP client
@@ -179,7 +211,7 @@ omp supports creating, listing, loading, resuming, forking, and closing sessions
 
 ## Related
 
-- [Tool approvals](https://omp.sh/docs/approvals): approval modes and per-tool policies
-- [Plan mode](https://omp.sh/docs/plan): what the **Plan** mode does
-- [Providers](https://omp.sh/docs/providers): sign in before your first thread
+- [Tool approvals](https://omp.sh/docs/approvals): Approval modes and per-tool policies
+- [Plan mode](https://omp.sh/docs/plan): What the **Plan** mode does
+- [Providers](https://omp.sh/docs/providers): Sign in before your first thread
 - [RPC](https://omp.sh/docs/rpc): omp's own protocol, for hosts that are not editors

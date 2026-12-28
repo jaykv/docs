@@ -10,6 +10,8 @@ Both act only when you type them. For instructions the model should pick up on i
 
 ## Create a template
 
+**1. Create the template file**
+
 Create `.omp/prompts/review-change.md` in your project:
 
 ```md
@@ -25,7 +27,7 @@ List concrete findings first, with file and line references. Then list
 remaining risks and missing tests. Do not change files.
 ```
 
-Start a new session in that project and type:
+**2. Start a new session in that project and type the command**
 
 ```text
 /review-change authentication "error handling" tests
@@ -44,7 +46,8 @@ Any `.md` file in these folders, or in a subfolder, becomes a command. Only the 
 
 If the file has no `description`, omp shows the first line of the body instead.
 
-Templates load when a session starts. After you add or edit one, start a new session.
+> [!NOTE]
+> Templates load when a session starts. After you add or edit one, start a new session.
 
 ## Pass arguments
 
@@ -99,7 +102,7 @@ Cover these areas:
 | `{% for a in args %}`, `{% endfor %}` | Repeats a section for each item. |
 | `{# note #}` | A comment that is left out of the prompt. |
 
-Note the two numbering schemes: `$1` is the first argument, and so is `args[0]`.
+> **Note the two numbering schemes:** `$1` is the first argument, and so is `args[0]`.
 
 Templates once used Handlebars syntax. Blocks such as `{{#if args}}` no longer work and stop the command with an error. Rewrite them:
 
@@ -121,7 +124,7 @@ omp also turns Markdown files in a `commands` folder into slash commands. They u
 | Same name in project and user folders | The user file wins | The project file wins |
 | Hint shown after the command name | No | `argument-hint` in the frontmatter |
 | Run as a side question | No | `side: true` in the frontmatter |
-| Pick up new files without a new session | No | Yes, with `/reload-plugins` |
+| Pick up new files without a new session | No | Yes, with `/reload keep` |
 
 omp reads command files that other agents use, too: `.claude/commands/` and `.opencode/commands/` in the directory you start omp from, and `.agents/commands/` in your project or home directory. Plugins can bundle commands as well.
 
@@ -205,7 +208,7 @@ omp config set magicKeywords.ultrathink false   # one keyword
 
 ## Related
 
-- [Skills](https://omp.sh/docs/skills): playbooks the model loads on its own
-- [Slash commands](https://omp.sh/docs/slash): the built-in commands
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): commands that run code instead of sending a prompt
-- [Subagents](https://omp.sh/docs/subagents): what `orchestrate` delegates to
+- [Skills](https://omp.sh/docs/skills): Playbooks the model loads on its own
+- [Slash commands](https://omp.sh/docs/slash): The built-in commands
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Commands that run code instead of sending a prompt
+- [Subagents](https://omp.sh/docs/subagents): What `orchestrate` delegates to

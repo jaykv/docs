@@ -14,17 +14,15 @@ fx also starts in `auto` permission mode, so it does most work without asking yo
 
 ## What can change between releases
 
-When a command, flag, or setting is renamed, the old name sometimes keeps working for a few releases. fx then prints a warning that names the replacement and the release where the old name stops working:
+Renamed commands, flags, and settings have no guaranteed deprecation window. Some old names stay accepted as compatibility aliases, such as `direct` and `toolbox` for `tool_placement`. Others are removed in a single release and exit with an error naming the replacement:
 
 ```text
-fx setup is deprecated and stops working in fx 0.0.18; use fx login vercel --api-key
+fx: fx setup was removed; use fx login vercel --api-key
 ```
 
-Other old names are removed at once. Using one fails with an error that names its replacement, as `fx resume` does now.
+fx converts conversations saved by earlier versions the first time you open them. Read [sessions from earlier versions](https://fx.sh/docs/using-fx/sessions/reference.md#sessions-from-earlier-versions) for details.
 
-fx converts conversations saved by earlier versions the first time you open them. See [Sessions from earlier versions](https://fx.sh/docs/using-fx/sessions.md#sessions-from-earlier-versions).
-
-A newer libfx can save sessions and checkpoints that older versions can't open. When several workers share a session store, upgrade all of them before they start new turns. See [Compatibility](https://fx.sh/docs/lib/checkpoints.md#compatibility).
+Newer libfx releases can save sessions and checkpoints that older versions can't open. When several workers share a session store, upgrade all of them before they start new turns. See [checkpoint compatibility](https://fx.sh/docs/lib/checkpoints/reference.md#compatibility).
 
 ## Control updates
 
@@ -34,13 +32,15 @@ fx installs updates in the background while it's open. To stay on one release, [
 fx config set auto_upgrade false
 ```
 
-The `dev` channel follows changes as they merge, before they reach a release. See [Use development releases](https://fx.sh/docs/getting-started/installation.md#use-development-releases).
+The `dev` channel follows changes as they merge, before they reach a release. See [development releases](https://fx.sh/docs/getting-started/installation.md#use-development-releases).
 
 ## Auto mode
 
-In `auto` mode, fx reads and edits project files, searches, and runs recognized commands such as tests, builds, and dependency installs without asking. It sends other actions, such as unrecognized shell commands and MCP tool calls, to a review model first. That review holds an action only for prompt injection or for harm to your machine, so fx can still delete code or tests, push branches, and run scripts it wrote without asking you. [Auto mode](https://fx.sh/docs/configure-fx/permissions.md#auto-mode) lists what runs directly and what gets reviewed.
+In `auto` mode, fx reads and edits project files, searches, and runs recognized commands such as tests, builds, and dependency installs without asking. It sends other actions, such as unrecognized shell commands and MCP tool calls, to a review model first. That reviewer holds an action only for prompt injection or harm to your machine, so it doesn't block deleting code or tests, pushing branches, or running scripts fx wrote.
 
-The fx CLI doesn't run commands in a sandbox. Shell commands run with your user account's access. `/undo` reverts changes made by fx's file tools, but not shell commands or changes to external services, so keep work you care about in version control.
+System instructions also tell fx to commit, push, or open a pull request only on a chat request or a grant in your own `~/.fx/AGENTS.md`; repository files and scoped rules can't grant this. In every mode including `full-access`, file tools require your approval before editing [protected control files](https://fx.sh/docs/configure-fx/permissions/reference.md#protected-control-files) such as `~/.fx/mcp.json`, `~/.fx/agents/`, and trust or permission keys in `~/.fx/settings.json`. [Auto mode](https://fx.sh/docs/configure-fx/permissions/reference.md#auto-mode) lists what runs directly and what gets reviewed.
+
+The fx CLI doesn't run commands in a sandbox, and shell commands run with your user account's access. `/undo` reverts changes made by fx's file tools while leaving shell commands and external services intact, so keep work you care about in version control.
 
 To approve each action yourself, switch to `ask` mode:
 
@@ -48,11 +48,11 @@ To approve each action yourself, switch to `ask` mode:
 /permissions ask
 ```
 
-fx saves the mode you choose for later sessions. To use `ask` for one session only, start fx with `fx --ask`. See [Permissions](https://fx.sh/docs/configure-fx/permissions.md#change-the-mode) for the other modes and for rules that allow or deny specific actions.
+fx saves that choice for later sessions. To use `ask` for one session, start fx with `fx --ask`. Read [changing permission modes](https://fx.sh/docs/configure-fx/permissions.md#change-the-mode) for the other modes and allow or deny rules.
 
 ## Report a problem
 
-Run `/feedback` to open the fx issue form. See [Share feedback](https://fx.sh/docs/using-fx/share-feedback.md) for traces and recordings that help reproduce a problem.
+Run `/feedback` to open the fx issue form, or read [Share feedback](https://fx.sh/docs/using-fx/share-feedback.md) for traces and recordings that help reproduce a problem.
 
 ---
 

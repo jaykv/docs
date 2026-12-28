@@ -68,12 +68,12 @@ omp retries failed requests on its own (`retry.enabled`, on by default, up to `r
 
 | Symptom | Fix |
 |---|---|
-| omp is still working and you want it to stop | Press `Esc`. Your session and its history stay intact. |
-| A turn failed partway | Press `F5` or run `/retry`. |
+| omp is still working and you want it to stop | Press <kbd>Esc</kbd>. Your session and its history stay intact. |
+| A turn failed partway | Press <kbd>F5</kbd> or run `/retry`. |
 | Requests to the provider keep failing the same way | Run `/fresh` to reset the connection state with the provider, then retry. The transcript does not change. |
 | Everything got slower late in a long session | The context is full. Run `/context` to see what uses it, then `/compact`. See [Context & compaction](https://omp.sh/docs/context). |
 | omp is waiting and you do not know for what | The lines under the working row name the background jobs still running. Run `/jobs` for all of them, and `/hub` to see subagents. A pending approval or question also blocks the turn. |
-| A shell command never returns | It may be waiting for input. Press `Esc`, then ask omp to run it without prompts or in the background. |
+| A shell command never returns | It may be waiting for input. Press <kbd>Esc</kbd>, then ask omp to run it without prompts or in the background. |
 | The model is slow, not omp | Try `/fast` on models that support it, or switch models with `/switch`. |
 | The interface itself is sluggish or frozen | Run `/debug` and choose **Report: performance issue**. If you cannot type, run `omp debug profile <pid>` from another terminal. |
 | omp hangs before the prompt appears | Start it with `PI_DEBUG_STARTUP=1 omp` to print each startup phase, and note the last one shown. |
@@ -82,12 +82,12 @@ omp retries failed requests on its own (`retry.enabled`, on by default, up to `r
 
 | Symptom | Fix |
 |---|---|
-| The screen is garbled or misaligned | Press `Alt+L` to redraw. |
-| `Shift+Enter` sends the message | Your terminal does not report that key. Use `Ctrl+J` or `Alt+Enter` for a new line. |
-| `Ctrl+Enter` does nothing | Windows Terminal does not send it. Use `Ctrl+Q`. |
+| The screen is garbled or misaligned | Press <kbd>Alt</kbd>+<kbd>L</kbd> to redraw. |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> sends the message | Your terminal does not report that key. Use <kbd>Ctrl</kbd>+<kbd>J</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd> for a new line. |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> does nothing | Windows Terminal does not send it. Use <kbd>Ctrl</kbd>+<kbd>Q</kbd>. |
 | Images show as broken characters, or not at all | Set `PI_FORCE_IMAGE_PROTOCOL` to `kitty`, `iterm2`, `sixel`, or `none` to match your terminal. |
 | Animations flicker or distract | Start with `--motion reduced` or `--motion none`, or set `tui.motion`. |
-| Pasting an image does nothing on Windows | Use `Alt+V`. |
+| Pasting an image does nothing on Windows | Use <kbd>Alt</kbd>+<kbd>V</kbd>. |
 | Colors, links, or notifications do not work | Run `/debug` and choose **Test: terminal protocols** to see what your terminal supports. |
 | You need to describe your terminal in a bug report | Run `/debug` and choose **View: terminal state**. |
 
@@ -114,7 +114,7 @@ See [MCP servers](https://omp.sh/docs/mcp).
 |---|---|
 | A plugin does not load | Run `omp plugin doctor`. Add `--fix` to let it repair what it can. |
 | You do not know what is loaded | Run `/extensions` in a session, or `omp plugin list` from the shell. |
-| A plugin's new skills or commands do not appear | Run `/reload-plugins`. Extension hooks and tools need a restart. |
+| A plugin's new skills or commands do not appear | Run `/reload keep`. Extension hooks and tools need a restart. |
 | A plugin is installed but inactive | Run `omp plugin enable <name>`. |
 | You suspect an extension causes a problem | Start with `omp --no-extensions`. If the problem goes away, turn extensions back on one at a time in `/extensions`. |
 | A skill does not show up | Run `omp skill list` to see which skills a session in this folder loads, with warnings. |
@@ -161,7 +161,8 @@ Results are saved in `~/.omp/reports`, and the command prints the path. `omp deb
 | A session you can share safely | Run `/dump anon` in the session, or `omp anonymize` from the shell. Both write a copy with contents redacted and structure kept. |
 | The full transcript | Run `/dump`, or `/dump all` for a zip that includes subagents. This can contain code and secrets. |
 
-> **Warning:** Report bundles, logs, and plain transcripts can contain your code, prompts, and file paths. Read them before you attach them to a public issue, or send the anonymized copy.
+> [!WARNING]
+> Report bundles, logs, and plain transcripts can contain your code, prompts, and file paths. Read them before you attach them to a public issue, or send the anonymized copy.
 
 ## Report a bug
 
@@ -174,7 +175,7 @@ Open an issue in the [omp repository](https://github.com/can1357/oh-my-pi/issues
 
 ## Related
 
-- [CLI reference](https://omp.sh/docs/cli): every command used on this page
-- [Environment variables](https://omp.sh/docs/env): the variables used on this page
-- [Keybindings](https://omp.sh/docs/keybindings): fix shortcuts that do not work
-- [Install & update](https://omp.sh/docs/install): reinstall, update, or remove omp
+- [CLI reference](https://omp.sh/docs/cli): Every command used on this page
+- [Environment variables](https://omp.sh/docs/env): The variables used on this page
+- [Keybindings](https://omp.sh/docs/keybindings): Fix shortcuts that do not work
+- [Install & update](https://omp.sh/docs/install): Reinstall, update, or remove omp

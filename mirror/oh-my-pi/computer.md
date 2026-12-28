@@ -4,7 +4,8 @@
 
 Desktop control lets omp work in native apps: an IDE, a spreadsheet, a mail client, a file picker, or system settings. It can list windows, take screenshots, read the controls an app exposes, click, type, scroll, press shortcuts, choose menu commands, and read or write the clipboard.
 
-It is off by default. It can see private screen content and act in real apps, so a wrong click can send a message or change a setting. Turn it on when a task needs it, and use the [browser](https://omp.sh/docs/web) instead whenever the task lives in a web page.
+> [!WARNING]
+> It is off by default. It can see private screen content and act in real apps, so a wrong click can send a message or change a setting. Turn it on when a task needs it, and use the [browser](https://omp.sh/docs/web) instead whenever the task lives in a web page.
 
 ## Try it
 
@@ -71,13 +72,14 @@ Choose `refuse` when you keep working on the same machine and do not want to be 
 
 ### Stop it
 
-Press `Esc` anywhere on the machine to stop a takeover. The current action stops, and omp does not use the desktop again for the rest of that turn. Desktop control resumes after your next message.
+Press <kbd>Esc</kbd> anywhere on the machine to stop a takeover. The current action stops, and omp does not use the desktop again for the rest of that turn. Desktop control resumes after your next message.
 
-Background actions do not watch your keyboard, so `Esc` in another app does not cancel them. Press `Esc` in omp to interrupt the turn as usual.
+Background actions do not watch your keyboard, so <kbd>Esc</kbd> in another app does not cancel them. Press <kbd>Esc</kbd> in omp to interrupt the turn as usual.
 
 On macOS and Linux with X11, a takeover waits until you have not typed or clicked for 5 seconds. On macOS, if you type or click in the app omp is working in, omp stops, looks at the window again, and continues from what it shows.
 
-> **Note:** While a password field has the keyboard on macOS, the system hides your keys from every other program. `Esc` then does not stop a takeover. Interrupt the turn in omp instead.
+> [!NOTE]
+> While a password field has the keyboard on macOS, the system hides your keys from every other program. <kbd>Esc</kbd> then does not stop a takeover. Interrupt the turn in omp instead.
 
 ### Approvals
 
@@ -104,7 +106,8 @@ tools:
     computer.control: allow
 ```
 
-Write the key exactly as shown; it is not nested under `computer`.
+> [!IMPORTANT]
+> Write the key exactly as shown; it is not nested under `computer`.
 
 ## Turn it on for every session
 
@@ -162,7 +165,7 @@ On macOS without **Screen Recording**, screenshots fail and other apps' window t
 
 ## Related
 
-- [Web & browser](https://omp.sh/docs/web): the better choice for anything inside a web page
-- [Tool approvals](https://omp.sh/docs/approvals): approval modes and per-tool policies
-- [What leaves your machine](https://omp.sh/docs/privacy): screenshots go to your model provider like any other context
-- [Settings](https://omp.sh/docs/settings): where `computer.*` settings live
+- [Web & browser](https://omp.sh/docs/web): The better choice for anything inside a web page
+- [Tool approvals](https://omp.sh/docs/approvals): Approval modes and per-tool policies
+- [What leaves your machine](https://omp.sh/docs/privacy): Screenshots go to your model provider like any other context
+- [Settings](https://omp.sh/docs/settings): Where `computer.*` settings live

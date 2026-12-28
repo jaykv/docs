@@ -78,7 +78,8 @@ omp usage accounts                # OAuth identity keys for account pools (no to
 omp usage invalidate              # clear cached usage reports
 ```
 
-> **Note:** Usage reporting depends on what each provider exposes. Providers that do not publish quota numbers, such as pay-as-you-go API keys, do not appear in `/usage`.
+> [!NOTE]
+> Usage reporting depends on what each provider exposes. Providers that do not publish quota numbers, such as pay-as-you-go API keys, do not appear in `/usage`.
 
 ## Spend saved rate-limit resets
 
@@ -133,7 +134,7 @@ A pooled provider uses only the listed accounts for that agent and never falls b
 omp tracks token usage and measured cost across the main session and its subagents:
 
 - **Status line:** the built-in `cost` segment displays running session spend (included in the default status-line presets; see [Themes & status line](https://omp.sh/docs/themes) to customize segments).
-- **Agent Hub (`Alt+A`):** shows per-subagent tokens, requests, active time, and measured cost.
+- **Agent Hub (<kbd>Alt</kbd>+<kbd>A</kbd>):** shows per-subagent tokens, requests, active time, and measured cost.
 - **Local stats dashboard:** run `/stats` inside a session (or `omp stats` from the shell) to open a local web dashboard summarizing token usage and cost across your saved sessions.
 - **Spend caps:** pass `--warn-cost <usd>` to warn once when total session spend (subagents included) reaches a threshold, and `--max-cost <usd>` to stop sending new model requests once the cap is reached (requests already in flight finish; `--print` mode exits with code `3`).
 
@@ -181,7 +182,7 @@ Prompt caching lowers both latency and token cost on long sessions. Two settings
 
 ## Related
 
-- [Models & roles](https://omp.sh/docs/roles): configure fallback chains and `retry.usageAwareFallback`.
-- [Providers](https://omp.sh/docs/providers): connect multiple accounts and see provider-specific plan limits.
-- [Credentials & secrets](https://omp.sh/docs/secrets): manage stored accounts and centralize usage tracking with an auth broker.
-- [Themes & status line](https://omp.sh/docs/themes): display or hide the `cost` and `usage` segments in the footer.
+- [Models & roles](https://omp.sh/docs/roles): Configure fallback chains and `retry.usageAwareFallback`.
+- [Providers](https://omp.sh/docs/providers): Connect multiple accounts and see provider-specific plan limits.
+- [Credentials & secrets](https://omp.sh/docs/secrets): Manage stored accounts and centralize usage tracking with an auth broker.
+- [Themes & status line](https://omp.sh/docs/themes): Display or hide the `cost` and `usage` segments in the footer.

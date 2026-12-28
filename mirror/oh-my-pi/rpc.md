@@ -27,7 +27,8 @@ Start the process with three separate pipes:
 - **stdout**: omp writes responses, events, and requests. Nothing else appears there.
 - **stderr**: logs and diagnostics. Do not feed it to your JSON parser.
 
-The first line omp writes is a `ready` frame. Wait for it before you send anything.
+> [!IMPORTANT]
+> The first line omp writes is a `ready` frame. Wait for it before you send anything.
 
 ## Send a prompt and read the answer
 
@@ -105,7 +106,8 @@ proc.wait()
 print("".join(text))
 ```
 
-This client is the minimum. It skips requests that omp can send to you, which a real host must answer; see [Answer requests from omp](#answer-requests-from-omp).
+> [!NOTE]
+> This client is the minimum. It skips requests that omp can send to you, which a real host must answer; see [Answer requests from omp](#answer-requests-from-omp).
 
 ## Know when a prompt is done
 
@@ -123,9 +125,11 @@ A prompt ends in one of two ways:
 | `agentInvoked` | `false` when the prompt finished without an agent turn. |
 | `sessionSettled` | `true` when nothing is left running. `false` when a background job or subagent can still wake the agent. |
 
-A failed provider request is not a failed command. The `response` still says `success: true`; the failure shows up as `prompt_result.status: "error"`.
+> [!NOTE]
+> A failed provider request is not a failed command. The `response` still says `success: true`; the failure shows up as `prompt_result.status: "error"`.
 
-**Answered versus finished.** `prompt_result` means the agent has answered. If the agent started background jobs or subagents, their results can start further turns afterwards. omp writes one `session_settled` frame when nothing can wake the session again. Show the answer on `prompt_result`; wait for `session_settled` before you shut down or recycle the process.
+> [!IMPORTANT]
+> **Answered versus finished.** `prompt_result` means the agent has answered. If the agent started background jobs or subagents, their results can start further turns afterwards. omp writes one `session_settled` frame when nothing can wake the session again. Show the answer on `prompt_result`; wait for `session_settled` before you shut down or recycle the process.
 
 ## Follow the work as it happens
 
@@ -141,7 +145,8 @@ A failed provider request is not a failed command. The `response` still says `su
 
 Each `message_start`, `message_update`, and `message_end` carries a `messageId` that stays the same for one message.
 
-Keep the messages you receive in `message_end`. Do not treat `agent_end.messages` as the transcript: for a large run, omp leaves out messages it already sent you.
+> [!WARNING]
+> Keep the messages you receive in `message_end`. Do not treat `agent_end.messages` as the transcript: for a large run, omp leaves out messages it already sent you.
 
 Ignore event types you do not know. New ones are added over time. To receive only the events you handle, send `set_event_filter` with a list of event names.
 
@@ -210,7 +215,8 @@ How much omp asks depends on how you start it:
 | `--mode rpc-ui` | The above, plus questions the agent asks the user with its `ask` tool, sent as `form` requests. |
 | `--mode rpc --no-ui` | None, apart from the sign-in steps of a `login` you start. Extension dialogs take their default answer, and a tool call that needs approval is refused. |
 
-Choose `rpc-ui` only if your host can render a form. An unanswered `form` blocks the turn.
+> [!WARNING]
+> Choose `rpc-ui` only if your host can render a form. An unanswered `form` blocks the turn.
 
 ### Your own tools
 
@@ -351,9 +357,17 @@ After the success response, omp splits any oversized frame into a run of `rpc_ch
 
 To reassemble one frame:
 
-1. Collect chunks with the same `chunkId` until you have `count` of them. `index` starts at `0` and has no gaps. No other frame interrupts the run.
-2. Base64-decode each `data` and concatenate in order. The total must equal `byteLength` and must not exceed `maxReassembledFrameBytes` (64 MiB).
-3. Decode the bytes as UTF-8 and parse them as one JSON object. Handle that object as if it had arrived on one line.
+**1. Collect the chunks**
+
+Collect chunks with the same `chunkId` until you have `count` of them. `index` starts at `0` and has no gaps. No other frame interrupts the run.
+
+**2. Decode and concatenate**
+
+Base64-decode each `data` and concatenate in order. The total must equal `byteLength` and must not exceed `maxReassembledFrameBytes` (64 MiB).
+
+**3. Parse the frame**
+
+Decode the bytes as UTF-8 and parse them as one JSON object. Handle that object as if it had arrived on one line.
 
 Frames you send are never chunked. Keep each under `maxFrameBytes`.
 
@@ -414,7 +428,7 @@ Commands run one at a time in the order received, with three exceptions that run
 | `get_last_assistant_text` | None | `text` |
 | `export_html` | `outputPath?` | `path` |
 | `compact` | `customInstructions?` | The compaction result |
-| `handoff` | `customInstructions?` | `savedPath?`, or `null` |
+| `handoff` | `customInstructions?`, `local?` | `savedPath?`, or `null` |
 | `set_auto_compaction`, `set_auto_retry` | `enabled` | None |
 | `abort_retry` | None | None |
 | `set_todos` | `phases` | `todoPhases` |
@@ -544,7 +558,7 @@ A tool definition for `set_host_tools` has `name`, `description`, `parameters` (
 
 ## Related
 
-- [SDK](https://omp.sh/docs/sdk): the same agent inside a Bun process, without a protocol
-- [Headless & CI](https://omp.sh/docs/headless): one prompt and an exit code, for scripts
-- [Tool approvals](https://omp.sh/docs/approvals): when omp asks before running a tool
-- [Session format](https://omp.sh/docs/session-format): the saved session file your RPC sessions write
+- [SDK](https://omp.sh/docs/sdk): The same agent inside a Bun process, without a protocol
+- [Headless & CI](https://omp.sh/docs/headless): One prompt and an exit code, for scripts
+- [Tool approvals](https://omp.sh/docs/approvals): When omp asks before running a tool
+- [Session format](https://omp.sh/docs/session-format): The saved session file your RPC sessions write

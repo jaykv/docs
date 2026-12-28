@@ -25,9 +25,9 @@ fx ask "What changed in the latest Zig release? Use official sources."
 
 Ask for official sources when they matter. If you already know the page, include its URL so fx can read it directly.
 
-Both tools access public pages only. They cannot sign in, click controls, or read private pages. `web_fetch` refuses addresses on your machine or local network, such as `localhost`, and URLs that contain a username or password.
+Both tools access public pages only. They can't sign in, click controls, or read private pages. `web_fetch` refuses addresses on your machine or local network, such as `localhost`, and URLs that contain a username or password.
 
-AI Gateway runs each search, so fx can't ask before one. A `web_search` [permission rule](https://fx.sh/docs/configure-fx/permissions.md#persistent-rules) set to `ask` or `deny` turns web search off instead, except in `full-access` mode.
+AI Gateway runs each search, so fx can't ask before one. Any `web_search` [permission rule](https://fx.sh/docs/configure-fx/permissions.md#persistent-rules) set to `ask` or `deny` turns web search off instead, except in `full-access` mode. Write `web_search` in permission rules and agent profiles, because fx ignores provider aliases such as `exa_search` that appear in traces. Strict [AI Gateway routing](https://fx.sh/docs/configure-fx/models/reference.md#ai-gateway-routing) (`provider_strict`) doesn't limit web search engines.
 
 ## Data and privacy
 

@@ -22,13 +22,13 @@ const models = await listModels({ apiKey })
 console.log(models)
 ```
 
-`listModels()` returns AI Gateway's chat model ids, sorted: its language models, its routers, such as `vercel/auto`, and your team's virtual models, such as `vmc/<name>`. Pass one as `model`:
+`listModels()` returns AI Gateway's chat model IDs, sorted: its language models, its routers such as `vercel/auto`, and your team's virtual models such as `vmc/<name>`. Pass one as `model`:
 
 ```js
 createFxAgent({ model: 'anthropic/claude-haiku-5.5' })
 ```
 
-To configure the model, group its id and options:
+To configure the model, group its ID and options:
 
 ```js
 createFxAgent({ model: { id: 'anthropic/claude-opus-5.5', effort: 'high', fast: true } })
@@ -36,7 +36,7 @@ createFxAgent({ model: { id: 'anthropic/claude-opus-5.5', effort: 'high', fast: 
 
 Choose a model that supports the effort and fast mode you request. libfx checks these settings against the model before the prompt reaches it. On an agent, a setting the model doesn't support ends the turn with the stop reason `error`, and `result.error.code` names the setting, such as `LIBFX_MODEL_UNSUPPORTED_EFFORT`. `createFxEngine()` rejects with that code instead.
 
-A string model id still works. Top-level `effort`, `fast`, and `ultrafast` are deprecated and can't be mixed with a model object.
+String model IDs still work. Top-level `effort`, `fast`, and `ultrafast` are deprecated and can't be mixed with a model object.
 
 ## Set reasoning effort
 
@@ -58,7 +58,7 @@ const agent = createFxAgent({
 })
 ```
 
-`model.ultrafast` is a strict boolean and defaults to `false`. With `true`, libfx checks that the model is eligible, and on one that isn't, the turn fails with `LIBFX_MODEL_UNSUPPORTED_ULTRAFAST`. No list of models is built in: an OpenAI model qualifies when its Gateway catalog entry includes the tier's pricing.
+`model.ultrafast` is a strict boolean and defaults to `false`. With `true`, libfx checks that the model is eligible, and on one that isn't, the turn fails with `LIBFX_MODEL_UNSUPPORTED_ULTRAFAST`. No list of models is built in. An OpenAI model qualifies when its Gateway catalog entry includes the tier's pricing.
 
 Ultrafast takes precedence over fast mode. Omit `fast` when you choose Ultrafast; if you set both, libfx validates both. Setting it on a request doesn't confirm the tier you were served. An older native addon without Ultrafast support rejects the option with `LIBFX_NATIVE_CAPABILITY_UNAVAILABLE` instead of ignoring it.
 
@@ -70,7 +70,7 @@ Each session can choose its own model. The setting applies to the turns that ses
 agent.session(sessionId, { model: { id: 'anthropic/claude-opus-5.5', effort: 'high' } })
 ```
 
-Each prompt stores the settings of the session object that sent it, so its turn uses them on whichever server runs it. A later `agent.session(sessionId)` without them uses the agent's model, so you supply these settings again each time you open it. With `createFxEngine()`, save a [checkpoint](https://fx.sh/docs/lib/checkpoints.md) and restore it into a new engine with the new model.
+Each prompt stores the settings of the session object that sent it, so its turn uses them on whichever server runs it. Calling `agent.session(sessionId)` later without them uses the agent's model, so you supply these settings again each time you open it. With `createFxEngine()`, save a [checkpoint](https://fx.sh/docs/lib/checkpoints.md) and restore it into a new engine with the new model.
 
 ## Supply the catalog
 

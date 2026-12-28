@@ -98,7 +98,8 @@ Images up to 20 MiB are accepted. If the active model cannot see images, omp can
 omp find "where the retry delay is computed" src/
 ```
 
-Searches skip ignored and hidden files by default. If the answer lives in build output, fixtures, or a dotfile, name the path and say that ignored files are in scope.
+> [!NOTE]
+> Searches skip ignored and hidden files by default. If the answer lives in build output, fixtures, or a dotfile, name the path and say that ignored files are in scope.
 
 ## Run commands
 
@@ -108,7 +109,8 @@ omp runs shell commands with the `bash` tool: tests, builds, linters, git, packa
 Run the unit tests for the parser package and fix the first failure.
 ```
 
-To run a command yourself without asking omp, type `!` followed by the command in the prompt.
+> [!TIP]
+> To run a command yourself without asking omp, type `!` followed by the command in the prompt.
 
 ### Long-running commands
 
@@ -118,7 +120,7 @@ To run a command yourself without asking omp, type `!` followed by the command i
 | A command is still running after 60 seconds | In most cases the call returns a job ID, and the command keeps running. |
 | You want to start a job in the background | Use `cmd &`. Each job still running when the command returns gets its own `proc://` ID, even with `nohup cmd &` or `disown`. Use `wait` for its result. |
 | A dev server or watcher | Use `name` to start a supervised service and `ready` to wait for startup. Named services work in every mode when `launch.enabled` is on. |
-| A command needs your input | omp opens it in an interactive **Console** overlay. You type into it directly. Press `Esc` to end it. |
+| A command needs your input | omp opens it in an interactive **Console** overlay. You type into it directly. Press <kbd>Esc</kbd> to end it. |
 
 Run finite commands directly. The default 300-second timeout applies to the command itself, not to shell jobs it leaves running. Set an explicit timeout if a background job needs a deadline. Use `notify` to receive matching output lines once a call is in the background; it does not put the call there.
 
@@ -180,7 +182,7 @@ Change these in `/settings` or a config file. See [Settings](https://omp.sh/docs
 
 ## Related
 
-- [Editing code](https://omp.sh/docs/editing): how omp changes the files it reads
-- [Tool approvals](https://omp.sh/docs/approvals): decide which reads, writes, and commands need your OK
-- [Built-in tools](https://omp.sh/docs/tools): every tool and how to turn it on or off
-- [Subagents](https://omp.sh/docs/subagents): background jobs and parallel work
+- [Editing code](https://omp.sh/docs/editing): How omp changes the files it reads
+- [Tool approvals](https://omp.sh/docs/approvals): Decide which reads, writes, and commands need your OK
+- [Built-in tools](https://omp.sh/docs/tools): Every tool and how to turn it on or off
+- [Subagents](https://omp.sh/docs/subagents): Background jobs and parallel work

@@ -14,7 +14,7 @@ curl -fsSL https://omp.sh/install | sh
 
 On Windows (PowerShell):
 
-```powershell
+```sh
 irm https://omp.sh/install.ps1 | iex
 ```
 
@@ -40,13 +40,13 @@ Run `omp` inside a project folder to sign in, pick a default model, and start yo
 - **IDE capabilities built in:** Alongside file reading, search, editing, and shell execution, omp queries language servers over LSP, attaches debuggers over DAP (`lldb-dap`, `dlv`, `debugpy`, and more), runs persistent Python and JavaScript `eval` cells that can call agent tools directly, and controls browsers or desktop apps.
 - **Provider freedom and model roles:** Connect subscription sign-ins, API keys, gateways, or local models, then assign separate models to roles such as default, fast (`smol`), deep reasoning (`slow`), planning (`plan`), subagents (`task`), commits (`commit`), and live review (`advisor`).
 - **Tree-structured, resumable sessions:** Every turn is saved locally. Resume across projects, rewind or branch with `/tree`, fork into a new terminal pane or isolated worktree (`/wt`), compact long histories, or hand off cleanly to a fresh session.
-- **Parallel subagents and live oversight:** Split independent work across in-process subagents, monitor and steer them in Agent Hub (`Alt+A`), attach a second reviewer model with [Advisor](https://omp.sh/docs/advisor), or share a live session with teammates using `/collab`.
+- **Parallel subagents and live oversight:** Split independent work across in-process subagents, monitor and steer them in Agent Hub (<kbd>Alt</kbd>+<kbd>A</kbd>), attach a second reviewer model with [Advisor](https://omp.sh/docs/advisor), or share a live session with teammates using `/collab`.
 - **Git-aware review and selective commits:** Inspect diffs and stage hunks in `/git`, review local changes or GitHub PRs and GitLab MRs with `/review`, and commit only the edits omp and its subagents made with `/commit`.
 - **On-demand rules and deep extensibility:** Dormant [stream rules](https://omp.sh/docs/ttsr) interrupt and correct the model mid-stream only when it drifts. Extend omp with project context files, skills, Jinja prompt templates, MCP servers, plugins, TypeScript extensions, and native surface integration in [Tern](https://omp.sh/docs/tern).
 
 ## Related
 
-- [Install & update](https://omp.sh/docs/install): all install methods, auto-update settings, and terminal requirements.
-- [Quickstart](https://omp.sh/docs/quickstart): install omp, sign in, and finish a first coding task.
-- [How omp works](https://omp.sh/docs/how-it-works): the full mental model in one page.
-- [Coming from other agents](https://omp.sh/docs/coming-from): what omp reads from Claude Code, Codex, OpenCode, and pi.
+- [Install & update](https://omp.sh/docs/install): All install methods, auto-update settings, and terminal requirements.
+- [Quickstart](https://omp.sh/docs/quickstart): Install omp, sign in, and finish a first coding task.
+- [How omp works](https://omp.sh/docs/how-it-works): The full mental model in one page.
+- [Coming from other agents](https://omp.sh/docs/coming-from): What omp reads from Claude Code, Codex, OpenCode, and pi.

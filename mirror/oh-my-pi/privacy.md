@@ -78,7 +78,8 @@ Custom entries support two modes:
   replacement: "postgres://***"
 ```
 
-> **Note:** Secret obfuscation does **not** scan static system prompts, static tool definitions, or binary payloads such as images and PDFs. For credential storage and auth brokers, see [Credentials & secrets](https://omp.sh/docs/secrets).
+> [!NOTE]
+> Secret obfuscation does **not** scan static system prompts, static tool definitions, or binary payloads such as images and PDFs. For credential storage and auth brokers, see [Credentials & secrets](https://omp.sh/docs/secrets).
 
 ## Restrict outbound traffic (`--offline` and air-gapped setups)
 
@@ -90,7 +91,8 @@ Three launch flags (and matching settings) stop auxiliary features—such as `fi
 | `--no-spotlight` | `models.noSpotlight` | `false` | Restricts Spotlight calls to the active model's provider. |
 | `--offline` | `models.offline` | `false` | Applies both restrictions above. |
 
-> **Warning:** `--offline` only constrains auxiliary model routing. It does **not** block `bash`, `eval`, `web_search`, `read <url>`, or MCP servers from making network connections.
+> [!WARNING]
+> `--offline` only constrains auxiliary model routing. It does **not** block `bash`, `eval`, `web_search`, `read <url>`, or MCP servers from making network connections.
 
 For a locked-down local or air-gapped setup with a local model engine (such as `ollama` or `llama.cpp`), combine these settings in `~/.omp/agent/config.yml`:
 
@@ -118,13 +120,35 @@ tools:
 
 You can verify omp's network behavior directly on your own machine:
 
-1. Check your effective settings with `omp config get startup.checkUpdate`, `omp config get providers.webKeyless`, and `omp config get secrets.enabled`.
-2. Route a test launch through a local inspecting proxy (`HTTPS_PROXY=http://127.0.0.1:8080 omp -p "hello"`) or monitor connections with your OS firewall (`lsof -i`, Little Snitch, or `tcpdump`).
-3. Inspect `~/.omp/agent/` to see what omp persists locally.
+**1. Check your effective settings**
+
+```sh
+omp config get startup.checkUpdate
+```
+
+```sh
+omp config get providers.webKeyless
+```
+
+```sh
+omp config get secrets.enabled
+```
+
+**2. Route a test launch through a local inspecting proxy**
+
+```sh
+HTTPS_PROXY=http://127.0.0.1:8080 omp -p "hello"
+```
+
+Or monitor connections with your OS firewall (`lsof -i`, Little Snitch, or `tcpdump`).
+
+**3. See what omp persists locally**
+
+Inspect `~/.omp/agent/`.
 
 ## Related
 
-- [Credentials & secrets](https://omp.sh/docs/secrets): how API keys and OAuth tokens are stored, encrypted, and isolated with an auth broker or gateway.
-- [Tool approvals](https://omp.sh/docs/approvals): gate shell commands, restricted folders, and network-capable tools.
-- [Custom & local models](https://omp.sh/docs/custom-models): run models entirely locally with Ollama, llama.cpp, or LM Studio.
-- [Collab & streaming](https://omp.sh/docs/collab): self-host a collab relay or review how live sessions encrypt traffic.
+- [Credentials & secrets](https://omp.sh/docs/secrets): How API keys and OAuth tokens are stored, encrypted, and isolated with an auth broker or gateway.
+- [Tool approvals](https://omp.sh/docs/approvals): Gate shell commands, restricted folders, and network-capable tools.
+- [Custom & local models](https://omp.sh/docs/custom-models): Run models entirely locally with Ollama, llama.cpp, or LM Studio.
+- [Collab & streaming](https://omp.sh/docs/collab): Self-host a collab relay or review how live sessions encrypt traffic.

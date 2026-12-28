@@ -85,7 +85,8 @@ Each finding has:
 | `P2` | Medium impact, such as a mishandled edge case. Fix eventually. |
 | `P3` | Informational. Nice to have. |
 
-Confidence is not severity. A `P0` at `0.55` is a serious claim with thin evidence. A `P2` at `0.98` is a narrow problem that is almost certainly real.
+> [!NOTE]
+> Confidence is not severity. A `P0` at `0.55` is a serious claim with thin evidence. A `P2` at `0.98` is a narrow problem that is almost certainly real.
 
 The verdict is **correct** or **incorrect**, with a short explanation and its own confidence. **Correct** means no bugs or blockers were found under these rules. It does not certify style, documentation, or performance.
 
@@ -122,12 +123,12 @@ In the view:
 
 | Key | Action |
 |---|---|
-| `Up` / `Down` | Move between lines or files |
-| `a` | Add a note on the current line |
-| `Shift+A` | Add a note on the whole file or text |
-| `e` | Edit a note |
-| `u` | Undo |
-| `Tab` | Switch between panes and the actions |
+| <kbd>Up</kbd> / <kbd>Down</kbd> | Move between lines or files |
+| <kbd>a</kbd> | Add a note on the current line |
+| <kbd>Shift</kbd>+<kbd>A</kbd> | Add a note on the whole file or text |
+| <kbd>e</kbd> | Edit a note |
+| <kbd>u</kbd> | Undo |
+| <kbd>Tab</kbd> | Switch between panes and the actions |
 
 When you finish, choose an action:
 
@@ -139,7 +140,7 @@ Notes on text sources are always pasted into the prompt, never sent for you. Unf
 
 ## Comment on a plan with `/plan-review`
 
-In [Plan mode](https://omp.sh/docs/plan), omp shows its plan in a review view before any code changes. `/plan-review` opens that view again for the latest plan, for example after you closed it to check something. Press `a` to annotate a section or line. When the plan has notes, **Refine plan** sends them back to omp for another pass. **Save** writes the plan to a file and keeps the review open.
+In [Plan mode](https://omp.sh/docs/plan), omp shows its plan in a review view before any code changes. `/plan-review` opens that view again for the latest plan, for example after you closed it to check something. Press <kbd>a</kbd> to annotate a section or line. When the plan has notes, **Refine plan** sends them back to omp for another pass. **Save** writes the plan to a file and keeps the review open.
 
 `/plan-review` works only while plan mode is active.
 
@@ -153,7 +154,8 @@ In [Plan mode](https://omp.sh/docs/plan), omp shows its plan in a review view be
 
 It uses the GitHub tool's Actions watch when that tool is enabled, and the `gh` CLI otherwise.
 
-> **Warning:** `/green` pushes commits to your remote as part of the loop; whether each push asks first depends on your [approval mode](https://omp.sh/docs/approvals). If the current commit carries a tag, omp moves that tag to each new commit and pushes branch and tag together. Run it on a branch where that is acceptable.
+> [!WARNING]
+> `/green` pushes commits to your remote as part of the loop; whether each push asks first depends on your [approval mode](https://omp.sh/docs/approvals). If the current commit carries a tag, omp moves that tag to each new commit and pushes branch and tag together. Run it on a branch where that is acceptable.
 
 ## Review without the interactive UI
 
@@ -183,7 +185,7 @@ omp -p "/review focus on authentication regressions"
 
 ## Related
 
-- [GitHub & GitLab](https://omp.sh/docs/github): set up `gh` and `glab`, check out a PR, watch CI
-- [Commits & git](https://omp.sh/docs/commit): commit the reviewed work and browse diffs with `/git`
-- [Plan mode](https://omp.sh/docs/plan): where plan review fits
-- [Security scans](https://omp.sh/docs/security): a dedicated review for vulnerabilities
+- [GitHub & GitLab](https://omp.sh/docs/github): Set up `gh` and `glab`, check out a PR, watch CI
+- [Commits & git](https://omp.sh/docs/commit): Commit the reviewed work and browse diffs with `/git`
+- [Plan mode](https://omp.sh/docs/plan): Where plan review fits
+- [Security scans](https://omp.sh/docs/security): A dedicated review for vulnerabilities

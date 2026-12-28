@@ -8,11 +8,15 @@ This page covers what omp expects from a server. For connecting servers as a use
 
 ## Build a minimal server
 
+**1. Install the SDK**
+
 The official SDK handles the protocol. Install it in your project:
 
 ```sh
 npm install @modelcontextprotocol/server zod
 ```
+
+**2. Write the server**
 
 Save this as `mcp/hello.mjs`:
 
@@ -40,6 +44,8 @@ void serveStdio(createServer);
 console.error("hello server running");
 ```
 
+**3. Connect and test it**
+
 Connect it from a session in the same project, then test it:
 
 ```text
@@ -47,11 +53,14 @@ Connect it from a session in the same project, then test it:
 /mcp test hello
 ```
 
+**4. Call the tool**
+
 `/mcp test` connects and lists the server's tools. It does not call one. To run your handler, ask for the work:
 
 > Greet Ada with the hello server.
 
-After you change the server's code, run `/mcp reconnect hello`.
+> [!TIP]
+> After you change the server's code, run `/mcp reconnect hello`.
 
 ## How omp presents your tools
 
@@ -63,7 +72,8 @@ After you change the server's code, run `/mcp reconnect hello`.
 | Server instructions | Added to the system prompt, up to 4,000 characters per server. Users can turn them off per server. |
 | Annotations such as `readOnlyHint` | Recorded with the tool. They do not change approvals: every MCP tool is treated as a write. See [Tool approvals](https://omp.sh/docs/approvals). |
 
-Two tools whose names normalize to the same string collide, and omp keeps one. Use short, distinct, lowercase names such as `search_issues` and `create_invoice`.
+> [!WARNING]
+> Two tools whose names normalize to the same string collide, and omp keeps one. Use short, distinct, lowercase names such as `search_issues` and `create_invoice`.
 
 ## Write schemas that survive the trip
 
@@ -104,7 +114,8 @@ Use `isError: true` for failures the model can act on:
 return { content: [{ type: "text", text: "Customer C-17 does not exist." }], isError: true };
 ```
 
-Keep protocol errors for real faults: an unavailable dependency or a bug. Do not put secrets or stack traces in either kind of error.
+> [!CAUTION]
+> Keep protocol errors for real faults: an unavailable dependency or a bug. Do not put secrets or stack traces in either kind of error.
 
 ## Handle long calls
 
@@ -112,7 +123,7 @@ Keep protocol errors for real faults: an unavailable dependency or a bug. Do not
 |---|---|
 | A tool call runs long | Waits up to 10 minutes by default. Users can change this per server with `timeout`. |
 | You send progress notifications | Shows them as live updates on the tool call. Each one restarts the deadline, up to one hour in total. |
-| The user presses `Esc` | Sends `notifications/cancelled`. Stop the work. |
+| The user presses <kbd>Esc</kbd> | Sends `notifications/cancelled`. Stop the work. |
 | Other requests, such as listing tools | Time out after 30 seconds. |
 
 Send progress for anything that takes more than a few seconds.
@@ -189,10 +200,25 @@ To bundle the server with skills and commands, put a `.mcp.json` in a [plugin](h
 
 ## Debug a server
 
-1. Run it without omp. The MCP Inspector lists and calls your tools: `npx @modelcontextprotocol/inspector node ./mcp/hello.mjs`.
-2. Run `/mcp test hello` to check that omp can connect and list tools.
-3. Ask omp to do the work, and read the tool result in the transcript.
-4. Run `/mcp reconnect hello` after each code change, and `/mcp reload` after a config change.
+**1. Run it without omp**
+
+The MCP Inspector lists and calls your tools:
+
+```sh
+npx @modelcontextprotocol/inspector node ./mcp/hello.mjs
+```
+
+**2. Test the connection**
+
+Run `/mcp test hello` to check that omp can connect and list tools.
+
+**3. Make a real call**
+
+Ask omp to do the work, and read the tool result in the transcript.
+
+**4. Reconnect after each change**
+
+Run `/mcp reconnect hello` after each code change, and `/mcp reload` after a config change.
 
 | Symptom | Check |
 |---|---|
@@ -207,7 +233,7 @@ To bundle the server with skills and commands, put a `.mcp.json` in a [plugin](h
 
 ## Related
 
-- [MCP servers](https://omp.sh/docs/mcp): how users add, authenticate, and manage your server.
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): write an in-process tool instead, or package your server in a plugin.
-- [Tool approvals](https://omp.sh/docs/approvals): how users control when your tools run.
-- [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28): the protocol your server implements.
+- [MCP servers](https://omp.sh/docs/mcp): How users add, authenticate, and manage your server.
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Write an in-process tool instead, or package your server in a plugin.
+- [Tool approvals](https://omp.sh/docs/approvals): How users control when your tools run.
+- [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28): The protocol your server implements.

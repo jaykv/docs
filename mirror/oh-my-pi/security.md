@@ -64,7 +64,8 @@ Add options to `/security scan` to review less than the whole repository. All pa
 | `--output <dir>` | Also write the results to this folder. It must be empty and outside the repository. |
 | `--archive-existing` | With `--output`, move an existing non-empty folder aside instead of failing. |
 
-> **Note:** A scope limits what is reviewed and reported. It is not a privacy boundary. The reviewer may read nearby code to follow a call path, so do not scan a checkout that holds material your provider may not see.
+> [!NOTE]
+> A scope limits what is reviewed and reported. It is not a privacy boundary. The reviewer may read nearby code to follow a call path, so do not scan a checkout that holds material your provider may not see.
 
 ### Check the scope before you start
 
@@ -124,7 +125,8 @@ You can also ask omp about the results: "Explain finding `<finding-id>` from the
 
 ## Check and track findings
 
-A finding is a claim made by a model. Check it before you act on it.
+> [!IMPORTANT]
+> A finding is a claim made by a model. Check it before you act on it.
 
 `/security validate` asks your current session to re-read the cited code, without changing it, and record whether the finding holds:
 
@@ -208,7 +210,7 @@ If your ChatGPT account has Codex Security, omp can start its cloud scans and pu
 
 ## Related
 
-- [Code review](https://omp.sh/docs/review): review changes for correctness and quality
-- [What leaves your machine](https://omp.sh/docs/privacy): what a scan sends to your provider
-- [Providers](https://omp.sh/docs/providers): sign in to a provider
-- [Tool approvals](https://omp.sh/docs/approvals): control what omp may run in normal sessions
+- [Code review](https://omp.sh/docs/review): Review changes for correctness and quality
+- [What leaves your machine](https://omp.sh/docs/privacy): What a scan sends to your provider
+- [Providers](https://omp.sh/docs/providers): Sign in to a provider
+- [Tool approvals](https://omp.sh/docs/approvals): Control what omp may run in normal sessions

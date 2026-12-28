@@ -4,7 +4,7 @@
 
 omp separates **which model runs a request** from **how a task behaves**:
 
-- A **model** is a concrete `provider/model-id`, such as `anthropic/claude-opus-5-5` or `openai-codex/gpt-5.5`.
+- A **model** is a concrete `provider/model-id`, such as `anthropic/claude-opus-5-5` or `openai-codex/gpt-6.1-sol`.
 - A **role** is a named routing slot—such as `default`, `smol`, or `slow`—that resolves to a model. Features and subagents point at roles, so changing a role updates everything that uses it.
 - A **preset** is a named snapshot of your role assignments and default thinking level that you can switch between with one command.
 
@@ -16,22 +16,22 @@ You do not need to configure roles to start. Once a provider is authenticated, o
 
 | Action | In a session | From the shell |
 |---|---|---|
-| Open the model hub (models, roles, cycle order, fallbacks) | `/model` or `Alt+M` | — |
-| Switch model for this session only | `/switch <model>` or `Alt+P` | `omp --model <selector>` |
-| Cycle through your role models | `Ctrl+P` / `Shift+Ctrl+P` | — |
-| Change thinking effort | `/effort <level>` or `Shift+Tab` | `omp --thinking <level>` |
+| Open the model hub (models, roles, cycle order, fallbacks) | `/model` or <kbd>Alt</kbd>+<kbd>M</kbd> | — |
+| Switch model for this session only | `/switch <model>` or <kbd>Alt</kbd>+<kbd>P</kbd> | `omp --model <selector>` |
+| Cycle through your role models | <kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd> | — |
+| Change thinking effort | `/effort <level>` or <kbd>Shift</kbd>+<kbd>Tab</kbd> | `omp --thinking <level>` |
 | Switch a saved model preset | `/modelpreset switch <name>` | `omp --preset <name>` |
 
 ## Switch models in a session
 
-Use `/switch` (or `Alt+P`) to change the active model for the current conversation without rewriting your saved role assignments. `/switch` accepts an exact `provider/model-id`, a fuzzy name like `opus`, a role alias like `@slow`, and an optional thinking suffix:
+Use `/switch` (or <kbd>Alt</kbd>+<kbd>P</kbd>) to change the active model for the current conversation without rewriting your saved role assignments. `/switch` accepts an exact `provider/model-id`, a fuzzy name like `opus`, a role alias like `@slow`, and an optional thinking suffix:
 
 ```text
-/switch openai-codex/gpt-5.5:high
+/switch openai-codex/gpt-6.1-sol:high
 /switch @smol
 ```
 
-Press `Ctrl+P` to step forward through your quick-cycle roles (`Shift+Ctrl+P` steps backward). The default cycle is `smol`, `default`, `slow`, skipping any role without an available model. Change the order in `/model` under **Roles**, or in `~/.omp/agent/config.yml`:
+Press <kbd>Ctrl</kbd>+<kbd>P</kbd> to step forward through your quick-cycle roles (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd> steps backward). The default cycle is `smol`, `default`, `slow`, skipping any role without an available model. Change the order in `/model` under **Roles**, or in `~/.omp/agent/config.yml`:
 
 ```yaml
 cycleOrder:
@@ -46,7 +46,7 @@ If a model supports an opt-in larger context window, toggle it for the session w
 
 ## Set thinking effort
 
-For reasoning-capable models, set how much thinking budget omp requests with `/effort` or cycle through available levels with `Shift+Tab`:
+For reasoning-capable models, set how much thinking budget omp requests with `/effort` or cycle through available levels with <kbd>Shift</kbd>+<kbd>Tab</kbd>:
 
 ```text
 /effort high
@@ -54,23 +54,33 @@ For reasoning-capable models, set how much thinking budget omp requests with `/e
 /effort
 ```
 
-Running `/effort` with no argument opens the thinking selector in the TUI (or prints the active level and available options). Supported levels are `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, and `auto`. If you pick a level a model does not support, omp snaps it to the nearest level that model accepts.
+Running `/effort` with no argument opens the thinking selector in the TUI (or prints the active level and available options). Ordinary levels are `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, and `auto`. If you pick a depth a model does not support, omp snaps it to the nearest level that model accepts.
+
+On supported Codex models, use `/effort persistent` or `omp --model openai-codex/gpt-6.3-astra:persistent` for long-running tasks. Persistent asks the agent to follow work through to a verified result. The main agent gets time reminders and a task deadline (by default 24 hours, renewed after 12 hours of work). This does not extend a hard timeout or override a stop request. Neither `max` nor `auto` selects Persistent.
 
 You can also set effort per launch or pin it to a role:
 
 - Launch flag: `omp --thinking xhigh`
 - Config default: `defaultThinkingLevel` (default `high`)
-- Role or selector suffix: `openai-codex/gpt-5.5:xhigh`
+- Role or selector suffix: `openai-codex/gpt-6.1-sol:xhigh`
 
 To hide thinking blocks in the transcript without turning reasoning off, pass `--hide-thinking` or set `hideThinkingBlock: true`.
 
 ## Assign built-in roles
 
-Open `/model` (or press `Alt+M`) and open **Roles** to view both your explicit assignments and omp's automatic selections.
+Open `/model` (or press <kbd>Alt</kbd>+<kbd>M</kbd>) and open **Roles** to view both your explicit assignments and omp's automatic selections.
 
-1. Select a role.
-2. Pick a model from the available catalog (locked providers start `/login`).
-3. Optionally pick a thinking level for that role.
+**1. Role**
+
+Select a role.
+
+**2. Model**
+
+Pick a model from the available catalog (locked providers start `/login`).
+
+**3. Thinking level**
+
+Optionally pick a thinking level for that role.
 
 Clear an explicit assignment to return that role to automatic selection. By default, changes save globally to `~/.omp/agent/config.yml`. Set `modelRoleStorage: project` to let the hub ask whether each change should save globally or to the current project's `.omp/config.yml` (roles omitted from the project file inherit the global assignment).
 
@@ -80,7 +90,7 @@ You can also edit `modelRoles` directly in YAML:
 modelRoles:
   default: anthropic/claude-opus-5-5
   smol: google-ai-ultra/gemini-3.5-flash-lite
-  slow: openai-codex/gpt-5.5:xhigh
+  slow: openai-codex/gpt-6.1-sol:xhigh
   plan: anthropic/claude-opus-5-5:high
   task: "@default"
 ```
@@ -92,7 +102,7 @@ Each role value accepts:
 | Exact selector | Prefer `provider/model-id` in saved config so routing never drifts. | `anthropic/claude-opus-5-5` |
 | Ordered list | Comma-separated selectors tried left to right; first available match wins. | `anthropic/claude-opus-5-5,openai/gpt-5.5` |
 | Role alias | Reuse another role (`@role`; `*` means `@default`). | `commit: "@smol"` |
-| Thinking suffix | Pin reasoning effort whenever this role is selected. | `openai-codex/gpt-5.5:high` |
+| Thinking suffix | Pin reasoning effort whenever this role is selected. | `openai-codex/gpt-6.1-sol:high` |
 
 ### Override roles for one launch
 
@@ -174,7 +184,7 @@ retry:
   fallbackRevertPolicy: cooldown-expiry
   fallbackChains:
     default:
-      - openai-codex/gpt-5.5
+      - openai-codex/gpt-6.1-sol
       - google-ai-ultra/gemini-4-neon
     "google-ai-ultra/*":
       - google/*
@@ -197,9 +207,9 @@ By default, omp switches on any provider error (`retry.fallbackOn: any`) and ret
 | Setting | Default | What it does |
 |---|---|---|
 | `modelRoles` | `{}` | Map of role names to model selectors, comma lists, or `@role` aliases. |
-| `modelRoleStorage` | `global` | `global` saves hub edits to the active profile; `project` prompts between global and `.omp/config.yml`. |
-| `defaultThinkingLevel` | `high` | Default reasoning effort (`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `auto`). |
-| `cycleOrder` | `[smol, default, slow]` | Role order for `Ctrl+P` / `Shift+Ctrl+P`. |
+| `modelRoleStorage` | `global` | `global` saves hub edits to the active profile; `project` prompts between global and `.omp/config.yml`; `session` keeps role edits and preset switches local to the session. |
+| `defaultThinkingLevel` | `high` | Default reasoning effort (`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `persistent`, `auto`). |
+| `cycleOrder` | `[smol, default, slow]` | Role order for <kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>. |
 | `modelPresets` | `{}` | Named snapshots of `modelRoles` and `defaultThinkingLevel`, managed by `/modelpreset`. |
 | `modelTags` | `{}` | Display metadata (`name`, `color`, `hidden`) for built-in or custom roles. |
 | `modelProviderOrder` | `[]` | Preferred provider tie-breaking order when a bare model ID exists on multiple providers. |
@@ -219,7 +229,7 @@ By default, omp switches on any provider error (`retry.fallbackOn: any`) and ret
 
 | Symptom | Fix |
 |---|---|
-| `Ctrl+P` says only one role model is available | Open `/model` → **Roles** and make sure at least two roles in `cycleOrder` resolve to authenticated models. |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd> says only one role model is available | Open `/model` → **Roles** and make sure at least two roles in `cycleOrder` resolve to authenticated models. |
 | A role resolves to the same model as `default` | Unassigned roles often inherit `default` automatically. Pin the role explicitly in `/model` → **Roles** if you want a separate model. |
 | A fallback chain never triggers | Confirm `retry.modelFallback` is `true`, check `retry.fallbackOn`, verify the key matches the active role or `provider/model-id`, and confirm the fallback provider has valid credentials. |
 | `Unknown model` when switching or launching | Run `omp models find <name>` to see exact available `provider/model-id` selectors, or `omp models refresh` for newly released models. |
@@ -228,7 +238,7 @@ By default, omp switches on any provider error (`retry.fallbackOn: any`) and ret
 
 ## Related
 
-- [Providers](https://omp.sh/docs/providers): sign in to providers and check which models are available.
-- [Speed, usage & cost](https://omp.sh/docs/usage): fast/ultrafast/slow modes, usage meters, account rotation, and cost controls.
-- [Prewalk](https://omp.sh/docs/prewalk): plan with a strong model and hand off automatically to a faster one at the first edit.
-- [Subagents](https://omp.sh/docs/subagents): configure specialist agents and per-agent model overrides.
+- [Providers](https://omp.sh/docs/providers): Sign in to providers and check which models are available.
+- [Speed, usage & cost](https://omp.sh/docs/usage): Fast/ultrafast/slow modes, usage meters, account rotation, and cost controls.
+- [Prewalk](https://omp.sh/docs/prewalk): Plan with a strong model and hand off automatically to a faster one at the first edit.
+- [Subagents](https://omp.sh/docs/subagents): Configure specialist agents and per-agent model overrides.

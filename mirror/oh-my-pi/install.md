@@ -4,6 +4,12 @@
 
 omp ships as a standalone prebuilt binary and through Homebrew, Bun, Nix, and mise. The standalone binary is the default install method because it verifies downloads with SHA-256 checksums and updates itself with binary delta patches.
 
+- curl (macOS · Linux): `curl -fsSL https://omp.sh/install | sh`
+- brew (macOS · Linux): `brew install can1357/tap/omp`
+- bun (recommended): `bun install -g @oh-my-pi/pi-coding-agent`
+- ps1 (Windows): `irm https://omp.sh/install.ps1 | iex`
+- mise (pinned versions): `mise use -g github:can1357/oh-my-pi`
+
 ## Supported platforms
 
 - **macOS:** Apple Silicon (`arm64`) and Intel (`x86_64`)
@@ -11,7 +17,8 @@ omp ships as a standalone prebuilt binary and through Homebrew, Bun, Nix, and mi
 - **Windows:** `x86_64` and `arm64`, with Windows PowerShell 5.1 or PowerShell 7+
 - **Bun / source installs:** require Bun 1.4.4 or newer
 
-**Note:** On Alpine Linux or other musl distributions, the prebuilt musl binary links `libstdc++` and `libgcc` dynamically. Install them before running omp: `apk add libstdc++ libgcc`.
+> [!NOTE]
+> On Alpine Linux or other musl distributions, the prebuilt musl binary links `libstdc++` and `libgcc` dynamically. Install them before running omp: `apk add libstdc++ libgcc`.
 
 ## Install omp
 
@@ -25,22 +32,24 @@ curl -fsSL https://omp.sh/install | sh
 
 On Windows (PowerShell):
 
-```powershell
+```sh
 irm https://omp.sh/install.ps1 | iex
 ```
 
 The installer places `omp` in `~/.local/bin/omp` on macOS and Linux (or `%LOCALAPPDATA%\omp\omp.exe` on Windows and adds it to your user `PATH`). Set `PI_INSTALL_DIR` to install into a different directory.
 
-To pin a specific release tag:
+The installer only installs a release whose build manifest is signed by Stencil's release key, and checks the binary against it; on macOS and Linux that check needs `openssl`.
+
+To pin a specific release tag (19.4.11 or later: earlier releases have no signed manifest):
 
 ```sh
 # macOS / Linux
-curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v19.4.0
+curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v19.4.11
 ```
 
 ```powershell
 # Windows (PowerShell)
-& ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Binary -Ref v19.4.0
+& ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Binary -Ref v19.4.11
 ```
 
 To install from source via Bun instead (installing Bun if needed, and allowing branch or commit refs):
@@ -70,14 +79,25 @@ bun install -g @oh-my-pi/pi-coding-agent
 **Nix:**
 
 ```sh
-# Run without installing
-nix run github:can1357/oh-my-pi
+# Run the prebuilt release on Linux or macOS (x86_64 and ARM64)
+nix run github:can1357/oh-my-pi/nix-release
 
 # Install into your active profile (Nix < 2.30: nix profile install)
-nix profile add github:can1357/oh-my-pi
+nix profile add github:can1357/oh-my-pi/nix-release
+
+# Compile from source instead. Replace main with a beta tag or commit to pin it.
+nix run github:can1357/oh-my-pi/main
 ```
 
-Flake consumers can also use `packages.<system>.omp`, `overlays.default`, `nixosModules.default`, or `homeManagerModules.default` (which exposes `programs.omp.enable` and `programs.omp.settings`).
+To follow stable releases, add this input to your flake:
+
+```nix
+inputs.omp.url = "github:can1357/oh-my-pi/nix-release";
+```
+
+Commit your `flake.lock` to keep the same release across machines. Run `nix flake update omp` to upgrade without editing the URL.
+
+Both the release and source flakes expose `packages.<system>.omp`, `overlays.default`, `nixosModules.default`, and `homeManagerModules.default` (which exposes `programs.omp.enable` and `programs.omp.settings`).
 
 **mise (pinned versions):**
 
@@ -112,12 +132,29 @@ omp completions fish > ~/.config/fish/completions/omp.fish
 
 Running `omp` for the first time in an interactive terminal launches the six-step setup wizard:
 
-1. **Sign in to your providers** — connect one or more OAuth/subscription providers, or press `Esc` if you use API-key environment variables.
-2. **Choose your default model** — confirm the auto-selected model or search for another.
-3. **Choose glyph mode** — pick **Nerd Font**, **Unicode**, or **ASCII** based on what renders cleanly in your terminal.
-4. **Choose composer shape** — pick the prompt and status-line layout.
-5. **Pick a theme** — preview and save a color theme (**Match terminal**, **Titanium**, **Light**, **Colorblind colors**, **ANSI-safe**, or **Browse all…**).
-6. **Keep omp up to date** — choose **Update automatically** or **Notify me**.
+**1. Sign in to your providers**
+
+Connect one or more OAuth/subscription providers, or press <kbd>Esc</kbd> if you use API-key environment variables.
+
+**2. Choose your default model**
+
+Confirm the auto-selected model or search for another.
+
+**3. Choose glyph mode**
+
+Pick **Nerd Font**, **Unicode**, or **ASCII** based on what renders cleanly in your terminal.
+
+**4. Choose composer shape**
+
+Pick the prompt and status-line layout.
+
+**5. Pick a theme**
+
+Preview and save a color theme (**Match terminal**, **Titanium**, **Light**, **Colorblind colors**, **ANSI-safe**, or **Browse all…**).
+
+**6. Keep omp up to date**
+
+Choose **Update automatically** or **Notify me**.
 
 Re-run the wizard anytime with `omp setup` from your shell or `/setup` inside a session.
 
@@ -181,11 +218,11 @@ omp stores sessions, settings, credentials, caches, and created worktrees in `~/
 
 - **Color:** Any 24-bit color (truecolor) terminal renders full themes. Basic terminals can choose **ANSI-safe** in the theme step or `/settings`.
 - **Fonts:** A Nerd Font enables file icons and box glyphs. If glyphs look broken, switch to **Unicode** or **ASCII** in `omp setup` or `/settings`.
-- **Keyboard shortcuts:** Terminals that forward modified Enter keys (Kitty, Ghostty, WezTerm, iTerm2, Tern) support `Shift+Enter` for newlines and `Ctrl+Enter` for follow-ups and approvals. On terminals that do not distinguish those chords, use these built-in fallbacks:
-  - Newline: `Ctrl+J` or `Alt+Enter`
-  - Follow-up or approve pending tool call (Windows Terminal): `Ctrl+Q`
-  - Dequeue message (macOS Terminal.app, where Option composes characters): `Shift+Up`
-  - Paste clipboard image on Windows when `Ctrl+V` is captured: `Alt+V`
+- **Keyboard shortcuts:** Terminals that forward modified Enter keys (Kitty, Ghostty, WezTerm, iTerm2, Tern) support <kbd>Shift</kbd>+<kbd>Enter</kbd> for newlines and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> for follow-ups and approvals. On terminals that do not distinguish those chords, use these built-in fallbacks:
+  - Newline: <kbd>Ctrl</kbd>+<kbd>J</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd>
+  - Follow-up or approve pending tool call (Windows Terminal): <kbd>Ctrl</kbd>+<kbd>Q</kbd>
+  - Dequeue message (macOS Terminal.app, where Option composes characters): <kbd>Shift</kbd>+<kbd>Up</kbd>
+  - Paste clipboard image on Windows when <kbd>Ctrl</kbd>+<kbd>V</kbd> is captured: <kbd>Alt</kbd>+<kbd>V</kbd>
 - **Native surface features:** Running omp inside [Tern](https://omp.sh/docs/tern) adds live subagent cards, inline plan comments, and split-pane session forks.
 
 ## Troubleshooting
@@ -199,7 +236,7 @@ omp stores sessions, settings, credentials, caches, and created worktrees in `~/
 
 ## Related
 
-- [Quickstart](https://omp.sh/docs/quickstart): sign in, pick a model, and finish your first task.
-- [Providers](https://omp.sh/docs/providers): connect OAuth accounts, API keys, and local model servers.
-- [Keybindings](https://omp.sh/docs/keybindings): view all default shortcuts and remap chords for your terminal.
-- [Tern](https://omp.sh/docs/tern): use omp's native terminal for live cards and panes.
+- [Quickstart](https://omp.sh/docs/quickstart): Sign in, pick a model, and finish your first task.
+- [Providers](https://omp.sh/docs/providers): Connect OAuth accounts, API keys, and local model servers.
+- [Keybindings](https://omp.sh/docs/keybindings): View all default shortcuts and remap chords for your terminal.
+- [Tern](https://omp.sh/docs/tern): Use omp's native terminal for live cards and panes.

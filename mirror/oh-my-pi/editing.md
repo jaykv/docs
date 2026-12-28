@@ -44,8 +44,13 @@ Preview first, and apply only if every match is a call expression under src/.
 
 Structural edits are always staged before they touch disk:
 
-1. omp runs the rewrite as a preview. The card lists the files, the number of replacements, and the before and after lines, with a **proposed** badge. No file has changed yet.
-2. omp checks the preview against your conditions and then applies or discards it. The follow-up card reads **Accept:** or **Discard:** with a one-line reason.
+**1. Preview**
+
+omp runs the rewrite as a preview. The card lists the files, the number of replacements, and the before and after lines, with a **proposed** badge. No file has changed yet.
+
+**2. Decision**
+
+omp checks the preview against your conditions and then applies or discards it. The follow-up card reads **Accept:** or **Discard:** with a one-line reason.
 
 To review the preview yourself, say "preview only, do not apply". omp discards the proposal; ask it to run the codemod again when you are satisfied.
 
@@ -83,7 +88,8 @@ The numbers belong to the current session. If a block changed after omp read it 
 - **Archives:** omp can write a file inside `.zip`-based archives (`.jar`, `.war`, `.ear`, `.apk`), `.tar`, `.tar.gz`, `.tar.zst`, and `.asar`. Other archive formats are read-only.
 - **SQLite:** omp can insert a row, or update or delete a row by its key.
 
-Archive and database writes cannot be reviewed as a diff afterwards. Keep a backup when the file is not under version control.
+> [!WARNING]
+> Archive and database writes cannot be reviewed as a diff afterwards. Keep a backup when the file is not under version control.
 
 ## Undo a change
 
@@ -92,12 +98,13 @@ omp does not snapshot your files, and it has no undo command for edits. Rewindin
 | You want to | Do this |
 |---|---|
 | Back out the last change | Ask: "Revert the change you just made to `src/config.ts`." omp reverses its own edit. |
-| Throw away part of the working tree | Run `/git`, select the hunk or lines, and press `x` twice. Press `Delete` twice to discard a whole file. |
+| Throw away part of the working tree | Run `/git`, select the hunk or lines, and press <kbd>x</kbd> twice. Press <kbd>Delete</kbd> twice to discard a whole file. |
 | Go back to the last commit | Use git, for example `git restore <path>`. |
 | Keep risky work away from your checkout | Run `/wt` first to move the session into a new worktree. See [Commits & git](https://omp.sh/docs/commit). |
 | Have a restore point | Commit before a large change. `/commit` commits only what omp wrote. |
 
-> **Note:** The optional `checkpoint` and `rewind` tools (`checkpoint.enabled`) let omp collapse an investigation in its own context. They do not restore files.
+> [!NOTE]
+> The optional `checkpoint` and `rewind` tools (`checkpoint.enabled`) let omp collapse an investigation in its own context. They do not restore files.
 
 ## Choose an edit mode
 
@@ -141,7 +148,7 @@ Change these in `/settings` under **Files** and **Tools**, or in a config file. 
 
 ## Related
 
-- [Files & shell](https://omp.sh/docs/files): how omp reads and searches before it edits
-- [Code intelligence & debugging](https://omp.sh/docs/code-intelligence): renames, diagnostics, and fixes from language servers
-- [Commits & git](https://omp.sh/docs/commit): review the working tree, discard hunks, and commit
-- [Tool approvals](https://omp.sh/docs/approvals): require confirmation before writes
+- [Files & shell](https://omp.sh/docs/files): How omp reads and searches before it edits
+- [Code intelligence & debugging](https://omp.sh/docs/code-intelligence): Renames, diagnostics, and fixes from language servers
+- [Commits & git](https://omp.sh/docs/commit): Review the working tree, discard hunks, and commit
+- [Tool approvals](https://omp.sh/docs/approvals): Require confirmation before writes

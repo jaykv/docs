@@ -53,7 +53,8 @@ Run these in parallel:
 When both finish, read their changes and check that the two sides agree.
 ```
 
-Workers share your working tree. Two workers editing the same file can overwrite each other, so give each one its own files.
+> [!WARNING]
+> Workers share your working tree. Two workers editing the same file can overwrite each other, so give each one its own files.
 
 While workers run, you can keep talking to the director:
 
@@ -66,7 +67,7 @@ While workers run, you can keep talking to the director:
 
 A correction sent to a busy worker reaches it at its next step. If the worker cannot take it right then, omp queues it as that worker's next turn. An idle worker starts on it at once.
 
-Workers also appear in the Agent Hub (`Alt+A`), where you can read each one's transcript.
+Workers also appear in the Agent Hub (<kbd>Alt</kbd>+<kbd>A</kbd>), where you can read each one's transcript.
 
 ## Check the work
 
@@ -82,13 +83,14 @@ The director cannot run commands itself. Anything that needs a command, such as 
 
 | Action | What it does |
 |---|---|
-| Press `Esc` | Interrupts the director's current turn. Vibe mode stays on. |
+| Press <kbd>Esc</kbd> | Interrupts the director's current turn. Vibe mode stays on. |
 | Ask the director to kill a worker | Stops that worker and drops its queued messages. Other workers continue. |
 | Run `/vibe` again | Leaves the mode. omp stops the director's turn, kills every remaining worker, and restores your normal tools. |
 
 On exit omp reports **Vibe mode disabled. Killed 2 worker sessions.** with the actual count. Workers killed this way do not come back. Entering vibe mode again starts fresh workers.
 
-An idle worker is not gone. It is waiting for its next instruction and stays available until you kill it or leave the mode.
+> [!NOTE]
+> An idle worker is not gone. It is waiting for its next instruction and stays available until you kill it or leave the mode.
 
 ## What you cannot do in vibe mode
 
@@ -123,7 +125,7 @@ A worker turn that was running when omp stopped is not restarted. Ask the direct
 
 ## Related
 
-- [Subagents](https://omp.sh/docs/subagents): delegate from a normal session, and use the Agent Hub
-- [Goals & loops](https://omp.sh/docs/goal): let one agent pursue an objective on its own
-- [Plan mode](https://omp.sh/docs/plan): agree on an approach before any code changes
-- [Models & roles](https://omp.sh/docs/roles): set the models behind `fast` and `good` workers
+- [Subagents](https://omp.sh/docs/subagents): Delegate from a normal session, and use the Agent Hub
+- [Goals & loops](https://omp.sh/docs/goal): Let one agent pursue an objective on its own
+- [Plan mode](https://omp.sh/docs/plan): Agree on an approach before any code changes
+- [Models & roles](https://omp.sh/docs/roles): Set the models behind `fast` and `good` workers

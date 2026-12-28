@@ -8,6 +8,8 @@ A definition gives the work a name, fixed instructions, and a fixed set of tools
 
 ## Create your first agent
 
+**1. Write the definition**
+
 Save this as `.omp/agents/api-reviewer.md` in your project:
 
 ```md
@@ -23,13 +25,17 @@ Check exported types, HTTP behavior, tests, and documented contracts.
 Report only concrete findings with file and line references. Do not edit files.
 ```
 
+**2. Ask for it by name**
+
 Then ask for it by name:
 
 > Use the api-reviewer subagent to review the current branch.
 
 omp reads agent files again before each delegation. You do not need to restart after you add or edit one.
 
-To check that omp found the file, run `/agents`. Press `Ctrl+R` there to reload the list, and `Space` to enable or disable the selected agent.
+**3. Check that omp found the file**
+
+To check that omp found the file, run `/agents`. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> there to reload the list, and <kbd>Space</kbd> to enable or disable the selected agent.
 
 ## Choose where it lives
 
@@ -50,7 +56,8 @@ When two definitions share a name, the first one in this order wins:
 
 Names are case-sensitive. A project or user agent with the same name as a bundled one replaces it.
 
-omp does not read `.claude/agents` or `.codex/agents`. Their file formats differ.
+> [!NOTE]
+> omp does not read `.claude/agents` or `.codex/agents`. Their file formats differ.
 
 ## Frontmatter fields
 
@@ -62,7 +69,7 @@ Only `name` and `description` are required. Keys can be written in kebab-case or
 | `description` | required | When to use the agent. The main model reads this to decide whether to delegate. |
 | `tools` | omp's default tools | The built-in tools the agent may use, as a comma-separated string or a list. |
 | `model` | the parent session's model | One model, or several tried in order. A value such as `"@smol"` points at a [model role](https://omp.sh/docs/roles). |
-| `thinking-level` | the model's own setting | `off`, `auto`, `minimal`, `low`, `medium`, `high`, `xhigh`, or `max`. |
+| `thinking-level` | the model's own setting | `off`, `auto`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, or `persistent`, subject to the model and task effort cap. |
 | `spawns` | none | Agents this agent may delegate to: names, or `*` for any. |
 | `autoload-skills` | none | Names of [skills](https://omp.sh/docs/skills) to load before the first prompt. Unknown names are ignored. |
 | `blocking` | `false` | `true` makes the parent wait for this agent even when delegation runs in the background. |
@@ -149,7 +156,8 @@ spawns: api-reviewer, scout
 | `task.maxRecursionDepth` | `1` | Generations of subagents allowed. `1` lets the main session delegate, but not its subagents. `0` turns subagents off. `-1` is unlimited. |
 | `task.disabledAgents` | none | Agent names omp refuses to start. |
 
-With the default depth, an agent's `spawns` has no effect. Raise `task.maxRecursionDepth` to `2` to let your agents delegate.
+> [!IMPORTANT]
+> With the default depth, an agent's `spawns` has no effect. Raise `task.maxRecursionDepth` to `2` to let your agents delegate.
 
 ## Return a structured result
 
@@ -189,24 +197,27 @@ omp agents unpack            # into ~/.omp/agent/agents
 omp agents unpack --project  # into .omp/agents
 ```
 
-Add `--force` to overwrite files that exist. Delete the copies you do not change. Each one you keep replaces the bundled agent of the same name, and stops receiving updates.
+Add `--force` to overwrite files that exist.
+
+> [!WARNING]
+> Delete the copies you do not change. Each one you keep replaces the bundled agent of the same name, and stops receiving updates.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| The agent is missing from `/agents` | Press `Ctrl+R`. Check that the file ends in `.md`, sits directly in an `agents` folder, and has both `name` and `description`. A file with broken frontmatter is skipped. |
+| The agent is missing from `/agents` | Press <kbd>Ctrl</kbd>+<kbd>R</kbd>. Check that the file ends in `.md`, sits directly in an `agents` folder, and has both `name` and `description`. A file with broken frontmatter is skipped. |
 | **Unknown agent "name". Available: ...** | The name does not match exactly. Names are case-sensitive. |
 | The wrong definition runs | `/agents` shows the file that won. Look for the same `name` in a project or user folder. |
 | omp does not pick the agent on its own | Ask for it by name, and make the `description` say what sets it apart. Check that it is enabled in `/agents`. |
 | The model does not resolve | Check that the model or the role in `model` is set up and signed in. List more than one model for a fallback. |
 | The agent cannot use a tool | Add the tool's exact name to `tools`. |
 | The agent cannot delegate | Set `spawns`, and raise `task.maxRecursionDepth` above `1`. |
-| A plugin's agent does not appear | Run `/reload-plugins`. |
+| A plugin's agent does not appear | Run `/reload keep`. |
 
 ## Related
 
-- [Subagents](https://omp.sh/docs/subagents): delegate work and watch agents run.
-- [Models & roles](https://omp.sh/docs/roles): define the roles that `model` points at.
-- [Skills](https://omp.sh/docs/skills): instructions an agent can load with `autoload-skills`.
-- [Built-in tools](https://omp.sh/docs/tools): the names you can put in `tools`.
+- [Subagents](https://omp.sh/docs/subagents): Delegate work and watch agents run.
+- [Models & roles](https://omp.sh/docs/roles): Define the roles that `model` points at.
+- [Skills](https://omp.sh/docs/skills): Instructions an agent can load with `autoload-skills`.
+- [Built-in tools](https://omp.sh/docs/tools): The names you can put in `tools`.

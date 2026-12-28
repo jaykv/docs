@@ -30,6 +30,8 @@ omp "/skill:postgres review migrations/042_add_status.sql"
 
 ## Write a skill
 
+**1. Create the skill file**
+
 Create `.omp/skills/release-check/SKILL.md` in your project:
 
 ```md
@@ -45,6 +47,8 @@ description: Use when preparing or reviewing a release. Checks the version, chan
 3. Check the build artifacts before publishing.
 4. Report blockers before you change a tag or publish.
 ```
+
+**2. Call it**
 
 That is a complete skill. Call it with `/skill:release-check`, or ask omp to prepare a release and let the description match.
 
@@ -98,7 +102,8 @@ omp does not read skills from another agent's home directory, such as `~/.claude
 
 When two different skills share a name, one keeps the plain name and the other stays reachable as `<namespace>/<name>`, for example `/skill:my-plugin/postgres`. A skill you wrote wins over one installed from the registry, and a skill in `skills.customDirectories` wins over the default locations. omp prints a warning that names both paths.
 
-> **Warning:** A project skill is part of the repository, so a repository you clone can bring instructions with it. Read a skill and its scripts before you rely on it. Skills run with the permissions your session already has.
+> [!WARNING]
+> A project skill is part of the repository, so a repository you clone can bring instructions with it. Read a skill and its scripts before you rely on it. Skills run with the permissions your session already has.
 
 ## Install skills from the registry
 
@@ -178,7 +183,7 @@ With the listing off, the model does not know which skills exist, which saves co
 
 omp reads a skill's body from disk each time the skill is used, so edits to the playbook apply the next time it runs.
 
-A skill added during a session is found the first time you call it by name. To refresh the list the model sees and the `/skill:` completions, run `/reload-plugins` or start a new session.
+A skill added during a session is found the first time you call it by name. To refresh the list the model sees and the `/skill:` completions, run `/reload keep` or start a new session.
 
 ## Troubleshooting
 
@@ -186,14 +191,14 @@ A skill added during a session is found the first time you call it by name. To r
 |---|---|
 | A skill never triggers on its own. | Rewrite its `description` to name the task in the words you use. Check that `/skillful` is on and the skill does not set `hide: true`. |
 | A skill in `.omp/skills/` is not found. | Add a `description` to its frontmatter. Check that `SKILL.md` is one folder deep. |
-| `/skill:<name>` is not offered. | Run `/reload-plugins`. Check that `skills.enableSkillCommands` is `true` and that the skill is on in `/extensions`. |
+| `/skill:<name>` is not offered. | Run `/reload keep`. Check that `skills.enableSkillCommands` is `true` and that the skill is on in `/extensions`. |
 | A skill from `~/.claude/skills/` is missing. | omp does not read that folder. Copy the skill to `~/.omp/agent/skills/`. |
 | Two skills have the same name. | The warning names both paths. Rename one, or call the second by its `<namespace>/<name>` form. |
 | `/skills install` fails with **This directory is not a project root; pass --global to install for your user.** | Run it inside a project, or add `-g`. |
 
 ## Related
 
-- [Context files](https://omp.sh/docs/context-files): instructions that apply to every task
-- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): prompts you run by typing a command
-- [Plugins & marketplaces](https://omp.sh/docs/plugins): install bundles that include skills
-- [Memory](https://omp.sh/docs/memory): what else omp can remember across sessions
+- [Context files](https://omp.sh/docs/context-files): Instructions that apply to every task
+- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): Prompts you run by typing a command
+- [Plugins & marketplaces](https://omp.sh/docs/plugins): Install bundles that include skills
+- [Memory](https://omp.sh/docs/memory): What else omp can remember across sessions

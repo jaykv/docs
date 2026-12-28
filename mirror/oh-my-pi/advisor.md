@@ -10,9 +10,17 @@ The advisor is off by default.
 
 ## Turn it on
 
-1. Run `/model` and assign a model to the **Advisor** role.
-2. Run `/advisor on`.
-3. Run `/advisor status` to confirm it is running:
+**1. Model**
+
+Run `/model` and assign a model to the **Advisor** role.
+
+**2. Switch**
+
+Run `/advisor on`.
+
+**3. Status**
+
+Run `/advisor status` to confirm it is running:
 
 ```text
 Advisor is enabled (anthropic/claude-sonnet-4-5). Context: 12,400 / 200,000 tokens (6%). Spend: 11,900 input, 480 output, $0.0412.
@@ -44,7 +52,7 @@ A note is advice, not an instruction from you. The main agent is told to weigh i
 
 Three cases keep a note as a card in the transcript instead of acting on it. The note reaches the agent with your next message.
 
-- **You pressed `Esc`.** The advisor never restarts an agent you stopped.
+- **You pressed <kbd>Esc</kbd>.** The advisor never restarts an agent you stopped.
 - **Plan mode.** Only you move a plan forward.
 - **The agent finished and the note is below the continue threshold.** See `advisor.continueSeverity` below.
 
@@ -59,7 +67,8 @@ Three cases keep a note as a card in the transcript instead of acting on it. The
 | `/advisor dump` | Copy the advisor's transcript to the clipboard. |
 | `/advisor configure` | Open the editor for multiple advisors. |
 
-A bare `/advisor` is a toggle, not a status command. None of these change your saved settings.
+> [!NOTE]
+> A bare `/advisor` is a toggle, not a status command. None of these change your saved settings.
 
 For a single headless run, pass `--advisor`:
 
@@ -113,7 +122,8 @@ omp loads every `WATCHDOG.md` it finds in these places:
 
 Files add up; the nearest one does not replace the others. A line such as `@docs/security-review.md` imports another file.
 
-Keep the list specific. "Write good code" costs tokens and changes nothing.
+> [!TIP]
+> Keep the list specific. "Write good code" costs tokens and changes nothing.
 
 ## Run several advisors
 
@@ -138,11 +148,12 @@ An advisor without a `model` uses the `advisor` role. Changes saved in the edito
 
 By default an advisor's tools are read-only: it can read and search files. A roster entry can grant more tools, including ones that edit files or run commands.
 
-> **Warning:** An advisor with `edit`, `write`, or `bash` can change your project. Your approval settings still apply to it, but grant these tools only to a model you trust and only when the advisor needs them.
+> [!WARNING]
+> An advisor with `edit`, `write`, or `bash` can change your project. Your approval settings still apply to it, but grant these tools only to a model you trust and only when the advisor needs them.
 
 ## Advise a subagent
 
-Subagents run without an advisor unless you opt one in. Open `/agents`, press `Enter` on an agent, and set its advisor to on, off, or a specific model. Every subagent of that kind then gets its own advisor. See [Subagents](https://omp.sh/docs/subagents).
+Subagents run without an advisor unless you opt one in. Open `/agents`, press <kbd>Enter</kbd> on an agent, and set its advisor to on, off, or a specific model. Every subagent of that kind then gets its own advisor. See [Subagents](https://omp.sh/docs/subagents).
 
 ## Cost and privacy
 
@@ -159,13 +170,13 @@ See [What leaves your machine](https://omp.sh/docs/privacy).
 | **Advisor setting enabled, but no model is assigned to the 'advisor' role.** | Assign the **Advisor** role in `/model` and check that the provider is signed in. Then run `/advisor on`. |
 | `/advisor status` shows an advisor as `quota exhausted`. | Its provider hit a usage limit. Pick another model for the role, or add a fallback for the `advisor` role (see [Models & roles](https://omp.sh/docs/roles)), then run `/advisor off` and `/advisor on`. |
 | `/advisor status` shows an advisor as `error`. | Repeated request failures stopped it so the main agent could continue. Check the model, then run `/advisor off` and `/advisor on`. |
-| A late concern did not restart the agent. | Expected after you press `Esc`, in plan mode, and for notes below `advisor.continueSeverity`. The note is sent with your next message. |
+| A late concern did not restart the agent. | Expected after you press <kbd>Esc</kbd>, in plan mode, and for notes below `advisor.continueSeverity`. The note is sent with your next message. |
 | The advisor interrupts too often. | Raise `advisor.immuneTurns`, switch `advisor.reviewMode` to `agent-end`, or narrow `WATCHDOG.md`. |
 | Hand edits to `WATCHDOG.yml` have no effect. | Run `/advisor off` and then `/advisor on`. A file with invalid YAML is skipped with a warning. |
 
 ## Related
 
-- [Code review](https://omp.sh/docs/review): run a one-time review of finished changes
-- [Models & roles](https://omp.sh/docs/roles): assign the `advisor` role and its fallbacks
-- [Subagents](https://omp.sh/docs/subagents): give individual agents their own advisor
-- [Speed, usage & cost](https://omp.sh/docs/usage): see what the advisor adds to a session's cost
+- [Code review](https://omp.sh/docs/review): Run a one-time review of finished changes
+- [Models & roles](https://omp.sh/docs/roles): Assign the `advisor` role and its fallbacks
+- [Subagents](https://omp.sh/docs/subagents): Give individual agents their own advisor
+- [Speed, usage & cost](https://omp.sh/docs/usage): See what the advisor adds to a session's cost

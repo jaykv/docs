@@ -4,7 +4,8 @@
 
 omp saves each session as a JSONL file: one JSON object per line. This page is for people who write tooling around those files, such as exporters, auditors, migration scripts, and dashboards. If you only want to resume, rename, or share a session, see [Sessions](https://omp.sh/docs/sessions).
 
-A session file holds everything the model saw and produced: your prompts, file contents, command output, images, and reasoning. Treat it as sensitive. Read the two sections on [moving](#move-a-session-to-another-machine) and [redacting](#redact-a-session-before-you-share-it) before you copy one anywhere.
+> [!WARNING]
+> A session file holds everything the model saw and produced: your prompts, file contents, command output, images, and reasoning. Treat it as sensitive. Read the two sections on [moving](#move-a-session-to-another-machine) and [redacting](#redact-a-session-before-you-share-it) before you copy one anywhere.
 
 ## Use a command when one exists
 
@@ -44,9 +45,11 @@ Three more locations belong to a session:
 | `~/.omp/agent/blobs/<sha256>` | Image data that was moved out of the JSONL. Shared by all sessions. |
 | `~/.omp/agent/archive/sessions/` | Old sessions that `omp gc` compressed to `.jsonl.gz`. Decompress one to get the original JSONL. |
 
-**Reading a live session.** omp appends to the file while the session runs. You can read it at any time without a lock. Expect the last line to be incomplete now and then; skip it and read it again later.
+> [!NOTE]
+> **Reading a live session.** omp appends to the file while the session runs. You can read it at any time without a lock. Expect the last line to be incomplete now and then; skip it and read it again later.
 
-**Do not write to a session omp has open.** omp is the only writer it expects. It can rewrite the whole file during a migration or repair, and it updates the first line in place. If your tool must change a session, close omp first and work on a copy.
+> [!CAUTION]
+> **Do not write to a session omp has open.** omp is the only writer it expects. It can rewrite the whole file during a migration or repair, and it updates the first line in place. If your tool must change a session, close omp first and work on a copy.
 
 ## Move a session to another machine
 
@@ -64,16 +67,28 @@ If the new machine already has that session and its copy has changed, `unpack` k
 
 If you copy files by hand instead, copy all three parts:
 
-1. Stop the omp process that has the session open.
-2. Copy the `.jsonl` file without reordering or reformatting its lines.
-3. Copy the artifact folder next to it.
-4. Copy each blob the file references. This lists them:
+**1. Stop omp**
+
+Stop the omp process that has the session open.
+
+**2. Copy the session file**
+
+Copy the `.jsonl` file without reordering or reformatting its lines.
+
+**3. Copy the artifact folder**
+
+Copy the artifact folder next to it.
+
+**4. Copy the blobs**
+
+Copy each blob the file references. This lists them:
 
 ```sh
 grep -o 'blob:sha256:[a-f0-9]\{64\}' session.jsonl | sort -u
 ```
 
-A JSONL copied without its blobs still parses, but its images are gone.
+> [!WARNING]
+> A JSONL copied without its blobs still parses, but its images are gone.
 
 The header stores absolute paths: `cwd`, `additionalDirectories`, `parentSession`, and `previousSessionFiles`. They are not rewritten when you copy the file. omp opens a session whose `cwd` no longer exists from the directory you launch it in, and treats the other three as history.
 
@@ -98,7 +113,8 @@ If you redact by hand, sensitive data is in more places than the visible convers
 | `credential_pin` entries | A hash of the account that served the session. It is not a secret, but it can be matched to a known account. |
 | Blobs and the artifact folder | Images and full tool output. |
 
-Editing message contents has side effects. It invalidates signed reasoning blocks, so some providers refuse to continue the session. Removing a tool call without its result, or the reverse, leaves the conversation unbalanced. If the recipient only needs to read the session, share an HTML export or an anonymized copy. If they need to resume it, keep every `id` and `parentId`, and remove a tool call and its result together.
+> [!WARNING]
+> Editing message contents has side effects. It invalidates signed reasoning blocks, so some providers refuse to continue the session. Removing a tool call without its result, or the reverse, leaves the conversation unbalanced. If the recipient only needs to read the session, share an HTML export or an anonymized copy. If they need to resume it, keep every `id` and `parentId`, and remove a tool call and its result together.
 
 ## Format reference
 
@@ -153,7 +169,8 @@ Recognize the record by `type: "title"` and `v: 1`, remove it from the entry str
 | `providerPromptCacheKey`, `taskPromptCacheKey` | string | Opaque cache identities. Keep them; do not read or invent them. Optional. |
 | `inheritedThroughEntryId`, `forkBaseline` | string, object | Cost accounting for forks. Keep them. Optional. |
 
-`parentSession` links files. It does not promise that the other file still exists.
+> [!NOTE]
+> `parentSession` links files. It does not promise that the other file still exists.
 
 ### Entries and the tree
 
@@ -192,7 +209,8 @@ A `message` entry wraps one message:
 
 The entry's `timestamp` is an ISO string. The message's own `timestamp` is Unix milliseconds.
 
-Role names are camelCase and must be matched exactly. There is no `tool_result` role.
+> [!IMPORTANT]
+> Role names are camelCase and must be matched exactly. There is no `tool_result` role.
 
 | `message.role` | Main fields |
 | --- | --- |
@@ -264,7 +282,8 @@ What is saved is not always byte-for-byte what the model saw:
 - A string longer than 500,000 characters is cut and ends with `[Session persistence truncated large content]`. Signed and encrypted provider data is never cut.
 - Image data of 1,024 characters or more is moved to the blob store. The `data` field then holds `blob:sha256:` followed by 64 lowercase hexadecimal characters, which is the SHA-256 of the raw image bytes and the name of the file under `~/.omp/agent/blobs/`.
 
-Reject a blob reference that does not match that pattern. Never use its suffix as a path.
+> [!CAUTION]
+> Reject a blob reference that does not match that pattern. Never use its suffix as a path.
 
 ### Versions
 
@@ -324,7 +343,7 @@ jq -r 'select(.type == "message") | .message
 
 ## Related
 
-- [Sessions](https://omp.sh/docs/sessions): resume, name, move, and share sessions from the UI
-- [Session tree](https://omp.sh/docs/session-tree): how branches are created and navigated
-- [What leaves your machine](https://omp.sh/docs/privacy): where session data is sent
-- [RPC](https://omp.sh/docs/rpc): read a live session's messages and entries over the protocol
+- [Sessions](https://omp.sh/docs/sessions): Resume, name, move, and share sessions from the UI
+- [Session tree](https://omp.sh/docs/session-tree): How branches are created and navigated
+- [What leaves your machine](https://omp.sh/docs/privacy): Where session data is sent
+- [RPC](https://omp.sh/docs/rpc): Read a live session's messages and entries over the protocol

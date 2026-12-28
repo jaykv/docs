@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://fx.sh/llms.txt",
   "commit": null,
-  "updated": "2026-12-22T16:46:42+00:00",
-  "content_hash": "15b49f243dcf907c5038ef674a366df9a9fe748b1bd6d8843921bdafedb2175a",
-  "pages": 50,
+  "updated": "2026-12-28T20:02:01+00:00",
+  "content_hash": "54c03ae3bb7a4b301956f58ee9935d7911bd3f6a610c9c4e13b35813849cd4f5",
+  "pages": 73,
   "failed": [],
   "files": [
     {
@@ -17,7 +17,7 @@
       ],
       "source": "https://fx.sh/docs.md",
       "converted_from_html": false,
-      "sha256": "caad91ac6a9d733bb552132bc918e74921148c45a76453b6141335f80281621b"
+      "sha256": "5f87520d52ab721fd81bf048485af1a0a95ebb8d070c31a3f88d05a4dc24dac0"
     },
     {
       "path": "getting-started/installation.md",
@@ -28,7 +28,7 @@
       ],
       "source": "https://fx.sh/docs/getting-started/installation.md",
       "converted_from_html": false,
-      "sha256": "40ceaf08028618018027b40c199be105ff6626f1393afca502312dab168494db"
+      "sha256": "bfe4d378f56029229ee7f83555fb178a200116f8fe372a83c8f6995e438bafa1"
     },
     {
       "path": "getting-started/authentication.md",
@@ -39,7 +39,18 @@
       ],
       "source": "https://fx.sh/docs/getting-started/authentication.md",
       "converted_from_html": false,
-      "sha256": "9c87d0f40a144ba71b5294ff8d8d9b3f411f8999c8b20c229e67829c6f5ef1fe"
+      "sha256": "7c136387f1fb24b3f6d3bcba7bd82f9d2a0a7b89c26f89760a8af566d3b9d6b4"
+    },
+    {
+      "path": "getting-started/authentication/reference.md",
+      "title": "Authentication reference",
+      "url": "https://fx.sh/docs/getting-started/authentication/reference.md",
+      "section": [
+        "getting started"
+      ],
+      "source": "https://fx.sh/docs/getting-started/authentication/reference.md",
+      "converted_from_html": false,
+      "sha256": "54933d7a857b129d778d74d1601cd4edf2e369b833e2af26f118d56825587e2a"
     },
     {
       "path": "stability.md",
@@ -50,7 +61,7 @@
       ],
       "source": "https://fx.sh/docs/stability.md",
       "converted_from_html": false,
-      "sha256": "bf749a2ddfa9f480c6471850deb2deb0ead0121101ccef9c639d02298305623c"
+      "sha256": "9b893e6061ef29096342f88a13bf6f1357ccb8abbfa63d3de67945efc42f6b75"
     },
     {
       "path": "using-fx/working-with-fx.md",
@@ -61,7 +72,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/working-with-fx.md",
       "converted_from_html": false,
-      "sha256": "ad61acc2bb06c7df9e70361137437f386a11d64b24994df014cbc38e56aceb4b"
+      "sha256": "50555ca1a2b95b8cd810834050bc6b3775e326d2ff1b14e15b2938ab8eebe0ce"
     },
     {
       "path": "using-fx/sessions.md",
@@ -72,7 +83,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/sessions.md",
       "converted_from_html": false,
-      "sha256": "6f387fa646511e3e9ddfccf1ab7645390e070800a439de1b7d55b851bdfca915"
+      "sha256": "f6246f161152f342d43ad702f85d78834f5cf53b15b003f538309d88336f11de"
+    },
+    {
+      "path": "using-fx/sessions/reference.md",
+      "title": "Sessions reference",
+      "url": "https://fx.sh/docs/using-fx/sessions/reference.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/sessions/reference.md",
+      "converted_from_html": false,
+      "sha256": "951dd730b49a42b9b23b2b61bd16a8d65d466c4856a58e0061c614c398bc8702"
     },
     {
       "path": "using-fx/context-compaction.md",
@@ -83,7 +105,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/context-compaction.md",
       "converted_from_html": false,
-      "sha256": "11da073bfed20863f69aba28c9c3497c3a09e3ce93a04a9963a1bc08e57f9f24"
+      "sha256": "8551b927beabc65b37c4f1eae75c654ef4bc11d0f731d3a589a4c315f9b0d020"
+    },
+    {
+      "path": "using-fx/context-compaction/reference.md",
+      "title": "Context compaction reference",
+      "url": "https://fx.sh/docs/using-fx/context-compaction/reference.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/context-compaction/reference.md",
+      "converted_from_html": false,
+      "sha256": "b4561cf033539b4e412de814d60251568e8388edd4ee44e7075d7325c4533069"
     },
     {
       "path": "capabilities/subagents.md",
@@ -94,7 +127,18 @@
       ],
       "source": "https://fx.sh/docs/capabilities/subagents.md",
       "converted_from_html": false,
-      "sha256": "f21b82c6afbc17f50df249ad8dcc283187681282ab82157ba4b10c81912d73fc"
+      "sha256": "743c679d5451032d065714e91a2e80b54cfe870bb2a4cd3266527d5fbffeead1"
+    },
+    {
+      "path": "capabilities/subagents/reference.md",
+      "title": "Subagents reference",
+      "url": "https://fx.sh/docs/capabilities/subagents/reference.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/subagents/reference.md",
+      "converted_from_html": false,
+      "sha256": "d67651342539728082f8cbff9fe3c9226c2f3085ae8ec6e195b7848190963b25"
     },
     {
       "path": "using-fx/instances.md",
@@ -105,7 +149,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/instances.md",
       "converted_from_html": false,
-      "sha256": "cd1d6a2f98b28ea8bc8aaa368820f7f6af3a8541b4a8ff42e79b07f0fcbc634f"
+      "sha256": "79f63768e8dfc62c066c1a8b3c474d309e9cb23b9c16d78bc34c7d340dc20342"
+    },
+    {
+      "path": "using-fx/instances/reference.md",
+      "title": "Instances reference",
+      "url": "https://fx.sh/docs/using-fx/instances/reference.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/using-fx/instances/reference.md",
+      "converted_from_html": false,
+      "sha256": "143c7fe50243b26d56501d6d900ad67b6d97dca61fbc0f85d9a99d9bb70ff3f6"
     },
     {
       "path": "capabilities/web-search.md",
@@ -116,7 +171,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/web-search.md",
       "converted_from_html": false,
-      "sha256": "f868d58b147ccaa04b1c64d21d262767cfbd3e422643cfa4742f1c441f4b50c5"
+      "sha256": "d1edc1068aea0e949d87478b25228d2cdb4751ea8d3643409522c8c2442e2974"
     },
     {
       "path": "capabilities/vision.md",
@@ -127,7 +182,18 @@
       ],
       "source": "https://fx.sh/docs/capabilities/vision.md",
       "converted_from_html": false,
-      "sha256": "ec5c2150b2658441dc49633a0e8c8c9b728b2b7a3ece9ab3749dc6d4f48007ec"
+      "sha256": "8f1b5e869bb3c322305518ef49c7e52e05ed6b49ed7750656c291ff39f2ba97a"
+    },
+    {
+      "path": "capabilities/vision/reference.md",
+      "title": "Vision reference",
+      "url": "https://fx.sh/docs/capabilities/vision/reference.md",
+      "section": [
+        "using fx"
+      ],
+      "source": "https://fx.sh/docs/capabilities/vision/reference.md",
+      "converted_from_html": false,
+      "sha256": "a58292ee6cacd1cfcdd7cbe8e2c9d492e9f930fb1ba6a7f951b712e712da6817"
     },
     {
       "path": "configure-fx/models.md",
@@ -138,7 +204,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/models.md",
       "converted_from_html": false,
-      "sha256": "7ac2bc2581fae8bdd66fea00d7cd950f0bddc769d687e4c3f0adb6365b660608"
+      "sha256": "f204779a1728ae0a30ce34352f2db3db6b67b7078c3e351e9f39d7d73b4e558d"
+    },
+    {
+      "path": "configure-fx/models/reference.md",
+      "title": "Models reference",
+      "url": "https://fx.sh/docs/configure-fx/models/reference.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/models/reference.md",
+      "converted_from_html": false,
+      "sha256": "0a4759a29d78c731a93bab542443e20f1aeed83d8333307d9ccea65fd4ed6ccd"
     },
     {
       "path": "configure-fx/custom-model-connections.md",
@@ -149,7 +226,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/custom-model-connections.md",
       "converted_from_html": false,
-      "sha256": "8b5e196e2b13dded7046626804e97d7957976a8feb5fd290fa8cd8fcfae0735b"
+      "sha256": "ca4e364136abc3ea5ca1c0b800123372705969b1425358fceabcb3a12cc6db30"
+    },
+    {
+      "path": "configure-fx/custom-model-connections/reference.md",
+      "title": "Custom model connections reference",
+      "url": "https://fx.sh/docs/configure-fx/custom-model-connections/reference.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/custom-model-connections/reference.md",
+      "converted_from_html": false,
+      "sha256": "890db991c9f4da29e09129edb5b1354ce972368fd3b3432b9fb3f346092e07f5"
     },
     {
       "path": "configure-fx/permissions.md",
@@ -160,7 +248,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/permissions.md",
       "converted_from_html": false,
-      "sha256": "852bd613f82b020fb7ee8488e8051cb64c5c6deadadab408ad7fd6dba5bb245b"
+      "sha256": "08fe89e1fa3943909dcd0c776e3acd89df86f06ed59e981e4d662776e7720172"
+    },
+    {
+      "path": "configure-fx/permissions/reference.md",
+      "title": "Permissions reference",
+      "url": "https://fx.sh/docs/configure-fx/permissions/reference.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/permissions/reference.md",
+      "converted_from_html": false,
+      "sha256": "6a6a84f6d72e8cc063b80aa4f8b60d1fa2b9aaa8e50fd7b0eab8bb25f26cb1fe"
     },
     {
       "path": "configure-fx/agent-profiles.md",
@@ -171,7 +270,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/agent-profiles.md",
       "converted_from_html": false,
-      "sha256": "3f20344ce2e70fa9f8b243e7b55563089ff0a80576a8011ba188b98757f062ec"
+      "sha256": "824b3c8937bff5e634ffdc9f5ab175e0cc33b1a0eb6cc5169ccf0c901c8b74f1"
+    },
+    {
+      "path": "configure-fx/agent-profiles/reference.md",
+      "title": "Agent profiles reference",
+      "url": "https://fx.sh/docs/configure-fx/agent-profiles/reference.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/agent-profiles/reference.md",
+      "converted_from_html": false,
+      "sha256": "e3fce171e46631561a9dc348e0525944bf4be8330da138286a30f1cddaac09ec"
     },
     {
       "path": "configure-fx/project-instructions.md",
@@ -182,7 +292,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/project-instructions.md",
       "converted_from_html": false,
-      "sha256": "67c934cd0432d943e2bb2a4a1325c697389c4d34c75d9d947b0e677bcc3b2018"
+      "sha256": "3419a6cc2c4bb078748babfcd3ed3c0ea525bab0893d1769301ade7cd5249dba"
     },
     {
       "path": "configure-fx/additional-workspaces.md",
@@ -193,7 +303,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/additional-workspaces.md",
       "converted_from_html": false,
-      "sha256": "e470e8e10f4890b63796748e898d7f0d4b45cd79592aa1adffcea4c4a73cee65"
+      "sha256": "4052ef22a492e7864670ba3af3295a2017166daaadbf1827f58cee765e69410d"
     },
     {
       "path": "configure-fx/themes.md",
@@ -204,7 +314,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/themes.md",
       "converted_from_html": false,
-      "sha256": "e4a4ab4752e13f5e8f80e50a0abf40cf48f6b0e74d145f9d31b7a8efe8061c3b"
+      "sha256": "706f3f0eb9b28b1138e21b358d03978b24dd6c2155f17810a496ee56d2158aa1"
+    },
+    {
+      "path": "configure-fx/themes/reference.md",
+      "title": "Themes reference",
+      "url": "https://fx.sh/docs/configure-fx/themes/reference.md",
+      "section": [
+        "configure fx"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/themes/reference.md",
+      "converted_from_html": false,
+      "sha256": "8b5dc5a7d23eed5d6680cca94dc770102e3d0c3c1b25bea54f978aeeae0ccd11"
     },
     {
       "path": "capabilities/skills.md",
@@ -215,7 +336,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/skills.md",
       "converted_from_html": false,
-      "sha256": "b94a6edeedbcf1bda7d61bbec24fcf1244e91bcfd56bbc4973c25032ecf6a0d4"
+      "sha256": "5308372af073640dfbabfa9db6760e9470ac0172d808e8bfe84f41c6d6316e1c"
     },
     {
       "path": "capabilities/mcp.md",
@@ -226,7 +347,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/mcp.md",
       "converted_from_html": false,
-      "sha256": "777c6f9d8f4b83cedf898445befc51175f0506ff6af764fe9488caa50b237bf7"
+      "sha256": "2b8d30edfb0f47a3a8a7d1507a26341db7f49f8f39498b588a4e4e3673ccf4ac"
     },
     {
       "path": "using-fx/cli.md",
@@ -237,7 +358,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/cli.md",
       "converted_from_html": false,
-      "sha256": "a958c3e88627aa1c636c9c8fa4b9425396ef6d79de8edc02140a8e2c52883e92"
+      "sha256": "fdab42fae5e940254ea51da48d52beec062a92209575c0216ea8c82060b230e5"
     },
     {
       "path": "using-fx/slash-commands.md",
@@ -248,7 +369,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/slash-commands.md",
       "converted_from_html": false,
-      "sha256": "a7ad5b6f7fecde8d3729ac595beb54ab653b704924aac4ad0e2e03343f946c86"
+      "sha256": "ffaee7bfc5aefda3cee4016ffc54cb7e1fb54c2c96c0429e3752f9a424e0f494"
     },
     {
       "path": "using-fx/keyboard-shortcuts.md",
@@ -259,7 +380,7 @@
       ],
       "source": "https://fx.sh/docs/using-fx/keyboard-shortcuts.md",
       "converted_from_html": false,
-      "sha256": "e1891770bcdda6a731fdc799561780ba271d7bd9e487f95c8a808507ae218713"
+      "sha256": "6a93f8787d78d71b5021520a91ca2ccec5880b9798158d94bfc070210d63c012"
     },
     {
       "path": "configure-fx/configuration.md",
@@ -270,7 +391,18 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/configuration.md",
       "converted_from_html": false,
-      "sha256": "06bd163191d146f457e51cc9ca667b3532b03fd6ade4aaf70ec6e01416de844d"
+      "sha256": "ca253ead9ca81231e8918bcf51dc3100f82a99f55fea6122daba804598bba4c8"
+    },
+    {
+      "path": "configure-fx/configuration/reference.md",
+      "title": "Configuration reference",
+      "url": "https://fx.sh/docs/configure-fx/configuration/reference.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/configure-fx/configuration/reference.md",
+      "converted_from_html": false,
+      "sha256": "245b3fdc1c54523c3d22aa7cabbefb8a02ee2aef44b275f6698e7f3573ae4f80"
     },
     {
       "path": "configure-fx/context-limits.md",
@@ -281,7 +413,7 @@
       ],
       "source": "https://fx.sh/docs/configure-fx/context-limits.md",
       "converted_from_html": false,
-      "sha256": "bf813d9fd09fea3865dc4b5386fb358a3f3d992b4386ef8c7a95254563bbb17f"
+      "sha256": "c6ad6bbc53b4b06fb2f7e73ab20839bf6071bda90664ef602b88d127561cec71"
     },
     {
       "path": "capabilities/tools.md",
@@ -292,7 +424,18 @@
       ],
       "source": "https://fx.sh/docs/capabilities/tools.md",
       "converted_from_html": false,
-      "sha256": "889ec11bf597d852aac343d156bf658cbb30265e658ae3e6749fb1077fdade74"
+      "sha256": "a406fab78745d824c571bdb76ed3ad1e2f6891c4bf34143273472d104ae711b6"
+    },
+    {
+      "path": "capabilities/tools/reference.md",
+      "title": "Tools reference",
+      "url": "https://fx.sh/docs/capabilities/tools/reference.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/capabilities/tools/reference.md",
+      "converted_from_html": false,
+      "sha256": "9bdb5669ecd02376dbfb3728405a7fc78146f4bf577be54e343e505853a597d6"
     },
     {
       "path": "capabilities/mcp/protocol.md",
@@ -303,7 +446,7 @@
       ],
       "source": "https://fx.sh/docs/capabilities/mcp/protocol.md",
       "converted_from_html": false,
-      "sha256": "ce3b95013cd20ed1c23e06c4f62b59f3aa9692cd49231049b24c9edee4fabf06"
+      "sha256": "034a0db683d15f5585778ba10057cd91ed851e5bd528db651c0e68d05b638359"
     },
     {
       "path": "using-fx/fx-ask.md",
@@ -314,7 +457,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/fx-ask.md",
       "converted_from_html": false,
-      "sha256": "9e20345f929bd6012de27332d1ef319e6ec68a875513e6b68e59c3e3e402ad90"
+      "sha256": "cdfa7fb96ba600a75cf53c3190f03bedbb2df5d97a41733e91a3f649bfe8708f"
+    },
+    {
+      "path": "using-fx/fx-ask/reference.md",
+      "title": "fx ask reference",
+      "url": "https://fx.sh/docs/using-fx/fx-ask/reference.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/fx-ask/reference.md",
+      "converted_from_html": false,
+      "sha256": "6773fa1e1fc47a43ede43893857f2f24ba8b2b23bfb3316029ec4f7eb37ecbf6"
     },
     {
       "path": "using-fx/acp.md",
@@ -325,7 +479,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/acp.md",
       "converted_from_html": false,
-      "sha256": "d2c675264403ba89ca3cf6260c69e10d24d6252fb78175ee3380853bfb450552"
+      "sha256": "3f983a5681e17c1322b053c6bccf690c416259b256bfa76375357e74fa20f640"
+    },
+    {
+      "path": "using-fx/acp/reference.md",
+      "title": "ACP server reference",
+      "url": "https://fx.sh/docs/using-fx/acp/reference.md",
+      "section": [
+        "reference"
+      ],
+      "source": "https://fx.sh/docs/using-fx/acp/reference.md",
+      "converted_from_html": false,
+      "sha256": "40f0ab67e6bf312e3541e8e411922fac4f10827402533d45c4ee920f7f70ba84"
     },
     {
       "path": "using-fx/troubleshooting.md",
@@ -336,7 +501,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/troubleshooting.md",
       "converted_from_html": false,
-      "sha256": "3e9489ed547fa34267d73d47f4dece1e6426576d441a26d653f7370fdf8f6160"
+      "sha256": "796d31a7412d0d4f0240ba51ab4b709d7acc9d05e4c587f89e0cb958663ab99d"
+    },
+    {
+      "path": "using-fx/troubleshooting/reference.md",
+      "title": "Troubleshooting reference",
+      "url": "https://fx.sh/docs/using-fx/troubleshooting/reference.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/troubleshooting/reference.md",
+      "converted_from_html": false,
+      "sha256": "963c0cf58b7fc954c68914e7e60a32587749272d8a13ea0a851aedf34365ac95"
     },
     {
       "path": "using-fx/usage-and-costs.md",
@@ -347,7 +523,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/usage-and-costs.md",
       "converted_from_html": false,
-      "sha256": "3e7b06cb23f22591b2628c8a23888d609e24b708bb56855f66fa2b5d7c68779a"
+      "sha256": "3abdb58c816388ab65dcdf9d0595776fdd419501f80a8930ddc0560766fef4cc"
+    },
+    {
+      "path": "using-fx/usage-and-costs/reference.md",
+      "title": "Usage and costs reference",
+      "url": "https://fx.sh/docs/using-fx/usage-and-costs/reference.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/usage-and-costs/reference.md",
+      "converted_from_html": false,
+      "sha256": "92fd558b1967c69a855b909a309c6e58e5a33e79f920eef65a17397779c8dbac"
     },
     {
       "path": "using-fx/data-and-privacy.md",
@@ -358,7 +545,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/data-and-privacy.md",
       "converted_from_html": false,
-      "sha256": "5b3b46365f027b8b9573955a1e758628c158a0e06174494990bd54de5dee1094"
+      "sha256": "c3d17a5cebcfe8330e5f3b8c0dbb5576d4c152bba37161aeb450cdebc3e4f99a"
+    },
+    {
+      "path": "using-fx/data-and-privacy/reference.md",
+      "title": "Data and privacy reference",
+      "url": "https://fx.sh/docs/using-fx/data-and-privacy/reference.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/data-and-privacy/reference.md",
+      "converted_from_html": false,
+      "sha256": "9387c353ecc047f1f483ad38504dd33ad4825c3fd55ec19b960b05ccfa06d4c4"
     },
     {
       "path": "using-fx/share-feedback.md",
@@ -369,7 +567,18 @@
       ],
       "source": "https://fx.sh/docs/using-fx/share-feedback.md",
       "converted_from_html": false,
-      "sha256": "83145cb010add7e4e86ab9a958844cb0f42878b37b37bb855ccaafd848726025"
+      "sha256": "033b9d39324c9b14a0c8a381320497347b3c5607790bd04754108dc449c25737"
+    },
+    {
+      "path": "using-fx/share-feedback/reference.md",
+      "title": "Share feedback reference",
+      "url": "https://fx.sh/docs/using-fx/share-feedback/reference.md",
+      "section": [
+        "help"
+      ],
+      "source": "https://fx.sh/docs/using-fx/share-feedback/reference.md",
+      "converted_from_html": false,
+      "sha256": "1ee8686ff25d9430f7f9806b62849f0a3ed8590f0749bdd18fecd9736d2e28ac"
     },
     {
       "path": "lib.md",
@@ -380,7 +589,7 @@
       ],
       "source": "https://fx.sh/docs/lib.md",
       "converted_from_html": false,
-      "sha256": "1928d57f31d418ef99443d0ee34ab8dabeedd6b5baf853dcc87acef02b29d1cd"
+      "sha256": "311829d20a2b6868ab20cb51f49296b605cc0aa9be28087bf9be9e478e8e0348"
     },
     {
       "path": "lib/quick-start.md",
@@ -391,7 +600,7 @@
       ],
       "source": "https://fx.sh/docs/lib/quick-start.md",
       "converted_from_html": false,
-      "sha256": "f8f4cf191df95c73f1232ca16c826a7c3655eb007eaa31ddb86c104f28cf3276"
+      "sha256": "b9c82ec07cd6db754161ff43b5d5b0331ec2c537e4fbc373d7c4d180e19ecb6c"
     },
     {
       "path": "lib/examples.md",
@@ -402,7 +611,7 @@
       ],
       "source": "https://fx.sh/docs/lib/examples.md",
       "converted_from_html": false,
-      "sha256": "73c6e232a1e67df76f7d47ca24893f1983daa0178ce482f4dc7a5a1cf0663028"
+      "sha256": "6ee1e3e471e61683fa154029342c1a572f289698073c38b6988570ee20482773"
     },
     {
       "path": "lib/prompts.md",
@@ -413,7 +622,7 @@
       ],
       "source": "https://fx.sh/docs/lib/prompts.md",
       "converted_from_html": false,
-      "sha256": "d8a278c806eb6ba2132dd717df68a4e62a9232258444379c1b716c78d40a1758"
+      "sha256": "0b73aad3501a4c4e59deb42d2a1fde71828d9098030e4b638ba3f91bb243b88f"
     },
     {
       "path": "lib/models.md",
@@ -424,7 +633,7 @@
       ],
       "source": "https://fx.sh/docs/lib/models.md",
       "converted_from_html": false,
-      "sha256": "3ff8651aee872be1c2ca9317bd0db36f964642731536c19b8dd30b7b5dda9396"
+      "sha256": "50d0eba818a113d367d49c37fd529cb4841220b09a32c6077457db9c264fab38"
     },
     {
       "path": "lib/providers.md",
@@ -435,7 +644,18 @@
       ],
       "source": "https://fx.sh/docs/lib/providers.md",
       "converted_from_html": false,
-      "sha256": "7343c85a57708fbce55c48cbb78518832ddcd2eddff2d3658083a951ffbdb31d"
+      "sha256": "ca493b0a7860828434d3e7885137c4ea09e329f700388fb2ee864b70d8272d99"
+    },
+    {
+      "path": "lib/providers/reference.md",
+      "title": "Providers reference",
+      "url": "https://fx.sh/docs/lib/providers/reference.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/providers/reference.md",
+      "converted_from_html": false,
+      "sha256": "2d6b7313286d4a110266edd682e2301b47c2b5697180b66a47e833f06aa538c4"
     },
     {
       "path": "lib/tools.md",
@@ -446,7 +666,7 @@
       ],
       "source": "https://fx.sh/docs/lib/tools.md",
       "converted_from_html": false,
-      "sha256": "30f75addd118b14cec6cc173ab7791bbe34ba13341f88b8712722a0449e02fc9"
+      "sha256": "acb25057e613ff8e10e4417cd8287446313a3e56bf567999b2b03384b17b70a3"
     },
     {
       "path": "lib/images.md",
@@ -457,7 +677,7 @@
       ],
       "source": "https://fx.sh/docs/lib/images.md",
       "converted_from_html": false,
-      "sha256": "a5121f7f69b027d6f1e220ff7d48017435e533a220e5c72618890dd29340bf0a"
+      "sha256": "34bb32b06f60329a14e676c79c7098fd649916e5dd011d3fba9038eb678d9af6"
     },
     {
       "path": "lib/steering.md",
@@ -468,7 +688,7 @@
       ],
       "source": "https://fx.sh/docs/lib/steering.md",
       "converted_from_html": false,
-      "sha256": "747e7ad18449ffab2d50e821c77a6cc8924c7a0622d7e7a11b822ccfa201520a"
+      "sha256": "aca664ca5cd9b432d0c1dff5a04f1c6740e57e24154650ba599ff38c4f5f7ed2"
     },
     {
       "path": "lib/checkpoints.md",
@@ -479,7 +699,18 @@
       ],
       "source": "https://fx.sh/docs/lib/checkpoints.md",
       "converted_from_html": false,
-      "sha256": "738058479002a98b85fbcf084b19098324449d10723539ea316d50b15e767af0"
+      "sha256": "990a34fb84744670547d9c8bd0867e127904a4041ad51f8beedb98e5d19da70b"
+    },
+    {
+      "path": "lib/checkpoints/reference.md",
+      "title": "Save and restore reference",
+      "url": "https://fx.sh/docs/lib/checkpoints/reference.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/checkpoints/reference.md",
+      "converted_from_html": false,
+      "sha256": "14faa7b7bfa1c64b19b72ff8eba66bc36a0c39d934b084d7e0e8741f193fd478"
     },
     {
       "path": "lib/durability.md",
@@ -490,7 +721,18 @@
       ],
       "source": "https://fx.sh/docs/lib/durability.md",
       "converted_from_html": false,
-      "sha256": "033d87dc8f5456eb50dbb0b734bef45295bfba8ebd2d6843967f29d2ce6d09ee"
+      "sha256": "e90f4de5480f65f68cd8add8cc945a2d81bac7f511e4e49798fc093bdcbddf02"
+    },
+    {
+      "path": "lib/durability/reference.md",
+      "title": "Durability reference",
+      "url": "https://fx.sh/docs/lib/durability/reference.md",
+      "section": [
+        "libfx / build an agent"
+      ],
+      "source": "https://fx.sh/docs/lib/durability/reference.md",
+      "converted_from_html": false,
+      "sha256": "c617de02826fbe906e1c074583882ccbad3323d32850c928b7dfe0c8d1701319"
     },
     {
       "path": "lib/mcp.md",
@@ -501,7 +743,7 @@
       ],
       "source": "https://fx.sh/docs/lib/mcp.md",
       "converted_from_html": false,
-      "sha256": "aae49d490dd68a6658c1608f53ad5fd5f0fc2b9458a710cabab6bd8f0c7a1810"
+      "sha256": "30ab195a334d3a9c6f093598f5e0fbd5931bc8db0e02c00efa4d1606b8c74867"
     },
     {
       "path": "lib/skills.md",
@@ -512,7 +754,7 @@
       ],
       "source": "https://fx.sh/docs/lib/skills.md",
       "converted_from_html": false,
-      "sha256": "41fdbd0e1a2743ebec00a408839ee3879271ff172972e3644e4af0b100449c67"
+      "sha256": "4f6623116db05cbc690b45fb1c7a2d47fd506ea6a43ade84359da1e869c9dc81"
     },
     {
       "path": "lib/node.md",
@@ -523,7 +765,18 @@
       ],
       "source": "https://fx.sh/docs/lib/node.md",
       "converted_from_html": false,
-      "sha256": "6f69addf22db0f575f8656e88bcdb9c5849edf5ef09465e4b06b12fa6b36d477"
+      "sha256": "c3c24f6d1d74e69ebfb6ea444b99fc908ee6e58732621718393703b93ab4115a"
+    },
+    {
+      "path": "lib/node/reference.md",
+      "title": "Node.js reference",
+      "url": "https://fx.sh/docs/lib/node/reference.md",
+      "section": [
+        "libfx / runtimes"
+      ],
+      "source": "https://fx.sh/docs/lib/node/reference.md",
+      "converted_from_html": false,
+      "sha256": "5ce2b4d45cb165629a6ea6b52af3b779a5a79e51c77f054d7d771d7ce628fc71"
     },
     {
       "path": "lib/webassembly.md",
@@ -534,7 +787,7 @@
       ],
       "source": "https://fx.sh/docs/lib/webassembly.md",
       "converted_from_html": false,
-      "sha256": "7141853c91f0415db4e6bb2047ed4b7bfaa0559a4f084b46a734debe1840804e"
+      "sha256": "e9caaf6dcc1bed48a7332e9fa0ad5bde9ba48189660c43ae1dd7c7283763bf86"
     },
     {
       "path": "lib/terminal.md",
@@ -545,7 +798,7 @@
       ],
       "source": "https://fx.sh/docs/lib/terminal.md",
       "converted_from_html": false,
-      "sha256": "405d2cc9bc48498a943022d3505bc880e416f6a8aed20386dc4603e68f4e1f51"
+      "sha256": "b6a04890df9c3ae6ad702c491dc41abdeee00e5f87ed527a8ca83d563e655fe3"
     },
     {
       "path": "lib/api.md",
@@ -556,7 +809,7 @@
       ],
       "source": "https://fx.sh/docs/lib/api.md",
       "converted_from_html": false,
-      "sha256": "4dedd92b551293f1468165664f887080c988eb8d9fcd0ea16bba1ebadf407204"
+      "sha256": "970bdfba1b779abc575eb8c2fe27bad55d34dba5cb521921bee0024587a43906"
     }
   ]
 }

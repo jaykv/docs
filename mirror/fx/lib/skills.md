@@ -38,7 +38,7 @@ for await (const event of turn) {
 await agent.close()
 ```
 
-The adapter combines the skills' instructions and any tools attached to them. You choose which files to load: it doesn't scan directories or load files a skill references. It takes up to 64 skills with unique names, and their combined instructions must fit in 64 KiB. A skill's tools must set `idempotent` themselves, like any other [tool](https://fx.sh/docs/lib/tools.md#mark-side-effects).
+The adapter combines the skills' instructions and any tools attached to them. You choose which files to load. It doesn't scan directories or load files a skill references. It takes up to 64 skills with unique names, and their combined instructions must fit in 64 KiB. Tools attached to a skill must set `idempotent` themselves, like any other [tool](https://fx.sh/docs/lib/tools.md#mark-side-effects).
 
 Spreading the adapter sets the agent's `instructions` and `tools`. To keep your own as well, combine them, as in `tools: [...myTools, ...skills.tools]`.
 
@@ -54,7 +54,7 @@ const skills = createSkillsAdapter([
 ])
 ```
 
-See [SkillRecord](https://fx.sh/docs/lib/api.md#createskillsadapter) for optional resources and tools.
+See [`SkillRecord`](https://fx.sh/docs/lib/api.md#createskillsadapter) for optional resources and tools.
 
 ---
 

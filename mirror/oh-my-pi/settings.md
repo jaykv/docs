@@ -48,7 +48,8 @@ Keys are full dotted paths: `theme.dark`, not `theme`. Values are parsed by the 
 
 `set` and `reset` always write the global file. When a project file, an overlay, or an environment variable still supplies the value in effect, `set` tells you which one.
 
-> **Note:** `omp config list` masks saved credentials. `omp config get` prints the one value you asked for unmasked.
+> [!NOTE]
+> `omp config list` masks saved credentials. `omp config get` prints the one value you asked for unmasked.
 
 ## Where settings live
 
@@ -130,7 +131,7 @@ Defaults below are the built-in values. `omp config get <key>` shows what is in 
 | `steeringMode` | `one-at-a-time` | How messages you send during a turn are delivered: `one-at-a-time` or `all`. |
 | `followUpMode` | `one-at-a-time` | How queued follow-ups are delivered after a turn ends. |
 | `interruptMode` | `immediate` | Whether a steering message interrupts running tools (`immediate`) or waits (`wait`). |
-| `doubleEscapeAction` | `rewind` | What pressing Escape twice does: `rewind`, `tree`, or `none`. |
+| `doubleEscapeAction` | `rewind` | What pressing <kbd>Escape</kbd> twice does: `rewind`, `tree`, or `none`. |
 | `tui.vimMode` | `false` | Vim-style editing in the prompt. |
 | `composer.predictions` | `true` | Suggests your next message as ghost text. |
 | `completion.notify` | `on` | Notifies you when a turn finishes or a plan is ready. |
@@ -199,9 +200,11 @@ compaction:
   thresholdPercent: 80
 ```
 
-omp reads project settings only from the directory you start it in. It does not search parent directories.
+> [!NOTE]
+> omp reads project settings only from the directory you start it in. It does not search parent directories.
 
-Keep credentials out of a committed project file. Use a sign-in, an environment variable, or an untracked overlay instead.
+> [!WARNING]
+> Keep credentials out of a committed project file. Use a sign-in, an environment variable, or an untracked overlay instead.
 
 To vary a list by directory without a project file, give `disabledProviders` or `enabledModels` an entry with a `path`:
 
@@ -245,7 +248,7 @@ Some work happens only at startup, such as loading extensions. Restart omp when 
 
 ## Related
 
-- [Ways to extend omp](https://omp.sh/docs/extend): when a setting is not enough and you need instructions, skills, or plugins
-- [Models & roles](https://omp.sh/docs/roles): choose the model behind each role
-- [Tool approvals](https://omp.sh/docs/approvals): decide what runs without asking
-- [Environment variables](https://omp.sh/docs/env): variables that override or relocate settings
+- [Ways to extend omp](https://omp.sh/docs/extend): When a setting is not enough and you need instructions, skills, or plugins
+- [Models & roles](https://omp.sh/docs/roles): Choose the model behind each role
+- [Tool approvals](https://omp.sh/docs/approvals): Decide what runs without asking
+- [Environment variables](https://omp.sh/docs/env): Variables that override or relocate settings

@@ -102,11 +102,12 @@ Run `/extensions` in a session. The dashboard lists what omp found: context file
 
 Run `/context` to see how much of the context window each loaded file and skill uses.
 
-After you install or edit a plugin, run `/reload-plugins`. Extension code needs a restart.
+> [!NOTE]
+> After you install or edit a plugin, run `/reload keep`. Extension code needs a restart.
 
 ## Related
 
-- [Settings](https://omp.sh/docs/settings): change built-in behavior before writing anything new
-- [Context files](https://omp.sh/docs/context-files): the first customization most projects need
-- [Plugins & marketplaces](https://omp.sh/docs/plugins): install packaged customizations
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): write hooks, tools, and commands in TypeScript
+- [Settings](https://omp.sh/docs/settings): Change built-in behavior before writing anything new
+- [Context files](https://omp.sh/docs/context-files): The first customization most projects need
+- [Plugins & marketplaces](https://omp.sh/docs/plugins): Install packaged customizations
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Write hooks, tools, and commands in TypeScript

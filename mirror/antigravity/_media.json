@@ -1579,33 +1579,32 @@
    "orig_bytes": 476470,
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/themes/themes-app-active-chat.png": {
-   "file": "_media/5e3d8df90aaf09d3f42c.webp",
-   "bytes": 178826,
+  "https://antigravity.google/assets/image/docs/themes/themes-app-active-chat.webp": {
+   "file": "_media/684dbb59b033bf00f60c.webp",
+   "bytes": 107262,
    "type": "image/webp",
-   "sha": "6132aa59a519a86f0f297c28ab560f5da56c42a860903bb39342318e28897c74",
-   "orig_bytes": 1707908,
+   "sha": "9376575f692cfdc114b00cb63537a935bb37dfaf6302df1d69fe5c84f6640409",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/themes/themes-app-greenhouse.png": {
-   "file": "_media/5fa0f943d5700d3fbc17.png",
-   "bytes": 182454,
-   "type": "image/png",
-   "sha": "0bc7c7f74feaf4d79a8d2f119aec045f9e82338d0ff09be20c0d9232737ff3dc",
+  "https://antigravity.google/assets/image/docs/themes/themes-app-greenhouse.webp": {
+   "file": "_media/bdb9f56cfbd9a5e23229.webp",
+   "bytes": 43102,
+   "type": "image/webp",
+   "sha": "dad7c6e8ab8b24bd19e0ca65952b0dc3fb011316b2305a1bcd027d70417b5b89",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/themes/themes-app-plugin-card.png": {
-   "file": "_media/37d533f0b5517e57d9b4.png",
-   "bytes": 110036,
-   "type": "image/png",
-   "sha": "3129155c421ad735c06e4a4932c7add94bf664e0e944d6a24a37c87a00ac7bb0",
+  "https://antigravity.google/assets/image/docs/themes/themes-app-plugin-card.webp": {
+   "file": "_media/072dbbc65c767c3176ab.webp",
+   "bytes": 23286,
+   "type": "image/webp",
+   "sha": "d70f6581bb9c05a673ff24ce86bc5922912bf3b477da3ccb7f19ff775de95036",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/themes/themes-app-settings-preset.png": {
-   "file": "_media/43876052df2b8fcd149d.png",
-   "bytes": 215136,
-   "type": "image/png",
-   "sha": "1b87f5bbbe4608b96429398fa9f73418fc2096420d09846bc2efa22824639e3b",
+  "https://antigravity.google/assets/image/docs/themes/themes-app-settings-preset.webp": {
+   "file": "_media/cbe57a3f63dd9bb82399.webp",
+   "bytes": 37568,
+   "type": "image/webp",
+   "sha": "a49c1c4e152c914fe3f5c0b3870f80cf6dadc99f343f600eca64198b908cd543",
    "opt": 1
   },
   "https://antigravity.google/assets/image/docs/themes/themes-cli-active.png": {

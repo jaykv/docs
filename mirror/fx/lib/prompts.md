@@ -23,13 +23,13 @@ console.log(result.stopReason, result.usage)
 
 The turn runs whether or not you read its events, so you can await `turn.result` alone. Reading the events doesn't consume them, so several readers each get every event.
 
-`result.stopReason` says how the turn ended, such as `end_turn`, `max_output_tokens`, or `cancelled`. A turn that fails still resolves its `result`, with the stop reason `error` and the reason in `result.error`. [TurnResult](https://fx.sh/docs/lib/api.md#turnresult-and-usage) lists every stop reason.
+`result.stopReason` says how the turn ended, such as `end_turn`, `max_output_tokens`, or `cancelled`. Failed turns still resolve `result`, with the stop reason `error` and the reason in `result.error`. [`TurnResult`](https://fx.sh/docs/lib/api.md#turnresult-and-usage) lists every stop reason.
 
-`prompt()` throws, and stores nothing, for input libfx would refuse: an empty prompt, invalid image data, or input that with the session's `context` and settings comes to more than 8 MiB of JSON. That last error has the code `FX_INPUT_TOO_LARGE`.
+`prompt()` throws, and stores nothing, for input libfx refuses: an empty prompt, invalid image data, or input that with the session's `context` and settings exceeds 8 MiB of JSON. That last error has the code `FX_INPUT_TOO_LARGE`.
 
 ## Continue the conversation
 
-A session keeps the previous prompts, replies, and tool results. Keep its id, and prompt it again from any process that creates the same agent:
+Each session keeps earlier prompts, replies, and tool results. Save its ID and prompt it again from any process that creates the same agent:
 
 ```js
 const { sessionId } = await turn.accepted
@@ -37,7 +37,7 @@ const { sessionId } = await turn.accepted
 agent.session(sessionId).prompt('Give me an example.')
 ```
 
-`turn.accepted` resolves once the prompt is stored. A session runs one turn at a time: a prompt sent while a turn runs waits behind it, even when it reaches another server. To add instructions to the running turn instead, use [steering](https://fx.sh/docs/lib/steering.md).
+Calling `agent.session()` does no storage I/O until you use the session, and `turn.accepted` resolves once the prompt is stored. Each session runs one turn at a time, so a prompt sent while a turn runs waits behind it, even when it reaches another server. To add instructions to the running turn instead, use [steering](https://fx.sh/docs/lib/steering.md).
 
 Each session can bring its own model, instructions, and tool context. They apply to the turns that session object starts:
 
@@ -55,13 +55,13 @@ For a program with a single conversation, `agent.prompt()` prompts a session the
 
 | Event | Description |
 | --- | --- |
-| `text_delta` | A piece of the reply |
+| `text_delta` | Piece of the reply |
 | `reasoning_delta` | Reasoning text, when the model supplies it |
-| `tool_start` | A tool call has started |
-| `tool_end` | A tool call has completed or failed |
+| `tool_start` | Tool call started |
+| `tool_end` | Tool call completed or failed |
 | `user_message` | Steering instructions entered the conversation |
 
-[TurnEvent](https://fx.sh/docs/lib/api.md#turnevent) lists the fields.
+[`TurnEvent`](https://fx.sh/docs/lib/api.md#turnevent) lists the fields.
 
 ## Stream to a browser
 
@@ -87,7 +87,7 @@ export async function GET(request) {
 }
 ```
 
-Each line is a JSON object. Besides the events above, a turn writes `turn_start`, which carries the `sessionId`, and `turn_end`, which carries the stop reason. A turn that stops at a function's time limit writes `turn_yield`, and the process that continues a stopped turn writes `turn_resume`. Lines from `session.stream()` are numbered with a `cursor` from 1. When a client loses its connection, it calls `GET` with the last `cursor` it read, from any server, and continues after it. [StreamLine](https://fx.sh/docs/lib/api.md#streamline) lists every line.
+Each line is a JSON object. Besides the events above, a turn writes `turn_start`, which carries the `sessionId`, and `turn_end`, which carries the stop reason. Turns that stop at a function's time limit write `turn_yield`, and the process that continues a stopped turn writes `turn_resume`. Lines from `session.stream()` are numbered with a `cursor` from 1. When a client loses its connection, it calls `GET` with the last `cursor` it read, from any server, and continues after it. [`StreamLine`](https://fx.sh/docs/lib/api.md#streamline) lists every line.
 
 ## Avoid duplicate prompts
 
@@ -97,15 +97,15 @@ If a client might send the same request twice, give the prompt a `messageId`:
 agent.session(sessionId).prompt(text, { messageId: clientMessageId })
 ```
 
-A prompt with an id the session already accepted runs nothing new. It follows the original turn, and its result has `repeated: true`.
+Prompts carrying an ID the session already accepted run nothing new and follow the original turn. Once that turn has started, `repeated: true` appears on `result` and on the `turn_end` line in `turn.readable`. If a retry arrives while the turn is still waiting to start, behind another turn or before its start is stored, libfx omits `repeated: true`. Reusing a steer's `messageId` rejects with `FX_MESSAGE_ID_IN_USE`.
 
 ## Stop a turn
 
-Call `session.cancel()`, or pass an `AbortSignal` as the prompt's `signal`. A signal cancels only its own prompt's turn, whether it's running or still waiting. Cancellation can't undo tool actions that already finished.
+Call `session.cancel()` to cancel only the running turn; queued prompts still run. Pass an `AbortSignal` as `signal` to cancel that prompt whether it's running or waiting. If `signal` is already aborted before the send begins, libfx stores nothing, yet `accepted` resolves and `result` resolves with `stopReason: 'cancelled'`. Cancellation can't undo tool actions that already finished.
 
 libfx turns have no fixed model-step limit. Cancel turns that exceed your application's time or usage budget.
 
-When your process is done, call `await agent.close()`. It waits for the turns this process is running, then lets their sessions go.
+When your process is done, call `await agent.close()`. It waits for the turns this process is running, then releases their sessions. Once called, the agent and every session object it opened refuse new calls with `"fx agent is closed"`, even if another agent reopens the session.
 
 ---
 

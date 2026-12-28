@@ -39,8 +39,13 @@ The target defaults to your `smol` role. To pick another target for this handoff
 
 Two things must happen, in order:
 
-1. The planning model creates a todo list. omp nudges it to plan first.
-2. The planning model makes its first file edit or write.
+**1. Todo list**
+
+The planning model creates a todo list. omp nudges it to plan first.
+
+**2. First edit**
+
+The planning model makes its first file edit or write.
 
 omp switches at the end of that step. Reading files, searching, and running commands do not trigger the handoff.
 
@@ -117,7 +122,8 @@ An automatic handoff belongs to one task. When you send the next task, omp retur
 
 `prewalk.autoTarget` sets where automatic handoffs go. It defaults to your `smol` role.
 
-> **Note:** The automatic modes need a judge model: a model built to return a scored verdict, assigned to the `judge` role. A chat model in that role does not count. Without a judge model, omp judges nothing and shows nothing. See [Models & roles](https://omp.sh/docs/roles).
+> [!NOTE]
+> The automatic modes need a judge model: a model built to return a scored verdict, assigned to the `judge` role. A chat model in that role does not count. Without a judge model, omp judges nothing and shows nothing. See [Models & roles](https://omp.sh/docs/roles).
 
 ## Escalate hard tasks to a stronger model
 
@@ -132,17 +138,26 @@ prewalk:
 
 When a task fits:
 
-1. omp switches to the model in `prewalk.from` before the task starts.
-2. That model plans and makes the first edit.
-3. omp hands off to `prewalk.autoTarget`. The special value `@initial` means "the model and thinking level this task started on", so the session ends up back on your everyday model.
+**1. Switch**
+
+omp switches to the model in `prewalk.from` before the task starts.
+
+**2. Plan**
+
+That model plans and makes the first edit.
+
+**3. Handoff**
+
+omp hands off to `prewalk.autoTarget`. The special value `@initial` means "the model and thinking level this task started on", so the session ends up back on your everyday model.
 
 Tasks that do not fit stay on your everyday model the whole time.
 
-`@initial` only works with `escalate`. Under `on`, omp warns once and hands off to your `smol` role instead.
+> [!NOTE]
+> `@initial` only works with `escalate`. Under `on`, omp warns once and hands off to your `smol` role instead.
 
 ## Use prewalk in subagents
 
-Subagents have their own prewalk switch, separate from the session's. Open `/agents`, press `Enter` on an agent, and set its prewalk to on, off, or a target model. To turn it on for the general-purpose `task` agent only, enable **Generic Task Prewalk** (`task.prewalk`) in `/settings`. See [Subagents](https://omp.sh/docs/subagents).
+Subagents have their own prewalk switch, separate from the session's. Open `/agents`, press <kbd>Enter</kbd> on an agent, and set its prewalk to on, off, or a target model. To turn it on for the general-purpose `task` agent only, enable **Generic Task Prewalk** (`task.prewalk`) in `/settings`. See [Subagents](https://omp.sh/docs/subagents).
 
 ## Settings
 
@@ -180,7 +195,7 @@ Values starting with `@` are roles. Anything else is a model, such as `openai/gp
 
 ## Related
 
-- [Models & roles](https://omp.sh/docs/roles): set the `default`, `smol`, `slow`, and `judge` roles that prewalk uses
-- [Plan mode](https://omp.sh/docs/plan): review and approve a plan before any edit
-- [Speed, usage & cost](https://omp.sh/docs/usage): other ways to trade speed against cost
-- [Subagents](https://omp.sh/docs/subagents): per-agent prewalk in `/agents`
+- [Models & roles](https://omp.sh/docs/roles): Set the `default`, `smol`, `slow`, and `judge` roles that prewalk uses
+- [Plan mode](https://omp.sh/docs/plan): Review and approve a plan before any edit
+- [Speed, usage & cost](https://omp.sh/docs/usage): Other ways to trade speed against cost
+- [Subagents](https://omp.sh/docs/subagents): Per-agent prewalk in `/agents`

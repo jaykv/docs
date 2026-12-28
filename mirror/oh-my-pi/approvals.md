@@ -4,7 +4,8 @@
 
 Tool approvals sit between a model proposing a tool call and omp running it with your user account's permissions. They control file reads and writes, shell commands, code evaluation, browser and desktop control, MCP tools, and subagents.
 
-Approvals are a confirmation boundary, **not** an operating-system sandbox. Once you approve a shell command or script, it runs with your account's normal filesystem and network access.
+> [!IMPORTANT]
+> Approvals are a confirmation boundary, **not** an operating-system sandbox. Once you approve a shell command or script, it runs with your account's normal filesystem and network access.
 
 The built-in default mode is **`yolo`** (all capability tiers auto-approved). To require confirmation before shell commands and broad execution, switch to **`write`** (or **`always-ask-cached`** to also gate file reads and writes):
 
@@ -103,7 +104,8 @@ bash:
 - `bash.allowedEnvVars` lists exact `KEY` names (no wildcards) permitted as leading `KEY=VALUE` prefixes on `bash.patterns` `allow` rules. Never list execution-altering variables such as `PATH`, `LD_PRELOAD`, or `BASH_ENV`.
 - Set `bash.gitGuard: true` to refuse destructive git commands (such as `reset --hard`, `stash`, `rebase`, or `clean`) in a repository's main checkout while allowing them in linked worktrees.
 
-> **Warning:** `bash.patterns` governs only the `bash` tool. Because `eval` can spawn a subprocess shell, gate `eval` separately in `tools.approval` when restricting commands.
+> [!WARNING]
+> `bash.patterns` governs only the `bash` tool. Because `eval` can spawn a subprocess shell, gate `eval` separately in `tools.approval` when restricting commands.
 
 ## Protect sensitive directories with restricted folders
 
@@ -149,11 +151,11 @@ In an interactive session, pending approval prompts dock above the composer and 
 
 | Control | Action |
 |---|---|
-| `Up` / `Down`, `Enter` | Pick **Approve**, **Approve `<tool>` for this session**, or **Deny** |
-| `Ctrl+Enter` or `Ctrl+Q` | Approve this call immediately |
-| `Esc` | Deny this call |
-| `Ctrl+O` | Expand full tool call details (`PgUp` / `PgDn` to scroll) |
-| Type a message and press `Enter` | Relabels **Deny** to **Deny and send message**, denying pending approvals and steering the agent with your instructions |
+| <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>Enter</kbd> | Pick **Approve**, **Approve `<tool>` for this session**, or **Deny** |
+| <kbd>Ctrl+Enter</kbd> or <kbd>Ctrl+Q</kbd> | Approve this call immediately |
+| <kbd>Esc</kbd> | Deny this call |
+| <kbd>Ctrl+O</kbd> | Expand full tool call details (<kbd>PgUp</kbd> / <kbd>PgDn</kbd> to scroll) |
+| Type a message and press <kbd>Enter</kbd> | Relabels **Deny** to **Deny and send message**, denying pending approvals and steering the agent with your instructions |
 
 **Approve `<tool>` for this session** appears only for prompts raised by the approval mode—never for explicit `prompt` policies, critical bash overrides, restricted folders, or provider safety checks.
 
@@ -204,7 +206,7 @@ Configuration layers resolve from highest to lowest: runtime flags (`--approval-
 
 ## Related
 
-- [What leaves your machine](https://omp.sh/docs/privacy): outbound network traffic, secret redaction, and `--offline` mode.
-- [Credentials & secrets](https://omp.sh/docs/secrets): how provider keys and OAuth tokens are stored and scoped.
-- [Built-in tools](https://omp.sh/docs/tools): exact tool names for `tools.approval` policies.
-- [Editors (ACP)](https://omp.sh/docs/acp): how editor permission prompts interact with approval modes.
+- [What leaves your machine](https://omp.sh/docs/privacy): Outbound network traffic, secret redaction, and `--offline` mode.
+- [Credentials & secrets](https://omp.sh/docs/secrets): How provider keys and OAuth tokens are stored and scoped.
+- [Built-in tools](https://omp.sh/docs/tools): Exact tool names for `tools.approval` policies.
+- [Editors (ACP)](https://omp.sh/docs/acp): How editor permission prompts interact with approval modes.

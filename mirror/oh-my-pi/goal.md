@@ -36,7 +36,7 @@ If the finish line is still fuzzy, start with `/guided-goal`:
 
 ### Steer, inspect, and stop a goal
 
-While a goal is active, omp pauses briefly after each productive turn and then continues automatically. Typing in the composer, attaching an image, or pressing `Escape` takes control before the next turn starts. You can steer at any time with an ordinary message.
+While a goal is active, omp pauses briefly after each productive turn and then continues automatically. Typing in the composer, attaching an image, or pressing <kbd>Escape</kbd> takes control before the next turn starts. You can steer at any time with an ordinary message.
 
 | Command | What it does |
 | --- | --- |
@@ -49,11 +49,12 @@ While a goal is active, omp pauses briefly after each productive turn and then c
 | `/goal set <objective>` | Starts a goal, or replaces an active goal with fresh counters and no budget. |
 | `/goal drop` | Permanently removes the goal after confirmation. There is no `/goal stop`. |
 
-Pressing `Escape` during an active goal turn interrupts that turn and saves the goal as **paused**. Inspect partial edits before running `/goal resume`. A paused goal must be resumed before you change its budget, or dropped before you start a different objective.
+Pressing <kbd>Escape</kbd> during an active goal turn interrupts that turn and saves the goal as **paused**. Inspect partial edits before running `/goal resume`. A paused goal must be resumed before you change its budget, or dropped before you start a different objective.
 
 ### Token budgets and completion
 
-> **Warning:** A token budget is a safety guardrail, not a definition of success. When usage reaches the cap, status changes to `budget-limited` and omp sends one wrap-up turn summarizing progress and remaining work. Never treat `budget-limited`, a wrap-up reply, or an error as completion.
+> [!WARNING]
+> A token budget is a safety guardrail, not a definition of success. When usage reaches the cap, status changes to `budget-limited` and omp sends one wrap-up turn summarizing progress and remaining work. Never treat `budget-limited`, a wrap-up reply, or an error as completion.
 
 Goal mode has no token cap by default. In `/goal budget <N>`, `N` is the **total** budget for the goal, not extra tokens added to the remaining balance. Accounting counts input, output, and cache-write tokens (cache-read tokens are excluded), and an in-flight turn can cross the exact number before stopping. To continue a `budget-limited` goal, set a higher total with `/goal budget <N>` or remove the cap with `/goal budget off`.
 
@@ -100,8 +101,8 @@ Condition commands run in an isolated shell session so `cd` inside a check canno
 
 ### Steer and stop a loop
 
-- Press `Escape` **during** a turn to abort that turn; Loop stays enabled.
-- Press `Escape` **between** turns to pause Loop and discard the captured prompt; your next normal prompt becomes the new loop prompt.
+- Press <kbd>Escape</kbd> **during** a turn to abort that turn; Loop stays enabled.
+- Press <kbd>Escape</kbd> **between** turns to pause Loop and discard the captured prompt; your next normal prompt becomes the new loop prompt.
 - Run `/loop` again to disable Loop completely.
 
 | Setting | Default | What it does |
@@ -121,10 +122,21 @@ Condition commands run in an isolated shell session so `cd` inside a check canno
 
 How a ratchet run works:
 
-1. omp reads your code and sends one clarifying form covering the flow, input source, goal, editable paths, and stop rule.
-2. You explicitly approve three checkpoints: inputs, grader, and plan.
-3. omp iterates one change per round inside the approved paths, letting an analyzer inspect training cases only while the gate evaluates held-out test cases. Changes that do not win on held-out cases are rejected.
-4. The loop stops when the gate reports plateau or done, or when you interrupt with `Escape`.
+**1. One clarifying form**
+
+omp reads your code and sends one clarifying form covering the flow, input source, goal, editable paths, and stop rule.
+
+**2. Three checkpoints**
+
+You explicitly approve three checkpoints: inputs, grader, and plan.
+
+**3. One change per round**
+
+omp iterates one change per round inside the approved paths, letting an analyzer inspect training cases only while the gate evaluates held-out test cases. Changes that do not win on held-out cases are rejected.
+
+**4. Plateau or done**
+
+The loop stops when the gate reports plateau or done, or when you interrupt with <kbd>Escape</kbd>.
 
 `/ratchet` requires the `eval` and `task` tools to be active. Building and approving a new ratchet flow requires an interactive session; headless sessions can only continue a flow whose approvals are already current.
 
@@ -142,13 +154,14 @@ How a ratchet run works:
 | `/autoresearch` | Toggles autoresearch off if active, or re-enters and resumes the current branch's experiment. |
 | `/autoresearch off` | Stops autoresearch mode while keeping stored runs and history. |
 | `/autoresearch clear [--keep-tree\|--reset-tree]` | Closes the experiment, removes harness files (`autoresearch.sh`, etc.), and resets the worktree to baseline unless `--keep-tree` is passed. |
-| `Ctrl+X` / `Ctrl+Shift+X` | Toggles the autoresearch dashboard widget and opens its overlay. |
+| <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> | Toggles the autoresearch dashboard widget and opens its overlay. |
 
 In a Git repository, `/autoresearch` creates and checks out an `autoresearch/<goal>-<date>` branch (unless you are already on an `autoresearch/*` branch). It refuses a dirty worktree or a pure Jujutsu workspace without `.git/`. On an `autoresearch/*` branch, kept runs auto-commit, and discarded or crashed runs reset the worktree to `HEAD`.
 
 Sending any prompt pauses the loop for that turn without turning autoresearch off; the next logged experiment resumes it. To stop permanently, run `/autoresearch off`.
 
-> **Warning:** `/autoresearch` has no built-in token, cost, or wall-clock budget, and its per-segment iteration cap defaults to unlimited. On an `autoresearch/*` branch, discarded runs revert tracked changes and untracked non-ignored files (`git reset --hard` and `git clean`).
+> [!WARNING]
+> `/autoresearch` has no built-in token, cost, or wall-clock budget, and its per-segment iteration cap defaults to unlimited. On an `autoresearch/*` branch, discarded runs revert tracked changes and untracked non-ignored files (`git reset --hard` and `git clean`).
 
 ## What autonomy loops do not change
 
@@ -161,7 +174,7 @@ Sending any prompt pauses the loop for that turn without turning autoresearch of
 
 | Symptom | Fix |
 | --- | --- |
-| Goal shows **paused** after `Escape` or reopening omp | Review partial changes, then run `/goal resume`. |
+| Goal shows **paused** after <kbd>Escape</kbd> or reopening omp | Review partial changes, then run `/goal resume`. |
 | Goal shows **budget-limited** | Run `/goal show`, then raise the total cap with `/goal budget <N>` or run `/goal budget off`. |
 | Active goal stopped auto-continuing | Clear any unsent draft or image in the composer, or send a normal message to resume. |
 | Loop is still repeating but its status badge disappeared | Plan, Prewalk, Goal, and Vibe take display priority in the mode segment. Type `/loop` in autocomplete to inspect its state, or run `/loop` to stop it. |
@@ -171,7 +184,7 @@ Sending any prompt pauses the loop for that turn without turning autoresearch of
 
 ## Related
 
-- [Plan mode](https://omp.sh/docs/plan): review and approve an approach before autonomous implementation.
-- [Using omp](https://omp.sh/docs/using): steering, queueing, and interrupting active turns.
-- [Vibe mode](https://omp.sh/docs/vibe): direct a team of parallel persistent worker sessions.
-- [Tool approvals](https://omp.sh/docs/approvals): control what omp can run on its own while looping.
+- [Plan mode](https://omp.sh/docs/plan): Review and approve an approach before autonomous implementation.
+- [Using omp](https://omp.sh/docs/using): Steering, queueing, and interrupting active turns.
+- [Vibe mode](https://omp.sh/docs/vibe): Direct a team of parallel persistent worker sessions.
+- [Tool approvals](https://omp.sh/docs/approvals): Control what omp can run on its own while looping.

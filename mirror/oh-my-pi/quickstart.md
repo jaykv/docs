@@ -14,7 +14,7 @@ curl -fsSL https://omp.sh/install | sh
 
 On Windows (PowerShell):
 
-```powershell
+```sh
 irm https://omp.sh/install.ps1 | iex
 ```
 
@@ -50,14 +50,32 @@ omp
 
 Your first interactive launch opens the six-step setup wizard:
 
-1. **Sign in to your providers:** Select a subscription or OAuth provider and press `Enter`, complete the browser login, and return to the terminal. You should see **Signed in to `<provider>`** below the list. You can connect more than one provider; press `Esc` when finished (or immediately if you exported an API key).
-2. **Choose your default model:** Signing in discovers the provider's models and automatically selects a default model when none is set. Press `Enter` to confirm the highlighted choice, or type to search and pick another model for new sessions.
-3. **Choose glyph mode:** Pick **Nerd Font**, **Unicode**, or **ASCII** based on which preview row renders cleanly.
-4. **Choose composer shape:** Pick your prompt and status-line layout.
-5. **Pick a theme:** Move through the list to preview themes live, then press `Enter` to save.
-6. **Keep omp up to date:** Choose **Update automatically** (background updates applied on your next launch) or **Notify me** (startup notice only).
+**1. Sign in to your providers**
 
-**Note:** If you previously ran omp with another agent's home-directory configuration enabled (such as `~/.claude`, `~/.codex`, or `~/.config/opencode`), omp shows a one-time prompt offering to **Keep, symlinked**, **Keep, copied**, or **Don't keep** those files in `~/.omp/agent`, since omp now reads only project-level files from other agents.
+Select a subscription or OAuth provider and press <kbd>Enter</kbd>, complete the browser login, and return to the terminal. You should see **Signed in to `<provider>`** below the list. You can connect more than one provider; press <kbd>Esc</kbd> when finished (or immediately if you exported an API key).
+
+**2. Choose your default model**
+
+Signing in discovers the provider's models and automatically selects a default model when none is set. Press <kbd>Enter</kbd> to confirm the highlighted choice, or type to search and pick another model for new sessions.
+
+**3. Choose glyph mode**
+
+Pick **Nerd Font**, **Unicode**, or **ASCII** based on which preview row renders cleanly.
+
+**4. Choose composer shape**
+
+Pick your prompt and status-line layout.
+
+**5. Pick a theme**
+
+Move through the list to preview themes live, then press <kbd>Enter</kbd> to save.
+
+**6. Keep omp up to date**
+
+Choose **Update automatically** (background updates applied on your next launch) or **Notify me** (startup notice only).
+
+> [!NOTE]
+> If you previously ran omp with another agent's home-directory configuration enabled (such as `~/.claude`, `~/.codex`, or `~/.config/opencode`), omp shows a one-time prompt offering to **Keep, symlinked**, **Keep, copied**, or **Don't keep** those files in `~/.omp/agent`, since omp now reads only project-level files from other agents.
 
 After the wizard finishes, the composer prompt opens in your project directory with your active model and git branch in the status line. Later launches go straight to the prompt. Use `/login` to add providers, `/model` to change your default model, or `/setup` to re-run the wizard.
 
@@ -69,12 +87,12 @@ Type a concrete request with a clear way to verify the result:
 Inspect this project for one small bug or inconsistency that can be verified locally. Explain what you found, make the smallest safe fix, and run the most relevant check.
 ```
 
-Press `Enter`. As omp works, you see:
+Press <kbd>Enter</kbd>. As omp works, you see:
 
-- **Tool cards** for file reads, searches, edits, and shell commands. Press `Ctrl+O` to expand or collapse full tool output and diffs, or `Ctrl+Shift+O` to cycle tool display between detailed, concise (one row per call), and hidden.
+- **Tool cards** for file reads, searches, edits, and shell commands. Press <kbd>Ctrl</kbd>+<kbd>O</kbd> to expand or collapse full tool output and diffs, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> to cycle tool display between detailed, concise (one row per call), and hidden.
 - **Streamed reasoning and final summary** explaining what changed and what the check reported.
 
-If omp starts heading in the wrong direction mid-turn, press `Esc` to stop the turn and send a correction, or type a message and press `Enter` to steer it.
+If omp starts heading in the wrong direction mid-turn, press <kbd>Esc</kbd> to stop the turn and send a correction, or type a message and press <kbd>Enter</kbd> to steer it.
 
 ## 5. Review the change
 
@@ -91,7 +109,7 @@ When the change looks right, ask omp to verify once more or run `/commit` to com
 
 ## 6. Exit and resume later
 
-Press `Ctrl+D` or enter `/exit` (or type `exit`, `quit`, or `q` in an empty session) to leave. omp saves every session locally automatically.
+Press <kbd>Ctrl</kbd>+<kbd>D</kbd> or enter `/exit` (or type `exit`, `quit`, or `q` in an empty session) to leave. omp saves every session locally automatically.
 
 To pick up the most recent session in the same project directory:
 
@@ -99,7 +117,7 @@ To pick up the most recent session in the same project directory:
 omp --continue
 ```
 
-The transcript and model reopen right where you left off. To choose from recent sessions instead — including sessions across all projects by pressing `Tab` in the picker — run:
+The transcript and model reopen right where you left off. To choose from recent sessions instead — including sessions across all projects by pressing <kbd>Tab</kbd> in the picker — run:
 
 ```sh
 omp --resume
@@ -109,13 +127,13 @@ omp --resume
 
 | Symptom | Fix |
 |---|---|
-| No models appear in **Choose your default model** | Press `Esc` to finish setup, then run `/login` to sign in or export a provider API key and restart `omp` |
+| No models appear in **Choose your default model** | Press <kbd>Esc</kbd> to finish setup, then run `/login` to sign in or export a provider API key and restart `omp` |
 | Icons look like boxes or question marks | Run `/setup` and switch **Choose glyph mode** to **Unicode** or **ASCII** |
-| `Shift+Enter` sends the message instead of adding a newline | Use `Ctrl+J` or `Alt+Enter` in terminals that do not distinguish `Shift+Enter` |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> sends the message instead of adding a newline | Use <kbd>Ctrl</kbd>+<kbd>J</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd> in terminals that do not distinguish <kbd>Shift</kbd>+<kbd>Enter</kbd> |
 
 ## Related
 
-- [Using omp](https://omp.sh/docs/using): master the composer, steering, follow-up queues, and shell shortcuts.
-- [How omp works](https://omp.sh/docs/how-it-works): understand sessions, tools, approvals, compaction, and subagents.
-- [Providers](https://omp.sh/docs/providers): connect additional OAuth accounts, API keys, and local endpoints.
-- [Best practices](https://omp.sh/docs/best-practices): prompt clearly, plan before big changes, and keep sessions lean.
+- [Using omp](https://omp.sh/docs/using): Master the composer, steering, follow-up queues, and shell shortcuts.
+- [How omp works](https://omp.sh/docs/how-it-works): Understand sessions, tools, approvals, compaction, and subagents.
+- [Providers](https://omp.sh/docs/providers): Connect additional OAuth accounts, API keys, and local endpoints.
+- [Best practices](https://omp.sh/docs/best-practices): Prompt clearly, plan before big changes, and keep sessions lean.

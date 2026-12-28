@@ -77,8 +77,8 @@ See [Sessions](https://omp.sh/docs/sessions) for what each of these does to your
 | `--slow <name>` | Model for the `slow` role (thorough reasoning). |
 | `--plan <name>` | Model for the `plan` role. |
 | `--preset <name>` | Start on a saved model preset: its role models and default thinking level. |
-| `--models <a,b,c>` | Limit `Ctrl+P` model cycling to these patterns. |
-| `--thinking <level>` | Thinking level: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, or `auto`. |
+| `--models <a,b,c>` | Limit <kbd>Ctrl</kbd>+<kbd>P</kbd> model cycling to these patterns. |
+| `--thinking <level>` | Thinking level: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `persistent`, or `auto`. |
 | `--service-tier <tier>` | OpenAI service tier: `none`, `auto`, `default`, `flex`, `scale`, `priority`, or `ultrafast`. |
 | `--hide-thinking` | Hide thinking blocks in the transcript. The model still thinks. |
 | `--api-key <key>` | API key for this run. By default omp uses stored sign-ins and environment variables. |
@@ -167,7 +167,8 @@ See [Headless & CI](https://omp.sh/docs/headless), [RPC](https://omp.sh/docs/rpc
 
 ## Subcommands
 
-Aliases appear once, next to the command they belong to.
+> [!NOTE]
+> Aliases appear once, next to the command they belong to.
 
 ### Sessions and storage
 
@@ -179,9 +180,9 @@ Aliases appear once, next to the command they belong to.
 | `omp session unpack <archive.tar> --cwd <dir>` | Unpack a packed session into a project directory on this machine. |
 | `omp session moved <session> --to <label>` | Mark the local copy as moved, so resuming it later creates a fork. |
 | `omp session lease [--json] -- <id>...` | Report which sessions a running omp currently owns. |
-| `omp mv <source> <destination>` | Move a project folder together with its sessions, prompt history, and recaps. Close its sessions first. |
+| `omp mv <source> <destination>` | Move a folder and its saved sessions, prompt history, and recaps. A daemon with session-lease support pauses live writers and resumes them at the new paths. Otherwise the move is uncoordinated. |
 | `omp gc [flags]` | Clean up storage. Shows what it would do unless you add `--apply`. Scope it with `--blobs`, `--archive`, `--wal`, `--stale`, `--compress`, or `--strip`. |
-| `omp play [file] [-s <speed>] [-i <seconds>]` | Replay a `/record` recording in the terminal. Space pauses, `q` quits. |
+| `omp play [file] [-s <speed>] [-i <seconds>]` | Replay a `/record` recording in the terminal. <kbd>Space</kbd> pauses, <kbd>q</kbd> quits. |
 | `omp clip [file] [-t <title>] [-d <description>]` | Upload a `/record` recording to live.omp.sh as a public clip and print its URL. |
 
 See [Sessions](https://omp.sh/docs/sessions).
@@ -334,7 +335,7 @@ eval "$(omp completions bash)"
 omp completions fish > ~/.config/fish/completions/omp.fish
 ```
 
-Restart the shell, type `omp ` and press Tab.
+Restart the shell, type `omp ` and press <kbd>Tab</kbd>.
 
 ## Examples
 
@@ -361,7 +362,7 @@ omp --tools read,grep,glob --approval-mode write "Audit the migration"
 
 ## Related
 
-- [Slash commands](https://omp.sh/docs/slash): the commands you run inside a session
-- [Environment variables](https://omp.sh/docs/env): variables that set the same things as some flags
-- [Headless & CI](https://omp.sh/docs/headless): print mode, JSON output, and exit codes in depth
-- [Settings](https://omp.sh/docs/settings): make a flag's behavior permanent
+- [Slash commands](https://omp.sh/docs/slash): The commands you run inside a session
+- [Environment variables](https://omp.sh/docs/env): Variables that set the same things as some flags
+- [Headless & CI](https://omp.sh/docs/headless): Print mode, JSON output, and exit codes in depth
+- [Settings](https://omp.sh/docs/settings): Make a flag's behavior permanent

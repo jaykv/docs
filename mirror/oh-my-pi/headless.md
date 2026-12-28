@@ -107,11 +107,12 @@ The stream looks like this. Messages are trimmed to their main fields here, and 
 | `message_start`, `message_end` | A complete user, assistant, or tool-result message. `message_end` on an assistant message carries `usage` and `stopReason`. |
 | `message_update` | A streaming delta only: `text_delta`, `thinking_delta`, or a `toolcall_start` / `toolcall_delta` / `toolcall_end` step. The full message arrives in `message_end`. |
 | `tool_execution_start`, `tool_execution_update`, `tool_execution_end` | A tool call started, reported progress, or finished. The end event has the `result` and `isError`. |
-| `auto_retry_start`, `auto_retry_end` | omp is retrying a failed provider request. |
+| `auto_retry_start`, `auto_retry_end` | omp is retrying a failed provider request. An assistant `message_end` with `stopReason: "error"` and no tool call right before `auto_retry_start` was discarded: drop the deltas you streamed from it. |
 | `auto_compaction_start`, `auto_compaction_end` | omp is shrinking the context to keep going. |
 | `notice` | An informational, warning, or error message with `level` and `message`. |
 
-New event types appear over time. Ignore the ones you do not handle.
+> [!NOTE]
+> New event types appear over time. Ignore the ones you do not handle.
 
 Two `jq` recipes cover most scripts:
 
@@ -166,7 +167,8 @@ omp -p --config ci.yml "Update the changelog for the commits since the last tag"
 
 See [Tool approvals](https://omp.sh/docs/approvals) for the modes and per-tool policies.
 
-> **Warning:** Approval modes decide which tool calls run. They are not a sandbox. A job that may run shell commands can do whatever the job's user account can do, so run untrusted prompts in a container or a throwaway runner.
+> [!WARNING]
+> Approval modes decide which tool calls run. They are not a sandbox. A job that may run shell commands can do whatever the job's user account can do, so run untrusted prompts in a container or a throwaway runner.
 
 ## Limit time and cost
 
@@ -194,7 +196,8 @@ omp -p -c "Now fix it and run that test"
 | `--no-session` | Do not save this run. |
 | `--session-dir <dir>` | Store and look up sessions in this directory instead of the default. |
 
-In CI, use `--no-session` unless a later step needs the conversation. See [Sessions](https://omp.sh/docs/sessions) for everything else you can do with a saved session.
+> [!TIP]
+> In CI, use `--no-session` unless a later step needs the conversation. See [Sessions](https://omp.sh/docs/sessions) for everything else you can do with a saved session.
 
 ## Pin the model and settings
 
@@ -231,7 +234,8 @@ omp auth export > credentials.json
 printf '%s' "$OMP_CREDENTIALS" | omp auth import -
 ```
 
-> **Warning:** The export contains every credential omp has stored. Keep it in your secret manager, never in the repository, and give the job only the provider it needs when you can use an API key instead.
+> [!WARNING]
+> The export contains every credential omp has stored. Keep it in your secret manager, never in the repository, and give the job only the provider it needs when you can use an API key instead.
 
 See [Credentials & secrets](https://omp.sh/docs/secrets) for how omp stores and resolves credentials.
 
@@ -320,7 +324,7 @@ To let omp change code in CI, drop `--no-tools --tools ...`, give the job `conte
 
 ## Related
 
-- [CLI reference](https://omp.sh/docs/cli): every launch flag and subcommand
-- [Tool approvals](https://omp.sh/docs/approvals): approval modes and per-tool policies
-- [RPC](https://omp.sh/docs/rpc): a long-lived session you drive with JSON lines
-- [Session format](https://omp.sh/docs/session-format): the fields in the session header and saved messages
+- [CLI reference](https://omp.sh/docs/cli): Every launch flag and subcommand
+- [Tool approvals](https://omp.sh/docs/approvals): Approval modes and per-tool policies
+- [RPC](https://omp.sh/docs/rpc): A long-lived session you drive with JSON lines
+- [Session format](https://omp.sh/docs/session-format): The fields in the session header and saved messages

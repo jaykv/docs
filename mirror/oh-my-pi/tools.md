@@ -25,7 +25,8 @@ It lists the tools omp can use right now. The list depends on your settings, the
 | Run with built-in tools only | Add `--no-tools`. Only the tools named in `--tools` load: no MCP servers, language servers, extensions, custom tools, or memory. |
 | Keep a tool but be asked first | Set `tools.approval.<tool>` to `prompt`, or `deny` to block it. See [Tool approvals](https://omp.sh/docs/approvals). |
 
-Turning a tool on does not skip approvals. Whether omp asks before using a tool is a separate setting, `tools.approvalMode`.
+> [!NOTE]
+> Turning a tool on does not skip approvals. Whether omp asks before using a tool is a separate setting, `tools.approvalMode`.
 
 ## Files and search
 
@@ -113,7 +114,8 @@ See [Context & compaction](https://omp.sh/docs/context).
 
 ## Memory and learning
 
-Memory is off until you pick a backend with `memory.backend`.
+> [!NOTE]
+> Memory is off until you pick a backend with `memory.backend`.
 
 | Tool | What it lets omp do | Available when |
 |---|---|---|
@@ -169,7 +171,7 @@ Set `tools.commands` to `false` to load every enabled tool directly.
 
 ## Related
 
-- [Tool approvals](https://omp.sh/docs/approvals): choose what runs on its own and what asks first
-- [Settings](https://omp.sh/docs/settings): where the keys on this page live
-- [Ways to extend omp](https://omp.sh/docs/extend): add tools of your own
-- [How omp works](https://omp.sh/docs/how-it-works): how tools fit into a turn
+- [Tool approvals](https://omp.sh/docs/approvals): Choose what runs on its own and what asks first
+- [Settings](https://omp.sh/docs/settings): Where the keys on this page live
+- [Ways to extend omp](https://omp.sh/docs/extend): Add tools of your own
+- [How omp works](https://omp.sh/docs/how-it-works): How tools fit into a turn

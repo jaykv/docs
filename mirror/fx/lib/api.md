@@ -6,135 +6,120 @@ markdown_url: https://fx.sh/docs/lib/api.md
 latest_stable: v0.0.21
 ---
 
-<span id="libfx-api-reference" />
-
 # API reference
 
-JavaScript API reference for `libfx@0.0.21`. Most interfaces below are exported as TypeScript types with an `Fx` prefix, such as `FxAgentOptions` for [AgentOptions](#agentoptions). A few have other names: [TerminalRuntime](#terminalruntime) is `FxTerminal`, [CustomProvider](#customprovider) is `FxCustomProviderDefinition`, and `Durability`, `Persistence`, and the types from `libfx/mcp`, `libfx/skills`, and the durability modules have no prefix. The declarations that ship in the package are the exact contract. Start with [Quick start](https://fx.sh/docs/lib/quick-start.md), or see [WebAssembly](https://fx.sh/docs/lib/webassembly.md) for browser setup.
+JavaScript API reference for `libfx@0.0.21`. Requires Node.js `^20.19.0 || >=22.12.0`, and browsers or WebAssembly runtimes require JSPI. The API revision constants (distinct from the npm package version) are `libfxApiVersion = 3` for the agent API and `fxSdkApiVersion = 2` for the engine and WebAssembly SDK.
 
-## API index
+Start with the [getting started guide](https://fx.sh/docs/lib/quick-start.md) or the [WebAssembly guide](https://fx.sh/docs/lib/webassembly.md). The shipped `.d.ts` and `.d.cts` files are the exact contract.
 
-**[Agent](#agent)**
+## Subpath exports
 
-| Function or method | Description | Returns |
+| Subpath | Target | Exports and notes |
 | --- | --- | --- |
-| [`createFxAgent(options?)`](#createfxagent) | Create the configuration sessions run under. | [`Agent`](#agent) |
-| [`agent.session(id?, options?)`](#agentsession) | Open a session, or start a new one. | [`Session`](#session) |
-| [`agent.newSessionId()`](#agentnewsessionid) | Create an id for a new session. | `Promise<string>` |
-| [`agent.prompt(input, options?)`](#agentprompt) | Prompt a session the agent opens for itself. | [`Turn`](#turn) |
-| [`agent.checkpoint()`](#agentcheckpoint) | Read that session's history. | `Promise<Uint8Array>` |
-| [`agent.wakeHandler()`](#agentwakehandler) | Get the route handler for queue deliveries. | `(request) => Promise<Response>` |
-| [`wakeHandler()`](#wakehandler) | Get one route handler for every agent in the process. | `(request) => Promise<Response>` |
-| [`agent.handOff(options?)`](#agenthandoff) | Stop this process's turns at their next safe point, so another process continues them. | `Promise<void>` |
-| [`agent.close()`](#agentclose) | Finish this process's turns and let their sessions go. | `Promise<void>` |
+| `libfx` | Node (`node.js`/`node.cjs`) or browser (`browser.js`) | Auto-selected; supports CJS `require('libfx')`. |
+| `libfx/node` | Node (`node.js`/`node.cjs`) | 15 values (native addon when available); `require('libfx/node')` supported. Adds `getBackendInfo`, `wakeHandler`, `FxNodeBackendOptions`, `FxNodeWasmSource`, `FxBackend*`, `handOffOnSigterm`. |
+| `libfx/browser` | Browser/default (`browser.js`) | Lazy barrel; Wasm only. 13 values (no `getBackendInfo` or top-level `wakeHandler`). Exports `FxBrowserBackendOptions`. |
+| `libfx/wasm` | Wasm (`fx-sdk.js`) | 10 values: `createFxEngine`, `createFxTerminal`, plus 8 shared helpers (`createMemoryPersistence`, `encodeXtermKeyEvent`, `FxFencedError`, `FxJournalVersionError`, `fxSdkApiVersion`, `listModels`, `supportsJspi`, `xtermAdapter`). `wasm` required; no `createFxAgent`, `memory`, `wakeHandler`, `getBackendInfo`, or `libfxApiVersion`. |
+| `libfx/durable-local` | Node (`durable/local.mjs`) | `local` (`Durability`, `LocalOptions`). |
+| `libfx/durable-vercel` | Node (`durable/vercel.mjs`) | `vercel` (`Durability`, `VercelOptions`). |
+| `libfx/durable-world` | Any (`durable/world.mjs`) | `world` (`Durability`, `World`, `WorldLease`, `WorldSource`, `WorldOptions`). |
+| `libfx/chatgpt` | Any (`chatgpt-sign-in.js`) | 6 async ChatGPT/Codex sign-in helpers (`Chatgpt*`). |
+| `libfx/grok` | Any (`grok-sign-in.js`) | 6 async Grok sign-in helpers (`Grok*`). |
+| `libfx/mcp` | Any (`mcp.js`) | `createMcpAdapter` (`McpClient`, `McpAdapterOptions`, `McpAdapter`). |
+| `libfx/skills` | Any (`skills.js`) | `createSkillsAdapter` (`SkillRecord`, `SkillResource`, `SkillsAdapter`). |
+| `libfx/skills/node` | Node/Bun (`skills-node.js`) | `loadSkillFile` (`LoadSkillFileOptions`, `LoadedSkill`) + `libfx/skills`. |
 
-**[Session](#session)**
+```ts
+import { createFxAgent, memory, type FxAgentOptions, type FxTurnResult } from 'libfx'
 
-| Function or method | Description | Returns |
-| --- | --- | --- |
-| [`session.prompt(input, options?)`](#sessionprompt) | Queue a prompt as the session's next turn. | [`Turn`](#turn) |
-| [`session.resume()`](#sessionresume) | Continue a turn a stopped process left open. | [`Turn`](#turn) |
-| [`session.stream(cursor?)`](#sessionstream) | Read the session's lines after a cursor. | `ReadableStream<Uint8Array>` |
-| [`session.steer(input, options?)`](#sessionsteer) | Add guidance to a running or waiting turn. | `Promise<{ messageId }>` |
-| [`session.cancel()`](#sessioncancel) | Cancel the running turn. | `Promise<void>` |
-| [`session.checkpoint()`](#sessioncheckpoint) | Read the session's history. | `Promise<Uint8Array>` |
-
-**[Durability](#durability)**
-
-| Function | Description | Returns |
-| --- | --- | --- |
-| [`memory(options?)`](#memory) | Keep sessions in this process. | `Durability` |
-| [`local(options?)`](#local) | Keep sessions in files on this machine. | `Durability` |
-| [`vercel(options?)`](#vercel) | Keep sessions in Vercel's World. | `Durability` |
-| [`world(source, options?)`](#world) | Keep sessions in a World you supply. | `Durability` |
-
-**[Engine](#engine)**
-
-| Function or method | Description | Returns |
-| --- | --- | --- |
-| [`createFxEngine(options)`](#createfxengine) | Create one in-memory conversation. | [`Promise<Engine>`](#engine) |
-| [`engine.prompt(input, options?)`](#engineprompt) | Start a turn. | [`EngineTurn`](#engineturn) |
-| [`engine.resume(options?)`](#engineresume) | Continue the turn a stopped process left open. | [`EngineTurn`](#engineturn) or `null` |
-| [`engine.followUp(input)`](#enginefollowup) | Queue text as its own turn. | `Promise<EngineTurn>` |
-| [`engine.checkpoint()`](#enginecheckpoint) | Export the conversation. | `Promise<Uint8Array>` |
-| [`engine.close()`](#engineclose) | Stop the engine. | `Promise<void>` |
-| [`turn.steer(input, id?)`](#turnsteer) | Add guidance to an engine turn. | `Promise<{ id }>` |
-| [`turn.withdraw(id)`](#turnwithdraw) | Take a steer back. | `Promise<string>` |
-| [`turn.yield()`](#turnyield) | Stop an engine turn at its next safe point, to resume later. | `Promise<void>` |
-| [`turn.cancel(options?)`](#turncancel) | Stop an engine turn. | `void` |
-
-**[Adapters and terminal](#terminalruntime)**
-
-| Function or method | Description | Returns |
-| --- | --- | --- |
-| [`createMcpAdapter(client, options?)`](#createmcpadapter) | Convert an MCP client's tools and context. | `Promise<McpAdapter>` |
-| [`createSkillsAdapter(records)`](#createskillsadapter) | Convert loaded skill records. | `SkillsAdapter` |
-| [`loadSkillFile(path, options?)`](#loadskillfile) | Read one skill file in Node or Bun. | `Promise<LoadedSkill>` |
-| [`createFxTerminal(options)`](#createfxterminal) | Start the interactive terminal. | [`Promise<TerminalRuntime>`](#terminalruntime) |
-
-**[Helpers](#helpers)**
-
-| Function | Description | Returns |
-| --- | --- | --- |
-| [`listModels(options)`](#listmodels) | List AI Gateway's chat model ids. | `Promise<string[]>` |
-| [`getBackendInfo(options?)`](#getbackendinfo) | Check backend availability in Node. | [`Promise<BackendInfo>`](#backendinfo) |
-| [`supportsJspi()`](#supportsjspi) | Check WebAssembly JSPI support. | `boolean` |
-| [`xtermAdapter(term)`](#xtermadapter) | Connect an xterm.js instance. | [`TerminalAdapter`](#terminaladapter) |
-| [`encodeXtermKeyEvent(event)`](#encodextermkeyevent) | Encode special terminal keys. | `string \| null` |
-
-See [Instrumentation](#instrumentation) for `observe`, `FxHookEvent`, and host-owned tracing.
-
-## Imports
-
-```js
-import {
-  createFxAgent,
-  createFxEngine,
-  createFxTerminal,
-  memory,
-  wakeHandler,
-  listModels,
-  createMemoryPersistence,
-  FxFencedError,
-  FxJournalVersionError,
-  supportsJspi,
-  xtermAdapter,
-  encodeXtermKeyEvent,
-} from 'libfx'
-
-import { getBackendInfo } from 'libfx/node'
-import { local } from 'libfx/durable-local'
-import { vercel } from 'libfx/durable-vercel'
-import { world } from 'libfx/durable-world'
-import { startSignIn, finishSignIn } from 'libfx/chatgpt'
-import { startDeviceSignIn, completeDeviceSignIn } from 'libfx/grok'
-import { createMcpAdapter } from 'libfx/mcp'
-import { createSkillsAdapter } from 'libfx/skills'
-import { loadSkillFile } from 'libfx/skills/node'
+const options: FxAgentOptions = { model: 'anthropic/claude-haiku-5.5', durability: memory() }
+const agent = createFxAgent(options)
+const turn = agent.session().prompt('Explain how a database index speeds up a query.')
+for await (const e of turn) if (e.type === 'text_delta') process.stdout.write(e.delta)
+const { stopReason, usage }: FxTurnResult = await turn.result
 ```
 
-`libfx` selects the Node or browser entry point for your environment. `libfx/node` uses the native addon when it's available; `libfx/browser` always uses WebAssembly. `libfx/wasm` exposes the WebAssembly layer directly: it exports `createFxEngine()` and `createFxTerminal()`, each of which needs an explicit `wasm` asset, but not `createFxAgent()` or `memory()`. `getBackendInfo()` and `wakeHandler()` are Node-only. CommonJS applications can use `require('libfx')` or `require('libfx/node')`.
+Most core types start with `Fx`. The table below lists the unprefixed names and headings whose exported TypeScript names differ.
 
-The main entry points also export `fxSdkApiVersion`, currently `2`, and the Node and browser entry points `libfxApiVersion`, currently `3`. They identify API revisions, not the npm package version.
+| Group | Names |
+| --- | --- |
+| Main entries | `Durability`, `MemoryOptions` (absent from `libfx/wasm`), `JournalRecord`, `JsonObject`, `JsonValue`, `MemoryPersistence`, `Persistence`, `PersistenceLoadResult` |
+| Subpaths | `Chatgpt*`, `Grok*`, `Mcp*`, `Skill*`, `LoadSkillFileOptions`, `LoadedSkill`, `LocalOptions`, `VercelOptions`, `World*` |
+| Renamed headings | [TerminalRuntime](#terminalruntime) exports `FxTerminal`, [CustomProvider](#customprovider) exports `FxCustomProviderDefinition`, and `WorkspaceAdapter` exports `FxWorkspace`. `FxJournalMark` is internal to `sdk/types/libfx.d.cts` and is not exported. |
 
-Shared notation below:
+## Shared types
 
 ```ts
 type MaybePromise<T> = T | Promise<T>
-type Bytes = ArrayBuffer | ArrayBufferView
-type Fetch = (input: string, init: RequestInit) => Promise<Response>
-type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }
+type JsonValue = string | number | boolean | null | readonly JsonValue[] | JsonObject
+type JsonObject = { readonly [key: string]: JsonValue | undefined } // undefined keys dropped on serialize
+type FxJsonSchema = { readonly [key: string]: any }
+type FxBytes = ArrayBuffer | ArrayBufferView
+type FxFetch = (input: string, init: RequestInit) => Promise<Response>
+type FxWasmModule = WebAssembly.Module // `never` if TS lib omits WebAssembly.Module
+type FxWasmSource = string | Response | FxBytes | FxWasmModule | Promise<Response | FxBytes | FxWasmModule>
+type FxNodeWasmSource = string | URL | Response | FxBytes | FxWasmModule | Promise<string | Response | FxBytes | FxWasmModule>
+interface FxModelCatalogEntry { id: string; [key: string]: unknown }
+interface FxErrorSummary { name: string; message: string; code?: string | number }
 ```
+
+`libfx/browser` and `libfx/wasm` export `FxWasmSource`. `libfx` and `libfx/node` export `FxNodeWasmSource`, which adds `URL` and `Promise<string>` for HTTP and HTTPS URLs, and do not export `FxWasmSource`.
+
+## API index
+
+| Symbol | Summary | Returns |
+| --- | --- | --- |
+| [`createFxAgent(options?)`](#createfxagent) | Create agent (no I/O). | [`Agent`](#agent) |
+| [`agent.session(id?, options?)`](#agentsession) | Open/start session. | [`Session`](#session) |
+| [`agent.newSessionId()`](#agentnewsessionid) | Create valid session id. | `Promise<string>` |
+| [`agent.prompt(input, options?)`](#agentprompt) | Prompt default session. | [`Turn`](#turn) (`FxTurn`) |
+| [`agent.checkpoint()`](#agentcheckpoint) | Default session history. | `Promise<Uint8Array>` |
+| [`agent.wakeHandler()`](#agentwakehandler) | Queue-delivery handler. | `(req) => Promise<Response>` |
+| [`wakeHandler()`](#wakehandler) | All-agent handler (Node). | `(req) => Promise<Response>` |
+| [`agent.handOff(options?)`](#agenthandoff) | Yield active turns. | `Promise<void>` |
+| [`agent.close()`](#agentclose) | Drain and release sessions. | `Promise<void>` |
+| [`session.prompt(input, options?)`](#sessionprompt) | Queue next turn. | [`Turn`](#turn) (`FxTurn`) |
+| [`session.resume()`](#sessionresume) | Continue open turn. | [`FxResumeTurn`](#turn) |
+| [`session.stream(cursor?)`](#sessionstream) | NDJSON lines after `cursor`. | `ReadableStream<Uint8Array>` |
+| [`session.steer(input, options?)`](#sessionsteer) | Steer running/waiting turn. | `Promise<FxSteered>` |
+| [`session.cancel()`](#sessioncancel) | Cancel running turn. | `Promise<void>` |
+| [`session.checkpoint()`](#sessioncheckpoint) | Session history bytes. | `Promise<Uint8Array>` |
+| [`memory(options?)`](#memory) | In-process durability. | `Durability` |
+| [`local(options?)`](#local) | Local file durability. | `Durability` |
+| [`vercel(options?)`](#vercel) | Vercel World durability. | `Durability` |
+| [`world(source, options?)`](#world) | Custom `World` durability. | `Durability` |
+| [`createFxEngine(options)`](#createfxengine) | In-memory session. | [`Promise<Engine>`](#engine) |
+| [`engine.prompt(input, options?)`](#engineprompt) | Start turn. | [`FxEngineTurn`](#engineturn) |
+| [`engine.resume(options?)`](#engineresume) | Resume open turn/follow-up. | `FxEngineTurn \| null` |
+| [`engine.followUp(input)`](#enginefollowup) | Queue text turn. | `FxFollowUp` |
+| [`engine.checkpoint()`](#enginecheckpoint) | Export bytes (`<= 4 MiB`). | `Promise<Uint8Array>` |
+| [`engine.close()`](#engineclose) | Cancel and stop engine. | `Promise<void>` |
+| [`turn.steer(input, id?)`](#turnsteer) | Steer engine turn. | `FxSteer` |
+| [`turn.withdraw(id)`](#turnwithdraw) | Withdraw queued steer. | `Promise<'withdrawn' \| 'already_placed'>` |
+| [`turn.yield()`](#turnyield) | Yield at safe point. | `Promise<void>` |
+| [`turn.cancel(options?)`](#turncancel) | Cancel or hand off turn. | `void` |
+| [`createMcpAdapter(client, options?)`](#createmcpadapter) | Adapt MCP SDK v1 client. | `Promise<McpAdapter>` |
+| [`createSkillsAdapter(records)`](#createskillsadapter) | Combine skill records. | `SkillsAdapter` |
+| [`loadSkillFile(path, options?)`](#loadskillfile) | Read `SKILL.md` (Node/Bun). | `Promise<LoadedSkill>` |
+| [`createFxTerminal(options)`](#createfxterminal) | Interactive terminal. | `Promise<FxTerminal>` |
+| [`createMemoryPersistence()`](#persistence) | In-memory `Persistence`. | `MemoryPersistence` |
+| [`listModels(options)`](#listmodels) | Gateway chat model ids. | `Promise<string[]>` |
+| [`getBackendInfo(options?)`](#getbackendinfo) | Probe backends (Node). | `Promise<FxBackendInfo>` |
+| [`supportsJspi()`](#supportsjspi) | Check JSPI support. | `boolean` |
+| [`xtermAdapter(term)`](#xtermadapter) | Wrap xterm.js. | `FxTerminalAdapter` |
+| [`encodeXtermKeyEvent(event)`](#encodextermkeyevent) | Encode terminal keys. | `string \| null` |
+
+Also see [Sign-in functions](#sign-in-functions) (`libfx/chatgpt`, `libfx/grok`) and [Instrumentation](#instrumentation) (`observe`, `FxHookEvent`).
 
 ## Agent
 
 ```ts
-interface Agent {
+interface FxAgent {
   readonly name: string
-  session(id?: string, options?: SessionOptions): Session
+  session(id?: string, options?: FxSessionOptions): FxSession
   newSessionId(): Promise<string>
   readonly sessionId: string | null
-  prompt(input: SessionPromptInput, options?: PromptOptions): Turn
+  prompt(input: FxSessionPromptInput, options?: FxPromptOptions): FxTurn
   checkpoint(): Promise<Uint8Array>
   wakeHandler(): (request: Request) => Promise<Response>
   handOff(options?: { within?: number }): Promise<void>
@@ -142,1027 +127,784 @@ interface Agent {
 }
 ```
 
-An agent holds configuration, and its conversations live in its sessions. Create each agent once per process, with the same options on every server. `agent.name` is the agent's [name](#agentoptions), `'default'` unless you gave one.
+Create each agent once per process with identical options across servers. `agent.name` defaults to `'default'`.
 
-### createFxAgent
+### `createFxAgent`
 
-```ts
-createFxAgent(options?: AgentOptions): Agent
-```
+`createFxAgent(options?: FxNodeAgentOptions | FxBrowserAgentOptions): FxAgent`
 
-Returns at once, without network, file, or process access. The engine loads, and the durability starts, when a session runs its first turn. It throws a `TypeError` when:
+Returns synchronously with no I/O; the engine and durability layer initialize on first use. Throws `TypeError` synchronously in these cases:
 
-- `options` isn't an object, or `durability` didn't come from `memory()`, `local()`, `vercel()`, or `world()`.
-- `name` isn't 1 to 64 letters, digits, `.`, `_`, or `-`, starting with a letter or digit.
-- A tool doesn't set `idempotent` to `true` or `false`. The error names the tool.
-- `checkpoint` isn't bytes.
-- `options` includes `persistence`, `checkpointAfterBytes`, or `sessionId`, which only [`createFxEngine()`](#createfxengine) takes, or `env`, which neither factory takes. libfx's internal `inputsDurable` and `toolContext` keys throw too.
+- `options` is not an object, or `durability` did not come from `memory()`, `local()`, `vercel()`, or `world()`.
+- `name` fails `/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/` (1 to 64 characters).
+- Any host tool omits boolean `idempotent` (the error names the tool), or `checkpoint` is not `FxBytes`.
+- Node `handOffOnSigterm` is not `boolean | { within?: number }` with `within` in `0..2147483647`.
+- `options` includes `persistence`, `checkpointAfterBytes`, `sessionId` (engine-only), `env` (rejected by both factories), or internal `inputsDurable` or `toolContext`.
 
-It throws an error with `code: 'FX_AGENT_NAME_IN_USE'` when an agent in this process already has the same `name` on the same store with different options. `onEvent` doesn't count as an option for this check. See [Several agents](https://fx.sh/docs/lib/durability.md#several-agents).
+Throws `FX_AGENT_NAME_IN_USE` when another agent in the same process uses the same `name` and store with different options (`onEvent` is ignored). Mixing omitted durability with an explicit matching factory, such as `local({ dir: FX_SESSIONS_DIR })`, defers `FX_AGENT_NAME_IN_USE` to an async rejection on first use. Read the [multi-agent setup guide](https://fx.sh/docs/lib/durability/reference.md#several-agents) when running more than one agent in a process.
 
-Any other invalid option, a missing backend, or a setting the model doesn't support ends the first turn with `stopReason: 'error'`, with the reason in `error`.
+Other invalid options (including passing both `observe` and `hooks`), missing backends, or unsupported model settings end the first turn with `stopReason: 'error'`.
 
-```js
-import { createFxAgent } from 'libfx'
-
-const agent = createFxAgent({ model: 'anthropic/claude-haiku-5.5' })
-
-const turn = agent.session().prompt('Explain how a database index speeds up a query.')
-for await (const event of turn) {
-  if (event.type === 'text_delta') process.stdout.write(event.delta)
-}
-const { stopReason, usage } = await turn.result
-```
-
-#### AgentOptions
+#### `AgentOptions`
 
 ```ts
-interface ModelOptions {
-  id: string
-  effort?: string
-  fast?: boolean
-  ultrafast?: boolean
-}
-
-interface AgentOptions {
-  name?: string
-  model?: string | ModelOptions
-  instructions?: string | string[]
-  tools?: Tool[] | { [name: string]: Tool }
-  durability?: Durability
-  checkpoint?: Bytes
-  apiKey?: string
-  provider?: 'gateway' | 'google' | 'codex' | 'grok' | CustomProvider
-  googlePlan?: boolean
-  credentials?: (request: { provider: string; sessionId?: string }) => MaybePromise<ProviderCredentials | { apiKey: string } | { accessToken: string }>
-  onCredentials?: (credentials: ProviderCredentials, info: { provider: string; sessionId?: string }) => MaybePromise<void>
-  refreshLock?: (info: { provider: string; sessionId?: string }, refresh: () => Promise<void>) => Promise<unknown>
-  fetch?: Fetch
-  modelCatalog?: ModelCatalogEntry[] | { data: ModelCatalogEntry[] }
-  resizeImage?: (image: { bytes: Uint8Array; mimeType: string }) => MaybePromise<{ bytes: Bytes; mimeType: string }>
-  gatewayChatUrl?: string
-  onEvent?: (event: DiagnosticEvent) => void
-  observe?: FxObserve
-  hooks?: FxObserve // deprecated: use observe
-  // Node.js
-  backend?: 'auto' | 'native' | 'wasm'
-  nativeAddon?: string | URL | object | false
-  wasm?: WasmSource
-  handOffOnSigterm?: boolean | { within?: number }
-}
+type FxEffort = 'default' | 'low' | 'medium' | 'high' | 'xhigh' | (string & {})
+interface FxModelOptions { id: string; effort?: FxEffort; fast?: boolean; ultrafast?: boolean }
+type FxModelChoice =
+  | { model: FxModelOptions; effort?: never; fast?: never; ultrafast?: never }
+  | { model?: string; /** @deprecated */ effort?: FxEffort; /** @deprecated */ fast?: boolean; /** @deprecated */ ultrafast?: boolean }
 ```
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `name` | The agent's name, 1 to 64 letters, digits, `.`, `_`, or `-`, starting with a letter or digit. A session's turns run only on agents with the name of the agent that created it. See [Several agents](https://fx.sh/docs/lib/durability.md#several-agents). | `'default'` |
-| `model` | Model id, or an object with `id`, `effort`, `fast`, and `ultrafast`. Spaces around an id are trimmed, and an id of only spaces names no model. See [Models](https://fx.sh/docs/lib/models.md). | On AI Gateway, fx's built-in model, `google/gemini-4-neon` |
-| `instructions` | The system context. An array joins its entries with blank lines. At most 64 KiB of UTF-8. | None |
-| `tools` | [Host tools](#hosttool) or [provider tools](#providertool), as an array or an object keyed by name. Each host tool sets `idempotent`. | None |
-| `durability` | Where sessions live: [`memory()`](#memory), [`local()`](#local), [`vercel()`](#vercel), or [`world()`](#world). | `vercel()` on Vercel, `local()` in Node, `memory()` in browsers |
-| `checkpoint` | Bytes from a checkpoint. Every new session starts from this history. | Empty history |
-| `apiKey` | AI Gateway credential. | In Node, `AI_GATEWAY_API_KEY`, then the durability's [`gatewayKey()`](#world), which is the deployment's OIDC token on `vercel()`, then `VERCEL_OIDC_TOKEN`. None in browsers. |
-| `provider` | `'google'`, `'codex'`, `'grok'`, or a [custom provider](#customprovider) instead of AI Gateway. | AI Gateway |
-| `googlePlan` | With `provider: 'google'`, use a [Google AI Ultra plan](https://fx.sh/docs/lib/providers.md#google-gemini) instead of a Gemini API key. The local app supplies only `{ accessToken }` through `credentials` and handles renewal. | `false` |
-| `credentials` | Returns the provider's credentials, called in whichever process runs the turn. Required for `'google'`, `'codex'`, and `'grok'`. | None |
-| `onCredentials` | Receives credentials libfx refreshed, so you can save them. ChatGPT and Grok plans only. | None |
-| `refreshLock` | Runs `refresh` while you hold a lock on the account. ChatGPT and Grok plans only. | None |
-| `fetch` | Replaces `globalThis.fetch` for model and catalog requests. Preserve the supplied `signal`, and keep each request's `redirect: 'manual'`: a request with a credential never follows a redirect. | `globalThis.fetch` |
-| `modelCatalog` | The Gateway catalog, so the agent makes no catalog request. | Fetched when needed |
-| `resizeImage` | Prepares prompt images before they're sent. Doesn't run on tool images or reference-only blocks. | Images sent unchanged |
-| `gatewayChatUrl` | See [Advanced testing](#advanced-testing). | The canonical Gateway URL |
-| `onEvent` | Receives [diagnostics](#diagnosticevent), separately from model output. | None |
-| `observe` | Receives [execution observations](#instrumentation) on native and WebAssembly backends. | Disabled |
-| `hooks` | Deprecated name of `observe`, with the same shape and behavior. Passing both throws a `TypeError`. | Disabled |
-| `backend` | Node only. `'native'` fails instead of falling back; `'wasm'` needs JSPI. | `'auto'` |
-| `nativeAddon` | Node only. A custom addon module, path, or URL; `false` disables native loading. | The addon package for this platform |
-| `wasm` | The WebAssembly asset to use instead of the packaged one. `createFxEngine()` from `libfx/wasm` requires it. | Packaged `fx-core.wasm` |
-| `handOffOnSigterm` | Node.js `createFxAgent()` only. On `SIGTERM`, hand off this agent's turns with [`agent.handOff()`](#agenthandoff) before the process exits. `true` bounds the wait at 250 ms, `{ within }` sets the bound in milliseconds from 0 to 2147483647, and `false` turns it off. | `true` |
+`FxAgentOptions` combines `FxSharedOptions<FxAgentEvent>`, `FxModelChoice`, and provider variants. `FxNodeAgentOptions` adds the Node-only options below.
 
-With `provider: 'google'`, `'codex'`, `'grok'`, or a custom provider, set a model from that provider on the agent or each session, because the built-in model is an AI Gateway id. An engine requires it at creation. See [Providers](https://fx.sh/docs/lib/providers.md).
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name?` | `string` | `'default'` | Agent identity. Turns run only on agents with a matching name. |
+| `model?` | `string \| FxModelOptions` | `google/gemini-4-neon` (Gateway) | Trims whitespace. Passing `''` throws `TypeError`, and `'   '` names no model. Setting `ultrafast: true` disables `fast`. See [Models](https://fx.sh/docs/lib/models.md). |
+| `instructions?` | `string \| readonly string[]` | None | System context. Arrays join with blank lines. Maximum `64 KiB` UTF-8. |
+| `tools?` | `FxAgentTools` | None | Array or keyed map of [host](#hosttool) and [provider](#providertool) tools. Host tools require `idempotent`. |
+| `durability?` | `Durability` | `vercel()` when `VERCEL` is set, `local({ dir })` in Node, `memory()` in browsers | See [`local()`](#local) for the default Node directory. |
+| `checkpoint?` | `FxBytes` | Empty | Initial history for new sessions. |
+| `apiKey?` | `string` | Node: `AI_GATEWAY_API_KEY`, `gatewayKey()`, `VERCEL_OIDC_TOKEN`; browser: None | AI Gateway credential. |
+| `provider?` | `'gateway' \| 'google' \| 'codex' \| 'grok' \| FxCustomProviderDefinition` | `'gateway'` | Non-Gateway providers require a provider model. See [Providers](https://fx.sh/docs/lib/providers.md). |
+| `googlePlan?` | `boolean` | `false` | With `provider: 'google'`, selects the [Google AI Ultra plan](https://fx.sh/docs/lib/providers.md#google-gemini). `credentials` must return only `{ accessToken }` (`apiKey` and `refreshToken` are forbidden). Your host owns OAuth and renewal; libfx never reads saved CLI logins or falls back to an API key. |
+| `credentials?` | `(req) => MaybePromise<FxProviderCredentials \| FxApiKeyCredentials \| FxGooglePlanCredentials>` | None | Receives `req: { provider: string; sessionId?: string }`. Required for `'google'`, `'codex'`, and `'grok'`. |
+| `onCredentials?` | `(creds, info) => MaybePromise<void>` | None | Saves refreshed credentials for `'codex'` and `'grok'`. |
+| `refreshLock?` | `(info, refresh) => Promise<unknown>` | None | Locks an account during refresh and calls `credentials()` again inside the lock for `'codex'` and `'grok'`. |
+| `fetch?` | `FxFetch` | `globalThis.fetch` | Custom HTTP fetch. Preserve `signal` and `redirect: 'manual'`. |
+| `modelCatalog?` | `readonly FxModelCatalogEntry[] \| { readonly data: readonly FxModelCatalogEntry[] }` | Fetched | Preloaded Gateway catalog. Skips `/coding-agent/v1/models`. |
+| `resizeImage?` | `(img: { bytes: Uint8Array; mimeType: string }) => MaybePromise<FxResizedImage>` | Unchanged | Runs on prompt images only, skipping tool images and `sourceRef`-only blocks. `FxResizedImage` is `{ bytes: FxBytes; mimeType: string }`. |
+| `gatewayChatUrl?` | `string` | Canonical Gateway URL | Test-only endpoint override. See [Advanced testing](#advanced-testing). |
+| `onEvent?` | `(event: FxAgentEvent) => void` | None | Runtime [diagnostics](#diagnosticevent), separate from turn output. |
+| `observe?` | `FxObserve` | Disabled | [Instrumentation](#instrumentation) on native and WebAssembly. |
+| `hooks?` | `FxObserve` | Disabled | Deprecated alias of `observe`. Passing both ends the first turn with `stopReason: 'error'` (`TypeError`). |
+| `wasm?` | `FxNodeWasmSource \| FxWasmSource` | Packaged `fx-core.wasm` | Custom WebAssembly asset (`FxNodeWasmSource` in Node, `FxWasmSource` in browsers). |
+| `backend?` | `FxBackendChoice` | `'auto'` | Node only. Accepts `'auto'`, `'native'`, or `'wasm'`. `'native'` never falls back; `'wasm'` requires JSPI. |
+| `nativeAddon?` | `string \| URL \| false \| object` | Platform addon | Node only. Custom native addon object, path, URL, or `false`. |
+| `handOffOnSigterm?` | `boolean \| { within?: number }` | `true` (`250` ms) | Node `createFxAgent()` only. `{ within }` accepts `0..2147483647` ms; `false` disables automatic hand-off. |
 
-Top-level `effort`, `fast`, and `ultrafast` are deprecated. They work with a string model or no model, and can't be mixed with a model object:
+### `agent.session`
 
-```ts
-interface DeprecatedModelOptions {
-  effort?: string
-  fast?: boolean
-  ultrafast?: boolean
-}
-```
+`agent.session(id?: string, options?: FxSessionOptions): FxSession`
 
-### agent.session
+Opens `id` or starts a new session with no I/O. Throws `TypeError` for a non-string `id` (including `null`), non-JSON `context`, or invalid `model` or `instructions`. Options are copied when called, so later mutations have no effect, and they apply to turns started through this handle.
 
-```ts
-agent.session(id?: string, options?: SessionOptions): Session
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `model?` | `string \| FxModelOptions` | Agent `model` | Replaces the agent's entire model choice for this handle. |
+| `instructions?` | `string \| readonly string[]` | Agent `instructions` | Replaces the agent's instructions for this handle. |
+| `context?` | `JsonValue` | None | Stored with each prompt and steer and passed to tools. `null` becomes `undefined` in `FxToolContext`. |
 
-interface SessionOptions {
-  model?: string | ModelOptions
-  instructions?: string | string[]
-  context?: JsonValue
-}
-```
+Session IDs use `wrun_` followed by 10 to 64 alphanumeric characters on `local()`, `vercel()`, and `world()`, and 1 to 128 characters matching `[A-Za-z0-9._-]` on `memory()`. Anyone holding an ID can access the session, so authorize callers before calling `agent.session()`.
 
-Opens the session `id`, or starts a new one without it. Opening a session reads nothing; its first prompt does. Any other value, `null` included, throws a `TypeError`. It also throws for a `context` that isn't JSON, or a `model` or `instructions` the agent would refuse. The options apply to the turns this session object starts:
+### `agent.newSessionId`
 
-Context and session settings are copied when `agent.session()` is called. Changing the original objects afterward does not change what later prompts and steers store or pass to tools.
+`agent.newSessionId(): Promise<string>`
 
-| Option | Description |
-| --- | --- |
-| `model` | Replaces the agent's whole model choice for these turns. |
-| `instructions` | Replaces the agent's instructions for these turns. |
-| `context` | JSON every tool call of these turns receives as `context`, copied when you call `session()`. Stored with each prompt and steer, along with the session settings. |
+Returns a durability-valid ID for an empty session.
 
-On `local()`, `vercel()`, and `world()`, `id` must be a Workflow run id: `wrun_` followed by 10 to 64 letters and digits. On `memory()`, it's 1 to 128 letters, digits, `.`, `_`, or `-`.
+### `agent.prompt`
 
-Anyone with a session's id can use the session, so check that the caller may before you open it.
+`agent.prompt(input: FxSessionPromptInput, options?: FxPromptOptions): FxTurn`
 
-### agent.newSessionId
+Prompts the agent's default session. Its ID appears on `agent.sessionId` once known.
 
-```ts
-agent.newSessionId(): Promise<string>
-```
+### `agent.checkpoint`
 
-Creates an id the durability accepts, for a session that has no prompt yet.
+`agent.checkpoint(): Promise<Uint8Array>`
 
-### agent.prompt
+Exports the history of the default session used by `agent.prompt()`. Uses the same behavior as [`session.checkpoint()`](#sessioncheckpoint).
 
-```ts
-agent.prompt(input: SessionPromptInput, options?: PromptOptions): Turn
-```
+### `agent.wakeHandler`
 
-Prompts a session the agent opens for itself, for code with one conversation. `agent.sessionId` holds that session's id once it's known.
+`agent.wakeHandler(): (request: Request) => Promise<Response>`
 
-### agent.checkpoint
+Returns an HTTP queue-delivery handler for route exports such as `export const POST = agent.wakeHandler()`. Each request routes to its owning agent in this process, even if that is a different agent instance. Returns HTTP `404` on `memory()`. See [Durability on Vercel](https://fx.sh/docs/lib/durability/reference.md#on-vercel).
 
-```ts
-agent.checkpoint(): Promise<Uint8Array>
-```
+### `wakeHandler`
 
-Reads the history of the session `agent.prompt()` uses. See [session.checkpoint](#sessioncheckpoint).
+`wakeHandler(): (request: Request) => Promise<Response>`
 
-### agent.wakeHandler
+Node only. Returns a shared handler for every durable agent in the process; import the module that creates your agents from the route handler. Returns HTTP `503` when no route-receiving agent is registered. The [shared-route durability example](https://fx.sh/docs/lib/durability/reference.md#several-agents) shows how to wire multiple agents through one endpoint.
 
-```ts
-agent.wakeHandler(): (request: Request) => Promise<Response>
-```
+### `agent.handOff`
 
-Returns the request handler a deployment mounts for queue deliveries, such as `export const POST = agent.wakeHandler()`. It delivers each turn to the agent in the process that the turn belongs to, which need not be this one. On `memory()`, which delivers in its own process, the handler responds with status 404. See [Durability on Vercel](https://fx.sh/docs/lib/durability.md#on-vercel).
+`agent.handOff(options?: { within?: number }): Promise<void>`
 
-### wakeHandler
+Stops active turns at their next safe point (before a model request after the first), routes new work elsewhere, and resolves once sessions are released. The next worker resumes silently. Because `local()` uses an in-process queue, resumption on `local()` runs on the next `prompt()` or `resume()`.
 
-```ts
-wakeHandler(): (request: Request) => Promise<Response>
-```
+Passing `within` (`0..2147483647` ms, otherwise `TypeError`) forces a cutoff and emits `session.handoff`. When called multiple times, the earliest cutoff wins.
 
-Returns one request handler for every durable agent in the process, from `libfx` in Node.js. Each delivery goes to the agent its turn belongs to, so one route and one queue trigger serve any number of agents. The route's module must import the module that creates the agents. With no agent in the process that takes deliveries from a route, the handler responds with status 503. See [Several agents](https://fx.sh/docs/lib/durability.md#several-agents).
+With the default `handOffOnSigterm: true`, Node runs `agent.handOff({ within: 250 })` on `SIGTERM` and re-raises `SIGTERM`, so user listeners run twice. For a single-run listener, set `handOffOnSigterm: false`, await `handOff()`, and exit. Containers with longer shutdown grace periods can pass `{ within: 25_000 }`.
 
-### agent.handOff
+### `agent.close`
 
-```ts
-agent.handOff(options?: { within?: number }): Promise<void>
-```
+`agent.close(): Promise<void>`
 
-Stops every turn this process runs at its next safe point, the moment before a model request after the turn's first, and sends new work to other processes. Resolves once this process has let go of its sessions. The next process continues each turn without telling the model, because nothing was interrupted. On `local()`, whose queue lives in its process, a handed-off turn continues at the session's next prompt or `resume()`.
+Waits for this process's active turns, then releases their sessions. Afterward, the agent and its sessions refuse new calls with `'fx agent is closed'` (contains `'agent is closed'`).
 
-With `within`, from 0 to 2147483647 milliseconds, a turn that reaches no safe point in that time is cut off as at a function's time limit, and `onEvent` receives `session.handoff`. When several calls give a bound, the earliest cut-off holds. Any other `within` throws a `TypeError`.
+Handlers created by `agent.wakeHandler()` reject the same way, even if another agent has reopened the session. The top-level `wakeHandler()` unregisters the closed agent and routes deliveries to remaining agents, or returns HTTP `503`.
 
-On Node.js, `createFxAgent()` calls `agent.handOff({ within: 250 })` by itself when the process gets `SIGTERM`, as Vercel sends before it stops an instance, then raises `SIGTERM` again, so the process ends as it would have without libfx. A `SIGTERM` listener of your own therefore runs a second time. For a listener that must run once, set `handOffOnSigterm: false`, call `await agent.handOff({ within })` from it, and end the process there. A container or daemon with a longer grace period can set `handOffOnSigterm: { within: 25_000 }`.
-
-### agent.close
-
-```ts
-agent.close(): Promise<void>
-```
-
-Waits for the turns this process is running, then lets their sessions go. From the call on, the agent and every session it opened refuse new calls with an error whose message contains "agent is closed", and a handler from `wakeHandler()` rejects the same way when it's called. `handOff()` and another `close()` resolve. Closing an agent doesn't close MCP clients or World instances you created.
+Calling `handOff()` and repeated `close()` calls resolve. `agent.close()` does not close caller-owned MCP clients or `World` instances.
 
 ## Session
 
 ```ts
-interface Session {
+interface FxSession {
   readonly id: string | null
-  prompt(input: SessionPromptInput, options?: PromptOptions): Turn
-  resume(): Turn
+  prompt(input: FxSessionPromptInput, options?: FxPromptOptions): FxTurn
+  resume(): FxResumeTurn
   stream(cursor?: number): ReadableStream<Uint8Array>
-  steer(input: SessionPromptInput, options?: { messageId?: string }): Promise<{ messageId: string }>
+  steer(input: FxSessionPromptInput, options?: FxSteerOptions): Promise<FxSteered>
   cancel(): Promise<void>
   checkpoint(): Promise<Uint8Array>
 }
 ```
 
-`session.id` is `null` for a new session until the session is first used, as by its first prompt. Every method works from any process with the agent.
+`session.id` is `null` until first use. Every method works from any process running the agent.
 
-### session.prompt
+### `session.prompt`
 
-```ts
-session.prompt(input: SessionPromptInput, options?: PromptOptions): Turn
-```
+`session.prompt(input: FxSessionPromptInput, options?: FxPromptOptions): FxTurn`
 
-Queues `input` as the session's next turn and returns a view of it at once. A session runs one turn at a time; a prompt that arrives while a turn runs waits behind it.
+Queues `input` and returns an `FxTurn` immediately (one active turn at a time; later prompts wait). Throws `RangeError` (`code: 'FX_INPUT_TOO_LARGE'`) and stores nothing if `input` plus session `context` and settings exceeds 8 MiB of JSON.
 
-An `input` that, with the session's `context` and settings, comes to more than 8 MiB of JSON throws a `RangeError` with `code: 'FX_INPUT_TOO_LARGE'`, and nothing is stored.
-
-#### PromptInput and PromptOptions
+#### `PromptInput` and `PromptOptions`
 
 ```ts
-type SessionPromptInput = string | Array<
-  | { type: 'text'; text: string }
-  | { type: 'image'; data: string; mimeType: ImageMimeType; sourceRef?: string }
-  | { type: 'image'; mimeType: ImageMimeType; sourceRef: string }
-  | { type: 'resource'; resource: { uri: string; text?: string } }
-  | { type: 'resource'; uri: string; text?: string }
->
-
-type ImageMimeType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp'
-
-interface PromptOptions {
-  messageId?: string
-  signal?: AbortSignal
-}
+interface FxTextBlock { type: 'text'; text: string }
+type FxResourceBlock = { type: 'resource'; resource: { uri: string; text?: string } } | { type: 'resource'; uri: string; text?: string }
+type FxSessionImageBlock = { type: 'image'; data: string; mimeType: string; sourceRef?: string } | { type: 'image'; data?: undefined; mimeType: string; sourceRef: string }
+type FxSessionPromptInput = string | readonly (FxTextBlock | FxSessionImageBlock | FxResourceBlock)[]
+interface FxPromptOptions { messageId?: string; signal?: AbortSignal }
 ```
 
-A session stores the prompt as JSON before it runs, so image `data` is a base64 string. `sourceRef` names a host-owned original; it doesn't grant access or fetch the image. For a resource, pass its text, under `resource` or on the block itself: the URI identifies it and grants no file access. A prompt needs text or an image, so one with only resources counts as empty. See [Images](https://fx.sh/docs/lib/images.md) for limits.
+Session prompts store as JSON, so image `data` must be base64. The runtime accepts PNG, JPEG, GIF, and WebP, though `mimeType` is typed as `string`. `sourceRef` and resource `uri` are identifiers only; libfx does not fetch them or read files. Every prompt needs text or an image because resource-only input counts as empty. See [Images](https://fx.sh/docs/lib/images.md).
 
-| Option | Description |
-| --- | --- |
-| `messageId` | The turn's id, so a retried request reaches the same turn. A prompt with an id the session already accepted runs nothing and follows that turn. Once that turn has started, its result and its `readable`'s `turn_end` have `repeated: true`; a repeat sent while the turn still waits to start follows the same turn without it. Same rule as `memory()` session ids. |
-| `signal` | Cancels this prompt's turn when it aborts, whether it runs or still waits, and never a later turn. |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `messageId?` | `string` | Generated | 1 to 128 characters matching `[A-Za-z0-9._-]`. Retrying a prompt's ID follows that turn (`repeated: true` appears on `result` and `readable`'s `turn_end` once started, and is omitted while queued). Reusing a steer's ID writes nothing and rejects `accepted` and `result` with `TypeError` (`code: 'FX_MESSAGE_ID_IN_USE'`). |
+| `signal?` | `AbortSignal` | None | Cancels this prompt's turn (running or queued) when aborted. Never affects later turns. |
 
-### session.resume
+### `session.resume`
+
+`session.resume(): FxResumeTurn`
+
+Continues a turn left open by a stopped process, returning a view with `messageId: string | null` and `result: Promise<FxTurnResult | FxIdleResult>`. When the session is idle, `result` resolves to `{ stopReason: 'idle', usage: FxUsage }` with no `messageId`, and `accepted` holds the resume request ID (`res_...`).
 
 ```ts
-session.resume(): Turn
+import { createFxAgent, memory } from 'libfx'
+
+const agent = createFxAgent({ durability: memory() })
+const out = await agent.session('s-idle').resume().result
+if (out.stopReason !== 'idle') console.log(out.messageId, out.stopReason)
 ```
 
-Continues a turn a stopped process left open. Its result has the stop reason `'idle'` when there was none, and `accepted` carries the resume request's id.
+After 3 engine crashes, the turn stops with `stopReason: 'error'` and `error.code: 'crash_loop'`, making no further model or tool calls. Yields, hand-offs, and deadline cut-offs do not count as crashes; abrupt exits such as an unhandled `SIGTERM` do.
 
-A turn that has crashed the engine three times isn't continued: fx sends no model request and runs no tool again, and the turn ends with `stopReason: 'error'` and `error.code: 'crash_loop'`. A yield, a hand-off, and a deadline cut-off aren't crashes, but a process that dies during the turn, such as on an unhandled `SIGTERM`, is.
+### `session.stream`
 
-### session.stream
+`session.stream(cursor?: number): ReadableStream<Uint8Array>`
 
-```ts
-session.stream(cursor?: number): ReadableStream<Uint8Array>
-```
+Returns an NDJSON stream of [`FxStreamLine`](#streamline) objects after the 1-based `cursor` (default `0`). The stream stays open for new lines written from any server.
 
-Returns the session's [lines](#streamline) after `cursor` as NDJSON, then stays open for new ones. Lines are numbered from 1 in their `cursor` field; `stream(0)`, the default, starts at the beginning. Pass the last `cursor` a client read to continue after it, on any server.
+### `session.steer`
 
-### session.steer
+`session.steer(input: FxSessionPromptInput, options?: FxSteerOptions): Promise<FxSteered>`
 
-```ts
-session.steer(input: SessionPromptInput, options?: { messageId?: string }): Promise<{ messageId: string }>
-```
+`FxSteerOptions` is `{ messageId?: string }` and `FxSteered` is `{ messageId: string }`. Text steering cuts a streaming reply short and continues the turn, waiting for any running tool call to finish first.
 
-Stores guidance for a running or waiting turn. Text steering cuts a streamed response short and continues the turn; during a tool call it waits for the tool. A steer with images or resources can't join a turn, so the running turn ends at its next safe point and the steer runs next. With no running or waiting turn, the steer becomes the next turn. A steer is guidance for the model, whatever it says: one such as "stop it" doesn't cancel the turn; use [`session.cancel()`](#sessioncancel).
+Image and resource steers cannot join an active turn; the running turn ends at its next safe point and the steer runs next. If the session is idle, the steer starts a new turn.
 
-Resolves with its `messageId` once stored. Reusing a steer's id adds nothing; using a prompt's id rejects with `FX_MESSAGE_ID_IN_USE`. The input, context, and settings share the prompt's 8 MiB limit; oversized input rejects with `FX_INPUT_TOO_LARGE`, and nothing is stored. See [Steering](https://fx.sh/docs/lib/steering.md).
+Steering supplies guidance only ("stop it" does not cancel a turn; call [`session.cancel()`](#sessioncancel)). The promise resolves to `{ messageId }` once stored. Reusing a steer's ID is a no-op, while reusing a prompt's ID rejects with `FX_MESSAGE_ID_IN_USE`. Shares the 8 MiB `FX_INPUT_TOO_LARGE` limit. See [Steering](https://fx.sh/docs/lib/steering.md).
 
-### session.cancel
+### `session.cancel`
 
-```ts
-session.cancel(): Promise<void>
-```
+`session.cancel(): Promise<void>`
 
-Cancels the turn that runs when the cancel is stored, and only that turn: a prompt waiting behind it still runs next, once. To stop one prompt whether it runs or waits, abort the `signal` passed to its `prompt()`. The cancelled turn's result has the stop reason `'cancelled'`. Cancellation can't undo tool actions that already finished. The cancel is stored in the session's log, so a worker that finds it for the open turn ends that turn as cancelled, even after the process that took it stopped.
+Cancels only the currently running turn (`stopReason: 'cancelled'`). Queued prompts still run once; abort a prompt's `signal` to cancel that prompt specifically. Finished tools cannot be undone. Cancellation is recorded in the log so a later worker also ends the turn as cancelled.
 
-### session.checkpoint
+### `session.checkpoint`
 
-```ts
-session.checkpoint(): Promise<Uint8Array>
-```
+`session.checkpoint(): Promise<Uint8Array>`
 
-Reads the session's history as opaque bytes, without changing the session. Pass them as `checkpoint` to `createFxAgent()` or `createFxEngine()`.
+Reads session history as opaque bytes without mutating the session. Pass the bytes to `createFxAgent()` or `createFxEngine()`.
 
 ## Turn
 
 ```ts
-interface Turn extends AsyncIterable<TurnEvent> {
-  readonly messageId: string | null
-  readonly accepted: Promise<{ messageId: string; sessionId: string }>
-  readonly result: Promise<TurnResult>
+type FxSessionTurnEvent = FxTurnEvent & { epoch?: number }
+interface FxAccepted { messageId: string; sessionId: string }
+interface FxTurnView<Result> extends AsyncIterable<FxSessionTurnEvent> {
+  readonly accepted: Promise<FxAccepted>
+  readonly result: Promise<Result>
   readonly readable: ReadableStream<Uint8Array>
 }
+interface FxTurn extends FxTurnView<FxTurnResult> { readonly messageId: string }
+interface FxResumeTurn extends FxTurnView<FxTurnResult | FxIdleResult> { readonly messageId: string | null }
 ```
 
-A view of one turn. Dropping it cancels nothing: the turn runs to the end whether or not anyone reads it. The view starts reading the session only once you use its events, `readable`, or `result`.
+Dropping a view cancels nothing. Reading begins only when you consume the async iterator, `readable` (NDJSON `FxStreamLine`), or `result`.
 
-| Member | Description |
-| --- | --- |
-| `messageId` | The turn's id, which libfx chooses unless the prompt passed one. `null` on a resumed turn until known. |
-| `accepted` | Resolves once the prompt is stored. A prompt whose signal aborts before libfx sends it is never stored: `accepted` still resolves with its ids, and `result` resolves with `stopReason: 'cancelled'`. |
-| `result` | Resolves when the turn ends. |
-| `readable` | The same turn as NDJSON, ready to return from a route. Each line is a [StreamLine](#streamline). |
+If `signal` aborts before sending, nothing is stored, `accepted` still resolves with IDs, and `result` resolves with `stopReason: 'cancelled'`.
 
-### TurnEvent
+### `TurnEvent`
 
 ```ts
-type TurnEvent =
+type FxTurnEvent =
   | { type: 'text_delta'; delta: string }
   | { type: 'reasoning_delta'; delta: string }
   | { type: 'user_message'; text: string; id?: string }
-  | { type: 'tool_start'; id: string; name: string; input?: JsonValue; inputPreview?: string; inputTruncated?: true }
+  | { type: 'tool_start'; id: string; name: string; input?: JsonValue; inputTruncated?: undefined; inputPreview?: undefined }
+  | { type: 'tool_start'; id: string; name: string; input?: undefined; inputTruncated: true; inputPreview: string }
   | { type: 'tool_end'; id: string; name: string; content?: string; isError: boolean }
 ```
 
-| Event | Description | Fields |
-| --- | --- | --- |
-| `text_delta` | Append this text to the answer. | `delta` |
-| `reasoning_delta` | Reasoning text, when the provider supplies it. | `delta` |
-| `user_message` | Steering entered the conversation. `id` identifies the steer. | `text`, `id?` |
-| `tool_start` | A tool call started. An input over 64 KiB of JSON arrives as `inputPreview`, with `inputTruncated: true`; the tool still gets the whole input. | `id`, `name`, `input?`, `inputPreview?`, `inputTruncated?` |
-| `tool_end` | A tool call finished or failed. Match it to its start by `id`. | `id`, `name`, `content?`, `isError` |
+`text_delta` and `reasoning_delta` carry assistant and provider-supplied reasoning chunks. `user_message` reports steering inserted into the turn, with `id` identifying the steer.
 
-A session's events also carry `epoch`, the lease epoch of the worker that wrote them.
+`tool_start` and `tool_end` match by `id`. Tool JSON input over 64 KiB arrives as `inputPreview` with `inputTruncated: true`, while the tool itself receives the full arguments. Durable iterators yield `FxSessionTurnEvent`, which adds the writing worker's lease epoch as `epoch?: number`.
 
-### TurnResult and Usage
+### `TurnResult` and `Usage`
 
 ```ts
-interface TurnResult {
-  messageId: string
-  stopReason: Exclude<StopReason, 'yielded'> | 'error' | 'unknown'
-  usage?: Usage
-  error?: { name: string; message: string; code?: string | number }
-  epoch?: number
-  repeated?: true
-}
-
-type StopReason = 'end_turn' | 'max_output_tokens' | 'max_model_turns' | 'refused' | 'cancelled' | 'yielded'
-
-interface Usage {
-  inputTokens?: number
-  outputTokens?: number
-  cacheReadTokens?: number
-  cacheWriteTokens?: number
-  reasoningTokens?: number
-}
+type FxStopReason = 'end_turn' | 'max_output_tokens' | 'max_model_turns' | 'refused' | 'cancelled' | 'yielded'
+interface FxUsage { inputTokens?: number; outputTokens?: number; cacheReadTokens?: number; cacheWriteTokens?: number; reasoningTokens?: number }
+interface FxTurnResult { messageId: string; stopReason: Exclude<FxStopReason, 'yielded'> | 'error' | 'unknown'; usage?: FxUsage; error?: FxErrorSummary; epoch?: number; repeated?: true }
+interface FxIdleResult { stopReason: 'idle'; usage: FxUsage }
 ```
 
-| Stop reason | Description |
+| Stop reason | Meaning |
 | --- | --- |
-| `end_turn` | The turn ended normally. |
-| `max_output_tokens` | The response reached its output-token limit. |
-| `max_model_turns` | The turn stopped at its step limit. libfx 0.0.18 and earlier reported this as `refused`. |
-| `refused` | The provider refused the request. |
-| `cancelled` | The turn was cancelled. |
-| `error` | The turn failed. `error` says why. `error.code` is `'crash_loop'` when the turn crashed the engine three times and fx stopped it. |
-| `unknown` | The process that ran it stopped before recording how it ended. |
+| `'end_turn'` | Turn completed normally. |
+| `'max_output_tokens'` | Reached the output token limit. |
+| `'max_model_turns'` | Reached the model step limit (reported as `'refused'` in libfx `<= 0.0.18`). |
+| `'refused'` | Provider refused the request. |
+| `'cancelled'` | Turn was cancelled by `cancel()` or an aborted `signal`. |
+| `'error'` | Turn failed; inspect `error` (`code: 'crash_loop'` after 3 crashes). |
+| `'unknown'` | Worker stopped before writing the turn end record. |
+| `'idle'` | Returned only in `FxIdleResult` when `session.resume()` finds no open turn. Omits `messageId`. |
 
-Usage counts are present when the provider reported them, never filled with zero. `usage` is absent from a failure read from the session's log rather than from the turn's end. `epoch` is the lease epoch of the worker that wrote the turn's end.
+`FxUsage` omits unreported counts and never fills them with zero. `usage` is absent on failures read from the session log. `epoch` is the writing worker's lease epoch.
 
-### StreamLine
+### `StreamLine`
 
 ```ts
-type StreamLine = (
-  | (TurnEvent & { messageId: string })
+type FxStreamLine = (
+  | (FxTurnEvent & { messageId: string })
   | { type: 'turn_start'; messageId: string; sessionId: string; input?: string }
   | { type: 'turn_resume'; messageId: string; sessionId: string }
   | { type: 'turn_yield'; messageId: string }
-  | { type: 'turn_end'; messageId: string; stopReason: Exclude<StopReason, 'yielded'> | 'error' | 'unknown'; usage?: Usage; error?: { name: string; message: string; code?: string | number }; repeated?: true }
+  | { type: 'turn_end'; messageId: string; stopReason: Exclude<FxStopReason, 'yielded'> | 'error' | 'unknown'; usage?: FxUsage; error?: FxErrorSummary; repeated?: true }
   | { type: 'idle'; requestId: string }
 ) & { epoch?: number; cursor?: number }
 ```
 
-One JSON object per line of `session.stream()` and `turn.readable`. `turn_resume` marks a turn continuing after an interruption, and `turn_yield` a turn stopping for a function's time limit, to continue in the next invocation. Every line of `session.stream()` has a `cursor`. Readers hide a line whose `epoch` is lower than one before it.
+One JSON object per line of `session.stream()` and `turn.readable`. `turn_resume` marks continuation; `turn_yield` marks a deadline pause. Every `session.stream()` line has `cursor` (`turn.readable` omits it on `turn_end` for an already-ended turn). Readers hide lines with lower `epoch` than an earlier line.
 
 ## Durability
 
-A durability says where an agent's sessions live. Pass one as `durability`; see [Durability](https://fx.sh/docs/lib/durability.md).
+Pass a `Durability` value to `createFxAgent({ durability })`. See [Durability](https://fx.sh/docs/lib/durability.md). The factories themselves validate timing options synchronously and throw `TypeError` before you reach `createFxAgent()`: `reserveMs` and `maxDurationMs` must be non-negative safe integers, `maxDurationMs` and `pollMs` must be `<= 2147483647`, `pollMs` must be `>= 1`, and `leaseMs` must be in `1000..2147483647`.
 
-### memory
+### `memory`
 
-```ts
-memory(options?: { maxDurationMs?: number; reserveMs?: number }): Durability
-```
+`memory(options?: MemoryOptions): Durability`
 
-Keeps sessions in this process only; nothing outlives it. `maxDurationMs`, at most 2147483647, makes each delivery run as if its function stopped after that long, for testing time limits. `reserveMs`, default 30000, is how long before that deadline each delivery stops.
+In-process durability only (`MemoryOptions` is `{ maxDurationMs?: number; reserveMs?: number }`). `maxDurationMs` (default unlimited) simulates a per-delivery timeout, and `reserveMs` (default `30000`) stops that many milliseconds before the deadline.
 
-### local
+### `local`
 
-From `libfx/durable-local`:
+`local(options?: LocalOptions): Durability`
 
-```ts
-local(options?: { dir?: string; maxDurationMs?: number; reserveMs?: number }): Durability
-```
+Imported from `libfx/durable-local` (`LocalOptions` is `{ dir?: string; maxDurationMs?: number; reserveMs?: number }`). Stores sessions on disk using the bundled Workflow local World, checks PID and host liveness so dead processes' sessions free immediately, and sets `pollMs: 250` (overriding `world()`'s default of `1000`).
 
-Keeps sessions in files under `dir`. A session held by a process that died is free at once. `maxDurationMs` and `reserveMs` work as for `memory()`.
+When you call `local()` without `dir`, `@workflow/world-local` defaults to `process.env.WORKFLOW_LOCAL_DATA_DIR || '.workflow-data'` in `cwd`. When you omit `durability` in Node `createFxAgent()` outside Vercel, libfx calls `local({ dir })` with `process.env.FX_SESSIONS_DIR || resolve(tmpdir(), 'libfx', 'sessions')`.
 
-### vercel
+### `vercel`
 
-From `libfx/durable-vercel`:
+`vercel(options?: VercelOptions): Durability`
 
-```ts
-vercel(options?: { reserveMs?: number; leaseMs?: number }): Durability
-```
+Imported from `libfx/durable-vercel` (`VercelOptions` is `{ reserveMs?: number; leaseMs?: number }`). Uses Vercel's World (store and Queues). With `leaseMs` omitted, Vercel Queues holds the lease with no log renewals; a dead function's session frees when its message redelivers, and `prompt()` runs inline when idle. `reserveMs` defaults to `30000`. Setting `leaseMs` (`1000..2147483647`) renews a log lease every third of `leaseMs` and routes every prompt through the queue.
 
-Keeps sessions in Vercel's World, the store and queue behind Vercel Workflow. A function holds its session for as long as Vercel Queues keeps the turn's message for it, and renews nothing. A function that died frees its session when the queue delivers that message again, after the failed delivery releases it or the queue's hold on it runs out. When no other invocation holds the session, `prompt()` runs the turn in the request that called it.
+### `world`
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `reserveMs` | How long before the function's deadline each delivery stops. | `30000` |
-| `leaseMs` | Renew a lease of this length in the session's log while a turn runs, every third of it, so a function that stopped frees its session this long after its last renewal. With it, every prompt goes through the queue. From 1000 to 2147483647. | None |
+`world(source: WorldSource, options?: WorldOptions): Durability`
 
-### world
+Imported from `libfx/durable-world`, where `WorldSource` is `World | (() => MaybePromise<World>)` and `WorldLease` is `Readonly<Record<string, unknown>>`. Adapts a Workflow-compatible `World` with `events`, `streams`, `queue`, and `createQueueHandler` (and optional `registerHandler`, `getRuntimeDeadline`, `getDeploymentId`, `createRunId`, `start`, `close`, and `specVersion`). Factory-created `World` instances are started and closed by libfx, while passed instances remain caller-owned. `registerHandler` delivers in-process; otherwise deliveries arrive over HTTP at `agent.wakeHandler()` or `wakeHandler()`.
 
-From `libfx/durable-world`:
-
-```ts
-world(source: World | (() => MaybePromise<World>), options?: WorldOptions): Durability
-```
-
-Keeps sessions in a World you supply: its events, streams, and queue. libfx starts and closes a World it creates from a function; a World you pass stays yours. A World with `registerHandler` delivers to the agent in its own process; any other delivers over HTTP to [`agent.wakeHandler()`](#agentwakehandler) or [`wakeHandler()`](#wakehandler).
-
-| Option | Description | Default |
-| --- | --- | --- |
-| `name` | The durability's name in errors. | `'world'` |
-| `store` | The store the World keeps sessions in. Queue messages name it, so one route hands each delivery to the agents on its store, and on one store an agent name belongs to one set of options. Give each customer a store of its own. | `name` |
-| `queueDurable` | The queue keeps a message until a delivery acknowledges it, across crashes. `prompt()` stores each prompt first either way. | `false` |
-| `pollMs` | How often a waiting worker reads the session again, at most 2147483647. | `1000` |
-| `queueLeases` | The queue keeps a message from every other delivery while one handles it, and delivers it again once that delivery's process is gone, as Vercel Queues does. Without liveness, a worker then holds its session for as long as its delivery runs, up to its deadline, and renews nothing; a worker with no deadline still renews its lease. The World must pass each handler the queue's `messageId` and delivery `attempt`. | `false` |
-| `runInRequest` | With `queueLeases`, a prompt runs in the request that took it when no worker holds the session, and the queue keeps the prompt as a backstop until after that request's deadline. | `true` with `queueLeases` |
-| `waitUntil` | Keeps the request alive until a turn it runs after its response settles, such as Vercel's `waitUntil` or Next's `after()`. | None |
-| `leaseMs` | Without liveness, how long a lease lasts after its worker took or renewed it, renewed every third of it. From 1000 to 2147483647. | `15000` |
-| `maxDurationMs` | Each delivery stops `reserveMs` before this, or before the World's `getRuntimeDeadline()`. At most 2147483647. | No limit |
-| `reserveMs` | How long before the deadline each delivery stops. | `30000` |
-| `holderInfo` | Returns what a worker puts in each lease it takes, for `alive()` to read. | None |
-| `gatewayKey` | Returns the AI Gateway credential when the agent has no `apiKey` and `AI_GATEWAY_API_KEY` is unset. | None |
-| `livenessKnown`, `alive` | With `livenessKnown: true`, `alive(lease)` answers whether a lease's holder still runs, so a crashed worker's session frees at once. | `false` |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name?` | `string` | `'world'` | Label included in error messages. |
+| `store?` | `string` | `name` | Queue store ID for routing and agent-name uniqueness (use one per customer). |
+| `queueDurable?` | `boolean` | `false` | Retains messages across crashes until acknowledged (`prompt()` stores input first). |
+| `pollMs?` | `number` | `1000` | Waiting-worker poll interval in milliseconds (`1..2147483647`). |
+| `queueLeases?` | `boolean` | `false` | Exclusive delivery until exit (passes `messageId` and `attempt`). Without liveness, holds the lease until the deadline without renewal; workers with no deadline renew. |
+| `runInRequest?` | `boolean` | `true` when `queueLeases` is `true` | Runs idle prompts inline with a delayed queue backstop past the deadline. |
+| `waitUntil?` | `(work: Promise<void>) => void` | None | Keeps the request alive after the response settles, such as Vercel `waitUntil` or Next.js `after()`. |
+| `leaseMs?` | `number` | `15000` | Lease duration in milliseconds without liveness, renewed every third (`1000..2147483647`). |
+| `maxDurationMs?` | `number` | Unlimited | Stops `reserveMs` before this duration or `getRuntimeDeadline()` (`<= 2147483647`). |
+| `reserveMs?` | `number` | `30000` | Milliseconds before the deadline to stop. |
+| `holderInfo?` | `() => Record<string, unknown>` | None | Metadata attached to each lease for `alive()`. |
+| `gatewayKey?` | `() => MaybePromise<string>` | None | Fallback Gateway key when `apiKey` and `AI_GATEWAY_API_KEY` are unset. |
+| `livenessKnown?` | `boolean` | `false` | Set to `true` when providing an `alive` callback. |
+| `alive?` | `(lease: WorldLease) => boolean \| null` | None | Required when `livenessKnown` is `true`. Return `true` if alive, `false` if dead (freed immediately), or `null` if unknown. |
 
 ## Providers
 
-### ProviderCredentials
+Provider variants: `FxGatewayProvider`, `FxGoogleProvider`, `FxGooglePlanProvider`, `FxCodexProvider`, `FxGrokProvider`, `FxCustomProvider`.
+
+### `ProviderCredentials`
 
 ```ts
-interface ProviderCredentials {
-  accessToken: string
-  refreshToken?: string
-  accountId?: string
-  expiresAt?: number // milliseconds since the epoch
-}
+interface FxProviderCredentials { accessToken: string; refreshToken?: string; accountId?: string; expiresAt?: number } // expiresAt: epoch ms
+interface FxApiKeyCredentials { apiKey: string }
+interface FxGooglePlanCredentials { accessToken: string; apiKey?: never; refreshToken?: never }
 ```
 
-A ChatGPT or Grok plan's credentials, from `credentials()` and the sign-in functions. With a `refreshToken`, libfx refreshes the access token near expiry and once after a rejection. `accountId` and `expiresAt` default to the access token's own claims.
+With `refreshToken`, libfx refreshes ChatGPT/Grok tokens within 5 minutes of `expiresAt` (`refreshSkewMs = 300_000`) and once after a rejection. `accountId` and `expiresAt` default to the access token's claims.
 
-### CustomProvider
+### `CustomProvider`
+
+Exported as `FxCustomProviderDefinition` and `FxCustomProviderModel` (OpenAI Chat Completions only; no `protocol` field):
 
 ```ts
-interface CustomProvider {
-  name: string
-  baseUrl: string
-  models?: Record<string, CustomProviderModel>
-  modelDefaults?: CustomProviderModel
-  titleModel?: string
-  visionModel?: string
+interface FxCustomProviderDefinition {
+  name: string; baseUrl: string; models?: Record<string, FxCustomProviderModel>
+  modelDefaults?: FxCustomProviderModel; titleModel?: string; visionModel?: string
 }
-
-interface CustomProviderModel {
-  contextWindow?: number
-  maxOutputTokens?: number
-  supportsToolUse?: boolean
-  supportsVision?: boolean
+interface FxCustomProviderModel {
+  contextWindow?: number; maxOutputTokens?: number; supportsToolUse?: boolean; supportsVision?: boolean
   outputLimitField?: 'max_tokens' | 'max_completion_tokens'
-  request?: Record<string, unknown>
-  reasoningEfforts?: Record<string, Record<string, unknown>>
+  request?: Record<string, unknown>; reasoningEfforts?: Record<string, Record<string, unknown>>
 }
 ```
 
-`modelDefaults` gives every model, including one `models` doesn't list, the fields it doesn't set itself. `titleModel` names sessions from their first prompt; without it, a session keeps the title taken from the prompt. `visionModel` reads images for a model that can't. `outputLimitField` names the request field that carries the output limit, `max_tokens` by default. `request` adds fields to every request body for the model, such as `{ temperature: 0.2 }`, and refuses a field libfx writes itself, such as `messages`. `reasoningEfforts` lists the model's effort levels in order, each with the request fields that choose it, such as `{ high: { reasoning_effort: 'high' } }`.
+| Field | Rules |
+| --- | --- |
+| `name` | Starts with a letter, followed by `[A-Za-z0-9_-]`, maximum 64 characters. Cannot be `'gateway'`, `'google'`, `'codex'`, or `'grok'`. |
+| `baseUrl` | Calls `{baseUrl}/chat/completions` over HTTPS, or over HTTP on `localhost`, `127.0.0.1`, or `[::1]`. Embedded credentials, queries, and fragments throw. |
+| `models` | Up to 256 entries, each with `maxOutputTokens < contextWindow`. |
+| `modelDefaults` | Fills unset fields for all models, including unlisted ones. `outputLimitField` defaults to `'max_tokens'`. |
+| `request` | Merges extra request body fields and refuses fields fx writes, such as `messages`. |
+| `reasoningEfforts` | Ordered effort levels mapped to body fields, such as `{ high: { reasoning_effort: 'high' } }`. Unlisted levels are omitted. |
+| `titleModel`, `visionModel` | Accepted and forwarded by the JS SDK as `title_model` and `vision_model`, **but neither executes in headless `libfx`**. `createFxAgent()` and `createFxEngine()` use `.none` and `.journal` sinks (auto-titling and `/rename` never run), and `libfx` core builds with `builtin_tools = false` (no built-in `vision` tool). |
 
-A server that speaks OpenAI Chat Completions. `name` starts with a letter, then letters, digits, `_`, or `-`, at most 64 characters, and isn't `gateway`, `google`, `codex`, or `grok`. Requests go to `{baseUrl}/chat/completions`, over HTTPS, or HTTP on `localhost`, `127.0.0.1`, or `[::1]`; a `baseUrl` with credentials, a query, or a fragment throws. `models` lists at most 256 models, and a model's `maxOutputTokens` must be less than its `contextWindow`. `credentials` returns `{ apiKey }`; omit it for a server that needs no key.
+Pass `credentials` on `createFxAgent()` or `createFxEngine()` returning `{ apiKey }`, or omit it when the endpoint requires no key.
 
 ### Sign-in functions
 
-`libfx/chatgpt` and `libfx/grok` export the same functions. Each step returns plain data, so a later request can finish it:
+`libfx/chatgpt` and `libfx/grok` export the same six `async` functions. Every step returns a `Promise`, so await all of them, including `startSignIn()`. Resolved values are plain data so a later request can complete sign-in.
 
-| Function | Description |
+| Function | Returns | Notes |
+| --- | --- | --- |
+| `startSignIn()` | `Promise<ChatgptSignIn \| GrokSignIn>` | Keep `verifier` secret on the server. |
+| `finishSignIn(signIn, address, options?)` | `Promise<FxProviderCredentials>` | Accepts pasted redirect URL, query, or either wrapped in quotes/backticks. |
+| `startDeviceSignIn(options?)` | `Promise<ChatgptDeviceSignIn \| GrokDeviceSignIn>` | Show `userCode` and `verificationUrl`. |
+| `pollDeviceSignIn(device, options?)` | `Promise<FxProviderCredentials \| null>` | Single poll; `null` until authorized. |
+| `completeDeviceSignIn(device, options?)` | `Promise<FxProviderCredentials>` | Polls every `intervalMs` until authorized or expired. |
+| `refreshCredentials(credentials, options?)` | `Promise<FxProviderCredentials>` | Manual refresh (agents refresh automatically). |
+
+`ChatgptRequestOptions` and `GrokRequestOptions` accept `{ fetch?: FxFetch; signal?: AbortSignal }`. Custom `fetch` implementations must preserve `redirect: 'manual'`.
+
+| Type | Fields |
 | --- | --- |
-| `startSignIn()` | Start a sign-in where the user pastes back the address the provider opens. The result holds a secret, so keep it on the server. |
-| `finishSignIn(signIn, address, options?)` | Finish it from the pasted address. Resolves to `ProviderCredentials`. |
-| `startDeviceSignIn(options?)` | Start a device code sign-in: show `userCode` and `verificationUrl`. |
-| `pollDeviceSignIn(device, options?)` | Check once. Credentials after the user entered the code, otherwise `null`. |
-| `completeDeviceSignIn(device, options?)` | Wait until the user enters the code, polling at the provider's interval. |
-| `refreshCredentials(credentials, options?)` | Refresh credentials yourself. Agents refresh on their own. |
+| `ChatgptSignIn` | `readonly { url, state, verifier }` (redirects to `localhost:1455`) |
+| `GrokSignIn` | `readonly { url, state, verifier, redirectUri }` |
+| `ChatgptDeviceSignIn` | `readonly { verificationUrl, userCode, deviceAuthId, intervalMs, expiresAt }` |
+| `GrokDeviceSignIn` | `readonly { verificationUrl, userCode, deviceCode, intervalMs, expiresAt }` |
 
-`options` takes a `fetch` and a `signal`; the `fetch` must keep each request's `redirect: 'manual'`. Errors carry a `code`, such as `LIBFX_CHATGPT_SIGN_IN_EXPIRED` or `LIBFX_GROK_ACCOUNT_CHANGED`. A sign-in or refresh request that the server redirects rejects with `LIBFX_REDIRECT_REFUSED`, because it carries a secret. See [Providers](https://fx.sh/docs/lib/providers.md).
+`ChatgptSignInErrorCode` defines 9 codes: `LIBFX_CHATGPT_SIGN_IN_INVALID_ADDRESS`, `LIBFX_CHATGPT_SIGN_IN_STATE_MISMATCH`, `LIBFX_CHATGPT_SIGN_IN_DENIED`, `LIBFX_CHATGPT_SIGN_IN_EXPIRED`, `LIBFX_CHATGPT_SIGN_IN_FAILED`, `LIBFX_CHATGPT_DEVICE_CODE_UNAVAILABLE`, `LIBFX_CHATGPT_DEVICE_CODE_EXPIRED`, `LIBFX_CHATGPT_REFRESH_FAILED`, and `LIBFX_REDIRECT_REFUSED`.
+
+`GrokSignInErrorCode` defines 11 codes: `LIBFX_GROK_SIGN_IN_INVALID_ADDRESS`, `LIBFX_GROK_SIGN_IN_STATE_MISMATCH`, `LIBFX_GROK_SIGN_IN_DENIED`, `LIBFX_GROK_SIGN_IN_EXPIRED`, `LIBFX_GROK_SIGN_IN_FAILED`, `LIBFX_GROK_DEVICE_CODE_UNAVAILABLE`, `LIBFX_GROK_DEVICE_CODE_EXPIRED`, `LIBFX_GROK_ACCOUNT_UNAVAILABLE`, `LIBFX_GROK_ACCOUNT_CHANGED`, `LIBFX_GROK_REFRESH_FAILED`, and `LIBFX_REDIRECT_REFUSED`.
 
 ## Engine
 
 ```ts
-interface Engine {
+interface FxEngine {
   readonly sessionId: string
-  prompt(input: PromptInput, options?: EnginePromptOptions): EngineTurn
-  resume(options?: ResumeOptions): EngineTurn | null
-  followUp(input: string | { type: 'text'; text: string }[]): Promise<EngineTurn> & { id: string; accepted: Promise<{ id: string }> }
+  prompt(input: FxPromptInput, options?: FxEnginePromptOptions): FxEngineTurn
+  resume(options?: FxResumeOptions): FxEngineTurn | null
+  followUp(input: FxSteeringInput): FxFollowUp
   checkpoint(): Promise<Uint8Array>
   close(): Promise<void>
 }
 ```
 
-One conversation in the memory of the process that runs it, with no queue and no session store. `engine.sessionId` is the id it uses for AI Gateway session affinity and prompt caching.
+One in-memory conversation with no queue or session store. `engine.sessionId` is used for AI Gateway session affinity and prompt caching.
 
-### createFxEngine
+### `createFxEngine`
+
+`createFxEngine(options: FxNodeEngineOptions | FxBrowserEngineOptions | FxWasmEngineOptions): Promise<FxEngine>`
+
+Resolves once started and restored. Rejects on invalid options (including `TypeError` for `observe` + `hooks`), missing backend, or unsupported model settings.
+
+#### `EngineOptions`
+
+`FxEngineOptions` takes every [`AgentOptions`](#agentoptions) field except `name`, `durability`, and `handOffOnSigterm`. `tools` takes `FxTools` (`idempotent?: boolean`, default `false`). Non-Gateway providers require `model` at creation, and `libfx/wasm` requires `wasm: FxWasmSource`. `FxEngineStorage` makes `checkpoint` and `persistence` mutually exclusive:
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey?` | `string` | None | Required on `'gateway'`; unused on other providers. |
+| `checkpoint?` | `FxBytes` | None | Checkpoint bytes to restore. Mutually exclusive with `persistence`. |
+| `persistence?` | [`Persistence`](#persistence) | None | Persistence store. Mutually exclusive with `checkpoint`. |
+| `checkpointAfterBytes?` | `number` | 1 MiB | Record bytes written before saving another checkpoint. Valid only with `persistence`. |
+| `sessionId?` | `string \| null` | Generated | 1 to 255 characters matching `[A-Za-z0-9._-]`. Reuse the same value when restoring. |
+
+### `engine.prompt`
 
 ```ts
-createFxEngine(options: EngineOptions): Promise<Engine>
+type FxImageBlock =
+  | { type: 'image'; data: Blob; mimeType?: string; sourceRef?: string }
+  | { type: 'image'; data: string | FxBytes; mimeType: string; sourceRef?: string }
+  | { type: 'image'; data?: undefined; mimeType: string; sourceRef: string }
+type FxPromptBlock = FxTextBlock | FxImageBlock | FxResourceBlock
+type FxPromptInput = string | readonly FxPromptBlock[]
+interface FxEnginePromptOptions { signal?: AbortSignal; turnId?: string; onAmbiguous?: FxOnAmbiguous; yieldAt?: number }
 ```
 
-Resolves once the engine has started and restored any checkpoint or persistence store. Invalid options, a missing backend, and settings the model doesn't support reject it.
+Starts one turn immediately (one active prompt at a time). Throws on malformed input, a closed engine, or a concurrent prompt. Images accept base64 strings, raw `FxBytes` (copied before return), or `Blob` and `File` values.
 
-#### EngineOptions
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `signal?` | `AbortSignal` | None | Cancels this turn when aborted. |
+| `turnId?` | `string` | None | 1 to 128 characters matching `[A-Za-z0-9._-]`. Enables idempotent retry with `persistence`; retrying the most recently ended turn (even after cancellation) returns it without rerunning tools. |
+| `onAmbiguous?` | `FxOnAmbiguous` | None | Handles ambiguous in-flight tool calls on retry. |
+| `yieldAt?` | `number` | None | Epoch milliseconds (requires `persistence`). Stops before the next model request once reached (`stopReason: 'yielded'`), keeping the turn open for `resume()` silently. |
 
-`EngineOptions` takes every [AgentOptions](#agentoptions) field except `name` and `durability`, plus:
+### `engine.resume`
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `apiKey` | AI Gateway credential. Required on AI Gateway. | None |
-| `checkpoint` | Bytes to restore. Can't be combined with `persistence`. | New conversation |
-| `persistence` | A [Persistence](#persistence) store that records the conversation as it runs. | None |
-| `checkpointAfterBytes` | With `persistence`, record bytes after which a checkpoint is saved. | 1 MiB |
-| `sessionId` | The id for AI Gateway session affinity: 1 to 255 letters, digits, `.`, `_`, or `-`. Give a restored conversation the id it had. | A new id |
+`engine.resume(options?: FxResumeOptions): FxEngineTurn | null`
 
-### engine.prompt
+`FxResumeOptions` is `{ signal?: AbortSignal; onAmbiguous?: FxOnAmbiguous; yieldAt?: number }` and `FxOnAmbiguous` is `(call: { executionId: string; name: string; input: unknown }) => 'rerun' | undefined | void`.
 
-```ts
-engine.prompt(input: PromptInput, options?: EnginePromptOptions): EngineTurn
+Continues the open turn or next held follow-up in `persistence`, or returns `null`. First replays previously streamed text as `text_delta`. `onAmbiguous` runs once per in-flight tool call: return `'rerun'` to repeat with the same `executionId`; otherwise the model is told it may have run.
 
-type PromptInput = string | Array<
-  | { type: 'text'; text: string }
-  | { type: 'image'; data: string | Bytes; mimeType: ImageMimeType; sourceRef?: string }
-  | { type: 'image'; data: Blob; mimeType?: ImageMimeType; sourceRef?: string }
-  | { type: 'image'; mimeType: ImageMimeType; sourceRef: string }
-  | { type: 'resource'; resource: { uri: string; text?: string } }
-  | { type: 'resource'; uri: string; text?: string }
->
+After three engine crashes (each resume counts the crash it resumes from), `resume()` emits a notice, rejects the stream and `result` with `code: 'crash_loop'`, makes no model or tool calls, and returns `null` thereafter.
 
-interface EnginePromptOptions {
-  signal?: AbortSignal
-  turnId?: string
-  onAmbiguous?: OnAmbiguous
-  yieldAt?: number
-}
-```
+### `engine.followUp`
 
-Starts a turn and returns it at once. Only one prompt runs at a time. An engine prompt also takes raw bytes and a `Blob` or `File` for images; raw bytes are copied before `prompt()` returns. `turnId`, 1 to 128 letters, digits, `.`, `_`, or `-`, lets a retried prompt continue or answer the same turn when the engine has a journal. Retrying the most recently ended turn with the same ID returns that turn, including after cancellation, without running its tools again. `prompt()` throws for malformed input, a closed engine, or another running prompt.
+`engine.followUp(input: FxSteeringInput): FxFollowUp`
 
-`yieldAt` works with `persistence` and is a time in milliseconds since the epoch. Once it has passed, the turn stops before its next model request with the stop reason `'yielded'`. The persistence store keeps the turn open, and the next `resume()` continues it without telling the model it was interrupted.
+`FxSteeringInput` is `string | readonly FxTextBlock[]` and `FxFollowUp` is `Promise<FxEngineTurn> & { readonly id: string; readonly accepted: Promise<{ id: string }> }`.
 
-### engine.resume
+Queues text as its own turn after the current turn ends, or immediately when idle. `accepted` resolves once stored. If no turn can start (due to `close()`, exit, or journal failure), both promises reject unless the follow-up is already stored in a journal.
 
-```ts
-engine.resume(options?: ResumeOptions): EngineTurn | null
+### `engine.checkpoint`
 
-interface ResumeOptions {
-  signal?: AbortSignal
-  onAmbiguous?: OnAmbiguous
-  yieldAt?: number
-}
+`engine.checkpoint(): Promise<Uint8Array>`
 
-type OnAmbiguous = (call: { executionId: string; name: string; input: unknown }) => 'rerun' | undefined
-```
+Exports opaque versioned bytes (`<= 4 MiB`) while idle. Rejects during an active turn or after `close()`. Restore with `createFxEngine({ checkpoint })` and resupply credentials, model, instructions, and tools. See [Save and restore](https://fx.sh/docs/lib/checkpoints.md).
 
-Continues the turn the last process left open in the persistence store, or the next held follow-up; `null` when there is none. `onAmbiguous` is called once for each tool call the turn left running. Return `'rerun'` to run it again under the same `executionId`; otherwise the model hears that it may have run. `yieldAt` works as for [`engine.prompt()`](#engineprompt). A resumed turn first sends, as `text_delta`, the reply the stopped process had started.
+### `engine.close`
 
-When the turn has crashed the engine three times, `resume()` doesn't continue it: fx sends no model request and runs no tool again, the stream sends fx's notice as text, the stream and `result` reject with an error whose `code` is `'crash_loop'`, and a later `resume()` returns `null`. Each resume counts the crash it resumes from.
+`engine.close(): Promise<void>`
 
-### engine.followUp
+Cancels any running turn and waits for exit. Calling `engine.close()` more than once is idempotent.
+
+### `EngineTurn`
 
 ```ts
-engine.followUp(input: string | { type: 'text'; text: string }[]): Promise<EngineTurn> & { id: string; accepted: Promise<{ id: string }> }
-```
-
-Queues text to run as its own turn once the current turn ends, or at once when none is running. `accepted` resolves once it's stored. When no turn can start for it, because `close()` began, the core exited, or a journal write failed, it rejects with that error, and so does `accepted` unless a journal stored it already.
-
-### engine.checkpoint
-
-```ts
-engine.checkpoint(): Promise<Uint8Array>
-```
-
-Returns the conversation as opaque, versioned bytes, up to 4 MiB, while no prompt runs. It rejects during a turn or after close. Restore it with `createFxEngine({ checkpoint })` and supply credentials, model, instructions, and tools again. See [Save and restore](https://fx.sh/docs/lib/checkpoints.md).
-
-### engine.close
-
-```ts
-engine.close(): Promise<void>
-```
-
-Cancels a running turn and waits for the engine to exit. Repeated calls are safe.
-
-### EngineTurn
-
-```ts
-interface EngineTurn extends AsyncIterable<TurnEvent> {
+interface FxEngineTurnResult { stopReason: FxStopReason; usage: FxUsage }
+type FxSteer = Promise<{ id: string; withdrawn?: true }> & { readonly id: string }
+interface FxEngineTurn extends AsyncIterable<FxTurnEvent> {
   readonly id: string | null
-  readonly result: Promise<{ stopReason: StopReason; usage: Usage }>
-  steer(input: string | { type: 'text'; text: string }[], id?: string): Promise<{ id: string; withdrawn?: true }> & { id: string }
+  readonly result: Promise<FxEngineTurnResult>
+  steer(input: FxSteeringInput, id?: string): FxSteer
   withdraw(id: string): Promise<'withdrawn' | 'already_placed'>
   yield(): Promise<void>
   cancel(options?: { reason?: 'handoff' }): void
 }
 ```
 
-An engine turn has one event consumer. Breaking out of its iterator cancels the turn. A turn stopped by [`yieldAt`](#engineprompt) or [`turn.yield()`](#turnyield) resolves with `stopReason: 'yielded'`. Read the events even when you only need the result, because a slow reader pauses output instead of growing an unbounded queue.
+`turn.steer`, `turn.withdraw`, `turn.yield`, and `turn.cancel` share `FxEngineTurn`. Each turn supports a single event consumer, and breaking out of iteration cancels the turn. Keep draining events even when awaiting `result`, because slow readers pause output so buffering stays bounded.
 
-### turn.steer
+### `turn.steer`
 
-While the model streams a reply, steering cuts it short, keeps the text written so far, and continues the turn with your instructions. While a tool call streams or a tool runs, steering waits for it to finish. Each steer holds up to 64 KiB of UTF-8 text; up to 64 steers, 1 MiB in total, can wait. The returned promise carries the steer's `id` at once. It resolves to `{ id }` once the turn takes the steer, and with `persistence` once its acceptance is stored too, or to `{ id, withdrawn: true }` when you withdrew it first. When the turn ends first, as a cancel or an abort ends it, the model never saw the steer, and it rejects with "the turn ended before it took the steer". A steer sent while a tool runs waits for that tool, so don't await it inside the tool. An `id` names one steer of the turn: reusing the `id` of an earlier steer in the turn rejects at once with "Invalid or repeated input id".
+`turn.steer(input: FxSteeringInput, id?: string): FxSteer`
 
-### turn.withdraw
+Cuts a streaming reply short while keeping emitted text, then continues the turn. While a tool streams or runs, steering waits (never await `steer()` inside a tool). Limits are 64 KiB UTF-8 per steer, up to 64 queued steers, and 1 MiB total.
 
-Takes a steer back before the model sees it. Resolves to `'withdrawn'`, or `'already_placed'` when it's too late.
+Exposes `readonly id` immediately. Resolves to `{ id }` once taken (and stored, when `persistence` is configured), or `{ id, withdrawn: true }` if withdrawn first. Rejects with `'the turn ended before it took the steer'` if the turn ends first.
 
-### turn.yield
+Reusing a steer `id` in the same turn (whether open, taken, or withdrawn) rejects immediately with `'Invalid or repeated input id'`. Steers refused before acceptance, such as when the queue is full, do not consume their `id`. The next turn may reuse any `id`.
+
+### `turn.withdraw`
+
+`turn.withdraw(id: string): Promise<'withdrawn' | 'already_placed'>`
+
+Cancels a queued steer before the model sees it.
+
+### `turn.yield`
+
+`turn.yield(): Promise<void>`
+
+Stops at the next safe point (before a model request after the first), ending with `stopReason: 'yielded'` while keeping the turn open for `resume()`. Resolves once accepted; keep draining events and await `result`. Repeated calls return the same promise. Throws `TypeError` without `persistence`.
 
 ```ts
-turn.yield(): Promise<void>
-```
+import { createFxEngine, createMemoryPersistence } from 'libfx'
 
-Stops the turn at its next safe point, the save before a model request after the turn's first, as [`yieldAt`](#engineprompt) does, but at any time. The turn resolves with `stopReason: 'yielded'`, the persistence store keeps it open, and the next `resume()` continues it without telling the model it was interrupted. The promise resolves once fx has the request, not when the turn stops; keep reading the events and await `turn.result`. Calling it again returns the same promise. It needs `persistence`; without it, `yield()` throws a `TypeError`.
-
-```js
+const engine = await createFxEngine({ apiKey: process.env.AI_GATEWAY_API_KEY!, persistence: createMemoryPersistence() })
 const turn = engine.prompt('Summarize the open issues.')
-setTimeout(() => turn.yield(), 10_000)
-for await (const event of turn) {
-  if (event.type === 'text_delta') process.stdout.write(event.delta)
-}
-const { stopReason } = await turn.result
-if (stopReason === 'yielded') {
-  // Later, in this process or another one on the same store:
-  const resumed = engine.resume()
-}
+setTimeout(() => void turn.yield(), 10_000)
+for await (const e of turn) if (e.type === 'text_delta') process.stdout.write(e.delta)
+if ((await turn.result).stopReason === 'yielded') engine.resume()
 ```
 
-### turn.cancel
+### `turn.cancel`
 
-Requests cancellation without waiting. It aborts model requests and the `signal` passed to tools; keep reading the events and await `turn.result` to see it finish. `{ reason: 'handoff' }` stores nothing more, so the next engine on the same persistence store continues the turn. A handoff needs `persistence`; without it, `cancel()` throws a `TypeError`.
+`turn.cancel(options?: { reason?: 'handoff' }): void`
 
-With `persistence`, a cancel goes into the journal ahead of the turn's end: on the native backend as soon as you call it, and on WebAssembly when the turn next sees it. `turn.result` says `cancelled` only once the turn's records are stored. If the process stops after the cancel is stored and before the turn's end is, `resume()`, or `prompt()` with that turn's `turnId`, ends the turn as `cancelled` without a model request, a tool rerun, or an `onAmbiguous` call. A new `prompt()` ends it as cancelled too. A cancel that comes after the turn yielded ends the turn first; when fx can't end it then, the result says `yielded` and the turn stays open. libfx 0.0.18 and earlier fail with `FxJournalVersionError` on a journal that holds a cancel.
+Non-blocking call that aborts model requests and tool `signal` instances. Passing `{ reason: 'handoff' }` stops writing so another engine can resume, and throws `TypeError` without `persistence`.
 
-### Persistence
+With `persistence`, `turn.cancel()` writes cancellation ahead of turn end (immediately on native; on the next poll in WebAssembly). `result` reports `'cancelled'` once stored. If the process stops before turn end, calling `resume()`, retrying `turnId`, or starting a new `prompt()` ends the turn as `'cancelled'` without rerunning tools or invoking `onAmbiguous`.
+
+Cancelling after a yield ends the turn when possible; otherwise `result` stays `'yielded'`. libfx `<= 0.0.18` throws `FxJournalVersionError` on journals containing a cancel record.
+
+### `Persistence`
 
 ```ts
+interface JournalRecord { cursor: string; data: Uint8Array }
+interface PersistenceLoadResult {
+  checkpoint?: { data: FxBytes; through: string }
+  journal?: Iterable<{ cursor: string; data: FxBytes }> | AsyncIterable<{ cursor: string; data: FxBytes }>
+  head?: string | null
+}
 interface Persistence {
-  load(): Promise<{
-    checkpoint?: { data: Bytes; through: string }
-    journal?: Iterable<{ cursor: string; data: Bytes }> | AsyncIterable<{ cursor: string; data: Bytes }>
-    head?: string | null
-  }>
-  append(input: {
-    expected: string | null
-    idempotencyKey: string
-    data: Uint8Array
-    barrier: boolean
-    marks?: JournalMark[]
-  }): Promise<{ cursor: string }>
+  load(): Promise<PersistenceLoadResult>
+  append(input: { expected: string | null; idempotencyKey: string; data: Uint8Array; barrier: boolean; marks?: FxJournalMark[] }): Promise<{ cursor: string }>
   saveCheckpoint?(input: { through: string; data: Uint8Array }): Promise<void>
   marks?: boolean
 }
-
-type JournalMark = { start: string } | { end: true } | { yield: true } | { accepted: string } | { step: string }
 ```
 
-A store for one conversation's records. libfx writes opaque bytes, and the store never parses them. `load()` resolves to `{}` for a new conversation. A store that keeps entries of its own after the last record returns `head`, the cursor the next `append()` names as `expected`; it defaults to the last record's cursor, or the checkpoint's `through`. `append()` rejects with `FxFencedError` when `expected` isn't the last stored cursor.
+Stores opaque bytes without parsing. `load()` resolves to `{}` when empty. `head` overrides the next `expected` cursor, defaulting to the last journal cursor or checkpoint `through`.
 
-The engine sends one `append()` at a time. `barrier` is `true` when libfx waits for the record before it goes on, such as before a tool call with effects, or before a turn's `result` resolves. A store may resolve a record with `barrier: false` before it's durable, if it keeps records in order and resolves a barrier only once it and every record before it are durable. Set `marks: true` to receive each record's `marks`, which say where turns start, yield, and end, and which inputs a turn took, so the store can track turns without reading records. Other marks may appear; keep or ignore them.
+Reject `append()` with `FxFencedError` (`code: 'FX_FENCED'`) when `expected` is stale. The engine sends one `append()` call at a time. When `barrier` is `true`, wait for durability (such as before side-effecting tools or resolving `result`). When `barrier` is `false`, `append()` may resolve early as long as order is preserved and the next barrier flushes prior records.
 
-`createMemoryPersistence()` returns a reference store that also exposes its `records` and `checkpoint`. See [Record as it runs](https://fx.sh/docs/lib/checkpoints.md#record-as-it-runs).
+Setting `marks: true` passes `FxJournalMark[]` (`{ start: string } | { end: true } | { yield: true } | { accepted: string } | { step: string }`; ignore unknown marks). **`FxJournalMark` is internal to `sdk/types/libfx.d.cts` and is not exported from any entry point.**
+
+`createMemoryPersistence(): MemoryPersistence` adds `readonly records: Array<JournalRecord & { idempotencyKey: string }>` and `readonly checkpoint: { through: string; data: Uint8Array } | null`. See [Record as it runs](https://fx.sh/docs/lib/checkpoints/reference.md#record-as-it-runs).
 
 ## HostTool
 
 ```ts
-interface HostTool {
-  name: string
-  description: string
-  inputSchema: Record<string, JsonValue>
-  execute(input: unknown, context: ToolContext): MaybePromise<unknown>
-  idempotent?: boolean
-  writes?: boolean
+interface FxHostTool<Input = any> {
+  name: string; description: string; inputSchema: FxJsonSchema
+  execute: (input: Input, context: FxToolContext) => unknown
+  idempotent?: boolean; writes?: boolean; providerExecuted?: false
 }
+interface FxAgentHostTool<Input = any> extends FxHostTool<Input> { idempotent: boolean }
+interface FxProviderTool { name: 'web_search'; providerExecuted: true; execute?: never }
+type FxTool = FxHostTool | FxProviderTool
+type FxAgentTool = FxAgentHostTool | FxProviderTool
+type FxKeyedTool = (Omit<FxHostTool, 'name'> & { name?: string }) | (Omit<FxProviderTool, 'name'> & { name?: 'web_search' })
+type FxAgentKeyedTool = (Omit<FxAgentHostTool, 'name'> & { name?: string }) | (Omit<FxProviderTool, 'name'> & { name?: 'web_search' })
+type FxTools = readonly FxTool[] | { readonly [name: string]: FxKeyedTool }
+type FxAgentTools = readonly FxAgentTool[] | { readonly [name: string]: FxAgentKeyedTool }
 ```
 
-| Field | Description |
-| --- | --- |
-| `name` | 1 to 64 letters, digits, `_`, or `-`, unique in the agent. In an object keyed by name, the key is the name, and a `name` that differs from it throws. |
-| `description` | What the model reads to decide when to call it. |
-| `inputSchema` | A JSON Schema object for the input. |
-| `execute` | Runs one call. Validate and authorize inside it. |
-| `idempotent` | Required by `createFxAgent()`. `true` when running a call twice is safe, so a call cut off by a crash runs again; `false` when it isn't, so a cut-off call never runs again on its own. A durable agent starts an `idempotent: true` call that doesn't write as soon as the model asks for it, while it saves the call. On an engine, it defaults to `false`. |
-| `writes` | Calls don't overlap others: one starts after every earlier call in the response finishes. Defaults to the opposite of `idempotent`. |
+`name` must be 1 to 64 characters matching `[A-Za-z0-9_-]` and unique per agent. It is optional in keyed objects, and when provided it must match the key.
 
-A string result is sent as is, and any other value as JSON. A thrown error becomes a failed tool result carrying its message. The model reads at most 64 KiB of a result's text: a string or JSON result over that reaches it as a failed tool result instead, and a [ToolResult](#toolresult)'s `text` is cut short with a note.
+Validate inputs and authorize callers inside `execute`. Returned strings are sent as-is, `undefined` sends `'null'`, `FxToolResult` sends rich content, and other values are JSON-stringified. Thrown errors become failed tool results. The text limit is 64 KiB: oversized strings or JSON fail, while `FxToolResult.text` truncates with a note.
 
-### ToolContext
+`idempotent` is required on `createFxAgent()` and defaults to `false` on `createFxEngine()`. Setting `idempotent: true` allows reruns after a crash and lets the tool start concurrently while saving when `!writes`. `writes` prevents overlapping calls within a single response and defaults to `!idempotent`.
+
+### `ToolContext`
 
 ```ts
-interface ToolContext {
-  signal: AbortSignal
-  executionId: string
-  sessionId: string
-  context?: JsonValue
-  observation?: FxToolObservation
+interface FxToolContext { signal: AbortSignal; executionId: string; sessionId: string; context?: JsonValue; observation?: FxToolObservation }
+interface FxWaitRequest { kind: 'approval' | 'question' | 'mcp_form' | 'mcp_url'; externalId?: string | number; server?: string; prompt?: string; schemaJson?: string; questions?: { question: string; options?: { label: string; description?: string }[] }[] }
+interface FxWaitResponse<T = unknown> { outcome: 'accepted' | 'denied' | 'cancelled' | 'failed' | 'timed_out'; answers?: string[]; value?: T }
+interface FxToolObservation {
+  wait<T>(request: FxWaitRequest, run: () => MaybePromise<FxWaitResponse<T>>): Promise<FxWaitResponse<T>>
+  mcp<T>(identity: { server: string | null; tool: string; correlationId?: string }, run: (req: { correlationId: string | undefined }) => MaybePromise<T>): Promise<T>
+  childObserve(): FxObserve
+  /** @deprecated */ childHooks(): FxHooks
 }
 ```
 
-`signal` aborts when the turn is cancelled. `executionId` is the model's id for the call, the same when the call runs again after a crash. `context` is a copy of the JSON passed to [`agent.session()`](#agentsession), taken when you called it.
+`signal` aborts on cancel; `executionId` stays identical across crash reruns; `context` is the snapshot copied by `agent.session()` (`null` becomes `undefined`). When `observe` is installed, `context.observation` exposes `wait()`, `mcp()` (used by `libfx/mcp`), and `childObserve()`. Observation does not make permission decisions: always run the host effect even when `observation` is absent.
 
-When `observe` is installed, `context.observation` provides `wait(request, effect)` to observe a host-owned approval or question and `childObserve()` to link a host-created child engine. `childHooks()`, its old name, still works and is deprecated. Observation does not make permission decisions: always run the host effect, even when `observation` is absent.
-
-### ToolResult
+### `ToolResult`
 
 ```ts
-interface ToolResult {
-  type: 'libfx.tool-result'
-  text: string
-  images: Array<{ type: 'image'; mimeType: string; data?: string; sourceRef?: string }>
-  isError?: boolean
-}
+type FxToolImage = { type: 'image'; mimeType: string; data: string; sourceRef?: string } | { type: 'image'; mimeType: string; data?: undefined; sourceRef: string }
+interface FxToolResult { type: 'libfx.tool-result'; text: string; images: readonly FxToolImage[]; isError?: boolean }
 ```
 
-Returns images: base64 `data`, or a host-owned `sourceRef` with no `data`. Up to 8 images, each with at most 5 MiB of base64 data, in at most 8 MiB serialized. Tool images don't take raw bytes or Blobs and don't run `resizeImage`. Models without image input receive an omission notice.
+Up to 8 images (base64 `data` or `sourceRef`-only; no raw bytes/`Blob`, no `resizeImage`), `<= 5 MiB` base64 each, `<= 8 MiB` serialized total. Models without vision receive an omission notice.
 
-### ProviderTool
+### `ProviderTool`
 
-```ts
-interface ProviderTool {
-  name: 'web_search'
-  providerExecuted: true
-}
-```
+`{ name: 'web_search', providerExecuted: true }`
 
-AI Gateway's web search, run at the provider. libfx supplies its schema; omit `execute`. Its calls produce the same `tool_start` and `tool_end` events as host tools. `web_search` is the only provider tool.
+Enables AI Gateway's provider-executed web search, the only supported provider tool. Omit `execute`. Standard `tool_start` and `tool_end` events still fire.
 
 ## TerminalRuntime
 
-```ts
-interface TerminalRuntime {
-  interactive: Promise<void>
-  exited: Promise<number>
-  write(data: string | Uint8Array): void
-  resize(): void
-  abort(): void
-}
-```
+Exported as `FxTerminal`: `{ readonly interactive: Promise<void>; readonly exited: Promise<number>; write(data: string | Uint8Array): void; resize(): void; abort(): void }`.
 
-| Member | Description |
-| --- | --- |
-| `interactive` | Resolves after the terminal reaches its input loop and the adapter's optional `drain()` finishes. Rejects if fx exits before then or draining fails. |
-| `exited` | Resolves with the exit code. An explicit abort uses `130`. |
-| `write(data)` | Sends text or bytes as input. Ctrl+C in string input also cancels host effects; it doesn't stop the runtime. |
-| `resize()` | Wakes fx to read the adapter's current `cols` and `rows`. It takes no dimensions. |
-| `abort()` | Stops the runtime and releases its data, key, and resize subscriptions. Returns at once; await `exited` for the code. |
+`interactive` resolves after entering the input loop and finishing any optional `adapter.drain()`, and rejects on early exit or a drain error. `exited` resolves with the exit code (`130` on `abort()`).
 
-### createFxTerminal
+`write(data)` sends text or bytes; `Ctrl+C` in string input also cancels host effects without stopping the runtime. `resize()` reads the current `adapter.cols` and `adapter.rows` (taking no arguments). `abort()` stops the runtime and unsubscribes immediately; await `exited` afterward.
 
-```ts
-createFxTerminal(options: TerminalOptions): Promise<TerminalRuntime>
-```
+### `createFxTerminal`
 
-Starts the interactive fx terminal. The packaged terminal uses WebAssembly in Node and browsers and needs JSPI. Await `runtime.interactive` before sending input.
+`createFxTerminal(options: FxNodeTerminalOptions | FxBrowserTerminalOptions | FxWasmTerminalOptions): Promise<FxTerminal>`
 
-#### TerminalOptions
+Starts the interactive terminal (`fx-term.wasm`; requires JSPI in Node and browsers). Await `runtime.interactive` before sending input.
 
-```ts
-interface TerminalOptions {
-  terminal: TerminalAdapter
-  env?: Record<string, string>
-  args?: string[]
-  fetch?: Fetch
-  onEvent?: (event: DiagnosticEvent) => void
-  interruptKey?: string
-  clipboard?: { writeText(text: string): unknown } | null
-  openUrl?: (url: string) => unknown
-  workspace?: WorkspaceAdapter
-  configStore?: ConfigStore
-  promptHistoryStore?: PromptHistoryStore
-  sessionStore?: SessionStore
-  oauthSessionStore?: OAuthSessionStore
-  wasm?: WasmSource
-  // Node.js
-  backend?: 'auto' | 'native' | 'wasm'
-  nativeAddon?: string | URL | object | false
-}
-```
+#### `TerminalOptions`
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `terminal` | UI adapter for input, output, and size. | Required |
-| `env` | Terminal environment, including `AI_GATEWAY_API_KEY` when you supply a credential directly. | `{}` |
-| `args` | CLI arguments, such as `['--resume', 'last']`. | `[]` |
-| `fetch` | Host HTTP transport for the terminal's sign-in, model, and usage requests. Keep each request's `redirect: 'manual'`: these requests carry a credential or a sign-in code, so fx takes a redirect as a refused or failed request. | `globalThis.fetch` |
-| `interruptKey` | String input containing this key also cancels running host effects. `''` turns it off. | `'\x03'` (Ctrl+C) |
-| `clipboard` | Where copies go. `null` turns copying off. | `navigator.clipboard` |
-| `openUrl` | Opens a URL; return `false` when it wasn't opened. | Not supplied |
-| `wasm` | Terminal WebAssembly asset; required with `libfx/wasm`. | Packaged `fx-term.wasm` |
-| `backend` | Node only. The package has no native terminal, so `'native'` fails. | `'auto'` |
-| Stores and `workspace` | Optional terminal host integrations below. | Not supplied |
+`FxTerminalOptions` defines the shared terminal options. `FxNodeTerminalOptions` adds `backend` and `nativeAddon` for Node.
 
-Store methods can return their value directly or in a promise. The declarations type the stores as `unknown` and the workspace as `FxWorkspace`. See [Terminal](https://fx.sh/docs/lib/terminal.md) for method signatures and revision rules:
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `terminal` | [`FxTerminalAdapter`](#terminaladapter) | Required | Adapter providing I/O and terminal dimensions. |
+| `env?` | `Readonly<Record<string, string>>` | `{}` | Environment map, such as `AI_GATEWAY_API_KEY`. |
+| `args?` | `readonly string[]` | `[]` | CLI arguments, such as `['--resume', 'last']`. |
+| `fetch?` | `FxFetch` | `globalThis.fetch` | Used for sign-in, model, and usage calls. Preserve `redirect: 'manual'`. |
+| `onEvent?` | `(event: FxTerminalEvent) => void` | None | Terminal diagnostic callback. |
+| `interruptKey?` | `string` | `'\x03'` (`Ctrl+C`) | Cancels host effects in string input; pass `''` to disable. |
+| `clipboard?` | `{ writeText(text: string): unknown } \| null` | `navigator.clipboard` | Pass `null` to disable copying. |
+| `openUrl?` | `(url: string) => unknown` | None | Opens a URL; return `false` if not opened. |
+| `wasm?` | `FxNodeWasmSource \| FxWasmSource` | Packaged `fx-term.wasm` | Required on `libfx/wasm` (`FxWasmSource`). |
+| `backend?` | `FxBackendChoice` | `'auto'` | Node only. No native terminal ships; `'native'` fails without a custom addon. |
+| `nativeAddon?` | `string \| URL \| false \| object` | Platform addon | Node only. Custom addon object, path, URL, or `false`. |
+| `workspace?` | `FxWorkspace` | None | Terminal-only browser workspace adapter (not accepted by agents). |
+| `configStore?`, `promptHistoryStore?`, `sessionStore?`, `oauthSessionStore?` | `unknown` | None | Terminal-only persistence stores (not accepted by agents). |
 
-| Interface | Contract |
-| --- | --- |
-| `ConfigStore` | [`get(id)` and `set(id, value)`](https://fx.sh/docs/lib/terminal.md#config-store) |
-| `PromptHistoryStore` | [`load`, `append`, and `clear`](https://fx.sh/docs/lib/terminal.md#prompt-history-store) |
-| `SessionStore` | [`load`, `commit`, `list`, and `remove`](https://fx.sh/docs/lib/terminal.md#session-store) |
-| `OAuthSessionStore` | [`load`, `commit`, and `remove`](https://fx.sh/docs/lib/terminal.md#device-login) |
-| `WorkspaceAdapter` | [`info`, `permission`, `exec`, and `readFile`](https://fx.sh/docs/lib/terminal.md#browser-workspace) |
+Store and workspace contracts may be synchronous or asynchronous (see [Terminal](https://fx.sh/docs/lib/terminal.md)): [`ConfigStore`](https://fx.sh/docs/lib/terminal.md#config-store) (`get`, `set`), [`PromptHistoryStore`](https://fx.sh/docs/lib/terminal.md#prompt-history-store) (`load`, `append`, `clear`), [`SessionStore`](https://fx.sh/docs/lib/terminal.md#session-store) (`load`, `commit`, `list`, `remove`), [`OAuthSessionStore`](https://fx.sh/docs/lib/terminal.md#device-login) (`load`, `commit`, `remove`), and [`FxWorkspace`](https://fx.sh/docs/lib/terminal.md#browser-workspace) (`info`, `permission`, `exec` returning `FxWorkspaceExecResult`, `readFile`).
 
-These stores belong to the terminal. They don't configure an agent.
-
-### TerminalAdapter
+### `TerminalAdapter`
 
 ```ts
-interface TerminalAdapter {
-  readonly cols: number
-  readonly rows: number
-  write(bytes: Uint8Array): void
-  onData(callback: (data: string | Uint8Array) => void): (() => void) | void
-  onResize(callback: () => void): (() => void) | void
-  onKeyData?(callback: (data: string | Uint8Array) => void): (() => void) | void
+interface FxTerminalAdapter {
+  readonly cols: number; readonly rows: number; write(bytes: Uint8Array): void
+  onData(cb: (data: string | Uint8Array) => void): (() => void) | void
+  onResize(cb: () => void): (() => void) | void
+  onKeyData?(cb: (data: string | Uint8Array) => void): (() => void) | void
   drain?(): unknown
 }
 ```
 
-Subscription methods return unsubscribe functions. Keep the dimensions current before emitting a resize. Use `drain()` when your UI needs to flush pending output before the terminal counts as interactive. `xtermAdapter()` handles all of this for xterm.js.
+Subscriptions return optional unsubscribe callbacks. Update `cols` and `rows` before firing resize; `drain()` flushes output before `interactive` resolves.
 
 ## McpAdapter
 
-### createMcpAdapter
+### `createMcpAdapter`
 
-From `libfx/mcp`:
+`createMcpAdapter(client: McpClient, options?: McpAdapterOptions): Promise<McpAdapter>`
+
+Imported from `libfx/mcp`.
 
 ```ts
-createMcpAdapter(client: McpClient, options?: McpAdapterOptions): Promise<McpAdapter>
-
-interface McpAdapterOptions {
-  serverName?: string
-  propagateCorrelation?: boolean
-  prefix?: string
-  resources?: string[]
-  prompts?: Array<string | { name: string; arguments?: Record<string, string> }>
-}
-
-interface McpAdapter {
-  tools: HostTool[]
-  instructions: string
-  close(): Promise<void>
-}
+interface McpAdapterOptions { serverName?: string; propagateCorrelation?: boolean; prefix?: string; resources?: readonly string[]; prompts?: readonly (string | { name: string; arguments?: Record<string, string> })[] }
+interface McpAdapter { tools: FxAgentHostTool[]; instructions: string; close(): Promise<void> }
 ```
 
-`McpClient` is your connected MCP TypeScript SDK v1 client. It must implement `listTools()` and `callTool(params, resultSchema?, options?)`. The `resources` option also needs `readResource({ uri })`, and `prompts` needs `getPrompt({ name, arguments? })`.
+`McpClient` (MCP SDK v1) requires `listTools(params?)` and `callTool(params, resultSchema?, options?)`, plus `readResource({ uri })` when `resources` is set and `getPrompt({ name, arguments? })` when `prompts` is set. `getServerVersion()` and `close()` are optional.
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `prefix` | Prefix for the tool names the model sees: letters, digits, `_`, and `-`. | `''` |
-| `serverName` | Local server identity in hook events. | Client's reported server name, or `null` |
-| `propagateCorrelation` | Adds an opaque UUID in `_meta["libfx/correlationId"]` and emits `mcp.request` for it. Does not request progress notifications. | `false` |
-| `resources` | Resource URIs whose text joins the instructions. | `[]` |
-| `prompts` | Prompt names, or name and arguments objects, whose text joins the instructions. | `[]` |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `serverName?` | `string` | `getServerVersion()?.name ?? null` | Server label reported in observation events. |
+| `propagateCorrelation?` | `boolean` | `false` | Sends an opaque UUID in `_meta['libfx/correlationId']` and emits `mcp.request` (no progress notifications). |
+| `prefix?` | `string` | `''` | Prepended to tool names using `[A-Za-z0-9_-]`. Other characters become `_`, truncated to 64 characters with `_2`-style suffixes on collision. Calls keep original names. |
+| `resources?` | `readonly string[]` | None | Resource URIs fetched into `instructions` at creation. |
+| `prompts?` | `readonly (string \| { name: string; arguments?: Record<string, string> })[]` | None | Prompts fetched into `instructions` at creation. |
 
-Creation lists the tools, following up to 64 pages, and fetches the requested context. More than 64 pages, invalid or repeated cursors, duplicate tool names, or instructions over 64 KiB fail creation. The model sees each tool's name with `prefix` added, any other character replaced with `_`, and cut to 64 characters, with a suffix such as `_2` when two names collide. Calls to the client keep the original tool names. Cancellation reaches the client's third `callTool` argument as `{ signal }`. Results have the same 64 KiB text limit as other [host tool](#hosttool) results, and a result with images is sent as a [ToolResult](#toolresult). Every tool comes with `idempotent: false`; set it to `true` on a tool you know is safe to run twice. `adapter.close()` calls `client.close()` once, if the client has it; close the agent first.
+Creation fails on `> 64` tool pages, invalid or repeated cursors, duplicate tool names, or combined `instructions > 64 KiB`. Tool calls forward `{ signal }` as `callTool`'s third argument, share the 64 KiB text limit, return images via `FxToolResult`, and default to `idempotent: false`. Calling `adapter.close()` calls `client.close()` once; close the agent first.
 
 ## SkillsAdapter
 
-### createSkillsAdapter
+### `createSkillsAdapter`
 
-From `libfx/skills`, also re-exported by `libfx/skills/node`:
+`createSkillsAdapter(records: readonly SkillRecord[]): SkillsAdapter`
 
-```ts
-createSkillsAdapter(records: SkillRecord[]): SkillsAdapter
-
-interface SkillRecord {
-  name: string
-  description?: string
-  instructions: string
-  resources?: Array<{ uri: string; text: string }>
-  tools?: Tool[]
-}
-
-interface SkillsAdapter {
-  instructions: string
-  tools: Tool[]
-}
-```
-
-Combines up to 64 loaded records into instructions and a tool array. Skill names must be unique. Resource text is included as given; this function doesn't fetch resources or read files. Invalid records, duplicate names, or combined instructions over 64 KiB throw. Spread the result into `createFxAgent({ ...skills })`.
-
-### loadSkillFile
-
-From `libfx/skills/node`, for Node or Bun:
+Imported from `libfx/skills` (and re-exported by `libfx/skills/node`).
 
 ```ts
-loadSkillFile(path: string, options?: LoadSkillFileOptions): Promise<LoadedSkill>
-
-interface LoadSkillFileOptions {
-  readFile?: (path: string, encoding: 'utf8') => MaybePromise<string>
-  resources?: Array<{ uri: string; text: string }>
-  tools?: Tool[]
-}
-
-interface LoadedSkill extends SkillRecord {
-  description: string
-  resources: Array<{ uri: string; text: string }>
-  tools: Tool[]
-}
+interface SkillResource { uri: string; text: string }
+interface SkillRecord { name: string; instructions: string; description?: string; resources?: readonly SkillResource[]; tools?: readonly FxAgentTool[] }
+interface SkillsAdapter { instructions: string; tools: FxAgentTool[] }
 ```
 
-Reads one file as UTF-8 with Node's `readFile`, or the function you supply. It reads simple `name: value` and `description: value` frontmatter and returns the rest as instructions, with the `resources` and `tools` you pass. Without a name, it uses the file name without `.md`, so a `SKILL.md` without one is named `SKILL`. Without a description, `description` is `''`. It isn't a general YAML parser, and it doesn't scan directories or load referenced files. File errors and unterminated frontmatter reject the promise.
+Combines up to 64 records with no file or network reads. Throws on invalid records, duplicate names, or combined `instructions > 64 KiB`. Spread the result into `createFxAgent({ ...skills })`.
+
+### `loadSkillFile`
+
+`loadSkillFile(path: string, options?: LoadSkillFileOptions): Promise<LoadedSkill>`
+
+Imported from `libfx/skills/node` (Node and Bun). `LoadSkillFileOptions` accepts `{ readFile?: (path: string, encoding: 'utf8') => MaybePromise<string>; resources?: readonly SkillResource[]; tools?: readonly FxAgentTool[] }`. `LoadedSkill` extends `SkillRecord` with required `description`, `resources`, and `tools`.
+
+Reads one UTF-8 file with no directory scan and parses flat, single-line `name: value` and `description: value` frontmatter (not full YAML). Defaults `name` to the filename without `.md` (such as `SKILL`) and `description` to `''`. Rejects on I/O errors or unterminated frontmatter.
 
 ## Helpers
 
-### listModels
+### `listModels`
 
-```ts
-listModels(options: { apiKey: string; fetch?: Fetch }): Promise<string[]>
-```
+`listModels(options: FxListModelsOptions): Promise<string[]>`
 
-Returns AI Gateway's chat model ids, sorted and unique, from one catalog request: its language models, its routers, such as `vercel/auto`, and your team's virtual models, such as `vmc/<name>`. It works without creating an agent or loading an engine. Rejects on invalid options, a failed HTTP response, malformed catalog data, or a catalog over 4 MiB or 10,000 entries.
+Accepts `{ apiKey: string; fetch?: FxFetch }`. Returns sorted, unique AI Gateway chat model IDs (language models, routers such as `vercel/auto`, and virtual models `vmc/<name>`) from one request without starting an engine. Rejects on invalid options, HTTP errors, redirects (`LIBFX_REDIRECT_REFUSED`), malformed data, or catalogs exceeding `4 MiB` or `10,000` entries.
 
-### getBackendInfo
+### `getBackendInfo`
 
-Node only, from `libfx` or `libfx/node`:
+`getBackendInfo(options?: FxBackendInfoOptions): Promise<FxBackendInfo>`
 
-```ts
-getBackendInfo(options?: {
-  surface?: 'agent' | 'terminal'
-  backend?: 'auto' | 'native' | 'wasm'
-  nativeAddon?: string | URL | object | false
-  wasm?: WasmSource
-}): Promise<BackendInfo>
-```
+Node only (`libfx` and `libfx/node`). Accepts `{ surface?: 'agent' | 'terminal'; backend?: FxBackendChoice; nativeAddon?: string | URL | false | object; wasm?: FxNodeWasmSource }`, defaulting to `surface: 'agent'` and `backend: 'auto'`.
 
-`surface` defaults to `'agent'` and `backend` to `'auto'`. The asset options mean the same as for the factories. No credentials are needed. Unknown options reject with a `TypeError`.
+Stops at the first available backend; expected load failures resolve with `available: false` and never reject. Rejects with `TypeError` on unknown options. Loads the native addon or compiles WebAssembly (remote WebAssembly URLs may fetch) without starting an engine or checking credentials.
 
-#### BackendInfo
+#### `BackendInfo`
 
-```ts
-interface BackendInfo {
-  surface: 'agent' | 'terminal'
-  backend: 'native' | 'wasm-jspi' | 'unavailable'
-  attempts: Array<{
-    backend: 'native' | 'wasm-jspi'
-    available: boolean
-    reason: null | { code: string; message: string; causeCode?: string | number }
-  }>
-}
-```
+`FxBackendInfo` is `{ surface: 'agent' | 'terminal'; backend: 'native' | 'wasm-jspi' | 'unavailable'; attempts: FxBackendAttempt[] }`. Each `FxBackendAttempt` is `{ backend: 'native' | 'wasm-jspi'; available: true; reason: null }` or `{ backend: 'native' | 'wasm-jspi'; available: false; reason: FxBackendReason }`, where `FxBackendReason` is `{ code: FxBackendReasonCode; message: string; causeCode?: string | number }`.
 
-Attempts appear in selection order and stop at the first available backend. A successful attempt has `reason: null`. Expected loading failures resolve with an unavailable result instead of rejecting.
-
-| Reason code | Description |
+| Code | Meaning |
 | --- | --- |
-| `LIBFX_UNSUPPORTED_PLATFORM` | libfx has no native addon for this platform and architecture. |
-| `LIBFX_NATIVE_ARTIFACT_MISSING` | The addon package for this platform isn't installed, or the native file is absent. The message names a missing package. |
-| `LIBFX_NATIVE_LOAD_FAILED` | Node couldn't load the addon. |
-| `LIBFX_NATIVE_API_MISMATCH` | The addon's API revision is incompatible. |
-| `LIBFX_NATIVE_SURFACE_MISSING` | The addon doesn't implement the requested agent or terminal. |
-| `LIBFX_NATIVE_DISABLED` | `nativeAddon: false` turned native loading off. |
-| `LIBFX_JSPI_UNAVAILABLE` | The runtime has no JSPI support. |
-| `LIBFX_WASM_LOAD_FAILED` | The WebAssembly asset couldn't load or compile. |
+| `LIBFX_UNSUPPORTED_PLATFORM` | No native addon exists for the current OS and architecture. |
+| `LIBFX_NATIVE_ARTIFACT_MISSING` | Addon package or file is missing; the error message names the package. |
+| `LIBFX_NATIVE_LOAD_FAILED` | Node failed to load the native addon. |
+| `LIBFX_NATIVE_API_MISMATCH` | Native addon exposes an incompatible API revision. |
+| `LIBFX_NATIVE_SURFACE_MISSING` | Native addon lacks the requested `agent` or `terminal` surface. |
+| `LIBFX_NATIVE_DISABLED` | Caller passed `nativeAddon: false`. |
+| `LIBFX_JSPI_UNAVAILABLE` | Runtime does not support JSPI. |
+| `LIBFX_WASM_LOAD_FAILED` | WebAssembly module failed to load or compile. |
 
-The probe loads the native module or compiles WebAssembly. It doesn't start an engine, validate credentials, or make a model request, though a remote WebAssembly asset can still cause a fetch.
+### `supportsJspi`
 
-### supportsJspi
+`supportsJspi(): boolean`
 
-```ts
-supportsJspi(): boolean
-```
+Checks for `WebAssembly.Suspending` and `WebAssembly.promising` without loading WebAssembly. Native Node agents do not need JSPI.
 
-Checks for `WebAssembly.Suspending` and `WebAssembly.promising` without loading WebAssembly. Check it before creating a browser agent or terminal; the native Node agent doesn't need JSPI.
+### `xtermAdapter`
 
-### xtermAdapter
+`xtermAdapter(term: FxXtermLike): FxTerminalAdapter`
 
-```ts
-xtermAdapter(term: import('@xterm/xterm').Terminal): TerminalAdapter
-```
+Wraps an xterm.js-compatible terminal (matching the structural `FxXtermLike` interface). Forwards I/O, dimensions, and resize events; leaves `Meta+C` and `Meta+X` to xterm.js during a selection; and sends plain left clicks (no drag) when mouse tracking is off. The caller still opens and disposes of the terminal.
 
-Wraps an xterm.js terminal and forwards input, output, size, and resize notifications. It installs a key handler for fx's key encodings when xterm supports that hook, and leaves Meta+C and Meta+X to xterm.js while it has a selection. While xterm.js has mouse tracking off, a plain left click without a drag reaches fx as a mouse click. You still open and dispose of the xterm.js instance.
+### `encodeXtermKeyEvent`
 
-### encodeXtermKeyEvent
+`encodeXtermKeyEvent(event: FxKeyEventLike): string | null`
 
-```ts
-encodeXtermKeyEvent(event: KeyboardEvent): string | null
-```
-
-Returns an escape sequence for Shift+Enter, and for Meta+Backspace, Meta+arrow keys, and Meta+A, C, X, or Z, with or without Shift. Returns `null` for keys it doesn't handle, events other than keydown, and Alt or Ctrl combinations, meaning the terminal should handle the key normally.
+Encodes `Shift+Enter`, `Meta+Backspace`, `Meta+Arrow*`, and `Meta+A`, `C`, `X`, and `Z` (with or without `Shift`). Returns `null` for unhandled keys, non-`keydown` events, and `Alt` or `Ctrl` combinations.
 
 ## Instrumentation
 
-Pass `observe` to `createFxAgent()` or `createFxEngine()` to observe execution on native and WebAssembly backends. `hooks` is the old name of this option, with the same shape and behavior; it still works and is deprecated, and passing both throws a `TypeError`. libfx does not load a tracing library; your host owns event export, redaction, and how events become spans.
+Pass `observe` to `createFxAgent()` or `createFxEngine()` for semantic execution facts on native and WebAssembly. `hooks` is a deprecated alias (`FxHooks = FxObserve`). Your host owns export, redaction, and span mapping; libfx loads no tracing library.
+
+Passing both `observe` and `hooks` does not throw synchronously: `createFxEngine()` rejects asynchronously with `TypeError`, while `createFxAgent()` returns an agent whose first turn ends with `stopReason: 'error'` (`TypeError: pass observe or hooks, not both; hooks is the old name of observe`).
 
 ```ts
 import { createFxAgent } from 'libfx'
 
 const agent = createFxAgent({
   observe: {
-    onEvent(event) {
-      console.log(event.type, event.executionId)
-    },
-    onError(error) {
-      console.error('Instrumentation callback failed', error)
-    },
+    onEvent: (event) => console.log(event.type, event.executionId),
+    onError: (error) => console.error('Instrumentation callback failed', error),
   },
 })
 ```
 
-### FxObserve
+### `FxObserve`
 
 ```ts
 interface FxObserve {
@@ -1173,107 +915,83 @@ interface FxObserve {
 }
 ```
 
-`captureContent` defaults to `false`. Turn it on only when you need messages, instructions, tool arguments and results, input prompts and answers, or schemas. These can contain sensitive application data, so redact them before export. Each event has a shared 64 KiB text budget, at most 128 collection entries, and at most 8 KiB per tool input schema. `contentTruncated` marks omissions. JSON text may be a prefix after truncation; an input schema remains complete JSON or `null`. Credentials, headers, raw image bytes, and opaque provider replay state are not fields in the hook protocol.
+Setting `captureContent` (default `false`) includes bounded messages, instructions, tool arguments and results, input prompts and answers, and schemas. Redact captured data before exporting it. Budgets are 64 KiB for text, 128 collection entries, and 8 KiB per tool schema (`contentTruncated` flags omissions; JSON text may truncate, while schemas remain valid JSON or `null`). Credentials, headers, raw image bytes, and opaque provider replay state are never included.
 
-Callbacks run in delivery order, but their promises are not awaited. Throws and rejected promises go to `observe.onError`; failures in either callback do not interrupt or retry agent work. A slow synchronous callback still delays delivery. Hooks are best-effort observations, not a durable or exactly-once export stream. Existing `onEvent` diagnostics and turn events stay separate.
+Events are delivered in order, and returned promises are not awaited. Thrown errors and rejections route to `observe.onError` and never interrupt work, though slow synchronous callbacks still delay delivery. Delivery is best-effort with no durability or exactly-once guarantee.
 
-`FxHooks` is a deprecated alias of `FxObserve`.
+Pass `context.observation.childObserve()` as a child engine's `observe` option to link parent metadata. Linking parent metadata grants no cross-engine tool authorization.
 
-For a host-created child engine, pass `context.observation.childObserve()` as its `observe` to retain the parent relationship. Hook metadata does not authorize a child session to run another engine's host tools.
+### `FxHookEvent`
 
-### FxHookEvent
+Discriminated union (`type`, `data`). Envelope: `version: 1`, `timestamp` (epoch ms), `sessionId`, `rootSessionId`, `parentSessionId`, `sourceSessionId`, `workId`, optional `parentTurnId`/`parentCallId`, `turnId` (`null` on journal receipts), `executionId` (fresh per prompt/resume; `null` on journal receipts), `stepIndex` (1-based or `0`), `contentCaptured`, `contentTruncated`.
 
-The exported `FxHookEvent` type is a discriminated union with `type` and `data`. Its envelope includes protocol `version: 1`, epoch-millisecond `timestamp`, `sessionId`, `rootSessionId`, and parent or durable-work identities where present. `turnId` identifies the logical turn; `executionId` is fresh for each prompt or resume. Session-scoped journal receipts have `null` turn and execution ids.
-
-| Events | What they observe |
+| Events | Observes |
 | --- | --- |
-| `turn.start`, `turn.end`, `step.start`, `step.end` | Execution and step boundaries; `turn.end.data.handoff` marks an explicit host handoff |
-| `model.start`, `model.end` | Model calls, including calls for compaction, review, vision, and titles; `purpose` identifies the kind |
-| `model.admitted`, `model.output_start` | Provider admission and the first output |
-| `tool.start`, `tool.end`, `tool.result` | Tool execution and acceptance into the conversation; `tool.result` is not a storage receipt |
-| `permission.start`, `permission.end` | Permission evaluation, separate from whether human input is requested |
-| `wait.start`, `wait.end` | Actual approvals, questions, MCP forms, and MCP URL requests, paired by request id |
-| `mcp.start`, `mcp.end`, `mcp.request` | Server, remote tool or action, owning fx call, and correlation when enabled. `mcp.end` no longer reports the deprecated `input_required` status, because fx answers that round itself |
-| `delegation` | Child session and work identity, including dispatch, completion, replay, failure, cancellation, and feedback. `createFxAgent()` and `createFxEngine()` sessions have no subagent tool, so they never emit it |
-| `journal.restore`, `journal.commit`, `journal.error` | Restored position, successful append cursor and sequence range, or storage failure |
+| `turn.start`, `turn.end`, `step.start`, `step.end` | Boundaries; `turn.end.data.outcome` (`completed\|interrupted\|failed\|paused\|yielded\|cancelled\|fenced`), optional `handoff` |
+| `model.start`, `model.end` | Model calls; `purpose`: `'agent' \| 'compaction' \| 'vision' \| 'title' \| 'permission_review' \| 'auxiliary'` |
+| `model.admitted`, `model.output_start` | Provider admission and first output (`modelCallId`) |
+| `tool.start`, `tool.end`, `tool.result` | Execution (`rerun`) and conversation acceptance (`tool.result` is not a storage receipt) |
+| `permission.start`, `permission.end` | Permission evaluation, separate from prompting a human |
+| `wait.start`, `wait.end` | Approvals, questions, MCP forms/URLs (`requestId`) |
+| `mcp.start`, `mcp.end`, `mcp.request` | Server, tool, owning call, correlation (`'input_required'` deprecated, never emitted) |
+| `delegation` | Subagent dispatch/outcome/feedback; never emitted by `createFxAgent()`/`createFxEngine()` |
+| `journal.restore`, `journal.commit`, `journal.error` | Restored position, append cursor/seq range, or failure (`fenced`) |
 
-Join a tool to its model call through `model.end.data.toolCalls`, not its name or UI events. Replayed saved results do not emit a fresh tool execution; an authorized rerun reports `rerun: true` with the original call id. Title-model events can arrive after `turn.end`. Use the declarations shipped in the package for the full event payloads.
+Join tools to model calls via `model.end.data.toolCalls`. Replayed results emit no fresh tool execution; reruns set `rerun: true`. Title-model events can arrive after `turn.end` on non-headless hosts. Full payload types (`FxHookMessage`, `FxHookToolCall`) live in `sdk/types/libfx.d.cts`.
 
 ## DiagnosticEvent
 
-`onEvent` receives runtime diagnostics, separately from turn events. The exported types are `FxAgentEvent` for agents, `FxEngineEvent` for engines, and `FxTerminalEvent` for terminals:
-
-```ts
-interface DiagnosticEvent {
-  type: string
-  timestamp: number
-  [detail: string]: unknown
-}
-```
-
-`timestamp` comes from `performance.now()`, not the Unix epoch. The callback runs synchronously, and errors it throws are ignored.
+`onEvent` receives `FxAgentEvent` (`FxEngineEvent | FxSessionEvent`), `FxEngineEvent`, or `FxTerminalEvent`. Every event has `type: string` and `timestamp: number` recorded with `performance.now()`. It is not a Unix epoch timestamp. Callbacks run synchronously, thrown errors are ignored, and events never contain credentials or raw headers.
 
 | Event | Additional fields |
 | --- | --- |
-| `runtime.start`, `runtime.ready` | Terminal events include `surface: 'terminal'`. |
-| `runtime.exit` | `code`; terminal events also include `surface`. |
-| `transport.start` | `attempt`, `method`, `endpoint`, `model` |
-| `transport.response` | `attempt`, `status`, `elapsedMs`, `requestId`, `generationId`, `model`, `provider` |
-| `transport.activity` | `attempt`, `chunkBytes`, `totalBytes`; at most once per 250 ms while a response streams |
-| `transport.error` | `attempt`, `elapsedMs`, `error` |
-| `transport.retry` | `attempt`, `nextAttempt`, `elapsedMs`, `error` |
-| `permission.request`, `permission.resolve` | `request`; or `optionId`: a permission request from the core and the answer libfx sent |
-| `journal.open`, `journal.append`, `journal.error` | `events`, `checkpoint`, `turns`, `resumable`; `events`, `barrier`; or `error`: what the engine loaded from its persistence store and appended to it |
-| `checkpoint.save`, `checkpoint.error` | `through`, `bytes`; or `error`, `message` |
-| `checkpoint.mismatch` | `sessionId`, `changed`, `saved`, `current`: a checkpoint saved under a different libfx version, tool set, or model loaded. |
-| `session.deadline` | `sessionId`, `epoch`, `cutoffs`: a function's time limit stopped a turn. |
-| `session.handoff` | `sessionId`, `epoch`, `cutoffs`: [`agent.handOff()`](#agenthandoff) cut off a turn that reached no safe point within its bound. |
-| `session.fenced` | `sessionId`, `epoch`: another worker took the session over. |
-| `session.forwarded` | `sessionId`, `agent`: a prompt for another agent's session reached this agent, which sent it on to `agent`. |
-| `session.refused` | `reason`, `'unknown message'` or `'malformed message'`, with `sessionId` and `messageId` when the delivery named them: a queue delivery that named no input the session's log holds ran nothing. |
-| `session.error`, `ui.error` | `sessionId`, `error`: a failed write or engine. |
-| `output.backpressure` | `bufferedBytes`, `bufferedEvents` |
-| `output.discarded` | `reason`, `bytes` |
-| `acp.send`, `acp.receive` | `message`, the protocol payload |
-| `terminal.resize`, `terminal.size` | `cols`, `rows` |
-| `terminal.cleanup_error` | `source`, `error` |
-| `clipboard.copy`, `clipboard.copy_error` | `length`; or `error`: a terminal copy to `clipboard` |
-| `config.restore`, `config.changed` | `configId`, `value`; `config.changed` also has `source`: a terminal setting read from or saved to `configStore` |
-| `config.restore_error`, `config.persist_error` | `configId`, `error` |
-| `history.restore`, `history.append`, `history.clear` | `workspaceRoot`; `history.restore` also has `count`: `promptHistoryStore` calls that succeeded |
-| `history.restore_error`, `history.append_error`, `history.clear_error` | `workspaceRoot`, `error` |
-
-Diagnostics never contain credentials or raw headers. Protocol messages can contain prompts, instructions, tool content, and checkpoint data.
+| `runtime.start`, `runtime.ready`, `runtime.exit` | `exit`: `code: number`; terminal adds `surface: 'terminal'` |
+| `transport.start`, `transport.response` | `start`: `attempt`, `method`, `endpoint`, `model`; `response`: `attempt`, `status`, `elapsedMs`, `requestId`, `generationId`, `model`, `provider` |
+| `transport.activity`, `transport.error`, `transport.retry` | `activity`: `attempt`, `chunkBytes`, `totalBytes` (`<= 1/250 ms`); `error`: `attempt`, `elapsedMs`, `error`; `retry` adds `nextAttempt` |
+| `permission.request`, `permission.resolve` | `request`; `optionId` |
+| `journal.open`, `journal.append`, `journal.error` | `open`: `events`, `checkpoint`, `turns`, `resumable`; `append`: `events`, `barrier`; `error`: `error: string` |
+| `checkpoint.save`, `checkpoint.error` | `save`: `through`, `bytes`; `error`: `error: string`, `message: string` |
+| `checkpoint.mismatch` | `sessionId`, `changed`, `saved`, `current: FxCheckpointMeta` (`libfxVersion` equals `String(fxSdkApiVersion)`, which is `'2'`, differing from npm version `'0.0.21'`) |
+| `session.deadline`, `session.handoff`, `session.fenced`, `session.forwarded` | `sessionId`, `epoch` (`cutoffs` on deadline and handoff; `agent` on forwarded) |
+| `session.refused` | `reason: 'unknown message' \| 'malformed message'`, optional `sessionId`, `messageId` |
+| `session.error`, `ui.error` | `session.error`: `sessionId`, `error: FxErrorSummary` (includes `FX_HARNESS_STOPPED`); `ui.error`: `sessionId`, `error: string` |
+| `output.backpressure`, `output.discarded` | `backpressure`: `bufferedBytes`, `bufferedEvents`; `discarded`: `reason: 'cancelled'`, `bytes` |
+| `acp.send`, `acp.receive` | `message` (may include prompts, instructions, tool content, and checkpoint data) |
+| `terminal.resize`, `terminal.size`, `terminal.cleanup_error` | `cols`, `rows`; `cleanup_error`: `source`, `error` |
+| `clipboard.copy`, `clipboard.copy_error` | `length`; `error` |
+| `config.restore`, `config.changed`, `config.restore_error`, `config.persist_error` | `configId`, `value` (`changed` adds `source`; error events report `configId` and `error`) |
+| `history.restore`, `history.append`, `history.clear`, `history.restore_error`, `history.append_error`, `history.clear_error` | `workspaceRoot` (`restore` adds `count`; error events add `error`) |
 
 ## Errors
 
-| Operation | Failure behavior |
+| Error class or `code` | Where and when |
 | --- | --- |
-| `createFxAgent` | Throws a `TypeError` for the cases [createFxAgent](#createfxagent) lists, such as a malformed `name` or a tool without `idempotent`, and for a `maxDurationMs`, `pollMs`, `leaseMs`, or hand-off bound over 2147483647. A conflicting configuration under the same name on the same store throws `FX_AGENT_NAME_IN_USE`. Other invalid options, backend failures, and unsupported model settings end the first turn with `stopReason: 'error'`. |
-| `wakeHandler`, `agent.wakeHandler` | A delivery for a name no agent in the process has fails with an `FX_NO_AGENT` error naming it, so the queue delivers it again. With no agent in the process that takes deliveries from a route, `wakeHandler()` responds with status 503. |
-| `session.prompt`, `agent.prompt` | Throw before storing or queuing an empty prompt or invalid image input, including malformed base64, mismatched image types, or too many or oversized images. `FX_INPUT_TOO_LARGE` means input, context, and settings exceed 8 MiB of JSON. With `resizeImage`, image content and size checks apply to its output when the turn runs; a failure ends the turn with `stopReason: 'error'` and the reason in `error`. |
-| `session.steer` | Rejects oversized input with `FX_INPUT_TOO_LARGE`, or reuse of a prompt's id with `FX_MESSAGE_ID_IN_USE`. |
-| `createFxEngine`, `createFxTerminal` | Reject on invalid options, an unavailable backend, an asset failure, or an initialization failure. |
-| `engine.prompt` | Throws for invalid input, a closed engine, or a concurrent prompt. |
-| Engine turn iteration and `turn.result` | Reject on transport, decoding, or runtime failure, and with `code: 'crash_loop'` for a turn that crashed the engine three times. Cancellation resolves with `stopReason: 'cancelled'`. |
-| `turn.yield` | Throws a `TypeError` without `persistence`. |
-| `engine.checkpoint` | Rejects during a turn, after close, or if export fails. |
-| `createFxEngine` with `checkpoint` or `persistence` | Rejects with `FxJournalVersionError`, `code: 'FX_JOURNAL_VERSION'`, for a checkpoint or journal written by a newer libfx, and with `FX_JOURNAL_INVALID` or `FX_JOURNAL_TOO_LARGE` for a journal it can't open. |
-| `Persistence.append` | A rejected append stops the turn: `turn.result` rejects with `FX_JOURNAL_APPEND_FAILED`, the store's error as its `cause`, and later prompts throw the same error. |
-| `listModels` | Rejects on invalid options, HTTP errors, malformed data, or size limits. |
-| `getBackendInfo` | Rejects on invalid options; expected loading failures come back in `attempts`. |
-| Host tool callback | A thrown error is sent to the model as a failed tool result. |
-| Redirects | A model, catalog, sign-in, or refresh request that carries a credential doesn't follow a redirect. A model request ends the turn with an error, and the sign-in functions reject with `LIBFX_REDIRECT_REFUSED`. |
-
-On Node, creation can report `LIBFX_JSPI_REQUIRED` when no native backend can be used and JSPI is unavailable, or, with `backend: 'native'`, `LIBFX_NATIVE_UNAVAILABLE` when the addon can't load or doesn't provide the requested agent or terminal. These differ from the reason codes of `getBackendInfo()`. The native addon runs at most 64 engines at once in a process; another fails with `LIBFX_NATIVE_LIMIT`, unless `backend: 'auto'` can use WebAssembly instead.
-
-Unsupported model settings fail with `LIBFX_MODEL_UNSUPPORTED_EFFORT`, `LIBFX_MODEL_UNSUPPORTED_FAST`, or `LIBFX_MODEL_UNSUPPORTED_ULTRAFAST`. The error `createFxEngine()` rejects with also has `model` and `capability` fields. An older native addon without Ultrafast support rejects an explicit `ultrafast` option with `LIBFX_NATIVE_CAPABILITY_UNAVAILABLE`, as does one without support for the requested Google, Codex, Grok, or custom provider; the automatic backend can fall back to a WebAssembly build that supports it.
+| `TypeError` (timing) | Thrown synchronously in `memory()`, `local()`, `vercel()`, and `world()` for invalid `maxDurationMs`, `reserveMs`, `pollMs`, or `leaseMs` (before `createFxAgent()`). |
+| `TypeError` (options, `observe` + `hooks`) | Thrown synchronously on [`createFxAgent`](#createfxagent) (including `handOffOnSigterm`), `agent.handOff`, `turn.yield`, and `turn.cancel({ reason: 'handoff' })`. Passing both `observe` and `hooks` rejects asynchronously on `createFxEngine()`, and ends the first turn with `stopReason: 'error'` on `createFxAgent()`. |
+| `FX_AGENT_NAME_IN_USE` | Conflicting options for the same `name` and store (async rejection on first use when mixing omitted and explicit matching durability). |
+| `FX_NO_AGENT` | Delivery matches no `name` and `store` in the process (queue retries). Top-level `wakeHandler()` returns HTTP `503` if no route-receiving agent exists. |
+| `FX_INPUT_TOO_LARGE` | `RangeError`: `session.prompt` or `agent.prompt` (sync) or `session.steer` (reject) exceeds 8 MiB of JSON with `context` and settings. `prompt` also throws before queuing on an empty prompt, malformed base64, mismatched MIME type, or too many or oversized images (`resizeImage` checks run at turn time and end the turn with `stopReason: 'error'`). |
+| `FX_MESSAGE_ID_IN_USE` | `TypeError`: `session.prompt` reusing a steer's `messageId` (rejects `accepted` and `result`, stores nothing) or `session.steer` reusing a prompt's `messageId`. |
+| `FxFencedError` (`FX_FENCED`) | Stale `Persistence.append` `expected` cursor (check `error.code === 'FX_FENCED'` across realms). |
+| `FX_JOURNAL_APPEND_FAILED` | Rejected `Persistence.append` stops the turn (`cause` holds the store error); later prompts throw it. |
+| `FxJournalVersionError` (`FX_JOURNAL_VERSION`) | `createFxEngine` loading a checkpoint or journal from a newer libfx version. |
+| `FX_JOURNAL_INVALID`, `FX_JOURNAL_TOO_LARGE`, `FX_JOURNAL_IMAGE_MISSING` | Corrupt or out-of-order journal; `persistence` journal or checkpoint `> 4 MiB` or `> 1,024` turns; missing or mismatched journal image. |
+| Plain `Error` (`code: undefined`) | Direct `createFxEngine({ checkpoint })` with `checkpoint > 4 MiB` (`'libfx checkpoint is too large'`). |
+| `FX_HARNESS_STOPPED` | Caught internally by the durable runtime and emitted via `onEvent` as `session.error.error.code` (never thrown). |
+| `FX_STEER_WITHDRAWN` | Internal engine code converted by `turn.steer()` into `{ id, withdrawn: true }`. |
+| `FX_SESSION_REVISION_CONFLICT`, `FX_OAUTH_SESSION_REVISION_CONFLICT` | Terminal store revision conflicts ([Terminal](https://fx.sh/docs/lib/terminal.md)). |
+| `crash_loop` | Turn crashed the engine 3 times (`stopReason: 'error'` on session; rejects stream and `result` on engine). |
+| `LIBFX_REDIRECT_REFUSED` | Credentialed redirect refused on `listModels()`, `libfx/chatgpt`, or `libfx/grok` (model requests end the turn with an error). |
+| `LIBFX_JSPI_REQUIRED`, `LIBFX_NATIVE_UNAVAILABLE` | Node creation: no native addon and no JSPI, or `backend: 'native'` failed (distinct from `FxBackendReasonCode`). |
+| `LIBFX_NATIVE_CAPABILITY_UNAVAILABLE` | Older native addon lacks explicit `ultrafast`, `googlePlan: true`, or `'google'`, `'codex'`, `'grok'`, or custom provider (`backend: 'auto'` falls back to WebAssembly). |
+| `LIBFX_MODEL_UNSUPPORTED_EFFORT`, `LIBFX_MODEL_UNSUPPORTED_FAST`, `LIBFX_MODEL_UNSUPPORTED_ULTRAFAST`, `LIBFX_MODEL_METADATA_*` | Unsupported model setting (`createFxEngine` attaches `model` and `capability`). Under `backend: 'auto'`, `LIBFX_MODEL_UNSUPPORTED_FAST`, `LIBFX_MODEL_UNSUPPORTED_EFFORT`, and `LIBFX_MODEL_METADATA_*` rethrow; `LIBFX_MODEL_UNSUPPORTED_ULTRAFAST` attempts WebAssembly fallback when JSPI is available. |
+| Low-level N-API codes | `LIBFX_INVALID_ARGUMENT`, `LIBFX_NATIVE_LIMIT` (64 engines per process; `auto` falls back to WebAssembly), `LIBFX_NATIVE_BACKPRESSURE`, `LIBFX_NATIVE_CLOSED`, `LIBFX_NATIVE_OOM`, `LIBFX_NATIVE_THREAD`, `LIBFX_NATIVE_IO`, `LIBFX_NAPI`. |
 
 ## Advanced testing
 
-`gatewayChatUrl?: string` sends model requests to a local Gateway-compatible HTTP server for testing. It isn't a general provider base URL; for another server, use a [custom provider](#customprovider). It doesn't change `listModels()`.
+`gatewayChatUrl?: string` directs model requests to a local Gateway-compatible HTTP server (does not affect `listModels()`). For other servers, use a [custom provider](#customprovider).
 
-The only accepted destinations are the canonical Gateway URL and HTTP on `localhost`, `127.0.0.1`, or `[::1]` with an explicit port. URLs with embedded credentials or fragments are rejected. To proxy requests, provide `fetch` and preserve cancellation.
+Accepted URLs: canonical `https://ai-gateway.vercel.sh/v4/ai/language-model`, legacy `https://ai-gateway.vercel.sh/v3/ai/language-model`, or HTTP on `localhost`, `127.0.0.1`, `[::1]` with an explicit port. Embedded credentials and fragments are rejected. To proxy requests, supply `fetch` and preserve cancellation.
 
 ---
 

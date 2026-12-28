@@ -54,7 +54,8 @@ providers:
 
 omp lists the models the server reports and uses the context size vLLM advertises.
 
-> **Note:** Small local models often struggle with omp's tools and long instructions. If a model answers in chat but fails at coding tasks, try a larger model before changing configuration.
+> [!NOTE]
+> Small local models often struggle with omp's tools and long instructions. If a model answers in chat but fails at coding tasks, try a larger model before changing configuration.
 
 ## Add a custom provider
 
@@ -109,7 +110,8 @@ Run `omp models refresh lab` to fetch the list now.
 | `openrouter` | A gateway that serves OpenRouter's API under its own URL. |
 | `proxy` | A proxy that serves both OpenAI-style and Anthropic-style models. |
 
-Do not use `ollama` for a generic OpenAI-compatible server. Ollama discovery calls Ollama's own endpoints.
+> [!WARNING]
+> Do not use `ollama` for a generic OpenAI-compatible server. Ollama discovery calls Ollama's own endpoints.
 
 A slow or remote server may need more time. Set `discovery.timeoutMs` to a larger number of milliseconds.
 
@@ -138,7 +140,8 @@ omp reads `apiKey` in this order:
 2. Otherwise omp looks for an environment variable with that name.
 3. If no such variable is set, omp uses the text itself as the key.
 
-> **Warning:** Because of rule 3, a misspelled or unset variable name is sent to the server as the key. If you get a 401, check that the variable is exported in the shell that starts omp.
+> [!WARNING]
+> Because of rule 3, a misspelled or unset variable name is sent to the server as the key. If you get a 401, check that the variable is exported in the shell that starts omp.
 
 | `auth` | Meaning |
 |---|---|
@@ -228,7 +231,8 @@ providers:
 | Speaks the Anthropic API but rejects `strict` on tools | `disableStrictTools: true` on the provider (not under `compat`) |
 | Runs locally and cannot decode WebP images | `imageInputDecoder: stb` on the model (not under `compat`) |
 
-Change one option at a time, and only for an error you have seen. A `compat` block copied from somewhere else can turn off features your server supports.
+> [!TIP]
+> Change one option at a time, and only for an error you have seen. A `compat` block copied from somewhere else can turn off features your server supports.
 
 A model's `compat` is merged over its provider's. A key omp does not know produces a warning that names the key, and the rest of the file still loads.
 
@@ -254,7 +258,7 @@ A model's `compat` is merged over its provider's. A key omp does not know produc
 
 ## Related
 
-- [Providers](https://omp.sh/docs/providers): sign in to built-in providers and gateways
-- [Models & roles](https://omp.sh/docs/roles): assign your custom model to `default`, `smol`, and other roles
-- [Environment variables](https://omp.sh/docs/env): every variable omp reads, including the local engine addresses
-- [What leaves your machine](https://omp.sh/docs/privacy): what a local model keeps on your machine and what still goes out
+- [Providers](https://omp.sh/docs/providers): Sign in to built-in providers and gateways
+- [Models & roles](https://omp.sh/docs/roles): Assign your custom model to `default`, `smol`, and other roles
+- [Environment variables](https://omp.sh/docs/env): Every variable omp reads, including the local engine addresses
+- [What leaves your machine](https://omp.sh/docs/privacy): What a local model keeps on your machine and what still goes out

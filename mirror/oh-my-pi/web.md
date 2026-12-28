@@ -190,7 +190,8 @@ How omp treats your tabs:
 
 The extension also has a side panel where you can start an omp session from Chrome. A side panel session uses only that Chrome as its browser.
 
-> **Warning:** This is your real, signed-in browser. Sites see omp's actions as yours. Name the tab and the allowed outcome, and tell omp where to stop.
+> [!WARNING]
+> This is your real, signed-in browser. Sites see omp's actions as yours. Name the tab and the allowed outcome, and tell omp where to stop.
 
 omp cannot attach to Chrome's internal pages, the Chrome Web Store, other extensions' pages, or a tab that has DevTools open.
 
@@ -238,7 +239,8 @@ tools:
     browser: prompt
 ```
 
-Web pages are untrusted input. Text on a page cannot change your request. Write prompts with a boundary, such as "draft the reply but do not send it" or "stop before checkout". Sign in yourself in a visible browser or in your own Chrome; do not paste passwords or one-time codes into a prompt.
+> [!WARNING]
+> Web pages are untrusted input. Text on a page cannot change your request. Write prompts with a boundary, such as "draft the reply but do not send it" or "stop before checkout". Sign in yourself in a visible browser or in your own Chrome; do not paste passwords or one-time codes into a prompt.
 
 ## Limits
 
@@ -262,7 +264,7 @@ Web pages are untrusted input. Text on a page cannot change your request. Write 
 
 ## Related
 
-- [Desktop control](https://omp.sh/docs/computer): operate native apps and system dialogs
-- [Tern](https://omp.sh/docs/tern): see browser tabs as picture-in-picture next to your session
-- [Models & roles](https://omp.sh/docs/roles): how the `web` role and fallback chains work
-- [Tool approvals](https://omp.sh/docs/approvals): decide when browser work asks first
+- [Desktop control](https://omp.sh/docs/computer): Operate native apps and system dialogs
+- [Tern](https://omp.sh/docs/tern): See browser tabs as picture-in-picture next to your session
+- [Models & roles](https://omp.sh/docs/roles): How the `web` role and fallback chains work
+- [Tool approvals](https://omp.sh/docs/approvals): Decide when browser work asks first

@@ -36,14 +36,14 @@ Type to search by title, session ID, folder path, or matching passages—includi
 
 | Key | What it does |
 | --- | --- |
-| `Enter` | Resume the highlighted session. |
-| `Tab` | Switch between **current folder** and **all projects** (the all-projects view prefixes each result with its folder). |
-| `Up` / `Down`, `PageUp` / `PageDown` | Move through results. |
-| `Home` / `End` | Jump to the first or last result. |
-| `F2` | Rename the highlighted session. |
-| `Alt+K` / `Alt+Shift+K` | Pin or unpin the highlighted session. |
-| `Delete`, or `Backspace` on an empty search | Delete the highlighted session after confirmation. |
-| `Escape` | Clear the search query first, then close the picker. |
+| <kbd>Enter</kbd> | Resume the highlighted session. |
+| <kbd>Tab</kbd> | Switch between **current folder** and **all projects** (the all-projects view prefixes each result with its folder). |
+| <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Move through results. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Jump to the first or last result. |
+| <kbd>F2</kbd> | Rename the highlighted session. |
+| <kbd>Alt</kbd>+<kbd>K</kbd> / <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | Pin or unpin the highlighted session. |
+| <kbd>Delete</kbd>, or <kbd>Backspace</kbd> on an empty search | Delete the highlighted session after confirmation. |
+| <kbd>Escape</kbd> | Clear the search query first, then close the picker. |
 
 When you resume a session from another existing directory, omp switches its working directory to match. If that recorded directory no longer exists, interactive startup offers to re-root the session into your current directory.
 
@@ -64,24 +64,26 @@ Give important sessions a clear title instead of relying on their first-message 
 
 Pins follow a session when you move it to another folder.
 
-> **Note:** `/session pin [account]` is separate from `/pin`: it pins a stored OAuth account to the current provider for this session rather than pinning the session in the resume picker.
+> [!NOTE]
+> `/session pin [account]` is separate from `/pin`: it pins a stored OAuth account to the current provider for this session rather than pinning the session in the resume picker.
 
 ### Delete
 
 | Action | What happens |
 | --- | --- |
-| `Delete` / `Backspace` in `/resume` | Deletes the highlighted session and its artifacts after confirmation. |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> in `/resume` | Deletes the highlighted session and its artifacts after confirmation. |
 | `/session delete` | Deletes the current session and returns to the session picker. |
 | `/delete` | Deletes the current session and immediately starts a new one. |
 | `/new` | Keeps the current session on disk and starts a new one. |
 
-Deletion is permanent. If you might need a transcript later, run `/export` or copy the JSONL file shown by `/session info` first.
+> [!CAUTION]
+> Deletion is permanent. If you might need a transcript later, run `/export` or copy the JSONL file shown by `/session info` first.
 
 ## Move sessions, folders, and machines
 
 - **Move the current session to another directory**: run `/move <path>`. omp moves the saved session and its artifacts, updates its working directory, and lists it under the target folder.
 - **Move the current session into a new worktree**: run `/wt [branch]` (alias `/worktree`) to create a worktree with your current changes included and relocate the session into it.
-- **Move a project folder on disk**: close open omp sessions in that folder, then run `omp mv <source> <destination>`. It moves the directory on the same filesystem along with its saved omp sessions, prompt history, and recaps.
+- **Move a project folder on disk**: run `omp mv <source> <destination>` from a separate terminal. The daemon pauses affected writers, moves the directory and its history, then resumes those sessions at the new paths. If a writer cannot pause, the move does not start. If an older daemon lacks session leases, omp requests a handoff first. With no compatible daemon, the move is uncoordinated and concurrent writes can be lost.
 - **Add extra workspace directories**: use `/add-dir <path>`, `/remove-dir <path>`, and `/dirs` to work across multiple roots in one session.
 - **Transfer a session to another machine**:
 
@@ -120,7 +122,7 @@ Scheduled prompts persist with the session across restarts and resumes. If a pro
   - `/dump all` writes a zip containing the main transcript, LLM request JSON, and subagent files.
   - `/dump anon` (or `omp anonymize`) writes a redacted zip with contents replaced by consistent mock tokens while preserving metadata.
 - **Hand off an editable copy**: send the JSONL file reported by `/session info`. The recipient forks it cleanly into their checkout with `omp --fork ./received-session.jsonl`.
-- **Inspect session files and traces**: run `/local [name]` (or press `Alt+G`) to open a session `local://` scratch or spill file in `$EDITOR`, or `/trace` to open this session's trace in the local stats dashboard.
+- **Inspect session files and traces**: run `/local [name]` (or press <kbd>Alt</kbd>+<kbd>G</kbd>) to open a session `local://` scratch or spill file in `$EDITOR`, or `/trace` to open this session's trace in the local stats dashboard.
 
 ## Restart and crash recovery
 
@@ -157,22 +159,23 @@ By default, `omp gc --apply` sweeps unreferenced blobs (`--blobs`), archives col
 
 Sessions are scoped by **profile** (`omp --profile <name>`) and **working directory**. The default profile stores sessions under `~/.omp/agent/sessions/`; named profiles store them under `~/.omp/profiles/<name>/agent/sessions/`. Pass `--session-dir <path>` to store and resume sessions in a custom directory.
 
-Saved sessions can include source excerpts, tool output, file paths, and secrets printed by commands. Treat your session directory with the same care as source code and credentials.
+> [!IMPORTANT]
+> Saved sessions can include source excerpts, tool output, file paths, and secrets printed by commands. Treat your session directory with the same care as source code and credentials.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
-| Resume picker says there are no sessions | Press `Tab` to view all projects, confirm you launched with the same `--profile` or `--session-dir`, or check `/session info` in the original session. |
+| Resume picker says there are no sessions | Press <kbd>Tab</kbd> to view all projects, confirm you launched with the same `--profile` or `--session-dir`, or check `/session info` in the original session. |
 | `omp -c` opened the wrong session | `-c` favors this terminal's last session, then the latest session in the folder. Use `omp -r`, or `/rename` and `/pin` your primary session. |
-| A session ID is not found | Press `Tab` in `/resume` to search across all projects, use a longer ID prefix, or switch back to the original `--profile`. |
+| A session ID is not found | Press <kbd>Tab</kbd> in `/resume` to search across all projects, use a longer ID prefix, or switch back to the original `--profile`. |
 | `/fork` or `/delete` is unavailable | Wait for or abort any streaming turn. Sessions started with `--no-session` have no file to fork or delete, and a brand-new empty session has no saved file yet. |
 | `/schedule reset` says reset time is unknown | Your current provider has not reported a reset time. Supply a duration (`2h30m`) or clock time (`14:05`) instead. |
 | A project folder was renamed outside omp | Resume by ID from an interactive terminal to re-root the session into your current directory, or use `omp mv` next time to move the folder and sessions together. |
 
 ## Related
 
-- [Session tree](https://omp.sh/docs/session-tree): rewind to an earlier turn, branch in place, or fork into a new session.
-- [Context & compaction](https://omp.sh/docs/context): compact, hand off, or shake long sessions as the context fills.
-- [Memory](https://omp.sh/docs/memory): let omp carry facts across separate sessions.
-- [Session format](https://omp.sh/docs/session-format): the on-disk JSONL structure for scripts and tooling.
+- [Session tree](https://omp.sh/docs/session-tree): Rewind to an earlier turn, branch in place, or fork into a new session.
+- [Context & compaction](https://omp.sh/docs/context): Compact, hand off, or shake long sessions as the context fills.
+- [Memory](https://omp.sh/docs/memory): Let omp carry facts across separate sessions.
+- [Session format](https://omp.sh/docs/session-format): The on-disk JSONL structure for scripts and tooling.

@@ -42,6 +42,8 @@ omp --from-claude
 omp --from-codex
 ```
 
+Like `omp --resume`, the picker lists the sessions recorded in the current folder; press <kbd>Tab</kbd> for every project's. The imported conversation uses omp's own tools: commands, file reads and edits, searches and plans show as omp's `bash`, `read`, `edit`, `grep`, `todo` and the rest, so the model picks up where it left off with the tools it has.
+
 Or from inside an existing omp session:
 
 ```text
@@ -57,12 +59,12 @@ Or from inside an existing omp session:
 | Always-enforced rules | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` | `.omp/RULES.md` and [Stream rules](https://omp.sh/docs/ttsr) |
 | Sign in | `/login` | `codex login` | `/connect` | `/login` or `omp login` |
 | Switch model | `/model` | `/model` | `/models` | `/model` (default) or `/switch` (this session) |
-| Reasoning effort | Effort toggle | Reasoning effort | Variants | `/effort` or `Shift+Tab` |
-| Plan before editing | Plan mode (`Shift+Tab`) | Plan mode | Plan agent (`Tab`) | `/plan` or `Alt+Shift+P` |
+| Reasoning effort | Effort toggle | Reasoning effort | Variants | `/effort` or <kbd>Shift</kbd>+<kbd>Tab</kbd> |
+| Plan before editing | Plan mode (<kbd>Shift</kbd>+<kbd>Tab</kbd>) | Plan mode | Plan agent (<kbd>Tab</kbd>) | `/plan` or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
 | Compact context | `/compact` | `/compact` | `/compact` | `/compact` or `/handoff` |
 | Start fresh | `/clear` | `/new` | `/new` | `/new` (new session) or `/clear` (reset context in place) |
 | Resume a session | `claude --resume` / `-c` | `codex resume` | `opencode -c` | `omp --resume` (`-r`) / `omp --continue` (`-c`) / `/resume` |
-| Rewind or branch | `/rewind` (`Esc Esc`) | Fork / undo | `/undo` | `/tree` and `/fork` |
+| Rewind or branch | `/rewind` (<kbd>Esc</kbd> <kbd>Esc</kbd>) | Fork / undo | `/undo` | `/tree` and `/fork` |
 | Quick side question | — | — | — | `/btw` (or `?` prefix) and `/tan` |
 | Headless / scripting | `claude -p` | `codex exec` | `opencode run` | `omp -p` |
 | Approval settings | Permission modes | Approval policy | Permissions | `tools.approvalMode` (`/settings` → **Approvals**) |
@@ -78,7 +80,7 @@ Or from inside an existing omp session:
 
 ## Related
 
-- [Context files](https://omp.sh/docs/context-files): discovery order, `RULES.md`, `@` imports, and `contextFiles.extra`.
-- [Sessions](https://omp.sh/docs/sessions): resume across projects, pin, rename, move, and import sessions.
-- [Tool approvals](https://omp.sh/docs/approvals): set approval modes, restricted folders, and interceptor rules.
-- [Ways to extend omp](https://omp.sh/docs/extend): map hooks, skills, commands, and MCP servers to omp equivalents.
+- [Context files](https://omp.sh/docs/context-files): Discovery order, `RULES.md`, `@` imports, and `contextFiles.extra`.
+- [Sessions](https://omp.sh/docs/sessions): Resume across projects, pin, rename, move, and import sessions.
+- [Tool approvals](https://omp.sh/docs/approvals): Set approval modes, restricted folders, and interceptor rules.
+- [Ways to extend omp](https://omp.sh/docs/extend): Map hooks, skills, commands, and MCP servers to omp equivalents.

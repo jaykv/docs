@@ -6,7 +6,8 @@ A plugin is a package that adds several things to omp at once: skills, slash com
 
 A marketplace is a catalog of plugins, usually a Git repository. You add a marketplace once, then install its plugins by short name. omp reads the same catalog format as Claude Code, so Claude Code marketplaces work as they are.
 
-> **Warning:** Plugins are trusted code. A plugin can run commands, read files, and use the network with your permissions. omp does not review or sandbox them. Install only from publishers you trust.
+> [!WARNING]
+> Plugins are trusted code. A plugin can run commands, read files, and use the network with your permissions. omp does not review or sandbox them. Install only from publishers you trust.
 
 ## Install your first plugin
 
@@ -23,10 +24,10 @@ To install by name instead:
 
 ```text
 /marketplace install code-review@claude-plugins-official
-/reload-plugins
+/reload keep
 ```
 
-Plugins are always named `name@marketplace`. After `/reload-plugins`, the plugin's skills and commands are available in the current session.
+Plugins are always named `name@marketplace`. After `/reload keep`, the plugin's skills and commands are available in the current session.
 
 The same steps work from your shell:
 
@@ -49,7 +50,8 @@ omp plugin install code-review@claude-plugins-official
 
 If a plugin is installed in both scopes, the project copy is the one omp loads. A disabled project copy does not hide the user copy. When both exist, pass `--scope` to say which copy you want to enable, disable, upgrade, or uninstall.
 
-Project scope controls where a plugin loads. It does not limit what the plugin can do.
+> [!NOTE]
+> Project scope controls where a plugin loads. It does not limit what the plugin can do.
 
 ## Add a marketplace
 
@@ -135,7 +137,7 @@ Updating a marketplace and upgrading a plugin are separate steps. The first fetc
 ```text
 /marketplace update
 /marketplace upgrade
-/reload-plugins
+/reload keep
 ```
 
 `/marketplace upgrade` upgrades every marketplace plugin with a newer version in its catalog. Pass `name@marketplace` to upgrade one. From your shell, `omp update --plugins` does the same, and `omp update --plugins --check` lists what would change.
@@ -155,7 +157,8 @@ omp also checks for plugin updates when it starts:
 |---|---|---|
 | `marketplace.autoUpdate` | `notify` | `off` does not check. `notify` refreshes catalogs at startup and installs nothing; run `/marketplace upgrade` to apply updates. `auto` checks and installs updates. |
 
-Use `off` when you want to read every change before it runs. `auto` lets a publisher ship new code to you without a prompt.
+> [!WARNING]
+> Use `off` when you want to read every change before it runs. `auto` lets a publisher ship new code to you without a prompt.
 
 ## Remove a plugin
 
@@ -170,7 +173,8 @@ omp plugin uninstall code-review@claude-plugins-official
 omp plugin uninstall @scope/plugin
 ```
 
-Removing a marketplace does not uninstall its plugins. Uninstall them first if you no longer trust the source.
+> [!NOTE]
+> Removing a marketplace does not uninstall its plugins. Uninstall them first if you no longer trust the source.
 
 ## Reload or restart
 
@@ -178,11 +182,11 @@ Changes to plugins do not always reach a session that is already running.
 
 | You changed | Do this |
 |---|---|
-| Skills, slash commands, subagents, or MCP servers | Run `/reload-plugins`. |
+| Skills, slash commands, subagents, or MCP servers | Run `/reload keep`. |
 | Hooks, custom tools, or extension code | Restart omp. |
-| Anything, from your shell | Run `/reload-plugins` in open sessions, or restart them. |
+| Anything, from your shell | Run `/reload keep` in open sessions, or restart them. |
 
-`/reload-plugins` reports **Reloaded skills, slash commands, task agents, and MCP servers. Extension hooks and tools are unchanged; restart omp to apply their changes.** When in doubt, restart.
+`/reload keep` reloads skills, slash commands, task agents, and MCP servers without breaking the prompt cache; the model sees the changes at its next prompt refresh, or right away with `/reload`. Extension hooks and tools are unchanged until you restart omp. When in doubt, restart.
 
 ## Check a plugin before you install it
 
@@ -197,14 +201,14 @@ Changes to plugins do not always reach a session that is already running.
 |---|---|
 | A marketplace adds, but no plugins appear | Run `/marketplace update <name>`, then `/marketplace discover <name>`. Use the name the catalog declares, which can differ from the repository name. |
 | The catalog cannot be found | The repository needs `.omp-plugin/marketplace.json` or `.claude-plugin/marketplace.json` at its root. Start a relative local path with `./`. |
-| An installed plugin does nothing | Run `/marketplace installed` to confirm the name and scope, then `/reload-plugins`. Restart omp if the plugin adds hooks or tools. |
+| An installed plugin does nothing | Run `/marketplace installed` to confirm the name and scope, then `/reload keep`. Restart omp if the plugin adds hooks or tools. |
 | `/marketplace update` did not change the plugin | It only fetches the catalog. Run `/marketplace upgrade name@marketplace`. |
 | `omp plugin install name@marketplace` looks for an npm package | Add the marketplace first with `omp plugin marketplace add`. Check the name with `omp plugin marketplace list`. |
 | An npm plugin fails to load | Run `omp plugin doctor` to check the plugin directory and installed packages. Add `--fix` to let it repair what it can. |
 
 ## Related
 
-- [Ways to extend omp](https://omp.sh/docs/extend): decide between a plugin, a skill, an MCP server, and an extension.
-- [Skills](https://omp.sh/docs/skills): the playbooks most plugins ship.
-- [MCP servers](https://omp.sh/docs/mcp): servers a plugin can add.
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): build and publish your own plugin or marketplace.
+- [Ways to extend omp](https://omp.sh/docs/extend): Decide between a plugin, a skill, an MCP server, and an extension.
+- [Skills](https://omp.sh/docs/skills): The playbooks most plugins ship.
+- [MCP servers](https://omp.sh/docs/mcp): Servers a plugin can add.
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Build and publish your own plugin or marketplace.

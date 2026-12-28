@@ -116,7 +116,8 @@ After a PR exists, omp can update it:
 | Draft state | "Mark PR 482 ready for review." |
 | Open or closed | "Close PR 482." or "Reopen PR 482." |
 
-Updates add reviewers, assignees, and labels; they do not remove existing ones. An empty description never clears the existing one.
+> [!NOTE]
+> Updates add reviewers, assignees, and labels; they do not remove existing ones. An empty description never clears the existing one.
 
 ### Watch CI
 
@@ -161,7 +162,8 @@ Merge requests have references too:
 
 Nested groups are supported: write the project as `group/subgroup/project`.
 
-> **Note:** When a GitLab token is set in your environment (`GITLAB_TOKEN`, `GITLAB_ACCESS_TOKEN`, or `OAUTH_TOKEN`), omp only contacts gitlab.com, the host named by `GITLAB_HOST`, hosts in your `glab` configuration, and the GitLab host of the current checkout. This keeps the token from being sent to an unexpected server.
+> [!NOTE]
+> When a GitLab token is set in your environment (`GITLAB_TOKEN`, `GITLAB_ACCESS_TOKEN`, or `OAUTH_TOKEN`), omp only contacts gitlab.com, the host named by `GITLAB_HOST`, hosts in your `glab` configuration, and the GitLab host of the current checkout. This keeps the token from being sent to an unexpected server.
 
 ## Permissions and cached data
 
@@ -200,6 +202,6 @@ See [Settings](https://omp.sh/docs/settings) for where to change them.
 ## Related
 
 - [Code review](https://omp.sh/docs/review): `/review` for pull and merge requests, and `/green` for CI
-- [Commits & git](https://omp.sh/docs/commit): commit, the git view, and worktrees
-- [Tool approvals](https://omp.sh/docs/approvals): what read-level and execute-level mean in each mode
-- [What leaves your machine](https://omp.sh/docs/privacy): where repository data goes
+- [Commits & git](https://omp.sh/docs/commit): Commit, the git view, and worktrees
+- [Tool approvals](https://omp.sh/docs/approvals): What read-level and execute-level mean in each mode
+- [What leaves your machine](https://omp.sh/docs/privacy): Where repository data goes

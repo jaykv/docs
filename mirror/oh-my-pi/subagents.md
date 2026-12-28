@@ -55,9 +55,9 @@ While subagents run, a pinned **Subagents** list above the prompt shows each liv
 
 | Input | What it does |
 |---|---|
-| `Alt+A` or `Ctrl+S` | Open or close the Agent Hub. |
+| <kbd>Alt</kbd>+<kbd>A</kbd> or <kbd>Ctrl</kbd>+<kbd>S</kbd> | Open or close the Agent Hub. |
 | `/hub` (alias `/subagents`) | Open the Agent Hub on its activity log. |
-| Double-tap `←` on an empty prompt | Open the Agent Hub when the session has an agent to show. |
+| Double-tap <kbd>←</kbd> on an empty prompt | Open the Agent Hub when the session has an agent to show. |
 
 Each row shows the agent's status, its task or current activity, its model, and its cost, time, requests, tool calls, and tokens.
 
@@ -72,28 +72,29 @@ Inside the Hub:
 
 | Key | Action |
 |---|---|
-| `j` / `k`, `↑` / `↓` | Select an agent. |
-| `Enter` | Open the selected agent. |
-| `t` | Switch between a flat list and a parent/child tree. |
-| `/` | Filter agents by name. |
-| `1` / `2` | Switch between the agent list and the activity log. |
-| `Tab` | Show the detail panel on a narrow terminal. |
-| `r` | Revive a parked or killed agent. |
-| `x` | Kill the selected agent. This is immediate. |
-| `Esc` | Clear the filter, then close the Hub. |
+| <kbd>j</kbd> / <kbd>k</kbd>, <kbd>↑</kbd> / <kbd>↓</kbd> | Select an agent. |
+| <kbd>Enter</kbd> | Open the selected agent. |
+| <kbd>t</kbd> | Switch between a flat list and a parent/child tree. |
+| <kbd>/</kbd> | Filter agents by name. |
+| <kbd>1</kbd> / <kbd>2</kbd> | Switch between the agent list and the activity log. |
+| <kbd>Tab</kbd> | Show the detail panel on a narrow terminal. |
+| <kbd>r</kbd> | Revive a parked or killed agent. |
+| <kbd>x</kbd> | Kill the selected agent. This is immediate. |
+| <kbd>Esc</kbd> | Clear the filter, then close the Hub. |
 
 ### Talk to one subagent
 
-Press `Enter` on an agent to focus it. The transcript, status line, and prompt now belong to that subagent:
+Press <kbd>Enter</kbd> on an agent to focus it. The transcript, status line, and prompt now belong to that subagent:
 
-- Type a message and press `Enter`. A running agent is steered at its next step. An idle agent starts a follow-up turn. A parked agent is revived first.
+- Type a message and press <kbd>Enter</kbd>. A running agent is steered at its next step. An idle agent starts a follow-up turn. A parked agent is revived first.
 - Change its model or thinking level with `/switch` or `/effort`. The change applies to that subagent only.
 - Session commands such as `/tools`, `/context`, `/stats`, and `/dump` report on the focused subagent.
-- Press `Esc` with an empty prompt, or double-tap `←`, to return to the main session. This does not interrupt the subagent.
+- Press <kbd>Esc</kbd> with an empty prompt, or double-tap <kbd>←</kbd>, to return to the main session. This does not interrupt the subagent.
 
 To message a subagent without leaving the main view, start your draft with `@`, pick the agent, and type the message after it.
 
-Prefer a follow-up to the same agent over starting a new one: it already holds the context.
+> [!TIP]
+> Prefer a follow-up to the same agent over starting a new one: it already holds the context.
 
 ### Adjust the pinned list
 
@@ -101,7 +102,7 @@ Prefer a follow-up to the same agent over starting a new one: it already holds t
 |---|---|---|
 | `display.pinnedAgents` | `collapsed` | `collapsed` shows a few rows with an expander, `full` lists every agent, `off` hides the list. |
 | `display.subagentLivePreview` | `false` | Adds a second line under each row with the agent's current tool call. |
-| `tui.mouse` | `false` | Lets you click a subagent card or a pinned row to focus that agent. While on, select text with `Shift`+drag. |
+| `tui.mouse` | `false` | Lets you click a subagent card or a pinned row to focus that agent. While on, select text with <kbd>Shift</kbd>+drag. |
 
 ## Background jobs and waiting
 
@@ -135,8 +136,13 @@ By default every subagent edits the same checkout as you. That is fast, but two 
 
 For stronger separation, let subagents work in isolated copies of the repository:
 
-1. Open `/settings`, go to the **Tasks** tab, and turn on **Allow Isolated Subagents** (`task.isolation.enabled`).
-2. Ask for it: "Run the three implementation subagents isolated."
+**1. Setting**
+
+Open `/settings`, go to the **Tasks** tab, and turn on **Allow Isolated Subagents** (`task.isolation.enabled`).
+
+**2. Request**
+
+Ask for it: "Run the three implementation subagents isolated."
 
 Isolation is per task. The main agent marks each task that should get its own copy; the rest stay in the shared checkout. When an isolated subagent succeeds, omp applies its changes back to your checkout.
 
@@ -181,7 +187,8 @@ Every subagent is a separate model session, so parallel work multiplies requests
 | `task.maxRecursionDepth` | `1` | Generations of subagents allowed. |
 | `task.eager` | `default` | How strongly the main agent is pushed to delegate: `default`, `preferred`, or `always`. |
 
-A subagent has no prompt to ask you on, so it does not stop for per-call approval. Scope each assignment, and prefer a read-only agent such as `scout` for research. See [Tool approvals](https://omp.sh/docs/approvals).
+> [!WARNING]
+> A subagent has no prompt to ask you on, so it does not stop for per-call approval. Scope each assignment, and prefer a read-only agent such as `scout` for research. See [Tool approvals](https://omp.sh/docs/approvals).
 
 ## Work with agents in other omp sessions
 
@@ -217,9 +224,9 @@ Manage agents in `/agents`:
 
 | Key | Action |
 |---|---|
-| `Space` | Enable or disable the selected agent. |
-| `Enter` | Set the agent's model, prewalk, or advisor. |
-| `Ctrl+R` | Reload definitions after you edit a file. |
+| <kbd>Space</kbd> | Enable or disable the selected agent. |
+| <kbd>Enter</kbd> | Set the agent's model, prewalk, or advisor. |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Reload definitions after you edit a file. |
 | **New agent…** | Draft a new definition. |
 
 Choices you make in `/agents` are saved in your settings and win over the file's frontmatter. [Authoring subagents](https://omp.sh/docs/subagent-authoring) covers every frontmatter field.
@@ -229,7 +236,7 @@ Choices you make in `/agents` are saved in your settings and win over the file's
 | Symptom | Fix |
 |---|---|
 | omp does the work itself instead of delegating. | Ask explicitly ("use three subagents, one per package"), or set `task.eager` to `preferred` or `always`. |
-| A named agent is unknown. | Open `/agents`. Check the exact, case-sensitive name and that the agent is enabled. Press `Ctrl+R` after editing a file. |
+| A named agent is unknown. | Open `/agents`. Check the exact, case-sensitive name and that the agent is enabled. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> after editing a file. |
 | A subagent stays queued. | Running agents have reached `task.maxConcurrency`, or the provider is rate-limiting. Wait, or reduce the number of agents. |
 | A subagent cannot start its own subagents. | `task.maxRecursionDepth` is `1` by default. Set it to `2` or higher. |
 | The main agent cannot isolate a task. | Turn on `task.isolation.enabled`, run inside a Git repository, and leave plan mode. |
@@ -239,7 +246,7 @@ Choices you make in `/agents` are saved in your settings and win over the file's
 
 ## Related
 
-- [Authoring subagents](https://omp.sh/docs/subagent-authoring): write and tune your own agent definitions
-- [Vibe mode](https://omp.sh/docs/vibe): make the main session a full-time director of persistent workers
-- [Advisor](https://omp.sh/docs/advisor): add a reviewer model to the session or to one agent
-- [Models & roles](https://omp.sh/docs/roles): choose the models behind `task`, `smol`, and `slow`
+- [Authoring subagents](https://omp.sh/docs/subagent-authoring): Write and tune your own agent definitions
+- [Vibe mode](https://omp.sh/docs/vibe): Make the main session a full-time director of persistent workers
+- [Advisor](https://omp.sh/docs/advisor): Add a reviewer model to the session or to one agent
+- [Models & roles](https://omp.sh/docs/roles): Choose the models behind `task`, `smol`, and `slow`

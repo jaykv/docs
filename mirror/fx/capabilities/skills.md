@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # Skills
 
-Skills extend fx with reusable instructions for tasks and workflows. fx can choose a relevant skill for your prompt, or you can select one yourself.
+Skills extend fx with reusable instructions for tasks and workflows. fx can pick a relevant skill for your prompt, or you can choose one yourself.
 
 ## Browse and invoke
 
@@ -18,25 +18,25 @@ Browse available skills:
 /skills
 ```
 
-Search by name or filter by source. Press enter to add a skill to your prompt, then describe what you need. You can also type `$` to open the skill picker. Both match a name by each word and by its letters in order, so `fxcommit` finds `fx-commit`.
+Search by name, description, source, or path, or filter by source (`All`, `fx`, or `Agents`). Press `enter` to add a skill to your prompt, then describe what you need. You can also type `$` to open the skill picker. Both match skill names by word and by ordered letters (so `fxcommit` finds `fx-commit`), and match individual words in descriptions, sources, and paths.
 
-For a skill named `review-tests`:
+Invoke a skill named `review-tests`:
 
 ```text
 $review-tests Review the tests changed in this branch.
 ```
 
-fx loads the selected skill's full instructions when you send the prompt and sends them with that turn. Later turns send that turn as it was sent, instructions included.
+fx loads the skill's full instructions when you send the prompt and includes them in that turn. Later turns replay that turn with the instructions intact.
 
-You can also name a skill at the start of a prompt, as in `Use the review-tests skill to check this branch.` fx doesn't select a skill named inside quotes or code, or one you tell it not to use, as in `don't use $review-tests`.
+You can also name a skill at the start of a prompt, such as `Use the review-tests skill to check this branch.` fx ignores skills named inside quotes or code, or ones you tell it not to use, such as `don't use $review-tests`.
 
-Find a specific skill:
+Inspect a specific skill:
 
 ```bash
-/skills show <name>
+/skills show skill-name
 ```
 
-If several skills have the same name, typing `$name` loads none of them. Select the one you want in `/skills` or the `$` picker, which show each skill's source.
+If multiple skills share a name, typing `$name` loads none of them. Pick the one you want in `/skills` or the `$` picker, which display each skill's source.
 
 ## Install
 
@@ -52,23 +52,21 @@ Install from a local directory:
 /skills install ./review-tests
 ```
 
-A source can also be a Git URL, a `skills.sh` page, `owner/repo@skill`, or an `npx skills add` command. `/skills add` works the same as `/skills install`.
+Sources can also be a Git URL, a `skills.sh` page, `owner/repo@skill`, or an `npx skills add` or `bunx skills add` command. `/skills add` is an alias for `/skills install`. Installs run in the background without blocking the prompt, with a 120-second clone timeout; press `escape` twice or `ctrl+c` to cancel.
 
-Installed skills go to `~/.fx/skills/`. Use `--skill` to choose one from a repository; omit it to install all skills in the source. Installing a skill that's already there replaces it.
+Installed skills go to `~/.fx/skills/`. Pass `--skill` to install a single skill from a repository, or omit it to install all skills from the source. Installing a skill that already exists replaces it.
 
-You can also ask fx to install a skill. fx uses the `install_skill` tool for that request, and for an `npx skills add` command the model runs. The tool needs approval under your [permission rules](https://fx.sh/docs/configure-fx/permissions.md). `/skills path` shows where fx stores installed skills.
-
-<span id="create-and-remove" />
+You can also ask fx to install a skill. fx uses the `install_skill` tool for that request and for `npx skills add` commands the model runs, which require approval under your [permission rules](https://fx.sh/docs/configure-fx/permissions.md). Run `/skills path` to print where fx stores installed skills.
 
 ## Create a skill
 
-Create a template:
+Generate a template:
 
 ```bash
 /skills create review-tests
 ```
 
-Open `~/.fx/skills/review-tests/SKILL.md` in your editor and replace the template with instructions for the task. Running `/skills create` again for the same name replaces that file with a new template. For a skill shared with your project, create `.fx/skills/review-tests/SKILL.md` in the repository instead.
+Open `~/.fx/skills/review-tests/SKILL.md` in your editor and replace the template with your task instructions. Running `/skills create` again for the same name overwrites that file with a new template. To share a skill with your project, create `.fx/skills/review-tests/SKILL.md` in the repository instead.
 
 For example:
 
@@ -85,11 +83,11 @@ description: Review tests for missing cases and brittle assertions.
 - Report findings with file paths. Edit files only when asked.
 ```
 
-fx checks for new and changed skills each time you send a prompt or run `/skills`, so you can use your skill in your next prompt.
+fx checks for new and changed skills whenever you send a prompt or run `/skills`, so edits take effect on your next prompt.
 
 ### File format
 
-Include a `name` in the YAML header. Use `description` to explain when fx should use the skill, and write the instructions below the header. Without a header, fx uses the directory name. A header without a `name` is a discovery issue, and fx doesn't load the skill.
+Include a `name` in the YAML header, use `description` to state when fx should choose the skill, and write instructions below the header. Without a header, fx uses the directory name. Headers missing `name` trigger a discovery issue, and fx skips loading the skill.
 
 ## Remove an installed skill
 
@@ -97,36 +95,29 @@ Include a `name` in the YAML header. Use `description` to explain when fx should
 /skills remove review-tests
 ```
 
-This removes the skill from `~/.fx/skills/`. Remove workspace or third-party skills at their source. The `/skills` catalog shows each skill's source.
+This removes the skill from `~/.fx/skills/`. Remove workspace skills (`.fx/skills/` or `.agents/skills/`) and skills in `~/.agents/skills/` at their source. The `/skills` catalog shows each skill's source.
 
 ## Discovery roots
 
-fx checks `.fx/skills/`, `skills/`, and compatible directories from the workspace upward, stopping before your home directory:
+fx checks `.fx/skills/` and `.agents/skills/` from the workspace upward, stopping before your home directory (or, for workspaces outside your home directory, at the nearest repository root, or the workspace itself outside a repository):
 
 ```text
 .fx/skills/
-skills/
-.opencode/skills/
-.codex/skills/
-.claude/skills/
 .agents/skills/
-.claw/skills/
 ```
 
-It then checks user roots:
+It then checks the user roots:
 
 ```text
 ~/.fx/skills/
-~/.config/opencode/skills/
-~/.codex/skills/
-~/.claude/skills/
 ~/.agents/skills/
-~/.claw/skills/
 ```
 
-Additional workspace directories do not contribute skills.
+As of fx 0.0.21, the 9 legacy roots are no longer loaded: `skills/`, `.opencode/skills/`, `.codex/skills/`, `.claude/skills/`, `.claw/skills/`, `~/.config/opencode/skills/`, `~/.codex/skills/`, `~/.claude/skills/`, and `~/.claw/skills/`.
 
-fx doesn't follow symbolic links in `~/.fx/skills/`. In the other roots, a skill folder can be a symbolic link, and fx loads it when the link resolves inside the folder that holds the root, such as the workspace or your home folder. To allow links to other places, list those directories in `skill_symlink_authorities` in `~/.fx/settings.json`, as up to 32 absolute paths without `..`:
+Additional workspace directories don't contribute skills.
+
+fx doesn't follow symbolic links in `~/.fx/skills/`. In the other roots, a skill folder may be a symbolic link when it resolves inside the directory holding that root, such as the workspace or your home folder. To permit links elsewhere, list up to 32 absolute paths (without `..`) under `skill_symlink_authorities` in `~/.fx/settings.json`:
 
 ```json
 {
@@ -134,7 +125,7 @@ fx doesn't follow symbolic links in `~/.fx/skills/`. In the other roots, a skill
 }
 ```
 
-Skills that fx can't load, such as a link outside these places or a `SKILL.md` it can't read, are listed as discovery issues in [Full detail](https://fx.sh/docs/using-fx/keyboard-shortcuts.md#full-detail), which `ctrl+o` opens.
+Skills that fx can't load (such as links pointing outside allowed roots or unreadable `SKILL.md` files) appear as discovery issues in [Full detail](https://fx.sh/docs/using-fx/keyboard-shortcuts.md#full-detail) via `ctrl+o`, and in `fx doctor skills`. The agent's menu of skills and tools is bounded by [`skill_catalog_bytes`](https://fx.sh/docs/configure-fx/context-limits.md).
 
 ---
 

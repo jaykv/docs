@@ -8,6 +8,8 @@ Write an extension when configuration is not enough. For reusable instructions, 
 
 ## Write your first extension
 
+**1. Save the module**
+
 Save this as `~/.omp/agent/extensions/hello.ts`:
 
 ```ts
@@ -46,11 +48,14 @@ export default function (pi: ExtensionAPI) {
 }
 ```
 
+**2. Restart omp and try it**
+
 Restart omp. Type `/hello`, then ask omp to count the words in a sentence.
 
 The module's default export is a factory. omp calls it once with the extension API, here named `pi`. The factory can be `async`. Register everything in the factory, and do the work later, inside handlers.
 
-`@oh-my-pi/pi-coding-agent` resolves to the copy of omp that is running. You do not install it.
+> [!NOTE]
+> `@oh-my-pi/pi-coding-agent` resolves to the copy of omp that is running. You do not install it.
 
 ## Where omp loads extensions from
 
@@ -79,7 +84,8 @@ disabledExtensions:
 
 The name after the colon is the file name without its extension, or the folder name for an `index.ts`.
 
-Restart omp to pick up changes to extension code.
+> [!NOTE]
+> Restart omp to pick up changes to extension code.
 
 ## React to events
 
@@ -177,7 +183,7 @@ Rules for `execute`:
 - Return `{ content, details }`. `content` goes to the model. `details` is structured data for your renderer and for rebuilding state.
 - Throw to report failure. omp turns the error into a failed tool result.
 - Call `onUpdate` to stream partial results.
-- Pass `signal` to anything long-running so `Esc` cancels it.
+- Pass `signal` to anything long-running so <kbd>Esc</kbd> cancels it.
 - Call `ctx.addAdditionalContext?.("...")` to give the model an instruction alongside the result.
 
 To wrap a built-in tool, register a tool with the same name and call the original through `ctx.invokeTool`.
@@ -198,7 +204,8 @@ pi.registerCommand("checkpoint", {
 
 `args` is everything typed after the command name. Command handlers get extra session controls on `ctx`: `waitForIdle()`, `newSession()`, `switchSession()`, `branch()`, `navigateTree()`, and `reload()`.
 
-A command whose name matches a built-in command is skipped.
+> [!NOTE]
+> A command whose name matches a built-in command is skipped.
 
 You can also register a keyboard shortcut and a command-line flag:
 
@@ -238,7 +245,8 @@ if (ctx.mode !== "tui") return;
 
 ## Send messages and keep state
 
-Call these from handlers, not from the factory. They throw while extensions are still loading.
+> [!IMPORTANT]
+> Call these from handlers, not from the factory. They throw while extensions are still loading.
 
 | Call | What it does |
 |---|---|
@@ -267,7 +275,8 @@ pi.on("session_start", async (_event, ctx) => {
 
 Use a name qualified by your package for `customType`. Module-level variables are shared with subagent sessions, so keep per-session state inside the factory.
 
-For background work, use `ctx.setInterval` and `ctx.setTimeout`. They catch errors and stop when the session closes. An error thrown from a plain `setInterval` callback crashes the session.
+> [!WARNING]
+> For background work, use `ctx.setInterval` and `ctx.setTimeout`. They catch errors and stop when the session closes. An error thrown from a plain `setInterval` callback crashes the session.
 
 ## Draw custom UI
 
@@ -377,7 +386,8 @@ const factory: CustomToolFactory = pi => ({
 export default factory;
 ```
 
-> **Warning:** The argument order differs. A tool file's `execute` takes `(toolCallId, params, onUpdate, ctx, signal)`. A tool registered with `pi.registerTool` takes `(toolCallId, params, signal, onUpdate, ctx)`.
+> [!WARNING]
+> The argument order differs. A tool file's `execute` takes `(toolCallId, params, onUpdate, ctx, signal)`. A tool registered with `pi.registerTool` takes `(toolCallId, params, signal, onUpdate, ctx)`.
 
 ## Package an extension as a plugin
 
@@ -477,7 +487,7 @@ Then push the repository and share its `owner/repo` name.
 
 ## Related
 
-- [Ways to extend omp](https://omp.sh/docs/extend): check that an extension is the right tool.
-- [Plugins & marketplaces](https://omp.sh/docs/plugins): how users install what you publish.
-- [SDK](https://omp.sh/docs/sdk): embed omp in your own program instead of extending it.
-- [Tool approvals](https://omp.sh/docs/approvals): how the `approval` tier of your tool is enforced.
+- [Ways to extend omp](https://omp.sh/docs/extend): Check that an extension is the right tool.
+- [Plugins & marketplaces](https://omp.sh/docs/plugins): How users install what you publish.
+- [SDK](https://omp.sh/docs/sdk): Embed omp in your own program instead of extending it.
+- [Tool approvals](https://omp.sh/docs/approvals): How the `approval` tier of your tool is enforced.

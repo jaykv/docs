@@ -23,11 +23,12 @@ Constraints: keep the public fetchWithRetry signature unchanged and do not add d
 Done when: a new test covers both delta-seconds and HTTP-date Retry-After headers and `bun test test/http/client.test.ts` passes.
 ```
 
-You do not need to paste file contents — pointing omp to the right area and stating what must not change is enough.
+> [!TIP]
+> You do not need to paste file contents — pointing omp to the right area and stating what must not change is enough.
 
 ## Plan before large changes
 
-Use [Plan mode](https://omp.sh/docs/plan) (`/plan` or `Alt+Shift+P`) whenever a task touches several files, alters a schema or API, or has multiple valid designs.
+Use [Plan mode](https://omp.sh/docs/plan) (`/plan` or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) whenever a task touches several files, alters a schema or API, or has multiple valid designs.
 
 In Plan mode, omp inspects the repository without editing files and writes a concrete plan for you to review. Catching a wrong assumption in a 20-line plan takes seconds; unwinding edits across ten files takes minutes. Once you approve the plan, omp implements it step by step.
 
@@ -56,14 +57,15 @@ Before wrapping up a change:
 - Run `/commit` when you are working in a tree alongside your own edits or other tools: it stages and commits only the changes omp and its subagents made.
 - If a check fails, let omp read the failure output and fix the root cause instead of patching around symptoms.
 
-See [Code review](https://omp.sh/docs/review) and [Commits & git](https://omp.sh/docs/commit).
+- [Code review](https://omp.sh/docs/review): Review changes, pull requests, and plans.
+- [Commits & git](https://omp.sh/docs/commit): Clean commits, a git view, and worktrees.
 
 ## Delegate when work actually splits
 
 Keep your main session focused on one thread of work and offload side tracks:
 
 - **Quick side question without cluttering context:** use `/btw` (or start a message with `?`) for an answer that stays outside your main transcript, or `/tan` for a short exploratory tangent.
-- **Parallel independent work:** ask omp to fan out independent investigations or edits across [Subagents](https://omp.sh/docs/subagents) (for example, auditing three packages in parallel). Press `Alt+A` to open Agent Hub, watch progress, or steer a worker.
+- **Parallel independent work:** ask omp to fan out independent investigations or edits across [Subagents](https://omp.sh/docs/subagents) (for example, auditing three packages in parallel). Press <kbd>Alt</kbd>+<kbd>A</kbd> to open Agent Hub, watch progress, or steer a worker.
 - **Objective, unattended iteration:** use [Goals & loops](https://omp.sh/docs/goal) (`/goal` or `/loop --until <command>`) when you have an automated pass/fail command such as a test suite or benchmark.
 - **Continuous second-opinion review:** enable [Advisor](https://omp.sh/docs/advisor) on sensitive refactors so a second model flags gaps while you work.
 
@@ -71,13 +73,14 @@ Keep your main session focused on one thread of work and offload side tracks:
 
 You do not need your slowest, most expensive model for every turn:
 
-- Use `/switch` (`Alt+P`) to swap models for the current session without changing your global default (`/model` or `Alt+M`).
-- Press `Shift+Tab` or run `/effort` to raise reasoning effort on hard debugging and lower it on mechanical edits.
+- Use `/switch` (<kbd>Alt</kbd>+<kbd>P</kbd>) to swap models for the current session without changing your global default (`/model` or <kbd>Alt</kbd>+<kbd>M</kbd>).
+- Press <kbd>Shift</kbd>+<kbd>Tab</kbd> or run `/effort` to raise reasoning effort on hard debugging and lower it on mechanical edits.
 - Toggle `/fast` or `/ultrafast` for quick iterations, and `/slow` when you want your deeper reasoning role.
 - Save combinations of roles and thinking levels with `/modelpreset` so you can switch setups in one command.
 - Use one-word **magic keywords** directly inside a prompt when you want a per-turn boost — such as `ultrathink` for maximum reasoning, `chillax` for minimum effort, or `orchestrate` for multi-agent dispatch. See [Prompt templates & keywords](https://omp.sh/docs/prompt-templates) for the full list and how to toggle them.
 
-See [Models & roles](https://omp.sh/docs/roles) and [Speed, usage & cost](https://omp.sh/docs/usage).
+- [Models & roles](https://omp.sh/docs/roles): Pick models, thinking levels, presets, and fallbacks.
+- [Speed, usage & cost](https://omp.sh/docs/usage): Fast and slow modes, usage limits, and cost.
 
 ## Keep sessions lean
 
@@ -89,7 +92,7 @@ Long, meandering transcripts degrade model focus and increase cost per turn.
 
 ## Related
 
-- [Plan mode](https://omp.sh/docs/plan): review and refine an implementation plan before any code changes.
-- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): reusable slash commands and magic keywords (`ultrathink`, `chillax`, `orchestrate`, `workflowz`, `jevify`).
-- [Context & compaction](https://omp.sh/docs/context): manage context size, compaction methods, and clean handoffs.
-- [Session tree](https://omp.sh/docs/session-tree): rewind mistakes and fork alternative approaches without losing history.
+- [Plan mode](https://omp.sh/docs/plan): Review and refine an implementation plan before any code changes.
+- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates): Reusable slash commands and magic keywords (`ultrathink`, `chillax`, `orchestrate`, `workflowz`, `jevify`).
+- [Context & compaction](https://omp.sh/docs/context): Manage context size, compaction methods, and clean handoffs.
+- [Session tree](https://omp.sh/docs/session-tree): Rewind mistakes and fork alternative approaches without losing history.

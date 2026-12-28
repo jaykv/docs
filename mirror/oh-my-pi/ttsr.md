@@ -6,9 +6,12 @@ A stream rule watches what the model writes, both its replies and the arguments 
 
 Use a stream rule for a mistake you can recognize by its text: a banned function, a dangerous shell flag, a phrase the model keeps using. The rule costs no context until it fires. For guidance that applies to every task, use a [context file](https://omp.sh/docs/context-files) instead.
 
-Settings and the command line call this feature TTSR, short for time-traveling stream rules.
+> [!NOTE]
+> Settings and the command line call this feature TTSR, short for time-traveling stream rules.
 
 ## Write your first rule
+
+**1. Create the rule file**
 
 Create `.omp/rules/no-force-push.md` in your project:
 
@@ -24,6 +27,8 @@ differs. Use `--force-with-lease` only when the user asks for it.
 ```
 
 The file name is the rule's name. The frontmatter says when the rule fires: `condition` is a regular expression, and `scope` limits it to the `bash` tool. The body is the correction the model receives. Keep it short and say what to do instead.
+
+**2. Load the rule**
 
 Run `/new` to load the rule. The next time the model starts a `git push --force` command, omp stops the call before it runs and the model tries again with your instructions.
 
@@ -75,7 +80,8 @@ By default a match interrupts the model at once.
 3. The partial output is thrown away, and the rule's body is given to the model.
 4. The model writes a new response with the correction in view.
 
-A rule replaces nothing on its own. It tells the model what was wrong, and the model does the rewrite. Write the body as an instruction, not as a diff.
+> [!NOTE]
+> A rule replaces nothing on its own. It tells the model what was wrong, and the model does the rewrite. Write the body as an instruction, not as a diff.
 
 ## When rules are checked
 
@@ -114,7 +120,8 @@ scope: "tool:edit(*.rs), tool:write(*.rs)"
 
 For the edit and write tools, omp matches the code being added, not the tool's raw arguments. Code that is already in the file and not repeated in the call is invisible to the rule.
 
-A narrow scope matters. A rule that watches everything fires on discussion, logs, and unrelated code.
+> [!TIP]
+> A narrow scope matters. A rule that watches everything fires on discussion, logs, and unrelated code.
 
 ## Interrupt or only remind
 
@@ -127,7 +134,8 @@ A narrow scope matters. A rule that watches everything fires on discussion, logs
 | `tool-only` | Stop tool calls. Let reply text finish, then remind. |
 | `never` | Never stop. Deliver the correction after the output ends. |
 
-Use `never` for style rules where finishing the edit is harmless. Do not use it for an action that must not run.
+> [!WARNING]
+> Use `never` for style rules where finishing the edit is harmless. Do not use it for an action that must not run.
 
 ## Let a rule fire more than once
 
@@ -270,7 +278,7 @@ For a check that must run code, or must hold no matter what the model writes, us
 
 ## Related
 
-- [Context files](https://omp.sh/docs/context-files): guidance that applies before any mistake is made
-- [Skills](https://omp.sh/docs/skills): playbooks loaded for a kind of task
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): hooks that run code around tool calls
-- [Tool approvals](https://omp.sh/docs/approvals): decide which tool calls need your consent
+- [Context files](https://omp.sh/docs/context-files): Guidance that applies before any mistake is made
+- [Skills](https://omp.sh/docs/skills): Playbooks loaded for a kind of task
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Hooks that run code around tool calls
+- [Tool approvals](https://omp.sh/docs/approvals): Decide which tool calls need your consent

@@ -12,11 +12,14 @@ Use the SDK when your host is TypeScript or JavaScript running on Bun. For any o
 bun add @oh-my-pi/pi-coding-agent
 ```
 
-The package needs Bun 1.4.4 or newer. It does not run on Node.js.
+> [!IMPORTANT]
+> The package needs Bun 1.4.4 or newer. It does not run on Node.js.
 
 A session uses the credentials omp already has. Before your first prompt, sign in once with `omp` and `/login`, or set a provider API key such as `ANTHROPIC_API_KEY`. See [Providers](https://omp.sh/docs/providers).
 
 ## Run one prompt
+
+**1. Create the script**
 
 Create `embed.ts`:
 
@@ -48,6 +51,8 @@ try {
   await session.dispose();
 }
 ```
+
+**2. Run it**
 
 Run it from the project omp should work on:
 
@@ -161,7 +166,8 @@ const { session } = await createAgentSession({
 
 `Settings.isolated()` builds settings from the keys you pass and nothing else, so the user's settings files do not leak into your application. `getAvailable()` returns only models that have a working credential.
 
-If you pass both `authStorage` and `modelRegistry`, build the registry from that same `authStorage` object. Session creation rejects a mismatched pair.
+> [!WARNING]
+> If you pass both `authStorage` and `modelRegistry`, build the registry from that same `authStorage` object. Session creation rejects a mismatched pair.
 
 ## React to events
 
@@ -180,7 +186,8 @@ If you pass both `authStorage` and `modelRegistry`, build the registry from that
 | `queue_update` | Show the messages waiting to be delivered. |
 | `notice` | Surface an informational, warning, or error message from the session. |
 
-The session does not wait for your listener. If a listener does slow or asynchronous work and order matters, queue that work yourself.
+> [!NOTE]
+> The session does not wait for your listener. If a listener does slow or asynchronous work and order matters, queue that work yourself.
 
 ## Send more input while the agent works
 
@@ -310,7 +317,8 @@ await closeMyOwnResources();
 await session.dispose();
 ```
 
-Importing the SDK installs no signal handlers. Your application decides what happens on `SIGINT` and `SIGTERM`.
+> [!NOTE]
+> Importing the SDK installs no signal handlers. Your application decides what happens on `SIGINT` and `SIGTERM`.
 
 ## Handle failures
 
@@ -337,7 +345,7 @@ The package also exports `RpcClient`, a TypeScript client for the RPC protocol, 
 
 ## Related
 
-- [RPC](https://omp.sh/docs/rpc): drive omp from any language over JSON lines
-- [Authoring extensions](https://omp.sh/docs/extension-authoring): package tools, hooks, and commands for reuse
-- [Headless & CI](https://omp.sh/docs/headless): one prompt from a script, no code
-- [Settings](https://omp.sh/docs/settings): the keys you can pass to `Settings.isolated()`
+- [RPC](https://omp.sh/docs/rpc): Drive omp from any language over JSON lines
+- [Authoring extensions](https://omp.sh/docs/extension-authoring): Package tools, hooks, and commands for reuse
+- [Headless & CI](https://omp.sh/docs/headless): One prompt from a script, no code
+- [Settings](https://omp.sh/docs/settings): The keys you can pass to `Settings.isolated()`

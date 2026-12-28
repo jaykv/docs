@@ -8,7 +8,7 @@ Use a context file for things that apply to almost every task. For a procedure t
 
 ## Write your first context file
 
-Put `AGENTS.md` in the root of your repository:
+**1. Put AGENTS.md in the root of your repository**
 
 ```md
 # Project instructions
@@ -22,11 +22,14 @@ Put `AGENTS.md` in the root of your repository:
 - Public API changes need a changelog entry.
 ```
 
-Start omp anywhere inside the repository. The file is already in context; you do not ask omp to read it.
+**2. Start omp anywhere inside the repository**
+
+The file is already in context; you do not ask omp to read it.
 
 To get a first draft, run `/init`. omp explores the codebase and writes an `AGENTS.md` for you to edit.
 
-Keep the file short and specific. Every line is sent on every request, and vague advice crowds out the rules that matter.
+> [!TIP]
+> Keep the file short and specific. Every line is sent on every request, and vague advice crowds out the rules that matter.
 
 ## Where omp looks
 
@@ -119,7 +122,8 @@ Do not edit generated files.
 
 Both files load when both exist. Keep `RULES.md` to a handful of lines and put everything else in `AGENTS.md`.
 
-> **Note:** Subagents do not receive `AGENTS.md`. They do receive `RULES.md` and `CLAUDE.md`. Put anything a subagent must obey in `RULES.md`.
+> [!NOTE]
+> Subagents do not receive `AGENTS.md`. They do receive `RULES.md` and `CLAUDE.md`. Put anything a subagent must obey in `RULES.md`.
 
 To catch one specific mistake at the moment the model makes it, use a [stream rule](https://omp.sh/docs/ttsr) instead.
 
@@ -133,7 +137,7 @@ Context files add project instructions. These files change omp's own instruction
 | `SYSTEM.md` | Replaces omp's built-in instructions with your text. omp still adds context files, skills, and rules, but its own guidance on tools and workflow is gone. |
 | `SYSTEM_TEMPLATE.md` | Replaces the built-in instructions with a template that can insert live data such as the tool list. For advanced use. |
 
-The project file wins over the user file. For one run, `--append-system-prompt` and `--system-prompt` take text or a file path and override the files.
+The project file wins over the user file. For one run, `--append-system-prompt` and `--system-prompt` take text or a file path and override the files. After you edit any of them, run `/reload` to apply the change.
 
 ## Turn context files off
 
@@ -152,7 +156,7 @@ Run `/extensions`. The dashboard lists every context file omp found, where it ca
 
 Run `/context` to see how much of the context window each file uses.
 
-omp reads context files when a session starts. After you edit one, run `/new` or `/clear` to load the change. You do not need to restart.
+omp reads context files when a session starts. After you edit one, run `/reload` to load the change into the current conversation. You do not need to restart.
 
 ## Troubleshooting
 
@@ -165,11 +169,11 @@ omp reads context files when a session starts. After you edit one, run `/new` or
 | Instructions from `~/.claude/CLAUDE.md` no longer apply. | omp does not read other agents' home directories. Copy the text into `~/.omp/agent/AGENTS.md`. |
 | An import stays as `@path`. | Resolve the path from the importing file, and keep the token outside code spans and code blocks. |
 | A subagent ignores a project rule. | Subagents do not get `AGENTS.md`. Move the rule to `RULES.md`. |
-| An edit has no effect. | Run `/new` or `/clear`. |
+| An edit has no effect. | Run `/reload`. |
 
 ## Related
 
-- [Skills](https://omp.sh/docs/skills): instructions that load only when a task needs them
-- [Stream rules](https://omp.sh/docs/ttsr): correct a specific mistake as it happens
-- [Coming from other agents](https://omp.sh/docs/coming-from): bring instructions over from Claude Code, Codex, or OpenCode
-- [Settings](https://omp.sh/docs/settings): where `contextFiles.extra` and `disabledExtensions` are set
+- [Skills](https://omp.sh/docs/skills): Instructions that load only when a task needs them
+- [Stream rules](https://omp.sh/docs/ttsr): Correct a specific mistake as it happens
+- [Coming from other agents](https://omp.sh/docs/coming-from): Bring instructions over from Claude Code, Codex, or OpenCode
+- [Settings](https://omp.sh/docs/settings): Where `contextFiles.extra` and `disabledExtensions` are set
