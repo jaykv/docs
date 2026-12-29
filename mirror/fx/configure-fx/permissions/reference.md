@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # Permissions reference
 
-> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 [Permissions](https://fx.sh/docs/configure-fx/permissions.md) / Permissions reference
 
@@ -18,14 +18,14 @@ Protected control files, auto-mode reviewer criteria, rule matching, saved conve
 
 In every mode, including `full-access`, `write_file` and `edit_file` ask for explicit approval before changing fx control files. This check applies only to file tools and doesn't intercept `shell`. Where nobody can answer, such as headless `fx ask --full-access`, the edit fails closed.
 
-fx follows symlinks case-insensitively and stops on unresolved or unsearchable paths. Under `~/.fx` (or `$FX_HOME`), protected files include `mcp.json`, `agents/name/profile.json`, and `agents/name/prompt.md`, plus `hooks.json`, `sandbox/config.json`, and `monitors/*` (dev channel only, ships in v0.0.22). Project-level `.fx/hooks.json` (dev channel only, ships in v0.0.22) is also protected in any directory. All of these paths are already guarded in stable `v0.0.21`.
+fx follows symlinks case-insensitively and stops on unresolved or unsearchable paths. Under `~/.fx` (or `$FX_HOME`), protected files include `mcp.json`, `agents/name/profile.json`, and `agents/name/prompt.md`, plus `hooks.json`, `sandbox/config.json`, and `monitors/*` (dev channel only). Project-level `.fx/hooks.json` (dev channel only) is also protected in any directory. All of these paths are already guarded in stable `v0.0.21`.
 
 Inside `~/.fx/settings.json` (at the top level or under `workspaces["/path/to/root"]`), editing any of these 20 protected settings keys requires approval in stable `v0.0.21`. Other keys follow your normal rules.
 
 | Group | Keys |
 | --- | --- |
 | Stable (15) | `permission_mode`, `permission`, `enableAllProjectMcpServers`, `enabledMcpjsonServers`, `disabledMcpjsonServers`, `providers`, `provider`, `review_model`, `additional_directories`, `skill_symlink_authorities`, `yolo_acknowledged`, `gateway_endpoint`, `credential_source`, `auto_upgrade`, `update_channel` |
-| Experimental (4) (dev channel only, ships in v0.0.22) | `experimental`, `env_allow`, `sandbox_team`, `sandbox_project` |
+| Experimental (4) (dev channel only) | `experimental`, `env_allow`, `sandbox_team`, `sandbox_project` |
 | Legacy (1, non-schema) | `hooks` |
 
 For git operations, only a chat request or your own `~/.fx/AGENTS.md` can grant committing, pushing, or opening a pull request. Project files, scoped rules, and updates can't grant them. Reset, checkout, force-push, amend, rebase, and tag creation require explicit intent in chat.

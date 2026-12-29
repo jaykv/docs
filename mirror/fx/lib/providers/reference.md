@@ -8,6 +8,8 @@ latest_stable: v0.0.21
 
 # Providers reference
 
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+
 [Providers](https://fx.sh/docs/lib/providers.md) / Providers reference
 
 Credential precedence, Google AI Ultra configuration, ChatGPT and Grok sign-in flows, multi-server token refresh locks, and custom provider details for libfx.
@@ -20,17 +22,17 @@ libfx asks AI Gateway to cache the start of each request, matching the fx CLI. L
 
 ## Google Gemini
 
-With `provider: 'google'` and a Gemini API key, pass a Gemini model such as `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`, or `gemini-3.5-flash-lite` on the agent or in `agent.session(id, { model })`. Requests go to `/v1beta/interactions` with the `x-goog-api-key` header. Gemini API keys aren't refreshed automatically, so `onCredentials` and `refreshLock` don't apply.
+With `provider: 'google'` and a Gemini API key, pass a Gemini model such as `gemini-helium` (dev channel only, ships in v0.0.22), `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite` on the agent or in `agent.session(id, { model })`. Requests go to `/v1beta/interactions` with the `x-goog-api-key` header. Gemini API keys aren't refreshed automatically, so `onCredentials` and `refreshLock` don't apply.
 
 ### Google AI Ultra plan
 
-For a local app with its own approved Google desktop OAuth client, set `googlePlan: true` to use the user's Google AI Ultra allowance instead. Your app signs the user in and supplies a current access token for each request. In this example, `tokens.load` reads the token for the session's user from your own store:
+For a local app with its own approved Google desktop OAuth client, set `googlePlan: true` to use the user's Google AI Ultra allowance instead. Your app signs the user in and supplies a current access token for each request. In this example, `tokens.load` reads the token for the session's user from your own store. In libfx 0.0.21, replace `gemini-helium` (dev channel only, ships in v0.0.22) with `gemini-4-hydrogen` here too:
 
 ```js
 const agent = createFxAgent({
   provider: 'google',
   googlePlan: true,
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   credentials: async ({ provider, sessionId }) => ({
     accessToken: await tokens.load(provider, sessionId),
   }),

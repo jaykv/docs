@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # CLI commands
 
-> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Run `fx` to start an interactive session, or `fx "<prompt>"` to send a first prompt right away. Use `fx <command> --help` for one command's options, or see [slash commands](https://fx.sh/docs/using-fx/slash-commands.md) for commands inside fx.
 
@@ -123,7 +123,7 @@ MCP commands exit `0` on success, `1` on failure (including `show` when the serv
 | Area | Checks | Reaches |
 | --- | --- | --- |
 | `install` | This fx and any other fx on `PATH` | Local files |
-| `config` | Settings, `.fx.json`, environment values, and hooks (dev channel only, ships in v0.0.22) | Local files |
+| `config` | Settings, `.fx.json`, environment values, and hooks (dev channel only) | Local files |
 | `auth` | Your credential and the provider's model list | Network |
 | `mcp` | MCP configuration and each approved server's tools | Starts each approved MCP server |
 | `sessions` | Your 64 newest saved sessions | Local files |

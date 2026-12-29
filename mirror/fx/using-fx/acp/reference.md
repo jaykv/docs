@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # ACP server reference
 
-> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 [ACP server](https://fx.sh/docs/using-fx/acp.md) / ACP server reference
 
@@ -147,7 +147,7 @@ Send only `/compact` to [compact](https://fx.sh/docs/using-fx/context-compaction
 
 Extra text, another block, or `_meta.fx` `freshOutput`, `rerun`, or `continueRecovery: true` runs `/compact` or `/rename` as a normal prompt. When there's nothing to compact, fx returns `-32600`; summary failure returns `-32603`; `session/cancel` aborts with history unchanged. Steering during `/compact` returns `-32600`.
 
-`PreCompact` (dev channel only, ships in v0.0.22) and `PostCompact` (dev channel only, ships in v0.0.22) hooks get `trigger: "manual"` and may block with `-32600` (compiled out of stable `v0.0.21`).
+`PreCompact` (dev channel only) and `PostCompact` (dev channel only) hooks get `trigger: "manual"` and may block with `-32600` (compiled out of stable `v0.0.21`).
 
 ### Rename a session
 

@@ -2331,6 +2331,9 @@ clamp. Null/nil clears optional preferences; `get` returns nil for them.
 `list` retains unset keys as `tern.json.null`. Headless sessions remain ephemeral.
 `cx.actions:keys()` shows the effective bindings.
 
+`profile_digest_url` is the user's alone: `set` and `set_many` raise when a
+plugin would change it.
+
 ```lua
 cx.settings:set_many({["carly.model"] = "@smol", notebook = {start_on_open = true}})
 cx.settings:bind("cmd+shift+h", "new_tab")

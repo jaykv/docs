@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-24T16:29:53+00:00",
-  "content_hash": "136f163a140937da31372a4112396de2a3bcf7166586e342fa1cad434bcbb834",
+  "updated": "2026-12-29T17:16:08+00:00",
+  "content_hash": "d02178f06074bc9519308fb285233e023a52fe9e12234d9ef70521e06d63a04d",
   "pages": 84,
   "failed": [],
   "files": [
@@ -323,7 +323,7 @@
       ],
       "source": "https://opencode.ai/docs/cli/tui.md",
       "converted_from_html": false,
-      "sha256": "44d7ad5f99a6246d612280154d485e3bea3e19791b79febfa9062060c64c50a9"
+      "sha256": "a74686c326730ef5ea6fc6f06fb180a59b7dade392705ef4f5351b93757cdd6e"
     },
     {
       "path": "cli/config.md",
@@ -411,7 +411,7 @@
       ],
       "source": "https://opencode.ai/docs/cli/keybinds.md",
       "converted_from_html": false,
-      "sha256": "31e005b38003dcf7286db608ccfe5380cc8391370af61d1a2e2cc23ecebc40ac"
+      "sha256": "33a4345234c258b1823f5d215bed1a13a768ee5dd7d6879dc0bfff62420d0277"
     },
     {
       "path": "build.md",
@@ -627,7 +627,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "37a5d555291702408c96e25db1736521118f278d0947d7ae9dc13af3fddabb46"
+      "sha256": "c2635030158be1cd37ebad623ba990a39dab9c6e08e1ec4a61b56d0a0790c45d"
     },
     {
       "path": "console.md",
@@ -649,7 +649,7 @@
       ],
       "source": "https://opencode.ai/docs/console/models.md",
       "converted_from_html": false,
-      "sha256": "bbe3a8396b5829f1037dc264557ad9e9f284c7627d919889219c4c179207c5b1"
+      "sha256": "fe6646849f69dd666b45244628f6b2cd9f391a8e27cdcec9b6e27d3bf62276f8"
     },
     {
       "path": "console/providers.md",

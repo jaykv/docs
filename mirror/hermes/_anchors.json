@@ -367,9 +367,21 @@
 ]
 ],
 [
+"Native Streams That Can Only Grow Copy Anchor Link",
+[
+"native-streams-that-can-only-grow"
+]
+],
+[
 "Inbound Deduplication Copy Anchor Link",
 [
 "inbound-deduplication"
+]
+],
+[
+"Platforms That Only Take Replies Copy Anchor Link",
+[
+"platforms-that-only-take-replies"
 ]
 ],
 [
@@ -385,7 +397,7 @@
 ]
 ]
 ],
-"sha256": "c11bf34a205c1bcd9f3ba5ca22a1f776f91eb5c1841c06979c4e0ee0da3a1f07"
+"sha256": "ae291fbfcff0cb5d917d4ea81bdd5471195832b0a69f43c599fdfb2b6b74f01d"
 },
 "developer-guide/adding-providers.md": {
 "anchors": [
@@ -1619,7 +1631,7 @@
 ]
 ]
 ],
-"sha256": "807403066ef86afd8724464d59b07677ad1a5b87198d8b15bb93c2cc7c977964"
+"sha256": "f003e687ce02d980a46ffad12190af8c0b5ab847b3285184a4c02c53005fd6dc"
 },
 "developer-guide/context-engine-plugin.md": {
 "anchors": [
@@ -1947,7 +1959,7 @@
 ]
 ]
 ],
-"sha256": "63466b7a9f16bfaafb84f949c06afdd08add054ea852c73989d2f937f8dd05c4"
+"sha256": "7ebdca9355a23da307a669b9c61fbaee6de241b6bcbf3b89ad254400321ea6fb"
 },
 "developer-guide/creating-skills.md": {
 "anchors": [
@@ -2328,7 +2340,7 @@
 ]
 ]
 ],
-"sha256": "d0dc2c782bf9cf20dd25849d6a9503a76bcf6ab4c5cc667b31a862f5188ff256"
+"sha256": "5859e265bbc3cd565cdc5e2d8ca6f2c2a8b2babb2b867a25b1997816bd921ae5"
 },
 "developer-guide/desktop-plugin-sdk.md": {
 "anchors": [
@@ -2958,7 +2970,7 @@
 ]
 ]
 ],
-"sha256": "7506a2d0fc8f5adc81b9d072551392ee64fd8064b69c948391dab51a7611cab2"
+"sha256": "f24f57f43da79c19c6e882984b6281c039401e912cb529328d68b6effc09b080"
 },
 "developer-guide/gateway-internals.md": {
 "anchors": [
@@ -3256,7 +3268,7 @@
 ]
 ]
 ],
-"sha256": "171a3e989d027ba21c38b5c5f9530619b99ebe0f939d7438169135744e90c61d"
+"sha256": "bb9d2c21e51355211f47733852abef6a516d804140644373132c9f8a68923aab"
 },
 "developer-guide/gateway-monitoring.md": {
 "anchors": [
@@ -4256,7 +4268,7 @@
 ]
 ]
 ],
-"sha256": "3099483a66f107896264e4a6e997482e86e2bba3ce1360355a176a76ef63ba5b"
+"sha256": "0824139a370322aa4c711e5839335e17a26dcec9daa04df89f585ec08b5e58a9"
 },
 "developer-guide/middleware.md": {
 "anchors": [
@@ -4518,7 +4530,7 @@
 ]
 ]
 ],
-"sha256": "ecff8321d9d2888008eb31072dca2dd0cbe53ee61da37000c06e3b543a304ef7"
+"sha256": "517a18c99f45e512ddc51d4526fe8443bc6963bdde602d4afc4be34a00a3c33f"
 },
 "developer-guide/multiplexing-gateway.md": {
 "anchors": [
@@ -4732,7 +4744,7 @@
 ]
 ]
 ],
-"sha256": "d34e6084e569f6cd5091e9df04c6c4da49ea2e6e3058ed17973c959a8a3cacbf"
+"sha256": "e3c4937b52eb255055b28b47985d826798b004561bdf20edc3a5e06a4ac1be53"
 },
 "developer-guide/plugin-llm-access.md": {
 "anchors": [
@@ -5348,6 +5360,12 @@
 ]
 ],
 [
+"Ask for approval while a tool runs Copy Anchor Link",
+[
+"ask-for-approval-while-a-tool-runs"
+]
+],
+[
 "Dispatch tools from slash commands Copy Anchor Link",
 [
 "dispatch-tools-from-slash-commands"
@@ -5558,7 +5576,7 @@
 ]
 ]
 ],
-"sha256": "60a63714b6d675525e2c77fa4b0eb2b9d226ac5944f4f185ae184612526d747c"
+"sha256": "24bb5856f136044212f99972995a446838d894b1441c5e5d56e38ed10005d183"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -5746,7 +5764,7 @@
 ]
 ]
 ],
-"sha256": "afa20b9d8e13dd9960d30dc585552ddd3a1f12200c25de317915bb69d17a1711"
+"sha256": "15bf7e2516d32a6ffe7655791adc4a514b0083e8fb710001dc410762000b2ff0"
 },
 "developer-guide/plugins/sdk.md": {
 "anchors": [
@@ -7879,7 +7897,7 @@
 ]
 ]
 ],
-"sha256": "7882a3c6fa06155bf0bffb4a904a583f7ec932e99c5e7fa3264c5471df978525"
+"sha256": "7119d4b576268920f5af6c5578572b575b13e4cd93f0087f787404add9d645cc"
 },
 "developer-guide/plugins/sdk/platform.md": {
 "anchors": [
@@ -9118,7 +9136,7 @@
 ]
 ]
 ],
-"sha256": "8954e07d4f95fba4b2bfe7fe125f5f3895ea0ec071fcc49a365d7e6e27366b59"
+"sha256": "0f9770e5eeec67afb5d7faa8c49d8ebd7c4cb9803a0e957034422a2abc36522b"
 },
 "developer-guide/plugins/sdk/providers.md": {
 "anchors": [
@@ -12626,7 +12644,7 @@
 ]
 ]
 ],
-"sha256": "b9dd078d5bce2e00eac22391138b37b590c374e2c2cd8c8f668c455bc550ffcb"
+"sha256": "d4ab07f682435ba058ee616ba79f0b3f4220744990dc610024825d9b366d4b5d"
 },
 "developer-guide/provider-runtime.md": {
 "anchors": [
@@ -12870,7 +12888,7 @@
 ]
 ]
 ],
-"sha256": "9853ce06ec862d2b208adf2739af6fd27df000bc5abe7ed2174442886eb95b41"
+"sha256": "ba1151b34138f1d6b7e1cd5fd0c8ccb04a5b55514aaf4e9db35dff52f0fb55f2"
 },
 "developer-guide/relay-shared-metrics.md": {
 "anchors": [
@@ -13097,7 +13115,7 @@
 ]
 ]
 ],
-"sha256": "f0d2a85430151bd0eb9e040cc3e385df856ebb515bb28461127f81f6d2b1dbc3"
+"sha256": "58c9608a0f8c7c4eca97d6c82eaf28e83eb5aa2d74b4466cbf3d5dc64d290edb"
 },
 "developer-guide/secret-source-plugin.md": {
 "anchors": [
@@ -14412,7 +14430,7 @@
 ]
 ]
 ],
-"sha256": "19a0a6f612f8a665b7bcc8435f902c5733778742e19dd9c0bf8753b4a659499f"
+"sha256": "32c977f88ba6ab4001f1f52301837afc44320ba01440cd485a80670923edd35b"
 },
 "getting-started/learning-path.md": {
 "anchors": [
@@ -15055,7 +15073,7 @@
 ]
 ]
 ],
-"sha256": "4a0ee3624c73ce6a9cc5fee2cd096e4d48ce41993b98294d49376fb8dc29f6fa"
+"sha256": "f23a494376f7ff4c02b30c1d7aca99138a1030e659fbcd63c2410867e5572ac7"
 },
 "getting-started/quickstart.md": {
 "anchors": [
@@ -15240,7 +15258,7 @@
 ]
 ]
 ],
-"sha256": "6e56df5b7d14d9880a85ba939e6cba87c329153ed8032926ba359c7e25ef7971"
+"sha256": "33a9d1cccc14dabde010c2b659e58f6495a4451275a0db8b2184e4cf39790aae"
 },
 "getting-started/termux.md": {
 "anchors": [
@@ -15313,6 +15331,18 @@
 "Background update pre-staging Copy Anchor Link",
 [
 "background-update-pre-staging"
+]
+],
+[
+"One-off commit bundles Copy Anchor Link",
+[
+"one-off-commit-bundles"
+]
+],
+[
+"Canary (nightly builds) Copy Anchor Link",
+[
+"canary-nightly-builds"
 ]
 ],
 [
@@ -15520,7 +15550,7 @@
 ]
 ]
 ],
-"sha256": "c1afec4b1242616f1848753609b64cf7dee41efdf354a53a5a9f10d831412427"
+"sha256": "11ac748315d3105e2b3e01bf6b04371c24cdffbc184a7b9f4d1c036c4d990c42"
 },
 "guides/agent-email-address.md": {
 "anchors": [
@@ -21101,7 +21131,7 @@
 ]
 ]
 ],
-"sha256": "dfff02d4dae48bbd2bc9462dc5d7c84ee5e335746538a78af8b2a4c5d4ac1e67"
+"sha256": "8a1581b6898d2c57d965b0af373bf9328439a5ab4665291d690b7712c43a5d70"
 },
 "reference/advanced-settings.md": {
 "anchors": [
@@ -21806,7 +21836,7 @@
 ]
 ]
 ],
-"sha256": "c1a732179b5ac867beeb795c7a17f9616978c2309a8e91cfa572e7081484608d"
+"sha256": "24264cf79866fa608fa4ce4567edba70a389b048079c59b8fb293efe0dcda476"
 },
 "reference/cli-symbols.md": {
 "anchors": [
@@ -22098,7 +22128,7 @@
 ]
 ]
 ],
-"sha256": "7c35cf7bb7364d20e88a95223ee5e4ea8c7f55f17a2f868cf3bb1bc7bdacd09b"
+"sha256": "c67b26636a0ac48115e45df68827929f1276fe30085870defcd3dbcfb31f1f8c"
 },
 "reference/faq.md": {
 "anchors": [
@@ -22690,7 +22720,7 @@
 ]
 ]
 ],
-"sha256": "ac4bc0334622a412298cdc747a73d6de3a1d66d6503fb24faf449249d33fe701"
+"sha256": "dc6a2510c0705f1a587da0eb818fbdb501080f88d082bbdf50449e3a0896e5a9"
 },
 "reference/model-catalog.md": {
 "anchors": [
@@ -23174,6 +23204,641 @@
 ],
 "sha256": "0d1aabad0eb80fe317419f4342b3734107055b0e3561c0933461754be4a4ca62"
 },
+"reference/settings.md": {
+"anchors": [
+[
+"All Settings Copy Anchor Link",
+[
+"all-settings"
+]
+],
+[
+"Sections Copy Anchor Link",
+[
+"sections"
+]
+],
+[
+"agent Copy Anchor Link",
+[
+"agent"
+]
+],
+[
+"approvals Copy Anchor Link",
+[
+"approvals"
+]
+],
+[
+"attachments Copy Anchor Link",
+[
+"attachments"
+]
+],
+[
+"auth Copy Anchor Link",
+[
+"auth"
+]
+],
+[
+"auxiliary Copy Anchor Link",
+[
+"auxiliary"
+]
+],
+[
+"bedrock Copy Anchor Link",
+[
+"bedrock"
+]
+],
+[
+"bot_desktop Copy Anchor Link",
+[
+"bot_desktop"
+]
+],
+[
+"bot_mode Copy Anchor Link",
+[
+"bot_mode"
+]
+],
+[
+"browser Copy Anchor Link",
+[
+"browser"
+]
+],
+[
+"checkpoints Copy Anchor Link",
+[
+"checkpoints"
+]
+],
+[
+"code_execution Copy Anchor Link",
+[
+"code_execution"
+]
+],
+[
+"command_allowlist Copy Anchor Link",
+[
+"command_allowlist"
+]
+],
+[
+"compression Copy Anchor Link",
+[
+"compression"
+]
+],
+[
+"computer_use Copy Anchor Link",
+[
+"computer_use"
+]
+],
+[
+"context Copy Anchor Link",
+[
+"context"
+]
+],
+[
+"context_file_max_chars Copy Anchor Link",
+[
+"context_file_max_chars"
+]
+],
+[
+"context_file_read_timeout Copy Anchor Link",
+[
+"context_file_read_timeout"
+]
+],
+[
+"credential_pool_strategies Copy Anchor Link",
+[
+"credential_pool_strategies"
+]
+],
+[
+"cron Copy Anchor Link",
+[
+"cron"
+]
+],
+[
+"curator Copy Anchor Link",
+[
+"curator"
+]
+],
+[
+"dashboard Copy Anchor Link",
+[
+"dashboard"
+]
+],
+[
+"database Copy Anchor Link",
+[
+"database"
+]
+],
+[
+"delegation Copy Anchor Link",
+[
+"delegation"
+]
+],
+[
+"desktop Copy Anchor Link",
+[
+"desktop"
+]
+],
+[
+"discord Copy Anchor Link",
+[
+"discord"
+]
+],
+[
+"display Copy Anchor Link",
+[
+"display"
+]
+],
+[
+"doctor Copy Anchor Link",
+[
+"doctor"
+]
+],
+[
+"fallback Copy Anchor Link",
+[
+"fallback"
+]
+],
+[
+"fallback_providers Copy Anchor Link",
+[
+"fallback_providers"
+]
+],
+[
+"file_read_max_chars Copy Anchor Link",
+[
+"file_read_max_chars"
+]
+],
+[
+"gateway Copy Anchor Link",
+[
+"gateway"
+]
+],
+[
+"goals Copy Anchor Link",
+[
+"goals"
+]
+],
+[
+"hooks Copy Anchor Link",
+[
+"hooks"
+]
+],
+[
+"hooks_auto_accept Copy Anchor Link",
+[
+"hooks_auto_accept"
+]
+],
+[
+"hosted_rooms Copy Anchor Link",
+[
+"hosted_rooms"
+]
+],
+[
+"human_delay Copy Anchor Link",
+[
+"human_delay"
+]
+],
+[
+"kanban Copy Anchor Link",
+[
+"kanban"
+]
+],
+[
+"local_runtime Copy Anchor Link",
+[
+"local_runtime"
+]
+],
+[
+"logging Copy Anchor Link",
+[
+"logging"
+]
+],
+[
+"loops Copy Anchor Link",
+[
+"loops"
+]
+],
+[
+"lsp Copy Anchor Link",
+[
+"lsp"
+]
+],
+[
+"matrix Copy Anchor Link",
+[
+"matrix"
+]
+],
+[
+"mattermost Copy Anchor Link",
+[
+"mattermost"
+]
+],
+[
+"max_concurrent_sessions Copy Anchor Link",
+[
+"max_concurrent_sessions"
+]
+],
+[
+"max_live_sessions Copy Anchor Link",
+[
+"max_live_sessions"
+]
+],
+[
+"mcp Copy Anchor Link",
+[
+"mcp"
+]
+],
+[
+"mcp_discovery_timeout Copy Anchor Link",
+[
+"mcp_discovery_timeout"
+]
+],
+[
+"mcp_single_query_discovery_timeout Copy Anchor Link",
+[
+"mcp_single_query_discovery_timeout"
+]
+],
+[
+"memory Copy Anchor Link",
+[
+"memory"
+]
+],
+[
+"moa Copy Anchor Link",
+[
+"moa"
+]
+],
+[
+"model Copy Anchor Link",
+[
+"model"
+]
+],
+[
+"model_catalog Copy Anchor Link",
+[
+"model_catalog"
+]
+],
+[
+"model_overrides Copy Anchor Link",
+[
+"model_overrides"
+]
+],
+[
+"models_dev Copy Anchor Link",
+[
+"models_dev"
+]
+],
+[
+"monitoring Copy Anchor Link",
+[
+"monitoring"
+]
+],
+[
+"network Copy Anchor Link",
+[
+"network"
+]
+],
+[
+"nous Copy Anchor Link",
+[
+"nous"
+]
+],
+[
+"onboarding Copy Anchor Link",
+[
+"onboarding"
+]
+],
+[
+"openrouter Copy Anchor Link",
+[
+"openrouter"
+]
+],
+[
+"paste_collapse_char_threshold Copy Anchor Link",
+[
+"paste_collapse_char_threshold"
+]
+],
+[
+"paste_collapse_threshold Copy Anchor Link",
+[
+"paste_collapse_threshold"
+]
+],
+[
+"paste_collapse_threshold_fallback Copy Anchor Link",
+[
+"paste_collapse_threshold_fallback"
+]
+],
+[
+"personalities Copy Anchor Link",
+[
+"personalities"
+]
+],
+[
+"platform_hints Copy Anchor Link",
+[
+"platform_hints"
+]
+],
+[
+"plugins Copy Anchor Link",
+[
+"plugins"
+]
+],
+[
+"prefill_messages_file Copy Anchor Link",
+[
+"prefill_messages_file"
+]
+],
+[
+"privacy Copy Anchor Link",
+[
+"privacy"
+]
+],
+[
+"prompt_caching Copy Anchor Link",
+[
+"prompt_caching"
+]
+],
+[
+"providers Copy Anchor Link",
+[
+"providers"
+]
+],
+[
+"proxy Copy Anchor Link",
+[
+"proxy"
+]
+],
+[
+"quick_commands Copy Anchor Link",
+[
+"quick_commands"
+]
+],
+[
+"runtime Copy Anchor Link",
+[
+"runtime"
+]
+],
+[
+"secrets Copy Anchor Link",
+[
+"secrets"
+]
+],
+[
+"security Copy Anchor Link",
+[
+"security"
+]
+],
+[
+"session Copy Anchor Link",
+[
+"session"
+]
+],
+[
+"session_search Copy Anchor Link",
+[
+"session_search"
+]
+],
+[
+"sessions Copy Anchor Link",
+[
+"sessions"
+]
+],
+[
+"skills Copy Anchor Link",
+[
+"skills"
+]
+],
+[
+"slack Copy Anchor Link",
+[
+"slack"
+]
+],
+[
+"streaming Copy Anchor Link",
+[
+"streaming"
+]
+],
+[
+"stt Copy Anchor Link",
+[
+"stt"
+]
+],
+[
+"telegram Copy Anchor Link",
+[
+"telegram"
+]
+],
+[
+"telemetry Copy Anchor Link",
+[
+"telemetry"
+]
+],
+[
+"terminal Copy Anchor Link",
+[
+"terminal"
+]
+],
+[
+"timezone Copy Anchor Link",
+[
+"timezone"
+]
+],
+[
+"tool_loop_guardrails Copy Anchor Link",
+[
+"tool_loop_guardrails"
+]
+],
+[
+"tool_output Copy Anchor Link",
+[
+"tool_output"
+]
+],
+[
+"tools Copy Anchor Link",
+[
+"tools"
+]
+],
+[
+"toolsets Copy Anchor Link",
+[
+"toolsets"
+]
+],
+[
+"tts Copy Anchor Link",
+[
+"tts"
+]
+],
+[
+"updates Copy Anchor Link",
+[
+"updates"
+]
+],
+[
+"vault Copy Anchor Link",
+[
+"vault"
+]
+],
+[
+"vertex Copy Anchor Link",
+[
+"vertex"
+]
+],
+[
+"vision Copy Anchor Link",
+[
+"vision"
+]
+],
+[
+"voice Copy Anchor Link",
+[
+"voice"
+]
+],
+[
+"wake_word Copy Anchor Link",
+[
+"wake_word"
+]
+],
+[
+"web Copy Anchor Link",
+[
+"web"
+]
+],
+[
+"webapp Copy Anchor Link",
+[
+"webapp"
+]
+],
+[
+"whatsapp Copy Anchor Link",
+[
+"whatsapp"
+]
+],
+[
+"worktree_min_free_gb Copy Anchor Link",
+[
+"worktree_min_free_gb"
+]
+],
+[
+"worktrees Copy Anchor Link",
+[
+"worktrees"
+]
+],
+[
+"x_search Copy Anchor Link",
+[
+"x_search"
+]
+],
+[
+"Settings without a default Copy Anchor Link",
+[
+"settings-without-a-default"
+]
+]
+],
+"sha256": "1092a80cc104aa2416f0c35df3cdfe05b5ad4e0e4b465cc5267487665fdf7e52"
+},
 "reference/skills-catalog.md": {
 "anchors": [
 [
@@ -23356,7 +24021,7 @@
 ]
 ]
 ],
-"sha256": "7404724e9794621d5ba5f663982ecd66e274656f4516bd51f1446eab58c9ba8e"
+"sha256": "abc54c163b1d24bd9ebe56b367de73a0418d1d3c57e8c91f180301055af44f44"
 },
 "reference/tools-reference.md": {
 "anchors": [
@@ -23559,7 +24224,7 @@
 ]
 ]
 ],
-"sha256": "7a32232b8569000eaef1d590bf43ba9c67e9c9ab3bf195e4ee9d8d67bb6f5824"
+"sha256": "6d190da4b860dfb56b1685c7dce20432ac393bfec15d417569183639ec16a401"
 },
 "reference/toolsets-reference.md": {
 "anchors": [
@@ -24154,7 +24819,7 @@
 ]
 ]
 ],
-"sha256": "9e8a2c5421dc0eb39a3fcaa9125750106a272c50ceb4b4131438e51568efbcb6"
+"sha256": "e2142e60bf249e4827763a6c80527290e3a1f696d724866da48b6fd1d886ff97"
 },
 "user-guide/configuration.md": {
 "anchors": [
@@ -25017,7 +25682,7 @@
 ]
 ]
 ],
-"sha256": "ffbeecd234acdebb13d6483aaef5ba0d9b14788bc760159146f565b41aca4a47"
+"sha256": "f8ccb057b0f645b2617a0811e12ff14b6780b11608abaa13e55ea8bf16a387c4"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -25555,7 +26220,7 @@
 ]
 ]
 ],
-"sha256": "829022ae19fa8c8d2094cb5185d2775792d4931d27db8668400f8c32b3d196cf"
+"sha256": "1bf090cfa5b42f9a299b02ee7f85d2bc6d340a2614294bc32e4fce5f04a99f3d"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -27028,7 +27693,7 @@
 ]
 ]
 ],
-"sha256": "90eb046455cab15c859ae3e5fb6ab3930a18b54e89b3a193d6435ec65fcaaf20"
+"sha256": "d03d9255d4afad29e90e0a784950d70f511b120ed49599616a539fc3bfdfbd17"
 },
 "user-guide/features/built-in-plugins.md": {
 "anchors": [
@@ -27224,7 +27889,7 @@
 ]
 ]
 ],
-"sha256": "bc9e2a8c5193e024a5dc223c0036221373ba5b75e73fad6087486df0b18fc676"
+"sha256": "02635fa4dd813124a4373e268335ce1625ca1c919ec6642100f369ae32083af5"
 },
 "user-guide/features/codex-app-server-runtime.md": {
 "anchors": [
@@ -28459,7 +29124,7 @@
 ]
 ]
 ],
-"sha256": "029c5b5f44c1cdd43a2cd8b815ae74deeda53fad1593af0b171855ba348f4e1c"
+"sha256": "1b5864e0c089b9ba04c36c904554bb128314cc3cbad7646442462213f6c2ba1f"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -28847,7 +29512,7 @@
 ]
 ]
 ],
-"sha256": "d21d7e03981b5d7eb84af0153fff8c10ad9b629fbf05065710621c0437ff938d"
+"sha256": "32c6dd565e469d5c5195bb8fd6f5ee9276ef3d9e492377b31aeedb9055895054"
 },
 "user-guide/features/deliverable-mode.md": {
 "anchors": [
@@ -30224,7 +30889,7 @@
 ]
 ]
 ],
-"sha256": "1c0616481a1d3238de0c314dee073c2282103b617f4d4d73216b3ffb1114b228"
+"sha256": "af4fb8b14a3bbed80c7fe98a1783738d8f578b0dff290563a6cd532165f4635c"
 },
 "user-guide/features/image-generation.md": {
 "anchors": [
@@ -30975,7 +31640,7 @@
 ]
 ]
 ],
-"sha256": "598f822c72342eed89772de5326f1efa270361027ff7b97c94a7bcf00bef0811"
+"sha256": "88975c8e06f191f0ada4c0d86c09e9a317f4913adf35f6a3740959c88a6f49f5"
 },
 "user-guide/features/language-packs.md": {
 "anchors": [
@@ -31457,6 +32122,12 @@
 ]
 ],
 [
+"Tools with union input schemas Copy Anchor Link",
+[
+"tools-with-union-input-schemas"
+]
+],
+[
 "Reloading Copy Anchor Link",
 [
 "reloading"
@@ -31589,7 +32260,7 @@
 ]
 ]
 ],
-"sha256": "10646cfe0894a66eefa3bd1dc758a0a22a80ace13d5eddceeb164506a8075a5f"
+"sha256": "5d867c3b7d73c5b2ac4ea1b5bc1d378541fb6e2b0f7148a6964ba4259eca8807"
 },
 "user-guide/features/memory-providers.md": {
 "anchors": [
@@ -32410,7 +33081,7 @@
 ]
 ]
 ],
-"sha256": "e576ce399163cea3ae6eed23f27111a6bd8be76233be45c0cab9d611c7a5f128"
+"sha256": "f03d6d9283a5d6f62ccf7e5b91f87cfa35d94176462df6174ac38294fdd6fad2"
 },
 "user-guide/features/plugins.md": {
 "anchors": [
@@ -32631,7 +33302,7 @@
 ]
 ]
 ],
-"sha256": "9e598d852785341cc546181b1809439e756aba3d4805625231d01d25ab17837d"
+"sha256": "ef33e515e743d88a0ed7a51d873c9f63856845842be0178f8c32177483faf6bd"
 },
 "user-guide/features/provider-routing.md": {
 "anchors": [
@@ -33728,7 +34399,7 @@
 ]
 ]
 ],
-"sha256": "1a819b2ade55a5dfd92cb5c1e7f091bad8c4e78405e65eb4869aadd0dd09666c"
+"sha256": "42dbd859c8ca1b3ee98519b6066ce9f38da58317ff6b1979001e7a25f7508a19"
 },
 "user-guide/features/tools.md": {
 "anchors": [
@@ -35816,7 +36487,7 @@
 ]
 ]
 ],
-"sha256": "71634c80dfc92420b7633c674df36b446f71c44fe585d9628aab1d78d968fefb"
+"sha256": "bf7f57d5e068e726126f166c6e59de6bf6f8db72ddad8e5269ef55e561137eba"
 },
 "user-guide/managed-scope.md": {
 "anchors": [
@@ -36204,7 +36875,7 @@
 ]
 ]
 ],
-"sha256": "18a99cd48af3523b08c87612744f8a276cdf3485970745ac0d61a9a0b95f9aab"
+"sha256": "9f45ed7f49c359a5a4537aa1e3035e89d5e4cedd4514e854ae59c2acfd505d6a"
 },
 "user-guide/messaging/a2a.md": {
 "anchors": [
@@ -36973,7 +37644,7 @@
 ]
 ]
 ],
-"sha256": "39f61ba49f355e8e85d03fd94e186f03a4fce146517cd93392494ba0e20feb99"
+"sha256": "d8719f26e0718f27add46de928e045ca346930189cd7ae71e50d4e778fef3d5d"
 },
 "user-guide/messaging/email.md": {
 "anchors": [
@@ -37442,7 +38113,7 @@
 ]
 ]
 ],
-"sha256": "1ff96c8aa271e730c97c68baf8dcc672b64931981104a646d5328b376a5cdfd6"
+"sha256": "6d620b0c4f1a3ad52c69aa8e876b7d8aeb103885af41de9dcb21327522427644"
 },
 "user-guide/messaging/line.md": {
 "anchors": [
@@ -37842,7 +38513,7 @@
 ]
 ]
 ],
-"sha256": "46bcf965afbd17f9cf7cf0049f5bc3fceb15eb6017ea0bfb0642db733515abfb"
+"sha256": "2b04df7adc841fea3f8071e1e591d3615c91e4626ec84826865a1bc913b5859b"
 },
 "user-guide/messaging/mattermost.md": {
 "anchors": [
@@ -38833,9 +39504,9 @@
 ]
 ],
 [
-"Legacy /hermes <subcommand> still works Copy Anchor Link",
+"/hermes <subcommand> reaches every command Copy Anchor Link",
 [
-"legacy-hermes-subcommand-still-works"
+"hermes-subcommand-reaches-every-command"
 ]
 ],
 [
@@ -39049,7 +39720,7 @@
 ]
 ]
 ],
-"sha256": "6ae8f565fcce9c1d975df8ddbbaf1c6f9bae8ab6ff0f94d8c108f88b2727c942"
+"sha256": "fb61b7c29cf677e7064e5e42712f0f099e4b2f3e55b08f9967acd9e6a3f0c2c7"
 },
 "user-guide/messaging/sms.md": {
 "anchors": [
@@ -39957,7 +40628,7 @@
 ]
 ]
 ],
-"sha256": "c0d1b0adc733d436be461e3ec5a80e99812618b5b806ff3d56863eb1ba902cc4"
+"sha256": "287ed7559fb8e73f97a60577b2b535badde5b4e837efeaab06df5265d722a1b9"
 },
 "user-guide/messaging/webhooks.md": {
 "anchors": [
@@ -40322,7 +40993,7 @@
 ]
 ]
 ],
-"sha256": "13121f9d818f9c218cc15892b4ea09d538e91412c51bb68f9f57644e3f3a3c41"
+"sha256": "fbc8ff18af8661ddccbebba36429da4f986ba4296484552f98304308b7feb22f"
 },
 "user-guide/messaging/wecom-callback.md": {
 "anchors": [
@@ -40755,7 +41426,7 @@
 ]
 ]
 ],
-"sha256": "67cf5a80f8e947ddb05c701eb8e4ac531453a1f57a3e75e8f3536dbe0d6b90fd"
+"sha256": "1f81537172a3ee7e2b0212f019284925e24bdcca82a7ca17abbe5120f0e29c6d"
 },
 "user-guide/messaging/yuanbao.md": {
 "anchors": [
@@ -41279,7 +41950,7 @@
 ]
 ]
 ],
-"sha256": "55e6c1c95dcf507c66ce8bdce059a997714c8fee0a7b5fe8f8d1d5190ee6b8d9"
+"sha256": "972458c0aa3699d858fa5a3fb724b1ee9170d905fc138f17f74f5a00adad42af"
 },
 "user-guide/profile-distributions.md": {
 "anchors": [
@@ -42375,7 +43046,7 @@
 ]
 ]
 ],
-"sha256": "b57b7bfba9d1f8b0aa5d0a6b4b502f4e8e05b1042cd9720eda5792cb478f1e12"
+"sha256": "a92c55d3968d110a3fd444da6424ad0740ba447084ee20f3a34636e24c2fdccd"
 },
 "user-guide/session-storage-recovery.md": {
 "anchors": [
@@ -42799,7 +43470,7 @@
 ]
 ]
 ],
-"sha256": "075663484532c6fb317e564839272bd99828cb152189354bce8965f1c5af57af"
+"sha256": "07842c6e4b14c88125973c2b461b5b4bb6d062c7e9bf47db372805f3d630a642"
 },
 "user-guide/skills/bundled/apple/apple-apple-notes.md": {
 "anchors": [
@@ -45995,7 +46666,7 @@
 ]
 ]
 ],
-"sha256": "3964fdf74a06838ed086afbc9c3883eb637c056ae702a7bd447dce1cc5c809fe"
+"sha256": "cf2b2d70f19b40975a12046bb9649aa18c735cc67cee53aea2b48771b9f6032a"
 },
 "user-guide/skills/bundled/media/media-youtube-content.md": {
 "anchors": [
@@ -46523,7 +47194,7 @@
 ]
 ]
 ],
-"sha256": "2bcbb3f279a41ff82749c64ddcc811f23eb5719a077dae0a402bf16609cd08eb"
+"sha256": "54f57e77762a31b7619ab90c1317745a19f41eeb054978dac4b26eeeebf557ec"
 },
 "user-guide/skills/bundled/productivity/productivity-pdf.md": {
 "anchors": [
@@ -46594,7 +47265,7 @@
 ]
 ]
 ],
-"sha256": "04338fe9934948ab6707de0ebcf3f91e0821c216394ed9d2ae08ed3009d4a422"
+"sha256": "96b0ff325eef8312787f07dd69dad58e9313db3a1401a5410d36562de5dee4cc"
 },
 "user-guide/skills/bundled/productivity/productivity-product-price-monitor.md": {
 "anchors": [
@@ -55227,7 +55898,7 @@
 ]
 ]
 ],
-"sha256": "d29594278e47f96bf737117d8f9891cefcd6369c2d786d2c46294bae12dbfdab"
+"sha256": "39ddc4d4cfd21f393fe15ce2ba6d8db7d6ecee294d4012ae84424c54749b5d55"
 },
 "user-guide/skills/optional/finance/finance-lbo-model.md": {
 "anchors": [
@@ -55751,7 +56422,7 @@
 ]
 ]
 ],
-"sha256": "d7fb27632b21cc890c54def780486904c3ce44aed1ad74f296412b1bf73a38c6"
+"sha256": "ab7f85a7f5c350dada80312cfe54cbb5fca5fc1a5a93467ecf9d9136e49a848e"
 },
 "user-guide/skills/optional/finance/finance-stocks.md": {
 "anchors": [
@@ -67547,7 +68218,7 @@
 ]
 ]
 ],
-"sha256": "49fb41fcf9a8ccf36018855e35c796a92a56efac36be1a6e76cad53d4e43c9b9"
+"sha256": "4c547bb87da17a85051b6f2c8cc69b1cdb1ebaec6b9fda8dc166b437021a13b9"
 },
 "user-guide/which-file-does-what.md": {
 "anchors": [

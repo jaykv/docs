@@ -14,7 +14,7 @@ We strive to never break installations and updates for these. Issues & regressio
 | --- | --- | --- |
 | **macOS** (Apple Silicon) | [Hermes Desktop](https://hermesagent.com/), [`install.sh`](/docs/getting-started/installation) | The macOS desktop bundle (`Hermes Agent.app`) requires **macOS 13 Ventura or later** on Apple Silicon (`arm64`). Intel Macs and macOS 12 or earlier use [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2). |
 | [**Windows 10 / 11**](/docs/user-guide/windows-native) (x86\_64, aarch64) | [Microsoft Store / MSIX desktop](/docs/user-guide/windows-native), [`install.ps1`](/docs/getting-started/installation) | Desktop bundles (Microsoft Store and `.appinstaller` MSIX, x64 or ARM64) require **Windows 11 22H2 or later (`10.0.22621.0`)**. Windows 10 and Windows 11 earlier than 22H2 use [`install.ps1`](/docs/getting-started/installation#windows-native) or [WSL2](/docs/user-guide/windows-wsl-quickstart). Optional dependencies have [architecture limits](/docs/user-guide/windows-native). |
-| **Linux / [WSL2](/docs/user-guide/windows-wsl-quickstart)** (x86\_64, aarch64) | [`install.sh`](/docs/getting-started/installation) | We test on the latest Ubuntu and WSL2. If your distro has glibc, systemd, and follows the Filesystem Hierarchy Standard, `install.sh` works broadly. Desktop AppImages require **Ubuntu 22.04 / Debian 12 (`glibc 2.35`)** on `x86_64` (CUDA/ROCm local engines require `glibc 2.38`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** on `arm64`; no download page lists them yet ([details](/docs/getting-started/installation#desktop-packages-on-macos-windows-and-linux)). |
+| **Linux / [WSL2](/docs/user-guide/windows-wsl-quickstart)** (x86\_64, aarch64) | [`install.sh`](/docs/getting-started/installation) | We test on the latest Ubuntu and WSL2. If your distro has glibc, systemd, and follows the Filesystem Hierarchy Standard, `install.sh` works broadly. [Desktop AppImages](/docs/getting-started/installation#desktop-packages-on-macos-windows-and-linux) require **Ubuntu 22.04 / Debian 12 (`glibc 2.35`)** on `x86_64` (CUDA/ROCm local engines require `glibc 2.38`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** on `arm64`. |
 | [**Docker Container**](/docs/user-guide/docker) (x86\_64, aarch64) | [`docker pull`](/docs/user-guide/docker) | Docker installs do not support `hermes update`. Updating is done by running a new image. |
 
 ---
@@ -62,9 +62,10 @@ updates `releases/linux/stable/stable-linux{,-arm64}.yml` only after the release
 publishes, and only when the stable sequencer's reconcile finds the receipt
 recording that both architectures passed; otherwise the stable feeds stay where
 they were. Until Linux joins default release
-gating, default stable cuts leave Linux feeds unchanged. No release download
-page lists Linux AppImages yet, so [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2)
-remains the Linux installer.
+gating, default stable cuts leave Linux feeds unchanged. The
+[Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html)
+lists AppImages only after both architectures pass. For Stable, use
+[`install.sh`](/docs/getting-started/installation#linux--macos--wsl2) if no AppImage is listed.
 
 ## Unsupported
 

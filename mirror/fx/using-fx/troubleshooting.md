@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # Troubleshooting
 
-> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 Run `fx doctor --all` to check your install, configuration, authentication, MCP servers, sessions, Git setup, skills, and themes. Pass area names such as `fx doctor mcp sessions` to inspect only what failed.
 
@@ -19,7 +19,7 @@ fx doctor --all
 | Area | Checks | Reaches |
 | --- | --- | --- |
 | `install` | This fx and other fx copies on `PATH` | `local` |
-| `config` | Settings, `.fx.json`, env values; hooks in dev builds (dev channel only, ships in v0.0.22) | `local` |
+| `config` | Settings, `.fx.json`, env values; hooks in dev builds (dev channel only) | `local` |
 | `auth` | Credential and provider model list | `network` |
 | `mcp` | MCP config and approved servers' tools | `starts servers` |
 | `sessions` | 64 newest saved sessions | `local` |

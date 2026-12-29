@@ -8,6 +8,8 @@ latest_stable: v0.0.21
 
 # Models reference
 
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+
 [Models](https://fx.sh/docs/configure-fx/models.md) / Models reference
 
 Configure Google thinking levels, Token Pass billing, Ultrafast flags, AI Gateway routing, and provider retries with the rules below.
@@ -24,7 +26,8 @@ On a Google AI Ultra plan, or when fx can't reach Google's live model list with 
 
 | Model | Model ID | Thinking levels |
 | --- | --- | --- |
-| Gemini 4 Hydrogen (default) | `gemini-4-hydrogen` | low, medium, high, xhigh |
+| Gemini Helium (default) (dev channel only, ships in v0.0.22) | `gemini-helium` | minimal, low, medium, high, xhigh |
+| Gemini 4 Hydrogen (default in fx 0.0.21) | `gemini-4-hydrogen` | low, medium, high, xhigh |
 | Gemini 4 Neon | `gemini-4-neon` | low, medium, high, xhigh |
 | Gemini 4 Carbon | `gemini-4-carbon` | low, medium, high |
 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | minimal, low, medium, high |

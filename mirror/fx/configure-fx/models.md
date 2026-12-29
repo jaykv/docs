@@ -8,6 +8,8 @@ latest_stable: v0.0.21
 
 # Models
 
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+
 Use `/model` to switch models. fx remembers your choice for each provider.
 
 ## Browse and select
@@ -25,10 +27,10 @@ Available models depend on your [provider](https://fx.sh/docs/getting-started/au
 | Provider | Default model |
 | --- | --- |
 | AI Gateway | `google/gemini-4-neon`, or `deepseek/deepseek-v4.1-flash` with [Token Pass](https://fx.sh/docs/configure-fx/models/reference.md#token-pass-models) |
-| Google | `gemini-4-hydrogen` |
+| Google | `gemini-helium` (dev channel only, ships in v0.0.22). In fx 0.0.21, `gemini-4-hydrogen` |
 | Codex, Grok, custom | None built in; pick one when you switch |
 
-Running `fx provider codex` or `fx provider grok` selects your last-used model, or the first one in its catalog. In the model picker, **Fast** labels models that always run fast, while `⚡︎` marks an optional speed mode (plain for Fast, yellow when [Ultrafast](https://fx.sh/docs/configure-fx/models/reference.md#ultrafast-mode) is available).
+If your settings already name a Google model, fx keeps it. Running `fx provider codex` or `fx provider grok` selects your last-used model, or the first one in its catalog. In the model picker, **Fast** labels models that always run fast, while `⚡︎` marks an optional speed mode (plain for Fast, yellow when [Ultrafast](https://fx.sh/docs/configure-fx/models/reference.md#ultrafast-mode) is available).
 
 ## Reasoning effort
 

@@ -149,11 +149,11 @@
    "sha": "5f231b9c80d02a3691e676944bf3b7f1a72faac30af25d8cb0764aac94f8d5a5",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/apps/apps-example-booking.jpg": {
-   "file": "_media/5df0051baf7d4b68e126.jpg",
-   "bytes": 227760,
-   "type": "image/jpeg",
-   "sha": "4921dc7369789d3a64aa834f0c14a93d62d22718a96b70fba073824520712340",
+  "https://antigravity.google/assets/image/docs/apps/apps-example-booking.webp": {
+   "file": "_media/bbb7b48698f975d2e59c.webp",
+   "bytes": 216554,
+   "type": "image/webp",
+   "sha": "807bbb60f44d824f96085cd2c6e7225168e4066b352199d2f51f514d38ee6208",
    "opt": 1
   },
   "https://antigravity.google/assets/image/docs/apps/apps-sidecar-live.png": {
@@ -1768,13 +1768,6 @@
    "bytes": 3640,
    "type": "image/png",
    "sha": "c06ce65d066317430b029874274bb7de73bc350a44ef29b679dc0ae50e813414",
-   "opt": 1
-  },
-  "https://antigravity.google/assets/image/icons/models/orchestrator.svg": {
-   "file": "_media/ff8f52f3dd127f84ba8a.svg",
-   "bytes": 7379,
-   "type": "image/svg+xml",
-   "sha": "dbd87a50ee41cc3e6bca132ddbc93b837c7332e72934d4748e900825b47b8fbe",
    "opt": 1
   },
   "https://antigravity.google/assets/image/product/antigravity-mobile/dashboard-needs-you.jpg": {

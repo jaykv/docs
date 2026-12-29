@@ -8,7 +8,7 @@ latest_stable: v0.0.21
 
 # Configuration reference
 
-> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
 
 [Configuration](https://fx.sh/docs/configure-fx/configuration.md) / Configuration reference
 
@@ -88,7 +88,7 @@ Restart fx after editing `~/.fx/settings.json` by hand. It also accepts the five
 | `gateway_endpoint` | object | unset | Top-level-only custom AI Gateway endpoint and key file. See note below. |
 | `models` | object | provider default | Saved model ID per provider, such as `{"gateway":"google/gemini-4-neon"}`. |
 | `permission_mode` | string | `"auto"` | `"ask"`, `"auto"`, or `"full-access"`. Legacy `"yolo"` is still accepted. |
-| `experimental.respond_style_short` (dev channel only, ships in v0.0.22) | bool | `false` | Dev channel only (compiled out of stable `v0.0.21`). Prepends `simple` to your messages on root agent turns, including earlier and follow-up messages; saved messages stay unchanged. |
+| `experimental.respond_style_short` (dev channel only) | bool | `false` | Dev channel only (compiled out of stable `v0.0.21`). Prepends `simple` to your messages on root agent turns, including earlier and follow-up messages; saved messages stay unchanged. |
 | `first_call_tool_choice` | string | `"auto"` | `"auto"` or `"none"` for a turn's first request. Required vision fallback overrides it. |
 | `review_model` | string | per provider | Auto-mode reviewer ID for AI Gateway (or `typesafeai/jev`) and Google. Codex and Grok stay fixed. See defaults below. |
 | `fast_mode` | bool | `false` | Faster inference when supported. |
@@ -102,7 +102,7 @@ Restart fx after editing `~/.fx/settings.json` by hand. It also accepts the five
 
 `review_model` defaults to `openai/gpt-5.6-luna` on AI Gateway, `gemini-3.8-flash` with a Gemini API key, and `gemini-4-hydrogen` on a Google plan. Read [auto mode](https://fx.sh/docs/configure-fx/permissions/reference.md#auto-mode) for how reviews work.
 
-For `tool_placement`, `install_skill` defaults to `"on_demand"` and all other built-in tools default to `"always"`. Legacy `"direct"` and `"toolbox"` values still work; the CLI warns before their removal in `0.0.24`. In non-WASM dev builds, `monitor` (dev channel only, ships in v0.0.22) also defaults to `"on_demand"` (compiled out of stable `v0.0.21`).
+For `tool_placement`, `install_skill` defaults to `"on_demand"` and all other built-in tools default to `"always"`. Legacy `"direct"` and `"toolbox"` values still work; the CLI warns before their removal in `0.0.24`. In non-WASM dev builds, `monitor` (dev channel only) also defaults to `"on_demand"` (compiled out of stable `v0.0.21`).
 
 For related fields, see `context_limits` in [context limits](https://fx.sh/docs/configure-fx/context-limits.md), `permission` in [permissions](https://fx.sh/docs/configure-fx/permissions.md), and `skill_symlink_authorities` in [skill discovery roots](https://fx.sh/docs/capabilities/skills.md#discovery-roots).
 

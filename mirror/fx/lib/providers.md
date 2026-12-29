@@ -8,6 +8,8 @@ latest_stable: v0.0.21
 
 # Providers
 
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+
 Agents run on AI Gateway unless you choose another provider:
 
 | Provider | Option | Credentials |
@@ -35,12 +37,12 @@ See [AI Gateway](https://fx.sh/docs/lib/providers/reference.md#ai-gateway) in th
 
 ## Google Gemini
 
-`provider: 'google'` calls Google's Gemini API with a Gemini API key:
+`provider: 'google'` calls Google's Gemini API with a Gemini API key. In libfx 0.0.21, replace `gemini-helium` (dev channel only, ships in v0.0.22) with `gemini-4-hydrogen` in this example:
 
 ```js
 const agent = createFxAgent({
   provider: 'google',
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   credentials: async ({ provider, sessionId }) => ({
     apiKey: await keys.load(provider, sessionId),
   }),

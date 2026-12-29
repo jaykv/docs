@@ -1,8 +1,8 @@
 {
  "slug": "hermes",
  "start": "https://hermesagent.com/docs/getting-started/installation",
- "scraped": "2026-12-23T16:41:26.503Z",
- "pages_key": "717ec3be41b80a54",
+ "scraped": "2026-12-29T17:18:44.655Z",
+ "pages_key": "745a27c4d3b46ebf",
  "tabs": [
   {
    "title": "Hermes Agent",
@@ -1764,10 +1764,6 @@
          "href": "https://hermesagent.com/docs/developer-guide/context-compression-and-caching"
         },
         {
-         "title": "Micro-compaction",
-         "href": "https://hermesagent.com/docs/developer-guide/micro-compaction"
-        },
-        {
          "title": "Gateway Internals",
          "href": "https://hermesagent.com/docs/developer-guide/gateway-internals"
         },
@@ -2113,6 +2109,10 @@
       {
        "title": "Configuration Reference",
        "children": [
+        {
+         "title": "All Settings",
+         "href": "https://hermesagent.com/docs/reference/settings"
+        },
         {
          "title": "Advanced settings",
          "href": "https://hermesagent.com/docs/reference/advanced-settings"

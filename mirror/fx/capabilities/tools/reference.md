@@ -8,6 +8,8 @@ latest_stable: v0.0.21
 
 # Tools reference
 
+> **Dev channel note:** Latest stable release is v0.0.21. Items on this page marked `(dev channel only)` or `(dev channel only, ships in v...)` are not in v0.0.21 yet and require `fx upgrade --channel dev`. Check `fx --version` before using them.
+
 [Tools](https://fx.sh/docs/capabilities/tools.md) / Tools reference
 
 Built-in tool availability, size caps, `toolbox` discovery, background `shell` waits, and output budgets in fx follow these rules.
@@ -81,7 +83,7 @@ The `shell` tool uses `run` to start a command, `interact` to read output or sen
 
 While a command runs, each result reports how long it has been running and how long it has stayed silent. After 2 minutes without output, the result prompts the agent to check whether the command is still working or has hung, since servers and watchers can stay quiet during normal work. Commands running in a terminal, such as interactive programs, wait for input by design and receive no notice.
 
-Wait calls such as `run` and `interact` wait for the requested `yield_time_ms` (defaulting to `30000` ms for `run` and `5000` ms for `interact`, up to 5 minutes) or until the command exits. Silence doesn't end a wait early, and fx never stops a quiet command on its own; the agent decides whether to wait, inspect, or stop it.
+Wait calls such as `run` and `interact` wait for the requested `yield_time_ms` (defaulting to `30000` ms for `run` and `5000` ms for `interact`, up to 5 minutes in fx 0.0.21) or until the command exits. The cap is 2 minutes (dev channel only, ships in v0.0.22). Silence doesn't end a wait early, and fx never stops a quiet command on its own; the agent decides whether to wait, inspect, or stop it.
 
 fx loads shell startup files once per process and reuses that environment for later commands. Run `/shell reload` after editing your startup files, which also clears remembered command approvals. The agent can also reload them before a command, such as after installing a tool. Terminals started by `shell` stop when fx exits and aren't recovered on resume.
 

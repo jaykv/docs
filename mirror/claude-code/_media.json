@@ -42,6 +42,76 @@
    "sha": "f37c7d0413e67fca9778a2affb892ec94a059703ec0b71b945fb7d9342bb6e7f",
    "opt": 1
   },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/agent-view-light.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=ea474b1cca274314b24378a8565eeb43": {
+   "file": "_media/5914ac94e551563afbf1.png",
+   "bytes": 30179,
+   "type": "image/png",
+   "sha": "edb6d8cdaef1642d198081265c58815bce5b08ad594e523464d87715cb7c2dfb",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/permission-prompt-bash-light.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=794c20c00a532a1b95e9d82cf066cf12": {
+   "file": "_media/6622fcdf797c6d43cde0.png",
+   "bytes": 17223,
+   "type": "image/png",
+   "sha": "4d535791d04edf2828aa005ab477bcfd0f9eac3fe0a3aed205a41bb6d72bca8b",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/sandbox-dependencies-tab-light.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=a04c35d2f6a949b04e34afd0d32ed42e": {
+   "file": "_media/9b3392c62ff41c149a1c.png",
+   "bytes": 15301,
+   "type": "image/png",
+   "sha": "fc9db5ec03a3260d8c1b2cae537cbe51d015a94315688ca2d21f094e90e894d2",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/sandbox-enabled-light.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=ffdd9279ad6513890402006703058c42": {
+   "file": "_media/1dcd2d347794898ffa0b.png",
+   "bytes": 5257,
+   "type": "image/png",
+   "sha": "7519ac1bd28d2fa1065c10dfe97b514a0becce78556a9465e50667fb3843cd15",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-context-window-usage.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=bb178ae4f89a1fcb328c91593c68ded4": {
+   "file": "_media/eaed3e5984ab4294e8f3.png",
+   "bytes": 3135,
+   "type": "image/png",
+   "sha": "a059828d61bc9da99a19b0f8e47571ffa42cdb432dca604bb6212d0f3ff46dcf",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-cost-tracking.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=7352e6b2a0593d8329efd784145667bf": {
+   "file": "_media/990d2dbffaa58009e4d1.png",
+   "bytes": 4748,
+   "type": "image/png",
+   "sha": "60a398c3b86fc12b19021fefcd76116dedb3f2904a13f2f4144fbb714069ad57",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-git-context.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=13792de4192ad33a22ae8035462f636f": {
+   "file": "_media/a2fc06472e911f1ee85d.png",
+   "bytes": 5254,
+   "type": "image/png",
+   "sha": "ea5824aac22fef99a081bd2a80d56d992134fd09ebe0e70b88a4d1ceab2d911f",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-links.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=5e0c842e143c7edcc32fc92c39f5d4fb": {
+   "file": "_media/5771c7bc0e0186c25236.png",
+   "bytes": 3818,
+   "type": "image/png",
+   "sha": "1cde49dbcec1c2771b8d1312814a95c192f36a05ba640a508094f2e200c10fc7",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-multiline.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=2238cb200c8dfb9b9f8c83ef0f82fcf9": {
+   "file": "_media/d3c6e90fee332be149a7.png",
+   "bytes": 7783,
+   "type": "image/png",
+   "sha": "1db08067b88b7fb96d1e37bc0bbada6d4a76b02a0561fa4ce723c4686f76e64a",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/DEDiQLmRznKLGtmF/images/statusline-quickstart.png?fit=max&auto=format&n=DEDiQLmRznKLGtmF&q=85&s=4af036518bac34ca5af6e79cce14077d": {
+   "file": "_media/b9cc0e62e15fd3489097.png",
+   "bytes": 4695,
+   "type": "image/png",
+   "sha": "e8ba7edbcc62edca5a92845505f827dd8e6373e479c69c1923acbe08aad66734",
+   "opt": 1
+  },
   "https://mintcdn.com/claude-code/EXkwf0kKMewZsyod/images/mods-el-box-light.png?fit=max&auto=format&n=EXkwf0kKMewZsyod&q=85&s=cb9263bb02f5c8afb6e5b8450e0cdadc": {
    "file": "_media/188c7e11307fbeccd656.png",
    "bytes": 5598,
@@ -145,55 +215,6 @@
    "bytes": 11883,
    "type": "image/png",
    "sha": "63fed6aaff8d16d921a2d93729ebe41da2bc144593f9d81201113ab82b8f72e7",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/H7YQo-xfDxC94ETh/images/agent-view-light.png?fit=max&auto=format&n=H7YQo-xfDxC94ETh&q=85&s=f27b570ff81c2a316bef487645b1331c": {
-   "file": "_media/b8f29f06f3305ca6b9b0.png",
-   "bytes": 30732,
-   "type": "image/png",
-   "sha": "992bc1dd8a33049afa08729ffde7db338a8c1fb8398046f9235d3f08c05fe6b1",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-context-window-usage.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=f3918a549912dc47e90f2b69e68bc847": {
-   "file": "_media/5b5ce3cd3ee66026ceb6.png",
-   "bytes": 3008,
-   "type": "image/png",
-   "sha": "e4a4783619f0e757a7fb05a8bca27616848deebda66a30fceac4f2959e59462d",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-cost-tracking.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=925f7024c3b38be0f0eca63564bfb52f": {
-   "file": "_media/cbec58801187f0be8151.png",
-   "bytes": 4638,
-   "type": "image/png",
-   "sha": "06cbbd3cda2116f51ba5b50ab43928a7416022a24d5912e6d36dd49ae3bd8f49",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-git-context.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=f13c190724d9ec7188c17cd2f98b7bf4": {
-   "file": "_media/89a01d33243bc7a093c1.png",
-   "bytes": 5150,
-   "type": "image/png",
-   "sha": "21e991d5fcbe405d7b165b596e37a508fa51ac1ff425c2f1aaab8bfd3b71db68",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-links.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=4778a144a28cb498c99d5fa018bb374a": {
-   "file": "_media/e124df020c00c56f22c3.png",
-   "bytes": 3692,
-   "type": "image/png",
-   "sha": "ec6e7eab843dea30e2b6d6f5644d138d752c477bf28d75a3f307a3519fde7e11",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-multiline.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=a9d0a2fe8e446d80b1abc46da3f93270": {
-   "file": "_media/b049ba283b59ca574205.png",
-   "bytes": 7610,
-   "type": "image/png",
-   "sha": "a216030a6978aeb1e53f1c2401aea8607a4828252d00090fc736fc690d964734",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/HDAmBwgbrZVk0pOt/images/statusline-quickstart.png?fit=max&auto=format&n=HDAmBwgbrZVk0pOt&q=85&s=88a7eab9c1038dd098ee8e284d96b7e6": {
-   "file": "_media/c19d5e13ec338ecc55bc.png",
-   "bytes": 4548,
-   "type": "image/png",
-   "sha": "7fbe867b9aa5569d9ca360fd1d54882a901e9acb186ceb558b7a7f4f037f9302",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/plugin-directory.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=bc814b36681b2e30bd04f688add9b56a": {
@@ -483,11 +504,46 @@
    "sha": "4ed5a2a6b8c74de72f75aee18d8603b3e73bd4694d65fa4c1c1f6a9e81ce47f9",
    "opt": 1
   },
-  "https://mintcdn.com/claude-code/h0dn5eMdlA7RD-he/images/permission-prompt-bash-light.png?fit=max&auto=format&n=h0dn5eMdlA7RD-he&q=85&s=46e1c20ab454411e4e0577bf3102fa90": {
-   "file": "_media/62936278eb5c6a9d2bb5.png",
-   "bytes": 17405,
-   "type": "image/png",
-   "sha": "9cf00b5d3b830c3465a0c8237814fd02835f74a53b3e2f31f19cef8f0acccec6",
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-edits.png?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=2b8d45dbd3fd991d1528d2823a150b4e": {
+   "file": "_media/8606e781976af0d7b2e4.jpg",
+   "bytes": 239027,
+   "type": "image/jpeg",
+   "sha": "3460e26bbea59e912f9c676ebd78d758ebf279e9d3e5ebd2456d3c65436f0d1a",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-extension-interface.jpg?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=e9b6a7518c4c29f0bb86a233cc358ca8": {
+   "file": "_media/e9db613237f6993cdb99.jpg",
+   "bytes": 247549,
+   "type": "image/jpeg",
+   "sha": "06a4ae69c4cf7df78211d7839609bf7b89ad4da41b5cfad4eb3c0910f3b2020e",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-prompt-box.png?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=ab5bc3230ca5f0e0244cc57a9e435ca5": {
+   "file": "_media/e832815fd9fd27f78157.jpg",
+   "bytes": 25260,
+   "type": "image/jpeg",
+   "sha": "a2b8d5910482e7eabef2be303969d543fe552f3ca90fe10e259fea6d3e26aec0",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-send-prompt.png?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=307b457c2cd9e1a75826386b37f41070": {
+   "file": "_media/7075f2a944af49e632ff.jpg",
+   "bytes": 127937,
+   "type": "image/jpeg",
+   "sha": "2251ae3507101c5c68f54fdfa5728034ec73765655592a744643823e74463b00",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-session-history.png?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=81de9422111ca814a50aa14f5c3c1bec": {
+   "file": "_media/7415bdf6591db9f8270c.jpg",
+   "bytes": 32977,
+   "type": "image/jpeg",
+   "sha": "e10e90c02194be02357148abd40ae7e6e1d6f2944c88591f545359b9f1cb98c9",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-window-parts.png?fit=max&auto=format&n=hNjiHY9k1nEaBylM&q=85&s=c6a1618d76297e4cd1947d3bef552a21": {
+   "file": "_media/899cc5bbb55047d345ee.jpg",
+   "bytes": 135657,
+   "type": "image/jpeg",
+   "sha": "61c965c2579f627290f0ab7bbea620b64dea5483cfe7d3de04168410d239d971",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-editor-icon.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=d06871283abe8fab813f7a5774b25be6": {
@@ -495,48 +551,6 @@
    "bytes": 8788,
    "type": "image/jpeg",
    "sha": "85e62c99be20ac08a4455699313dd90dec20ec3a6201dc41ec0ef5ec6c0738b8",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-edits.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=62a7d2e74725ba3803b5dcd022d55524": {
-   "file": "_media/f460e4b7134ea6eea07d.png",
-   "bytes": 208992,
-   "type": "image/png",
-   "sha": "b5d298bcaba2fb7572409b5daf0aa235488a34dfe3e99722ec44b4102dc5e1f8",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-extension-interface.jpg?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=2177da3ae90f8b9c30b54771df93968f": {
-   "file": "_media/b0ad452513575004a50b.jpg",
-   "bytes": 251425,
-   "type": "image/jpeg",
-   "sha": "9f0215635961741b57cda5edc2ca627aadfd5bf04a48762ec22c23ed51df80f5",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-prompt-box.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=5c3a168e3fc650b56d32482304b65a00": {
-   "file": "_media/b3838a8e1d7464a34cb4.jpg",
-   "bytes": 25335,
-   "type": "image/jpeg",
-   "sha": "96ccb3764cf996030bcea3e32e6607657811413cd15386676d7d50d917692786",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-send-prompt.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=e5d82a9dea9aa87eacbad25420356940": {
-   "file": "_media/da5030bbf2b4fa5f608a.jpg",
-   "bytes": 130600,
-   "type": "image/jpeg",
-   "sha": "99ca2d83884da47df42d9d1726d5a0179a1e4f897ac600533fa1e7584e63a289",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-session-history.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=71d8d63a74656b2cceccfddc03e82e66": {
-   "file": "_media/b933b13e8aa68fa8fc86.jpg",
-   "bytes": 34009,
-   "type": "image/jpeg",
-   "sha": "dcb27aff3c239050daadb7f269950a48e5a8ac07efaede241c9fe44328a64f74",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-window-parts.png?fit=max&auto=format&n=ixJJjRL6jU0loJl0&q=85&s=9beb86c5392ce34b9ecf911a98bbcc81": {
-   "file": "_media/ebbe5da681cf728a46ec.jpg",
-   "bytes": 138181,
-   "type": "image/jpeg",
-   "sha": "82523ce2c6e72df5a69128f71778beb4fcf88c860a15be7912af5ab3769c6dd2",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/m8g1GCAfXOC2S2lu/images/pr-steward-customize.png?fit=max&auto=format&n=m8g1GCAfXOC2S2lu&q=85&s=fdcc3c276c5cfafe0bdc2a7bb3bc3bf6": {
@@ -579,20 +593,6 @@
    "bytes": 109475,
    "type": "image/jpeg",
    "sha": "a883016ad47b5e35ff23dac261a8429835d1648215927eb584e7aa3457579456",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sOlfBQ4GetwJV4mg/images/sandbox-dependencies-tab-light.png?fit=max&auto=format&n=sOlfBQ4GetwJV4mg&q=85&s=ecbfc9c4dba32df93e5897d88574ee45": {
-   "file": "_media/74e86e1fdac24074d138.png",
-   "bytes": 15370,
-   "type": "image/png",
-   "sha": "64f28434efe4fd55d4e9fd92ec5115f09eaac1ba424e73ed1a4a5b52a0e46ae5",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/sOlfBQ4GetwJV4mg/images/sandbox-enabled-light.png?fit=max&auto=format&n=sOlfBQ4GetwJV4mg&q=85&s=ca7f8786be04a66946d0bd3b8baf67e1": {
-   "file": "_media/ff6f8d36d1079e6bdcaa.png",
-   "bytes": 5269,
-   "type": "image/png",
-   "sha": "1e7875d94e20728e7b66702eb07258e1ffb2cd770385af5b9901fc182e2acdfa",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/sOlfBQ4GetwJV4mg/images/sandbox-mode-tab-light.png?fit=max&auto=format&n=sOlfBQ4GetwJV4mg&q=85&s=9e66bdb7c00a71ae5b5d04e606b63136": {
