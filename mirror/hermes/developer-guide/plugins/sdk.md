@@ -45,7 +45,7 @@ Public imports from `hermes_sdk` and its submodules.
 [`SessionService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#session-service), [`SessionUsage`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#session-usage),
 [`SettingsService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#settings-service), [`SetupContext`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#setup-context),
 [`SkillInfo`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#skill-info), [`StateService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#state-service),
-[`ToolsService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#tools-service),
+[`TaskChoice`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#task-choice), [`ToolsService`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#tools-service),
 [`CURATED_MEMORY_DELIMITER`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#curated-memory-delimiter),
 [`BlueprintSlot`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#blueprint-slot), [`ClientInfo`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#client-info),
 [`ClientPresence`](https://hermesagent.com/docs/developer-guide/plugins/sdk/services#client-presence),

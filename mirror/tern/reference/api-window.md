@@ -2331,8 +2331,9 @@ clamp. Null/nil clears optional preferences; `get` returns nil for them.
 `list` retains unset keys as `tern.json.null`. Headless sessions remain ephemeral.
 `cx.actions:keys()` shows the effective bindings.
 
-`profile_digest_url` is the user's alone: `set` and `set_many` raise when a
-plugin would change it.
+The addresses a saved secret goes to are the user's alone: `set` and `set_many`
+raise when a plugin would change `profile_digest_url`,
+`cloud.self_hosted.domain` or `cloud.self_hosted.api_url`.
 
 ```lua
 cx.settings:set_many({["carly.model"] = "@smol", notebook = {start_on_open = true}})
