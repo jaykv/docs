@@ -664,7 +664,8 @@ from an elevated shell — Hermes does not re-register it once
 
 Swap the driver entirely: `computer_use.backend` in `config.yaml` names the one
 active provider (`cua`, the default, or an installed provider plugin; see
-[computer-use backend plugins](/docs/developer-guide/plugins#computer-use-backend-plugins)).
+[`ComputerUseProvider`](/docs/developer-guide/plugins/sdk/providers#computer-use-provider) in the Python SDK,
+or the [legacy guide](/docs/developer-guide/plugins#computer-use-backend-plugins)).
 `hermes tools` → Computer Use lists every installed provider.
 
 ### Telemetry

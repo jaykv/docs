@@ -30,7 +30,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 
 ## Sections
 
-1025 settings in 102 sections, plus [78 without a default](#settings-without-a-default).
+[Settings without a default](#settings-without-a-default) are listed last.
 
 [agent](#agent) · [approvals](#approvals) · [attachments](#attachments) · [auth](#auth) · [auxiliary](#auxiliary) · [bedrock](#bedrock) · [bot_desktop](#bot_desktop) · [bot_mode](#bot_mode) · [browser](#browser) · [checkpoints](#checkpoints) · [code_execution](#code_execution) · [command_allowlist](#command_allowlist) · [compression](#compression) · [computer_use](#computer_use) · [context](#context) · [context_file_max_chars](#context_file_max_chars) · [context_file_read_timeout](#context_file_read_timeout) · [credential_pool_strategies](#credential_pool_strategies) · [cron](#cron) · [curator](#curator) · [dashboard](#dashboard) · [database](#database) · [delegation](#delegation) · [desktop](#desktop) · [discord](#discord) · [display](#display) · [doctor](#doctor) · [fallback](#fallback) · [fallback_providers](#fallback_providers) · [file_read_max_chars](#file_read_max_chars) · [gateway](#gateway) · [goals](#goals) · [hooks](#hooks) · [hooks_auto_accept](#hooks_auto_accept) · [hosted_rooms](#hosted_rooms) · [human_delay](#human_delay) · [kanban](#kanban) · [local_runtime](#local_runtime) · [logging](#logging) · [loops](#loops) · [lsp](#lsp) · [matrix](#matrix) · [mattermost](#mattermost) · [max_concurrent_sessions](#max_concurrent_sessions) · [max_live_sessions](#max_live_sessions) · [mcp](#mcp) · [mcp_discovery_timeout](#mcp_discovery_timeout) · [mcp_single_query_discovery_timeout](#mcp_single_query_discovery_timeout) · [memory](#memory) · [moa](#moa) · [model](#model) · [model_catalog](#model_catalog) · [model_overrides](#model_overrides) · [models_dev](#models_dev) · [monitoring](#monitoring) · [network](#network) · [nous](#nous) · [onboarding](#onboarding) · [openrouter](#openrouter) · [paste_collapse_char_threshold](#paste_collapse_char_threshold) · [paste_collapse_threshold](#paste_collapse_threshold) · [paste_collapse_threshold_fallback](#paste_collapse_threshold_fallback) · [personalities](#personalities) · [platform_hints](#platform_hints) · [plugins](#plugins) · [prefill_messages_file](#prefill_messages_file) · [privacy](#privacy) · [prompt_caching](#prompt_caching) · [providers](#providers) · [proxy](#proxy) · [quick_commands](#quick_commands) · [runtime](#runtime) · [secrets](#secrets) · [security](#security) · [session](#session) · [session_search](#session_search) · [sessions](#sessions) · [skills](#skills) · [slack](#slack) · [streaming](#streaming) · [stt](#stt) · [telegram](#telegram) · [telemetry](#telemetry) · [terminal](#terminal) · [timezone](#timezone) · [tool_loop_guardrails](#tool_loop_guardrails) · [tool_output](#tool_output) · [tools](#tools) · [toolsets](#toolsets) · [tts](#tts) · [updates](#updates) · [vault](#vault) · [vertex](#vertex) · [vision](#vision) · [voice](#voice) · [wake_word](#wake_word) · [web](#web) · [webapp](#webapp) · [whatsapp](#whatsapp) · [worktree_min_free_gb](#worktree_min_free_gb) · [worktrees](#worktrees) · [x_search](#x_search)
 
@@ -131,6 +131,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 |---|---|---|---|---|
 | `auth.adopt_external_logins` | `true` |  |  | [Credential Pools](https://hermesagent.com/docs/user-guide/features/credential-pools) |
 | `auth.codex_login_flow` | `"device_code"` |  |  | [Credential Pools](https://hermesagent.com/docs/user-guide/features/credential-pools) |
+| `auth.inherit_default_logins` | `true` |  |  | [Agents: Running Multiple Agents (#profiles-running-multiple-agents)](https://hermesagent.com/docs/user-guide/profiles) |
 
 ## auxiliary
 
@@ -314,7 +315,8 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 | `browser.auto_local_for_private_urls` | `true` |  |  | [Security](https://hermesagent.com/docs/user-guide/security) |
 | `browser.camofox` | empty |  |  | [Browser Automation](https://hermesagent.com/docs/user-guide/features/browser) |
 | `browser.cdp_url` | empty |  |  | [API Server](https://hermesagent.com/docs/user-guide/features/api-server) |
-| `browser.chromium_args` | empty |  |  | [Environment Variables](https://hermesagent.com/docs/reference/environment-variables) |
+| `browser.chromium_args` | empty |  |  | [Browser Automation](https://hermesagent.com/docs/user-guide/features/browser) |
+| `browser.chromium_sandbox` | `"auto"` |  |  | [Browser Automation](https://hermesagent.com/docs/user-guide/features/browser) |
 | `browser.command_timeout` | `30` |  |  | [Windows (Native) Guide](https://hermesagent.com/docs/user-guide/windows-native) |
 | `browser.dialog_policy` | `"must_respond"` |  |  | [Browser Automation](https://hermesagent.com/docs/user-guide/features/browser) |
 | `browser.dialog_timeout_s` | `300` |  |  | [Browser Automation](https://hermesagent.com/docs/user-guide/features/browser) |
@@ -487,6 +489,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 | `dashboard.compute_host_respawn_max` | `3` |  |  | [Advanced settings](https://hermesagent.com/docs/reference/advanced-settings) |
 | `dashboard.drain_auth.min_secret_chars` | `43` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `dashboard.drain_auth.scope` | `"drain"` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
+| `dashboard.hsts` | `false` |  |  | [Webapp Authentication](https://hermesagent.com/docs/user-guide/features/webapp-auth) |
 | `dashboard.oauth.client_id` | empty |  |  | [Webapp Authentication](https://hermesagent.com/docs/user-guide/features/webapp-auth) |
 | `dashboard.oauth.portal_url` | empty |  |  | [Webapp Authentication](https://hermesagent.com/docs/user-guide/features/webapp-auth) |
 | `dashboard.public_url` | empty |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
@@ -568,6 +571,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 
 | Setting | Default | Environment | Flag | Explained in |
 |---|---|---|---|---|
+| `discord.allow_all_mentions_in_direct_sends` | `false` |  |  | [Discord](https://hermesagent.com/docs/user-guide/messaging/discord) |
 | `discord.allow_any_attachment` | `false` |  |  | [Discord](https://hermesagent.com/docs/user-guide/messaging/discord) |
 | `discord.allowed_channels` | empty |  |  | [Discord](https://hermesagent.com/docs/user-guide/messaging/discord) |
 | `discord.approval_mentions` | `false` |  |  | [Advanced settings](https://hermesagent.com/docs/reference/advanced-settings) |
@@ -1127,7 +1131,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 | `security.allow_data_training_tiers_noninteractive` | `false` |  |  | [Configuring Models](https://hermesagent.com/docs/user-guide/configuring-models) |
 | `security.allow_lazy_installs` | `true` |  |  | [Hermes Docker Setup](https://hermesagent.com/docs/user-guide/docker) |
 | `security.allow_private_urls` | `false` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
-| `security.approval.transport` | `"builtin"` |  |  | [Build a Hermes Plugin](https://hermesagent.com/docs/developer-guide/plugins) |
+| `security.approval.transport` | `"builtin"` |  |  | [Plugins](https://hermesagent.com/docs/user-guide/features/plugins) |
 | `security.approval.transport_fallback` | `"deny"` |  |  | [Plugins](https://hermesagent.com/docs/user-guide/features/plugins) |
 | `security.fake_ip_ranges` | empty |  |  | [Security](https://hermesagent.com/docs/user-guide/security) |
 | `security.protected_instruction_extra_patterns` | empty |  |  | [Advanced settings](https://hermesagent.com/docs/reference/advanced-settings) |
@@ -1234,7 +1238,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 | `stt.local.initial_prompt` | empty |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `stt.local.language` | empty |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `stt.local.logprob_threshold` | `-1.0` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
-| `stt.local.model` | `"base"` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
+| `stt.local.model` | `"tinyasr"` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `stt.local.no_speech_prob_threshold` | `0.6` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `stt.local.unload_after_idle_seconds` | `0` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |
 | `stt.local.vad` | `true` |  |  | [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration) |

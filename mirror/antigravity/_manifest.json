@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-29T17:16:03+00:00",
-  "content_hash": "2b36384ac7cb0d23df37149714a2b278c26bac848cd55017551b57f0cf0323bd",
+  "updated": "2026-12-31T17:11:01+00:00",
+  "content_hash": "914596115eda59fe6350d0462782430a4538e82cb52c095768619bda6e5e0af2",
   "pages": 157,
   "failed": [],
   "files": [
@@ -17,7 +17,7 @@
       ],
       "source": "https://antigravity.google/docs/changelog.md",
       "converted_from_html": false,
-      "sha256": "1ffde1d7060d33a790f1690a74d4a1a2dbd1eb7f344b31ab4d90e7254be4fb78"
+      "sha256": "89355218d32352cbf987f3ad9350821e595c347563754c5a31a3bcf7adb0f4c6"
     },
     {
       "path": "ide/extensions.md",
@@ -411,7 +411,7 @@
       ],
       "source": "https://antigravity.google/docs/sandbox.md",
       "converted_from_html": false,
-      "sha256": "1c1a647976ed578149d5cab4a39e2263cbf3a9c6b54e88b93925b29f200f872a"
+      "sha256": "61a77d712a1e66c383feb55669f53a744888de253ce6e1a5415f88dbaef1564f"
     },
     {
       "path": "workspace-trust.md",

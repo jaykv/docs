@@ -2,11 +2,11 @@
 
 # Public Subagent Lifecycle API
 
-> [!NOTE]
+> [!WARNING]
 >
-> **Outside the current Python SDK**
+> **Not covered by the Python SDK yet**
 >
-> `hermes_sdk` does not cover `agent.subagent_lifecycle`. A plugin that needs it stays on this native API, which is not deprecated. For other new Python plugins, use the [Python SDK](/docs/developer-guide/plugins/sdk-guide).
+> `hermes_sdk` does not cover `agent.subagent_lifecycle` yet. The catalog deadline applies to plugins that use it too: starting January 31, 2027, plugin catalog CI rejects Python plugins that do not use the [Python SDK](/docs/developer-guide/plugins/sdk-guide). If your plugin needs this API, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 Plugins can launch and supervise fresh Hermes child sessions without importing
 `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields.
@@ -74,6 +74,19 @@ known), and per-tool blocks, working-directory overrides, and per-launch
 timeouts are explicitly rejected until Hermes can
 support them without weakening isolation. Use `allowed_toolsets` to narrow a
 child; Hermes's existing unsafe-tool block remains enforced.
+
+A wrong `allowed_toolsets` list raises `SubagentLifecycleError` before any child
+is built, so it costs no model call:
+
+- an unknown name, with the closest real one
+  (`Unknown toolsets: fiel (did you mean 'file'?)`);
+- a toolset the parent session does not have enabled, by name;
+- a list whose toolsets are all disabled or unavailable in this session, when the
+  child would start with no tool at all.
+
+Under the default `delegation.inherit_mcp_toolsets: true` the child also gets the
+parent's MCP toolsets, as a narrowed `delegate_task` child does. If those are the
+only tools it gets, it still starts and Hermes logs a warning.
 
 ## Routing
 

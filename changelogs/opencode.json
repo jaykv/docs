@@ -2231,15 +2231,7 @@
    "group": null,
    "url": "https://github.com/anomalyco/opencode/releases/tag/v1.0.207",
    "md": "- Sync LSP updates (@dbpolito)\n- Added theme preview\n- Include current working directory in local MCP transport (@dbpolito)\n\n**Thank you to 4 community contributors:**\n- @didier-durand:\n  - doc: fix typos in various files ([#6294](https://github.com/anomalyco/opencode/pull/6294))\n- @dbpolito:\n  - Include current working directory in local MCP transport ([#6303](https://github.com/anomalyco/opencode/pull/6303))\n  - Desktop: Sync LSP updates ([#6305](https://github.com/anomalyco/opencode/pull/6305))\n- @mohak34:\n  - docs: add opencode-notifier plugin to ecosystem ([#6283](https://github.com/anomalyco/opencode/pull/6283))\n- @elithrar:\n  - docs: add plugin configuration documentation ([#6301](https://github.com/anomalyco/opencode/pull/6301))"
-  },
-  {
-   "version": "1.0.206",
-   "date": "2025-12-28",
-   "title": null,
-   "group": null,
-   "url": "https://github.com/anomalyco/opencode/releases/tag/v1.0.206",
-   "md": "No notable changes"
   }
  ],
- "updated": "2026-12-29T17:19:15Z"
+ "updated": "2026-12-31T17:13:49Z"
 }

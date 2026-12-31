@@ -12,7 +12,7 @@ Hermes is a large repository, and most contributions touch exactly one subsystem
 | Built-in tools | `tools/` | [Adding Tools](/docs/developer-guide/adding-tools), [Tools Runtime](/docs/developer-guide/tools-runtime) |
 | Messaging gateway | `gateway/`, `plugins/platforms/` | [Gateway Internals](/docs/developer-guide/gateway-internals), [Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters) |
 | CLI | `hermes_cli/` | [Extending the CLI](/docs/developer-guide/extending-the-cli) |
-| Plugins system | `plugins/` | [Build a Hermes Plugin](/docs/developer-guide/plugins) |
+| Plugins system | `plugins/` | [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide) |
 | Skills (bundled & optional) | `skills/`, `optional-skills/` | [Creating Skills](/docs/developer-guide/creating-skills) |
 | Cron / scheduled jobs | `cron/` | [Cron Internals](/docs/developer-guide/cron-internals) |
 | Session storage | `persistence/`, `persistence/sqlite/`, `persistence_assembly.py` | [Session Storage](/docs/developer-guide/session-storage) |

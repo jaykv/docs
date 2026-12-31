@@ -1,15 +1,15 @@
 {
  "slug": "t3code",
  "start": "https://t3.codes/docs",
- "scraped": "2026-12-25T16:40:09.188Z",
- "pages_key": "deceb70395922e37",
+ "scraped": "2026-12-31T17:13:20.339Z",
+ "pages_key": "b46ebaf8cbafb959",
  "tabs": [
   {
    "title": "T3 Code",
    "href": "https://t3.codes/docs",
    "items": [
     {
-     "title": "T3 Code User Guide",
+     "title": "T3 Code user guide",
      "href": "https://t3.codes/docs"
     },
     {
@@ -20,16 +20,8 @@
        "href": "https://t3.codes/docs/install"
       },
       {
-       "title": "Welcome page",
-       "href": "https://t3.codes/docs/welcome-page"
-      },
-      {
        "title": "FAQ",
        "href": "https://t3.codes/docs/faq"
-      },
-      {
-       "title": "Threads from older T3 Code versions",
-       "href": "https://t3.codes/docs/thread-migration"
       }
      ]
     },
@@ -49,28 +41,12 @@
        "href": "https://t3.codes/docs/permission-modes"
       },
       {
-       "title": "Diffs and workspace files",
-       "href": "https://t3.codes/docs/diffs"
-      },
-      {
-       "title": "Source control",
+       "title": "Git, diffs and pull requests",
        "href": "https://t3.codes/docs/source-control"
-      },
-      {
-       "title": "Activity log",
-       "href": "https://t3.codes/docs/activity-log"
       },
       {
        "title": "Subagents and delegation",
        "href": "https://t3.codes/docs/subagents"
-      },
-      {
-       "title": "Context in portable handoffs",
-       "href": "https://t3.codes/docs/portable-handoffs"
-      },
-      {
-       "title": "Files in question answers",
-       "href": "https://t3.codes/docs/question-attachments"
       },
       {
        "title": "Terminal",
@@ -84,14 +60,6 @@
       {
        "title": "Built-in browser",
        "href": "https://t3.codes/docs/browser"
-      },
-      {
-       "title": "Import browser sessions",
-       "href": "https://t3.codes/docs/browser-import"
-      },
-      {
-       "title": "Use T3 Code as your default browser",
-       "href": "https://t3.codes/docs/default-browser"
       },
       {
        "title": "Devices",
@@ -119,7 +87,7 @@
      "title": "Projects, automation & customization",
      "children": [
       {
-       "title": "Settings and project overrides",
+       "title": "Project settings and scheduled tasks",
        "href": "https://t3.codes/docs/project-settings"
       },
       {
@@ -153,10 +121,6 @@
       {
        "title": "Keybindings",
        "href": "https://t3.codes/docs/keybindings"
-      },
-      {
-       "title": "Keyboard focus",
-       "href": "https://t3.codes/docs/keyboard-focus"
       }
      ]
     },
@@ -221,16 +185,8 @@
        "href": "https://t3.codes/docs/t3-connect-troubleshooting"
       },
       {
-       "title": "Mobile notifications",
-       "href": "https://t3.codes/docs/mobile-notifications"
-      },
-      {
        "title": "Home Screen widgets",
        "href": "https://t3.codes/docs/home-screen-widgets"
-      },
-      {
-       "title": "Guest links",
-       "href": "https://t3.codes/docs/guest-links"
       },
       {
        "title": "Outside agents",
@@ -239,14 +195,6 @@
       {
        "title": "Secrets",
        "href": "https://t3.codes/docs/secrets"
-      },
-      {
-       "title": "1Password service account on a remote server",
-       "href": "https://t3.codes/docs/secrets-1password-service-account"
-      },
-      {
-       "title": "1Password Connect on a remote server",
-       "href": "https://t3.codes/docs/secrets-1password-connect"
       }
      ]
     },
@@ -274,20 +222,12 @@
        "href": "https://t3.codes/docs/cli"
       },
       {
-       "title": "Product usage data and diagnostics",
+       "title": "Privacy and telemetry",
        "href": "https://t3.codes/docs/telemetry"
-      },
-      {
-       "title": "Triage an issue",
-       "href": "https://t3.codes/docs/triage"
       },
       {
        "title": "Managed policy",
        "href": "https://t3.codes/docs/managed-policy"
-      },
-      {
-       "title": "Open source licenses",
-       "href": "https://t3.codes/docs/open-source-licenses"
       }
      ]
     }

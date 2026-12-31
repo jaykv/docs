@@ -2,11 +2,11 @@
 
 # Browser Vault Plugins
 
-> [!NOTE]
+> [!WARNING]
 >
-> **Outside the current Python SDK**
+> **Not covered by the Python SDK yet**
 >
-> `hermes_sdk` does not cover `ctx.register_login_backend`. A plugin that needs it stays on this native API, which is not deprecated. For other new Python plugins, use the [Python SDK](/docs/developer-guide/plugins/sdk-guide).
+> `hermes_sdk` does not cover `ctx.register_login_backend` yet. The catalog deadline applies to plugins that use it too: starting January 31, 2027, plugin catalog CI rejects Python plugins that do not use the [Python SDK](/docs/developer-guide/plugins/sdk-guide). If your plugin needs this API, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 A plugin can add a password manager (KeePass, a team vault, a hardware-backed store) as a login
 source for the `browser_vault` tool, when it comes from a verified source: the manager's vendor

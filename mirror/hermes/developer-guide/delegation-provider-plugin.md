@@ -6,8 +6,8 @@
 >
 > **Legacy native API**
 >
-> `ctx.register_delegation_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`DelegationProvider`](/docs/developer-guide/plugins/sdk/providers#delegation-provider); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide).
-> Existing plugins keep loading, and this page documents their API.
+> `ctx.register_delegation_provider` is deprecated for Python plugins. Use `plugin.provider(...)` with [`DelegationProvider`](/docs/developer-guide/plugins/sdk/providers#delegation-provider); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide).
+> Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model,
 provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can

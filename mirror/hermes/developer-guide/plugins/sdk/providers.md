@@ -778,10 +778,19 @@ CaptureResult(
     image_mime_type: Optional[str] = None,
     note: str = '',
     ax_max_elements: int = 0,
+    ax_truncated: bool = False,
 )
 ```
 
 See [`UIElement`](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers#uielement).
+
+### CaptureResult.walk_note
+
+Why `elements` may not be every control; empty when the walk finished.
+
+```python
+CaptureResult.walk_note: str
+```
 
 ## ComputerUseBackend
 
@@ -1942,12 +1951,12 @@ resolve_output_format(value: Optional[str]) -> str
 
 ## save_b64_image
 
-Decode base64 image data into `$HERMES_HOME/cache/generated/images/`; return the path. Raises `ValueError` when the data is empty or decodes to more than 100 MB.
+Decode base64 image data into `$HERMES_HOME/cache/generated/images/`; return the path. Without an *extension* the file is named by what its bytes are (xAI answers in JPEG), `png` when unrecognised. Raises `ValueError` when the data is empty or decodes to more than 100 MB.
 
 `from hermes_sdk.providers import save_b64_image`
 
 ```python
-save_b64_image(b64_data: str, *, prefix: str = 'image', extension: str = 'png') -> Path
+save_b64_image(b64_data: str, *, prefix: str = 'image', extension: Optional[str] = None) -> Path
 ```
 
 ## save_url_image

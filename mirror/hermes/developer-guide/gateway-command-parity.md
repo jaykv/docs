@@ -114,6 +114,6 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/wake` | refused | HermesCLI.\_handle\_wake\_command | local | action: wake | slash.exec: refused | client-local (cli\_only) |
 | `/whoami` | read | HermesCLI.\_handle\_whoami\_command | slash.exec | slash.exec | slash.exec |  |
 | `/worktree` | refused | HermesCLI.\_handle\_worktree\_command | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
-| `/yolo` | control | HermesCLI.\_toggle\_yolo | config.set | action: yolo | slash.exec | per-session setting (gateway handler) |
+| `/yolo` | control | HermesCLI.\_cmd\_yolo | config.set | action: yolo | slash.exec | per-session setting (gateway handler) |
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)

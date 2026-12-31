@@ -13,7 +13,7 @@ Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-
 > modifying Hermes core, use the plugin route instead:
 >
 > - [Plugins](/docs/user-guide/features/plugins)
-> - [Build a Hermes Plugin](/docs/developer-guide/plugins)
+> - [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide)
 >
 > Default to plugins for most custom tool creation. Only follow this page when
 > you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
