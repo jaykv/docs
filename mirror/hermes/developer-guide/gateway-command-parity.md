@@ -20,7 +20,7 @@ narrower routes (`hermes_cli/gateway_chat_commands.py`).
 setting to this local session (its next turn and `config.get`), saving config.yaml only where the
 handler does; `client-local (cli_only)` commands are terminal/UI features of a client.
 
-91 registry commands: 26 control, 18 read, 47 refused.
+92 registry commands: 26 control, 18 read, 48 refused.
 
 | Command | Gateway (`slash.exec`) | Classic CLI | Ink | Desktop | ACP | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,6 +62,7 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/learn` | control | HermesCLI.\_handle\_learn\_command | slash.exec | slash.exec | slash.exec |  |
 | `/login` | control | HermesCLI.\_handle\_login\_command | slash.exec | unavailable: settings | slash.exec |  |
 | `/loop` | control | HermesCLI.\_handle\_loop\_command | slash.exec | slash.exec | slash.exec |  |
+| `/mail` | refused | HermesCLI.\_handle\_mail\_command | local | unavailable: settings | slash.exec: refused | client-local (cli\_only) |
 | `/mcp` | refused | HermesCLI.\_cmd\_mcp | slash.exec: refused | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
 | `/memory` | read (bare / `pending`) | HermesCLI.\_handle\_memory\_command | slash.exec | action: memory | slash.exec |  |
 | `/moa` | control | HermesCLI.\_cmd\_moa | slash.exec | slash.exec | slash.exec |  |
@@ -84,7 +85,7 @@ handler does; `client-local (cli_only)` commands are terminal/UI features of a c
 | `/redraw` | refused | HermesCLI.\_cmd\_redraw | local | unavailable: terminal | slash.exec: refused | client-local (cli\_only) |
 | `/refine` | control | HermesCLI.\_handle\_refine\_command | slash.exec | slash.exec | slash.exec |  |
 | `/reload` | refused | HermesCLI.\_cmd\_reload | canonical route | unavailable: advanced | slash.exec: refused |  |
-| `/restart` | refused | messaging-only: unknown command | slash.exec: refused | unavailable: messaging | slash.exec: refused | messaging-only |
+| `/restart` | refused | messaging-only: unknown command | slash.exec: refused | action: restart | slash.exec: refused | messaging-only |
 | `/resume` | refused | HermesCLI.\_handle\_resume\_command | local | picker: session | slash.exec: refused | switches the messaging chat's session; local clients resume by id; bare lists origin-scoped (`/resume all` needs a messaging admin) |
 | `/retry` | refused | HermesCLI.\_cmd\_retry | canonical route | action: retry | session.mutate rewind + resubmit |  |
 | `/review` | control | HermesCLI.\_handle\_review\_command | slash.exec | slash.exec | slash.exec |  |

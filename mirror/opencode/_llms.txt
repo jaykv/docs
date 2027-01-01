@@ -17,6 +17,7 @@
 - [Skills](https://opencode.ai/docs/skills/)
 - [Themes](https://opencode.ai/docs/themes/)
 - [Commands](https://opencode.ai/docs/commands/)
+- [Automations](https://opencode.ai/docs/automations/)
 - [Plugins](https://opencode.ai/docs/plugins/)
 - [Providers](https://opencode.ai/docs/providers/)
 - [Web search](https://opencode.ai/docs/websearch/)

@@ -3,9 +3,9 @@
   "type": "llms",
   "source": "https://opencode.ai/docs/llms.txt",
   "commit": null,
-  "updated": "2026-12-30T16:59:38+00:00",
-  "content_hash": "1c0a7d6d1c34e06f6c3810fcc371d476ab0fca0352975e8c1009c46bef1deeae",
-  "pages": 84,
+  "updated": "2027-01-01T17:23:02+00:00",
+  "content_hash": "c19540f60bc324b24a0cf284b810ef0896776032067f504c583e9f2e3e831362",
+  "pages": 85,
   "failed": [],
   "files": [
     {
@@ -28,7 +28,7 @@
       ],
       "source": "https://opencode.ai/docs/config.md",
       "converted_from_html": false,
-      "sha256": "8d5deb98f4778570659c4c25afb2d5bc48ec06fb19fe8ba17946a658ebb9c143"
+      "sha256": "1b304656e2dfead1001de2509006974eea87448b9e34ac2a0d505d734627be52"
     },
     {
       "path": "migrate-v1.md",
@@ -124,6 +124,18 @@
       "sha256": "c9dac1dda111fdba38895780e7c5014ca58965122a247adc31c6acceee90e8a3"
     },
     {
+      "path": "automations.md",
+      "title": "Automations",
+      "url": "https://opencode.ai/docs/automations/",
+      "section": [
+        "Docs",
+        "Configure"
+      ],
+      "source": "https://opencode.ai/docs/automations.md",
+      "converted_from_html": false,
+      "sha256": "c5268c2e9beb81455761b251c1d3245888989f0ea82868e535abdec370238a6a"
+    },
+    {
       "path": "plugins.md",
       "title": "Plugins",
       "url": "https://opencode.ai/docs/plugins/",
@@ -181,7 +193,7 @@
       ],
       "source": "https://opencode.ai/docs/snapshots.md",
       "converted_from_html": false,
-      "sha256": "9a730a042390c312a04979e1a54adead85045f14202d6da4d4a1fdac4252289f"
+      "sha256": "6d48ed1d512b5882a79cf6fa8c379289c7a7cc5d0a0d632d2912be44332648dd"
     },
     {
       "path": "compaction.md",
@@ -253,7 +265,7 @@
       ],
       "source": "https://opencode.ai/docs/mcp-servers.md",
       "converted_from_html": false,
-      "sha256": "f781366c9b7b5b44e7cd9c9bd47cab28bc579ab00dbeeffaa169eb9126a1d7dd"
+      "sha256": "5283cda1a3c75eeabacf6e299191ce114d14e0bdc3ee1ac615a49e9a6561ec51"
     },
     {
       "path": "permissions.md",
@@ -265,7 +277,7 @@
       ],
       "source": "https://opencode.ai/docs/permissions.md",
       "converted_from_html": false,
-      "sha256": "156345df50e55c62df6074fdea7a5e98b8d62a426df50da6cc30149e36495b16"
+      "sha256": "06f2c2d0e996c91d9ee09f62272075830692c88fe8b76ae0ad3c4cf7ef026a54"
     },
     {
       "path": "policies.md",
@@ -446,7 +458,7 @@
       ],
       "source": "https://opencode.ai/docs/build/plugins/server.md",
       "converted_from_html": false,
-      "sha256": "fd588d0f517ac32c65a693cea4bc66aa33ba79624d4c93c02155d246c4ab8694"
+      "sha256": "79576d658290edff82916828fbca41a9f6146cf82d6d637f52b750d2007c14e0"
     },
     {
       "path": "build/plugins/cli.md",
@@ -494,7 +506,7 @@
       ],
       "source": "https://opencode.ai/docs/build/plugins/migrate-v1.md",
       "converted_from_html": false,
-      "sha256": "0ecd92f634811b7f77727ac9a61a417f061190e479efdb843cf9ec6fbdfcdf2c"
+      "sha256": "1b26ccfb23fe0deec1aafd278a29ef72e121cda52e686af070908afb5dc7d534"
     },
     {
       "path": "build/client.md",
@@ -566,7 +578,7 @@
       ],
       "source": "https://opencode.ai/docs/build/plugins/effect.md",
       "converted_from_html": false,
-      "sha256": "481c9756b85e26090d72b8c3b65340737e3c55db633c2d44214e607cb41c11bf"
+      "sha256": "b1f20dc8b1ee727ef12d499e23a8aea5079a01a944852e9a67120dbc07f4d1f7"
     },
     {
       "path": "build/plugins/effect/rpc.md",
@@ -627,7 +639,7 @@
       "source": "https://opencode.ai/docs/build/api/",
       "converted_from_html": true,
       "converter": 7,
-      "sha256": "bcd2c21807d5f816534b917e2b9e3c706bb6268a4d21b532b2520d09964b783f"
+      "sha256": "2fb7c79698a39d07b75bdc6c03ae3d1b226a7c512767c86b41acb14bab635fe2"
     },
     {
       "path": "console.md",
@@ -649,7 +661,7 @@
       ],
       "source": "https://opencode.ai/docs/console/models.md",
       "converted_from_html": false,
-      "sha256": "4ca00da8f05f1762198dd3be665fc119345c4ca66d1c122f78315aeb42130cc6"
+      "sha256": "dc45f05f2a87acc03576833cd1159b390bf0e66f6270c538cac05e098b709764"
     },
     {
       "path": "console/providers.md",
@@ -682,7 +694,7 @@
       ],
       "source": "https://opencode.ai/docs/console/go.md",
       "converted_from_html": false,
-      "sha256": "bade7986d49716696568715d191790b23531cd0f9168b5da39cbfae8b8959f65"
+      "sha256": "e9807162e7d89195ae31552e82c892363cb12788c7fec23671f7070df2d260c0"
     },
     {
       "path": "console/workspaces.md",

@@ -217,6 +217,27 @@
    "sha": "63fed6aaff8d16d921a2d93729ebe41da2bc144593f9d81201113ab82b8f72e7",
    "opt": 1
   },
+  "https://mintcdn.com/claude-code/UCPg5ZI_NTwXUI09/images/artifacts-viewer-light.png?fit=max&auto=format&n=UCPg5ZI_NTwXUI09&q=85&s=7944147b3367ba3aeb8be7a5cf2f71b6": {
+   "file": "_media/c4c14ed81177252ca215.jpg",
+   "bytes": 245844,
+   "type": "image/jpeg",
+   "sha": "6209e883d3052087a481b22c3137547fd9955a79327341a8d5bd4d829768b7c8",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/UCPg5ZI_NTwXUI09/images/code-review-setup-review-runs-light.png?fit=max&auto=format&n=UCPg5ZI_NTwXUI09&q=85&s=3c9f992b3342f07279d9d4c7c10cb027": {
+   "file": "_media/131daa399bc9de437b96.jpg",
+   "bytes": 61079,
+   "type": "image/jpeg",
+   "sha": "249c74bf6914b2267ccf2a7fbe9f1e2fef8a0f38270ff8c5e890a21c44793b1e",
+   "opt": 1
+  },
+  "https://mintcdn.com/claude-code/UCPg5ZI_NTwXUI09/images/pr-steward-customize.png?fit=max&auto=format&n=UCPg5ZI_NTwXUI09&q=85&s=265e30ca53252702649e8a5d6982aabd": {
+   "file": "_media/6d74bd20d663b2a26e81.jpg",
+   "bytes": 85925,
+   "type": "image/jpeg",
+   "sha": "b0205904c30a6e2bbb8459e9cf3f05afe2d4fd97d84c5faab8fd1314768c60a9",
+   "opt": 1
+  },
   "https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/plugin-directory.svg?fit=max&auto=format&n=YB7cfQ3GGHWloF2k&q=85&s=bc814b36681b2e30bd04f688add9b56a": {
    "file": "_media/6cacfa9a253f28c62998.svg",
    "bytes": 4469,
@@ -292,20 +313,6 @@
    "bytes": 4207,
    "type": "image/svg+xml",
    "sha": "eb72bdccde9c2073b06d1598464474d1cdf611914d1e698d339a6f2c84f3f79b",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/artifacts-viewer-light.png?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=b73618902d26390f576fd7a40cff691e": {
-   "file": "_media/ae12cb2f769deff48cbc.jpg",
-   "bytes": 247059,
-   "type": "image/jpeg",
-   "sha": "1324063dfc81ad0ed93cdfda760b58e530a7a05968872b9389a99b381d9fa0b8",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/code-review-setup-review-runs-light.png?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=fddd9984bd21a77039ed3e213d93d1f7": {
-   "file": "_media/a72ef164c38610fe6631.jpg",
-   "bytes": 38221,
-   "type": "image/jpeg",
-   "sha": "60767257ab09a711e544739efd427353191bdef1737eba3523f6044a02e69dd6",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/mods-glow-orange.png?fit=max&auto=format&n=dPifexZooABIGKLL&q=85&s=94a1bfd2d6c7c11826996b6762c26557": {
@@ -551,13 +558,6 @@
    "bytes": 8788,
    "type": "image/jpeg",
    "sha": "85e62c99be20ac08a4455699313dd90dec20ec3a6201dc41ec0ef5ec6c0738b8",
-   "opt": 1
-  },
-  "https://mintcdn.com/claude-code/m8g1GCAfXOC2S2lu/images/pr-steward-customize.png?fit=max&auto=format&n=m8g1GCAfXOC2S2lu&q=85&s=fdcc3c276c5cfafe0bdc2a7bb3bc3bf6": {
-   "file": "_media/ac13e8887fb6e6837a05.jpg",
-   "bytes": 108849,
-   "type": "image/jpeg",
-   "sha": "8d682a2133fd649e545d36af60ae6e75086879f619ff925e33d2c3e05a30303a",
    "opt": 1
   },
   "https://mintcdn.com/claude-code/m8g1GCAfXOC2S2lu/images/pr-steward-setup-edit-options-light.png?fit=max&auto=format&n=m8g1GCAfXOC2S2lu&q=85&s=2566eeee961b793ea64817c39f600b35": {

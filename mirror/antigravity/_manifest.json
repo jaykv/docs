@@ -3,8 +3,8 @@
   "type": "llms",
   "source": "https://antigravity.google/llms.txt",
   "commit": null,
-  "updated": "2026-12-31T17:11:01+00:00",
-  "content_hash": "914596115eda59fe6350d0462782430a4538e82cb52c095768619bda6e5e0af2",
+  "updated": "2027-01-01T17:22:57+00:00",
+  "content_hash": "4f5973e6ca7e403410682e06534e9d95cf77e510e30ca88ac2ef89745d2c0e53",
   "pages": 157,
   "failed": [],
   "files": [
@@ -51,7 +51,7 @@
       ],
       "source": "https://antigravity.google/docs/overview.md",
       "converted_from_html": false,
-      "sha256": "31962390d56df1d7cd75cc5757d5e460d15bec0a27c33b8d2d1f0a6bd00b0220"
+      "sha256": "6f000d5c792575a14ce163a78af9d41fff86d7da14535fa3a0275adaacdd0107"
     },
     {
       "path": "getting-started--050850.md",

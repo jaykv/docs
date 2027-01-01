@@ -397,7 +397,7 @@
 ]
 ]
 ],
-"sha256": "47475bb2a7380d8d881ea5c09d93dba0f334bc2fad8cf9ae03a585f270f20563"
+"sha256": "a64baee2527bd7edd99ea549ee5397612afd804935fe267db0af7e87921f2d77"
 },
 "developer-guide/adding-providers.md": {
 "anchors": [
@@ -1637,7 +1637,7 @@
 ]
 ]
 ],
-"sha256": "38641a253cbd5b94224c29af6a9654d8a29f779357063046edfae9df38840bc3"
+"sha256": "ced958556a16b207f7006c53265e58c7bfc31d1829ad949de5ceb8b37d858fe8"
 },
 "developer-guide/context-engine-plugin.md": {
 "anchors": [
@@ -2120,7 +2120,7 @@
 ]
 ]
 ],
-"sha256": "e5d7528695c62fe665a738957b6b4f44c877965f2f82f612f1ea448bbbd7ae55"
+"sha256": "07b59cb2819189c7c699ac52a469f45eabd5d0d8ebe36fe843b4fe2a3f238b4e"
 },
 "developer-guide/cron-internals.md": {
 "anchors": [
@@ -2693,7 +2693,7 @@
 ]
 ]
 ],
-"sha256": "eb857984f742ad269ddd176f7ec1c54ab33a91c45c33447f23d2b098c501409b"
+"sha256": "5e66d00f84c08ee429f5bc77d663484616c1b6f5748ea54c76dc86f4fe9de997"
 },
 "developer-guide/desktop-rig.md": {
 "anchors": [
@@ -2976,7 +2976,7 @@
 ]
 ]
 ],
-"sha256": "f68a10c127b4c3ae28fc0e8bced1c86d54e111931dd5a40fae38577a8276399b"
+"sha256": "4176b28a77480bb3a64d0a2419055107f8863c0621c4557ad9443bebfe6df71c"
 },
 "developer-guide/gateway-internals.md": {
 "anchors": [
@@ -3239,7 +3239,7 @@
 ]
 ]
 ],
-"sha256": "9345d08c7558039196c2d6ee31c3b6313db01881dab408dabbb128bd6f888db2"
+"sha256": "c1ec6e5fdd56fa1e28602864de5c338e591190d89bac366326aa8014be141d81"
 },
 "developer-guide/gateway-local-sessions.md": {
 "anchors": [
@@ -4315,7 +4315,7 @@
 ]
 ]
 ],
-"sha256": "a60ff7413186f50fc2100797de9b706cbcf6ab6c160d9bb3d5960cabb9fa2324"
+"sha256": "42d26c3ebadc21dae6c3f989699f412d02cb06709489411161fc6ae0c355bd29"
 },
 "developer-guide/multiplexing-gateway.md": {
 "anchors": [
@@ -4529,7 +4529,7 @@
 ]
 ]
 ],
-"sha256": "3c2ee3393b7abe8908fb5e83146c6607c60427e5b47da9ab80b11c42f5acb6bf"
+"sha256": "c81a1bad9caf837dc343e86363ec2a92edaf26548f26618ec93a9a94a27fa3a3"
 },
 "developer-guide/plugin-llm-access.md": {
 "anchors": [
@@ -5361,7 +5361,7 @@
 ]
 ]
 ],
-"sha256": "00f53326f751f6159405e52906d9552812eab1b0dcf0ddcbfa5f5ae4b8829ec1"
+"sha256": "822b0968ab75ff6dac418a8fde0d04aa3010eaa72fbeba1fc012227d90202c75"
 },
 "developer-guide/plugins/application-declarations.md": {
 "anchors": [
@@ -5507,6 +5507,12 @@
 ]
 ],
 [
+"Manage your provider's logins Copy Anchor Link",
+[
+"manage-your-providers-logins"
+]
+],
+[
 "Ship a model provider with another plugin Copy Anchor Link",
 [
 "ship-a-model-provider-with-another-plugin"
@@ -5549,7 +5555,7 @@
 ]
 ]
 ],
-"sha256": "36c2599b6d4ceb367eb921501fe35644135162a1ca571feba18bf2d5ec07f014"
+"sha256": "9140aebf0421bf9522c6fcee1537fb81655f8fce8a5f528c26e3c021997ce13f"
 },
 "developer-guide/plugins/sdk.md": {
 "anchors": [
@@ -5650,7 +5656,7 @@
 ]
 ]
 ],
-"sha256": "a6c8f8b1cadbc30a8f9a91b63a7c5b966cc74a082adc45a1a2dd5d86312ff314"
+"sha256": "55ca6fa30f04d2f3ba000ba7aee32d8b0fa257a66330b36c39c02b288f3a1173"
 },
 "developer-guide/plugins/sdk/commands.md": {
 "anchors": [
@@ -6702,7 +6708,7 @@
 ]
 ]
 ],
-"sha256": "658de7e389d2ae14f16dff097a57a844109346ccdd432a7ba106d0bc3250b06c"
+"sha256": "82bea1871c961bf62ffe7cf6f032b8bf559babf00d97caaedcf0ac42aa0ccf69"
 },
 "developer-guide/plugins/sdk/hooks.md": {
 "anchors": [
@@ -7544,6 +7550,114 @@
 ]
 ],
 [
+"OwnedExternalLogins Copy Anchor Link",
+[
+"owned-external-logins"
+]
+],
+[
+"OwnedExternalLogins.logins Copy Anchor Link",
+[
+"owned-external-logins-logins"
+]
+],
+[
+"OwnedExternalLogins.add Copy Anchor Link",
+[
+"owned-external-logins-add"
+]
+],
+[
+"OwnedExternalLogins.remove Copy Anchor Link",
+[
+"owned-external-logins-remove"
+]
+],
+[
+"OwnedExternalLogins.find_reference Copy Anchor Link",
+[
+"owned-external-logins-find-reference"
+]
+],
+[
+"OwnedExternalLogins.sign_out Copy Anchor Link",
+[
+"owned-external-logins-sign-out"
+]
+],
+[
+"OwnedExternalLogins.reinstate Copy Anchor Link",
+[
+"owned-external-logins-reinstate"
+]
+],
+[
+"OwnedExternalLogins.current Copy Anchor Link",
+[
+"owned-external-logins-current"
+]
+],
+[
+"OwnedExternalLogins.reference Copy Anchor Link",
+[
+"owned-external-logins-reference"
+]
+],
+[
+"OwnedExternalLogins.record_login_dir Copy Anchor Link",
+[
+"owned-external-logins-record-login-dir"
+]
+],
+[
+"OwnedLogin Copy Anchor Link",
+[
+"owned-login"
+]
+],
+[
+"OwnedLogins Copy Anchor Link",
+[
+"owned-logins"
+]
+],
+[
+"OwnedLogins.logins Copy Anchor Link",
+[
+"owned-logins-logins"
+]
+],
+[
+"OwnedLogins.add Copy Anchor Link",
+[
+"owned-logins-add"
+]
+],
+[
+"OwnedLogins.remove Copy Anchor Link",
+[
+"owned-logins-remove"
+]
+],
+[
+"OwnedLogins.find_reference Copy Anchor Link",
+[
+"owned-logins-find-reference"
+]
+],
+[
+"OwnedLogins.sign_out Copy Anchor Link",
+[
+"owned-logins-sign-out"
+]
+],
+[
+"OwnedLogins.reinstate Copy Anchor Link",
+[
+"owned-logins-reinstate"
+]
+],
+[
 "ProcessClient Copy Anchor Link",
 [
 "process-client"
@@ -7682,7 +7796,7 @@
 ]
 ]
 ],
-"sha256": "7119d4b576268920f5af6c5578572b575b13e4cd93f0087f787404add9d645cc"
+"sha256": "23984aaca631c13b4e582935f2c5b639103035c5d704133aa381cec31794f439"
 },
 "developer-guide/plugins/sdk/platform.md": {
 "anchors": [
@@ -7726,6 +7840,12 @@
 "CardAdapter Copy Anchor Link",
 [
 "card-adapter"
+]
+],
+[
+"CardAdapter.group_access_grant Copy Anchor Link",
+[
+"card-adapter-group-access-grant"
 ]
 ],
 [
@@ -7999,9 +8119,21 @@
 ]
 ],
 [
+"PluginAdapter.group_access_grant Copy Anchor Link",
+[
+"plugin-adapter-group-access-grant"
+]
+],
+[
 "PluginAdapter.opus_voice Copy Anchor Link",
 [
 "plugin-adapter-opus-voice"
+]
+],
+[
+"PluginAdapter.webhook_endpoint Copy Anchor Link",
+[
+"plugin-adapter-webhook-endpoint"
 ]
 ],
 [
@@ -8293,6 +8425,54 @@
 ]
 ],
 [
+"WebhookRequest Copy Anchor Link",
+[
+"webhook-request"
+]
+],
+[
+"WebhookSpec Copy Anchor Link",
+[
+"webhook-spec"
+]
+],
+[
+"WebhookTransport Copy Anchor Link",
+[
+"webhook-transport"
+]
+],
+[
+"WebhookTransport.connect Copy Anchor Link",
+[
+"webhook-transport-connect"
+]
+],
+[
+"WebhookTransport.disconnect Copy Anchor Link",
+[
+"webhook-transport-disconnect"
+]
+],
+[
+"WebhookTransport.send Copy Anchor Link",
+[
+"webhook-transport-send"
+]
+],
+[
+"WebhookTransport.get_chat_info Copy Anchor Link",
+[
+"webhook-transport-get-chat-info"
+]
+],
+[
+"WebhookTransport.webhook Copy Anchor Link",
+[
+"webhook-transport-webhook"
+]
+],
+[
 "button_data Copy Anchor Link",
 [
 "button_data"
@@ -8311,7 +8491,7 @@
 ]
 ]
 ],
-"sha256": "d35fa67b9273fe5a2a02ec1da86cc7ac3989fcc6bb042b7dbe7ade624e488821"
+"sha256": "e5bac7449a2ff666ba5b47a97f274d2b61ce8f2cd99d7f1f1e4816bf06a3ea65"
 },
 "developer-guide/plugins/sdk/plugin.md": {
 "anchors": [
@@ -8634,7 +8814,7 @@
 ]
 ]
 ],
-"sha256": "60948f86463614276379abf057d7506cbca027fdbe38c2198375673dfeaa86bb"
+"sha256": "998907982e64444ac1fbd4349ba76cfb786e4e8e2f6ff04399d449f69975a2d9"
 },
 "developer-guide/plugins/sdk/provider-profile.md": {
 "anchors": [
@@ -10509,6 +10689,12 @@
 ]
 ],
 [
+"ModelServices.inherited_login_dir Copy Anchor Link",
+[
+"model-services-inherited-login-dir"
+]
+],
+[
 "ModelServices.cli_prefix Copy Anchor Link",
 [
 "model-services-cli-prefix"
@@ -10521,9 +10707,51 @@
 ]
 ],
 [
+"ModelServices.plugin_setting Copy Anchor Link",
+[
+"model-services-plugin-setting"
+]
+],
+[
+"ModelServices.serves_other_profile Copy Anchor Link",
+[
+"model-services-serves-other-profile"
+]
+],
+[
+"ModelServices.owner_secret Copy Anchor Link",
+[
+"model-services-owner-secret"
+]
+],
+[
+"ModelServices.is_owner_path Copy Anchor Link",
+[
+"model-services-is-owner-path"
+]
+],
+[
 "ModelServices.process_env Copy Anchor Link",
 [
 "model-services-process-env"
+]
+],
+[
+"ModelServices.env_present Copy Anchor Link",
+[
+"model-services-env-present"
+]
+],
+[
+"ModelServices.logins Copy Anchor Link",
+[
+"model-services-logins"
+]
+],
+[
+"ModelServices.external_logins Copy Anchor Link",
+[
+"model-services-external-logins"
 ]
 ],
 [
@@ -10815,6 +11043,12 @@
 ]
 ],
 [
+"Services.shared_data_dir Copy Anchor Link",
+[
+"services-shared-data-dir"
+]
+],
+[
 "Services.curated_memory Copy Anchor Link",
 [
 "services-curated-memory"
@@ -10911,6 +11145,12 @@
 ]
 ],
 [
+"SessionReader.record_delivery Copy Anchor Link",
+[
+"session-reader-record-delivery"
+]
+],
+[
 "SessionService Copy Anchor Link",
 [
 "session-service"
@@ -11004,6 +11244,12 @@
 "SessionService.viewers Copy Anchor Link",
 [
 "session-service-viewers"
+]
+],
+[
+"SessionService.active_clients Copy Anchor Link",
+[
+"session-service-active-clients"
 ]
 ],
 [
@@ -11313,7 +11559,7 @@
 ]
 ]
 ],
-"sha256": "1d81f462ea99ee7ff6b40f9a0d6aa17e2832b5b72d76cb2b040866a80e1994a2"
+"sha256": "f00ef9defef924a2789b1c16fe67b7c5a8c77ae39ffd5d67174921427356f741"
 },
 "developer-guide/plugins/sdk/surface.md": {
 "anchors": [
@@ -12000,6 +12246,12 @@
 ]
 ],
 [
+"FakeServices.shared_data_dir Copy Anchor Link",
+[
+"fake-services-shared-data-dir"
+]
+],
+[
 "FakeServices.profile_home Copy Anchor Link",
 [
 "fake-services-profile-home"
@@ -12162,7 +12414,7 @@
 ]
 ]
 ],
-"sha256": "f983769f7606e37c3233ab2544f032e5e7ae5d86765242ca6a0c30c113701941"
+"sha256": "2fe6e3190f9471bc697120e1ef86fef16de84c1e5378b7b37777a971967f5c20"
 },
 "developer-guide/pm-audit-status.md": {
 "anchors": [
@@ -12340,7 +12592,7 @@
 ]
 ]
 ],
-"sha256": "956c55cc01416ad474791558fb0af7ad5d44d4491e7339ebec41f341eb8462ca"
+"sha256": "f225fe341764ec659769f4937745290fef753a025cd79cf3ee751b2b9b851da1"
 },
 "developer-guide/prompt-assembly.md": {
 "anchors": [
@@ -13281,7 +13533,7 @@
 ]
 ]
 ],
-"sha256": "57a05f1a494dcd7f3bf23fe37a6695bce1fa283bbb58da2d1382723f7e5db392"
+"sha256": "d7b7503699ea898c753b11ec7aeeb71681796bf2d36c5efd4594621fa2a77c83"
 },
 "developer-guide/skill-catalog-provider.md": {
 "anchors": [
@@ -15353,7 +15605,7 @@
 ]
 ]
 ],
-"sha256": "a98e0ba2769653e74bc815e6a0089f9aab79b077b152c592d3a96378720b68bc"
+"sha256": "7c524e26686f160a89df016d7c37417fa05032bcff83fd9a6b206134861ff756"
 },
 "guides/agent-email-address.md": {
 "anchors": [
@@ -21931,7 +22183,7 @@
 ]
 ]
 ],
-"sha256": "e8ed6ecbb3dd6e1f1f4d21395bc285f00f01612125dc894b8be03cb816bf9bcd"
+"sha256": "4d23d6d7c4b5a735f72a3b9e2f0352f179128c672090d94f8bec24af9594fa78"
 },
 "reference/faq.md": {
 "anchors": [
@@ -22326,7 +22578,7 @@
 ]
 ]
 ],
-"sha256": "4cba84ee83f2ed5d500d27cb6ea10e51b6d33e150bd7ab76d57b1f5f5662574b"
+"sha256": "c7d371174c8def41a90d0a26a4ebdd341d43a29ed7ad624bbeeb27349c8f1b7d"
 },
 "reference/mcp-config-reference.md": {
 "anchors": [
@@ -23005,7 +23257,7 @@
 ]
 ]
 ],
-"sha256": "0d1aabad0eb80fe317419f4342b3734107055b0e3561c0933461754be4a4ca62"
+"sha256": "d133f020e9dc0dcd38590a22682dff809cbf20df06548e024b00553caf858c56"
 },
 "reference/settings.md": {
 "anchors": [
@@ -23824,7 +24076,7 @@
 ]
 ]
 ],
-"sha256": "ee887c1d6734bae6589a9bfb25a4875762821285feb400a06ea2b534ae379b4f"
+"sha256": "949db17e8c27eab0ac49126852b0e1e30f4c535f63565f92ab8e27665dc6b770"
 },
 "reference/tools-reference.md": {
 "anchors": [
@@ -24300,7 +24552,7 @@
 ]
 ]
 ],
-"sha256": "4c796b15ce2dbab130e8736ea5f50827f17013d7c8f8915c2f2883931bde97db"
+"sha256": "2c538fba84c481ac7e80e5aa6c1b746373dfc80e08d76260dccd2a8e46014219"
 },
 "user-guide/checkpoints-and-rollback.md": {
 "anchors": [
@@ -25485,7 +25737,7 @@
 ]
 ]
 ],
-"sha256": "7024fd65ab60fa8ae6d49b74f04eda2caebab5b628a0222c1bb7886cd1b0a9b7"
+"sha256": "1304e2b3c9fc8ed3cdf964a9859dc3145d0b7c8f81b72ddb42cdd07bb5c1b4d1"
 },
 "user-guide/configuring-models.md": {
 "anchors": [
@@ -25646,7 +25898,7 @@
 ]
 ]
 ],
-"sha256": "19d9f1db39e9f3b35e948145af251bd03b163d99dc7c06d1f0c7305abf2a2892"
+"sha256": "2d5eaf922e7c1f7c1ae4cb7ce571843d63bcabcf08b953f4fb150669d712a350"
 },
 "user-guide/desktop.md": {
 "anchors": [
@@ -25957,6 +26209,12 @@
 ]
 ],
 [
+"Restart Hermes from a chat Copy Anchor Link",
+[
+"restart-hermes-from-a-chat"
+]
+],
+[
 "Reconnect without restarting the app Copy Anchor Link",
 [
 "reconnect-without-restarting-the-app"
@@ -26023,7 +26281,7 @@
 ]
 ]
 ],
-"sha256": "b33f4ad9b4eced59305726aba87be623929910251d01bf43daca1f69cd040b18"
+"sha256": "f9104278049c6bf57f79abb042137289a9e99062c208263211c1bee32134e214"
 },
 "user-guide/docker.md": {
 "anchors": [
@@ -26334,7 +26592,7 @@
 ]
 ]
 ],
-"sha256": "40761c8ce39f3cfbf554b148c7a9e7f5fcc5000c687155a30c20dffc3182cbb2"
+"sha256": "5eb34569932fbab07c7891de51f9e1f40041e600abf483f1a1923572390861fb"
 },
 "user-guide/egress.md": {
 "anchors": [
@@ -27151,7 +27409,7 @@
 ]
 ]
 ],
-"sha256": "90b960cc46e0eef43de169e964f2c878744aaeffd47b6e97295e2d3427464b25"
+"sha256": "ef73e69d24500a6975d2d998b96a58aae1e51fe386af13a8d6ef4043dcd77102"
 },
 "user-guide/features/batch-processing.md": {
 "anchors": [
@@ -27508,7 +27766,7 @@
 ]
 ]
 ],
-"sha256": "f1cbc5e37276351bdb6d204ff57f0f2c538fe5c455899366d37f73f31cb21243"
+"sha256": "be39b896d828afdeb39ba302774e932c21bc8f9c8d6fb1a8c026419fda9243ac"
 },
 "user-guide/features/built-in-plugins.md": {
 "anchors": [
@@ -28945,7 +29203,7 @@
 ]
 ]
 ],
-"sha256": "6b9cfab04d0f46b22eec2e41c15d2c781f6b573acfeba7244e2f45d36ba25a8f"
+"sha256": "9ed839745c1ff125965c77409430137da1f27d6cb7877f3521c7ceadb26c4740"
 },
 "user-guide/features/curator.md": {
 "anchors": [
@@ -29862,7 +30120,7 @@
 ]
 ]
 ],
-"sha256": "966f0d8be70c13eaa3f2bcb7516cb343540e9ce9bf2c75398781a10df9745dad"
+"sha256": "a1ae3bc7a45210d3d14d065c19e04be1c7c39161f6dd5c9ca09e5952cdd82499"
 },
 "user-guide/features/goals.md": {
 "anchors": [
@@ -29957,9 +30215,9 @@
 ]
 ],
 [
-"When the model gives no reply Copy Anchor Link",
+"When the model gives no reply or the turn fails Copy Anchor Link",
 [
-"when-the-model-gives-no-reply"
+"when-the-model-gives-no-reply-or-the-turn-fails"
 ]
 ],
 [
@@ -30023,7 +30281,7 @@
 ]
 ]
 ],
-"sha256": "0d45a21ac98b9a29d7d51e8e9a9b1176042b31e7decb9d38580b6ae29fbc6972"
+"sha256": "a4334f413deda3ace9191c9c66c0e1687a0f65965289004b07b7895c265e4eda"
 },
 "user-guide/features/heartbeat.md": {
 "anchors": [
@@ -30728,7 +30986,7 @@
 ]
 ]
 ],
-"sha256": "bfb66c2644329ea652841a0483748792ef270250ea15b24f999540225a515340"
+"sha256": "4d2abf3466853d77aa57d59a55c5f212ddd34bc6c629e59d8e9c530ba9b01d82"
 },
 "user-guide/features/image-generation.md": {
 "anchors": [
@@ -31479,7 +31737,7 @@
 ]
 ]
 ],
-"sha256": "eeab0871b25d3cec9e027d8c0ef3bf1ec7e6637ae53095c79a353cc65bb78cd4"
+"sha256": "630355bbf2b58b49108e8b64ca8204a4fbe65bb7e97ef1a3d115a333d72677b5"
 },
 "user-guide/features/language-packs.md": {
 "anchors": [
@@ -31567,6 +31825,12 @@
 ]
 ],
 [
+"Attach files Copy Anchor Link",
+[
+"attach-files"
+]
+],
+[
 "The two cadence modes Copy Anchor Link",
 [
 "the-two-cadence-modes"
@@ -31615,7 +31879,7 @@
 ]
 ]
 ],
-"sha256": "388da491d3ff7738a7eb08d8642a8592b3a4b749fbe8808a4edbc5b89e1e5a85"
+"sha256": "3dbf3b04353e5a97ec242dde17568796d285b8c647930bed695bb6845e7b85de"
 },
 "user-guide/features/lsp.md": {
 "anchors": [
@@ -32481,7 +32745,7 @@
 ]
 ]
 ],
-"sha256": "884bc066e74af0ec5a292a4528dc3db15c90019e5ac5f4592e7bd9eb84e2c247"
+"sha256": "d2985506af1b8d64be981390b787fbebb9dc572100b203577727267a7987c5ff"
 },
 "user-guide/features/mixture-of-agents.md": {
 "anchors": [
@@ -33153,7 +33417,7 @@
 ]
 ]
 ],
-"sha256": "9667ef6f2d5f214153e716e473140af84402915e67ef8332aec8897ebb8352f9"
+"sha256": "96eb7ae20e03bf5f0937a0612646b462e2c96b862ee615c8d57f60738b583c8b"
 },
 "user-guide/features/provider-routing.md": {
 "anchors": [
@@ -34191,7 +34455,7 @@
 ]
 ]
 ],
-"sha256": "f1f3ed81aa3d67a66eb028008766119445b589529a52fa81b0433d589e7da875"
+"sha256": "b64e3dfbfb7ffca0701664acdab124f9ed7ce8cd0867a44cb3650f1d83d9e74f"
 },
 "user-guide/features/tool-search.md": {
 "anchors": [
@@ -34614,7 +34878,7 @@
 ]
 ]
 ],
-"sha256": "bb2ccfaa1a1b4d6d72a4580fa63cd861db1167703f64db4a12032152dcda4dce"
+"sha256": "d713d4c8ae71d7d5060d19bcffbec4130aaf95f77a9648056e4a2e39840688f6"
 },
 "user-guide/features/vision.md": {
 "anchors": [
@@ -35116,7 +35380,7 @@
 ]
 ]
 ],
-"sha256": "40776ee88d62d156171ba42f33441177f1c65b23bf74c44c497b3922d0e90b98"
+"sha256": "1dc04dbd16e80abae58a34c0753a236eb6976eafdadd1ba889f1442469abcea6"
 },
 "user-guide/features/wake-word.md": {
 "anchors": [
@@ -35223,7 +35487,7 @@
 ]
 ]
 ],
-"sha256": "937f6848d2cd824fd5cbe51c3d4eaaa7d627cd4fa6ea39a1707e83809703f20c"
+"sha256": "52c2f3791811db84f7bcd12674970f9a557e40879dc44c126889eb971c9b4ee3"
 },
 "user-guide/features/web-dashboard.md": {
 "anchors": [
@@ -35636,7 +35900,7 @@
 ]
 ]
 ],
-"sha256": "b5b5f706cea146bb0ca22ff9df5030bbce5a9c799034366c713a95b8734050a5"
+"sha256": "afc6637969820d466b8d0fd27dea9134da0f52c761e6b0994a6ede29c8a5b815"
 },
 "user-guide/features/web-search.md": {
 "anchors": [
@@ -37644,7 +37908,7 @@
 ]
 ]
 ],
-"sha256": "d05987f0c830cd78411749091d5779b22dca15d08ac28e098329882c9c991b14"
+"sha256": "2f190328f58ee73e0cfbea1163563f60420252270cb4fc4d7970857160c2422c"
 },
 "user-guide/messaging/feishu.md": {
 "anchors": [
@@ -41609,7 +41873,7 @@
 ]
 ]
 ],
-"sha256": "972458c0aa3699d858fa5a3fb724b1ee9170d905fc138f17f74f5a00adad42af"
+"sha256": "d980ae0b6a283848e22c69c8d7cbc558369ee9afe4b7d064991005d6538a5644"
 },
 "user-guide/profile-distributions.md": {
 "anchors": [
@@ -43141,7 +43405,7 @@
 ]
 ]
 ],
-"sha256": "35d9c9f1704c1d48314587dbae281d6be632122a3ee5f30aff35eb6824f3cd2d"
+"sha256": "7e0b7ef3d403c557f237af6907fbd9ae3868c53294f0fda45e837063fb305eee"
 },
 "user-guide/skills/bundled/apple/apple-apple-notes.md": {
 "anchors": [
@@ -68109,7 +68373,7 @@
 ]
 ]
 ],
-"sha256": "dc23c6e879ec6de5501a760176fb06a49425ab1611eeb8f05f4d722838b0ec3c"
+"sha256": "fb6609f15ce10eebf6c793666acd95328e04647d60e2289ba4d467ae85e65555"
 },
 "user-guide/windows-wsl-quickstart.md": {
 "anchors": [

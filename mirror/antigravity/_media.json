@@ -373,12 +373,11 @@
    "sha": "fd7851e804f2175422ff3e2d0005d10adfbdf102a7a80cb7d316c1fd24767278",
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/cli/cli-hub-workspace.png?v=50c5e8e3": {
-   "file": "_media/14f05d2a4719afc508fa.webp",
-   "bytes": 156308,
-   "type": "image/webp",
-   "sha": "50c5e8e3129f46d46533f338d4ac622b03a65cd0f9883267fa70e30a94262620",
-   "orig_bytes": 381278,
+  "https://antigravity.google/assets/image/docs/cli/cli-hub-workspace.png?v=796ef0c7": {
+   "file": "_media/1c8e3ad3b02eebb9a5cd.png",
+   "bytes": 119980,
+   "type": "image/png",
+   "sha": "796ef0c7acb92f8db8b3acdfcf8a48142ba664fb1d94aa6813d0f1cf47244672",
    "opt": 1
   },
   "https://antigravity.google/assets/image/docs/cli/diff-comment.png": {
@@ -763,12 +762,11 @@
    "orig_bytes": 347855,
    "opt": 1
   },
-  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e50ea2fe": {
-   "file": "_media/2455ed51af6a48c073a3.webp",
-   "bytes": 101694,
-   "type": "image/webp",
-   "sha": "e50ea2fe7241b353c204e8b1a023892c30ccf765478c8ddff0afeb20ff494500",
-   "orig_bytes": 424053,
+  "https://antigravity.google/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=91bfdccf": {
+   "file": "_media/2ba62d6149d69b4c7253.png",
+   "bytes": 129478,
+   "type": "image/png",
+   "sha": "91bfdccf97814e795546b669bde79b4818c087fd791b8768c9c14cf9d08d5b4c",
    "opt": 1
   },
   "https://antigravity.google/assets/image/docs/getting-started-redesign/app-side-panel.png?v=4efae760": {

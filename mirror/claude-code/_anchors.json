@@ -7850,7 +7850,7 @@
 ]
 ]
 ],
-"sha256": "f1809e28a4777639072c76f138bcab54ff33dd31fa99514edbcafab105a2c678"
+"sha256": "ac83e6e93f49a1d36832f1117d72db3126c7d465f44168a12b783912c85ea8f5"
 },
 "authentication.md": {
 "anchors": [
@@ -12303,7 +12303,7 @@
 ]
 ]
 ],
-"sha256": "871a2cdc8f80ed2cc283b26b0db312fa699f9f0cd2cdeb78f98ca2dfb62fe619"
+"sha256": "bb1a4d4c60507fdc96fa702c686d8d091a238c00593d446e9dbd0887bb295e05"
 },
 "code-review-troubleshooting.md": {
 "anchors": [
@@ -17164,7 +17164,7 @@
 ]
 ]
 ],
-"sha256": "e85700eb558414205a416345046b48d1b6fdc56dca02d68ec5544a8f9ca000f8"
+"sha256": "137c712bef8af309ee5ec1d5961a4be73340feeec9141e2ad96c78117d3e4606"
 },
 "eval-builder.md": {
 "anchors": [
@@ -31002,7 +31002,7 @@
 ]
 ]
 ],
-"sha256": "e4cbb2067e00a56a37c8e3626b80778784afc68c96079af93bb6de77ffd598f2"
+"sha256": "dde87d93a7ae5aae89c3973a3381663a62ddcc3f85d09eb9650c783a9f1e020a"
 },
 "pr-steward-security.md": {
 "anchors": [
@@ -35192,6 +35192,12 @@
 ]
 ],
 [
+"Managed settings editor shows an error for a valid setting",
+[
+"editor-error-for-a-valid-setting"
+]
+],
+[
 "Verify settings delivery",
 [
 "verify-settings-delivery"
@@ -35330,7 +35336,7 @@
 ]
 ]
 ],
-"sha256": "f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d"
+"sha256": "39f7df7986d20947b7d158fecb5ae5034ce1799f6d17f3e2736735f36c3ae3c5"
 },
 "sessions.md": {
 "anchors": [
@@ -41314,7 +41320,7 @@
 ]
 ]
 ],
-"sha256": "281d7c35a2ec04b79a62de6239b4943a183f6a782be42e9a369c988d2befc0a8"
+"sha256": "bdf68fd52a54ab57030bab9819d0d05a96407c8f7226a1956a5ca998dc2c2edb"
 },
 "workflows.md": {
 "anchors": [

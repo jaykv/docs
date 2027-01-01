@@ -78,7 +78,9 @@ Public imports from `hermes_sdk` and its submodules.
 [`ExternalLogins`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-logins), [`ExternalProcess`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#external-process),
 [`LoginState`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#login-state), [`ModelFacts`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-facts),
 [`ModelRoute`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#model-route), [`OAuthLoginCancelled`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#oauth-login-cancelled),
-[`OAuthPKCEConfig`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#oauth-pkceconfig), [`ProcessClient`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#process-client),
+[`OAuthPKCEConfig`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#oauth-pkceconfig),
+[`OwnedExternalLogins`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#owned-external-logins), [`OwnedLogin`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#owned-login),
+[`OwnedLogins`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#owned-logins), [`ProcessClient`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#process-client),
 [`ProviderRow`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#provider-row), [`ReasoningEffort`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#reasoning-effort),
 [`RequestContext`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#request-context),
 [`UnscopedSecretError`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#unscoped-secret-error), [`UsageCost`](https://hermesagent.com/docs/developer-guide/plugins/sdk/models#usage-cost),
@@ -265,7 +267,9 @@ Public imports from `hermes_sdk` and its submodules.
 [`ResumeTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#resume-transport), [`RouteHandler`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-handler),
 [`RouteRequest`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-request), [`RouteResponse`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#route-response),
 [`SendPolicy`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#send-policy), [`TypingTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#typing-transport),
-[`VoiceTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#voice-transport), [`button_data`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button_data),
+[`VoiceTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#voice-transport),
+[`WebhookRequest`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#webhook-request), [`WebhookSpec`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#webhook-spec),
+[`WebhookTransport`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#webhook-transport), [`button_data`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#button_data),
 [`is_silent`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#is_silent), [`strip_silence_marker`](https://hermesagent.com/docs/developer-guide/plugins/sdk/platform#strip_silence_marker)
 
 ## [Provider interfaces](https://hermesagent.com/docs/developer-guide/plugins/sdk/providers)

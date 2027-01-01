@@ -1,7 +1,7 @@
 {
  "slug": "oh-my-pi",
  "start": "https://omp.sh/docs",
- "scraped": "2026-12-25T16:39:32.308Z",
+ "scraped": "2027-01-01T17:26:21.502Z",
  "pages_key": "ef9f2296461bb451",
  "tabs": [
   {
@@ -10,6 +10,216 @@
    "items": [
     {
      "title": "Get started",
+     "href": "https://omp.sh/docs/install"
+    },
+    {
+     "title": "06 pages",
+     "children": [
+      {
+       "title": "Overview",
+       "href": "https://omp.sh/docs"
+      },
+      {
+       "title": "Install & update",
+       "href": "https://omp.sh/docs/install"
+      },
+      {
+       "title": "Quickstart",
+       "href": "https://omp.sh/docs/quickstart"
+      }
+     ]
+    },
+    {
+     "title": "Using omp",
+     "href": "https://omp.sh/docs/using"
+    },
+    {
+     "title": "05 pages",
+     "children": [
+      {
+       "title": "Using omp",
+       "href": "https://omp.sh/docs/using"
+      },
+      {
+       "title": "Plan mode",
+       "href": "https://omp.sh/docs/plan"
+      },
+      {
+       "title": "Goals & loops",
+       "href": "https://omp.sh/docs/goal"
+      }
+     ]
+    },
+    {
+     "title": "Sessions & context",
+     "href": "https://omp.sh/docs/sessions"
+    },
+    {
+     "title": "04 pages",
+     "children": [
+      {
+       "title": "Sessions",
+       "href": "https://omp.sh/docs/sessions"
+      },
+      {
+       "title": "Session tree",
+       "href": "https://omp.sh/docs/session-tree"
+      },
+      {
+       "title": "Context & compaction",
+       "href": "https://omp.sh/docs/context"
+      }
+     ]
+    },
+    {
+     "title": "Models & accounts",
+     "href": "https://omp.sh/docs/providers"
+    },
+    {
+     "title": "05 pages",
+     "children": [
+      {
+       "title": "Providers",
+       "href": "https://omp.sh/docs/providers"
+      },
+      {
+       "title": "Models & roles",
+       "href": "https://omp.sh/docs/roles"
+      },
+      {
+       "title": "Speed, usage & cost",
+       "href": "https://omp.sh/docs/usage"
+      }
+     ]
+    },
+    {
+     "title": "Tools & capabilities",
+     "href": "https://omp.sh/docs/files"
+    },
+    {
+     "title": "08 pages",
+     "children": [
+      {
+       "title": "Files & shell",
+       "href": "https://omp.sh/docs/files"
+      },
+      {
+       "title": "Editing code",
+       "href": "https://omp.sh/docs/editing"
+      },
+      {
+       "title": "Code intelligence & debugging",
+       "href": "https://omp.sh/docs/code-intelligence"
+      }
+     ]
+    },
+    {
+     "title": "Agents & collaboration",
+     "href": "https://omp.sh/docs/subagents"
+    },
+    {
+     "title": "04 pages",
+     "children": [
+      {
+       "title": "Subagents",
+       "href": "https://omp.sh/docs/subagents"
+      },
+      {
+       "title": "Advisor",
+       "href": "https://omp.sh/docs/advisor"
+      },
+      {
+       "title": "Vibe mode",
+       "href": "https://omp.sh/docs/vibe"
+      }
+     ]
+    },
+    {
+     "title": "Safety & privacy",
+     "href": "https://omp.sh/docs/approvals"
+    },
+    {
+     "title": "04 pages",
+     "children": [
+      {
+       "title": "Tool approvals",
+       "href": "https://omp.sh/docs/approvals"
+      },
+      {
+       "title": "What leaves your machine",
+       "href": "https://omp.sh/docs/privacy"
+      },
+      {
+       "title": "Credentials & secrets",
+       "href": "https://omp.sh/docs/secrets"
+      }
+     ]
+    },
+    {
+     "title": "Customize",
+     "href": "https://omp.sh/docs/settings"
+    },
+    {
+     "title": "09 pages",
+     "children": [
+      {
+       "title": "Settings",
+       "href": "https://omp.sh/docs/settings"
+      },
+      {
+       "title": "Ways to extend omp",
+       "href": "https://omp.sh/docs/extend"
+      },
+      {
+       "title": "Context files",
+       "href": "https://omp.sh/docs/context-files"
+      }
+     ]
+    },
+    {
+     "title": "Build & integrate",
+     "href": "https://omp.sh/docs/extension-authoring"
+    },
+    {
+     "title": "07 pages",
+     "children": [
+      {
+       "title": "Authoring extensions",
+       "href": "https://omp.sh/docs/extension-authoring"
+      },
+      {
+       "title": "Authoring subagents",
+       "href": "https://omp.sh/docs/subagent-authoring"
+      },
+      {
+       "title": "Authoring MCP servers",
+       "href": "https://omp.sh/docs/mcp-authoring"
+      }
+     ]
+    },
+    {
+     "title": "Reference & help",
+     "href": "https://omp.sh/docs/cli"
+    },
+    {
+     "title": "07 pages",
+     "children": [
+      {
+       "title": "CLI reference",
+       "href": "https://omp.sh/docs/cli"
+      },
+      {
+       "title": "Slash commands",
+       "href": "https://omp.sh/docs/slash"
+      },
+      {
+       "title": "Keybindings",
+       "href": "https://omp.sh/docs/keybindings"
+      }
+     ]
+    },
+    {
+     "title": "§ 01 Get started 06",
      "children": [
       {
        "title": "Overview",
@@ -38,7 +248,7 @@
      ]
     },
     {
-     "title": "Using omp",
+     "title": "§ 02 Using omp 05",
      "children": [
       {
        "title": "Using omp",
@@ -63,7 +273,7 @@
      ]
     },
     {
-     "title": "Sessions & context",
+     "title": "§ 03 Sessions & context 04",
      "children": [
       {
        "title": "Sessions",
@@ -84,7 +294,7 @@
      ]
     },
     {
-     "title": "Models & accounts",
+     "title": "§ 04 Models & accounts 05",
      "children": [
       {
        "title": "Providers",
@@ -109,7 +319,7 @@
      ]
     },
     {
-     "title": "Tools & capabilities",
+     "title": "§ 05 Tools & capabilities 08",
      "children": [
       {
        "title": "Files & shell",
@@ -146,7 +356,7 @@
      ]
     },
     {
-     "title": "Agents & collaboration",
+     "title": "§ 06 Agents & collaboration 04",
      "children": [
       {
        "title": "Subagents",
@@ -167,7 +377,7 @@
      ]
     },
     {
-     "title": "Safety & privacy",
+     "title": "§ 07 Safety & privacy 04",
      "children": [
       {
        "title": "Tool approvals",
@@ -188,7 +398,7 @@
      ]
     },
     {
-     "title": "Customize",
+     "title": "§ 08 Customize 09",
      "children": [
       {
        "title": "Settings",
@@ -229,7 +439,7 @@
      ]
     },
     {
-     "title": "Build & integrate",
+     "title": "§ 09 Build & integrate 07",
      "children": [
       {
        "title": "Authoring extensions",
@@ -262,7 +472,7 @@
      ]
     },
     {
-     "title": "Reference & help",
+     "title": "§ 10 Reference & help 07",
      "children": [
       {
        "title": "CLI reference",
