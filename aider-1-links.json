@@ -1,0 +1,378 @@
+[
+  {
+    "href": "https://aider.chat/docs/",
+    "text": "Skip to main content"
+  },
+  {
+    "href": "https://aider.chat/",
+    "text": ""
+  },
+  {
+    "href": "https://aider.chat/docs/install.html",
+    "text": "Installation"
+  },
+  {
+    "href": "https://aider.chat/docs/install/optional.html",
+    "text": "Optional steps"
+  },
+  {
+    "href": "https://aider.chat/docs/install/docker.html",
+    "text": "Aider with docker"
+  },
+  {
+    "href": "https://aider.chat/docs/install/codespaces.html",
+    "text": "GitHub Codespaces"
+  },
+  {
+    "href": "https://aider.chat/docs/install/replit.html",
+    "text": "Replit"
+  },
+  {
+    "href": "https://aider.chat/docs/usage.html",
+    "text": "Usage"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/tips.html",
+    "text": "Tips"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/commands.html",
+    "text": "In-chat commands"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/modes.html",
+    "text": "Chat modes"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/tutorials.html",
+    "text": "Tutorial videos"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/voice.html",
+    "text": "Voice-to-code with aider"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/images-urls.html",
+    "text": "Images & web pages"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/caching.html",
+    "text": "Prompt caching"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/watch.html",
+    "text": "Aider in your IDE"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/notifications.html",
+    "text": "Notifications"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/browser.html",
+    "text": "Aider in your browser"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/conventions.html",
+    "text": "Specifying coding conventions"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/copypaste.html",
+    "text": "Copy/paste with web chat"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/lint-test.html",
+    "text": "Linting and testing"
+  },
+  {
+    "href": "https://aider.chat/docs/usage/not-code.html",
+    "text": "Editing config & text files"
+  },
+  {
+    "href": "https://aider.chat/docs/llms.html",
+    "text": "Connecting to LLMs"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/openai.html",
+    "text": "OpenAI"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/anthropic.html",
+    "text": "Anthropic"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/gemini.html",
+    "text": "Gemini"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/groq.html",
+    "text": "GROQ"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/lm-studio.html",
+    "text": "LM Studio"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/xai.html",
+    "text": "xAI"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/azure.html",
+    "text": "Azure"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/cohere.html",
+    "text": "Cohere"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/deepseek.html",
+    "text": "DeepSeek"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/ollama.html",
+    "text": "Ollama"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/openai-compat.html",
+    "text": "OpenAI compatible APIs"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/openrouter.html",
+    "text": "OpenRouter"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/github.html",
+    "text": "GitHub Copilot"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/vertex.html",
+    "text": "Vertex AI"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/bedrock.html",
+    "text": "Amazon Bedrock"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/other.html",
+    "text": "Other LLMs"
+  },
+  {
+    "href": "https://aider.chat/docs/llms/warnings.html",
+    "text": "Model warnings"
+  },
+  {
+    "href": "https://aider.chat/docs/config.html",
+    "text": "Configuration"
+  },
+  {
+    "href": "https://aider.chat/docs/config/api-keys.html",
+    "text": "API Keys"
+  },
+  {
+    "href": "https://aider.chat/docs/config/options.html",
+    "text": "Options reference"
+  },
+  {
+    "href": "https://aider.chat/docs/config/aider_conf.html",
+    "text": "YAML config file"
+  },
+  {
+    "href": "https://aider.chat/docs/config/dotenv.html",
+    "text": "Config with .env"
+  },
+  {
+    "href": "https://aider.chat/docs/config/editor.html",
+    "text": "Editor configuration"
+  },
+  {
+    "href": "https://aider.chat/docs/config/reasoning.html",
+    "text": "Reasoning models"
+  },
+  {
+    "href": "https://aider.chat/docs/config/adv-model-settings.html",
+    "text": "Advanced model settings"
+  },
+  {
+    "href": "https://aider.chat/docs/config/model-aliases.html",
+    "text": "Model Aliases"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting.html",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/edit-errors.html",
+    "text": "File editing problems"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/warnings.html",
+    "text": "Model warnings"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/token-limits.html",
+    "text": "Token limits"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/aider-not-found.html",
+    "text": "Aider not found"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/imports.html",
+    "text": "Dependency versions"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/models-and-keys.html",
+    "text": "Models and API keys"
+  },
+  {
+    "href": "https://aider.chat/docs/troubleshooting/support.html",
+    "text": "Using /help"
+  },
+  {
+    "href": "https://aider.chat/docs/recordings/",
+    "text": "Screen recordings"
+  },
+  {
+    "href": "https://aider.chat/docs/recordings/tree-sitter-language-pack.html",
+    "text": "Add language support via tree-sitter-language-pack"
+  },
+  {
+    "href": "https://aider.chat/docs/recordings/auto-accept-architect.html",
+    "text": "Add –auto-accept-architect feature"
+  },
+  {
+    "href": "https://aider.chat/docs/recordings/dont-drop-original-read-files.html",
+    "text": "Don’t /drop read-only files added at launch"
+  },
+  {
+    "href": "https://aider.chat/docs/recordings/model-accepts-settings.html",
+    "text": "Warn when users apply unsupported reasoning settings"
+  },
+  {
+    "href": "https://aider.chat/examples/README.html",
+    "text": "Example chat transcripts"
+  },
+  {
+    "href": "https://aider.chat/examples/hello-world-flask.html",
+    "text": "Create a simple flask app with aider"
+  },
+  {
+    "href": "https://aider.chat/examples/2048-game.html",
+    "text": "Modify an open source 2048 game with aider"
+  },
+  {
+    "href": "https://aider.chat/examples/complex-change.html",
+    "text": "A complex multi-file change, with debugging"
+  },
+  {
+    "href": "https://aider.chat/examples/add-test.html",
+    "text": "Create a “black box” test case"
+  },
+  {
+    "href": "https://aider.chat/examples/update-docs.html",
+    "text": "Automatically update docs with aider"
+  },
+  {
+    "href": "https://aider.chat/examples/pong.html",
+    "text": "Build pong with aider and pygame."
+  },
+  {
+    "href": "https://aider.chat/examples/css-exercises.html",
+    "text": "Complete a css exercise with aider"
+  },
+  {
+    "href": "https://aider.chat/examples/census.html",
+    "text": "Download, analyze and plot US Census data"
+  },
+  {
+    "href": "https://aider.chat/examples/asciinema.html",
+    "text": "Editing an asciinema cast file with aider"
+  },
+  {
+    "href": "https://aider.chat/examples/hello.html",
+    "text": "Hello aider!"
+  },
+  {
+    "href": "https://aider.chat/examples/no-color.html",
+    "text": "Honor the NO_COLOR environment variable"
+  },
+  {
+    "href": "https://aider.chat/examples/chat-transcript-css.html",
+    "text": "Improve css styling of chat transcripts"
+  },
+  {
+    "href": "https://aider.chat/examples/semantic-search-replace.html",
+    "text": "Semantic search & replace code with aider"
+  },
+  {
+    "href": "https://aider.chat/docs/more-info.html",
+    "text": "More info"
+  },
+  {
+    "href": "https://aider.chat/docs/git.html",
+    "text": "Git integration"
+  },
+  {
+    "href": "https://aider.chat/docs/languages.html",
+    "text": "Supported languages"
+  },
+  {
+    "href": "https://aider.chat/docs/repomap.html",
+    "text": "Repository map"
+  },
+  {
+    "href": "https://aider.chat/docs/scripting.html",
+    "text": "Scripting aider"
+  },
+  {
+    "href": "https://aider.chat/docs/more/infinite-output.html",
+    "text": "Infinite output"
+  },
+  {
+    "href": "https://aider.chat/docs/more/edit-formats.html",
+    "text": "Edit formats"
+  },
+  {
+    "href": "https://aider.chat/docs/more/analytics.html",
+    "text": "Analytics"
+  },
+  {
+    "href": "https://aider.chat/docs/legal/privacy.html",
+    "text": "Privacy policy"
+  },
+  {
+    "href": "https://aider.chat/docs/faq.html",
+    "text": "FAQ"
+  },
+  {
+    "href": "https://aider.chat/HISTORY.html",
+    "text": "Release history"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/",
+    "text": "Aider LLM Leaderboards"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/edit.html",
+    "text": "Code editing leaderboard"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/refactor.html",
+    "text": "Refactoring leaderboard"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/by-release-date.html",
+    "text": "Scores by release date"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/notes.html",
+    "text": "Benchmark notes"
+  },
+  {
+    "href": "https://aider.chat/docs/leaderboards/contrib.html",
+    "text": "Contributing results"
+  },
+  {
+    "href": "https://aider.chat/blog/",
+    "text": "Aider blog"
+  }
+]

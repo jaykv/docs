@@ -1,0 +1,158 @@
+[
+  {
+    "href": "https://fx.sh/",
+    "text": ""
+  },
+  {
+    "href": "https://fx.sh/docs",
+    "text": "docs"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/cli",
+    "text": "cli"
+  },
+  {
+    "href": "https://fx.sh/docs/lib",
+    "text": "lib"
+  },
+  {
+    "href": "https://fx.sh/try",
+    "text": "try"
+  },
+  {
+    "href": "https://fx.sh/docs/getting-started/installation",
+    "text": "Installation"
+  },
+  {
+    "href": "https://fx.sh/docs/getting-started/authentication",
+    "text": "Authentication"
+  },
+  {
+    "href": "https://fx.sh/docs/stability",
+    "text": "Stability"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/working-with-fx",
+    "text": "Working with fx"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/sessions",
+    "text": "Sessions"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/context-compaction",
+    "text": "Context compaction"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/subagents",
+    "text": "Subagents"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/instances",
+    "text": "Instances"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/web-search",
+    "text": "Web search"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/vision",
+    "text": "Vision"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/models",
+    "text": "Models"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/custom-model-connections",
+    "text": "Custom model connections"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/permissions",
+    "text": "Permissions"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/agent-profiles",
+    "text": "Agent profiles"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/project-instructions",
+    "text": "Project instructions"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/additional-workspaces",
+    "text": "Additional workspaces"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/themes",
+    "text": "Themes"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/skills",
+    "text": "Skills"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/mcp",
+    "text": "MCP"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/slash-commands",
+    "text": "Slash commands"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/keyboard-shortcuts",
+    "text": "Keyboard shortcuts"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/configuration",
+    "text": "Configuration"
+  },
+  {
+    "href": "https://fx.sh/docs/configure-fx/context-limits",
+    "text": "Context limits"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/tools",
+    "text": "Tools"
+  },
+  {
+    "href": "https://fx.sh/docs/capabilities/mcp/protocol",
+    "text": "MCP protocol reference"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/fx-ask",
+    "text": "fx ask"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/acp",
+    "text": "ACP server"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/troubleshooting",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/usage-and-costs",
+    "text": "Usage and costs"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/data-and-privacy",
+    "text": "Data and privacy"
+  },
+  {
+    "href": "https://fx.sh/docs/using-fx/share-feedback",
+    "text": "Share feedback"
+  },
+  {
+    "href": "https://fx.sh/changelog",
+    "text": "changelog"
+  },
+  {
+    "href": "https://fx.sh/privacy",
+    "text": "privacy"
+  },
+  {
+    "href": "https://fx.sh/terms",
+    "text": "terms"
+  }
+]

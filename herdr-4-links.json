@@ -1,0 +1,106 @@
+[
+  {
+    "href": "https://herdr.dev/tui/docs/config-reference/",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://herdr.dev/",
+    "text": "herdr tui"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/",
+    "text": "Docs"
+  },
+  {
+    "href": "https://herdr.dev/tui/plugins/",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://herdr.dev/blog/",
+    "text": "Blog"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/install/",
+    "text": "Install"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/quick-start/",
+    "text": "Quick start"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/concepts/",
+    "text": "Concepts"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/keyboard/",
+    "text": "Keyboard"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/how-to-work/",
+    "text": "How to work with Herdr"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/agents/",
+    "text": "Agents"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/agent-automation/",
+    "text": "Agent automation"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/session-state/",
+    "text": "Session state and restore"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/persistence-remote/",
+    "text": "Persistence and remote access"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/connecting-machines/",
+    "text": "Connecting machines"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/configuration/",
+    "text": "Configuration"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/plugins/",
+    "text": "Plugins"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/marketplace/",
+    "text": "Marketplace"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/cli-reference/",
+    "text": "CLI reference"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/socket-api/",
+    "text": "Socket API"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/integrations/",
+    "text": "Integrations"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/agent-skill/",
+    "text": "Agent skill file"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/windows-beta/",
+    "text": "Windows support"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/add-herdr-support/",
+    "text": "Add Herdr support to your agent"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/troubleshooting/",
+    "text": "Troubleshooting"
+  },
+  {
+    "href": "https://herdr.dev/tui/docs/preview/",
+    "text": "Preview docs"
+  }
+]

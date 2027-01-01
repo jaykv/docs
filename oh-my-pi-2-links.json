@@ -1,0 +1,42 @@
+[
+  {
+    "href": "https://omp.sh/docs/install",
+    "text": "Skip to content"
+  },
+  {
+    "href": "https://omp.sh/docs",
+    "text": "Docs"
+  },
+  {
+    "href": "https://omp.sh/docs/quickstart",
+    "text": "Quickstart"
+  },
+  {
+    "href": "https://omp.sh/docs/how-it-works",
+    "text": "How omp works"
+  },
+  {
+    "href": "https://omp.sh/docs/coming-from",
+    "text": "Coming from other agents"
+  },
+  {
+    "href": "https://omp.sh/docs/best-practices",
+    "text": "Best practices"
+  },
+  {
+    "href": "https://omp.sh/docs/tern",
+    "text": "Tern"
+  },
+  {
+    "href": "https://omp.sh/docs/providers",
+    "text": "Providers\nConnect OAuth accounts, API keys, and local model servers."
+  },
+  {
+    "href": "https://omp.sh/docs/keybindings",
+    "text": "Keybindings\nView all default shortcuts and remap chords for your terminal."
+  },
+  {
+    "href": "https://omp.sh/docs/cli",
+    "text": "CLI reference"
+  }
+]
